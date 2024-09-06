@@ -23,6 +23,7 @@
 #pragma once
 
 #include <QSplashScreen>
+#include <QStringList>
 
 namespace Gui
 {
@@ -45,6 +46,7 @@ public:
 
     void show();
     void setShowMessages(bool on);
+    void pushMessage(const QString& msg);
 
     static QPixmap defaultSplashImage();
     static QPixmap splashImage();
@@ -54,7 +56,16 @@ protected:
     void drawContents(QPainter* painter) override;
 
 private:
+    void updateLayout();
+
     SplashObserver* messages;
+    QStringList lines;
+    int lineCount {};
+    int messageAreaPercent;
+    bool painting {};
+    QRect textRect;
+    Qt::Alignment alignment;
+    QColor textColor;
 };
 
 }  // namespace Gui

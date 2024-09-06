@@ -30,17 +30,17 @@
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QFontMetricsF>
-#include <QMutex>
 #include <QPainter>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
+#include <QStyle>
 #include <QThread>
-#include <QWaitCondition>
 #include <QWindow>
 
 #include <App/Application.h>
 #include <App/Metadata.h>
 #include <Base/Console.h>
+#include <Base/Tools.h>
 
 #include "BitmapFactory.h"
 #include "SplashScreen.h"
@@ -62,50 +62,10 @@ public:
     SplashObserver& operator=(const SplashObserver&) = delete;
     SplashObserver& operator=(SplashObserver&&) = delete;
 
-    explicit SplashObserver(QSplashScreen* splasher)
+    explicit SplashObserver(SplashScreen* splasher)
         : splash(splasher)
-        , alignment(Qt::AlignBottom | Qt::AlignLeft)
-        , textColor(Qt::black)
     {
         Base::Console().attachObserver(this);
-
-        // allow to customize text position and color
-        const std::map<std::string, std::string>& cfg = App::Application::Config();
-        auto al = cfg.find("SplashAlignment");
-        if (al != cfg.end()) {
-            QString alt = QString::fromLatin1(al->second.c_str());
-            int align = 0;
-            if (alt.startsWith(QLatin1String("VCenter"))) {
-                align = Qt::AlignVCenter;
-            }
-            else if (alt.startsWith(QLatin1String("Top"))) {
-                align = Qt::AlignTop;
-            }
-            else {
-                align = Qt::AlignBottom;
-            }
-
-            if (alt.endsWith(QLatin1String("HCenter"))) {
-                align += Qt::AlignHCenter;
-            }
-            else if (alt.endsWith(QLatin1String("Right"))) {
-                align += Qt::AlignRight;
-            }
-            else {
-                align += Qt::AlignLeft;
-            }
-
-            alignment = align;
-        }
-
-        // choose text color
-        auto tc = cfg.find("SplashTextColor");
-        if (tc != cfg.end()) {
-            QColor col(QString::fromStdString(tc->second));
-            if (col.isValid()) {
-                textColor = col;
-            }
-        }
     }
     ~SplashObserver() override
     {
@@ -138,33 +98,31 @@ public:
     }
     void Log(const std::string& text)
     {
-        QString msg(QString::fromStdString(text));
-        QRegularExpression rx;
         // ignore 'Init:' and 'Mod:' prefixes
-        rx.setPattern(QLatin1String("^\\s*(Init:|Mod:)\\s*"));
-        auto match = rx.match(msg);
+        static const QRegularExpression rxPrefix(QLatin1String("^\\s*(Init:|Mod:)\\s*"));
+        // ignore activation of commands
+        static const QRegularExpression rxCommand(
+            QLatin1String(R"(^\s*(\+App::|Create|CmdC:|CmdG:|Act:)\s*)")
+        );
+
+        QString msg(QString::fromStdString(text));
+        auto match = rxPrefix.match(msg);
         if (match.hasMatch()) {
             msg = msg.mid(match.capturedLength());
         }
         else {
-            // ignore activation of commands
-            rx.setPattern(QLatin1String(R"(^\s*(\+App::|Create|CmdC:|CmdG:|Act:)\s*)"));
-            match = rx.match(msg);
+            match = rxCommand.match(msg);
             if (match.hasMatch() && match.capturedStart() == 0) {
                 return;
             }
         }
 
-        splash->showMessage(msg.replace(QLatin1String("\n"), QString()), alignment, textColor);
-        QMutex mutex;
-        QMutexLocker ml(&mutex);
-        QWaitCondition().wait(&mutex, 50);
+        msg.remove(QLatin1Char('\n'));
+        QMetaObject::invokeMethod(splash, [splash = splash, msg]() { splash->pushMessage(msg); });
     }
 
 private:
-    QSplashScreen* splash;
-    int alignment;
-    QColor textColor;
+    SplashScreen* splash;
 };
 
 /**
@@ -255,9 +213,64 @@ static QFont defaultSplashFont(const QFont& fallback)
  */
 SplashScreen::SplashScreen(const QPixmap& pixmap, Qt::WindowFlags f)
     : QSplashScreen(pixmap, f | Qt::NoDropShadowWindowHint)
+    , messageAreaPercent(25)
+    , textColor(Qt::black)
 {
+    const std::map<std::string, std::string>& cfg = App::Application::Config();
+    auto tc = cfg.find("SplashTextColor");
+    if (tc != cfg.end()) {
+        QColor col(QString::fromStdString(tc->second));
+        if (col.isValid()) {
+            textColor = col;
+        }
+    }
+
+    auto al = cfg.find("SplashAlignment");
+    const std::string position = al != cfg.end() ? al->second : std::string();
+    if (position.starts_with("Top")) {
+        alignment = Qt::AlignTop;
+    }
+    else if (position.starts_with("VCenter")) {
+        alignment = Qt::AlignVCenter;
+    }
+    else {
+        alignment = Qt::AlignBottom;
+    }
+    if (position.ends_with("HCenter")) {
+        alignment |= Qt::AlignHCenter;
+    }
+    else if (position.ends_with("Right")) {
+        alignment |= Qt::AlignRight;
+    }
+    else {
+        alignment |= Qt::AlignLeft;
+    }
+
+    // Height of the message area in percent of the splash height
+    auto mh = cfg.find("SplashMessageAreaPercent");
+    if (mh != cfg.end()) {
+        bool ok {};
+        const int value = QString::fromStdString(mh->second).toInt(&ok);
+        if (ok && value > 0 && value <= 100) {
+            messageAreaPercent = value;
+        }
+    }
+
+    setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+
     // write the messages to splasher
     messages = new SplashObserver(this);
+}
+
+void SplashScreen::updateLayout()
+{
+    const int xMargin = width() / 50;
+    const int yMargin = height() / 50;
+    const QRect area = rect().adjusted(xMargin, yMargin, -xMargin, -yMargin);
+    const int spacing = fontMetrics().lineSpacing();
+    lineCount = std::max(1, area.height() * messageAreaPercent / 100 / spacing);
+    const QSize size(area.width(), lineCount * spacing);
+    textRect = QStyle::alignedRect(Qt::LeftToRight, alignment, size, area);
 }
 
 /** Destruction. */
@@ -274,9 +287,15 @@ void SplashScreen::finish(QWidget* w)
 
 bool SplashScreen::event(QEvent* e)
 {
-    if (e->type() == QEvent::Show) {
-        // Bypass QSplashScreen::event for Show events specifically
-        return QWidget::event(e);  // NOLINT(bugprone-parent-virtual-call)
+    switch (e->type()) {
+        case QEvent::Show:
+            // Bypass QSplashScreen::event for Show events specifically
+            return QWidget::event(e);  // NOLINT(bugprone-parent-virtual-call)
+        case QEvent::FontChange:
+            updateLayout();
+            break;
+        default:
+            break;
     }
     return QSplashScreen::event(e);
 }
@@ -299,7 +318,7 @@ void SplashScreen::show()
     QElapsedTimer timer;
     timer.start();
     while (timer.elapsed() < TimeOut) {
-        QCoreApplication::processEvents(QEventLoop::AllEvents, TimeSlice);
+        QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents, TimeSlice);
         QCoreApplication::sendPostedEvents();
         if (windowHandle()->isExposed()) {
             break;
@@ -309,12 +328,13 @@ void SplashScreen::show()
 }
 
 /**
- * Draws the contents of the splash screen using painter \a painter. The default
- * implementation draws the message passed by message().
+ * Draws the contents of the splash screen using painter.
  */
 void SplashScreen::drawContents(QPainter* painter)
 {
-    QSplashScreen::drawContents(painter);
+    const Base::StateLocker guard(painting);
+    painter->setPen(textColor);
+    painter->drawText(textRect, alignment, lines.join(QLatin1Char('\n')));
 }
 
 void SplashScreen::setShowMessages(bool on)
@@ -323,6 +343,23 @@ void SplashScreen::setShowMessages(bool on)
     messages->bMsg = on;
     messages->bLog = on;
     messages->bWrn = on;
+    messages->bCritical = on;
+}
+
+void SplashScreen::pushMessage(const QString& msg)
+{
+    lines.append(fontMetrics().elidedText(msg, Qt::ElideMiddle, textRect.width()));
+    while (lines.size() > lineCount) {
+        lines.removeFirst();
+    }
+
+    if (!painting) {
+        QWidget::repaint(textRect);
+        QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+    }
+    else {
+        update(textRect);
+    }
 }
 
 QPixmap SplashScreen::splashImage()
