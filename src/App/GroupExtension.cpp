@@ -24,6 +24,7 @@
 #include <Base/Tools.h>
 
 #include "Document.h"
+#include "DocumentObserver.h"
 #include "GeoFeatureGroupExtension.h"
 #include "GroupExtensionPy.h"
 
@@ -161,12 +162,12 @@ std::vector<DocumentObject*> GroupExtension::removeObjects(std::vector<DocumentO
 
 void GroupExtension::removeObjectsFromDocument()
 {
-    while (Group.getSize() > 0) {
-        // Remove the objects step by step because it can happen
-        // that an object is part of several groups and thus a
-        // double destruction could be possible
-        const std::vector<DocumentObject*>& grp = Group.getValues();
-        removeObjectFromDocument(grp.front());
+    // Removal may be deferred during a recompute, so the group is not guaranteed to empty here.
+    // Children are tracked by name because removing one may also destroy others.
+    const auto& group = Group.getValues();
+    const std::vector<DocumentObjectT> children(group.begin(), group.end());
+    for (const auto& child : children) {
+        removeObjectFromDocument(child.getObject());
     }
 }
 
