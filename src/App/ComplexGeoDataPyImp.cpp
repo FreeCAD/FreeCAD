@@ -30,6 +30,7 @@
 #include <App/StringHasherPy.h>
 #include <App/StringIDPy.h>
 #include <Base/BoundBoxPy.h>
+#include <Base/BytesView.h>
 #include <Base/MatrixPy.h>
 #include <Base/PlacementPy.h>
 #include "Base/PyWrapParseTupleAndKeywords.h"
