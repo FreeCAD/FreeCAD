@@ -340,17 +340,13 @@ StringIDRef StringHasher::getID(Base::BytesView data, Options options)
 StringIDRef StringHasher::getID(const Data::MappedName& name, const std::vector<StringIDRef>& sids)
 {
     StringID tempID;
-    tempID._postfix = Base::ByteBuffer::borrow(
-        Base::asBytes(name.postfixBytes().constData(), name.postfixBytes().size())
-    );
+    tempID._postfix = Base::ByteBuffer::borrow(name.postfixBytes());
 
     Data::IndexedName indexed;
     if (!tempID._postfix.empty()) {
         // Only check for IndexedName if there is postfix, because of the way
         // we restore the StringID. See StringHasher::saveStream/restoreStreamNew()
-        indexed = Data::IndexedName(
-            Base::asBytes(name.dataBytes().constData(), name.dataBytes().size())
-        );
+        indexed = Data::IndexedName(name.dataBytes());
     }
     if (indexed) {
         // If this is an IndexedName, then _data only stores the base part of the name, without the
@@ -361,9 +357,7 @@ StringIDRef StringHasher::getID(const Data::MappedName& name, const std::vector<
     }
     else {
         // Store the entire name in _data, but temporarily reuse the existing memory
-        tempID._data = Base::ByteBuffer::borrow(
-            Base::asBytes(name.dataBytes().constData(), name.dataBytes().size())
-        );
+        tempID._data = Base::ByteBuffer::borrow(name.dataBytes());
     }
 
     // Check to see if there is already an entry in the hash table for this StringID
@@ -376,13 +370,13 @@ StringIDRef StringHasher::getID(const Data::MappedName& name, const std::vector<
         return res;
     }
 
-    // Make a copy of the memory (tempID borrows from name,
-    // which may not outlive the new StringID)
+    // tempID borrows from name, which may not outlive the new StringID.
+    // Share the name's owned storage, and copy only borrowed (raw) memory.
     if (!indexed) {
-        tempID._data = Base::ByteBuffer::copy(
-            Base::asBytes(name.dataBytes().constData(), name.dataBytes().size())
-        );
+        tempID._data = name.dataBuffer();
+        tempID._data.makeOwning();
     }
+    tempID._postfix = name.postfixBuffer();
     tempID._postfix.makeOwning();
 
     // If the postfix is not already encoded, use getID to encode it:
