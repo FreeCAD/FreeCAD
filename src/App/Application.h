@@ -1004,11 +1004,11 @@ private:
     static Application *_pcSingleton;
     // checks if the environment is alright
     //static void CheckEnv(void);
-    // Print the help message
+    /// Print the help message
     static void PrintInitHelp();
-    // load the user and system parameter set
+    /// load the user and system parameter set
     static void LoadParameters();
-    // puts the given env variable in the config
+    /// puts the given env variable in the config
     static void SaveEnv(const char *);
     // startup configuration container
     static std::map<std::string,std::string> mConfig;
