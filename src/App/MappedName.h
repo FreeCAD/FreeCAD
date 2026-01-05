@@ -96,7 +96,11 @@ public:
     explicit MappedName(const App::StringIDRef& sid)
         : raw(false)
     {
-        sid.toBytes(this->data);
+        const Base::ByteBuffer bytes = sid.toBytes();
+        this->data = QByteArray(
+            reinterpret_cast<const char*>(bytes.data()),
+            static_cast<qsizetype>(bytes.size())
+        );
     }
 
     MappedName()
