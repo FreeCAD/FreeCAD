@@ -239,11 +239,10 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
 #endif
 
     if (mConfig.contains("SafeMode")) {
-        if (startSafeMode(mConfig)) {
-            // If we're in safe mode, don't try to set any directories here, they've been overridden
-            // by temp directories in the SafeMode setup.
-            return;
-        }
+        // If we're in safe mode, don't try to set any directories here, they've been overridden
+        // by temp directories in the SafeMode setup.
+        startSafeMode(mConfig);
+        return;
     }
 
     // User home path
@@ -315,20 +314,21 @@ void ApplicationDirectories::configurePaths(std::map<std::string,std::string>& m
     mConfig["UserMacroPath"] = Base::FileInfo::directoryToString(macro);
 }
 
-bool ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mConfig)
+void ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mConfig)
 {
     SafeMode::StartSafeMode();
-    if (SafeMode::SafeModeEnabled()) {
-        _userAppData = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserAppData"]));
-        _userConfig = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserConfigPath"]));
-        _userCache = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserCachePath"]));
-        _temp = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["AppTempPath"]));
-        _userMacro = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserMacroPath"]));
-        _userHome = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserHomePath"]));
-        _usingCustomDirectories = true;
-        return true;
+    if (!SafeMode::SafeModeEnabled()) {
+        THROWM(Base::FileSystemError,
+               "Could not create Safe Mode directories in "
+                   + Base::FileInfo::pathToString(Base::standardPaths().temp));
     }
-    return false;
+    _userAppData = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserAppData"]));
+    _userConfig = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserConfigPath"]));
+    _userCache = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserCachePath"]));
+    _temp = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["AppTempPath"]));
+    _userMacro = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserMacroPath"]));
+    _userHome = normalizeDirectory(Base::FileInfo::stringToPath(mConfig["UserHomePath"]));
+    _usingCustomDirectories = true;
 }
 
 std::filesystem::path ApplicationDirectories::sanitizePath(const std::string& pathAsString)

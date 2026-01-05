@@ -198,9 +198,9 @@ namespace App {
 
     protected:
 
-        /// Override all application directories with temp directories. Returns true on success and
-        /// false if the temp directory creation failed.
-        bool startSafeMode(std::map<std::string,std::string>& mConfig);
+        /// Override all application directories with temp directories. Throws an exception if they
+        /// can't be created, so that the user's configuration is not used by accident.
+        void startSafeMode(std::map<std::string,std::string>& mConfig);
 
         enum class MissingDirectoryBehavior : uint8_t {
             create,

@@ -1052,6 +1052,28 @@ TEST_F(ApplicationDirectoriesTest, appendVersionIgnoresInaccessibleDirectory)
     EXPECT_EQ(sub.back(), version);
 }
 
+#ifndef Q_OS_WIN
+TEST_F(ApplicationDirectoriesTest, safeModeDoesNotFallBackToUserDirectories)
+{
+    touchFile(tempDir() / "blocked");
+    const std::optional<QByteArray> savedTmpDir = qEnvironmentVariableIsSet("TMPDIR")
+        ? std::optional(qgetenv("TMPDIR"))
+        : std::nullopt;
+    qputenv("TMPDIR", QByteArray::fromStdString((tempDir() / "blocked").string()));
+    auto config = generateConfig({{"SafeMode", "1"}});
+
+    EXPECT_THROW(App::ApplicationDirectories {config}, Base::FileSystemError);
+    EXPECT_FALSE(config.contains("UserConfigPath"));
+
+    if (savedTmpDir) {
+        qputenv("TMPDIR", *savedTmpDir);
+    }
+    else {
+        qunsetenv("TMPDIR");
+    }
+}
+#endif
+
 TEST_F(ApplicationDirectoriesTest, setTempPathIsUsedForTemporaryFiles)
 {
     auto appDirs = makeAppDirsForVersion(5, 4);
