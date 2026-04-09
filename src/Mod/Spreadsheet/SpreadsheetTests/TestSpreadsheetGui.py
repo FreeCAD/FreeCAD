@@ -75,10 +75,10 @@ class SpreadsheetGuiCases(unittest.TestCase):
         FreeCADGui.updateGui()
 
         view = self.getTableView()
-        view.select("A1", QtCore.QItemSelectionModel.ClearAndSelect.value)
+        view.select("A1", QtCore.QItemSelectionModel.ClearAndSelect)
         view.setCurrentIndex("A1")
         FreeCAD.Gui.runCommand("Std_Copy", 0)
-        view.select("E5", QtCore.QItemSelectionModel.ClearAndSelect.value)
+        view.select("E5", QtCore.QItemSelectionModel.ClearAndSelect)
         view.setCurrentIndex("E5")
         FreeCAD.Gui.runCommand("Std_Paste", 0)
         self.doc.recompute()
