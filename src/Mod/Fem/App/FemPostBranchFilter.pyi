@@ -8,7 +8,6 @@ from Fem.FemPostFilter import FemPostFilter
 from Fem.FemPostObject import FemPostObject
 
 @export(
-    Include="Mod/Fem/App/FemPostBranchFilter.h",
     Namespace="Fem",
     FatherNamespace="Fem",
 )

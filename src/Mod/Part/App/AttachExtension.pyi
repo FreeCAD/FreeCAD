@@ -6,7 +6,6 @@ from typing import Any, Final
 
 @export(
     Twin="AttachExtension",
-    Include="Mod/Part/App/AttachExtension.h",
 )
 class AttachExtension(DocumentObjectExtension):
     """

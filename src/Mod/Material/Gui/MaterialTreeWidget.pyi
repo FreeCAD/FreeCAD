@@ -10,7 +10,6 @@ from Material.App.MaterialFilter import MaterialFilter
 
 @export(
     Twin="MaterialTreeWidget",
-    Include="Mod/Material/Gui/MaterialTreeWidget.h",
     Namespace="MatGui",
     Constructor=True,
     Delete=False,

@@ -10,9 +10,7 @@ from Part.App.Geometry import Geometry
 from Sketcher.App.Constraint import Constraint
 from typing import Final, List, Tuple, Union, overload
 
-@export(
-    Include="Mod/Sketcher/App/SketchObject.h",
-)
+@export()
 class SketchObject(Part2DObject):
     """
     Represents a sketch object

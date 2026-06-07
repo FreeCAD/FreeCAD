@@ -5,7 +5,6 @@ from DrawView import DrawView
 
 
 @export(
-    Include="Mod/TechDraw/App/DrawLeaderLine.h",
     Namespace="TechDraw",
 )
 class DrawLeaderLine(DrawView):

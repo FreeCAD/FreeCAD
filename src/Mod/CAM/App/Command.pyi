@@ -7,7 +7,6 @@ from Base.Placement import Placement
 from Base.Vector import Vector
 
 @export(
-    Include="Mod/CAM/App/Command.h",
     Namespace="Path",
     Delete=True,
     Constructor=True,

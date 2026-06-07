@@ -9,7 +9,6 @@ from Sketcher.App.Constraint import Constraint
 from typing import Final, List, Tuple, Union
 
 @export(
-    Include="Mod/Sketcher/App/Sketch.h",
     Constructor=True,
 )
 class Sketch(Persistence):

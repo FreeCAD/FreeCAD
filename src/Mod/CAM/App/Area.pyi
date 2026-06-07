@@ -8,7 +8,6 @@ from Base.Metadata import export
 from Part.App.TopoShape import TopoShape
 
 @export(
-    Include="Mod/CAM/App/Area.h",
     Namespace="Path",
     Constructor=True,
     Delete=True,

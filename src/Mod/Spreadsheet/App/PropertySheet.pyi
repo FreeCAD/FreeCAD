@@ -7,7 +7,6 @@ from Base.Metadata import constmethod, export, sequence_protocol
 from Base.Persistence import Persistence
 
 @export(
-    Include="Mod/Spreadsheet/App/PropertySheet.h",
     Namespace="Spreadsheet",
     Constructor=True,
 )

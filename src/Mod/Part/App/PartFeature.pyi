@@ -7,7 +7,6 @@ from typing import List, Tuple, Union
 
 @export(
     Twin="Feature",
-    Include="Mod/Part/App/PartFeature.h",
 )
 class PartFeature(GeoFeature):
     """

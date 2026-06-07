@@ -9,7 +9,6 @@ from Base.Placement import Placement
 from typing import Final, List, Union
 
 @export(
-    Include="Mod/Part/App/Geometry.h",
     Constructor=True,
     Delete=True,
 )

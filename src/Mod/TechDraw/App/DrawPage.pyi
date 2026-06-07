@@ -8,7 +8,6 @@ from TechDraw.DrawView import DrawView
 
 
 @export(
-    Include="Mod/TechDraw/App/DrawPage.h",
     Namespace="TechDraw",
 )
 class DrawPage(DocumentObject):

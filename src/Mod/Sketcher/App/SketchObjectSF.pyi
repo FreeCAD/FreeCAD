@@ -4,9 +4,7 @@
 from Base.Metadata import export
 from Part.App.Part2DObject import Part2DObject
 
-@export(
-    Include="Mod/Sketcher/App/SketchObjectSF.h",
-)
+@export()
 class SketchObjectSF(Part2DObject):
     """
     With this objects you can handle sketches

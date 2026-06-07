@@ -13,7 +13,6 @@ _VectorInput: TypeAlias = Vector | tuple[float, float, float]
 
 @export(
     Twin="MeshObject",
-    Include="Mod/Mesh/App/Mesh.h",
     Namespace="Mesh",
     FatherNamespace="Data",
     Constructor=True,

@@ -8,7 +8,6 @@ from Base.Placement import Placement
 from Waypoint import Waypoint
 
 @export(
-    Include="Mod/Robot/App/Trajectory.h",
     Namespace="Robot",
     Constructor=True,
     Delete=True,

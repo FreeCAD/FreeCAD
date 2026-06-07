@@ -8,7 +8,6 @@ from Base.Metadata import constmethod, export
 from Base.Vector import Vector
 
 @export(
-    Include="Mod/Surface/App/Blending/BlendPoint.h",
     Namespace="Surface",
     Constructor=True,
     Delete=True,

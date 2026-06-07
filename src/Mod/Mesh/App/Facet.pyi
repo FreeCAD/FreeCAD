@@ -8,7 +8,6 @@ from Base.Vector import Vector
 from Edge import Edge
 
 @export(
-    Include="Mod/Mesh/App/Facet.h",
     Namespace="Mesh",
     Constructor=True,
     Delete=True,

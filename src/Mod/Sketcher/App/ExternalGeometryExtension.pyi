@@ -6,7 +6,6 @@ from Part.App.GeometryExtension import GeometryExtension
 
 @export(
     PythonName="Sketcher.ExternalGeometryExtension",
-    Include="Mod/Sketcher/App/ExternalGeometryExtension.h",
     Constructor=True,
 )
 class ExternalGeometryExtension(GeometryExtension):

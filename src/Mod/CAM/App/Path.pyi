@@ -11,7 +11,6 @@ from .Area import Area
 from .Command import Command
 
 @export(
-    Include="Mod/CAM/App/Path.h",
     Twin="Toolpath",
     Namespace="Path",
     Delete=True,
