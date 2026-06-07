@@ -8,7 +8,6 @@ from Part.TopoShapeShell import TopoShapeShell
 
 @export(
     PythonName="Part.ShapeFix.Shell",
-    Twin="ShapeFix_Shell",
     Include="ShapeFix_Shell.hxx",
     Constructor=True,
 )

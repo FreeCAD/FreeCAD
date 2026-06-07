@@ -6,9 +6,7 @@ from Base.BaseClass import BaseClass
 from Base.Quantity import Quantity
 from typing import Final, List
 
-
 @export(
-    Twin="Array3D",
     Namespace="Materials",
     Include="Mod/Material/App/MaterialValue.h",
     Delete=True,

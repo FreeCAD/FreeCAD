@@ -5,7 +5,6 @@ from Base.PyObjectBase import PyObjectBase
 from typing import Any
 
 @export(
-    Twin="Geometry2d",
     PythonName="Part.Geom2d.Geometry2d",
     Include="Mod/Part/App/Geometry2d.h",
     Constructor=True,

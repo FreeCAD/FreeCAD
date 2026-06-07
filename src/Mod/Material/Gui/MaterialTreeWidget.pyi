@@ -7,9 +7,7 @@ from Metadata import (
 from Base.BaseClass import BaseClass
 from Material.App.MaterialFilter import MaterialFilter
 
-
 @export(
-    Twin="MaterialTreeWidget",
     Namespace="MatGui",
     Constructor=True,
 )

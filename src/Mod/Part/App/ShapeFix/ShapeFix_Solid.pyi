@@ -9,7 +9,6 @@ from Part.TopoShapeSolid import TopoShapeSolid
 
 @export(
     PythonName="Part.ShapeFix.Solid",
-    Twin="ShapeFix_Solid",
     Include="ShapeFix_Solid.hxx",
     Constructor=True,
 )
