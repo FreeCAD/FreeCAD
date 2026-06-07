@@ -9,7 +9,6 @@ from Fem.FemPostObject import FemPostObject
 
 @export(
     Namespace="Fem",
-    FatherNamespace="Fem",
 )
 class FemPostBranchFilter(FemPostFilter):
     """
