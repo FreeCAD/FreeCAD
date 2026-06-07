@@ -6,7 +6,6 @@ from typing import Any, Final
 
 @export(
     Twin="GeomTrimmedSurface",
-    TwinPointer="GeomTrimmedSurface",
     PythonName="Part.RectangularTrimmedSurface",
     Include="Mod/Part/App/Geometry.h",
     Constructor=True,

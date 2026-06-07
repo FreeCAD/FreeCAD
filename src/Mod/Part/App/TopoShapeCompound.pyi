@@ -6,7 +6,6 @@ from typing import Sequence, overload
 
 @export(
     Twin="TopoShape",
-    TwinPointer="TopoShape",
     Include="Mod/Part/App/TopoShape.h",
     Constructor=True,
 )

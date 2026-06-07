@@ -9,7 +9,6 @@ from typing import Optional, overload
 @export(
     PythonName="Part.HLRToShapePy",
     Twin="HLRBRep_HLRToShape",
-    TwinPointer="HLRBRep_HLRToShape",
     Include="HLRBRep_HLRToShape.hxx",
     Constructor=True,
     Delete=True,

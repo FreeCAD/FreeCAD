@@ -8,7 +8,6 @@ from typing import Final, Dict, Tuple, overload
 
 @export(
     Twin="TopoShape",
-    TwinPointer="TopoShape",
     Include="Mod/Part/App/TopoShape.h",
     Constructor=True,
 )

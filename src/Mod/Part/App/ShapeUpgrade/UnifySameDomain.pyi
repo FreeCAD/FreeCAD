@@ -8,7 +8,6 @@ from Part.TopoShape import TopoShape
     PythonName="Part.ShapeUpgrade.UnifySameDomain",
     Include="ShapeUpgrade_UnifySameDomain.hxx",
     Twin="ShapeUpgrade_UnifySameDomain",
-    TwinPointer="ShapeUpgrade_UnifySameDomain",
     Constructor=True,
     Delete=True,
 )

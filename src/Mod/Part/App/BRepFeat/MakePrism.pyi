@@ -12,7 +12,6 @@ from typing import List, overload
 @export(
     PythonName="Part.BRepFeat.MakePrism",
     Twin="BRepFeat_MakePrism",
-    TwinPointer="BRepFeat_MakePrism",
     Include="BRepFeat_MakePrism.hxx",
     Constructor=True,
     Delete=True,

@@ -6,7 +6,6 @@ from typing import Any, List
 
 @export(
     Twin="PythonBaseWorkbench",
-    TwinPointer="PythonBaseWorkbench",
     Include="Gui/Workbench.h",
 )
 class PythonWorkbench(Workbench):

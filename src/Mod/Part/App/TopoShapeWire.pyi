@@ -7,7 +7,6 @@ from typing import Dict, List, Final, overload, Optional, Sequence
 @export(
     PythonName="Part.Wire",
     Twin="TopoShape",
-    TwinPointer="TopoShape",
     Include="Mod/Part/App/TopoShape.h",
     Constructor=True,
 )

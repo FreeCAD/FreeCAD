@@ -9,7 +9,6 @@ from Gui.ViewProviderDocumentObject import ViewProviderDocumentObject
 
 @export(
     Twin="ViewProviderSheet",
-    TwinPointer="ViewProviderSheet",
     Include="Mod/Spreadsheet/Gui/ViewProviderSpreadsheet.h",
     Namespace="SpreadsheetGui",
 )

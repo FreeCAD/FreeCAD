@@ -5,7 +5,6 @@ from PartFeature import PartFeature
 
 @export(
     Twin="BodyBase",
-    TwinPointer="BodyBase",
     Include="Mod/Part/App/BodyBase.h",
     Namespace="Part",
     FatherNamespace="Part",
