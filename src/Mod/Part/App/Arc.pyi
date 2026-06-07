@@ -10,7 +10,6 @@ from Parabola import Parabola
 from typing import overload
 
 @export(
-    Father="TrimmedCurvePy",
     PythonName="Part.Arc",
     Twin="GeomTrimmedCurve",
     Include="Mod/Part/App/Geometry.h",
