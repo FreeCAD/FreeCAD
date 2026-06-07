@@ -12,7 +12,6 @@ from typing import Final, List, Tuple, Union, overload
 
 @export(
     Include="Mod/Sketcher/App/SketchObject.h",
-    FatherInclude="Mod/Part/App/Part2DObjectPy.h",
 )
 class SketchObject(Part2DObject):
     """

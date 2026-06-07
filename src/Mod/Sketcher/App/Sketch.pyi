@@ -10,7 +10,6 @@ from typing import Final, List, Tuple, Union
 
 @export(
     Include="Mod/Sketcher/App/Sketch.h",
-    FatherInclude="Base/PersistencePy.h",
     Constructor=True,
 )
 class Sketch(Persistence):

@@ -8,7 +8,6 @@ from typing import Any, Final, List
     Twin="Geom2dBezierCurve",
     TwinPointer="Geom2dBezierCurve",
     PythonName="Part.Geom2d.BezierCurve2d",
-    FatherInclude="Mod/Part/App/Geom2d/Curve2dPy.h",
     Include="Mod/Part/App/Geometry2d.h",
     Constructor=True,
 )

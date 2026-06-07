@@ -11,7 +11,6 @@ from Part.TopoShapeShell import TopoShapeShell
     Twin="ShapeFix_Shell",
     TwinPointer="ShapeFix_Shell",
     Include="ShapeFix_Shell.hxx",
-    FatherInclude="Mod/Part/App/ShapeFix/ShapeFix_RootPy.h",
     Constructor=True,
 )
 class ShapeFix_Shell(ShapeFix_Root):

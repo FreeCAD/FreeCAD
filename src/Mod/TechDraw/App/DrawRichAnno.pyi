@@ -7,7 +7,6 @@ from TechDraw.DrawView import DrawView
 @export(
     Include="Mod/TechDraw/App/DrawRichAnno.h",
     Namespace="TechDraw",
-    FatherInclude="Mod/TechDraw/App/DrawViewPy.h",
 )
 class DrawRichAnno(DrawView):
     """

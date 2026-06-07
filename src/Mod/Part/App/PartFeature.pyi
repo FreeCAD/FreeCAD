@@ -9,7 +9,6 @@ from typing import List, Tuple, Union
     Twin="Feature",
     TwinPointer="Feature",
     Include="Mod/Part/App/PartFeature.h",
-    FatherInclude="App/GeoFeaturePy.h",
 )
 class PartFeature(GeoFeature):
     """

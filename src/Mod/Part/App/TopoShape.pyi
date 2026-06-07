@@ -12,7 +12,6 @@ from typing import Final, List, Tuple, Union, overload
 @export(
     PythonName="Part.Shape",
     Include="Mod/Part/App/TopoShape.h",
-    FatherInclude="App/ComplexGeoDataPy.h",
     FatherNamespace="Data",
     Constructor=True,
     Hash=True,

@@ -16,7 +16,6 @@ _VectorInput: TypeAlias = Vector | tuple[float, float, float]
     TwinPointer="MeshObject",
     Include="Mod/Mesh/App/Mesh.h",
     Namespace="Mesh",
-    FatherInclude="App/ComplexGeoDataPy.h",
     FatherNamespace="Data",
     Constructor=True,
 )

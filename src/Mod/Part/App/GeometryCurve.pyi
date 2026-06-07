@@ -14,7 +14,6 @@ from typing import Final, overload, List, Union, Optional
     Twin="GeomCurve",
     TwinPointer="GeomCurve",
     PythonName="Part.Curve",
-    FatherInclude="Mod/Part/App/GeometryPy.h",
     Include="Mod/Part/App/Geometry.h",
     Constructor=True,
 )
