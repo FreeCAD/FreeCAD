@@ -7,7 +7,6 @@ from typing import Any, Final, List
 @export(
     Twin="Geom2dBezierCurve",
     PythonName="Part.Geom2d.BezierCurve2d",
-    Include="Mod/Part/App/Geometry2d.h",
     Constructor=True,
 )
 class BezierCurve2d(Curve2d):

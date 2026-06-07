@@ -7,7 +7,6 @@ from typing import Final
 @export(
     PythonName="Part.ArcOfCircle",
     Twin="GeomArcOfCircle",
-    Include="Mod/Part/App/Geometry.h",
     Constructor=True,
 )
 class ArcOfCircle(ArcOfConic):
