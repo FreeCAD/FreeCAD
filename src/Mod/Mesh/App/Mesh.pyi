@@ -14,7 +14,6 @@ _VectorInput: TypeAlias = Vector | tuple[float, float, float]
 @export(
     Twin="MeshObject",
     Namespace="Mesh",
-    FatherNamespace="Data",
     Constructor=True,
 )
 @class_declarations("""

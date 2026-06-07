@@ -11,7 +11,6 @@ from typing import Final, List, Tuple, Union, overload
 
 @export(
     PythonName="Part.Shape",
-    FatherNamespace="Data",
     Constructor=True,
     Hash=True,
 )
