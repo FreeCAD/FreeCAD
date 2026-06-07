@@ -13,7 +13,6 @@ from Part.App.TopoShapeSolid import TopoShapeSolid
 from Part.App.TopoShapeVertex import TopoShapeVertex
 
 @export(
-    Namespace="Fem",
     Constructor=True,
 )
 class FemMesh(ComplexGeoData):

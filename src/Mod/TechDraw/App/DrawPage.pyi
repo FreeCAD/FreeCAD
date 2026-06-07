@@ -7,9 +7,7 @@ from App.DocumentObject import DocumentObject
 from TechDraw.DrawView import DrawView
 
 
-@export(
-    Namespace="TechDraw",
-)
+@export()
 class DrawPage(DocumentObject):
     """
     Feature for creating and manipulating Technical Drawing Pages

@@ -7,7 +7,6 @@ from Base.Metadata import constmethod, export
 
 
 @export(
-    Namespace="TechDraw",
     Constructor=True,
     Delete=True,
 )

@@ -3,10 +3,7 @@
 from Base.Metadata import export
 from TechDraw.DrawTile import DrawTile
 
-
-@export(
-    Namespace="TechDraw",
-)
+@export()
 class DrawTileWeld(DrawTile):
     """
     Feature for adding welding tiles to leader lines

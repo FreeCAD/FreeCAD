@@ -5,10 +5,7 @@ from typing import Any
 from Base.Metadata import export
 from TechDraw.DrawViewPart import DrawViewPart
 
-
-@export(
-    Namespace="TechDraw",
-)
+@export()
 class DrawProjGroupItem(DrawViewPart):
     """
     Feature for creating and manipulating component Views Technical Drawing Projection Groups

@@ -3,10 +3,7 @@
 from Base.Metadata import export
 from App.DocumentObject import DocumentObject
 
-
-@export(
-    Namespace="TechDraw",
-)
+@export()
 class DrawHatch(DocumentObject):
     """
     Feature for creating and manipulating Technical Drawing Hatch areas

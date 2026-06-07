@@ -11,9 +11,7 @@ from TechDraw.CosmeticEdge import CosmeticEdge
 from TechDraw.CosmeticVertex import CosmeticVertex
 from TechDraw.rawView import DrawView
 
-@export(
-    Namespace="TechDraw",
-)
+@export()
 class DrawViewPart(DrawView):
     """
     Feature for creating and manipulating Technical Drawing Part Views

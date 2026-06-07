@@ -7,9 +7,7 @@ from Base.Metadata import export
 from Fem.FemPostFilter import FemPostFilter
 from Fem.FemPostObject import FemPostObject
 
-@export(
-    Namespace="Fem",
-)
+@export()
 class FemPostBranchFilter(FemPostFilter):
     """
     The FemPostBranch class.

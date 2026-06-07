@@ -8,7 +8,6 @@ from Base.Vector import Vector
 from Edge import Edge
 
 @export(
-    Namespace="Mesh",
     Constructor=True,
     Delete=True,
 )

@@ -8,7 +8,6 @@ from Base.Placement import Placement
 from Waypoint import Waypoint
 
 @export(
-    Namespace="Robot",
     Constructor=True,
     Delete=True,
 )

@@ -8,7 +8,6 @@ from Base.Metadata import constmethod, export
 from Base.Vector import Vector
 
 @export(
-    Namespace="Surface",
     Constructor=True,
     Delete=True,
 )

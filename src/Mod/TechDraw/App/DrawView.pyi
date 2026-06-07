@@ -7,9 +7,7 @@ from Base.Metadata import export, constmethod
 from App.DocumentObject import DocumentObject
 
 
-@export(
-    Namespace="TechDraw",
-)
+@export()
 class DrawView(DocumentObject):
     """
     Feature for creating and manipulating Technical Drawing Views
