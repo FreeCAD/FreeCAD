@@ -9,7 +9,6 @@ from Part.App.TopoShape import TopoShape
 
 @export(
     Namespace="Path",
-    Constructor=True,
     Delete=True,
 )
 class Area(BaseClass):
@@ -25,6 +24,7 @@ class Area(BaseClass):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     def add(self, shape: TopoShape, Operation: int = 0) -> Area:
         """"""
 

@@ -8,7 +8,6 @@ from typing import Final, overload
 
 @export(
     Twin="TopoShape",
-    Constructor=True,
     RichCompare=True,
     Hash=True,
 )

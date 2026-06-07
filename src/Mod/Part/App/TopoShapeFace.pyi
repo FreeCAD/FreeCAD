@@ -8,7 +8,6 @@ from typing import Final, Tuple, Dict, Optional, List, Sequence, overload
 @export(
     PythonName="Part.Face",
     Twin="TopoShape",
-    Constructor=True,
 )
 @deprecated_attributes(
     Wire={

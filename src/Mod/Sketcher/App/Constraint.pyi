@@ -7,7 +7,6 @@ from Base.Persistence import Persistence
 from typing import Final, overload
 
 @export(
-    Constructor=True,
     Delete=True,
 )
 class Constraint(Persistence):

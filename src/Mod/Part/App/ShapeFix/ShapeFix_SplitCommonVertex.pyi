@@ -7,7 +7,6 @@ from Part.TopoShape import TopoShape
 @export(
     PythonName="Part.ShapeFix.SplitCommonVertex",
     Include="ShapeFix_SplitCommonVertex.hxx",
-    Constructor=True,
 )
 class ShapeFix_SplitCommonVertex(ShapeFix_Root):
     """
@@ -17,6 +16,7 @@ class ShapeFix_SplitCommonVertex(ShapeFix_Root):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def init(self, shape: TopoShape, /) -> None:
         """
         Initializes by shape

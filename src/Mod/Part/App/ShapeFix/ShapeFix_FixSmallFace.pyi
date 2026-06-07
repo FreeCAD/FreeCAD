@@ -8,7 +8,6 @@ from Part.TopoShapeFace import TopoShapeFace
 @export(
     PythonName="Part.ShapeFix.FixSmallFace",
     Include="ShapeFix_FixSmallFace.hxx",
-    Constructor=True,
 )
 class ShapeFix_FixSmallFace(ShapeFix_Root):
     """
@@ -18,6 +17,7 @@ class ShapeFix_FixSmallFace(ShapeFix_Root):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def init(self, shape: TopoShape, /) -> None:
         """
         Initializes by shape

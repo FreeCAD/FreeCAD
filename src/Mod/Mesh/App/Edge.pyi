@@ -6,7 +6,6 @@ from Base.Metadata import export
 from Base.PyObjectBase import PyObjectBase
 
 @export(
-    Constructor=True,
     Delete=True,
 )
 class Edge(PyObjectBase):
@@ -19,6 +18,7 @@ class Edge(PyObjectBase):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     def intersectWithEdge(self, edge: Edge, /) -> list[tuple[float, float, float]]:
         """intersectWithEdge(Edge) -> list
         Get a list of intersection points with another edge."""

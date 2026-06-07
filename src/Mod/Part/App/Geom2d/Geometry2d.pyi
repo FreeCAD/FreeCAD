@@ -7,7 +7,6 @@ from typing import Any
 @export(
     PythonName="Part.Geom2d.Geometry2d",
     Include="Mod/Part/App/Geometry2d.h",
-    Constructor=True,
     Delete=True,
 )
 class Geometry2d(PyObjectBase):
@@ -21,6 +20,7 @@ class Geometry2d(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def mirror(self, point: Any, axis: Any = ..., /) -> None:
         """
         Performs the symmetrical transformation of this geometric object.

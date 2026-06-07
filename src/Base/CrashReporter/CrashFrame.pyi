@@ -9,7 +9,6 @@ from typing import Final
     Twin="ParsedFrame",
     TwinPointer="ParsedFrame",
     Include="Base/CrashReporter/Reader.h",
-    Constructor=False,
     Delete=True,
 )
 @forward_declarations("""

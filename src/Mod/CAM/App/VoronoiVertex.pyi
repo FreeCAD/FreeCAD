@@ -9,7 +9,6 @@ from Base.Metadata import constmethod, export
 
 @export(
     Namespace="Path",
-    Constructor=True,
     RichCompare=True,
     Delete=True,
 )
@@ -21,6 +20,7 @@ class VoronoiVertex(BaseClass):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     @constmethod
     def toPoint(self, z: float = 0.0, /) -> Vector | None:
         """Returns a Vector - or None if not possible"""

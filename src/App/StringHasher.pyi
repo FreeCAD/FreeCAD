@@ -8,7 +8,6 @@ from typing import Any, Final, overload, Dict
 
 
 @export(
-    Constructor=True,
     Reference=True,
 )
 class StringHasher(BaseClass):
@@ -18,6 +17,8 @@ class StringHasher(BaseClass):
     Author: Zheng, Lei (realthunder.dev@gmail.com)
     Licence: LGPL
     """
+
+    def __init__(self) -> None: ...
 
     @overload
     def getID(self, txt: str, base64: bool = False, /) -> StringID | None:

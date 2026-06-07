@@ -8,7 +8,6 @@ from typing import overload
 @export(
     PythonName="Part.ArcOfConic",
     Twin="GeomArcOfConic",
-    Constructor=True,
 )
 @deprecated_attributes(
     Center={

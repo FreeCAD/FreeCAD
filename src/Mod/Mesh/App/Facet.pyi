@@ -8,7 +8,6 @@ from Base.Vector import Vector
 from Edge import Edge
 
 @export(
-    Constructor=True,
     Delete=True,
 )
 class Facet(PyObjectBase):
@@ -24,6 +23,7 @@ class Facet(PyObjectBase):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     def unbound(self) -> None:
         """method unbound()
         Cut the connection to a MeshObject. The facet becomes

@@ -12,7 +12,6 @@ from typing import Tuple, overload
     PythonName="Part.ChFi2d.AnaFilletAlgo",
     Twin="ChFi2d_AnaFilletAlgo",
     Include="ChFi2d_AnaFilletAlgo.hxx",
-    Constructor=True,
     Delete=True,
 )
 class AnaFilletAlgo(PyObjectBase):
@@ -21,6 +20,7 @@ class AnaFilletAlgo(PyObjectBase):
     It is implemented for segments and arcs of circle only.
     """
 
+    def __init__(self) -> None: ...
     @overload
     def init(self, wire: TopoShapeWire, plane: Plane, /) -> None: ...
     @overload

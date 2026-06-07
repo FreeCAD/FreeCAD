@@ -6,7 +6,6 @@ from Base.PyObjectBase import PyObjectBase
 
 
 @export(
-    Constructor=False,
     Delete=True,
 )
 class DocumentSettings(PyObjectBase):

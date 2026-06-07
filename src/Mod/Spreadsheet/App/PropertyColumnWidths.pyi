@@ -4,9 +4,7 @@
 from Base.Metadata import export
 from Base.Persistence import Persistence
 
-@export(
-    Constructor=True,
-)
+@export()
 class PropertyColumnWidths(Persistence):
     """
     Internal spreadsheet object
@@ -14,3 +12,5 @@ class PropertyColumnWidths(Persistence):
     Author: Eivind Kvedalen (eivind@kvedalen.name)
     License: LGPL-2.1-or-later
     """
+
+    def __init__(self) -> None: ...

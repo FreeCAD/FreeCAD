@@ -13,7 +13,6 @@ from typing import List, overload
     PythonName="Part.BRepFeat.MakePrism",
     Twin="BRepFeat_MakePrism",
     Include="BRepFeat_MakePrism.hxx",
-    Constructor=True,
     Delete=True,
 )
 class MakePrism(PyObjectBase):
@@ -24,6 +23,7 @@ class MakePrism(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def init(
         self,
         Sbase: TopoShape,

@@ -8,7 +8,6 @@ from Base.PyObjectBase import PyObjectBase
 @export(
     PythonName="Part.ChFi2d.ChamferAPI",
     Include="ChFi2d_ChamferAPI.hxx",
-    Constructor=True,
     Delete=True,
 )
 class ChFi2d_ChamferAPI(PyObjectBase):

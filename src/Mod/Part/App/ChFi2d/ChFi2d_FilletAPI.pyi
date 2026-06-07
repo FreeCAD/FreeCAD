@@ -12,7 +12,6 @@ from Part.PointPy import Point
 @export(
     PythonName="Part.ChFi2d.FilletAPI",
     Include="ChFi2d_FilletAPI.hxx",
-    Constructor=True,
     Delete=True,
 )
 class ChFi2d_FilletAPI(PyObjectBase):
@@ -23,6 +22,7 @@ class ChFi2d_FilletAPI(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     @overload
     def init(self, wire: TopoShapeWire, plane: Plane, /) -> None: ...
     @overload

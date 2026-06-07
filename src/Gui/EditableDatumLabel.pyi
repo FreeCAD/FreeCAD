@@ -8,7 +8,6 @@ from Base.PyObjectBase import PyObjectBase
 from Base.Vector import Vector
 
 @export(
-    Constructor=True,
     Delete=True,
     Initialization=True,
 )

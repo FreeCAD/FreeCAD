@@ -11,7 +11,6 @@ from typing import Final, Tuple, Any
 @export(
     Twin="GeomBezierSurface",
     PythonName="Part.BezierSurface",
-    Constructor=True,
 )
 class BezierSurface(GeometrySurface):
     """
@@ -19,6 +18,8 @@ class BezierSurface(GeometrySurface):
     -- A non-rational Bezier surface is defined by a table of poles (also known as control points).
     -- A rational Bezier surface is defined by a table of poles with varying associated weights.
     """
+
+    def __init__(self) -> None: ...
 
     UDegree: Final[int]
     """

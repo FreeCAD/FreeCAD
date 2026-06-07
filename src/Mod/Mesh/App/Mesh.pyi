@@ -13,7 +13,6 @@ _VectorInput: TypeAlias = Vector | tuple[float, float, float]
 
 @export(
     Twin="MeshObject",
-    Constructor=True,
 )
 @class_declarations("""
     private:
@@ -40,6 +39,7 @@ class Mesh(ComplexGeoData):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     @overload
     def read(self, Filename: str) -> None: ...
     @overload

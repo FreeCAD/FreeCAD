@@ -11,7 +11,6 @@ from typing import overload
 @export(
     PythonName="Part.ShapeFix.Wire",
     Include="ShapeFix_Wire.hxx",
-    Constructor=True,
 )
 class ShapeFix_Wire(ShapeFix_Root):
     """

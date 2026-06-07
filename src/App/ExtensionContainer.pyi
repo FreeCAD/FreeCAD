@@ -7,7 +7,6 @@ from PropertyContainer import PropertyContainer
 
 @export(
     Initialization=True,
-    Constructor=True,
 )
 class ExtensionContainer(PropertyContainer):
     """
@@ -15,6 +14,8 @@ class ExtensionContainer(PropertyContainer):
     Author: Stefan Troeger (stefantroeger@gmx.net)
     Licence: LGPL
     """
+
+    def __init__(self) -> None: ...
 
     def addExtension(self, identifier: str, proxy: object = None, /) -> None:
         """

@@ -8,7 +8,6 @@ from Part.TopoShape import TopoShape
     PythonName="Part.ShapeUpgrade.UnifySameDomain",
     Include="ShapeUpgrade_UnifySameDomain.hxx",
     Twin="ShapeUpgrade_UnifySameDomain",
-    Constructor=True,
     Delete=True,
 )
 class UnifySameDomain(PyObjectBase):
@@ -19,6 +18,7 @@ class UnifySameDomain(PyObjectBase):
     Licence: LGPL
     """
 
+    def __init__(self) -> None: ...
     def initialize(
         self,
         Shape: TopoShape,

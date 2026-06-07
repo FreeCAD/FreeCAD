@@ -8,7 +8,6 @@ from Base.Placement import Placement
 from Waypoint import Waypoint
 
 @export(
-    Constructor=True,
     Delete=True,
 )
 class Trajectory(Persistence):
@@ -19,6 +18,7 @@ class Trajectory(Persistence):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     def insertWaypoints(self, waypoint: Placement | Waypoint | list[Waypoint], /) -> Trajectory:
         """adds one or a list of waypoint to the end of the trajectory"""
 

@@ -6,9 +6,7 @@ from typing import Any
 from Base.BaseClass import BaseClass
 from Base.Metadata import export
 
-@export(
-    Constructor=True,
-)
+@export()
 class Measurement(BaseClass):
     """
     Make a measurement
@@ -17,6 +15,7 @@ class Measurement(BaseClass):
     License: LGPL-2.1-or-later
     """
 
+    def __init__(self) -> None: ...
     def addReference3D(self, object_name: str, sub_name: str, /) -> None:
         """add a geometric reference to a subelement of a named object in the active document"""
 
