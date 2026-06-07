@@ -12,7 +12,6 @@ from Material.App.MaterialFilter import MaterialFilter
     Twin="MaterialTreeWidget",
     Namespace="MatGui",
     Constructor=True,
-    Delete=False,
 )
 class MaterialTreeWidget(BaseClass):
     """
