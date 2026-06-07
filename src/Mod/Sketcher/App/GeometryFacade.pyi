@@ -10,7 +10,6 @@ from Part.App.GeometryExtension import GeometryExtension
 from typing import Final, List
 
 @export(
-    PythonName="Sketcher.GeometryFacade",
     Constructor=True,
     Delete=True,
 )
