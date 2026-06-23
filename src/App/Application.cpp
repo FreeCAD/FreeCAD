@@ -73,6 +73,7 @@
 #include <Base/PathUtils.h>
 #include <Base/ServiceProvider.h>
 #include <Base/CoordinateSystemPy.h>
+#include <Base/Translation.h>
 #include <Base/Exception.h>
 #include <Base/ExceptionFactory.h>
 #include <Base/FileInfo.h>
@@ -598,7 +599,7 @@ Document* Application::newDocument(const char * proposedName, const char * propo
         label = proposedLabel;
     }
     else {
-        label = isUsingDefaultName ? QObject::tr("Unnamed").toStdString() : proposedName;
+        label = isUsingDefaultName ? Base::Translation::translate("QObject", "Unnamed") : proposedName;
 
         if (!DocMap.empty()) {
             // The assumption here is that there are not many documents and
@@ -1758,7 +1759,7 @@ void Application::addTranslatableExportType(const std::string &description,
         return false;  // Did NOT contain the app name
     };
 
-    auto translatedDescription = QCoreApplication::translate("FileFormat", description.c_str()).toStdString();
+    auto translatedDescription = Base::Translation::translate("FileFormat", description);
     bool containsAppName = replaceFreeCAD(translatedDescription);  // Run *AFTER* translation
     appendTypeString(translatedDescription, extensions);
     translatableExportTypeCache.addCacheEntry({description, extensions, moduleName, translatedDescription});
