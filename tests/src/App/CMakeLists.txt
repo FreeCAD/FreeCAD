@@ -29,6 +29,7 @@ add_executable(App_tests_run
         Property.h
         Property.cpp
         PropertyExpressionEngine.cpp
+        ProgramInformation.cpp
         StringHasher.cpp
         StartupConfiguration.cpp
         VarSet.cpp

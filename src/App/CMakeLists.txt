@@ -2,6 +2,7 @@
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 add_library(FreeCADApp SHARED)
+target_compile_definitions(FreeCADApp PRIVATE FREECAD_BUILD_QT=1)
 
 if(WIN32)
     add_definitions(-DFCApp)
