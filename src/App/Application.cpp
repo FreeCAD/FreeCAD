@@ -46,7 +46,11 @@
 # include <tuple>
 # include <vector>
 
-#include <QCoreApplication>
+#if defined(FREECAD_BUILD_QT) && FREECAD_BUILD_QT
+# include <QCoreApplication>
+# include <QMetaObject>
+#endif
+
 #include <LibraryVersions.h>
 
 #include <App/MaterialPy.h>
@@ -227,6 +231,7 @@ bool documentCanRecomputeOnWorker(const Document& document)
 
 void reportRecomputeException(const Base::Exception& exception)
 {
+#if defined(FREECAD_BUILD_QT) && FREECAD_BUILD_QT
     if (App::MainThreadSignalConfig::hasHooks()) {
         if (auto* app = QCoreApplication::instance()) {
             QMetaObject::invokeMethod(
@@ -237,6 +242,7 @@ void reportRecomputeException(const Base::Exception& exception)
             return;
         }
     }
+#endif
 
     exception.reportException();
 }
@@ -2572,8 +2578,10 @@ StartupResult Application::initConfig(const StartupOptions& options, ProcessArgu
     else
         _pConsoleObserverFile = nullptr;
 
+#if defined(FREECAD_BUILD_QT) && FREECAD_BUILD_QT
     App::installConsoleQtBridge();
     App::installTranslationQtBridge();
+#endif
 
     // Banner ===========================================================
     if (mConfig["RunMode"] != "Cmd" && options.request != StartupRequest::VerboseVersion) {
@@ -2678,11 +2686,13 @@ StartupResult Application::initConfig(const StartupOptions& options, ProcessArgu
 #endif
     mConfig["BOOST_VERSION"] = BOOST_LIB_VERSION;
     mConfig["PYTHON_VERSION"] = PY_VERSION;
+#if defined(FREECAD_BUILD_QT) && FREECAD_BUILD_QT
     mConfig["QT_VERSION"] = QT_VERSION_STR;
     mConfig["COIN3D_VERSION"] = fcCoin3dVersion;
     mConfig["COIN3D_SOURCE"] = fcCoin3dSource;
     mConfig["PIVY_VERSION"] = fcPivyVersion;
     mConfig["PIVY_SOURCE"] = fcPivySource;
+#endif
     mConfig["EIGEN_VERSION"] = fcEigen3Version;
     mConfig["PYSIDE_VERSION"] = fcPysideVersion;
 #ifdef SMESH_VERSION_STR
