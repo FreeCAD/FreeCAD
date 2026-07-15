@@ -21,6 +21,8 @@
 #pragma once
 
 #include <filesystem>
+#include <optional>
+#include <string>
 
 #ifndef FC_GLOBAL_H
 # include <FCGlobal.h>
@@ -28,6 +30,11 @@
 
 namespace Base
 {
+
+/// Read an environment variable and return its value as UTF-8.
+/// On Windows this bypasses the narrow CRT environment and preserves Unicode.
+/// Empty variables are treated like undefined variables and return nullopt.
+BaseExport std::optional<std::string> environmentVariableUtf8(const char* key);
 
 struct BaseExport StandardPaths
 {
@@ -52,6 +59,9 @@ struct BaseExport StandardPaths
 ///   fallbacks, and GetTempPathW.
 /// Only the temporary directory is canonicalized.
 BaseExport StandardPaths standardPaths();
+
+/// Return the separator used to delimit entries in platform path lists.
+BaseExport char pathListSeparator() noexcept;
 
 /// Best-effort absolute path of the current executable given argv[0].
 /// On POSIX, searches PATH when argv0 has no directory separator.

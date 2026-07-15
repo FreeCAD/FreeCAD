@@ -56,6 +56,8 @@
 using namespace App;
 namespace fs = std::filesystem;
 
+FC_LOG_LEVEL_INIT("App", true, true)
+
 namespace
 {
 
@@ -172,7 +174,7 @@ fs::path ApplicationDirectories::findPath(const fs::path& stdHome, const fs::pat
             fs::create_directories(appData);
         } catch (const fs::filesystem_error& e) {
             THROWM(Base::FileSystemError,
-                   "Could not create directories in " + appData.string() + ". "
+                   "Could not create directories in " + Base::FileInfo::pathToString(appData) + ". "
                    "Failed with: " + e.code().message());
         }
     }
@@ -493,6 +495,12 @@ std::tuple<fs::path, fs::path, fs::path> ApplicationDirectories::getCustomPaths(
         userTemp = userHome / "temp";
         std::error_code error;
         fs::create_directory(userTemp, error);
+        if (error) {
+            FC_WARN("Unable to create custom temporary directory '"
+                    << Base::FileInfo::pathToString(userTemp) << "': " << error.message());
+            // Let the normal platform temporary directory fallback handle this case.
+            userTemp.clear();
+        }
     }
 
     return {userHome, userData, userTemp};

@@ -31,6 +31,8 @@
 #include "App/Metadata.h"
 #include "Base/Exception.h"
 #include "Base/FileInfo.h"
+#include "Base/PathUtils.h"
+#include <src/TempDirectory.h>
 #include <xercesc/util/PlatformUtils.hpp>
 
 // NOLINTBEGIN(readability-named-parameter)
@@ -253,6 +255,21 @@ TEST_F(MetadataTest, MetadataRejectsExternalEntity)
 
     EXPECT_THROW(App::Metadata {xml}, Base::XMLBaseException);
     std::filesystem::remove(secret);
+}
+
+TEST_F(MetadataTest, MetadataUnicodePathConstruction)
+{
+    tests::TempDirectory tempDir {"metadata"};
+    const auto filePath = tempDir.path() / Base::pathFromUtf8("package-\xE2\x98\x83.xml");
+
+    {
+        std::ofstream file(filePath);
+        ASSERT_TRUE(file);
+        file << GivenSimpleMetadataXMLString();
+    }
+
+    auto testObject = App::Metadata(filePath);
+    AssertMetadataMatches(testObject);
 }
 
 // NOLINTEND(readability-named-parameter)

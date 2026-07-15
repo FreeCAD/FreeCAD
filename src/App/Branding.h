@@ -26,10 +26,12 @@
 #include <map>
 #include <string>
 
+#include <FCGlobal.h>
+
 namespace App
 {
 
-class Branding
+class AppExport Branding
 {
 public:
     using XmlConfig = std::map<std::string, std::string>;

@@ -27,6 +27,7 @@
 #include <system_error>
 #include <vector>
 
+#include <Base/FileInfo.h>
 #include <Base/PathUtils.h>
 #include <FCConfig.h>
 
@@ -49,23 +50,26 @@ namespace Base
 namespace
 {
 
-std::optional<std::string> getenvString(const char* key)
-{
-    if (!key || !*key) {
-        return std::nullopt;
-    }
-    if (const char* value = std::getenv(key); value && *value) {
-        return std::string(value);
-    }
-    return std::nullopt;
-}
-
 fs::path pathFromEnvOrDefault(const char* envKey, fs::path fallback)
 {
     if (auto value = pathFromEnv(envKey); value) {
         return *value;
     }
     return fallback;
+}
+
+bool isExecutableFile(const fs::path& path)
+{
+    std::error_code error;
+    if (!fs::is_regular_file(path, error) || error) {
+        return false;
+    }
+
+#if !defined(FC_OS_WIN32)
+    return access(path.c_str(), X_OK) == 0;
+#else
+    return true;
+#endif
 }
 
 #if defined(FC_OS_WIN32)
@@ -135,6 +139,23 @@ fs::path xdgPathOrDefault(const char* envKey, fs::path fallback)
 #endif
 
 }  // namespace
+
+char pathListSeparator() noexcept
+{
+#if defined(FC_OS_WIN32)
+    return ';';
+#else
+    return ':';
+#endif
+}
+
+std::optional<std::string> environmentVariableUtf8(const char* key)
+{
+    if (const auto value = pathFromEnv(key)) {
+        return FileInfo::pathToString(*value);
+    }
+    return std::nullopt;
+}
 
 StandardPaths standardPaths()
 {
@@ -228,15 +249,15 @@ std::filesystem::path resolveExecutablePath(const char* argv0)
 
     if (hasSeparator) {
         std::error_code error;
-        fs::path p(argv0String);
+        fs::path p = pathFromUtf8(argv0String);
         fs::path abs = fs::absolute(p, error);
-        if (error) {
-            return canonicalIfExists(p);
+        if (error || !isExecutableFile(abs)) {
+            return {};
         }
         return canonicalIfExists(abs);
     }
 
-    auto pathEnv = getenvString("PATH");
+    auto pathEnv = environmentVariableUtf8("PATH");
 #if !defined(FC_OS_WIN32)
     if (!pathEnv) {
         // Default search path, as QStandardPaths::findExecutable() uses.
@@ -253,34 +274,20 @@ std::filesystem::path resolveExecutablePath(const char* argv0)
         return {};
     }
 
-#if defined(FC_OS_WIN32)
-    constexpr char separator = ';';
-#else
-    constexpr char separator = ':';
-#endif
-
+    const char separator = pathListSeparator();
     std::string_view view(*pathEnv);
-    while (!view.empty()) {
+    while (true) {
         const std::size_t pos = view.find(separator);
         const std::string_view part = view.substr(0, pos);
-        if (!part.empty()) {
-            fs::path dir {std::string(part)};
-            std::vector<fs::path> candidates;
-            candidates.emplace_back(dir / argv0String);
+        fs::path dir = part.empty() ? fs::path(".") : pathFromUtf8(part);
+        std::vector<fs::path> candidates;
+        candidates.emplace_back(dir / pathFromUtf8(argv0String));
 #if defined(FC_OS_WIN32)
-            candidates.emplace_back(dir / (argv0String + ".exe"));
-            candidates.emplace_back(dir / (argv0String + ".com"));
+        candidates.emplace_back(dir / pathFromUtf8(argv0String + ".exe"));
+        candidates.emplace_back(dir / pathFromUtf8(argv0String + ".com"));
 #endif
-            for (const auto& cand : candidates) {
-                std::error_code error;
-                if (!fs::is_regular_file(cand, error) || error) {
-                    continue;
-                }
-#if !defined(FC_OS_WIN32)
-                if (access(cand.c_str(), X_OK) != 0) {
-                    continue;
-                }
-#endif
+        for (const auto& cand : candidates) {
+            if (isExecutableFile(cand)) {
                 return canonicalIfExists(cand);
             }
         }

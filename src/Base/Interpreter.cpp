@@ -48,6 +48,7 @@
 #include "Console.h"
 #include "ExceptionFactory.h"
 #include "FCGlobal.h"
+#include "PlatformPaths.h"
 #include "PyObjectBase.h"
 #include "Stream.h"
 #include "Tools.h"
@@ -1062,11 +1063,7 @@ std::string InterpreterSingleton::getPythonPath()
     }
     Py::List path(pathObject);
 
-#ifdef FC_OS_WIN32
-    constexpr std::string_view separator = ";";
-#else
-    constexpr std::string_view separator = ":";
-#endif
+    const char separator = Base::pathListSeparator();
 
     std::string result;
     for (Py_ssize_t i = 0; i < path.size(); ++i) {

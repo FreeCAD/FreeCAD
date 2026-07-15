@@ -24,6 +24,7 @@ add_executable(Base_tests_run
         Parameter.cpp
         ParameterObserver.cpp
         PathUtils.cpp
+        PlatformPaths.cpp
         Placement.cpp
         Persistence.cpp
         PyException.cpp
