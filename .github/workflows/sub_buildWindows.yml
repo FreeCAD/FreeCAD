@@ -58,6 +58,30 @@ on:
         required: false
         default: ''
         type: string
+      mirrorJobName:
+        required: false
+        default: 'Windows / Build'
+        type: string
+      runner:
+        required: false
+        type: string
+        default: "windows-2022"
+      cmakeArchitecture:
+        required: false
+        type: string
+        default: ""
+      libpackDownloadUrl:
+        required: false
+        type: string
+        default: "https://github.com/FreeCAD/FreeCAD-LibPack/releases/download/3.5.7/LibPack-26.3.0-v3.5.7-x64-Release.7z"
+      libpackName:
+        required: false
+        type: string
+        default: "LibPack-26.3.0-v3.5.7-x64-Release"
+      cacheKey:
+        required: false
+        type: string
+        default: "Windows"
     outputs:
       reportFile:
         value: ${{ jobs.Build.outputs.reportFile }}
@@ -67,7 +91,7 @@ permissions:
 
 jobs:
   Build:
-    runs-on: ${{ inputs.skipBuild && 'ubuntu-latest' || 'windows-2022' }}
+    runs-on: ${{ inputs.skipBuild && 'ubuntu-latest' || inputs.runner }}
     permissions:
       actions: read
       contents: read
@@ -85,7 +109,7 @@ jobs:
       CCACHE_SLOPPINESS: "include_file_ctime,include_file_mtime,pch_defines,time_macros" # Can't get PCH to work on Windows
       ## Have to use C:\ because not enough space on workspace drive
       builddir: C:/FC/build/release/
-      cacheKey: Windows
+      cacheKey: ${{ inputs.cacheKey }}
       ccachebindir: C:/FC/ccache/
       config: release
       libpackdir: C:/FC/libpack/
@@ -101,7 +125,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           MIRROR_RUN_ID: ${{ inputs.mirrorRunId }}
-          JOB_NAME_SUFFIX: "/ Build"
+          JOB_NAME_SUFFIX: ${{ inputs.mirrorJobName }}
         with:
           script: |
             const runId = Number(process.env.MIRROR_RUN_ID);
@@ -157,6 +181,8 @@ jobs:
         uses: ./.github/workflows/actions/windows/getLibpack
         with:
           libpackdir: ${{ env.libpackdir }}
+          libpackdownloadurl: ${{ inputs.libpackDownloadUrl }}
+          libpackname: ${{ inputs.libpackName }}
 
       - name: Restore compiler cache
         id: cache-restore
@@ -180,13 +206,14 @@ jobs:
         if: "!inputs.skipBuild"
         uses: jwlawson/actions-setup-cmake@0d6a7d60b009d01c9e7523be22153ff8f19460d3 # v2.2.0
         with:
-          cmake-version: '3.31.6'
+          cmake-version: '4.4.3'
 
       - name: Configuring CMake
         if: "!inputs.skipBuild"
         run: >
           cmake -B"${{ env.builddir }}" .
           --preset ${{ env.config }}
+          ${{ inputs.cmakeArchitecture != '' && format('-A {0}', inputs.cmakeArchitecture) || '' }}
           -DCMAKE_VS_NO_COMPILE_BATCHING=ON
           -DCMAKE_BUILD_TYPE=Release
           -DFREECAD_USE_PCH=OFF
@@ -196,15 +223,23 @@ jobs:
           -DFREECAD_COPY_LIBPACK_BIN_TO_BUILD=ON
           -DFREECAD_COPY_PLUGINS_BIN_TO_BUILD=ON
 
+      # The default x86 MSBuild runs emulated on ARM64 and selects the emulated HostX86 compiler.
       - name: Add msbuild to PATH
         if: "!inputs.skipBuild"
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+        with:
+          msbuild-architecture: ${{ inputs.cmakeArchitecture == 'ARM64' && 'arm64' || 'x86' }}
 
       - name: Compiling sources
         if: "!inputs.skipBuild"
         run: |
           cd $env:builddir
-          msbuild ALL_BUILD.vcxproj /m /p:Configuration=Release /p:TrackFileAccess=false /p:CLToolPath=${{ env.ccachebindir }}
+          $extraArguments = @()
+          if ("${{ inputs.cmakeArchitecture }}" -eq "ARM64") {
+            $extraArguments += "/p:PreferredToolArchitecture=arm64"
+          }
+          msbuild ALL_BUILD.vcxproj /m /p:Configuration=Release /p:TrackFileAccess=false `
+            /p:CLToolPath=${{ env.ccachebindir }} @extraArguments
 
       - name: Print Ccache statistics after build
         if: "!inputs.skipBuild"
