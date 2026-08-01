@@ -146,6 +146,7 @@ void DlgSettingsDocumentImp::saveSettings()
     ui->prefSaveBackupDateFormat->onSave();
     ui->prefOpenBackupExtension->onSave();
     ui->prefDisableVersionCheckOnSave->onSave();
+    ui->prefAskProjectInfoOnFirstSave->onSave();
     ui->prefDuplicateLabel->onSave();
     ui->prefPartialLoading->onSave();
     ui->prefLicenseType->onSave();
@@ -183,6 +184,7 @@ void DlgSettingsDocumentImp::loadSettings()
     ui->prefSaveBackupDateFormat->onRestore();
     ui->prefOpenBackupExtension->onRestore();
     ui->prefDisableVersionCheckOnSave->onRestore();
+    ui->prefAskProjectInfoOnFirstSave->onRestore();
     ui->prefDuplicateLabel->onRestore();
     ui->prefPartialLoading->onRestore();
     ui->prefLicenseType->onRestore();
