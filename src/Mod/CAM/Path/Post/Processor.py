@@ -61,6 +61,7 @@ from Machine.models.machine import (
     PrecisionOptions,
     ToolheadType,
 )
+from PathScripts.PathUtils import getOperations
 
 translate = FreeCAD.Qt.translate
 
@@ -989,9 +990,7 @@ class PostProcessor:
             self._operations = job["operations"]
         if not self._operations:
             # get all operations from 'Operations' group
-            self._operations = (
-                getattr(self._job.Operations, "Group", []) if self._job is not None else []
-            )
+            self._operations = getOperations(self._job)
 
     @classmethod
     def exists(cls, processor):
