@@ -85,6 +85,9 @@ struct PreselectionPriority
     static constexpr int Axis = 300;
     static constexpr int ConstraintFallback = 350;
     static constexpr int Edge = 400;
+    // Virtual line midpoints stay above edges (hoverable), but below datum text so a datum label
+    // overlapping a line midpoint remains selectable.
+    static constexpr int VirtualMidpoint = 415;
     static constexpr int ConstraintDatumAnnotation = 425;
     static constexpr int ConstraintIcon = 450;
     static constexpr int Point = 500;
@@ -96,6 +99,9 @@ int preselectionPriority(const EditModeCoinManager::PreselectionResult& result)
 
     switch (result.Kind) {
         case Result::HitKind::Point:
+            if (result.IsLineMidpoint) {
+                return PreselectionPriority::VirtualMidpoint;
+            }
             return PreselectionPriority::Point;
         case Result::HitKind::Constraint:
             if (result.ConstraintKind == Result::ConstraintHitKind::Icon) {
@@ -117,6 +123,22 @@ int preselectionPriority(const EditModeCoinManager::PreselectionResult& result)
     }
 
     return PreselectionPriority::None;
+}
+
+template<typename GeoListT>
+bool isVirtualLineMidpoint(
+    SketcherGui::CoinMapping& coinMapping,
+    const GeoListT& geolist,
+    int pointIndex,
+    int layerIndex
+)
+{
+    if (coinMapping.getPointPosId(pointIndex, layerIndex) != Sketcher::PointPos::mid) {
+        return false;
+    }
+    const Part::Geometry* geometry
+        = geolist.getGeometryFromGeoId(coinMapping.getPointGeoId(pointIndex, layerIndex));
+    return geometry && geometry->is<Part::GeomLineSegment>();
 }
 
 float distanceSquaredToSegment(const SbVec2f& point, const SbVec2f& segmentStart, const SbVec2f& segmentEnd)
@@ -382,6 +404,7 @@ private:
         result.clear();
         result.Kind = SketcherGui::EditModeCoinManager::PreselectionResult::HitKind::Point;
         result.PointIndex = coinMapping.getPointVertexId(pointIndex, layerIndex);
+        result.IsLineMidpoint = isVirtualLineMidpoint(coinMapping, geolist, pointIndex, layerIndex);
         result.setPickedPoint(
             sketchPlanePointToWorld(pointValues[pointIndex][0], pointValues[pointIndex][1])
         );
@@ -1328,6 +1351,13 @@ bool EditModeCoinManager::detectPointPreselection(
     }
     else {
         result.Kind = PreselectionResult::HitKind::Point;
+        const auto geolistfacade = ViewProviderSketchCoinAttorney::getGeoListFacade(viewProvider);
+        result.IsLineMidpoint = isVirtualLineMidpoint(
+            coinMapping,
+            geolistfacade,
+            pointIndex,
+            layerIndex
+        );
     }
 
     result.setPickedPoint(point);
