@@ -27,6 +27,55 @@ TEST(Translation, TranslateHandlerOverrides)
     EXPECT_EQ(translator.lastN, -1);
 }
 
+TEST(Translation, FormatUsesTranslation)
+{
+    Base::Translation::Test::RecordingTranslator translator;
+    translator.translateMode = Base::Translation::Test::RecordingTranslator::TranslateMode::Constant;
+    translator.constantTranslation = "Valeur: %1";
+
+    Base::Translation::Test::ScopedTranslator scoped(&translator);
+    EXPECT_EQ(std::string("Valeur: 42"), Base::Translation::format("Ctx", "Value: %1", 42));
+    EXPECT_EQ(translator.lastContext, "Ctx");
+    EXPECT_EQ(translator.lastSourceText, "Value: %1");
+}
+
+TEST(Translation, FormatFollowsOrderOfTranslation)
+{
+    Base::Translation::Test::RecordingTranslator translator;
+    translator.translateMode = Base::Translation::Test::RecordingTranslator::TranslateMode::Constant;
+    translator.constantTranslation = "%2 dans %1";
+
+    Base::Translation::Test::ScopedTranslator scoped(&translator);
+    EXPECT_EQ(
+        std::string("Pad dans Body"),
+        Base::Translation::format("Ctx", "%1 has %2", "Body", "Pad")
+    );
+}
+
+TEST(Translation, FormatWithoutTranslatorFormatsSource)
+{
+    Base::Translation::Test::ScopedTranslator scoped(nullptr);
+
+    const std::string name = "Pad";
+    EXPECT_EQ(std::string("\"Pad\" failed"), Base::Translation::format("Ctx", "\"%1\" failed", name));
+}
+
+TEST(Translation, SubstituteKeepsPlaceholdersWithoutArgument)
+{
+    EXPECT_EQ(std::string("a %2 %0 100% %"), Base::Translation::substitute("%1 %2 %0 100% %", {"a"}));
+}
+
+TEST(Translation, SubstituteDoesNotExpandArguments)
+{
+    EXPECT_EQ(std::string("%2 b"), Base::Translation::substitute("%1 %2", {"%2", "b"}));
+}
+
+TEST(Translation, SubstituteReadsTwoDigits)
+{
+    const std::vector<std::string> args {"1", "2", "3", "4", "5", "6", "7", "8", "9", "ten"};
+    EXPECT_EQ(std::string("ten0 1"), Base::Translation::substitute("%100 %1", args));
+}
+
 TEST(Translation, InstallRemoveHandlersDefaultToFalse)
 {
     Base::Translation::setTranslator(nullptr);
