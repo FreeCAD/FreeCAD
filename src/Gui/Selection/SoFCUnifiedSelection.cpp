@@ -791,6 +791,13 @@ bool SoFCUnifiedSelection::setPreselect(
                 currentHighlightPath = nullptr;
             }
             currentHighlightPath = Gui::toFullPath(path->copy());
+            if (!element || !element[0]) {
+                // An empty element picks the whole object: light all of it, from its root
+                int index = currentHighlightPath->findNode(vpd->getRoot());
+                if (index >= 0) {
+                    currentHighlightPath->truncate(index + 1);
+                }
+            }
             currentHighlightPath->ref();
             highlighted = true;
         }
@@ -800,7 +807,7 @@ bool SoFCUnifiedSelection::setPreselect(
         SoHighlightElementAction action;
         action.setHighlighted(highlighted);
         action.setColor(this->colorHighlight.getValue());
-        action.setElement(det);
+        action.setElement(element && element[0] ? det : nullptr);
         action.apply(currentHighlightPath);
         if (!highlighted) {
             currentHighlightPath->unref();
@@ -970,7 +977,9 @@ bool SoFCUnifiedSelection::setSelection(const std::vector<PickedInfo>& infos, bo
         FC_TRACE("applying action");
         SoSelectionElementAction action(type);
         action.setColor(this->colorSelection.getValue());
-        action.setElement(det);
+        // An empty element picks the whole object, which adding it to the selection has already
+        // lit; the element under the cursor would narrow that to one face
+        action.setElement(info.element.empty() ? nullptr : det);
         action.apply(pPath);
         FC_TRACE("applied action");
         this->touch();
