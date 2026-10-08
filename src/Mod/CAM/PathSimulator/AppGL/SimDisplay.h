@@ -78,6 +78,18 @@ public:
     // the eye and its view direction in the scene's frame; true for a perspective view
     bool EyeInScene(vec3 eye, vec3 dir) const;
 
+    // Overlay matrices: machine to clip (camera only), part to clip (camera and table pose),
+    // the camera rotation, and the table pose.
+    void GetOverlayView(mat4x4 machineClip, mat4x4 partClip, mat4x4 cameraRot, mat4x4 scene) const;
+    int Width() const
+    {
+        return mWidth;
+    }
+    int Height() const
+    {
+        return mHeight;
+    }
+
     void SetPathColor(const vec3& normal, const vec3& rapid);
 
 public:
@@ -116,6 +128,7 @@ protected:
     vec3 pathLineColorPassed = {0.9f, 0.3f, 0.3f};
 
     mat4x4 mMatLookAt;
+    mat4x4 mMatProjection = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
     mat4x4 mMatScene = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
     // the scene when mViewVersion last changed for a scene move
     mat4x4 mVersionScene = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};

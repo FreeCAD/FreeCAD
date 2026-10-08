@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "AxisIndicators.h"
 #include "GCodeParser.h"
 #include "MillPathLine.h"
 #include "MillPathSegment.h"
@@ -58,6 +59,7 @@ struct MillSimulationState
     bool mViewPath = false;
     bool mViewSSAO = false;
     bool mViewTablePose = true;  // the part turns with the rotary table, else the tool tilts
+    bool mViewAxes = true;       // draw the work coordinates, work plane and rotary axes
 
     bool mSimPlaying = false;
     bool mSingleStep = false;
@@ -115,6 +117,7 @@ public:
 
     void SetPathVisible(bool b);
     void EnableSsao(bool b);
+    void EnableAxes(bool b);
     void EnableTablePose(bool b);
     void SetRotaryAxes(const std::vector<SimRotaryAxis>& axes);
 
@@ -134,6 +137,8 @@ protected:
     void GlsimRenderTools(void);
     void GlsimEnd(void);
     void ToolPose(MillPathSegment* p, int step, vec3 pos, mat4x4 rmat);
+    void RenderAxes();
+    bool CurrentAngles(std::vector<float>& angles) const;
     void renderSegmentForward(int iSeg);
     void renderSegmentReversed(int iSeg);
     // fills mSweeps with the moves RenderSimulation draws
@@ -159,6 +164,7 @@ public:
     MillPathLine millPathLine;
     std::vector<MillPathSegment*> MillPathSegments;
     SimTimeline mTimeline {MillPathSegments, mRotary, mCodeParser.Frames};
+    AxisIndicators mAxisIndicators {simDisplay, mRotary, mTimeline, mCodeParser.Frames};
     std::vector<Point3D> mStockPoints;  // stock vertices, to find how far it reaches from an axis
 
     StockCache mStockCache;
