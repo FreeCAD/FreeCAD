@@ -95,6 +95,7 @@ GuiDisplay::GuiDisplay(QWidget* parent)
     connect(ui->rotateButton, &QToolButton::toggled, this, &GuiDisplay::rotateEnableChanged);
     connect(ui->pathButton, &QToolButton::toggled, this, &GuiDisplay::pathVisibleChanged);
     connect(ui->ssaoButton, &QToolButton::toggled, this, &GuiDisplay::ssaoEnableChanged);
+    connect(ui->axesButton, &QToolButton::toggled, this, &GuiDisplay::axesEnableChanged);
     connect(ui->tablePoseButton, &QToolButton::toggled, this, &GuiDisplay::tablePoseEnableChanged);
 }
 
@@ -427,6 +428,12 @@ void GuiDisplay::setSsaoEnabled(bool b)
 {
     QSignalBlocker blocker(ui->ssaoButton);
     ui->ssaoButton->setChecked(b);
+}
+
+void GuiDisplay::setAxesEnabled(bool b)
+{
+    QSignalBlocker blocker(ui->axesButton);
+    ui->axesButton->setChecked(b);
 }
 
 void GuiDisplay::setFps(float fps, bool shown)

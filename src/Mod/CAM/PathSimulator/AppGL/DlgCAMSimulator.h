@@ -40,6 +40,7 @@
 #include <QMouseEvent>
 #include <QOpenGLContext>
 
+#include <Base/Placement.h>
 #include <Mod/Part/App/TopoShape.h>
 
 #include "MillMotion.h"
@@ -137,10 +138,14 @@ public:
     void setStockVisible(bool b);
     void setBaseShape(const Part::TopoShape& shape, float resolution);
     void setBaseVisible(bool b);
+    // the Job's zero, where the work coordinates are drawn
+    void setWorkZero(const Base::Placement& zero);
 
     void setRotateEnabled(bool b);
 
     void setBackgroundColor(const QColor& c);
+    // FreeCAD's axis and origin colors from the view preferences, as 0xRRGGBBAA
+    void setAxisColors(unsigned long x, unsigned long y, unsigned long z, unsigned long origin);
     void setPathColor(const QColor& normal, const QColor& rapid);
 
 Q_SIGNALS:
@@ -173,6 +178,7 @@ private:
 
     std::vector<SimTool> mTools;
     std::vector<SimRotaryAxis> mRotaryAxes;
+    Base::Placement mWorkZero;
 
     const SoCamera* mCamera = nullptr;
     SimShape mStock;

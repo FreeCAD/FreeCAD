@@ -80,6 +80,7 @@ PyMOD_INIT_FUNC(CAMSimulator)
     // This function is responsible for adding inherited slots from a type's base class.
     CAMSimulator::CAMSim::init();
     CAMSimulator::ViewCAMSimulator::init();
+    CAMSimulator::ViewCAMSimulatorPy::init_type();
 
     PyMOD_Return(mod);
 }

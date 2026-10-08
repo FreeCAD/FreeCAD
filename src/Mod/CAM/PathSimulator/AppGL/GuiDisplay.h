@@ -57,6 +57,7 @@ public:
     void setPathVisible(bool b);
     void setSsaoEnabled(bool b);
     void setTablePoseEnabled(bool b);
+    void setAxesEnabled(bool b);
     // the frame rate, shown only with shown (the DebugFps parameter)
     void setFps(float fps, bool shown);
     void setBackgroundColor(const QColor& background);
@@ -76,6 +77,7 @@ Q_SIGNALS:
     void pathVisibleChanged(bool b);
     void ssaoEnableChanged(bool b);
     void tablePoseEnableChanged(bool b);
+    void axesEnableChanged(bool b);
 
 protected:
     void resizeEvent(QResizeEvent* event) override;

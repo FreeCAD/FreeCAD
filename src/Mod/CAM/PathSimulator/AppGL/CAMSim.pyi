@@ -67,6 +67,12 @@ class CAMSim(BaseClass):
         per second, sequence, head) tuples.
         """
 
+    def SetWorkZero(self, zero: Placement, /) -> None:
+        """
+        Set the Job's zero, the frame the program is measured from, in stock and path
+        coordinates; the work coordinates are drawn there. A reset puts it back on the origin.
+        """
+
     def SetFrame(
         self,
         placement: Placement,

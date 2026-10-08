@@ -71,6 +71,8 @@ public:
     {
         return mRotaryTurns;
     }
+    // whether the operation turns the rotary axes while it cuts
+    bool TurnsWhileCutting(int op) const;
     // the marks the skip buttons stop at, sorted
     const std::vector<double>& Marks() const
     {
@@ -90,6 +92,7 @@ private:
     const SimRotary& mRotary;
     const std::vector<MillFrame>& mFrames;
     double mTotalTime = 0;
+    std::vector<char> mOpTurns;  // per operation: 1 if it turns the rotaries while cutting
     std::vector<float> mOpStarts;
     std::vector<SimTimeSpan> mRotaryTurns;
     std::vector<double> mMarks;    // skip marks in seconds, sorted

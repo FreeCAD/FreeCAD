@@ -46,6 +46,22 @@ using namespace std::literals;
 namespace CAMSimulator
 {
 
+namespace
+{
+
+// Base::Matrix4D is row-major, linmath is column-major: transpose while copying
+void placementToMatrix(const Base::Placement& placement, mat4x4 out)
+{
+    const Base::Matrix4D mat = placement.toMatrix();
+    for (int c = 0; c < 4; c++) {
+        for (int r = 0; r < 4; r++) {
+            out[c][r] = (float)mat[r][c];
+        }
+    }
+}
+
+}  // namespace
+
 float SimShape::maxDimension() const
 {
     float xmin = NAN, ymin = NAN, zmin = NAN;
@@ -131,6 +147,11 @@ void DlgCAMSimulator::connectTo(GuiDisplay& gui, Dummy3DViewer& dv)
         mMillSimulator->EnableTablePose(b);
     });
 
+    connect(&gui, &GuiDisplay::axesEnableChanged, this, [this](bool b) {
+        mMillSimulator->EnableAxes(b);
+        update();
+    });
+
     connect(&gui, &GuiDisplay::stockVisibleChanged, this, &DlgCAMSimulator::setStockVisible);
     connect(&gui, &GuiDisplay::baseVisibleChanged, this, &DlgCAMSimulator::setBaseVisible);
 
@@ -188,6 +209,7 @@ void DlgCAMSimulator::updateGui()
     mGui->setPathVisible(state.mViewPath);
     mGui->setSsaoEnabled(state.mViewSSAO);
     mGui->setTablePoseEnabled(state.mViewTablePose);
+    mGui->setAxesEnabled(state.mViewAxes);
     mGui->setFps(mFps, mDebugFps);
 
     if (mDummyViewer && !mDummyViewer->isAnimating()) {
@@ -212,6 +234,8 @@ void DlgCAMSimulator::cloneFrom(const DlgCAMSimulator& from)
 
     mBase = from.mBase;
     mBase.needsUpdate = true;
+
+    setWorkZero(from.mWorkZero);
 
     const auto state = from.mMillSimulator->GetState();
     mState = std::make_unique<MillSimulationState>(state);
@@ -261,6 +285,7 @@ void DlgCAMSimulator::resetSimulation()
     mGCode.clear();
     mTools.clear();
     mRotaryAxes.clear();
+    setWorkZero(Base::Placement());
     mStock = {};
     mBase = {};
 }
@@ -285,6 +310,14 @@ void DlgCAMSimulator::setRotaryAxes(const std::vector<SimRotaryAxis>& axes)
     mRotaryAxes = axes;
 }
 
+void DlgCAMSimulator::setWorkZero(const Base::Placement& zero)
+{
+    mWorkZero = zero;
+    mat4x4 mat;
+    placementToMatrix(zero, mat);
+    mMillSimulator->mAxisIndicators.SetWorkZero(mat);
+}
+
 void DlgCAMSimulator::setFrame(
     const Base::Placement& placement,
     const Base::Rotation& pose,
@@ -292,15 +325,9 @@ void DlgCAMSimulator::setFrame(
     const std::vector<float>& angles
 )
 {
-    // Base::Matrix4D is row-major, linmath is column-major: transpose while copying
-    const Base::Matrix4D mat = placement.toMatrix();
     SimGCode gcode;
     gcode.isFrame = true;
-    for (int c = 0; c < 4; c++) {
-        for (int r = 0; r < 4; r++) {
-            gcode.frame.mat[c][r] = (float)mat[r][c];
-        }
-    }
+    placementToMatrix(placement, gcode.frame.mat);
     // Base::Rotation's quaternion order is x, y, z, w, the same as linmath's
     double q[4];
     placement.getRotation().getValue(q[0], q[1], q[2], q[3]);
@@ -480,6 +507,12 @@ void DlgCAMSimulator::setBackgroundColor(const QColor& c)
     update();
 }
 
+void DlgCAMSimulator::setAxisColors(unsigned long x, unsigned long y, unsigned long z, unsigned long origin)
+{
+    mMillSimulator->mAxisIndicators.SetColors(x, y, z, origin);
+    update();
+}
+
 void DlgCAMSimulator::setPathColor(const QColor& normal, const QColor& rapid)
 {
     const vec3 vnormal = {normal.redF(), normal.greenF(), normal.blueF()};
@@ -490,6 +523,12 @@ void DlgCAMSimulator::setPathColor(const QColor& normal, const QColor& rapid)
 void DlgCAMSimulator::timerEvent(QTimerEvent* event)
 {
     (void)event;
+
+    // The viewer underneath renders the NaviCube; paintGL() draws its image over the simulation,
+    // in place of the corner axis triad.
+    if (mDummyViewer && mDummyViewer->updateNaviCube()) {
+        mMillSimulator->mAxisIndicators.ShowCornerTriad(mDummyViewer->naviCubeImage().isNull());
+    }
 
     update();
 
@@ -569,6 +608,7 @@ void DlgCAMSimulator::updateResources()
 void DlgCAMSimulator::updateWindowScale()
 {
     const qreal ratio = devicePixelRatioF();
+    mMillSimulator->mAxisIndicators.SetPixelRatio((float)ratio);
     mMillSimulator->UpdateWindowScale(width() * ratio, height() * ratio);
 }
 
@@ -633,6 +673,29 @@ void DlgCAMSimulator::paintGL()
     }
 
     mLastProcessSim = now;
+
+    // Paint the axis indicators, then the NaviCube image where the viewer underneath takes its
+    // clicks, from a clean GL state.
+    glUseProgram(0);
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, defaultFramebufferObject());
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_STENCIL_TEST);
+    glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_CULL_FACE);
+    glActiveTexture(GL_TEXTURE0);
+    QPainter painter(this);
+    mMillSimulator->mAxisIndicators.Paint(painter);
+    if (mDummyViewer && !mDummyViewer->naviCubeImage().isNull()) {
+        const qreal ratio = mDummyViewer->devicePixelRatioF();
+        const QRect cube = mDummyViewer->naviCubeRect();
+        painter.drawImage(
+            QRectF(cube.x() / ratio, cube.y() / ratio, cube.width() / ratio, cube.height() / ratio),
+            mDummyViewer->naviCubeImage()
+        );
+    }
 }
 
 void DlgCAMSimulator::resizeGL(int w, int h)
