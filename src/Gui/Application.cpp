@@ -174,7 +174,7 @@ namespace sp = std::placeholders;
 FC_LOG_LEVEL_INIT("Gui")
 
 Application* Application::Instance = nullptr;
-SplashScreen* Application::splash = nullptr;
+QPointer<SplashScreen> Application::splash;
 
 #ifdef USE_3DCONNEXION_NAVLIB
 extern "C" {
@@ -2705,8 +2705,22 @@ void Application::runApplication(App::ProcessArguments& arguments)
 
     Instance->d->startingUp = false;
 
-    // gets called once we start the event loop
-    QTimer::singleShot(0, &mw, SLOT(delayedStartup()));
+    // gets called once we start the event loop. Wait until the splash is closed, otherwise it would
+    // cover the main window, not painted yet, while the command line files are opened.
+    // A splash closed already is only waiting for its deferred delete, which Qt before 6.7 does
+    // not deliver when requested before the event loop got started.
+    if (splash && splash->isVisible()) {
+        QObject::connect(
+            splash.data(),
+            &QObject::destroyed,
+            &mw,
+            &MainWindow::delayedStartup,
+            Qt::QueuedConnection
+        );
+    }
+    else {
+        QTimer::singleShot(0, &mw, &MainWindow::delayedStartup);
+    }
 
     // run the Application event loop
     Base::Console().log("Init: Entering event loop\n");
@@ -2796,17 +2810,21 @@ void Application::showSplash()
     }
 }
 
-void Application::hideSplash(QWidget* window)
+void Application::freezeSplash()
 {
     if (splash) {
-        if (window) {
-            splash->finish(window);
-        }
-        else {
-            splash->close();
-        }
+        splash->setShowMessages(false);
+    }
+}
+
+void Application::hideSplash(QWidget* window)
+{
+    if (splash && window && splash->isVisible()) {
+        splash->setAttribute(Qt::WA_DeleteOnClose);
+        splash->finish(window);
+    }
+    else {
         delete splash;
-        splash = nullptr;
     }
 }
 

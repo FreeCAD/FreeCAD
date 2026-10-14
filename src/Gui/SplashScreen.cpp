@@ -22,6 +22,7 @@
 
 #include <format>
 #include <string_view>
+#include <utility>
 #include <QApplication>
 #include <QClipboard>
 #include <QDir>
@@ -37,6 +38,7 @@
 #include <QRegularExpressionMatch>
 #include <QStyle>
 #include <QThread>
+#include <QTimer>
 #include <QWindow>
 #ifdef Q_OS_MACOS
 # include <objc/message.h>
@@ -321,8 +323,25 @@ SplashScreen::~SplashScreen()
 
 void SplashScreen::finish(QWidget* w)
 {
-    Q_UNUSED(w);
-    close();
+    delete std::exchange(messages, nullptr);
+    QWindow* window = w ? w->windowHandle() : nullptr;
+    if (!window || window->isExposed()) {
+        close();
+    }
+    else {
+        window->installEventFilter(this);
+        constexpr int TimeOut = 1000;
+        QTimer::singleShot(TimeOut, this, &SplashScreen::close);
+    }
+}
+
+bool SplashScreen::eventFilter(QObject* o, QEvent* e)
+{
+    if (e->type() == QEvent::Expose && static_cast<QWindow*>(o)->isExposed()) {
+        o->removeEventFilter(this);
+        QTimer::singleShot(0, this, &SplashScreen::close);
+    }
+    return QSplashScreen::eventFilter(o, e);
 }
 
 bool SplashScreen::event(QEvent* e)
@@ -333,6 +352,20 @@ bool SplashScreen::event(QEvent* e)
             return QWidget::event(e);  // NOLINT(bugprone-parent-virtual-call)
         case QEvent::FontChange:
             updateLayout();
+            break;
+        case QEvent::WindowActivate:
+            QT_WARNING_PUSH
+            QT_WARNING_DISABLE_DEPRECATED
+            QApplication::setActiveWindow(nullptr);
+            QT_WARNING_POP
+            break;
+        case QEvent::WindowBlocked:
+            hide();
+            break;
+        case QEvent::WindowUnblocked:
+            if (messages) {
+                show();
+            }
             break;
         default:
             break;
@@ -345,7 +378,7 @@ void SplashScreen::show()
     QSplashScreen::show();
 
     // Our repaint will call processEvents later on, no need to waste time here
-    if (messages->bErr) {
+    if (messages && messages->bErr) {
         return;
     }
 
@@ -379,11 +412,13 @@ void SplashScreen::drawContents(QPainter* painter)
 
 void SplashScreen::setShowMessages(bool on)
 {
-    messages->bErr = on;
-    messages->bMsg = on;
-    messages->bLog = on;
-    messages->bWrn = on;
-    messages->bCritical = on;
+    if (messages) {
+        messages->bErr = on;
+        messages->bMsg = on;
+        messages->bLog = on;
+        messages->bWrn = on;
+        messages->bCritical = on;
+    }
 }
 
 void SplashScreen::pushMessage(const QString& msg)
@@ -403,9 +438,9 @@ void SplashScreen::pushMessage(const QString& msg)
         const bool exposed = window && window->isExposed();
         const bool flushed = exposed && flushDisplay();
         constexpr int EventInterval = 100;
-        const bool eventsDue = exposed
-            ? !flushed || !eventTimer.isValid() || eventTimer.hasExpired(EventInterval)
-            : isVisible() && !getMainWindow();
+        const bool timeIsUp = !eventTimer.isValid() || eventTimer.hasExpired(EventInterval);
+        const bool eventsDue = exposed ? !flushed || timeIsUp
+                                       : isVisible() && (!getMainWindow() || timeIsUp);
         if (eventsDue && !processingEvents) {
             const Base::StateLocker guard(processingEvents);
             QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);

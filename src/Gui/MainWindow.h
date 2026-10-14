@@ -433,6 +433,9 @@ Q_SIGNALS:
     void recentFileAdded(const QString& filename);
 
 private:
+    // connects delayedStartup() when entering the event loop
+    friend class Application;
+
     /// Re-applies the registered status-bar items to the QStatusBar in slot+order
     /// sequence, applying each item's enabled (show/hide) state.
     void relayoutStatusBar();

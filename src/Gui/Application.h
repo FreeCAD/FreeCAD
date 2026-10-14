@@ -24,6 +24,7 @@
 #pragma once
 
 #include <QPixmap>
+#include <QPointer>
 #include <map>
 #include <string>
 
@@ -289,6 +290,8 @@ public:
     static void activateLanguage();
     static void showSplash();
     static void hideSplash(QWidget* window);
+    /// stop showing messages in the splash, as painting them may process events
+    static void freezeSplash();
     /// return the status bits
     bool testStatus(Status pos) const;
     /// set the status bits
@@ -358,7 +361,7 @@ private:
     NavlibInterface* pNavlibInterface;
     void shutdown();
     static void init3DMouse(MainWindow* mainWindow, QApplication* qtApp);
-    static SplashScreen* splash;
+    static QPointer<SplashScreen> splash;
 
     friend class ApplicationPy;
 };
