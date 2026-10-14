@@ -250,6 +250,9 @@ public:
 
     bool isRestoringWindowState() const;
 
+    /// Whether startup is complete, including the processing of the command-line files.
+    bool isStartupFinished() const;
+
 public Q_SLOTS:
     /**
      * Updates the standard actions of a text editor such as Cut, Copy, Paste, Undo and Redo.
@@ -426,6 +429,8 @@ private Q_SLOTS:
 Q_SIGNALS:
     /// GUI initialization is complete; command-line files have not yet been processed.
     void guiInitialized();
+    /// Startup is complete, including the processing of the command-line files.
+    void startupFinished();
     void timeEvent();
     void windowStateChanged(QWidget*);
     void workbenchActivated(const QString&);

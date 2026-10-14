@@ -133,10 +133,17 @@ static void displayCritical(const QString& msg, App::ProcessArguments arguments)
         return;
     }
 
-    // Popup an own dialog box instead of that one of Windows
-    QApplication app(arguments.argc(), arguments.argv());
     const QString appName = QString::fromStdString(App::Application::getExecutableName());
     const QString title = QObject::tr("Initialization of %1 failed").arg(appName);
+
+    // The QApplication already exists when the failure occurs after the splash has been shown.
+    // Replace it by a plain one, as it expects a main window which never comes. Qt has already
+    // removed the options it handled from its arguments, so they are passed as a fresh copy.
+    Gui::Application::destroyApplication();
+    qInstallMessageHandler(nullptr);
+
+    // Popup an own dialog box instead of that one of Windows
+    QApplication app(arguments.argc(), arguments.argv());
     QMessageBox::critical(nullptr, title, msg);
 }
 
@@ -171,7 +178,7 @@ int main(int argc, char** argv)
     // which is needed to use the system locale settings.
     (void)QLocale::system();
     // See https://forum.freecad.org/viewtopic.php?f=18&t=20600
-    // See Gui::Application::runApplication()
+    // See Gui::Application::startApplication()
     putenv("LC_NUMERIC=C");
     putenv("PYTHONPATH=");
 #elif defined(FC_OS_MACOSX)
@@ -231,6 +238,10 @@ int main(int argc, char** argv)
         App::Application::Config()["DesktopFileName"] = desktopFileName.toStdString();
     }
 #endif
+
+    // the QApplication keeps argc and argv, they must outlive it
+    auto qtArguments = processArguments;
+    bool guiStarted = false;
     try {
         // Init phase ===========================================================
         // sets the default run mode for FC, starts with gui if not overridden in InitConfig...
@@ -246,7 +257,8 @@ int main(int argc, char** argv)
         }
 
         // Inits the Application from the already parsed command line.
-        const App::StartupResult startup = App::Application::init(options, pythonArguments);
+        const App::StartupResult startup
+            = App::Application::initConfiguration(options, pythonArguments);
         if (startup.shouldExit()) {
             printStartupMessage(stdout, startup.message);
             exit(0);
@@ -268,6 +280,21 @@ int main(int argc, char** argv)
             QGuiApplication::setDesktopFileName(desktopFileName);
         }
 
+        Gui::Application::initApplication();
+
+        // Create the QApplication and show the splash before running the init scripts of all
+        // modules, which is the slowest part of the init phase
+        if (inGuiMode()) {
+            if (!Gui::Application::startApplication(qtArguments)) {
+                // another instance took over
+                App::Application::destruct();
+                return 0;
+            }
+            guiStarted = true;
+        }
+
+        App::Application::initModules();
+
         std::map<std::string, std::string>::iterator it = App::Application::Config().find(
             "NavigationStyle"
         );
@@ -279,8 +306,6 @@ int main(int argc, char** argv)
             std::string style = hGrp->GetASCII("NavigationStyle", it->second.c_str());
             hGrp->SetASCII("NavigationStyle", style.c_str());
         }
-
-        Gui::Application::initApplication();
 
         // Only if 'RunMode' is set to 'Gui' do the replacement
         if (App::Application::Config()["RunMode"] == "Gui") {
@@ -322,6 +347,14 @@ int main(int argc, char** argv)
         displayCritical(msg, processArguments);
         return 100;
     }
+    catch (const std::exception& e) {
+        QString appName = QString::fromStdString(App::Application::getExecutableName());
+        QString msg = QObject::tr("While initializing %1 the following exception occurred: '%2'\n\n")
+                          .arg(appName, QString::fromUtf8(e.what()));
+        msg += QObject::tr("\nPlease contact the application's support team for more information.\n\n");
+        displayCritical(msg, processArguments);
+        return 101;
+    }
     catch (...) {
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr(
@@ -342,9 +375,8 @@ int main(int argc, char** argv)
     std::streambuf* oldcerr = std::cerr.rdbuf(&stdcerr);
 
     try {
-        if (inGuiMode()) {
-            auto qtArguments = processArguments;
-            Gui::Application::runApplication(qtArguments);
+        if (guiStarted) {
+            Gui::Application::runApplication();
         }
         else {
             App::Application::runApplication();

@@ -44,6 +44,7 @@
 #include <QProcess>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
+#include <QScopeGuard>
 #include <QScreen>
 #include <QSettings>
 #include <QSignalMapper>
@@ -346,6 +347,7 @@ struct MainWindowP
     fastsignals::advanced_scoped_connection connParam;
     ParameterGrp::handle hGrp;
     bool _restoring = false;
+    bool startupFinished = false;
     QTime _showNormal;
     void restoreWindowState(const QByteArray&);
 };
@@ -1847,8 +1849,20 @@ void MainWindow::processMessages(const QList<QString>& msg)
     }
 }
 
+bool MainWindow::isStartupFinished() const
+{
+    return d->startupFinished;
+}
+
 void MainWindow::delayedStartup()
 {
+    // Loading a file processes events. Files requested by other means have to wait until all of
+    // the below is done, otherwise they would be opened in the middle of loading another one.
+    auto finishedGuard = qScopeGuard([this]() {
+        d->startupFinished = true;
+        Q_EMIT startupFinished();
+    });
+
     // automatically run unit tests in Gui
     if (Gui::isInternalGuiTestRun()) {
         try {
