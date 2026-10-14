@@ -51,6 +51,7 @@
 #include <format>
 #include <list>
 #include <ranges>
+#include <utility>
 
 #include <App/Document.h>
 #include <App/DocumentObjectPy.h>
@@ -2794,17 +2795,22 @@ void Application::showSplash()
     }
 }
 
-void Application::hideSplash(QWidget* window)
+void Application::freezeSplash()
 {
     if (splash) {
-        if (window) {
-            splash->finish(window);
-        }
-        else {
-            splash->close();
-        }
-        delete splash;
-        splash = nullptr;
+        splash->setShowMessages(false);
+    }
+}
+
+void Application::hideSplash(QWidget* window)
+{
+    SplashScreen* s = std::exchange(splash, nullptr);
+    if (s && window) {
+        s->setAttribute(Qt::WA_DeleteOnClose);
+        s->finish(window);
+    }
+    else {
+        delete s;
     }
 }
 
