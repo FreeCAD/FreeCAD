@@ -22,6 +22,7 @@
 
 #pragma once
 
+#include <QElapsedTimer>
 #include <QSplashScreen>
 #include <QStringList>
 
@@ -51,6 +52,8 @@ public:
     static QPixmap defaultSplashImage();
     static QPixmap splashImage();
 
+    static inline thread_local bool qtIsLogging {};  // NOLINT
+
 protected:
     bool event(QEvent* e) override;
     void drawContents(QPainter* painter) override;
@@ -63,6 +66,8 @@ private:
     int lineCount {};
     int messageAreaPercent;
     bool painting {};
+    bool processingEvents {};
+    QElapsedTimer eventTimer;
     QRect textRect;
     Qt::Alignment alignment;
     QColor textColor;

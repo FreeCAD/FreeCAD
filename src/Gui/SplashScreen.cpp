@@ -30,12 +30,18 @@
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QFontMetricsF>
+#include <QGuiApplication>
+#include <QLibrary>
 #include <QPainter>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
 #include <QStyle>
 #include <QThread>
 #include <QWindow>
+#ifdef Q_OS_MACOS
+# include <objc/message.h>
+# include <objc/runtime.h>
+#endif
 
 #include <App/Application.h>
 #include <App/Metadata.h>
@@ -43,6 +49,7 @@
 #include <Base/Tools.h>
 
 #include "BitmapFactory.h"
+#include "MainWindow.h"
 #include "SplashScreen.h"
 #include "Tools.h"
 
@@ -204,6 +211,39 @@ static QFont defaultSplashFont(const QFont& fallback)
     return font;
 }
 
+/// Sends the painted frame to the compositor. Qt leaves that to the event loop on Wayland and
+/// macOS, the other platforms do it while painting. Returns false if only the event loop can do it.
+static bool flushDisplay()
+{
+#if defined(Q_OS_MACOS)
+    // [CATransaction flush]: the frame was handed to the layer, which is otherwise presented
+    // when the run loop turns. Sent through the runtime to keep this file plain C++.
+    using Send = void (*)(Class, SEL);
+    reinterpret_cast<Send>(objc_msgSend)(  // NOLINT
+        objc_getClass("CATransaction"),
+        sel_registerName("flush")
+    );
+#endif
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0) && QT_CONFIG(wayland)
+    if (auto* app = qGuiApp->nativeInterface<QNativeInterface::QWaylandApplication>()) {
+        // the platform plugin has already loaded the library, so there is no need to link to it
+        using Flush = int (*)(wl_display*);
+        static const Flush flush = reinterpret_cast<Flush>(  // NOLINT
+            QLibrary::resolve(QStringLiteral("wayland-client"), 0, "wl_display_flush")
+        );
+        if (!flush) {
+            return false;
+        }
+        flush(app->display());
+    }
+#elif QT_VERSION < QT_VERSION_CHECK(6, 5, 0)
+    if (QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {
+        return false;
+    }
+#endif
+    return true;
+}
+
 }  // namespace Gui
 
 // ------------------------------------------------------------------------------
@@ -353,9 +393,24 @@ void SplashScreen::pushMessage(const QString& msg)
         lines.removeFirst();
     }
 
+    if (qtIsLogging) {
+        return;
+    }
+
     if (!painting) {
         QWidget::repaint(textRect);
-        QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+        const QWindow* window = windowHandle();
+        const bool exposed = window && window->isExposed();
+        const bool flushed = exposed && flushDisplay();
+        constexpr int EventInterval = 100;
+        const bool eventsDue = exposed
+            ? !flushed || !eventTimer.isValid() || eventTimer.hasExpired(EventInterval)
+            : isVisible() && !getMainWindow();
+        if (eventsDue && !processingEvents) {
+            const Base::StateLocker guard(processingEvents);
+            QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+            eventTimer.start();
+        }
     }
     else {
         update(textRect);
