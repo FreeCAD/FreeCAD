@@ -300,8 +300,8 @@ int main(int argc, char** argv)
 
         Gui::Application::initApplication();
 
-        // Create the QApplication and show the splash before running the init scripts of all
-        // modules, which is the slowest part of the init phase
+        // Create the QApplication and show the splash before initializing the Python interpreter
+        // and running the init scripts of all modules, the slowest part of the init phase
         if (inGuiMode()) {
             if (!Gui::Application::startApplication(qtArguments)) {
                 // another instance took over
@@ -311,7 +311,7 @@ int main(int argc, char** argv)
             guiStarted = true;
         }
 
-        App::Application::initModules();
+        App::Application::initModules(options, pythonArguments);
 
         // Only if 'RunMode' is set to 'Gui' do the replacement
         if (App::Application::Config()["RunMode"] == "Gui") {

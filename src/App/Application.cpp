@@ -399,8 +399,6 @@ Application::Application(std::map<std::string,std::string> &mConfig)
 
     _stopRecomputeThread = false;
     _recomputeThread = std::thread(&Application::recomputeWorker, this);
-
-    setupPythonTypes();
 }
 
 Application::~Application()
@@ -2057,7 +2055,9 @@ void Application::destruct()
 
 #ifdef FC_DEBUG
     // Do this only in debug mode for memory leak checkers
-    cleanupUnits();
+    if (Py_IsInitialized()) {
+        cleanupUnits();
+    }
 #endif
 
     CleanupProcess::callCleanup();
@@ -2152,7 +2152,7 @@ StartupResult Application::init(const StartupOptions& options, ProcessArguments&
     if (result.shouldExit()) {
         return result;
     }
-    initModules();
+    initModules(options, arguments);
     return {};
 }
 
@@ -2212,9 +2212,12 @@ StartupResult Application::initConfiguration(const StartupOptions& options, Proc
     });
 }
 
-void Application::initModules()
+void Application::initModules(const StartupOptions& options, ProcessArguments& arguments)
 {
-    runInitStage([]() {
+    runInitStage([&]() {
+        initPython(options, arguments);
+        setupPythonTypes();
+
         // starting the init script
         Base::Console().log("Run App init script\n");
         try {
@@ -2554,9 +2557,6 @@ void Application::initStartupConfig(const ProcessArguments& arguments)
 
 StartupResult Application::initConfig(const StartupOptions& options, ProcessArguments& arguments)
 {
-    const int argc = arguments.count();
-    char** argv = arguments.argv();
-
     if (options.keepDeprecatedPaths) {
         mConfig["KeepDeprecatedPaths"] = "1";
     }
@@ -2573,10 +2573,6 @@ StartupResult Application::initConfig(const StartupOptions& options, ProcessArgu
 #   endif
 
     if (!Py_IsInitialized()) {
-        // init python
-        PyImport_AppendInittab ("FreeCAD", init_freecad_module);
-        PyImport_AppendInittab ("__FreeCADBase__", init_freecad_base_module);
-
         // Keep bytecode out of the installation, it breaks the signature of a macOS app bundle
         const auto pycachePrefix = _appDirs->getUserCachePath() / "pycache";
 #   ifdef FC_OS_WIN32
@@ -2590,39 +2586,12 @@ StartupResult Application::initConfig(const StartupOptions& options, ProcessArgu
         }
 #   endif
     }
-    else {
-        // "import FreeCAD" in a normal Python 3.12 interpreter would raise
-        //     Fatal Python error: PyImport_AppendInittab:
-        //         PyImport_AppendInittab() may not be called after Py_Initialize()
-        //  because the (external) interpreter is already initialized.
-        //  Therefore we use a workaround as described in https://stackoverflow.com/a/57019607
 
-        PyObject* sysModules = PyImport_GetModuleDict();
-
-        auto moduleName = "FreeCAD";
-        PyImport_AddModule(moduleName);
-        PyObject *pyModule = init_freecad_module();
-        PyDict_SetItemString(sysModules, moduleName, pyModule);
-        Py_DECREF(pyModule);
-
-        moduleName = "__FreeCADBase__";
-        PyImport_AddModule(moduleName);
-        pyModule = init_freecad_base_module();
-        PyDict_SetItemString(sysModules, moduleName, pyModule);
-        Py_DECREF(pyModule);
-    }
-
-    std::string pythonpath = Base::Interpreter().init(argc,argv);
-    if (!pythonpath.empty())
-        mConfig["PythonSearchPath"] = pythonpath;
-    else
-        Base::Console().warning("Encoding of Python paths failed\n");
-
-    // Runtime-only option effects stay outside the pure typed-to-configuration adapter.
-    if (options.pythonPaths) {
-        for (const auto& path : *options.pythonPaths) {
-            Base::Interpreter().addPythonPath(path.c_str());
-        }
+    // Program information is answered before the rest of the startup and needs the interpreter
+    // for the Python search path and the add-on versions. Otherwise the interpreter is left to
+    // initModules(), so the caller may show the splash before it starts.
+    if (options.request != StartupRequest::Run) {
+        initPython(options, arguments);
     }
 
     StartupResult optionResult = applyStartupOptionsToConfig(options, mConfig);
@@ -2631,7 +2600,6 @@ StartupResult Application::initConfig(const StartupOptions& options, ProcessArgu
     }
 
     // Init console ===========================================================
-    Base::PyGILStateLocker lock;
     _pConsoleObserverStd = new Base::ConsoleObserverStd();
     Base::Console().attachObserver(_pConsoleObserverStd);
     if (mConfig["LoggingConsole"] != "1") {
@@ -2778,6 +2746,63 @@ StartupResult Application::initConfig(const StartupOptions& options, ProcessArgu
     }
 
     return {};
+}
+
+void Application::initPython(const StartupOptions& options, ProcessArguments& arguments)
+{
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+
+    if (!Py_IsInitialized()) {
+        // init python
+        PyImport_AppendInittab ("FreeCAD", init_freecad_module);
+        PyImport_AppendInittab ("__FreeCADBase__", init_freecad_base_module);
+    }
+    else {
+        // "import FreeCAD" in a normal Python 3.12 interpreter would raise
+        //     Fatal Python error: PyImport_AppendInittab:
+        //         PyImport_AppendInittab() may not be called after Py_Initialize()
+        //  because the (external) interpreter is already initialized.
+        //  Therefore we use a workaround as described in https://stackoverflow.com/a/57019607
+
+        PyObject* sysModules = PyImport_GetModuleDict();
+
+        auto moduleName = "FreeCAD";
+        PyImport_AddModule(moduleName);
+        PyObject *pyModule = init_freecad_module();
+        PyDict_SetItemString(sysModules, moduleName, pyModule);
+        Py_DECREF(pyModule);
+
+        moduleName = "__FreeCADBase__";
+        PyImport_AddModule(moduleName);
+        pyModule = init_freecad_base_module();
+        PyDict_SetItemString(sysModules, moduleName, pyModule);
+        Py_DECREF(pyModule);
+    }
+
+    std::string pythonpath = Base::Interpreter().init(arguments.count(), arguments.argv());
+    if (!pythonpath.empty()) {
+        // keep a value given by --set-config, applied before when starting normally
+        mConfig.try_emplace("PythonSearchPath", pythonpath);
+    }
+    else {
+        Base::Console().warning("Encoding of Python paths failed\n");
+    }
+
+    // Runtime-only option effects stay outside the pure typed-to-configuration adapter.
+    if (options.pythonPaths) {
+        for (const auto& path : *options.pythonPaths) {
+            Base::Interpreter().addPythonPath(path.c_str());
+        }
+    }
+
+    // not known yet when logStatus() runs when starting normally, so log it here
+    if (auto it = mConfig.find("PythonSearchPath"); it != mConfig.end()) {
+        Base::Console().log("PythonSearchPath = {}\n", it->second);
+    }
 }
 
 void Application::SaveEnv(const char* s)
@@ -3067,15 +3092,7 @@ void Application::LoadParameters()
     _pcUserParamMngr->SetSerializer(new ParameterSerializer(mConfig["UserParameter"]));
 
     try {
-        if (_pcSysParamMngr->LoadOrCreateDocument() && mConfig["Verbose"] != "Strict") {
-            // Configuration file optional when using as Python module
-            if (!Py_IsInitialized()) {
-                Base::Console().warning("   Parameter does not exist, writing initial one\n");
-                Base::Console().message("   This warning normally means that FreeCAD is running for the first time\n"
-                                  "   or the configuration was deleted or moved. FreeCAD is generating the standard\n"
-                                  "   configuration.\n");
-            }
-        }
+        _pcSysParamMngr->LoadOrCreateDocument();
     }
     catch (const Base::Exception& e) {
         // try to proceed with an empty XML document
@@ -3092,14 +3109,6 @@ void Application::LoadParameters()
             const std::string userParamPath = getUserParameterTemplatePath();
             if (!userParamPath.empty()) {
                 _pcUserParamMngr->LoadDocument(userParamPath.c_str());
-            }
-
-            // Configuration file optional when using as Python module
-            if (!Py_IsInitialized()) {
-                Base::Console().warning("   User settings do not exist, writing initial one\n");
-                Base::Console().message("   This warning normally means that FreeCAD is running for the first time\n"
-                                  "   or your configuration was deleted or moved. The system defaults\n"
-                                  "   will be automatically generated for you.\n");
             }
         }
     }
