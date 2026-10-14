@@ -38,6 +38,7 @@
 #include <cstdio>
 #include <format>
 #include <map>
+#include <memory>
 #include <stdexcept>
 
 #include <QApplication>
@@ -114,6 +115,15 @@ static bool desktopFileIsAvailable(const QString&)
 }
 #endif
 
+// The QApplication already exists when the failure occurs after the splash has been shown.
+// Replace it by a plain one, as it expects a main window which never comes.
+static std::unique_ptr<QApplication> ensureQApplication(App::ProcessArguments& arguments)
+{
+    Gui::Application::destroyApplication();
+    qInstallMessageHandler(nullptr);
+    return std::make_unique<QApplication>(arguments.argc(), arguments.argv());
+}
+
 static void displayCritical(const QString& msg, bool preformatted = true)
 {
     if (inGuiMode()) {
@@ -172,7 +182,7 @@ int main(int argc, char** argv)
     // which is needed to use the system locale settings.
     (void)QLocale::system();
     // See https://forum.freecad.org/viewtopic.php?f=18&t=20600
-    // See Gui::Application::runApplication()
+    // See Gui::Application::startApplication()
     putenv("LC_NUMERIC=C");
     putenv("PYTHONPATH=");
 #elif defined(FC_OS_MACOSX)
@@ -232,6 +242,10 @@ int main(int argc, char** argv)
         App::Application::Config()["DesktopFileName"] = desktopFileName.toStdString();
     }
 #endif
+
+    // the QApplication keeps argc and argv, they must outlive it
+    auto qtArguments = processArguments;
+    bool guiStarted = false;
     try {
         // Init phase ===========================================================
         // sets the default run mode for FC, starts with gui if not overridden in InitConfig...
@@ -247,7 +261,8 @@ int main(int argc, char** argv)
         }
 
         // Inits the Application from the already parsed command line.
-        const App::StartupResult startup = App::Application::init(options, pythonArguments);
+        const App::StartupResult startup
+            = App::Application::initConfiguration(options, pythonArguments);
         if (startup.shouldExit()) {
 #if defined(FC_OS_WIN32)
             connectStartupStream(stdout);
@@ -271,7 +286,6 @@ int main(int argc, char** argv)
         if (desktopFileIsAvailable(desktopFileName)) {
             QGuiApplication::setDesktopFileName(desktopFileName);
         }
-
         std::map<std::string, std::string>::iterator it = App::Application::Config().find(
             "NavigationStyle"
         );
@@ -286,6 +300,19 @@ int main(int argc, char** argv)
 
         Gui::Application::initApplication();
 
+        // Create the QApplication and show the splash before running the init scripts of all
+        // modules, which is the slowest part of the init phase
+        if (inGuiMode()) {
+            if (!Gui::Application::startApplication(qtArguments)) {
+                // another instance took over
+                App::Application::destruct();
+                return 0;
+            }
+            guiStarted = true;
+        }
+
+        App::Application::initModules();
+
         // Only if 'RunMode' is set to 'Gui' do the replacement
         if (App::Application::Config()["RunMode"] == "Gui") {
             Base::Interpreter().replaceStdOutput();
@@ -299,9 +326,10 @@ int main(int argc, char** argv)
         exit(1);
     }
     catch (const Base::Exception& e) {
-        // Popup an own dialog box instead of that one of Windows
-        auto qtArguments = processArguments;
-        QApplication app(qtArguments.argc(), qtArguments.argv());
+        // Popup an own dialog box instead of that one of Windows. Qt has already removed the
+        // options it handled from qtArguments, so use a fresh copy.
+        auto dialogArguments = processArguments;
+        auto app = ensureQApplication(dialogArguments);
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr("While initializing %1 the following exception occurred: '%2'\n\n")
                           .arg(appName, QString::fromUtf8(e.what()));
@@ -333,9 +361,10 @@ int main(int argc, char** argv)
         return 100;
     }
     catch (...) {
-        // Popup an own dialog box instead of that one of Windows
-        auto qtArguments = processArguments;
-        QApplication app(qtArguments.argc(), qtArguments.argv());
+        // Popup an own dialog box instead of that one of Windows. Qt has already removed the
+        // options it handled from qtArguments, so use a fresh copy.
+        auto dialogArguments = processArguments;
+        auto app = ensureQApplication(dialogArguments);
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr(
                           "Unknown runtime error occurred while initializing %1.\n\n"
@@ -355,9 +384,8 @@ int main(int argc, char** argv)
     std::streambuf* oldcerr = std::cerr.rdbuf(&stdcerr);
 
     try {
-        if (inGuiMode()) {
-            auto qtArguments = processArguments;
-            Gui::Application::runApplication(qtArguments);
+        if (guiStarted) {
+            Gui::Application::runApplication();
         }
         else {
             App::Application::runApplication();
