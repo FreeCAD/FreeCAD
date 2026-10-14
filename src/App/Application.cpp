@@ -2139,16 +2139,39 @@ void initExceptions()
     new Base::ExceptionProducer<Base::PropertyError>;
     // NOLINTEND
 }
+
+// run a stage of the init phase, forcing the log to flush if it fails
+template<typename Stage>
+decltype(auto) runInitStage(Stage&& stage)
+{
+    try {
+        return stage();
+    }
+    catch (...) {
+        Application::destructObserver();
+        throw;
+    }
+}
 }
 
 StartupResult Application::init(const StartupOptions& options, ProcessArguments& arguments)
+{
+    StartupResult result = initConfiguration(options, arguments);
+    if (result.shouldExit()) {
+        return result;
+    }
+    initModules();
+    return {};
+}
+
+StartupResult Application::initConfiguration(const StartupOptions& options, ProcessArguments& arguments)
 {
     if (arguments.count() == 0) {
         throw Base::ValueError("Application initialization requires argv[0]");
     }
 
     const bool isPythonModule = Py_IsInitialized() != 0;
-    try {
+    return runInitStage([&]() -> StartupResult {
         // Establish the initial Base snapshot before application or GUI preferences can override it.
         Base::publishNumericLocaleContext(
             Base::createNumericLocaleContext()
@@ -2196,12 +2219,25 @@ StartupResult Application::init(const StartupOptions& options, ProcessArguments&
 
         initApplication();
         return {};
-    }
-    catch (...) {
-        // force the log to flush
-        destructObserver();
-        throw;
-    }
+    });
+}
+
+void Application::initModules()
+{
+    runInitStage([]() {
+        // starting the init script
+        Base::Console().log("Run App init script\n");
+        try {
+            Base::Interpreter().runString(Base::ScriptFactory().ProduceScript("CMakeVariables"));
+            Base::Interpreter().runString(Base::ScriptFactory().ProduceScript("FreeCADInit"));
+        }
+        catch (const Base::Exception& e) {
+            e.reportException();
+        }
+
+        // seed randomizer
+        srand(time(nullptr));
+    });
 }
 
 // clang-format off
@@ -2748,8 +2784,8 @@ void Application::initCrashReporter(bool installHandlers)
 
 void Application::initApplication()
 {
-    // interpreter and Init script ==========================================================
-    // register scripts
+    // Init scripts ==========================================================================
+    // register scripts, they are run by initModules()
     new Base::ScriptProducer( "CMakeVariables", CMakeVariables );
     new Base::ScriptProducer( "FreeCADInit",    FreeCADInit    );
     new Base::ScriptProducer( "FreeCADTest",    FreeCADTest    );
@@ -2772,19 +2808,6 @@ void Application::initApplication()
 #if defined (_DEBUG)
     Base::Console().log("Application is built with debug information\n");
 #endif
-
-    // starting the init script
-    Base::Console().log("Run App init script\n");
-    try {
-        Base::Interpreter().runString(Base::ScriptFactory().ProduceScript("CMakeVariables"));
-        Base::Interpreter().runString(Base::ScriptFactory().ProduceScript("FreeCADInit"));
-    }
-    catch (const Base::Exception& e) {
-        e.reportException();
-    }
-
-    // seed randomizer
-    srand(time(nullptr));
 }
 
 std::list<std::string> Application::getCmdLineFiles()

@@ -735,8 +735,23 @@ public:
     /** Initialize from options parsed by the process entry point.
      *
      * The caller keeps the argument buffers alive through startup.
+     *
+     * This is the same as calling initConfiguration() followed by initModules(),
+     * unless the former asks to exit.
      */
     static StartupResult init(const StartupOptions& options, ProcessArguments& arguments);
+
+    /**
+     * @brief Initialize the configuration, parameters, Python interpreter and the application.
+     *
+     * The first stage of init(). It leaves the module init scripts to initModules(), so the
+     * caller may do some work in between, e.g. show a splash screen.
+     * When the result asks to exit, initModules() must not be called.
+     */
+    static StartupResult initConfiguration(const StartupOptions& options, ProcessArguments& arguments);
+
+    /// Run the init scripts of all modules, the second stage of init().
+    static void initModules();
 
     /// Initialize FreeCAD's type system for objects, properties, etc.
     static void initTypes();
