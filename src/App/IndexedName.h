@@ -82,7 +82,8 @@ public:
         }
         else {
             set(name);
-            if (_index > 0) {
+            // A rejected name stays null, without the index
+            if (_index > 0 && !isNull()) {
                 this->index = _index;
             }
         }

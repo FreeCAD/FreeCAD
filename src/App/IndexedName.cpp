@@ -23,6 +23,7 @@
 // NOLINTNEXTLINE
 
 #include <cstdlib>
+#include <string_view>
 #include <unordered_set>
 
 #include "IndexedName.h"
@@ -89,10 +90,11 @@ void IndexedName::set(const char* name,
     }
 
     // Make sure that every character is either an ASCII letter (upper or lowercase), or an
-    // underscore. If any other character appears, reject the entire string.
+    // underscore. If any other character appears, or there is no type at all (a bare number),
+    // reject the entire string.
     // When we support C++20 we can use std::span<> to eliminate the clang-tidy warning
     // NOLINTNEXTLINE cppcoreguidelines-pro-bounds-pointer-arithmetic
-    if (std::any_of(name, name + suffixPosition, isInvalidChar)) {
+    if (suffixPosition == 0 || std::any_of(name, name + suffixPosition, isInvalidChar)) {
         this->type = "";
         this->index = 0;
         return;
@@ -101,7 +103,7 @@ void IndexedName::set(const char* name,
     // If a list of allowedNames was provided, see if our set name matches one of those
     // allowedNames: if it does, reference that memory location and return.
     for (const auto* typeName : allowedNames) {
-        if (std::strncmp(name, typeName, suffixPosition) == 0) {
+        if (std::string_view(name, suffixPosition) == typeName) {
             this->type = typeName;
             return;
         }
