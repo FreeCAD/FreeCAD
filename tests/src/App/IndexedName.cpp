@@ -127,6 +127,19 @@ TEST_F(IndexedNameTest, constructionNumberInName)
     EXPECT_STREQ(indexedName.getType(), "");
 }
 
+// An explicit index does not make a rejected name valid
+TEST_F(IndexedNameTest, nameAndIndexConstructionRejectedName)
+{
+    for (const char* name : {"12", "", "INVALID42NAME"}) {
+        // Act
+        auto indexedName = Data::IndexedName(name, 5);
+
+        // Assert
+        EXPECT_TRUE(indexedName.isNull()) << "name " << name;
+        EXPECT_EQ(indexedName.getIndex(), 0) << "name " << name;
+    }
+}
+
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
 {
     // Act
@@ -148,6 +161,12 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
 
     // Assert
     EXPECT_STREQ(indexedName.getType(), "");
+
+    // Act: a prefix of an allowed type is not that type
+    indexedName = Data::IndexedName("ED19", allowedTypes, false);
+
+    // Assert
+    EXPECT_STREQ(indexedName.getType(), "");
 }
 
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithAllowOthers)
@@ -158,6 +177,21 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionWithAllowOthers)
     // Assert
     EXPECT_STREQ(indexedName.getType(), "NOT_IN_THE_LIST");
     EXPECT_EQ(indexedName.getIndex(), 42);
+}
+
+// A bare number has no type: it is a null name, without the index, whether or not other types
+// are allowed
+TEST_F(IndexedNameTest, nameAndTypeListConstructionBareNumber)
+{
+    for (const bool allowOthers : {false, true}) {
+        // Act
+        auto indexedName = Data::IndexedName("12", allowedTypes, allowOthers);
+
+        // Assert
+        EXPECT_TRUE(indexedName.isNull()) << "allowOthers " << allowOthers;
+        EXPECT_STREQ(indexedName.getType(), "") << "allowOthers " << allowOthers;
+        EXPECT_EQ(indexedName.getIndex(), 0) << "allowOthers " << allowOthers;
+    }
 }
 
 // Check that the same memory location is used for two names that are not in the allowedTypes list
