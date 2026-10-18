@@ -29,29 +29,31 @@ import math
 
 import FreeCAD
 import Part
+from PathScripts import PathUtils
 from PySide import QtCore
 
 import Path
 import Path.Base.Util as PathUtil
 import Path.Op.Base as PathOp
-import Path.Op.SurfaceSupport as SurfaceSupport
-import Path.Base.Generator.rotary_dropcutter as rotary_dropcutter
-import Path.Base.Generator.rotary_parallel as rotary_parallel
-import Path.Base.Generator.rotary_rings as rotary_rings
-import Path.Base.Generator.rotary_spiral as rotary_spiral
-import Path.Base.Generator.rotary_wrap as rotary_wrap
-import PathScripts.PathUtils as PathUtils
+from Path.Base.Generator import (
+    rotary_dropcutter,
+    rotary_parallel,
+    rotary_rings,
+    rotary_spiral,
+    rotary_wrap,
+)
+from Path.Op import SurfaceSupport
 from Path.Tool.shape import ToolBitShape
 
 # OCL is loaded lazily in opExecute so the module can be imported in
 # environments without OCL (for non-execute access like loading saved
 # documents).
 try:
-    import ocl  # noqa: F401  (preferred name on some packagings)
-except ImportError:  # pragma: no cover
+    import ocl
+except ImportError:
     try:
-        import opencamlib as ocl  # noqa: F401
-    except ImportError:  # pragma: no cover
+        import opencamlib as ocl
+    except ImportError:
         ocl = None
 
 
@@ -98,7 +100,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
 
     def initOpProperties(self, obj, warn=False):
         Path.Log.track()
-        self.addNewProps = list()
+        self.addNewProps = []
         for prtyp, nm, grp, tt in self.opPropertyDefinitions():
             if not hasattr(obj, nm):
                 obj.addProperty(prtyp, nm, grp, tt)
@@ -294,10 +296,10 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         }
         if dataType == "raw":
             return enums
-        data = list()
+        data = []
         idx = 0 if dataType == "translated" else 1
-        for k in enums:
-            data.append((k, [tup[idx] for tup in enums[k]]))
+        for k, v in enums.items():
+            data.append((k, [tup[idx] for tup in v]))
         return data
 
     def opPropertyDefaults(self, obj, job):
@@ -320,7 +322,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             try:
                 setattr(obj, name, value)
             except Exception as e:
-                Path.Log.warning("RotarySurface: failed to set default for {}: {}".format(name, e))
+                Path.Log.warning(f"RotarySurface: failed to set default for {name}: {e}")
 
         obj.MaxFeed = 0.0  # 0 == unset; will fall back to tool-controller rapid
 
@@ -332,7 +334,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             obj.StopAngle = min(360, angle_max)
         except ValueError as e:
             axis_label = None
-            Path.Log.error("Rotary Surface: {}".format(e))
+            Path.Log.error(f"Rotary Surface: {e}")
 
         # Initialize axial extents from stock if cylindrical.
         if job.Stock and hasattr(job.Stock, "Shape") and not job.Stock.Shape.isNull():
@@ -348,7 +350,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             obj.StartX = axis_min
             obj.StopX = axis_max
         except ValueError as e:
-            Path.Log.error("Rotary Surface: {}".format(e))
+            Path.Log.error(f"Rotary Surface: {e}")
 
     # ------------------------------------------------------------------
     # Machine + stock validation
@@ -368,7 +370,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             try:
                 machine = job.Proxy.getMachine()
             except Exception as e:  # pragma: no cover - defensive
-                Path.Log.debug("getMachine failed: {}".format(e))
+                Path.Log.debug(f"getMachine failed: {e}")
                 machine = None
 
         if machine is None:
@@ -404,7 +406,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         if az > 0.99 and ax < 0.05 and ay < 0.05:
             raise ValueError("Rotary axis along world Z is not supported in v1.")
         raise ValueError(
-            "Rotary axis must be aligned with world X or Y in v1; got {}".format((v.x, v.y, v.z))
+            f"Rotary axis must be aligned with world X or Y in v1; got {(v.x, v.y, v.z)}"
         )
 
     def _face_bounds(self, base_list, axis_label, linear_deflection):
@@ -446,14 +448,10 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                         th = math.degrees(math.atan2(v.x, v.z))
                     if th < 0:
                         th += 360.0
-                    if ax < ax_min:
-                        ax_min = ax
-                    if ax > ax_max:
-                        ax_max = ax
-                    if th < th_min:
-                        th_min = th
-                    if th > th_max:
-                        th_max = th
+                    ax_min = min(ax, ax_min)
+                    ax_max = max(ax, ax_max)
+                    th_min = min(th, th_min)
+                    th_max = max(th, th_max)
         if not found:
             return None
         return ax_min, ax_max, th_min, th_max
@@ -479,9 +477,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         # ~0.1 deg tolerance: cos(0.1deg) ~= 0.9999985
         if dot < 0.9999985:
             raise ValueError(
-                "Stock cylinder axis is not aligned with world {} (dot={:.6f}).".format(
-                    axis_label, dot
-                )
+                f"Stock cylinder axis is not aligned with world {axis_label} (dot={dot:.6f})."
             )
 
         if axis_label == "X":
@@ -514,14 +510,14 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 job
             )
         except ValueError as e:
-            Path.Log.error("Rotary Surface: {}".format(e))
+            Path.Log.error(f"Rotary Surface: {e}")
             return
 
         # Validate stock.
         try:
             stock_radius, _, _ = self._get_stock_data(self.stock, axis_label)
         except ValueError as e:
-            Path.Log.error("Rotary Surface: {}".format(e))
+            Path.Log.error(f"Rotary Surface: {e}")
             return
 
         # Validate angular extents against machine limits (warn only).
@@ -529,8 +525,8 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         stop_deg = float(obj.StopAngle.Value)
         if not (amin <= start_deg <= amax) or not (amin <= stop_deg <= amax):
             Path.Log.warning(
-                "Rotary Surface: angular extents [{}..{}] exceed "
-                "machine rotary limits [{}..{}].".format(start_deg, stop_deg, amin, amax)
+                f"Rotary Surface: angular extents [{start_deg}..{stop_deg}] exceed "
+                f"machine rotary limits [{amin}..{amax}]."
             )
 
         # Build STL from job.Model (after sanity-check we have at least one).
@@ -563,14 +559,14 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             tol = float(obj.LinearDeflection.Value)
             if offset > tol:
                 Path.Log.warning(
-                    "Rotary Surface: part centroid is {:.3f}mm off the rotary "
-                    "axis (> LinearDeflection {:.3f}mm). Re-center the part "
-                    "on the spin axis or expect uneven cuts.".format(offset, tol)
+                    f"Rotary Surface: part centroid is {offset:.3f}mm off the rotary "
+                    f"axis (> LinearDeflection {tol:.3f}mm). Re-center the part "
+                    "on the spin axis or expect uneven cuts."
                 )
         try:
             stl = SurfaceSupport._makeSTL(model, obj, ocl)
         except Exception as e:
-            Path.Log.error("Rotary Surface: failed to tessellate model: {}".format(e))
+            Path.Log.error(f"Rotary Surface: failed to tessellate model: {e}")
             return
 
         # Tool-shape advisory: flat cutters give poor results on curved
@@ -582,8 +578,8 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             tool_type = str(self.tool.ShapeName).lower()
         if tool_type and not (tool_type == "bullnose" or ToolBitShape.is_ball_end(tool_type)):
             Path.Log.warning(
-                "Rotary Surface: tool shape '{}' is not ideal for "
-                "rotary surfacing; consider a ball-end or bull-nose tool.".format(tool_type)
+                f"Rotary Surface: tool shape '{tool_type}' is not ideal for "
+                "rotary surfacing; consider a ball-end or bull-nose tool."
             )
 
         # Build OCL cutter from the tool controller.
@@ -651,9 +647,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                     return
                 Path.Log.info(
                     "Rotary Surface: restricted to selected faces — axial "
-                    "[{:.2f}..{:.2f}], angular [{:.2f}..{:.2f}].".format(
-                        x_min, x_max, start_deg, stop_deg
-                    )
+                    f"[{x_min:.2f}..{x_max:.2f}], angular [{start_deg:.2f}..{stop_deg:.2f}]."
                 )
 
         # x grid: dense enough to interpolate well across the spiral.
@@ -670,7 +664,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         try:
             radii = rotary_dropcutter.sample(stl, axis_vec, xs, thetas, cutter)
         except Exception as e:
-            Path.Log.error("Rotary Surface: dropcutter sampling failed: {}".format(e))
+            Path.Log.error(f"Rotary Surface: dropcutter sampling failed: {e}")
             return
 
         # Compute MaxFeed default if user left it at 0.
@@ -687,7 +681,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             r
             for row in (radii.tolist() if hasattr(radii, "tolist") else radii)
             for r in row
-            if not (r is None or (r != r))  # NaN check
+            if not (r is None or math.isnan(r))
         ]
         min_surface_r = min(valid_radii) if valid_radii else 0.0
         gap = max(0.0, stock_radius - (min_surface_r + stock_to_leave))
@@ -706,30 +700,30 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 cutter_z_floor = None
 
             pattern = str(obj.CutPattern)
-            generator_kwargs = dict(
-                radii=radii,
-                xs=xs,
-                thetas=thetas,
-                rotary_letter=rotary_letter,
-                rotary_axis=axis_label,
-                x_min=x_min,
-                x_max=x_max,
-                theta_start=math.radians(start_deg),
-                theta_end=math.radians(stop_deg),
-                axial_stepover=step_over,
-                angular_resolution=ang_res_rad,
-                radial_stock_to_leave=stock_to_leave,
-                cut_mode=str(obj.CutMode),
-                safe_height=float(obj.SafeHeight.Value),
-                clearance_height=float(obj.ClearanceHeight.Value),
-                horiz_feed=self.horizFeed,
-                vert_feed=self.vertFeed,
-                horiz_rapid=self.horizRapid,
-                vert_rapid=self.vertRapid,
-                max_feed=max_feed,
-                cutter_z_floor=cutter_z_floor,
-                feed_mode=str(obj.FeedMode),
-            )
+            generator_kwargs = {
+                "radii": radii,
+                "xs": xs,
+                "thetas": thetas,
+                "rotary_letter": rotary_letter,
+                "rotary_axis": axis_label,
+                "x_min": x_min,
+                "x_max": x_max,
+                "theta_start": math.radians(start_deg),
+                "theta_end": math.radians(stop_deg),
+                "axial_stepover": step_over,
+                "angular_resolution": ang_res_rad,
+                "radial_stock_to_leave": stock_to_leave,
+                "cut_mode": str(obj.CutMode),
+                "safe_height": float(obj.SafeHeight.Value),
+                "clearance_height": float(obj.ClearanceHeight.Value),
+                "horiz_feed": self.horizFeed,
+                "vert_feed": self.vertFeed,
+                "horiz_rapid": self.horizRapid,
+                "vert_rapid": self.vertRapid,
+                "max_feed": max_feed,
+                "cutter_z_floor": cutter_z_floor,
+                "feed_mode": str(obj.FeedMode),
+            }
             if pattern == "Rings":
                 raw_commands = rotary_rings.generate(**generator_kwargs)
             elif pattern == "Parallel":
