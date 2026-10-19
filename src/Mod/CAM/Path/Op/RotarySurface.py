@@ -123,7 +123,9 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "StartX",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Axial start position along the rotary axis."
+                    "App::Property",
+                    "Axial start position along the rotary axis (mm)."
+                    "\nDefines the lower end of the surfaced region.",
                 ),
             ),
             (
@@ -131,20 +133,31 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "StopX",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Axial stop position along the rotary axis."
+                    "App::Property",
+                    "Axial stop position along the rotary axis (mm)."
+                    "\nMust be greater than Start X.",
                 ),
             ),
             (
                 "App::PropertyAngle",
                 "StartAngle",
                 "Rotary",
-                QtCore.QT_TRANSLATE_NOOP("App::Property", "Angular start position (degrees)."),
+                QtCore.QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "Angular start position (degrees, unwound)."
+                    "\nWhere the rotary begins; allows partial-revolution surfacing.",
+                ),
             ),
             (
                 "App::PropertyAngle",
                 "StopAngle",
                 "Rotary",
-                QtCore.QT_TRANSLATE_NOOP("App::Property", "Angular stop position (degrees)."),
+                QtCore.QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "Angular stop position (degrees, unwound)."
+                    "\n360 covers a full revolution."
+                    "\n\nWarns at execute if it exceeds the machine's rotary axis limits.",
+                ),
             ),
             (
                 "App::PropertyDistance",
@@ -152,7 +165,10 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Axial advance per full revolution of the rotary axis " "(spiral pitch).",
+                    "Axial advance per full revolution (mm)."
+                    "\n\nSpiral: pitch."
+                    "\nRings: distance between rings."
+                    "\nParallel: also drives the angular stepover, derived as StepOver / max_radius.",
                 ),
             ),
             (
@@ -161,7 +177,8 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Angular spacing between sampled toolpath points (degrees).",
+                    "Angular sample density along the cutting direction (degrees)."
+                    "\nSmaller = smoother surface but more G-code; 5–15° is typical.",
                 ),
             ),
             (
@@ -169,7 +186,9 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "RadialStockToLeave",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Set how much stock to leave on the walls for the operation."
+                    "App::Property",
+                    "How much stock to leave on the walls for this operation."
+                    "\nUse a small positive value for a finish allowance; 0 cuts directly to the surface.",
                 ),
             ),
             (
@@ -177,7 +196,11 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "CutMode",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Climb or Conventional cutting direction."
+                    "App::Property",
+                    "Climb: rotary advances in the positive direction."
+                    "\n\nConventional: rotary advances in the negative direction."
+                    "\n\nAffects the sign of A in cutting moves."
+                    "\nPick to match how the cutter engages the material on your machine.",
                 ),
             ),
             (
@@ -186,14 +209,26 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Toolpath pattern. Supports Spiral, Parallel, Rings.",
+                    "Spiral: continuous helical sweep — fastest, best surface continuity."
+                    "\n\nParallel: axial zig-zag passes stepped over angularly."
+                    "\n\nRings: full-revolution rings stepped axially."
+                    "\n\nAll three produce continuous 4-axis XYZA motion.",
                 ),
             ),
             (
                 "App::PropertyEnumeration",
                 "FeedMode",
                 "Rotary",
-                QtCore.QT_TRANSLATE_NOOP("App::Property", "Feed-rate strategy."),
+                QtCore.QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "How the tool controller's HorizFeed is interpreted."
+                    "\n\nAxial Only: emit F=HorizFeed on every cut move."
+                    "\nThe controller's own feed math determines how the rotary keeps up."
+                    "\nF values in the G-code are constant."
+                    "\n\nSurface Speed: scale F per move so the cutter contact point holds"
+                    "\nHorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r)."
+                    "\nF varies with radius and is capped by Max Feed.",
+                ),
             ),
             (
                 "App::PropertyFloat",
@@ -201,9 +236,11 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Effective feed clamp (mm/min); used to handle the "
-                    "centerline singularity as r approaches zero. 0 means "
-                    "fall back to the tool controller rapid rate.",
+                    "Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min)."
+                    "\nPrevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline."
+                    "\n\n0 = unset; falls back to max(HorizRapid, VertRapid, 1000)."
+                    "\n\nWhen Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap."
+                    "\n\nClamp events are summarized in the log at end of path.",
                 ),
             ),
             (
@@ -212,8 +249,8 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "If true and Base is populated, restrict the toolpath "
-                    "to the projected (axial, angular) extents of selected faces.",
+                    "When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part."
+                    "\nWhen unchecked, the toolpath covers the full (Start X…Stop X / Start Angle…Stop Angle) window.",
                 ),
             ),
             (
