@@ -46,7 +46,7 @@ import FreeCAD
 import Part
 
 import Path
-import Path.Base.Generator.rotation as rotation
+from Path.Base.Generator import rotation
 import Path.Base.Util as PathUtil
 import Path.Main.Job as PathJob
 import Path.Main.Workplane as PathWorkplane
@@ -55,8 +55,8 @@ import Path.Op.Engrave as PathEngrave
 import Path.Op.MillFacing as PathMillFacing
 import Path.Op.Profile as PathProfile
 import Path.Op.Util as PathOpUtil
-import CAMTests.PathTestUtils as PathTestUtils
-import PathScripts.PathUtils as PathUtils
+from CAMTests import PathTestUtils
+from PathScripts import PathUtils
 
 from FreeCAD import Vector
 
@@ -133,7 +133,6 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
     def _facing(self, name, plane, start, final, clearance, safe):
         op = PathMillFacing.Create(name)
         op.Workplane = plane
-        self.doc.recompute()
         for prop, val in (
             ("StartDepth", start),
             ("FinalDepth", final),
@@ -189,7 +188,7 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
         self.doc.recompute()
         clone = job.Model.Group[0]
         hole = [
-            "Face%d" % i
+            f"Face{i}"
             for i, f in enumerate(clone.Shape.Faces, 1)
             if isinstance(f.Surface, Part.Cylinder)
         ]
@@ -210,7 +209,7 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
         frame, the frame its path is made in. It used to hand linking the
         world model: on a plane through the top face (Z 50) the box was read
         as standing from 0 to 50 above the plane, not from -50 to 0."""
-        import Path.Base.Generator.linking as linking
+        from Path.Base.Generator import linking
         import Path.Op.Helix as PathHelix
 
         drilled = self.doc.addObject("Part::Feature", "TwoHoles")
@@ -224,7 +223,7 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
         self.doc.recompute()
         clone = job.Model.Group[0]
         holes = [
-            "Face%d" % i
+            f"Face{i}"
             for i, f in enumerate(clone.Shape.Faces, 1)
             if isinstance(f.Surface, Part.Cylinder)
         ]
@@ -329,7 +328,7 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
                     e_s.valueAt((e_s.FirstParameter + e_s.LastParameter) / 2)
                 )
                 mid_p = e_p.valueAt((e_p.FirstParameter + e_p.LastParameter) / 2)
-                self.assertTrue(mid_s.isEqual(mid_p, 1e-6), "%s != %s" % (mid_s, mid_p))
+                self.assertTrue(mid_s.isEqual(mid_p, 1e-6), f"{mid_s} != {mid_p}")
             pos_s = Vector(c.x, c.y, c.z)
             pos_p = Vector(pc.x, pc.y, pc.z)
 
@@ -509,11 +508,11 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
         top = None
         for i, f in enumerate(model.Shape.Faces):
             if (f.normalAt(0, 0) - Vector(0, 0, 1)).Length < 1e-6:
-                top = "Face%d" % (i + 1)
+                top = f"Face{i + 1}"
         plane = PathWorkplane.createWorkplane(self.job, model, top)
         self.assertTrue(
             plane.Placement.Base.isEqual(Vector(50, 50, 50), 1e-6),
-            "origin should be the face centroid, got %s" % plane.Placement.Base,
+            f"origin should be the face centroid, got {plane.Placement.Base}",
         )
 
     def test_depthOfFeatureMeasuresFromTheOrigin(self):
@@ -750,6 +749,6 @@ class TestPostWorkplaneFrames(PathTestUtils.PathTestBase):
         got = _cutPoints(items[1].path)
         self.assertEqual(len(got), len(expected))
         for g, e in zip(got, expected):
-            self.assertTrue(g.isEqual(e, 1e-5), "%s != %s" % (g, e))
+            self.assertTrue(g.isEqual(e, 1e-5), f"{g} != {e}")
         # and the machine frame is Z-up: a cut at plane depth -2 is level in Z
         self.assertAlmostEqual(got[0].z, got[1].z, places=6)
