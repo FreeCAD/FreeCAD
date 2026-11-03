@@ -13,6 +13,8 @@
 #include <Base/Stream.h>
 #include <Base/TimeInfo.h>
 #include <src/TempDirectory.h>
+#include <utility>
+#include <vector>
 
 class FileInfoTest: public ::testing::Test
 {
@@ -469,4 +471,49 @@ TEST(FileInfoSafeArchiveEntryPathTest, HostileNamesCannotEscapeWhenJoined)
     // the loop above without a single containment check ever running.
     EXPECT_EQ(rejected + contained, hostile.size());
     EXPECT_GT(contained, 0U);
+}
+
+TEST(FileInfoNetworkPath, localPathsAreNotNetworkPaths)
+{
+    for (const char* path :
+         {R"(C:/models/part.FCStd)",
+          R"(C:\models\part.FCStd)",
+          R"(/home/user/part.FCStd)",
+          R"(relative/part.FCStd)",
+          R"(\\?\C:\models\part.FCStd)",
+          R"(//./D:/models/part.FCStd)"}) {
+        const Base::FileInfo info(path);
+        EXPECT_FALSE(info.isNetworkPath()) << path;
+        EXPECT_EQ(info.networkHost(), "") << path;
+    }
+}
+
+TEST(FileInfoNetworkPath, uncPathsReportTheirHost)
+{
+    const std::vector<std::pair<const char*, const char*>> pathsAndHosts {
+        {R"(\\Server\share\part.FCStd)", "server"},
+        {R"(//server/share/part.FCStd)", "server"},
+        {R"(\\?\UNC\server\share\part.FCStd)", "server"},
+        {R"(//./unc/server/share/part.FCStd)", "server"},
+        {R"(\\server@SSL@443\DavWWWRoot\part.FCStd)", "server@ssl@443"},
+        {R"(\\192.168.1.10\share\part.FCStd)", "192.168.1.10"},
+    };
+    for (const auto& [path, host] : pathsAndHosts) {
+        const Base::FileInfo info(path);
+        EXPECT_TRUE(info.isNetworkPath()) << path;
+        EXPECT_EQ(info.networkHost(), host) << path;
+    }
+}
+
+TEST(FileInfoNetworkPath, deviceNamespacePathsAreNetworkPathsWithoutHost)
+{
+    for (const char* path :
+         {R"(\\?\GLOBALROOT\Device\Mup\server\share\part.FCStd)",
+          R"(\\.\pipe\name)",
+          R"(\\?\UNC\)",
+          R"(//)"}) {
+        const Base::FileInfo info(path);
+        EXPECT_TRUE(info.isNetworkPath()) << path;
+        EXPECT_EQ(info.networkHost(), "") << path;
+    }
 }
