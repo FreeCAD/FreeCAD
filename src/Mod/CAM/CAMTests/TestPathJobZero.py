@@ -257,6 +257,42 @@ class TestJobZeroFixtures(_Job):
                 self.assertEqual([e.split()[1] for e in ends], ["X10.000"] * 3, (order, name))
 
 
+class TestJobZeroHeights(_Job):
+    """A height a post reads from the operation, measured as the path it writes is."""
+
+    def drill(self):
+        op = PathCustom.Create("Op", parentJob=self.job)
+        op.Gcode = ["G81 X2 Y2 Z0 R16 F100"]
+        op.addProperty("App::PropertyDistance", "ClearanceHeight", "Test", "")
+        op.ClearanceHeight = 18
+        self.doc.recompute()
+        return op
+
+    def test_program_height_is_measured_from_the_zero(self):
+        self.moveZero(10, 20, 5)
+        self.assertRoughly(PathWorkplane.programHeight(self.job, self.drill(), 18), 13)
+
+    def test_program_height_is_in_the_operation_frame(self):
+        self.moveZero(10, 20, 5)
+        op = self.drill()
+        plane = PathWorkplane.createWorkplane(
+            self.job, placement=FreeCAD.Placement(Vector(30, 0, 20), FreeCAD.Rotation())
+        )
+        op.Workplane = plane
+        self.doc.recompute()
+        self.assertRoughly(PathWorkplane.programHeight(self.job, op, 18), 33)
+
+    def test_dynapath_4060_second_reference_plane(self):
+        from Path.Post.Processor import PostProcessorFactory
+
+        self.drill()
+        self.moveZero(0, 0, 5)
+        self.job.PostProcessorArgs = "--no-header --no-comments --no-show-editor"
+        post = PostProcessorFactory.get_post_processor(self.job, "dynapath_4060_legacy")
+        gcode = "\n".join(text for _, text in post.export())
+        self.assertIn("O13.000R11.000", gcode)
+
+
 class TestJobZeroWords(PathTestUtils.PathTestBase):
     """What a moved zero shifts in a path typed by hand."""
 
