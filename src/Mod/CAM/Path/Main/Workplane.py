@@ -334,6 +334,14 @@ def fromProgram(job, placement):
     return zeroPlacement(job).multiply(placement)
 
 
+def programHeight(job, source, height):
+    """programHeight(job, source, height) ... height, measured in the frame of the operation
+    source, as the Job's program reads it: for a post that writes a height it read from the
+    operation rather than the path."""
+    placement = getattr(source, "Placement", None) or FreeCAD.Placement()
+    return toProgram(job, placement).multVec(FreeCAD.Vector(0, 0, height)).z
+
+
 # a placement in a Job template, by the names the stock's uses: numbers only, for a version that
 # decodes a template's every list as a list of dicts fails on a list of numbers
 PlacementKeys = ("posX", "posY", "posZ", "rotX", "rotY", "rotZ", "rotW")

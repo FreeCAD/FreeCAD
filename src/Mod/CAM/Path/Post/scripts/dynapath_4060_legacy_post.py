@@ -36,6 +36,7 @@ import shlex
 import Path.Base.Util as PathUtil
 import Path.Post.Utils as PostUtils
 import PathScripts.PathUtils as PathUtils
+from Path.Main.Workplane import programHeight
 from builtins import open as pyopen
 
 TOOLTIP = """
@@ -512,8 +513,13 @@ def parse(pathobj):
                     # order to avoid obstacles. The "O" overrides "R", so set them both equal if you
                     # don't need the 2nd reference plane.
                     elif (param == "R") and ((command in QCYCLE_RANGE)):
+                        # a Postable reads as placed: its source has the operation's frame
+                        source = getattr(pathobj, "source", pathobj)
+                        clearance = programHeight(
+                            PathUtils.findParentJob(source), source, pathobj.ClearanceHeight.Value
+                        )
                         outstring.insert(
-                            6, "O" + fmtLength(pathobj.ClearanceHeight.Value)
+                            6, "O" + fmtLength(clearance)
                         )  # Insert "O" param for 2nd reference plane (Clearance Height)
                         outstring.append(
                             param + fmtLength(c.Parameters["R"])
