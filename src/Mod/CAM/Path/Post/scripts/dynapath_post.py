@@ -53,6 +53,7 @@ import Path
 
 import Constants
 import Path.Base.Util as PathUtil
+from Path.Main.Workplane import programHeight
 from Path.Post.Processor import PostProcessor, SCOPE_MACHINE, SCOPE_JOB
 from Machine.models.machine import OutputUnits
 
@@ -278,15 +279,15 @@ class DynapathPost(PostProcessor):
         name = re.sub(r"[^A-Za-z0-9]", "", name)[:PROGRAM_NAME_LENGTH]
         return self._upper(name)
 
-    @staticmethod
-    def _clearance_height(source):
-        """The clearance height of the operation a posted item came from, in mm."""
+    def _clearance_height(self, source):
+        """The clearance height of the operation a posted item came from, in mm, as the program
+        reads it."""
         if source is None:
             return None
         for obj in (source, PathUtil.baseOp(source)):
             height = getattr(obj, "ClearanceHeight", None)
             if height is not None:
-                return float(getattr(height, "Value", height))
+                return programHeight(self._job, source, float(getattr(height, "Value", height)))
         return None
 
     def _expand_postprocessor_commands(self, postables):
