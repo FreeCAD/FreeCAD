@@ -1116,18 +1116,18 @@ PyObject* ApplicationPy::sGetDecodedMappedName(PyObject* /*self*/, PyObject* arg
     Data::MappedName inputMappedName {inputName};
     const Data::DecodedMappedName& decodedName = inputMappedName.getDecodedMappedName();
 
-    PyObject* returnTuple = PyTuple_New(2);
+    PyObject* returnDict = PyDict_New();
     PyObject* sectionList = PyList_New(0);
 
-    PyTuple_SetItem(
-        returnTuple,
-        0,
+    PyDict_SetItemString(
+        returnDict,
+        "ownerTag",
         PyUnicode_DecodeUTF8(decodedName.ownerTag.c_str(), decodedName.ownerTag.size(), nullptr)
     );
 
-    PyTuple_SetItem(
-        returnTuple,
-        1,
+    PyDict_SetItemString(
+        returnDict,
+        "sections",
         sectionList
     );
 
@@ -1157,7 +1157,7 @@ PyObject* ApplicationPy::sGetDecodedMappedName(PyObject* /*self*/, PyObject* arg
         PyList_Append(sectionList, sectionDict);
     }
 
-    return returnTuple;
+    return returnDict;
 }
 
 PyObject* ApplicationPy::sMakeEncodedSection(PyObject* /*self*/, PyObject* args, PyObject* keywds)

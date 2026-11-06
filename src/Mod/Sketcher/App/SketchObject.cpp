@@ -30,6 +30,7 @@
 #include <GCPnts_AbscissaPoint.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_Shape.hxx>
+#include <TopTools_IndexedMapOfShape.hxx>
 
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/geometry/geometries/register/point.hpp>
