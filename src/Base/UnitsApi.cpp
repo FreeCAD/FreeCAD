@@ -46,6 +46,11 @@ std::vector<std::string> UnitsApi::getDescriptions()
     return schemas->descriptions();
 }
 
+std::vector<std::string> UnitsApi::getDefaultDescriptions()
+{
+    return schemas->defaultDescriptions();
+}
+
 std::vector<std::string> UnitsApi::getNames()
 {
     return schemas->names();
@@ -99,6 +104,13 @@ int UnitsApi::getDenominator()
 std::unique_ptr<UnitsSchema> UnitsApi::createSchema(const std::size_t num)
 {
     return std::make_unique<UnitsSchema>(schemas->spec(num));
+}
+
+std::unique_ptr<UnitsSchema> UnitsApi::createOverrideSchema(const std::string_view& overrideSchemaDescription)
+{
+    return std::make_unique<UnitsSchema>(schemas->specFromDescription(
+        overrideSchemaDescription.empty() ? schemas->currentSchema()->getDescription() : overrideSchemaDescription
+    ));
 }
 
 void UnitsApi::setSchema(const std::string& name)

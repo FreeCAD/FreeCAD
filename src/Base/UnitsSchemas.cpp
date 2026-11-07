@@ -72,6 +72,11 @@ std::vector<std::string> UnitsSchemas::descriptions()
     });
 }
 
+std::vector<std::string> UnitsSchemas::defaultDescriptions()
+{
+    return getVec([](const UnitsSchemaSpec& spec) { return spec.description; });
+}
+
 std::size_t UnitsSchemas::getDecimals() const
 {
     return pack.defDecimals;
@@ -131,6 +136,11 @@ UnitsSchemaSpec UnitsSchemas::spec()
 UnitsSchemaSpec UnitsSchemas::spec(const std::string_view& name)
 {
     return findSpec([&name](const UnitsSchemaSpec& spec) { return spec.name == name; });
+}
+
+UnitsSchemaSpec UnitsSchemas::specFromDescription(const std::string_view& description)
+{
+    return findSpec([&description](const UnitsSchemaSpec& spec) { return spec.description == description; });
 }
 
 UnitsSchemaSpec UnitsSchemas::spec(const std::size_t num)
