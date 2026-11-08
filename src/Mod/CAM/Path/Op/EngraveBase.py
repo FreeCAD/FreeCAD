@@ -109,6 +109,7 @@ class ObjectOp(PathOp.ObjectOp):
 
         # sorting wires
         if len(wires) > 1 and getattr(obj, "SortingMode", None) == "Automatic":
+            startPoint = self.toFrame(obj.StartPoint) if obj.UseStartPoint else None
             endPoint = self.toFrame(obj.EndPoint) if obj.UseEndPoint else None
             if len(zValues) % 2 == 0 and biDir:  # sorting pairs points
                 pairs = []
@@ -125,7 +126,7 @@ class ObjectOp(PathOp.ObjectOp):
                     )
 
                 sortedPairs = tsp_solver.solvePairs(
-                    pairs, routeStartPoint=self.startPoint(obj), routeEndPoint=endPoint
+                    pairs, routeStartPoint=startPoint, routeEndPoint=endPoint
                 )
                 orderedWires = []
                 for pair in sortedPairs:
@@ -151,7 +152,7 @@ class ObjectOp(PathOp.ObjectOp):
                 sortedTunnels = tsp_solver.solveTunnels(
                     tunnels,
                     allowFlipping=biDir,
-                    routeStartPoint=self.startPoint(obj),
+                    routeStartPoint=startPoint,
                     routeEndPoint=endPoint,
                 )
                 orderedWires = []

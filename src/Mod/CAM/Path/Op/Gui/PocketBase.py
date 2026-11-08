@@ -75,7 +75,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         tuples.append(("cutMode", "CutMode"))
         tuples.append(("clearingPattern", "ClearingPattern"))
         tuples.append(("startAt", "StartAt"))
-        tuples.append(("sorting", "SortingMode"))
         tuples.append(("handleMultipleFeatures", "HandleMultipleFeatures"))
         tuples.append(("angle", "Angle"))
         tuples.append(("stepOver", "StepOver"))
@@ -99,7 +98,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
             ("cutMode", "CutMode"),
             ("clearingPattern", "ClearingPattern"),
             ("startAt", "StartAt"),
-            ("sorting", "SortingMode"),
             ("handleMultipleFeatures", "HandleMultipleFeatures"),
         ]
         enumTups = PathPocket.ObjectPocket.pocketPropertyEnumerations(dataType="raw")
@@ -132,8 +130,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
             obj.ClearingPattern = str(self.form.clearingPattern.currentData())
         if obj.StartAt != str(self.form.startAt.currentData()):
             obj.StartAt = str(self.form.startAt.currentData())
-        if obj.SortingMode != str(self.form.sorting.currentData()):
-            obj.SortingMode = str(self.form.sorting.currentData())
         if obj.HandleMultipleFeatures != str(self.form.handleMultipleFeatures.currentData()):
             obj.HandleMultipleFeatures = str(self.form.handleMultipleFeatures.currentData())
 
@@ -185,7 +181,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         self.selectInComboBox(obj.ClearingPattern, self.form.clearingPattern)
         self.selectInComboBox(obj.CutMode, self.form.cutMode)
         self.selectInComboBox(obj.StartAt, self.form.startAt)
-        self.selectInComboBox(obj.SortingMode, self.form.sorting)
         self.selectInComboBox(obj.HandleMultipleFeatures, self.form.handleMultipleFeatures)
 
         if FeatureFacing & self.pocketFeatures():
@@ -201,7 +196,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         signals.append(self.form.cutMode.currentIndexChanged)
         signals.append(self.form.clearingPattern.currentIndexChanged)
         signals.append(self.form.startAt.currentIndexChanged)
-        signals.append(self.form.sorting.currentIndexChanged)
         signals.append(self.form.handleMultipleFeatures.currentIndexChanged)
         signals.append(self.form.stepOver.editingFinished)
         signals.append(self.form.finishingOffset.editingFinished)
@@ -234,7 +228,6 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         self.form.finishingOffset.setEnabled(self.obj.FinishingPasses)
         self.form.finishingOneStepDown.setEnabled(self.obj.FinishingPasses)
         self.form.useStartPoint.setEnabled(self.obj.StartAt != "Center")
-        self.form.sorting.setEnabled(self.obj.HandleMultipleFeatures == "Individually")
 
     def setStartPoint(self):
         selEx = FreeCADGui.Selection.getSelectionEx()

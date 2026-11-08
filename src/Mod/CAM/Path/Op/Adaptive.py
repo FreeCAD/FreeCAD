@@ -1554,7 +1554,7 @@ def _getWorkingEdgesModelAware(op, obj):
 class PathAdaptive(PathOp.ObjectOp):
     def opFeatures(self, obj):
         """opFeatures(obj) ... returns the OR'ed list of features used and supported by the operation.
-        The default implementation returns "FeatureTool | FeatureDepths | FeatureHeights | FeatureStartPoint"
+        The default implementation returns "FeatureTool | FeatureDepths | FeatureHeights"
         Should be overwritten by subclasses."""
         return (
             PathOp.FeatureTool
