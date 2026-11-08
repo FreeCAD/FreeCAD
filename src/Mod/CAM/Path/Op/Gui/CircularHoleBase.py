@@ -173,11 +173,11 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
                 break
         form.baseList = new_table
 
-        # Set sortMode QComboBox to current obj.SortingMode
+        # Set sortingMode QComboBox to current obj.SortingMode
         if hasattr(self, "obj") and hasattr(self.obj, "SortingMode"):
-            idx = form.sortMode.findText(self.obj.SortingMode)
+            idx = form.sortingMode.findText(self.obj.SortingMode)
             if idx >= 0:
-                form.sortMode.setCurrentIndex(idx)
+                form.sortingMode.setCurrentIndex(idx)
 
         self.lineEditFilter = LineEditEventFilter()
         form.lineEdit.installEventFilter(self.lineEditFilter)
@@ -298,9 +298,9 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
                 self.form.baseList.setItem(self.form.baseList.rowCount() - 1, COL_BLIND, item)
 
         # Ensure the combo box reflects the current SortingMode
-        idx = self.form.sortMode.findText(obj.SortingMode)
+        idx = self.form.sortingMode.findText(obj.SortingMode)
         if idx >= 0:
-            self.form.sortMode.setCurrentIndex(idx)
+            self.form.sortingMode.setCurrentIndex(idx)
 
         # Enable/disable sorting and drag-drop based on SortingMode
         if auto_mode:
@@ -449,7 +449,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
         self.form.lineEdit.textChanged.connect(self.filterBaseList)
         self.form.checkBox.stateChanged.connect(self.selectVisibleRows)
         self.form.baseList.cellChanged.connect(self.cellManuallyChanged)
-        self.form.sortMode.currentTextChanged.connect(self.onSortModeChanged)
+        self.form.sortingMode.currentTextChanged.connect(self.onSortModeChanged)
         self.form.baseList.horizontalHeader().sortIndicatorChanged.connect(
             self.onSortIndicatorChanged
         )

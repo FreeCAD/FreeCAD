@@ -202,17 +202,6 @@ class ObjectProfile(PathAreaOp.ObjectOp):
                 ),
             ),
             (
-                "App::PropertyEnumeration",
-                "SortingMode",
-                "Path",
-                QT_TRANSLATE_NOOP(
-                    "App::Property",
-                    "Order processing of the shapes"
-                    "\nAutomatic: uses nearest neighbour algorithm to sort shapes"
-                    "\nManual: uses order of shapes selection",
-                ),
-            ),
-            (
                 "App::PropertyLength",
                 "FinishingOffset",
                 "Profile",
@@ -276,10 +265,6 @@ class ObjectProfile(PathAreaOp.ObjectOp):
                 (translate("PathProfile", "Outside"), "Outside"),
                 (translate("PathProfile", "Inside"), "Inside"),
             ],  # side of profile that cutter is on in relation to direction of profile
-            "SortingMode": [
-                (translate("PathProfile", "Automatic"), "Automatic"),
-                (translate("PathProfile", "Manual"), "Manual"),
-            ],
             "StartAt": [
                 (translate("PathProfile", "Out of edge"), "Out of edge"),
                 (translate("PathProfile", "Edge"), "Edge"),
