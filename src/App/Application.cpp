@@ -106,6 +106,7 @@
 #include <Base/UnitsApi.h>
 #include <Base/UnitsModulePy.h>
 #include <Base/VectorPy.h>
+#include <Base/XMLTools.h>
 
 #include "Annotation.h"
 #include "Application.h"
@@ -2080,6 +2081,7 @@ void Application::destruct()
     Base::ScriptFactorySingleton::Destruct();
     Base::InterpreterSingleton::Destruct();
     Base::Type::destruct();
+    XMLTools::terminate();
     SafeMode::Destruct();
 }
 
@@ -2177,6 +2179,8 @@ StartupResult Application::init(const StartupOptions& options, ProcessArguments&
         }
 
         initTypes();
+
+        XMLTools::initialize();
 
         StartupResult result = initConfig(options, arguments);
         if (result.shouldExit()) {
