@@ -495,3 +495,36 @@ class TestDatumPlane(unittest.TestCase):
         )
 
         self.assertEqual(packed_color, color)
+
+
+class TestSketchOnFaceOutsideBody(unittest.TestCase):
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignTestSketchOnFaceOutsideBody")
+
+    def tearDown(self):
+        Gui.ActiveDocument.resetEdit()
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def testIndependentCopyStaysOnFace(self):
+        box = self.Doc.addObject("Part::Box", "Box")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.Placement = App.Placement(App.Vector(100, 20, -30), App.Rotation(90, 0, 45))
+        self.Doc.recompute()
+
+        def chooseIndependentCopy():
+            dialog = QApplication.activeModalWidget()
+            if dialog is None:
+                QtCore.QTimer.singleShot(0, chooseIndependentCopy)
+                return
+            dialog.findChild(QtGui.QRadioButton, "radioIndependent").setChecked(True)
+            dialog.accept()
+
+        Gui.activeView().setActiveObject("pdbody", body)
+        Gui.Selection.addSelection(self.Doc.Name, box.Name, "Face6")
+        QtCore.QTimer.singleShot(0, chooseIndependentCopy)
+        Gui.runCommand("PartDesign_NewSketch", 0)
+
+        binder = body.Group[0]
+        self.assertEqual(binder.TypeId, "PartDesign::ShapeBinder")
+        center = body.Placement.multVec(binder.Shape.CenterOfMass)
+        self.assertLess(center.distanceToPoint(App.Vector(5, 5, 10)), 1e-6)
