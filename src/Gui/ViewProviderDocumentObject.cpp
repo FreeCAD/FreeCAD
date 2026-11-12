@@ -71,7 +71,7 @@ ViewProviderDocumentObject::ViewProviderDocumentObject()
     ADD_PROPERTY_TYPE(ShowInTree, (true), dogroup, App::Prop_None, "Show the object in the tree view");
 
     ADD_PROPERTY_TYPE(SelectionStyle, ((long)0), sgroup, App::Prop_None, "Set the object selection style");
-    static const char* SelectionStyleEnum[] = {"Shape", "BoundBox", nullptr};
+    static const char* SelectionStyleEnum[] = {"Shape", "BoundBox", "Outline", nullptr};
     SelectionStyle.setEnums(SelectionStyleEnum);
 
     static const char* OnTopEnum[] = {"Disabled", "Enabled", "Object", "Element", nullptr};
@@ -269,9 +269,10 @@ void ViewProviderDocumentObject::onChanged(const App::Property* prop)
     }
     else if (prop == &SelectionStyle) {
         if (getRoot()->isOfType(SoFCSelectionRoot::getClassTypeId())) {
-            static_cast<SoFCSelectionRoot*>(getRoot())->selectionStyle = SelectionStyle.getValue()
-                ? SoFCSelectionRoot::Box
-                : SoFCSelectionRoot::Full;
+            static const int styles[]
+                = {SoFCSelectionRoot::Full, SoFCSelectionRoot::Box, SoFCSelectionRoot::Outline};
+            static_cast<SoFCSelectionRoot*>(getRoot())->selectionStyle
+                = styles[SelectionStyle.getValue()];
         }
     }
 

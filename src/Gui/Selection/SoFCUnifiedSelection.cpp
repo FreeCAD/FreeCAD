@@ -46,6 +46,7 @@
 #include <Inventor/elements/SoMaterialBindingElement.h>
 #include <Inventor/elements/SoModelMatrixElement.h>
 #include <Inventor/elements/SoOverrideElement.h>
+#include <Inventor/elements/SoPointSizeElement.h>
 #include <Inventor/elements/SoShapeStyleElement.h>
 #include <Inventor/elements/SoSwitchElement.h>
 #include <Inventor/elements/SoTextureEnabledElement.h>
@@ -1400,6 +1401,7 @@ SoFCSelectionRoot::SoFCSelectionRoot(bool trackCacheMode, ViewProvider* vp)
     SO_NODE_DEFINE_ENUM_VALUE(SelectStyles, Full);
     SO_NODE_DEFINE_ENUM_VALUE(SelectStyles, Box);
     SO_NODE_DEFINE_ENUM_VALUE(SelectStyles, PassThrough);
+    SO_NODE_DEFINE_ENUM_VALUE(SelectStyles, Outline);
     SO_NODE_SET_SF_ENUM_TYPE(selectionStyle, SelectStyles);
 }
 
@@ -1730,6 +1732,111 @@ bool SoFCSelectionRoot::renderBBox(
     return true;
 }
 
+// set while renderOutline() draws, so that what it draws is drawn plain and not outlined again
+static bool _RenderingOutline;
+
+bool SoFCSelectionRoot::renderOutline(
+    SoGLRenderAction* action,
+    SoNode* node,
+    const SbColor& color,
+    const std::function<void()>& draw
+)
+{
+    GLint stencilBits = 0;
+    glGetIntegerv(GL_STENCIL_BITS, &stencilBits);
+    if (stencilBits < 2 || _RenderingOutline) {
+        return false;
+    }
+    auto state = action->getState();
+    SoCacheElement::invalidate(state);
+
+    // drawn opaque, so that none of it is put off to the transparent pass; what color it is
+    // drawn in does not matter, as only the stencil buffer is written
+    auto plain = [&](SoDrawStyleElement::Style style, float width) {
+        state->push();
+        uint32_t packed = color.getPackedValue(0.0);
+        setupSelectionLineRendering(state, node, &packed, false);
+        SoOverrideElement::setTransparencyOverride(state, node, true);
+        SoTextureEnabledElement::set(state, node, false);
+        SoDrawStyleElement::set(state, node, style);
+        SoOverrideElement::setDrawStyleOverride(state, node, true);
+        SoLineWidthElement::set(state, node, width);
+        SoOverrideElement::setLineWidthOverride(state, node, true);
+        SoPointSizeElement::set(state, node, width);
+        SoOverrideElement::setPointSizeOverride(state, node, true);
+        draw();
+        state->pop();
+    };
+
+    const int covered = 2;
+    const int rim = 1;
+    GLboolean depthTest = glIsEnabled(GL_DEPTH_TEST);
+    GLboolean depthWrite = GL_TRUE;
+    glGetBooleanv(GL_DEPTH_WRITEMASK, &depthWrite);
+    glPushAttrib(
+        GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_ENABLE_BIT | GL_STENCIL_BUFFER_BIT
+        | GL_CURRENT_BIT | GL_POLYGON_BIT
+    );
+    _RenderingOutline = true;
+    glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+    glStencilMask(0xFF);
+    glClearStencil(0);
+    glClear(GL_STENCIL_BUFFER_BIT);
+    glEnable(GL_STENCIL_TEST);
+
+    // mark where it covers
+    glStencilFunc(GL_ALWAYS, covered, 0xFF);
+    glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+    glDisable(GL_DEPTH_TEST);
+    glDepthMask(GL_FALSE);
+    plain(SoDrawStyleElement::FILLED, 1.0F);
+
+    // mark the rim: it again in thick lines, kept only outside what it covers, so the outer
+    // half of each line along its edge
+    if (depthTest) {
+        glEnable(GL_DEPTH_TEST);
+    }
+    glDepthMask(depthWrite);
+    glDepthFunc(GL_LEQUAL);
+    glStencilFunc(GL_EQUAL, 0, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_INCR);
+    plain(SoDrawStyleElement::LINES, 2.0F * float(ViewParams::instance()->getSelectionBBoxLineWidth()));
+    _RenderingOutline = false;
+
+    // paint the rim in color
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glStencilFunc(GL_EQUAL, rim, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    glDisable(GL_DEPTH_TEST);
+    glDepthMask(GL_FALSE);
+    glDisable(GL_LIGHTING);
+    glDisable(GL_TEXTURE_2D);
+    glDisable(GL_BLEND);
+    glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+    glMatrixMode(GL_PROJECTION);
+    glPushMatrix();
+    glLoadIdentity();
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+    glLoadIdentity();
+    float r, g, b;
+    color.getValue(r, g, b);
+    glColor3f(r, g, b);
+    glBegin(GL_QUADS);
+    glVertex2f(-1.0F, -1.0F);
+    glVertex2f(1.0F, -1.0F);
+    glVertex2f(1.0F, 1.0F);
+    glVertex2f(-1.0F, 1.0F);
+    glEnd();
+    glPopMatrix();
+    glMatrixMode(GL_PROJECTION);
+    glPopMatrix();
+    glMatrixMode(GL_MODELVIEW);
+
+    glPopAttrib();
+    return true;
+}
+
 static std::time_t _CyclicLastReported;
 
 void SoFCSelectionRoot::renderPrivate(SoGLRenderAction* action, bool inPath)
@@ -1767,6 +1874,24 @@ bool SoFCSelectionRoot::_renderPrivate(SoGLRenderAction* action, bool inPath)
     auto state = action->getState();
     SelContextPtr ctx = getRenderContext<SelContext>(this);
     int style = selectionStyle.getValue();
+    if (style == SoFCSelectionRoot::Outline && ctx && !ctx->hideAll && (ctx->selAll || ctx->hlAll)
+        && !SoFCUnifiedSelection::getShowSelectionBoundingBox()) {
+        const SbColor& color = (ctx->hlAll && !ctx->selAll) ? ctx->hlColor : ctx->selColor;
+        bool drawn = renderOutline(action, this, color, [&] {
+            if (inPath) {
+                SoSeparator::GLRenderInPath(action);
+            }
+            else {
+                SoSeparator::GLRenderBelowPath(action);
+            }
+        });
+        if (drawn || _RenderingOutline) {
+            // drawn plain after its outline, as Box draws it after its box
+            return true;
+        }
+        renderBBox(action, this, color);
+        return true;
+    }
     if ((style == SoFCSelectionRoot::Box || SoFCUnifiedSelection::getShowSelectionBoundingBox())
         && ctx && !ctx->hideAll && (ctx->selAll || ctx->hlAll)) {
         if (style == SoFCSelectionRoot::PassThrough) {
@@ -2348,6 +2473,7 @@ void SoFCPathAnnotation::GLRenderBelowPath(SoGLRenderAction* action)
         }
         else {
             bool bbox = SoFCUnifiedSelection::getShowSelectionBoundingBox();
+            bool outline = false;
             if (!bbox) {
                 for (int i = 0, count = path->getLength(); i < count; ++i) {
                     if (!path->getNode(i)->isOfType(SoFCSelectionRoot::getClassTypeId())) {
@@ -2358,9 +2484,30 @@ void SoFCPathAnnotation::GLRenderBelowPath(SoGLRenderAction* action)
                         bbox = true;
                         break;
                     }
+                    if (node && node->selectionStyle.getValue() == SoFCSelectionRoot::Outline) {
+                        outline = true;
+                        break;
+                    }
                 }
             }
-            if (!bbox) {
+            if (outline) {
+                // on top only the outline: the object itself is drawn where it is
+                bool sel = false;
+                bool hl = false;
+                float trans = 0.0F;
+                SbColor selColor, hlColor;
+                SoFCSelectionRoot::checkSelection(sel, selColor, hl, hlColor);
+                if (!sel && !hl) {
+                    selColor.setPackedValue(ViewParams::instance()->getSelectionColor(), trans);
+                }
+                const SbColor& color = hl ? hlColor : selColor;
+                if (!SoFCSelectionRoot::renderOutline(action, this, color, [&] {
+                        inherited::GLRenderInPath(action);
+                    })) {
+                    SoFCSelectionRoot::renderBBox(action, this, color);
+                }
+            }
+            else if (!bbox) {
                 inherited::GLRenderInPath(action);
             }
             else {
