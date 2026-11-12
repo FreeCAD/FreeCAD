@@ -33,6 +33,7 @@ import FreeCAD
 import FreeCADGui
 import Path
 import Path.Preferences as PathPref
+from Path.Base.Gui.Util import rowHover
 from Path.Main.Gui.Editor import CodeEditor
 from PySide import QtCore, QtGui
 import os
@@ -101,6 +102,7 @@ class PostProcessDialog:
             raise RuntimeError(
                 "Failed to load DlgPostProcess.ui — rebuild may be needed to update Qt resources"
             )
+        rowHover(self.dialog.treeWidgetOperations)
         # Tracks dynamically added machine-output QGroupBoxes and their widgets
         self._dynamic_output_groups = []
         self._machine_output_field_widgets = {}  # section_name -> {field_name: widget}

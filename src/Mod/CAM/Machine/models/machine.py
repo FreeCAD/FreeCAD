@@ -1899,6 +1899,11 @@ class MachineFactory:
             except Exception:
                 # Skip entire Mod root if directory listing fails
                 pass
+        # the machines saved from the machine libraries, a folder for each library
+        from Machine.models import library
+
+        for folder in library.templateFolders():
+            cls.register_addon_machine_dir(folder, namespace=folder.name)
 
     @classmethod
     def rescan_addon_dirs(cls) -> None:

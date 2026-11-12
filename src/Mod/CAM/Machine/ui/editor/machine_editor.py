@@ -48,6 +48,7 @@ from Path.Post.Processor import (
 from Machine.ui.editor.postprocessor_properties import PostProcessorPropertyManager
 from Machine.ui.editor.output_options_layout import build_output_options
 from Machine.models.validate import Severity, validate_machine
+from Machine.models import library
 import re
 
 translate = FreeCAD.Qt.translate
@@ -79,6 +80,27 @@ class _VerticalScrollArea(QtGui.QScrollArea):
         # Contents changed size, e.g. new axis pages: ask the dialog for room again
         if obj is self.widget() and event.type() == QtCore.QEvent.LayoutRequest:
             self.updateGeometry()
+        return super().eventFilter(obj, event)
+
+
+class _TemplateCombo(QtGui.QComboBox):
+    """The Template picker. Its text is editable, to show a template picked inside a folder of
+    the tree, but read only; a click on it opens the list, as on any other drop down. The list
+    opens on the release: opened on the press, the release lands in it and closes it again."""
+
+    def __init__(self):
+        super().__init__()
+        self.setEditable(True)
+        self.lineEdit().setReadOnly(True)
+        self.lineEdit().installEventFilter(self)
+
+    def eventFilter(self, obj, event):
+        if obj is self.lineEdit():
+            if event.type() == QtCore.QEvent.MouseButtonRelease:
+                self.showPopup()
+                return True
+            if event.type() in (QtCore.QEvent.MouseButtonPress, QtCore.QEvent.MouseButtonDblClick):
+                return True
         return super().eventFilter(obj, event)
 
 
@@ -391,17 +413,22 @@ class DataclassGUIGenerator:
 # The community machine collection, by its Addon Manager catalog name.  The addon
 # installs into a Mod directory of the same name, which is the namespace in the template tree.
 MACHINES_ADDON = "Machines"
-MACHINES_ADDON_URL = "https://github.com/FreeCAD/Machines"
+# The addon that registers the community machine library, by its Addon Manager catalog name
+COMMONS_ADDON = "FreeCAD-Commons"
+COMMONS_ADDON_URL = "https://github.com/FreeCAD/FreeCAD-Commons"
 MACHINES_ADDON_HINT_PARAM = "ShowMachinesAddonHint"
 
 
 def machines_addon_hint_wanted(addon_tree, enabled) -> bool:
-    """True if the hint for the Machines addon should show.
+    """True if the hint to add the FreeCAD Commons addon should show: no community machines
+    are at hand, from the Machines addon or from a registered machine library.
 
     addon_tree is the result of MachineFactory.get_addon_machine_tree().
     enabled is False after the user dismissed the hint.
     """
-    return enabled and not any(namespace == MACHINES_ADDON for namespace, _ in addon_tree)
+    if not enabled or library.libraries():
+        return False
+    return not any(namespace == MACHINES_ADDON for namespace, _ in addon_tree)
 
 
 class MachineEditorDialog(QtGui.QDialog):
@@ -907,7 +934,8 @@ class MachineEditorDialog(QtGui.QDialog):
                 self._populate_template_tree(item, data, doc_icon, folder_icon)
 
     def _populate_template_model(self):
-        """Fill the template model: Custom, user machines, built-ins, then addon folders.
+        """Fill the template model: Custom, the user's machines under My Machines, built-ins, then
+        addon and library folders.
 
         Returns the addon machine tree, so the caller can check which addons are present.
         """
@@ -922,12 +950,20 @@ class MachineEditorDialog(QtGui.QDialog):
         custom_item.setData(None, QtCore.Qt.UserRole)
         self.template_model.appendRow(custom_item)
 
-        # User's saved machines — document icon
-        for name, filename in MachineFactory.list_configuration_files():
+        # User's saved machines, in a My Machines folder — document icon
+        mine = MachineFactory.list_configuration_files()
+        if mine:
+            mine_item = QtGui.QStandardItem(
+                folder_icon, translate("CAM_MachineEditor", "My Machines")
+            )
+            mine_item.setFlags(QtCore.Qt.ItemIsEnabled)  # visible but not selectable
+            mine_item.setData(None, QtCore.Qt.UserRole)
+            self.template_model.appendRow(mine_item)
+        for name, filename in mine:
             user_path = MachineFactory.get_config_directory() / filename
             item = QtGui.QStandardItem(doc_icon, name)
             item.setData(str(user_path), QtCore.Qt.UserRole)
-            self.template_model.appendRow(item)
+            mine_item.appendRow(item)
 
         # Built-in templates — document icon
         for name, filepath in MachineFactory.list_builtin_templates():
@@ -953,7 +989,7 @@ class MachineEditorDialog(QtGui.QDialog):
         return param.GetBool(MACHINES_ADDON_HINT_PARAM, True)
 
     def _make_machines_addon_hint(self):
-        """An information banner that points to the Machines addon."""
+        """An information banner that points to the FreeCAD Commons addon."""
         label = QtGui.QLabel()
         label.setObjectName("machinesAddonHint")
         label.setStyleSheet(
@@ -964,7 +1000,8 @@ class MachineEditorDialog(QtGui.QDialog):
         label.setTextFormat(QtCore.Qt.RichText)
         message = translate(
             "CAM_MachineEditor",
-            "Community-maintained machine definitions are available in the Machines addon.",
+            "Add the FreeCAD Commons addon to install community-maintained machines from the "
+            "Machine Library.",
         )
         open_text = translate("CAM_MachineEditor", "Open Addon Manager")
         dismiss_text = translate("CAM_MachineEditor", "Do not show again")
@@ -983,7 +1020,7 @@ class MachineEditorDialog(QtGui.QDialog):
             self._open_machines_addon()
 
     def _open_machines_addon(self):
-        """Open the Addon Manager with the Machines addon selected.
+        """Open the Addon Manager with the FreeCAD Commons addon selected.
 
         SelectedAddon is an Addon Manager preference that it reads, and clears, at launch.
         If the Addon Manager is not available, open the addon repository in a browser.
@@ -991,16 +1028,16 @@ class MachineEditorDialog(QtGui.QDialog):
         import FreeCADGui
 
         if FreeCADGui.Command.get("Std_AddonMgr") is None:
-            QtGui.QDesktopServices.openUrl(QtCore.QUrl(MACHINES_ADDON_URL))
+            QtGui.QDesktopServices.openUrl(QtCore.QUrl(COMMONS_ADDON_URL))
             return
         try:
             FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Addons").SetString(
-                "SelectedAddon", MACHINES_ADDON
+                "SelectedAddon", COMMONS_ADDON
             )
             FreeCADGui.runCommand("Std_AddonMgr")
         except Exception as e:
             Path.Log.warning(f"Could not open the Addon Manager: {e}")
-            QtGui.QDesktopServices.openUrl(QtCore.QUrl(MACHINES_ADDON_URL))
+            QtGui.QDesktopServices.openUrl(QtCore.QUrl(COMMONS_ADDON_URL))
 
     def _refresh_after_addon_install(self):
         """Scan for addon machines again; if the Machines addon is now present,
@@ -1025,6 +1062,27 @@ class MachineEditorDialog(QtGui.QDialog):
             and not self.machines_addon_hint.isHidden()
         ):
             self._refresh_after_addon_install()
+
+    def _open_machine_library(self):
+        """Open the Machine Library; the last template installed is loaded."""
+        from Machine.ui.library_dialog import MachineLibraryDialog
+
+        dialog = MachineLibraryDialog(self)
+        dialog.exec_()
+        if not dialog.installed:
+            return
+        text = self.template_combo.currentText()
+        self._populate_template_model()
+        self.template_combo.setEditText(text)
+        found = self.template_model.match(
+            self.template_model.index(0, 0),
+            QtCore.Qt.UserRole,
+            dialog.installed[-1],
+            1,
+            QtCore.Qt.MatchExactly | QtCore.Qt.MatchRecursive,
+        )
+        if found:
+            self._load_template(found[0])
 
     def _on_template_tree_clicked(self, model_index):
         """Handle a click in the template tree popup.
@@ -1127,9 +1185,7 @@ class MachineEditorDialog(QtGui.QDialog):
             self._template_tree_view = QtGui.QTreeView()
             self._template_tree_view.setHeaderHidden(True)
 
-            self.template_combo = QtGui.QComboBox()
-            self.template_combo.setEditable(True)
-            self.template_combo.lineEdit().setReadOnly(True)
+            self.template_combo = _TemplateCombo()
             self.template_combo.setView(self._template_tree_view)
             self.template_combo.setModel(self.template_model)
 
@@ -1142,7 +1198,19 @@ class MachineEditorDialog(QtGui.QDialog):
             self.template_combo.setToolTip(
                 translate("CAM_MachineEditor", "Load settings from an existing machine template")
             )
-            layout.addRow(translate("CAM_MachineEditor", "Template"), self.template_combo)
+            # the Machine Library beside it, to install a machine and start from it
+            template_row = QtGui.QHBoxLayout()
+            template_row.addWidget(self.template_combo, 1)
+            library_button = QtGui.QPushButton(translate("CAM_MachineEditor", "Library…"))
+            library_button.setToolTip(
+                translate(
+                    "CAM_MachineEditor",
+                    "Install a machine from the libraries FreeCAD knows and start from it",
+                )
+            )
+            library_button.clicked.connect(self._open_machine_library)
+            template_row.addWidget(library_button)
+            layout.addRow(translate("CAM_MachineEditor", "Template"), template_row)
 
             self.machines_addon_hint = self._make_machines_addon_hint()
             layout.addRow(self.machines_addon_hint)
