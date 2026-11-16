@@ -1074,7 +1074,6 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
                 deletedRows.append(row)
                 self.formLoc.baseList.removeRow(row)
         self.updateLocations()
-        FreeCAD.ActiveDocument.recompute()
 
     def updateLocations(self):
         Path.Log.track()
@@ -1085,6 +1084,7 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             location = FreeCAD.Vector(x, y, 0)
             locations.append(location)
         self.obj.Locations = locations
+        self.setDirty()
 
     def addLocation(self):
         self.getPoint.getPoint(self.addLocationAt, frame=PathUtil.workplaneForOp(self.obj))
@@ -1095,7 +1095,7 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             # the point is the document's, the locations are in the operation's frame
             locations.append(PathUtil.workplaneForOp(self.obj).inverse().multVec(point))
             self.obj.Locations = locations
-            FreeCAD.ActiveDocument.recompute()
+            self.setDirty()
 
     def editLocation(self):
         selected = self.formLoc.baseList.selectedItems()
@@ -1114,7 +1114,6 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             self.formLoc.baseList.item(self.editRow, 0).setData(self.DataLocation, point.x)
             self.formLoc.baseList.item(self.editRow, 1).setData(self.DataLocation, point.y)
             self.updateLocations()
-            FreeCAD.ActiveDocument.recompute()
 
     def itemActivated(self):
         if self.formLoc.baseList.selectedItems():
