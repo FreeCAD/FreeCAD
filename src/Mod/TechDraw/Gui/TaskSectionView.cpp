@@ -3484,9 +3484,9 @@ void TaskSectionView::slotViewDirectionChanged(Base::Vector3d newDirection)
     if (!m_base) {
         return;
     }
-    Base::Vector3d projectedViewDirection = m_base->projectPoint(newDirection, false);
-    projectedViewDirection.Normalize();
-    double viewAngle = atan2(projectedViewDirection.y, projectedViewDirection.x);
+    // The vector is already in BaseView coordinates, like the compass angle
+    // (see setUiEdit() and localVectorToCS()), so it must not be projected.
+    double viewAngle = atan2(newDirection.y, newDirection.x);
     m_compass->setDialAngle(Base::toDegrees(viewAngle));
     directionChanged(true);
     showUnappliedPreview();

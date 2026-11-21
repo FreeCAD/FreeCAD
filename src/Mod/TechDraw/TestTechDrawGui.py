@@ -33,5 +33,6 @@ from TDTest.DrawViewDetailTest import DrawViewDetailTest  # noqa: F401
 from TDTest.DrawViewDimensionTest import DrawViewDimensionTest  # noqa: F401
 from TDTest.DrawSectionPageClosedGuiTest import DrawSectionPageClosedGuiTest  # noqa: F401
 from TDTest.DrawSectionResetCancelGuiTest import DrawSectionResetCancelGuiTest  # noqa: F401
+from TDTest.DrawSectionDirectionVectorGuiTest import DrawSectionDirectionVectorGuiTest  # noqa: F401
 from TDTest.TechDrawTaskTest import TechDrawTaskTest  # noqa: F401
 
