@@ -181,6 +181,7 @@ SET(TDTest_SRCS
     TDTest/__init__.py
     TDTest/DrawViewSectionCycleTest.py
     TDTest/DrawComplexSectionAlignedHeadlessTest.py
+    TDTest/DrawViewSectionDisplayPropertyTest.py
     TDTest/DrawHatchTest.py
     TDTest/DrawProjectionGroupTest.py
     TDTest/DrawViewAnnotationTest.py
