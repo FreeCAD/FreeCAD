@@ -4613,6 +4613,10 @@ bool TaskSectionView::restoreModernProfileState()
             Base::toDegrees(std::atan2(baseDirection.y,
                                       baseDirection.x)));
     }
+    // Likewise for the center fields: setUiEdit() filled them from
+    // SectionOrigin, which a generated profile section does not use (it is
+    // the model origin), while the path is centered on the stored center.
+    setCenterUi(sectionOriginToView(m_modernCenterOrigin));
     return true;
 }
 

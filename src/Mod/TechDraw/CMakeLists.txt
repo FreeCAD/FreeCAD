@@ -195,6 +195,7 @@ SET(TDTest_SRCS
     TDTest/DrawSectionPageClosedGuiTest.py
     TDTest/DrawSectionResetCancelGuiTest.py
     TDTest/DrawSectionDirectionVectorGuiTest.py
+    TDTest/DrawComplexSectionCenterFieldsGuiTest.py
     TDTest/DrawViewPartTest.py
     TDTest/DrawViewSectionTest.py
     TDTest/DrawViewSectionSelectionTest.py
