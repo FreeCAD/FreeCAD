@@ -75,6 +75,7 @@
 #include <Mod/TechDraw/App/GeometryObject.h>
 #include <Mod/TechDraw/App/LineGenerator.h>
 #include <Mod/TechDraw/App/Preferences.h>
+#include <Mod/TechDraw/App/ShapeUtils.h>
 
 // clang-format off
 #include "ui_TaskSectionView.h"
@@ -1483,9 +1484,17 @@ void TaskSectionView::updateCustomProfilePreview()
     if (profile.IsNull()) {
         return;
     }
+    // Bring the profile into the base view's frame as the generated section
+    // line does (DrawComplexSection::makeSectionLineWire): centered on the
+    // base view centroid and scaled. The base view Rotation is applied to
+    // the path below, as QGIViewPart rotates its section lines.
+    const TopoDS_Shape centered = TechDraw::ShapeUtils::moveShape(
+        profile, m_base->getOriginalCentroid() * -1.0);
+    const TopoDS_Shape scaled =
+        TechDraw::ShapeUtils::scaleShape(centered, m_base->getScale());
     const TopoDS_Shape projected =
         TechDraw::GeometryObject::projectSimpleShape(
-            profile, m_base->getProjectionCS());
+            scaled, m_base->getProjectionCS());
     PathBuilder pathBuilder(m_baseItem);
     QPainterPath localPath;
     for (TopExp_Explorer edges(projected, TopAbs_EDGE);
@@ -1504,6 +1513,7 @@ void TaskSectionView::updateCustomProfilePreview()
     if (localPath.isEmpty()) {
         return;
     }
+    localPath = QTransform().rotate(-m_base->Rotation.getValue()).map(localPath);
 
     const QPainterPath scenePath =
         m_baseItem->sceneTransform().map(localPath);
@@ -1521,6 +1531,7 @@ void TaskSectionView::updateCustomProfilePreview()
         direction = Base::Vector3d(1.0, 0.0, 0.0);
     }
     direction.Normalize();
+    direction = baseToDisplayedDirection(direction);
     const QPointF directionStart =
         m_baseItem->mapToScene(QPointF());
     const QPointF directionEnd =
