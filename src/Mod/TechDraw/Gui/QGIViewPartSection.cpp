@@ -149,20 +149,29 @@ QPainterPath QGIViewPart::partialSectionClipPath() const
 
     QRectF geometryBounds;
     bool haveBounds = false;
+    // QRectF::isEmpty() and united() ignore rectangles of zero width or
+    // height, so axis-aligned straight edges and points must be added by hand.
+    const auto addToBounds = [&](const QRectF& bounds) {
+        if (!haveBounds) {
+            geometryBounds = bounds;
+            haveBounds = true;
+            return;
+        }
+        geometryBounds = QRectF(
+            QPointF(std::min(geometryBounds.left(), bounds.left()),
+                    std::min(geometryBounds.top(), bounds.top())),
+            QPointF(std::max(geometryBounds.right(), bounds.right()),
+                    std::max(geometryBounds.bottom(), bounds.bottom())));
+    };
     for (const TechDraw::BaseGeomPtr& geom : section->getEdgeGeometry()) {
-        const QRectF pathBounds = drawPainterPath(geom).boundingRect();
-        if (pathBounds.isEmpty()) {
+        const QPainterPath path = drawPainterPath(geom);
+        if (path.isEmpty()) {
             continue;
         }
-        geometryBounds = haveBounds
-            ? geometryBounds.united(pathBounds) : pathBounds;
-        haveBounds = true;
+        addToBounds(path.boundingRect());
     }
     for (const Boundary& boundary : boundaries) {
-        const QRectF pointBounds(boundary.point, QSizeF(0.0, 0.0));
-        geometryBounds = haveBounds
-            ? geometryBounds.united(pointBounds) : pointBounds;
-        haveBounds = true;
+        addToBounds(QRectF(boundary.point, QSizeF(0.0, 0.0)));
     }
     if (!haveBounds) {
         return {};
