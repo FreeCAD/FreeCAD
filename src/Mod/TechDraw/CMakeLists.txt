@@ -192,6 +192,7 @@ SET(TDTest_SRCS
     TDTest/DrawViewDimensionTest.py
     TDTest/DrawSectionTabOrderGuiTest.py
     TDTest/DrawTaskUndoGuiTest.py
+    TDTest/DrawSectionPageClosedGuiTest.py
     TDTest/DrawViewPartTest.py
     TDTest/DrawViewSectionTest.py
     TDTest/DrawViewSectionSelectionTest.py

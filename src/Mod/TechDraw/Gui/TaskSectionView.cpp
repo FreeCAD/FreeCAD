@@ -6300,17 +6300,17 @@ void TaskDlgSectionView::restartPositioningHandler()
 
 void TaskDlgSectionView::suppressFaceSelection(bool suppress)
 {
-    if (!m_graphicsView || !m_graphicsView->getScene()) {
-        return;
-    }
-    auto* scene = m_graphicsView->getScene();
     constexpr auto propertyName =
         "TechDrawSuppressFaceSelection";
     if (suppress) {
-        if (!m_faceSelectionSuppressionSet) {
+        if (!m_graphicsView || !m_graphicsView->getScene()) {
+            return;
+        }
+        auto* scene = m_graphicsView->getScene();
+        if (!m_faceSelectionScene) {
             m_previousFaceSelectionSuppression =
                 scene->property(propertyName);
-            m_faceSelectionSuppressionSet = true;
+            m_faceSelectionScene = scene;
         }
         scene->setProperty(propertyName, true);
         Gui::Selection().rmvPreselect();
@@ -6321,10 +6321,10 @@ void TaskDlgSectionView::suppressFaceSelection(bool suppress)
             }
         }
     }
-    else if (m_faceSelectionSuppressionSet) {
-        scene->setProperty(
+    else if (m_faceSelectionScene) {
+        m_faceSelectionScene->setProperty(
             propertyName, m_previousFaceSelectionSuppression);
-        m_faceSelectionSuppressionSet = false;
+        m_faceSelectionScene = nullptr;
     }
 }
 
