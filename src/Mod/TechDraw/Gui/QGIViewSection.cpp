@@ -275,8 +275,10 @@ void QGIViewSection::updatePlacementConnector()
         base->projectPoint(sectionOrigin, false);
     const Base::Vector3d baseProjectedCenter =
         base->projectPoint(baseShapeCenter, false);
-    const Base::Vector3d baseOffset =
+    Base::Vector3d baseOffset =
         (baseSectionOrigin - baseProjectedCenter) * base->getScale();
+    // The base view geometry is rotated on the App side, like its section line.
+    baseOffset.RotateZ(Base::toRadians(base->Rotation.getValue()));
     const QPointF calculatedBaseAnchor = baseItem->mapToScene(
         QPointF(Rez::guiX(baseOffset.x), -Rez::guiX(baseOffset.y)));
 

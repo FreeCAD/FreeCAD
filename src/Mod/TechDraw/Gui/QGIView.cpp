@@ -440,8 +440,10 @@ void QGIView::snapSectionView(const TechDraw::DrawViewSection* sectionView,
         baseView->projectPoint(sectionOrigin, false);
     const Base::Vector3d baseProjectedCenter =
         baseView->projectPoint(baseShapeCenter, false);
-    const Base::Vector3d baseOffset =
+    Base::Vector3d baseOffset =
         (baseSectionOrigin - baseProjectedCenter) * baseView->getScale();
+    // The base view geometry is rotated on the App side, like its section line.
+    baseOffset.RotateZ(Base::toRadians(baseView->Rotation.getValue()));
     const QPointF calculatedBaseAnchor = qgiv->mapToScene(
         QPointF(Rez::guiX(baseOffset.x), -Rez::guiX(baseOffset.y)));
     QPointF baseAnchor = calculatedBaseAnchor;
