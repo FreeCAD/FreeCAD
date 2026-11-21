@@ -820,6 +820,8 @@ TaskSectionView::TaskSectionView(TechDraw::DrawViewSection* section) :
         restoreModernProfileState();
     }
     updateParallelToVisibility();
+    // No page view yet: initializeEditPreview() shows the line controls when it has one.
+    setPositioningActive(false);
 }
 
 void TaskSectionView::setUiPrimary()
@@ -1337,8 +1339,11 @@ TaskSectionView::PositionMode TaskSectionView::positionMode() const
 
 void TaskSectionView::setPositioningActive(bool active)
 {
-    ui->sectionLinePositionButtons->setVisible(active);
-    ui->pbResetSectionLine->setVisible(!active);
+    // A new line is picked on the page view. Without one, these buttons would only
+    // clear the section line and its base view, leaving a task that cannot be accepted.
+    const bool canPlace = !m_graphicsView.isNull();
+    ui->sectionLinePositionButtons->setVisible(canPlace && active);
+    ui->pbResetSectionLine->setVisible(canPlace && !active);
 }
 
 void TaskSectionView::resetInteractivePreview()

@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-"""Cancel after "Reset section line" in the Section View edit task.
+"""The "Reset section line" button of the Section View edit task.
 
 The edit task hides the existing section view and its cutting line while its
 own preview replaces them. "Reset section line" dropped the base view item
 without showing them again, so Cancel left the section invisible on the page.
+Without the page view, Reset and the position modes cleared the base view with
+no way to pick a new line.
 """
 
 from pathlib import Path
@@ -127,6 +129,22 @@ class DrawSectionResetCancelGuiTest(unittest.TestCase):
         self.assertTrue(
             self._section_shown(), "Cancel must show the section view and its cutting line again"
         )
+
+    def test_no_line_controls_without_page_view(self):
+        # Without the page view no new line can be picked: Reset and the position
+        # modes would only clear the base view and leave a task that cannot be accepted.
+        self.page.ViewObject.hide()
+        self._pump(300)
+        Gui.ActiveDocument.setEdit(self.section.Name, 0)
+        self.assertTrue(self._wait(Gui.Control.activeDialog), "The edit task did not open")
+        self._pump(300)
+        window = Gui.getMainWindow()
+        reset = window.findChild(QtWidgets.QPushButton, "pbResetSectionLine")
+        modes = window.findChild(QtWidgets.QWidget, "sectionLinePositionButtons")
+        self.assertIsNotNone(reset, "No reset button")
+        self.assertIsNotNone(modes, "No position mode buttons")
+        self.assertTrue(reset.isHidden(), "Reset section line needs the page view")
+        self.assertTrue(modes.isHidden(), "The position modes need the page view")
 
 
 if __name__ == "__main__":
