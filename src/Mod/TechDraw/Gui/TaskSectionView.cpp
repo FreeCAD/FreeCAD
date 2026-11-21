@@ -1343,6 +1343,9 @@ void TaskSectionView::setPositioningActive(bool active)
 
 void TaskSectionView::resetInteractivePreview()
 {
+    // The base item is dropped below, so show the generated section that the preview
+    // replaced while it is still known where it was hidden.
+    setGeneratedSectionVisible(true);
     if (m_customComplexSection) {
         setCustomComplexSection(false);
     }
