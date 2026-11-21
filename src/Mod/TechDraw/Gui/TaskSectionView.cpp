@@ -4876,7 +4876,7 @@ bool TaskSectionView::reject()
     return false;
 }
 
-//! Undo was used while editing. It has already rolled back this task's transaction and
+//! Undo was used while the task was open. It has already rolled back this task's transaction and
 //! may have deleted the section or its base view, so drop pointers to deleted objects.
 void TaskSectionView::rejectAfterUndo()
 {
@@ -6225,6 +6225,9 @@ TaskDlgSectionView::TaskDlgSectionView(TechDraw::DrawPage* page, QGVPage* graphi
                                    widget->windowTitle(), true, nullptr);
     taskbox->groupLayout()->addWidget(widget);
     Content.push_back(taskbox);
+    // Undo commits and rolls back the open "Create Section View" transaction, removing an
+    // applied section the task still points to, so close the task.
+    setAutoCloseOnTransactionChange(true);
     suppressFaceSelection(true);
 }
 
@@ -6236,6 +6239,9 @@ TaskDlgSectionView::TaskDlgSectionView(TechDraw::DrawViewPart* base) : TaskDialo
                                    widget->windowTitle(), true, nullptr);
     taskbox->groupLayout()->addWidget(widget);
     Content.push_back(taskbox);
+    // Undo commits and rolls back the open "Create Section View" transaction, removing an
+    // applied section the task still points to, so close the task.
+    setAutoCloseOnTransactionChange(true);
 
     auto* mdi = qobject_cast<MDIViewPage*>(
         Gui::getMainWindow()->activeWindow());
