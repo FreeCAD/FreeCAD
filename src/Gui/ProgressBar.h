@@ -124,6 +124,12 @@ protected:
     void nextStep(bool canAbort) override;
     /** Sets the progress indicator to a certain position. */
     void setProgress(size_t) override;
+    /** Handles progress from a nested launcher without altering the outer bar. */
+    void nestedProgress() override;
+    /** Returns true when deferred GUI work is queued on the GUI thread. */
+    bool hasPendingActions() const override;
+    /** Runs deferred GUI work after SequencerLauncher releases its mutex. */
+    void dispatchPendingActions() override;
     /** Resets the sequencer */
     void resetData() override;
     void showRemainingTime();
