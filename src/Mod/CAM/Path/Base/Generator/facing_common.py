@@ -207,6 +207,52 @@ def select_starting_corner(corners, primary_vec, step_vec, milling_direction):
     return selected_corner
 
 
+def stock_outline(shape, z):
+    """
+    Return the outline, seen from above, of the part of shape above height z, as a closed wire
+    at height z: the convex hull of its edges. A stock wider above z than at z (one cut by an
+    earlier job, or stepped) is outlined at its widest; a stock with straight sides gives its
+    own outline. Returns None when no part of shape is above z.
+    """
+    box = shape.BoundBox
+    # at or above the top, the top itself
+    bottom = min(z, box.ZMax - Path.Geom.Tolerance)
+    above = shape.common(
+        Part.makeBox(
+            box.XLength + 2,
+            box.YLength + 2,
+            box.ZMax - bottom + 1,
+            FreeCAD.Vector(box.XMin - 1, box.YMin - 1, bottom),
+        )
+    )
+    points = sorted(
+        {
+            (round(p.x, 6), round(p.y, 6))
+            for edge in above.Edges
+            for p in edge.discretize(Deflection=0.01)
+        }
+    )
+    if len(points) < 3:
+        return None
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    # Andrew's monotone chain, counterclockwise
+    hull = []
+    for run in (points, points[::-1]):
+        part = []
+        for p in run:
+            while len(part) >= 2 and cross(part[-2], part[-1], p) <= 0:
+                part.pop()
+            part.append(p)
+        hull += part[:-1]
+    if len(hull) < 3:
+        return None
+    corners = [FreeCAD.Vector(x, y, z) for x, y in hull]
+    return Part.makePolygon(corners + [corners[0]])
+
+
 def get_angled_polygon(wire, angle):
     """
     Create a rotated bounding box that fully contains the input wire.
