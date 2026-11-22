@@ -25,6 +25,7 @@
 
 #pragma once
 
+#include <atomic>
 #include <cstddef>
 #include <FCGlobal.h>
 
@@ -207,10 +208,10 @@ protected:
 protected:
     /** construction */
     SequencerBase();
-    SequencerBase(const SequencerBase&) = default;
-    SequencerBase(SequencerBase&&) = default;
-    SequencerBase& operator=(const SequencerBase&) = default;
-    SequencerBase& operator=(SequencerBase&&) = default;
+    SequencerBase(const SequencerBase&) = delete;
+    SequencerBase(SequencerBase&&) = delete;
+    SequencerBase& operator=(const SequencerBase&) = delete;
+    SequencerBase& operator=(SequencerBase&&) = delete;
     /**
      * Sets a text what the pending operation is doing. The default implementation
      * does nothing.
@@ -238,6 +239,23 @@ protected:
      */
     virtual void setProgress(size_t);
     /**
+     * Called when a nested SequencerLauncher reports progress while another launcher
+     * owns the active sequence. The default implementation does nothing.
+     */
+    virtual void nestedProgress();
+    /**
+     * Returns true if deferred UI actions (such as event pumping or an abort prompt)
+     * should run after SequencerLauncher releases its mutex. Subclasses must only
+     * return true on the thread that owns the sequencer instance (e.g. GUI thread).
+     */
+    virtual bool hasPendingActions() const;
+    /**
+     * Executes deferred UI actions scheduled during nextStep(), setProgress(), or
+     * nestedProgress() after SequencerLauncher has released its mutex.
+     * The default implementation does nothing.
+     */
+    virtual void dispatchPendingActions();
+    /**
      * Resets internal data.
      * If you want to reimplement this method, it is very important to call it in
      * the re-implemented method.
@@ -251,9 +269,10 @@ protected:
     // NOLINTEND
 
 private:
-    bool _bLocked {false};     /**< Lock/unlock sequencer. */
-    bool _bCanceled {false};   /**< Is set to true if the last pending operation was canceled */
-    int _nLastPercentage {-1}; /**< Progress in percent. */
+    bool _bLocked {false};                /**< Lock/unlock sequencer. */
+    std::atomic<bool> _bCanceled {false}; /**< Is set to true if the last pending operation was
+                                             canceled */
+    int _nLastPercentage {-1};            /**< Progress in percent. */
 };
 
 /** This special sequencer might be useful if you want to suppress any indication
