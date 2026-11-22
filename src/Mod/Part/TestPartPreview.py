@@ -384,6 +384,30 @@ class TestPreviewProxyHooks(unittest.TestCase):
         recomputes = feature.recomputePreviewCalls - callsBefore
         self.assertEqual(recomputes, 1)
 
+    def testSchedulerDefersFlushWhileSequencerRuns(self):
+        import time
+        import FreeCADGui
+
+        obj, feature = _makePreviewObject(self.document, TwoNodeViewProvider)
+        obj.ViewObject.showPreview(True)
+
+        callsBefore = feature.recomputePreviewCalls
+        pi = FreeCAD.Base.ProgressIndicator()
+        pi.start("Testing deferral", 10)
+        try:
+            obj.Size = 25.0
+            FreeCADGui.updateGui()
+            self.assertEqual(feature.recomputePreviewCalls, callsBefore)
+        finally:
+            pi.stop()
+
+        deadline = time.monotonic() + 1.0
+        while feature.recomputePreviewCalls == callsBefore and time.monotonic() < deadline:
+            FreeCADGui.updateGui()
+            time.sleep(0.01)
+
+        self.assertEqual(feature.recomputePreviewCalls, callsBefore + 1)
+
 
 class TestExtensionRegisteredNameUnchanged(unittest.TestCase):
     """Workbenches look the extension up by this exact literal string, so the
