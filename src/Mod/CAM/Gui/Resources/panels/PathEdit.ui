@@ -117,9 +117,6 @@
               <item row="0" column="1">
                <widget class="QComboBox" name="stockExisting"/>
               </item>
-              <item row="1" column="1">
-               <widget class="QComboBox" name="comboBox"/>
-              </item>
              </layout>
             </widget>
            </item>
