@@ -66,7 +66,7 @@ jobs:
         run: |
           git config --global user.name "freecad-gh-actions-translation-bot"
           git config --global user.email "freecad-gh-actions-translation-bot@github.com"
-          git add -- ':(glob)src/**/*.ts' ':(glob)src/**/*.qm' ':(glob)src/**/*.qrc'
+          git add -- ':(glob)src/**/*.ts' ':(glob)src/**/*.qm' ':(glob)src/**/*.qrc' package/WindowsInstaller/lang
           if ! git diff --cached --quiet; then
             git commit -m "Update Crowdin translation catalogs"
           fi
@@ -99,3 +99,4 @@ jobs:
           delete-branch: true
           add-paths: |
             src
+            package/WindowsInstaller/lang
