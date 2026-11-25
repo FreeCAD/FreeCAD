@@ -1243,6 +1243,62 @@ class EmptyFace(unittest.TestCase):
             face.ParameterRange
 
 
+class PartTestFaceIsPartOfDomain(unittest.TestCase):
+    def setUp(self):
+        outer = Part.makePolygon(
+            [
+                Base.Vector(0, 0, 0),
+                Base.Vector(10, 0, 0),
+                Base.Vector(10, 10, 0),
+                Base.Vector(0, 10, 0),
+                Base.Vector(0, 0, 0),
+            ]
+        )
+        hole = Part.makePolygon(
+            [
+                Base.Vector(3, 3, 0),
+                Base.Vector(7, 3, 0),
+                Base.Vector(7, 7, 0),
+                Base.Vector(3, 7, 0),
+                Base.Vector(3, 3, 0),
+            ]
+        )
+        self.face = Part.makeFace([outer, hole], "Part::FaceMakerBullseye")
+
+    def uv(self, x, y):
+        return self.face.Surface.parameter(Base.Vector(x, y, 0))
+
+    def testBatchMatchesSinglePoint(self):
+        pts = [self.uv(*p) for p in [(1, 1), (5, 5), (12, 5), (0, 5), (3, 5)]]
+        expected = [True, False, False, True, True]  # inside, hole, outside, outer edge, hole edge
+        self.assertEqual([self.face.isPartOfDomain(u, v) for u, v in pts], expected)
+        self.assertEqual(self.face.isPartOfDomain(pts), expected)
+
+    def testBatchEmpty(self):
+        self.assertEqual(self.face.isPartOfDomain([]), [])
+
+    def testBatchInputForms(self):
+        u, v = self.uv(1, 1)
+        self.assertEqual(self.face.isPartOfDomain([[u, v]]), [True])
+        self.assertEqual(self.face.isPartOfDomain(((u, v),)), [True])
+        self.assertEqual(self.face.isPartOfDomain(p for p in [(u, v)]), [True])
+
+    def testBatchAcceptsIntCoordinates(self):
+        u, v = self.uv(1, 1)
+        iu, iv = round(u), round(v)
+        self.assertEqual(self.face.isPartOfDomain([(iu, iv)]), [self.face.isPartOfDomain(iu, iv)])
+
+    def testBatchBadInput(self):
+        for bad in ([(1.0,)], [(1.0, 2.0, 3.0)], [FreeCAD.Vector(1, 1, 0)], [("a", "b")], 5):
+            with self.assertRaises(TypeError):
+                self.face.isPartOfDomain(bad)
+        with self.assertRaises(TypeError):
+            self.face.isPartOfDomain(1.0)
+
+    def testBatchOnEmptyFace(self):
+        self.assertEqual(Part.Face().isPartOfDomain([(0.0, 0.0)]), [True])
+
+
 class PartExtrusionTests(unittest.TestCase):
 
     def setUp(self):
