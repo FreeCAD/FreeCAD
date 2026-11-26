@@ -121,7 +121,8 @@ void IndexedName::set(const char* name,
     }
     else {
         // The passed-in type is not in the allowed list, and allowOthers was not true, so don't
-        // store the type
+        // store the type, nor the index that came with it
         this->type = "";
+        this->index = 0;
     }
 }
