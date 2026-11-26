@@ -1374,11 +1374,11 @@ long ElementMap::getElementHistory(const MappedName& name,
             MappedName postfix = dehashElementName(tmp2);
             if (postfix != tmp2) {
                 deHashed = true;
-                ret = MappedName::fromRawData(ret, 0, len) + postfix;
+                ret = MappedName(ret, 0, len) + postfix;
             }
         }
         if (!deHashed) {
-            ret = dehashElementName(MappedName::fromRawData(ret, 0, len));
+            ret = dehashElementName(MappedName(ret, 0, len));
         }
 
         long tag2 = 0;
