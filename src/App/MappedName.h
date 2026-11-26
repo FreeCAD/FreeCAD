@@ -611,8 +611,9 @@ public:
             }
             buffer.append(this->data.constData() + startPosition, count);
             len -= count;
+            startPosition = this->data.size();
         }
-        buffer.append(this->postfix.constData(), len);
+        buffer.append(this->postfix.constData() + (startPosition - this->data.size()), len);
         return buffer.c_str() + offset;
     }
 

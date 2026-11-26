@@ -578,6 +578,20 @@ TEST(MappedName, appendToBuffer)
     EXPECT_EQ(buffer, std::string("STUFFTESTPOSTFIXTESTSTPOSTF"));
 }
 
+TEST(MappedName, appendToBufferStartingInPostfix)
+{
+    // Arrange
+    Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
+    std::string buffer;
+
+    // Act
+    mappedName.appendToBuffer(buffer, 6, 3);
+
+    // Assert
+    EXPECT_EQ(buffer, "STF");
+    EXPECT_EQ(mappedName.toString(10, 3), "XTE");
+}
+
 TEST(MappedName, appendSelf)
 {
     // Arrange
