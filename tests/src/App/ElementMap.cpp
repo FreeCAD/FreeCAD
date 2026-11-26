@@ -605,4 +605,21 @@ TEST_F(ElementMapTest, restoreNameFromPostfixOwnsData)
     EXPECT_EQ(name.toString(), "Foo");
 }
 
+// The original name must own its bytes: it is built from views of itself while it is reassigned
+TEST_F(ElementMapTest, getElementHistoryOriginalOwnsData)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    const Data::MappedName name("Face1;:H1a,F");
+    Data::MappedName original;
+
+    // Act
+    const long tag = elementMap.getElementHistory(name, 0, &original, nullptr);
+
+    // Assert
+    EXPECT_EQ(tag, 0x1a);
+    EXPECT_FALSE(original.isRaw());
+    EXPECT_EQ(original.toString(), "Face1");
+}
+
 // NOLINTEND(readability-magic-numbers)
