@@ -99,7 +99,7 @@ PyObject* StringHasherPy::getID(PyObject* args)
             StringIDRef sid;
             if (PyObject_IsTrue(base64)) {
                 data = QByteArray::fromBase64(QByteArray::fromRawData(txt.c_str(), txt.size()));
-                sid = getStringHasherPtr()->getID(data, true);
+                sid = getStringHasherPtr()->getID(data, StringHasher::Option::Binary);
             }
             else {
                 sid = getStringHasherPtr()->getID(txt.c_str(), txt.size());
