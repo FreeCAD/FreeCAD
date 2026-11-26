@@ -8,6 +8,7 @@
 #include <App/StringIDPy.h>
 #include <Base/Interpreter.h>
 #include <Base/Reader.h>
+#include <Base/Writer.h>
 
 #include <QCryptographicHash>
 #include <array>
@@ -1275,6 +1276,39 @@ TEST_F(StringHasherTest, RestoreDocFileAcceptsEmptyBase64)  // NOLINT
     const auto id = Hasher()->getID(1);
     ASSERT_TRUE(id);
     EXPECT_TRUE(id.deref().data().isEmpty());
+}
+
+TEST_F(StringHasherTest, SaveDocFileRoundTripsBinaryAndHashedData)  // NOLINT
+{
+    // Hashed and binary data are restored with Base64 decoding, which older
+    // versions do as well, so they must be saved Base64 encoded.
+    const QByteArray binary("abc\0def", 7);
+    const QByteArray longText(64, 'x');
+    Hasher()->setSaveAll(true);
+    Hasher()->setThreshold(10);
+    const auto binaryID = Hasher()->getID(binary, App::StringHasher::Option::Binary);
+    const auto hashedID = Hasher()->getID(longText, App::StringHasher::Option::Hashable);
+    ASSERT_TRUE(binaryID.isBinary());
+    ASSERT_TRUE(hashedID.isHashed());
+
+    Base::StringWriter writer;
+    Hasher()->SaveDocFile(writer);
+
+    std::stringstream stream(writer.getString());
+    Base::Reader reader(stream, "StringTable", 2);
+    App::StringHasherRef restored(new App::StringHasher);
+    ASSERT_NO_THROW(restored->RestoreDocFile(reader));
+    restored->setThreshold(10);
+
+    const auto restoredBinary = restored->getID(binaryID.value());
+    ASSERT_TRUE(restoredBinary);
+    EXPECT_TRUE(restoredBinary.isBinary());
+    EXPECT_EQ(restoredBinary.deref().data(), binaryID.deref().data());
+
+    const auto restoredHashed = restored->getID(hashedID.value());
+    ASSERT_TRUE(restoredHashed);
+    EXPECT_EQ(restoredHashed.deref().data(), hashedID.deref().data());
+    EXPECT_EQ(restored->getID(longText, App::StringHasher::Option::Hashable).value(), hashedID.value());
 }
 
 TEST_F(StringHasherTest, setPersistenceFileName)  // NOLINT
