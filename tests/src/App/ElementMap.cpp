@@ -158,6 +158,23 @@ TEST_F(ElementMapTest, setElementNameWithHashing)
     EXPECT_EQ(mappedToElement, expectedName);
 }
 
+TEST_F(ElementMapTest, encodeElementNameWithNullPostfix)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    std::ostringstream ss;
+    Data::IndexedName element("Edge", 1);
+    Data::MappedName elementNameHolder(element);
+    const char* postfix = nullptr;
+
+    // Act
+    elementMap.encodeElementName(element.getType()[0], elementNameHolder, ss, nullptr, 0, postfix, 0);
+
+    // Assert
+    EXPECT_EQ(elementNameHolder, Data::MappedName(element));
+    EXPECT_TRUE(ss.str().empty());
+}
+
 TEST_F(ElementMapTest, eraseMappedName)
 {
     // Arrange
