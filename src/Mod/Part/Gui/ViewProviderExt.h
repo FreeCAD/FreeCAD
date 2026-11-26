@@ -28,6 +28,9 @@
 
 
 #include <map>
+#include <optional>
+
+#include <TopoDS_TShape.hxx>
 
 #include <App/PropertyUnits.h>
 #include <Gui/ViewProviderGeometryObject.h>
@@ -210,6 +213,11 @@ protected:
     void onChanged(const App::Property* prop) override;
     bool loadParameter();
     void updateVisual();
+    /// Whether the current display mode draws this provider's own shape.
+    virtual bool usesOwnMesh() const
+    {
+        return true;
+    }
     void handleChangedPropertyName(
         Base::XMLReader& reader,
         const char* TypeName,
@@ -238,6 +246,10 @@ protected:
     bool faceHighlightActive = false;
 
 private:
+    bool shouldUpdateVisual() const;
+    void deferVisualUpdate();
+    bool ensureSelectionGeometry() const;
+    bool updateGeometry(const TopoDS_Shape& shape) const;
     Gui::ViewProviderFaceTexture texture;
     // settings stuff
     int forceUpdateCount;
@@ -251,8 +263,10 @@ private:
     // function is asynchronous
     App::PropertyColorList _diffuseColor;
 
-    // shape that was last rendered so if it does not change we don't re-render it without need
-    TopoDS_Shape lastRenderedShape;
+    mutable bool buildingMesh = false;
+    // Use the same identity as IsPartner(). An absent key means stale geometry,
+    // while a cached null handle means we already cleared the mesh for an empty shape.
+    mutable std::optional<Handle(TopoDS_TShape)> meshedTShape;
 };
 
 }  // namespace PartGui

@@ -33,6 +33,7 @@ import PartDesign
 import PartDesignGui
 import tempfile
 
+from pivy import coin
 from PySide import QtGui, QtCore
 from PySide.QtGui import QApplication
 
@@ -275,6 +276,113 @@ class PartDesignGuiTestCases(unittest.TestCase):
 
     def tearDown(self):
         FreeCAD.closeDocument("SketchGuiTest")
+
+
+class TestBodyMesh(unittest.TestCase):
+    def setUp(self):
+        self.doc = App.newDocument("PartDesignBodyMesh")
+        self.addCleanup(App.closeDocument, self.doc.Name)
+        self.body = self.doc.addObject("PartDesign::Body", "Body")
+        self.cylinder = self.body.newObject("PartDesign::AdditiveCylinder", "Cylinder")
+        self.view = self.body.ViewObject
+        self.view.DisplayModeBody = "Tip"
+        self.doc.recompute()
+        self.coords = self.meshCoordinates(self.view)
+
+    @staticmethod
+    def meshCoordinates(view):
+        children = view.RootNode.getChildren()
+        return next(node for node in children if isinstance(node, coin.SoCoordinate3))
+
+    def setAngle(self, angle):
+        self.cylinder.Angle = angle
+        self.doc.recompute()
+
+    def testThroughDefersMeshAndResolvesNewEdge(self):
+        new_edge = f"Edge{len(self.body.Shape.Edges) + 1}"
+        self.view.DisplayModeBody = "Through"
+        revision = self.coords.getNodeId()
+        for angle in (270, 180):
+            self.setAngle(angle)
+        child_edge = f"{self.cylinder.Name}.{new_edge}"
+        self.assertIsNotNone(self.view.getDetailPath(child_edge, coin.SoPath()))
+        self.assertIsNotNone(self.view.getDetailPath("Face1", coin.SoPath()))
+        self.assertEqual(self.coords.getNodeId(), revision)
+
+        self.view.Visibility = False
+        self.assertIsNotNone(self.view.getDetailPath(new_edge, coin.SoPath()))
+        self.assertNotEqual(self.coords.getNodeId(), revision)
+        revision = self.coords.getNodeId()
+        self.assertIsNotNone(self.view.getDetailPath("Vertex1", coin.SoPath()))
+        self.assertEqual(self.coords.getNodeId(), revision)
+
+    def testThroughDefersMeshOnShowAndDeflectionChanges(self):
+        self.view.DisplayModeBody = "Through"
+        revision = self.coords.getNodeId()
+        self.setAngle(180)
+        self.view.Visibility = False
+        self.view.Visibility = True
+        self.assertEqual(self.coords.getNodeId(), revision)
+
+        # Populate the cache, then change only mesh parameters on the same shape.
+        self.assertIsNotNone(self.view.getDetailPath("Vertex1", coin.SoPath()))
+        self.assertNotEqual(self.coords.getNodeId(), revision)
+        revision = self.coords.getNodeId()
+        self.view.Deviation = 0.1 if self.view.Deviation != 0.1 else 0.2
+        self.view.AngularDeflection = 10
+        self.assertEqual(self.coords.getNodeId(), revision)
+        self.view.DisplayModeBody = "Tip"
+        self.assertNotEqual(self.coords.getNodeId(), revision)
+        self.assertAlmostEqual(self.view.getBoundingBox().YMin, 0, places=5)
+
+    def testHiddenFeatureSelectionDoesNotRebuildMesh(self):
+        self.view.DisplayModeBody = "Through"
+        feature = self.cylinder.ViewObject
+        feature.Visibility = True
+        coords = self.meshCoordinates(feature)
+        revision = coords.getNodeId()
+        feature.Visibility = False
+        self.setAngle(180)
+        self.assertIsNotNone(feature.getDetailPath("Vertex1", coin.SoPath()))
+        self.assertEqual(coords.getNodeId(), revision)
+        feature.Visibility = True
+        self.assertNotEqual(coords.getNodeId(), revision)
+
+    def testVisibleTipPreservesFeatureColors(self):
+        self.view.ShapeColor = (0.0, 0.0, 1.0)
+        self.view.DisplayModeBody = "Through"
+        self.setAngle(180)
+        feature = self.cylinder.ViewObject
+        feature.ShapeColor = (1.0, 0.0, 0.0)
+        color = feature.ShapeColor
+        self.assertNotEqual(color, self.view.ShapeColor)
+
+        self.view.DisplayModeBody = "Tip"
+        self.view.DisplayModeBody = "Through"
+        self.assertEqual(feature.ShapeColor, color)
+
+    def testTipAndLinkRefreshFaceBinding(self):
+        self.view.DiffuseColor = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)]
+        search = coin.SoSearchAction()
+        search.setName("FaceBind")
+        search.apply(self.view.RootNode)
+        binding = search.getPath().getTail().value
+        self.assertEqual(binding.getValue(), coin.SoMaterialBinding.PER_PART)
+
+        self.view.DisplayModeBody = "Through"
+        self.setAngle(180)  # The sector has five faces and only three colors.
+        self.view.Visibility = False
+        self.view.DisplayModeBody = "Tip"
+        self.assertAlmostEqual(self.view.getBoundingBox().YMin, 0, places=5)
+        self.assertEqual(binding.getValue(), coin.SoMaterialBinding.OVERALL)
+
+        self.view.DisplayModeBody = "Through"
+        self.view.Visibility = True
+        self.setAngle(360)
+        self.doc.addObject("App::Link", "Link").setLink(self.body)
+        self.assertEqual(binding.getValue(), coin.SoMaterialBinding.PER_PART)
+        self.setAngle(180)
+        self.assertEqual(binding.getValue(), coin.SoMaterialBinding.OVERALL)
 
 
 class PartDesignTransformed(unittest.TestCase):
