@@ -152,21 +152,24 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
     // Act
     indexedName = Data::IndexedName("EDGES_ARE_REALLY_GREAT19", allowedTypes, false);
 
-    // Assert
+    // Assert: a rejected type yields a null name, without the index
     EXPECT_STREQ(indexedName.getType(), "");
-    EXPECT_EQ(indexedName.getIndex(), 19);
+    EXPECT_EQ(indexedName.getIndex(), 0);
 
     // Act
     indexedName = Data::IndexedName("NOT_IN_THE_LIST42", allowedTypes, false);
 
     // Assert
     EXPECT_STREQ(indexedName.getType(), "");
+    EXPECT_EQ(indexedName.getIndex(), 0);
 
     // Act: a prefix of an allowed type is not that type
     indexedName = Data::IndexedName("ED19", allowedTypes, false);
 
     // Assert
     EXPECT_STREQ(indexedName.getType(), "");
+    EXPECT_EQ(indexedName.getIndex(), 0);
+    EXPECT_EQ(indexedName.toString(), "");
 }
 
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithAllowOthers)
