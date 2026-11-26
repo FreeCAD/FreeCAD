@@ -140,6 +140,32 @@ TEST_F(IndexedNameTest, nameAndIndexConstructionRejectedName)
     }
 }
 
+TEST_F(IndexedNameTest, constructionIndexOverflowIsRejected)
+{
+    // Act
+    auto overflow = Data::IndexedName("EDGE99999999999", allowedTypes, false);
+    auto largest = Data::IndexedName("EDGE2147483647", allowedTypes, false);
+
+    // Assert
+    EXPECT_STREQ(overflow.getType(), "");
+    EXPECT_EQ(overflow.getIndex(), 0);
+    EXPECT_STREQ(largest.getType(), "EDGE");
+    EXPECT_EQ(largest.getIndex(), 2147483647);
+}
+
+TEST_F(IndexedNameTest, constructionIndexStopsAtLength)
+{
+    // Arrange: raw data is not terminated where the name ends
+    const char* text = "EDGE123";
+
+    // Act
+    auto indexedName = Data::IndexedName(QByteArray::fromRawData(text, 5));
+
+    // Assert
+    EXPECT_STREQ(indexedName.getType(), "EDGE");
+    EXPECT_EQ(indexedName.getIndex(), 1);
+}
+
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
 {
     // Act

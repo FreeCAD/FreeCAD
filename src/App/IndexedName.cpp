@@ -22,8 +22,13 @@
 
 // NOLINTNEXTLINE
 
-#include <cstdlib>
+#include <algorithm>
+#include <cctype>
+#include <charconv>
+#include <cstring>
+#include <memory>
 #include <string_view>
+#include <system_error>
 #include <unordered_set>
 
 #include "IndexedName.h"
@@ -38,29 +43,22 @@ inline bool isInvalidChar(char test)
 }
 
 /// Get the integer suffix of name. Returns a tuple of (suffix, suffixPosition). Calling code
-/// should check to ensure that suffixPosition is not equal to nameLength (in which case there was
-/// no suffix).
+/// should check to ensure that suffixPosition is not equal to name.size() (in which case there was
+/// no suffix). suffixPosition is -1 if the suffix does not fit in an int.
 ///
 /// \param name The name to check
-/// \param nameLength The length of the string in name
 /// \returns An integer pair of the suffix itself and the position of that suffix in name
-std::pair<int, int> getIntegerSuffix(const char* name, int nameLength)
+std::pair<int, int> getIntegerSuffix(std::string_view name)
 {
-    int suffixPosition {nameLength - 1};
-
-    for (; suffixPosition >= 0; --suffixPosition) {
-        // When we support C++20 we can use std::span<> to eliminate the clang-tidy warning
-        // NOLINTNEXTLINE cppcoreguidelines-pro-bounds-pointer-arithmetic
-        if (!isdigit(name[suffixPosition])) {
-            break;
-        }
-    }
-    ++suffixPosition;
+    const auto it = std::find_if_not(name.rbegin(), name.rend(), [](char c) {
+        return std::isdigit(static_cast<unsigned char>(c));
+    });
+    const auto suffixPosition = static_cast<int>(name.rend() - it);
     int suffix {0};
-    if (suffixPosition < nameLength) {
-        // When we support C++20 we can use std::span<> to eliminate the clang-tidy warning
-        // NOLINTNEXTLINE cppcoreguidelines-pro-bounds-pointer-arithmetic
-        suffix = std::atoi(name + suffixPosition);
+    const auto digits = name.substr(suffixPosition);
+    if (!digits.empty()
+        && std::from_chars(digits.data(), std::to_address(digits.end()), suffix).ec != std::errc {}) {
+        return std::make_pair(0, -1);
     }
     return std::make_pair(suffix, suffixPosition);
 }
@@ -83,8 +81,15 @@ void IndexedName::set(const char* name,
     if (length < 0) {
         length = static_cast<int>(std::strlen(name));
     }
-    // Name typically ends with an integer: find that integer
-    auto [suffix, suffixPosition] = getIntegerSuffix(name, length);
+    const std::string_view nameView(name, length);
+    // Name typically ends with an integer: find that integer; reject an index that
+    // does not fit, instead of aliasing it with another name
+    auto [suffix, suffixPosition] = getIntegerSuffix(nameView);
+    if (suffixPosition < 0) {
+        this->type = "";
+        this->index = 0;
+        return;
+    }
     if (suffixPosition < length) {
         this->index = suffix;
     }
@@ -92,9 +97,8 @@ void IndexedName::set(const char* name,
     // Make sure that every character is either an ASCII letter (upper or lowercase), or an
     // underscore. If any other character appears, or there is no type at all (a bare number),
     // reject the entire string.
-    // When we support C++20 we can use std::span<> to eliminate the clang-tidy warning
-    // NOLINTNEXTLINE cppcoreguidelines-pro-bounds-pointer-arithmetic
-    if (suffixPosition == 0 || std::any_of(name, name + suffixPosition, isInvalidChar)) {
+    const auto typePart = nameView.substr(0, suffixPosition);
+    if (typePart.empty() || std::ranges::any_of(typePart, isInvalidChar)) {
         this->type = "";
         this->index = 0;
         return;
@@ -103,7 +107,7 @@ void IndexedName::set(const char* name,
     // If a list of allowedNames was provided, see if our set name matches one of those
     // allowedNames: if it does, reference that memory location and return.
     for (const auto* typeName : allowedNames) {
-        if (std::string_view(name, suffixPosition) == typeName) {
+        if (typePart == typeName) {
             this->type = typeName;
             return;
         }
