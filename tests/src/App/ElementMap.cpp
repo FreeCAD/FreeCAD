@@ -2,6 +2,8 @@
 
 #include <gtest/gtest.h>
 
+#include <sstream>
+
 #include <App/Application.h>
 #include <App/ElementMap.h>
 #include <src/App/InitApplication.h>
@@ -577,4 +579,30 @@ TEST_F(ElementMapTest, addAndGetChildElementsTest)
         return e.indexedName.toString() == "Pong2";
     }));
 }
+
+// A name restored from a postfix with a zero index must not borrow the postfix list, which is
+// local to restore()
+TEST_F(ElementMapTest, restoreNameFromPostfixOwnsData)
+{
+    // Arrange: "Foo" is both a postfix and a whole mapped name, so it is saved as a ':' entry
+    Data::ElementMap elementMap;
+    elementMap.setElementName(
+        Data::IndexedName("Edge", 1),
+        Data::MappedName(Data::MappedName("X"), "Foo"),
+        0
+    );
+    elementMap.setElementName(Data::IndexedName("Edge", 2), Data::MappedName("Foo"), 0);
+    std::stringstream stream;
+    elementMap.save(stream);
+    ASSERT_NE(stream.str().find("\n:"), std::string::npos) << stream.str();
+
+    // Act
+    auto restored = std::make_shared<Data::ElementMap>()->restore(_hasher, stream);
+
+    // Assert
+    auto name = restored->find(Data::IndexedName("Edge", 2));
+    EXPECT_FALSE(name.isRaw());
+    EXPECT_EQ(name.toString(), "Foo");
+}
+
 // NOLINTEND(readability-magic-numbers)
