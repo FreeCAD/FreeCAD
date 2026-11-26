@@ -1278,6 +1278,33 @@ TEST_F(StringHasherTest, RestoreDocFileAcceptsEmptyBase64)  // NOLINT
     EXPECT_TRUE(id.deref().data().isEmpty());
 }
 
+TEST_F(StringHasherTest, pyGetIDFromBase64StoresDecodedBytes)  // NOLINT
+{
+    // The whole decoded buffer is stored as binary data, never hashed: the low
+    // threshold would hash all but the empty data if it were. Characters outside
+    // the Base64 alphabet are skipped by QByteArray::fromBase64().
+    Hasher()->setThreshold(2);
+    const std::vector<std::pair<const char*, std::string>> cases {
+        {"YWJj", "abc"},
+        {"AAEC", std::string("\0\1\2", 3)},
+        {"QUJD", "ABC"},
+        {"QVha", "AXZ"},
+        {"!!", std::string()},
+    };
+    Base::PyGILStateLocker lock;
+    Py::Object hasher(Hasher()->getPyObject(), true);
+
+    for (const auto& [encoded, expected] : cases) {
+        Py::Object result(PyObject_CallMethod(hasher.ptr(), "getID", "sO", encoded, Py_True), true);
+        ASSERT_TRUE(result.ptr()) << encoded;
+        ASSERT_TRUE(PyObject_TypeCheck(result.ptr(), &App::StringIDPy::Type));
+        const auto* sid = static_cast<App::StringIDPy*>(result.ptr())->getStringIDPtr();
+        EXPECT_TRUE(sid->isBinary());
+        EXPECT_FALSE(sid->isHashed());
+        EXPECT_EQ(std::string(sid->data().constData(), sid->data().size()), expected) << encoded;
+    }
+}
+
 TEST_F(StringHasherTest, SaveDocFileRoundTripsBinaryAndHashedData)  // NOLINT
 {
     // Hashed and binary data are restored with Base64 decoding, which older
