@@ -585,8 +585,9 @@ void StringHasher::saveStream(std::ostream& stream) const
         else {
             // Reaching here means the string may contain space and newlines
             // We rely on OutputStream (i.e. textStreamWrapper) to save the string.
+            // dataToText() encodes hashed and binary data as Base64, as they are restored.
             stream << ' ';
-            textStreamWrapper << d._data.constData();
+            textStreamWrapper << d.dataToText();
         }
     }
 }
