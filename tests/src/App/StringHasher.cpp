@@ -7,9 +7,14 @@
 #include <App/StringHasherPy.h>
 #include <App/StringIDPy.h>
 #include <Base/Interpreter.h>
+#include <Base/Reader.h>
 
 #include <QCryptographicHash>
 #include <array>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <vector>
 
 class StringIDTest: public ::testing::Test
 {
@@ -447,6 +452,19 @@ TEST_F(StringIDTest, dataToTextWithPostfix)  // NOLINT
 
     // Assert
     EXPECT_EQ(result, "data1postfix");
+}
+
+TEST_F(StringIDTest, dataToTextStopsAtEmbeddedNul)  // NOLINT
+{
+    // Arrange: text data is saved as C strings, so the text must match that
+    auto id = App::StringID(1, QByteArray("da\0ta", 5));
+    id.setPostfix(QByteArray("post\0fix", 8));
+
+    // Act
+    auto result = id.dataToText(1);
+
+    // Assert
+    EXPECT_EQ(result, "da1post");
 }
 
 TEST_F(StringIDTest, dataToBytesNoIndex)  // NOLINT
@@ -925,6 +943,24 @@ TEST_F(StringIDRefTest, dataToText)  // NOLINT
     EXPECT_FALSE(nonempty.empty());
 }
 
+TEST_F(StringIDRefTest, toBytesPreservesEmbeddedNul)  // NOLINT
+{
+    // Arrange
+    const std::string data {"da\0ta", 5};
+    const std::string postfix {"post"};
+    const std::string expected {"da\0ta2post", 10};
+    auto* stringID = new App::StringID {1, QByteArray(data.data(), static_cast<int>(data.size()))};
+    stringID->setPostfix(QByteArray(postfix.c_str()));
+    auto sid = App::StringIDRef(stringID, 2);
+
+    // Act
+    QByteArray bytes;
+    sid.toBytes(bytes);
+
+    // Assert
+    EXPECT_EQ(std::string(bytes.constData(), bytes.size()), expected);
+}
+
 TEST_F(StringIDRefTest, constData)  // NOLINT
 {
     // Arrange
@@ -1173,6 +1209,72 @@ TEST_F(StringHasherTest, RestoreDocFile)  // NOLINT
     // Arrange
     // Act
     // Assert
+}
+
+TEST_F(StringHasherTest, RestoreDocFileAcceptsUnpaddedBase64)  // NOLINT
+{
+    const std::vector<std::pair<std::string, std::string>> cases {
+        {"YQ", "a"},
+        {"YQ==", "a"},
+        {"YWI", "ab"},
+        {"YWJjZA", "abcd"},
+        {"YWJjZGU", "abcde"},
+        {"YQAA", std::string("a\0\0", 3)},
+    };
+
+    for (const auto& [encoded, expected] : cases) {
+        std::stringstream stream("StringTableStart v1 1\n1.1 0:" + encoded + "\n");
+        Base::Reader reader(stream, "StringTable", 2);
+
+        ASSERT_NO_THROW(Hasher()->RestoreDocFile(reader));
+        const auto id = Hasher()->getID(1);
+        ASSERT_TRUE(id);
+        EXPECT_EQ(std::string(id.deref().data().constData(), id.deref().data().size()), expected);
+    }
+}
+
+TEST_F(StringHasherTest, RestoreDocFileDecodesBase64LikeQt)  // NOLINT
+{
+    // Older versions decoded with QByteArray::fromBase64(), which never fails and
+    // skips any character outside the Base64 alphabet. Raw data saved by them
+    // must keep restoring to the same bytes. They passed a C string, so decoding
+    // stopped at an embedded NUL.
+    const std::vector<std::string> inputs {
+        "YQ=",
+        "Y!",
+        "YQ==A",
+        "A",
+        "YW=Jj",
+        "Y\x01W\xffJj",
+        "-_.,~",
+        std::string("\x9a\x02\x7f\xc3\x88\x10\xee\x41", 8),
+        std::string("YQ\0YWJj", 7),
+    };
+
+    for (const auto& encoded : inputs) {
+        std::stringstream stream("StringTableStart v1 1\n1.1 0:" + encoded + "\n");
+        Base::Reader reader(stream, "StringTable", 2);
+
+        ASSERT_NO_THROW(Hasher()->RestoreDocFile(reader));
+        const auto id = Hasher()->getID(1);
+        ASSERT_TRUE(id);
+        const QByteArray expected = QByteArray::fromBase64(encoded.c_str());
+        EXPECT_EQ(
+            std::string(id.deref().data().constData(), id.deref().data().size()),
+            std::string(expected.constData(), expected.size())
+        ) << encoded;
+    }
+}
+
+TEST_F(StringHasherTest, RestoreDocFileAcceptsEmptyBase64)  // NOLINT
+{
+    std::stringstream stream("StringTableStart v1 1\n1.1 0:\n");
+    Base::Reader reader(stream, "StringTable", 2);
+
+    ASSERT_NO_THROW(Hasher()->RestoreDocFile(reader));
+    const auto id = Hasher()->getID(1);
+    ASSERT_TRUE(id);
+    EXPECT_TRUE(id.deref().data().isEmpty());
 }
 
 TEST_F(StringHasherTest, setPersistenceFileName)  // NOLINT

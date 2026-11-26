@@ -507,6 +507,22 @@ TEST(MappedName, toConstString)
     EXPECT_EQ(size, 8);
 }
 
+TEST(MappedName, appendPostfixToEmptyIsNotRaw)
+{
+    // Arrange
+    Data::MappedName other = Data::MappedName::fromRawData("abc");
+    other += "XYZ";
+    ASSERT_TRUE(other.isRaw());
+    Data::MappedName mappedName;
+
+    // Act: take the whole (owned) postfix of a raw name
+    mappedName.append(other, 3, 3);
+
+    // Assert
+    EXPECT_EQ(mappedName.toString(), "XYZ");
+    EXPECT_FALSE(mappedName.isRaw());
+}
+
 TEST(MappedName, toRawBytes)
 {
     // Arrange
@@ -560,6 +576,22 @@ TEST(MappedName, appendToBuffer)
 
     // Assert
     EXPECT_EQ(buffer, std::string("STUFFTESTPOSTFIXTESTSTPOSTF"));
+}
+
+TEST(MappedName, appendSelf)
+{
+    // Arrange
+    Data::MappedName mappedName("AB");
+    mappedName += "cd";
+    Data::MappedName partial(mappedName);
+
+    // Act
+    mappedName += mappedName;
+    partial.append(partial, 1);
+
+    // Assert
+    EXPECT_EQ(mappedName.toString(), "ABcdABcd");
+    EXPECT_EQ(partial.toString(), "ABcdBcd");
 }
 
 TEST(MappedName, appendToBufferWithPrefix)
