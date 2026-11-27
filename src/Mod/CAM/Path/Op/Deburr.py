@@ -101,6 +101,48 @@ def toolDepthAndOffset(width, extraDepth, tool, printInfo):
     return (depth, offset, extraOffset, suppressInfo)
 
 
+# heights closer than this (mm) are the same: a part moved in Z carries rounding in its heights
+HEIGHT_TOLERANCE = 1e-4
+
+
+def _isFlat(face):
+    """Whether face is flat and faces straight up."""
+    if not isinstance(face.Surface, Part.Plane):
+        return False
+    return Path.Geom.isRoughly(face.normalAt(0, 0).z, 1.0)
+
+
+def _liftedLowerEdges(face):
+    """Return the angled face's lower edges, where it meets the wall, lifted to the height of its
+    upper edge, and whether the face is a countersunk hole's (its lower edge one closed circle,
+    smaller than the upper)."""
+    top = max(v.Point.z for v in face.Vertexes)
+    lifted = []
+    lower = []
+    upper = []
+    for edge in face.Edges:
+        box = edge.BoundBox
+        if box.ZLength > HEIGHT_TOLERANCE:
+            continue  # a side edge, from the lower edge up to the upper
+        if Path.Geom.isRoughly(box.ZMax, top, HEIGHT_TOLERANCE):
+            upper.append(edge)
+            continue
+        lower.append(edge)
+        moved = edge.copy()
+        moved.translate(FreeCAD.Vector(0, 0, top - box.ZMax))
+        lifted.append(moved)
+    hole = (
+        len(lower) == 1
+        and lower[0].Closed
+        and isinstance(lower[0].Curve, Part.Circle)
+        and any(
+            isinstance(e.Curve, Part.Circle) and e.Curve.Radius > lower[0].Curve.Radius
+            for e in upper
+        )
+    )
+    return lifted, hole
+
+
 class ObjectDeburr(PathEngraveBase.ObjectOp):
     """Proxy class for Deburr operation."""
 
@@ -229,6 +271,8 @@ class ObjectDeburr(PathEngraveBase.ObjectOp):
         self.basewires = []
         self.adjusted_basewires = []
         wires = []
+        side = ["Outside"]
+        holesOnly = True
 
         for base, subs in self.baseShapes(obj):
             Path.Log.debug(f"Processing base {base.Label} with {len(subs)} subs")
@@ -247,136 +291,24 @@ class ObjectDeburr(PathEngraveBase.ObjectOp):
                     )
             edges = []
             basewires = []
-            max_h = -99999
-            radius_top = 0
-            radius_bottom = 0
+            # wires of countersunk holes, each offset on its own
+            holeWires = []
 
             for f in subs:
                 Path.Log.debug(f"  Sub: {f}")
                 sub = base.Shape.getElement(f)
 
                 if type(sub) == Part.Edge:  # Edge
-                    # Check edge vertices
-                    for i, v in enumerate(sub.Vertexes):
-                        Path.Log.debug(f"    Vertex {i}: {v.Point}")
                     edges.append(sub)
 
-                elif type(sub) == Part.Face and sub.normalAt(0, 0) != FreeCAD.Vector(
-                    0, 0, 1
-                ):  # Angled face
-                    # If an angled face is selected, the lower edge is projected to the height of the upper edge,
-                    # to simulate an edge
-
-                    # Find z value of upper edge
-                    for edge in sub.Edges:
-                        for p0 in edge.Vertexes:
-                            if p0.Point.z > max_h:
-                                max_h = p0.Point.z
-
-                    # Find biggest radius for top/bottom
-                    for edge in sub.Edges:
-                        if Part.Circle == type(edge.Curve):
-                            if edge.Vertexes[0].Point.z == max_h:
-                                if edge.Curve.Radius > radius_top:
-                                    radius_top = edge.Curve.Radius
-                            else:
-                                if edge.Curve.Radius > radius_bottom:
-                                    radius_bottom = edge.Curve.Radius
-
-                    # Search for lower edge and raise it to height of upper edge
-                    for edge in sub.Edges:
-                        if Part.Circle == type(edge.Curve):  # Edge is a circle
-                            if edge.Vertexes[0].Point.z < max_h:
-
-                                if edge.Closed:  # Circle
-                                    # New center
-                                    center = FreeCAD.Vector(
-                                        edge.Curve.Center.x, edge.Curve.Center.y, max_h
-                                    )
-                                    new_edge = Part.makeCircle(
-                                        edge.Curve.Radius,
-                                        center,
-                                        FreeCAD.Vector(0, 0, 1),
-                                    )
-                                    edges.append(new_edge)
-
-                                    # Modify offset for inner angled faces
-                                    if radius_bottom < radius_top:
-                                        offset -= 2 * extraOffset
-
-                                    break
-
-                                else:  # Arc
-                                    if edge.Vertexes[0].Point.z == edge.Vertexes[1].Point.z:
-                                        # Arc vertexes are on same layer
-                                        l1 = math.sqrt(
-                                            (edge.Vertexes[0].Point.x - edge.Curve.Center.x) ** 2
-                                            + (edge.Vertexes[0].Point.y - edge.Curve.Center.y) ** 2
-                                        )
-                                        l2 = math.sqrt(
-                                            (edge.Vertexes[1].Point.x - edge.Curve.Center.x) ** 2
-                                            + (edge.Vertexes[1].Point.y - edge.Curve.Center.y) ** 2
-                                        )
-
-                                        # New center
-                                        center = FreeCAD.Vector(
-                                            edge.Curve.Center.x,
-                                            edge.Curve.Center.y,
-                                            max_h,
-                                        )
-
-                                        # Calculate angles based on x-axis (0 - PI/2)
-                                        start_angle = math.acos(
-                                            (edge.Vertexes[0].Point.x - edge.Curve.Center.x) / l1
-                                        )
-                                        end_angle = math.acos(
-                                            (edge.Vertexes[1].Point.x - edge.Curve.Center.x) / l2
-                                        )
-
-                                        # Angles are based on x-axis (Mirrored on x-axis) -> negative y value means negative angle
-                                        if edge.Vertexes[0].Point.y < edge.Curve.Center.y:
-                                            start_angle *= -1
-                                        if edge.Vertexes[1].Point.y < edge.Curve.Center.y:
-                                            end_angle *= -1
-
-                                        # Create new arc
-                                        new_edge = Part.ArcOfCircle(
-                                            Part.Circle(
-                                                center,
-                                                FreeCAD.Vector(0, 0, 1),
-                                                edge.Curve.Radius,
-                                            ),
-                                            start_angle,
-                                            end_angle,
-                                        ).toShape()
-                                        edges.append(new_edge)
-
-                                        # Modify offset for inner angled faces
-                                        if radius_bottom < radius_top:
-                                            offset -= 2 * extraOffset
-
-                                        break
-
-                        else:  # Line
-                            if (
-                                edge.Vertexes[0].Point.z == edge.Vertexes[1].Point.z
-                                and edge.Vertexes[0].Point.z < max_h
-                            ):
-                                new_edge = Part.Edge(
-                                    Part.LineSegment(
-                                        FreeCAD.Vector(
-                                            edge.Vertexes[0].Point.x,
-                                            edge.Vertexes[0].Point.y,
-                                            max_h,
-                                        ),
-                                        FreeCAD.Vector(
-                                            edge.Vertexes[1].Point.x,
-                                            edge.Vertexes[1].Point.y,
-                                            max_h,
-                                        ),
-                                    )
-                                )
-                                edges.append(new_edge)
+                elif type(sub) == Part.Face and not _isFlat(sub):  # Angled face
+                    # The face's lower edges, where it meets the wall, are lifted to the height of
+                    # its upper edge to simulate the edge before it was chamfered.
+                    lifted, hole = _liftedLowerEdges(sub)
+                    if hole:
+                        holeWires.extend(Part.Wire(e) for e in lifted)
+                    else:
+                        edges.extend(lifted)
 
                 elif sub.Wires:
                     basewires.extend(sub.Wires)
@@ -389,25 +321,26 @@ class ObjectDeburr(PathEngraveBase.ObjectOp):
             for edgelist in Part.sortEdges(edges):
                 basewires.append(Part.Wire(edgelist))
 
-            self.basewires.extend(basewires)
-            Path.Log.debug(f"  Total basewires: {len(basewires)}")
+            self.basewires.extend(basewires + holeWires)
+            Path.Log.debug(f"  Total basewires: {len(basewires) + len(holeWires)}")
 
-            # Set default side
-            side = ["Outside"]
-
+            tol = self.job.GeometryTolerance.Value if getattr(self, "job", None) else 0.01
             for w in basewires:
                 self.adjusted_basewires.append(w)
-                tol = self.job.GeometryTolerance.Value if getattr(self, "job", None) else 0.01
                 wires.extend(PathOpUtil.offsetWireCompat(w, base.Shape, offset, side, tol))
+            # a countersunk hole's chamfer is cut that much closer to its wall
+            for w in holeWires:
+                self.adjusted_basewires.append(w)
+                wires.extend(
+                    PathOpUtil.offsetWireCompat(w, base.Shape, offset - 2 * extraOffset, None, tol)
+                )
+            holesOnly = holesOnly and bool(holeWires) and not basewires
 
         # Set direction of op
         forward = obj.Direction == "CW"
 
-        # Set value of side
-        obj.Side = side[0]
-        # Check side extra for angled faces
-        if radius_top > radius_bottom:
-            obj.Side = "Inside"
+        # Set value of side: a countersunk hole's chamfer is cut inside it
+        obj.Side = "Inside" if holesOnly else side[0]
 
         zValues = []
         z = 0
