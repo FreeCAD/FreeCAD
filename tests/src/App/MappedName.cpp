@@ -523,6 +523,22 @@ TEST(MappedName, toConstString)
     EXPECT_EQ(size, 8);
 }
 
+TEST(MappedName, fromRawDataClampsSize)
+{
+    // Arrange
+    const Data::MappedName other(Data::MappedName("ab"), "cd");
+
+    // Act
+    const auto res = Data::MappedName::fromRawData(other, 0, 10);
+    const auto tail = Data::MappedName::fromRawData(other, 1, 10);
+
+    // Assert
+    EXPECT_EQ(res.size(), 4);
+    EXPECT_EQ(res.toString(), "abcd");
+    EXPECT_EQ(tail.size(), 3);
+    EXPECT_EQ(tail.toString(), "bcd");
+}
+
 TEST(MappedName, appendPostfixToEmptyIsNotRaw)
 {
     // Arrange
