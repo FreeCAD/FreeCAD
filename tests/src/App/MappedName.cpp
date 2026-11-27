@@ -64,6 +64,22 @@ TEST(MappedName, namedConstructionDiscardPrefix)
     EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
 }
 
+TEST(MappedName, namedConstructionWithMaxSizeDiscardPrefix)
+{
+    // Arrange
+    std::string name = std::string(Data::ELEMENT_MAP_PREFIX) + "TESTTAIL";
+
+    // Act
+    Data::MappedName mappedName(name.c_str(), static_cast<int>(Data::ELEMENT_MAP_PREFIX_SIZE + 4));
+
+    // Assert
+    EXPECT_EQ(mappedName.isRaw(), false);
+    EXPECT_EQ(mappedName.empty(), false);
+    EXPECT_EQ(mappedName.size(), 4);
+    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
+    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+}
+
 TEST(MappedName, stringNamedConstruction)
 {
     // Act
