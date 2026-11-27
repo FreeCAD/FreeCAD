@@ -540,7 +540,8 @@ public:
     std::string toString(int startPosition = 0, int len = -1) const
     {
         std::string res;
-        return appendToBuffer(res, startPosition, len);
+        appendToBuffer(res, startPosition, len);
+        return res;
     }
 
     /**
