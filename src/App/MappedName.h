@@ -218,7 +218,7 @@ public:
 
         MappedName res;
         res.raw = true;
-        if (size < 0) {
+        if (size < 0 || size > other.size() - startPosition) {
             size = other.size() - startPosition;
         }
 
