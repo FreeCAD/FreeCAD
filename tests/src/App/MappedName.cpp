@@ -520,6 +520,19 @@ TEST(MappedName, toString)
     EXPECT_EQ(mappedName.toString(2, 8), std::string("STPOSTFI"));
 }
 
+TEST(MappedName, toStringKeepsEmbeddedNul)
+{
+    // Arrange
+    const std::string data("A\0B", 3);
+    const std::string postfix("C\0D", 3);
+    Data::MappedName mappedName(data);
+    mappedName += postfix;
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.toString(), data + postfix);
+    EXPECT_EQ(mappedName.toString(1, 4), std::string("\0BC\0", 4));
+}
+
 TEST(MappedName, fromRawDataClampsSize)
 {
     // Arrange
