@@ -19,6 +19,8 @@
  *                                                                            *
  ******************************************************************************/
 
+#include <cstring>
+#include <string_view>
 #include <unordered_set>
 
 #include "MappedName.h"
@@ -52,11 +54,13 @@ MappedName::MappedName(const char* name, int size) : raw(false)
     if (!name) {
         return;
     }
-    if (boost::starts_with(name, ELEMENT_MAP_PREFIX)) {
-        name += ELEMENT_MAP_PREFIX_SIZE;
+    // Skip the prefix within size only, and leave out what it took from size.
+    std::string_view view(name, size < 0 ? std::strlen(name) : static_cast<std::size_t>(size));
+    if (view.starts_with(ELEMENT_MAP_PREFIX)) {
+        view.remove_prefix(ELEMENT_MAP_PREFIX_SIZE);
     }
 
-    data = size < 0 ? QByteArray(name) : QByteArray(name, size);
+    data = QByteArray(view.data(), static_cast<int>(view.size()));
 }
 
 MappedName::MappedName(const std::string& nameString)
