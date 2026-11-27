@@ -422,7 +422,7 @@ PyObject* ComplexGeoDataPy::setElementName(PyObject* args, PyObject* kwds)
     PY_TRY
     {
         Data::IndexedName index(element, getComplexGeoDataPtr()->getElementTypes());
-        Data::MappedName mapped = Data::MappedName::fromRawData(name);
+        Data::MappedName mapped = name ? Data::MappedName::fromRawData(name) : Data::MappedName();
         std::ostringstream ss;
         ElementMapPtr map = getComplexGeoDataPtr()->resetElementMap();
         if (!map) {
@@ -472,7 +472,7 @@ void ComplexGeoDataPy::setElementMap(Py::Dict dict)
         if (!value.first.isString() || !value.second.isString()) {
             throw Py::TypeError("expect only strings in the dict");
         }
-        map.emplace_back(Data::MappedName(value.first.as_string().c_str()),
+        map.emplace_back(Data::MappedName(value.first.as_string()),
                          Data::IndexedName(Py::Object(value.second).as_string().c_str(), types));
     }
     getComplexGeoDataPtr()->setElementMap(map);

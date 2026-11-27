@@ -150,6 +150,18 @@ TEST_F(FeaturePartTest, getElementHistory)
     EXPECT_EQ(histItem.obj, _boxes[0]);
 }
 
+TEST_F(FeaturePartTest, getElementHistoryNullName)
+{
+    // Act
+    auto result = Feature::getElementHistory(_boxes[0], nullptr, true, false);
+    // Assert
+    ASSERT_EQ(result.size(), 1);
+    EXPECT_EQ(result.front().tag, _boxes[0]->getID());
+    EXPECT_FALSE(result.front().index);
+    EXPECT_FALSE(result.front().element);
+    EXPECT_EQ(result.front().obj, _boxes[0]);
+}
+
 TEST_F(FeaturePartTest, getRelatedElements)
 {
     // Arrange

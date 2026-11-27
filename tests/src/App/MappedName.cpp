@@ -39,7 +39,7 @@ TEST(MappedName, namedConstruction)
 TEST(MappedName, namedConstructionWithMaxSize)
 {
     // Act
-    Data::MappedName mappedName("TEST", 2);
+    Data::MappedName mappedName(std::string_view("TEST", 2));
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), false);
@@ -71,7 +71,7 @@ TEST(MappedName, namedConstructionWithMaxSizeDiscardPrefix)
     std::string name = std::string(Data::ELEMENT_MAP_PREFIX) + "TESTTAIL";
 
     // Act
-    Data::MappedName mappedName(name.c_str(), static_cast<int>(Data::ELEMENT_MAP_PREFIX_SIZE + 4));
+    Data::MappedName mappedName(std::string_view(name).substr(0, Data::ELEMENT_MAP_PREFIX_SIZE + 4));
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), false);
@@ -230,7 +230,7 @@ TEST(MappedName, moveConstructor)
 TEST(MappedName, fromRawData)
 {
     // Act
-    Data::MappedName mappedName = Data::MappedName::fromRawData("TESTTEST", 8);
+    Data::MappedName mappedName = Data::MappedName::fromRawData(std::string_view("TESTTEST", 8));
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), true);
@@ -239,6 +239,23 @@ TEST(MappedName, fromRawData)
     EXPECT_EQ(mappedName.dataBytes(), QByteArray("TESTTEST", 8));
     EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
 }
+
+namespace
+{
+template<typename T>
+concept CanBorrow = requires(T&& text) { Data::MappedName::fromRawData(std::forward<T>(text)); };
+}  // namespace
+
+// fromRawData() borrows, so only a named std::string or QByteArray may be passed.
+static_assert(CanBorrow<std::string&>);
+static_assert(CanBorrow<const std::string&>);
+static_assert(!CanBorrow<std::string>);
+static_assert(!CanBorrow<const std::string>);
+static_assert(CanBorrow<QByteArray&>);
+static_assert(CanBorrow<const QByteArray&>);
+static_assert(!CanBorrow<QByteArray>);
+static_assert(!CanBorrow<const QByteArray>);
+static_assert(CanBorrow<std::string_view>);
 
 TEST(MappedName, fromRawDataQByteArray)
 {
@@ -454,7 +471,7 @@ TEST(MappedName, append)
     EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIX"));
 
     // Act
-    mappedName.append("ANOTHERPOSTFIX", 5);
+    mappedName.append(std::string_view("ANOTHERPOSTFIX", 5));
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), false);
@@ -744,7 +761,7 @@ TEST(MappedName, copy)
 TEST(MappedName, compact)
 {
     // Arrange
-    Data::MappedName mappedName = Data::MappedName::fromRawData("TESTTEST", 8);
+    Data::MappedName mappedName = Data::MappedName::fromRawData(std::string_view("TESTTEST", 8));
 
     // Act
     mappedName.compact();
@@ -790,7 +807,6 @@ TEST(MappedName, find)
     Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.find(nullptr), -1);
     EXPECT_EQ(mappedName.find(""), 0);
     EXPECT_EQ(mappedName.find(std::string("")), 0);
     EXPECT_EQ(mappedName.find("TEST"), 0);
@@ -818,13 +834,25 @@ TEST(MappedName, find)
     EXPECT_EQ(mappedName.rfind("ST", 0), -1);
 }
 
+TEST(MappedName, findPreservesEmbeddedNullBytes)
+{
+    // Arrange
+    const std::string name {"AA\0BB", 5};
+    const std::string needle {"A\0B", 3};
+    const Data::MappedName mappedName(name);
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.find(std::string_view(needle)), 1);
+    EXPECT_EQ(mappedName.find(needle), 1);
+    EXPECT_EQ(mappedName.find(needle, 2), -1);
+}
+
 TEST(MappedName, rfind)
 {
     // Arrange
     Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.rfind(nullptr), -1);
     EXPECT_EQ(mappedName.rfind(""), mappedName.size());
     EXPECT_EQ(mappedName.rfind(std::string("")), mappedName.size());
     EXPECT_EQ(mappedName.rfind("TEST"), 11);
@@ -852,13 +880,25 @@ TEST(MappedName, rfind)
     EXPECT_EQ(mappedName.rfind("ST", 15), 13);
 }
 
+TEST(MappedName, rfindPreservesEmbeddedNullBytes)
+{
+    // Arrange
+    const std::string name {"AB\0CDB", 6};
+    const std::string needle {"B\0C", 3};
+    const Data::MappedName mappedName(name);
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.rfind(std::string_view(needle)), 1);
+    EXPECT_EQ(mappedName.rfind(needle), 1);
+    EXPECT_EQ(mappedName.rfind(needle, 0), -1);
+}
+
 TEST(MappedName, endswith)
 {
     // Arrange
     Data::MappedName mappedName("TEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.endsWith(nullptr), false);
     EXPECT_EQ(mappedName.endsWith("TEST"), true);
     EXPECT_EQ(mappedName.endsWith(std::string("TEST")), true);
     EXPECT_EQ(mappedName.endsWith("WASD"), false);
@@ -867,9 +907,20 @@ TEST(MappedName, endswith)
     mappedName.append("POSTFIX");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.endsWith(nullptr), false);
     EXPECT_EQ(mappedName.endsWith("TEST"), false);
     EXPECT_EQ(mappedName.endsWith("FIX"), true);
+}
+
+TEST(MappedName, endsWithPreservesEmbeddedNullBytes)
+{
+    // Arrange
+    const std::string suffix {"A\0BB", 4};
+    Data::MappedName mappedName("TEST");
+    mappedName.append(suffix);
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.endsWith(std::string_view(suffix)), true);
+    EXPECT_EQ(mappedName.endsWith(suffix), true);
 }
 
 TEST(MappedName, startsWith)
@@ -878,8 +929,7 @@ TEST(MappedName, startsWith)
     Data::MappedName mappedName;
 
     // Act & Assert
-    EXPECT_EQ(mappedName.startsWith(nullptr), false);
-    EXPECT_EQ(mappedName.startsWith(QByteArray()), true);
+    EXPECT_EQ(mappedName.startsWith(std::string_view()), true);
     EXPECT_EQ(mappedName.startsWith(""), true);
     EXPECT_EQ(mappedName.startsWith(std::string("")), true);
     EXPECT_EQ(mappedName.startsWith("WASD"), false);
@@ -888,8 +938,7 @@ TEST(MappedName, startsWith)
     mappedName.append("TEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.startsWith(nullptr), false);
-    EXPECT_EQ(mappedName.startsWith(QByteArray()), true);
+    EXPECT_EQ(mappedName.startsWith(std::string_view()), true);
     EXPECT_EQ(mappedName.startsWith("TEST"), true);
     EXPECT_EQ(mappedName.startsWith(std::string("TEST")), true);
     EXPECT_EQ(mappedName.startsWith("WASD"), false);
