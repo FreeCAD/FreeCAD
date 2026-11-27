@@ -6,6 +6,7 @@
 #include "App/MappedName.h"
 
 #include <string>
+#include <utility>
 
 // NOLINTBEGIN(readability-magic-numbers)
 
@@ -502,27 +503,6 @@ TEST(MappedName, toString)
     EXPECT_EQ(mappedName.toString(2, 8), std::string("STPOSTFI"));
 }
 
-TEST(MappedName, toConstString)
-{
-    // Arrange
-    Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
-    int size {0};
-
-    // Act
-    const char* temp = mappedName.toConstString(0, size);
-
-    // Assert
-    EXPECT_EQ(QByteArray(temp, size), QByteArray("TEST"));
-    EXPECT_EQ(size, 4);
-
-    // Act
-    const char* temp2 = mappedName.toConstString(7, size);
-
-    // Assert
-    EXPECT_EQ(QByteArray(temp2, size), QByteArray("TFIXTEST"));
-    EXPECT_EQ(size, 8);
-}
-
 TEST(MappedName, fromRawDataClampsSize)
 {
     // Arrange
@@ -1005,6 +985,53 @@ TEST(MappedName, findTagInElementNameHexExpectedNegativeIndexNonrecursive)
     EXPECT_EQ(lenOutput, 20);     // The calculated length based on the tag's length parameter
     EXPECT_EQ(postfix, ";:H-1b:10,F");
     EXPECT_EQ(type, 'F');  // F=Face
+}
+
+TEST(MappedName, findTagInElementNameWithoutTagValue)
+{
+    // A trailing tag postfix, optionally followed by just a sign, carries no tag to parse.
+    for (const char* name : {"Edge1;:H", "Edge1;:H-", "Edge1;:T", "Edge1;:T-"}) {
+        Data::MappedName mappedName(name);
+        long tagOutput {0};
+        int lenOutput {0};
+
+        EXPECT_EQ(mappedName.findTagInElementName(&tagOutput, &lenOutput), -1) << name;
+    }
+}
+
+TEST(MappedName, findTagInElementNameTagInPostfix)
+{
+    // The tag postfix ";:H" ends exactly where data ends, or the tag value straddles
+    // data and postfix. Either way it must be found as in the unsplit name.
+    const Data::MappedName whole("#1;:H1a,F");
+    for (const auto& [data, postfix] : {std::pair {"#1;:H", "1a,F"}, std::pair {"#1;:H1", "a,F"}}) {
+        const Data::MappedName mappedName(Data::MappedName(data), postfix);
+        long tagOutput {0};
+        int lenOutput {0};
+        long wholeTag {0};
+        int wholeLen {0};
+
+        EXPECT_EQ(
+            mappedName.findTagInElementName(&tagOutput, &lenOutput),
+            whole.findTagInElementName(&wholeTag, &wholeLen)
+        ) << data
+          << '|' << postfix;
+        EXPECT_EQ(tagOutput, 0x1a) << data << '|' << postfix;
+        EXPECT_EQ(lenOutput, wholeLen) << data << '|' << postfix;
+    }
+}
+
+TEST(MappedName, findTagInElementNameTagNotLastAcrossPostfix)
+{
+    // A tag postfix must end the name. Text following it in postfix makes the
+    // tag not the last one, exactly as in the unsplit name.
+    const Data::MappedName whole("Edge1;:H1a,F;:M");
+    const Data::MappedName mappedName(Data::MappedName("Edge1;:H1a,F"), ";:M");
+    long tagOutput {0};
+    int lenOutput {0};
+
+    EXPECT_EQ(whole.findTagInElementName(&tagOutput, &lenOutput), -1);
+    EXPECT_EQ(mappedName.findTagInElementName(&tagOutput, &lenOutput), -1);
 }
 
 TEST(MappedName, findTagInElementNameRecursive)

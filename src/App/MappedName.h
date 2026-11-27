@@ -617,26 +617,6 @@ public:
         return buffer.c_str() + offset;
     }
 
-    // if offset is inside data return data, if offset is > data.size
-    //(ends up in postfix) return postfix
-    const char* toConstString(int offset, int& size) const
-    {
-        if (offset < 0) {
-            offset = 0;
-        }
-        if (offset > this->data.size()) {
-            offset -= this->data.size();
-            if (offset > this->postfix.size()) {
-                size = 0;
-                return "";
-            }
-            size = this->postfix.size() - offset;
-            return this->postfix.constData() + offset;
-        }
-        size = this->data.size() - offset;
-        return this->data.constData() + offset;
-    }
-
     /**
      * @brief Convert this mapped name to raw bytes.
      *
