@@ -106,14 +106,23 @@ int MappedName::findTagInElementName(long* tagOut,
     char tp = 0;
     char eof = 0;
 
-    int size {0};
-    const char* nameAsChars = this->toConstString(offset, size);
+    // The tag may start in data and continue in postfix, so get it in one piece.
+    // It may borrow without a terminating NUL, so never read past size.
+    const QByteArray tagBytes = this->toRawBytes(offset);
+    const char* nameAsChars = tagBytes.constData();
+    int size = static_cast<int>(tagBytes.size());
+    if (size <= 0) {
+        return -1;
+    }
 
     // check if the number followed by the tagPosfix is negative
     bool isNegative = (nameAsChars[0] == '-');
     if (isNegative) {
         ++nameAsChars;
         --size;
+        if (size <= 0) {
+            return -1;
+        }
     }
     boost::iostreams::stream<boost::iostreams::array_source> iss(nameAsChars, size);
     if (!hex) {
