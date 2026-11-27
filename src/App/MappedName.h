@@ -22,8 +22,11 @@
 
 #pragma once
 
+#include <concepts>
 #include <memory>
 #include <string>
+#include <string_view>
+#include <type_traits>
 
 #include <QByteArray>
 #include <QHash>
@@ -55,26 +58,15 @@ class AppExport MappedName
 {
 public:
     /**
-     * @brief Create a MappedName from a C string.
+     * @brief Create a MappedName from text.
      *
-     * Create a MappedName from a C string, optionally prefixed by an element
-     * map prefix, which will be omitted from the stored MappedName.
+     * Create a MappedName from text, optionally prefixed by an element map
+     * prefix, which will be omitted from the stored MappedName. All bytes of
+     * @p name are used, including embedded null characters.
      *
      * @param[in] name The new name. A deep copy is made.
-     * @param[in] size Optional, the length of the name string. If not
-     * provided, the string must be null-terminated.
      */
-    explicit MappedName(const char* name, int size = -1);
-
-    /**
-     * @brief Create a MappedName from a C++ std::string.
-     *
-     * Create a MappedName from a C++ std::string, optionally prefixed by an
-     * element map prefix, which will be omitted from the stored MappedName.
-     *
-     * @param nameString The new name. A deep copy is made.
-     */
-    explicit MappedName(const std::string& nameString);
+    explicit MappedName(std::string_view name);
 
     /**
      * @brief Create a MappedName from an IndexedName.
@@ -136,9 +128,9 @@ public:
      *
      * @param postfix The postfix for the new MappedName.
      */
-    MappedName(const MappedName& other, const char* postfix)
+    MappedName(const MappedName& other, std::string_view postfix)
         : data(other.data + other.postfix)
-        , postfix(postfix)
+        , postfix(postfix.data(), static_cast<int>(postfix.size()))
         , raw(false)
     {}
 
@@ -153,24 +145,30 @@ public:
     /**
      * @brief Construct a MappedName from raw character data.
      *
-     * Construct a MappedName from raw character data (including null characters, if size is
-     * provided). No copy is made: the data is used in place.
+     * Construct a MappedName from raw character data (including null characters).
+     * No copy is made: the data is used in place and must outlive the result.
      *
      * @param name The raw data to use.
-     * @param size The number of bytes to access. If omitted, name must be null-terminated.
      *
      * @return a new MappedName with name as its data.
      */
-    static MappedName fromRawData(const char* name, int size = -1)
+    static MappedName fromRawData(std::string_view name)
     {
         MappedName res;
-        if (name) {
-            res.data =
-                QByteArray::fromRawData(name, size >= 0 ? size : static_cast<int>(qstrlen(name)));
+        if (!name.empty()) {
+            res.data = QByteArray::fromRawData(name.data(), static_cast<int>(name.size()));
             res.raw = true;
         }
         return res;
     }
+
+    /// The data of a temporary std::string or QByteArray is gone before the
+    /// borrowed data can be used.
+    template<typename T>
+        requires(!std::is_lvalue_reference_v<T>
+                 && (std::same_as<std::remove_cvref_t<T>, std::string>
+                     || std::same_as<std::remove_cvref_t<T>, QByteArray>))
+    static MappedName fromRawData(T&& name) = delete;
 
     /**
      * @brief Construct a MappedName from QByteArray data.
@@ -182,9 +180,11 @@ public:
      *
      * @return a new MappedName with data as its data.
      */
-    static MappedName fromRawData(const QByteArray& data)
+    // A template, so that text arguments are not ambiguous with fromRawData(std::string_view).
+    template<std::same_as<QByteArray> T>
+    static MappedName fromRawData(const T& data)
     {
-        return fromRawData(data.constData(), data.size());
+        return fromRawData(std::string_view(data.constData(), data.size()));
     }
 
     /**
@@ -242,15 +242,8 @@ public:
     /// Share data with another MappedName.
     MappedName& operator=(const MappedName& other) = default;
 
-    /// Create a new MappedName from a std::string: the string's data is copied.
-    MappedName& operator=(const std::string& other)
-    {
-        *this = MappedName(other);
-        return *this;
-    }
-
-    /// Create a new MappedName from a const char *. The character data is copied.
-    MappedName& operator=(const char* other)
+    /// Create a new MappedName from text: the character data is copied.
+    MappedName& operator=(std::string_view other)
     {
         *this = MappedName(other);
         return *this;
@@ -344,15 +337,7 @@ public:
      * postfix is the LHS argument's postfix with the RHS argument appended to
      * it. The character data is copied.
      */
-    MappedName operator+(const char* other) const
-    {
-        MappedName res(*this);
-        res += other;
-        return res;
-    }
-
-    /// @copydoc operator+(const char*) const
-    MappedName operator+(const std::string& other) const
+    MappedName operator+(std::string_view other) const
     {
         MappedName res(*this);
         res += other;
@@ -368,7 +353,9 @@ public:
      * postfix is the LHS argument's postfix with the RHS argument appended to
      * it.
      */
-    MappedName operator+(const QByteArray& other) const
+    // A template, so that text arguments are not ambiguous with operator+(std::string_view).
+    template<std::same_as<QByteArray> T>
+    MappedName operator+(const T& other) const
     {
         MappedName res(*this);
         res += other;
@@ -378,27 +365,16 @@ public:
     /**
      * @brief Appends other to this instance's postfix.
      *
-     * @p other must be a null-terminated C string. The character data from the
-     * string is copied.
+     * The character data, including any embedded null characters, is copied.
      *
      * @param[in] other The mapped name as a string.
      *
      * @return This with the other's postfix appended.
      */
-    MappedName& operator+=(const char* other)
-    {
-        if (other && (other[0] != 0)) {
-            this->postfix.append(other, static_cast<int>(qstrlen(other)));
-        }
-        return *this;
-    }
-
-    /// @copydoc operator+=(const char* other)
-    MappedName& operator+=(const std::string& other)
+    MappedName& operator+=(std::string_view other)
     {
         if (!other.empty()) {
-            this->postfix.reserve(this->postfix.size() + static_cast<int>(other.size()));
-            this->postfix.append(other.c_str(), static_cast<int>(other.size()));
+            this->postfix.append(other.data(), static_cast<int>(other.size()));
         }
         return *this;
     }
@@ -413,7 +389,9 @@ public:
      * @param[in] other The mapped name as a QByteArray.
      * @return This with the other's data appended.
      */
-    MappedName& operator+=(const QByteArray& other)
+    // A template, so that text arguments are not ambiguous with operator+=(std::string_view).
+    template<std::same_as<QByteArray> T>
+    MappedName& operator+=(const T& other)
     {
         this->postfix += other;
         return *this;
@@ -444,20 +422,16 @@ public:
      * then the data is appended to the postfix.
      *
      * @param[in] dataToAppend The data to add. A deep copy is made.
-     * @param[in] size The number of bytes to copy. If omitted, @p dataToAppend
-     * must be null-terminated.
      */
-    void append(const char* dataToAppend, int size = -1)
+    void append(std::string_view dataToAppend)
     {
-        if (dataToAppend && (size != 0)) {
-            if (size < 0) {
-                size = static_cast<int>(qstrlen(dataToAppend));
-            }
+        if (!dataToAppend.empty()) {
+            const auto size = static_cast<int>(dataToAppend.size());
             if (empty()) {
-                this->data.append(dataToAppend, size);
+                this->data.append(dataToAppend.data(), size);
             }
             else {
-                this->postfix.append(dataToAppend, size);
+                this->postfix.append(dataToAppend.data(), size);
             }
         }
     }
@@ -516,7 +490,7 @@ public:
                 this->raw = other.raw;
             }
             else {
-                append(other.data.constData() + startPosition, count);
+                append(std::string_view(other.data.constData() + startPosition, count));
             }
 
             // setup startPosition and count to continue appending the remainder to postfix
@@ -542,7 +516,7 @@ public:
                 }
             }
             else {
-                append(other.postfix.constData() + startPosition, size);
+                append(std::string_view(other.postfix.constData() + startPosition, size));
             }
         }
     }
@@ -914,17 +888,15 @@ public:
      * either entirely in the data, or entirely in the postfix: a string that
      * overlaps the two will not be found.
      *
-     * @param[in] searchTarget A null-terminated C string to search for.
+     * @param[in] text The bytes to search for.
      * @param[in] startPosition A byte offset to start the search at.
      *
      * @return The position of the target in this instance, or -1 if the target
      * is not found.
      */
-    int find(const char* searchTarget, int startPosition = 0) const
+    int find(std::string_view text, int startPosition = 0) const
     {
-        if (!searchTarget) {
-            return -1;
-        }
+        const QByteArrayView searchTarget(text.data(), static_cast<qsizetype>(text.size()));
         if (startPosition < 0) {
             startPosition = 0;
         }
@@ -945,11 +917,6 @@ public:
         return res + this->data.size();
     }
 
-    /// @copydoc find(const char*,int) const
-    int find(const std::string& searchTarget, int startPosition = 0) const
-    {
-        return find(searchTarget.c_str(), startPosition);
-    }
 
     /**
      * @brief Reverse find a string of characters in this mapped name.
@@ -959,7 +926,7 @@ public:
      * either entirely in the data, or entirely in the postfix: a string that
      * overlaps the two will not be found.
      *
-     * @param[in] searchTarget A null-terminated C string to search for.
+     * @param[in] text The bytes to search for.
      *
      * @param[in] startPosition A byte offset to start the search at. Negative
      * numbers are supported and count back from the end of the concatenated
@@ -968,11 +935,9 @@ public:
      * @return The position of the target in this instance, or -1 if the target
      * is not found.
      */
-    int rfind(const char* searchTarget, int startPosition = -1) const
+    int rfind(std::string_view text, int startPosition = -1) const
     {
-        if (!searchTarget) {
-            return -1;
-        }
+        const QByteArrayView searchTarget(text.data(), static_cast<qsizetype>(text.size()));
         if (startPosition < 0 || startPosition >= this->data.size()) {
             if (startPosition >= data.size()) {
                 startPosition -= data.size();
@@ -986,11 +951,6 @@ public:
         return this->data.lastIndexOf(searchTarget, startPosition);
     }
 
-    /// @copydoc rfind(const char*,int) const
-    int rfind(const std::string& searchTarget, int startPosition = -1) const
-    {
-        return rfind(searchTarget.c_str(), startPosition);
-    }
 
     /**
      * @brief Check if this mapped name ends with the search target.
@@ -999,26 +959,19 @@ public:
      * the data is considered. A search string that overlaps the two will not
      * be found.
      *
-     * @param[in] searchTarget The string to search for at the end of this mapped name.
+     * @param[in] text The string to search for at the end of this mapped name.
      *
      * @return true if this MappedName ends with the search target. 
      */
-    bool endsWith(const char* searchTarget) const
+    bool endsWith(std::string_view text) const
     {
-        if (!searchTarget) {
-            return false;
-        }
+        const QByteArrayView searchTarget(text.data(), static_cast<qsizetype>(text.size()));
         if (this->postfix.size() != 0) {
             return this->postfix.endsWith(searchTarget);
         }
         return this->data.endsWith(searchTarget);
     }
 
-    /// @copydoc endsWith(const char*) const
-    bool endsWith(const std::string& searchTarget) const
-    {
-        return endsWith(searchTarget.c_str());
-    }
 
     /**
      * @brief Check if this mapped name starts with the search target.
@@ -1027,13 +980,14 @@ public:
      * the data is considered. A search string that overlaps the two will not
      * be found.
      *
-     * @param[in] searchTarget The search target to match.
+     * @param[in] text The search target to match.
      * @param[in] offset An offset to perform the match at.
      *
      * @return True if this MappedName begins with the target bytes.
      */
-    bool startsWith(const QByteArray& searchTarget, int offset = 0) const
+    bool startsWith(std::string_view text, int offset = 0) const
     {
+        const QByteArrayView searchTarget(text.data(), static_cast<qsizetype>(text.size()));
         if (searchTarget.size() > size() - offset) {
             return false;
         }
@@ -1047,24 +1001,6 @@ public:
         return this->postfix.startsWith(searchTarget);
     }
 
-    /// @copydoc startsWith(const QByteArray&,int) const
-    bool startsWith(const char* searchTarget, int offset = 0) const
-    {
-        if (!searchTarget) {
-            return false;
-        }
-        return startsWith(
-            QByteArray::fromRawData(searchTarget, static_cast<int>(qstrlen(searchTarget))),
-            offset);
-    }
-
-    /// @copydoc startsWith(const QByteArray&,int) const
-    bool startsWith(const std::string& searchTarget, int offset = 0) const
-    {
-        return startsWith(
-            QByteArray::fromRawData(searchTarget.c_str(), static_cast<int>(searchTarget.size())),
-            offset);
-    }
 
     /**
      * @brief Extract information from an encoded element name.

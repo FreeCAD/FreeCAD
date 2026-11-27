@@ -284,7 +284,7 @@ ComplexGeoData::getElementName(const char* name, ElementIDRefs* sid, bool copy) 
     // Strip out the trailing '.XXXX' if any
     const char* dot = strchr(name, '.');
     if (dot) {
-        result.name = MappedName(name, static_cast<int>(dot - name));
+        result.name = MappedName(std::string_view(name, dot - name));
     }
     else if (copy) {
         result.name = name;
@@ -422,7 +422,7 @@ char ComplexGeoData::elementType(const char* name) const
         MappedName mappedName;
         const char* dot = strchr(name, '.');
         if (dot) {
-            mappedName = MappedName(name, static_cast<int>(dot - name));
+            mappedName = MappedName(std::string_view(name, dot - name));
             type = dot + 1;
         }
         else {

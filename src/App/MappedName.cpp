@@ -19,7 +19,6 @@
  *                                                                            *
  ******************************************************************************/
 
-#include <cstring>
 #include <string_view>
 #include <unordered_set>
 
@@ -27,7 +26,6 @@
 
 #include "Base/Console.h"
 
-#include <boost/algorithm/string/predicate.hpp>
 #include <boost/iostreams/device/array.hpp>
 #include <boost/iostreams/stream.hpp>
 
@@ -49,30 +47,13 @@ void MappedName::compact() const
 }
 
 
-MappedName::MappedName(const char* name, int size) : raw(false)
-{
-    if (!name) {
-        return;
-    }
-    // Skip the prefix within size only, and leave out what it took from size.
-    std::string_view view(name, size < 0 ? std::strlen(name) : static_cast<std::size_t>(size));
-    if (view.starts_with(ELEMENT_MAP_PREFIX)) {
-        view.remove_prefix(ELEMENT_MAP_PREFIX_SIZE);
-    }
-
-    data = QByteArray(view.data(), static_cast<int>(view.size()));
-}
-
-MappedName::MappedName(const std::string& nameString)
+MappedName::MappedName(std::string_view name)
     : raw(false)
 {
-    auto size = nameString.size();
-    const char* name = nameString.c_str();
-    if (boost::starts_with(nameString, ELEMENT_MAP_PREFIX)) {
-        name += ELEMENT_MAP_PREFIX_SIZE;
-        size -= ELEMENT_MAP_PREFIX_SIZE;
+    if (name.starts_with(ELEMENT_MAP_PREFIX)) {
+        name.remove_prefix(ELEMENT_MAP_PREFIX_SIZE);
     }
-    data = QByteArray(name, static_cast<int>(size));
+    data = QByteArray(name.data(), static_cast<int>(name.size()));
 }
 
 int MappedName::findTagInElementName(long* tagOut,

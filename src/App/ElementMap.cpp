@@ -430,11 +430,11 @@ ElementMapPtr ElementMap::restore(::App::StringHasherRef hasherRef,
                         break;
                     }
                     case '$':
-                        ref->name = MappedName(tokens[0].c_str() + 1);
+                        ref->name = MappedName(std::string_view(tokens[0]).substr(1));
                         prefixID = ::App::StringID::fromString(ref->name.dataBytes());
                         break;
                     case ';':
-                        ref->name = MappedName(tokens[0].c_str() + 1);
+                        ref->name = MappedName(std::string_view(tokens[0]).substr(1));
                         break;
                     default:
                         FC_THROWM(Base::RuntimeError, "Invalid element name marker");  // NOLINT
@@ -1033,7 +1033,7 @@ void ElementMap::hashChildMaps(long masterTag)
             // TODO: What is this 10?
             if (pos > 10) {
                 MappedName postfix =
-                    hashElementName(MappedName::fromRawData(child.postfix.constData(), pos),
+                    hashElementName(MappedName::fromRawData(std::string_view(child.postfix.constData(), pos)),
                                     child.sids);
                 ss.str("");
                 ss << MAPPED_CHILD_ELEMENTS_PREFIX << postfix;
