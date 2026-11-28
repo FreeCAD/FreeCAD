@@ -57,6 +57,7 @@
 #include <BRepTools.hxx>
 #include <BRep_Builder.hxx>
 #include <Bnd_Box.hxx>
+#include <Precision.hxx>
 #include <QtConcurrentRun>
 #include <ShapeAnalysis.hxx>
 #include <ShapeFix_Shape.hxx>
@@ -1063,9 +1064,32 @@ std::pair<Base::Vector3d, Base::Vector3d> DrawViewSection::sectionLineEnds()
         double firstIntersection = std::numeric_limits<double>::max();
         double lastIntersection = std::numeric_limits<double>::lowest();
         if (cuttingLine) {
+            // The plane through the cutting line, perpendicular to the view, lets
+            // us skip edges lying entirely on one side of the line before running
+            // the much more expensive intersection() on them.
+            const gp_Vec planeNormal =
+                gp_Vec(dir.x, dir.y, dir.z).Crossed(gp_Vec(0.0, 0.0, 1.0));
+            const bool usePrefilter = planeNormal.Magnitude() > Precision::Confusion();
+            gp_Pln cuttingPlane;
+            if (usePrefilter) {
+                cuttingPlane = gp_Pln(Base::convertTo<gp_Pnt>(scaledOrigin), gp_Dir(planeNormal));
+            }
+            // intersection() accepts points up to this far from an edge (fuzzy
+            // section plus the minDist() check below), so keep edges this close.
+            const double prefilterGap = (FUZZYADJUST + 10.0) * EWTOLERANCE;
             for (const BaseGeomPtr& geometry : getBaseDVP()->getEdgeGeometry()) {
                 if (!geometry || geometry->source() != SourceType::GEOMETRY) {
                     continue;
+                }
+                if (usePrefilter) {
+                    Bnd_Box edgeBox;
+                    BRepBndLib::Add(geometry->getOCCEdge(), edgeBox, false);
+                    if (!edgeBox.IsVoid()) {
+                        edgeBox.Enlarge(prefilterGap);
+                        if (!sectionPlaneIntersectsBox(cuttingPlane, edgeBox)) {
+                            continue;
+                        }
+                    }
                 }
                 for (const Base::Vector3d& point : cuttingLine->intersection(geometry)) {
                     // intersection() completes trimmed curves before intersecting;
