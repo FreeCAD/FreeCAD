@@ -532,10 +532,12 @@ void QGIViewPart::drawAllEdges()
     const TechDraw::BaseGeomPtrVector& geoms = dvp->getEdgeGeometry();
     double alignedMinimumStation = std::numeric_limits<double>::max();
     double alignedMaximumStation = std::numeric_limits<double>::lowest();
-    for (const TechDraw::BaseGeomPtr& geom : geoms) {
-        if (const auto station = alignedStation(drawPainterPath(geom))) {
-            alignedMinimumStation = std::min(alignedMinimumStation, *station);
-            alignedMaximumStation = std::max(alignedMaximumStation, *station);
+    if (alignedBoundaries.valid) {
+        for (const TechDraw::BaseGeomPtr& geom : geoms) {
+            if (const auto station = alignedStation(drawPainterPath(geom))) {
+                alignedMinimumStation = std::min(alignedMinimumStation, *station);
+                alignedMaximumStation = std::max(alignedMaximumStation, *station);
+            }
         }
     }
     const bool alignedStartIsMinimum =
