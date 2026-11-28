@@ -3856,9 +3856,9 @@ TechDraw::DrawViewSection* TaskSectionView::createSectionView(void)
         std::string temp = Base::Tools::escapeEncodeString(qTemp.toStdString());
         std::string sectionLabel = Base::Tools::escapeEncodeString(makeSectionLabel());
         const std::string rawSectionCaption =
-            m_captionForConversion.empty()
-            ? makeSectionCaption().toStdString()
-            : m_captionForConversion;
+            m_captionForConversion
+            ? *m_captionForConversion
+            : makeSectionCaption().toStdString();
         const std::string sectionCaption =
             Base::Tools::escapeEncodeString(rawSectionCaption);
         Command::doCommand(Command::Doc, "App.ActiveDocument.%s.SectionSymbol = '%s'",
@@ -3866,7 +3866,7 @@ TechDraw::DrawViewSection* TaskSectionView::createSectionView(void)
         Command::doCommand(Command::Doc,
                            "App.ActiveDocument.%s.Caption = '%s'",
                            m_sectionName.c_str(), sectionCaption.c_str());
-        m_captionForConversion.clear();
+        m_captionForConversion.reset();
 
         Command::doCommand(Command::Doc, "App.ActiveDocument.%s.Label = '%s'",
                            m_sectionName.c_str(),
@@ -4722,8 +4722,8 @@ void TaskSectionView::updateSectionView()
             m_section->SectionSymbol.getValue());
         const QString oldCaption = QString::fromUtf8(
             m_section->Caption.getValue());
-        const bool updateDefaultCaption = oldCaption.isEmpty()
-            || oldCaption == makeSectionCaption()
+        // An empty caption was cleared by the user or predates captions: keep it.
+        const bool updateDefaultCaption = oldCaption == makeSectionCaption()
             || oldCaption == tr("Section %1 - %1").arg(oldSymbol);
         std::string temp = Base::Tools::escapeEncodeString(qTemp.toStdString());
         std::string sectionLabel = Base::Tools::escapeEncodeString(makeSectionLabel());

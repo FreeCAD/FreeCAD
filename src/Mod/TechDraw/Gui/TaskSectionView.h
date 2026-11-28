@@ -32,6 +32,7 @@
 #include <QPointF>
 #include <QVariant>
 #include <memory>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -384,7 +385,8 @@ private:
     double m_endRotation{0.0};
     bool m_sectionControlsEnabled{false};
     std::string m_profileName;
-    std::string m_captionForConversion;
+    // the caption of a section being converted to a complex one, kept even when empty
+    std::optional<std::string> m_captionForConversion;
     App::DocumentObject* m_profileObject{nullptr};
     App::DocumentObject* m_profileBeforeSketchMode{nullptr};
     std::string m_profileNameBeforeSketchMode;

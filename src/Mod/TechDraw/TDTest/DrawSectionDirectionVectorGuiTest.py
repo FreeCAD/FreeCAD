@@ -134,6 +134,18 @@ class DrawSectionDirectionVectorGuiTest(unittest.TestCase):
         self.assertAlmostEqual(normal.y, 0.0, places=6)
         self.assertAlmostEqual(normal.z, -1.0, places=6)
 
+    def test_ok_keeps_empty_caption(self):
+        # A section without a caption (cleared by the user, or from a document
+        # that predates captions) must not get the default one on edit.
+        self.assertEqual(self.section.Caption, "")
+        Gui.ActiveDocument.setEdit(self.section.Name, 0)
+        self.assertTrue(self._wait(Gui.Control.activeDialog), "The edit task did not open")
+        self.assertTrue(self._wait(lambda: self._panel() is not None), "No section task panel")
+        self._pump(200)
+        Gui.Control.activeTaskDialog().accept()
+        self.assertTrue(self._wait(lambda: not Gui.Control.activeDialog()), "The task did not close")
+        self.assertEqual(self.section.Caption, "")
+
 
 if __name__ == "__main__":
     unittest.main()
