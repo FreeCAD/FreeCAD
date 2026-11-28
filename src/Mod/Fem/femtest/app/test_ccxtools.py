@@ -349,35 +349,21 @@ class TestCcxTools(unittest.TestCase):
         from femtools import loadtable
 
         # The same points from rows, a CSV file and a spreadsheet, with mixed units
-        expected = [[0, 0, 0, 1000], [10, 0, 0, 3000], [10, 10, 0, 5000]]
-        rows = [
-            "0 mm, 0 mm, 0 mm, 1000 W/m^2",
-            "1 cm, 0 mm, 0 mm, 3 kW/m^2",
-            "1 cm, 1 cm, 0 mm, 5000 W/m^2",
-        ]
+        expected, rows, sheet = self._heatflux_table_fixture()
         csv_path = join(testtools.get_fem_test_tmp_dir("ccxtools_heatflux_table"), "flux.csv")
         with open(csv_path, "w", encoding="utf-8") as handle:
             handle.write(
                 "x [mm], y [mm], z [mm], flux [W/m^2]\n0, 0, 0, 1000\n10, 0, 0, 3000\n10, 10, 0, 5000\n"
             )
-        sheet = self.document.addObject("Spreadsheet::Sheet", "FluxTable")
-        for col, text in zip("ABCD", ("x [mm]", "y [mm]", "z [mm]", "flux [W/m^2]")):
-            sheet.set(f"{col}1", text)
-        for row, values in enumerate(
-            ([0, 0, 0, 1000], ["1 cm", 0, 0, "3 kW/m^2"], [10, 10, 0, 5000]), 2
-        ):
-            for col, value in zip("ABCD", values):
-                sheet.set(f"{col}{row}", str(value))
-        self.document.recompute()
         for points in (
-            loadtable.points_from_rows(rows, "W/m^2"),
-            loadtable.points_from_csv(csv_path, "W/m^2"),
+            loadtable.points_from_rows(rows, "W/m^2", sheet),
+            loadtable.points_from_csv(csv_path, "W/m^2", sheet),
             loadtable.points_from_sheet(sheet, "W/m^2"),
         ):
             self.assertEqual(points.tolist(), expected)
 
         # Exact on the data points, the mean halfway between two of them
-        points = loadtable.points_from_rows(rows, "W/m^2")
+        points = loadtable.points_from_rows(rows, "W/m^2", sheet)
         self.assertEqual(loadtable.interpolate(points, points[:, :3]).tolist(), [1000, 3000, 5000])
         self.assertAlmostEqual(loadtable.interpolate(points, [[5, 0, 0]], neighbours=2)[0], 2000)
 
@@ -439,6 +425,249 @@ class TestCcxTools(unittest.TestCase):
         self.assertEqual(
             written.getvalue().splitlines()[-2:], [f"{element},S1,1", f"{element},S2,3"]
         )
+
+    # ********************************************************************************************
+    def _heatflux_table_fixture(self):
+        expected = [[0, 0, 0, 1000], [10, 0, 0, 3000], [10, 10, 0, 5000]]
+        rows = [
+            "0 mm, 0 mm, 0 mm, 1000 W/m^2",
+            "1 cm, 0 mm, 0 mm, 3 kW/m^2",
+            "1 cm, 1 cm, 0 mm, 5000 W/m^2",
+        ]
+        sheet = self.document.addObject("Spreadsheet::Sheet", "FluxTable")
+        for col, text in zip("ABCD", ("x [mm]", "y [mm]", "z [mm]", "flux [W/m^2]")):
+            sheet.set(f"{col}1", text)
+        for row, values in enumerate(
+            ([0, 0, 0, 1000], ["1 cm", 0, 0, "3 kW/m^2"], [10, 10, 0, 5000]), 2
+        ):
+            for col, value in zip("ABCD", values):
+                sheet.set(f"{col}{row}", str(value))
+        self.document.recompute()
+        return expected, rows, sheet
+
+    # ********************************************************************************************
+    def test_heatflux_table_refused(self):
+        from FreeCAD import Units
+
+        from femtools import loadtable
+
+        # A bad table is refused and the message names the header, or the row or line the
+        # user sees in the sheet, the file or the property. Units shown follow the schema
+        self.addCleanup(Units.setSchema, Units.getSchema())
+        Units.setSchema(0)
+        expected, rows, sheet = self._heatflux_table_fixture()
+        tmp_dir = testtools.get_fem_test_tmp_dir("ccxtools_heatflux_table")
+        header = "x [mm], y [mm], z [mm], flux [W/m^2]\n"
+        csv_files = {
+            "comma": header + "0, 1,5, 0, 1000\n",
+            "empty": header + "0, 0, 0, 1\n\n0,, 0, 1\n",
+            "kelvin": "x [mm], y [K], z [mm], flux [W/m^2]\n0, 0, 0, 1\n",
+            "bom": chr(0xFEFF) + "x [K], y [mm], z [mm], flux [W/m^2]\n0, 0, 0, 1\n",
+            "headless": "0, 0, 0, 1000\n10, 0, 0, 3000\n",
+            "late": "\n\n\n0 mm, 0 mm, 0 mm, 1 W/m^2\n",
+            "typo": "0 mm, 0 mm, 0 mm, 1000 W/m2\n1 mm, 0 mm, 0 mm, 5 W/m^2\n",
+            "short": "x [mm], y [mm], z [mm]\n0, 0, 0, 1 W/m^2\n",
+            "semicolon": "x [mm]; y [mm]; z [mm]; flux [W/m^2]\n0; 0; 0; 1\n",
+            "plus": "x [+ 2 mm], y [mm], z [mm], flux [W/m^2]\n1, 0, 0, 5\n",
+            "brackets": "x [], y [mm], z [mm], flux [W/m^2]\n1, 0, 0, 5\n",
+            "bare": "x, y, z, flux\n0, 0, 0, 1000\n",
+            "lonely": header,
+            "void": "",
+            "quoted": header + '"0\nx", 0, 0, 1\n',
+            "spanning": header + '"0\n", 0, 0, 1\n0, 0, 0, zz\n',
+            "greek": header + "5 " + chr(0x3BC) + "m, 0, 0, 1\n",
+            "accent": header + "1 mm" + chr(0xE9) + ", 0, 0, 1\n",
+            "power": header + "0, 0, 0, 5 W/m^8\n",
+            "overflow": header + "0 mm^4*mm^4, 0, 0, 1\n",
+            "fifth": "x [mm], y [mm], z [mm], flux [W/m^2], id\n1, 1, 1, 1, 7\n",
+            "decimal": header + '"0","1,5","0","1"\n',
+            "stray": header + '"' + "0" * 140000 + "\n",
+            "metre": header + "5 metre, 0, 0, 1\n",
+            "metres": "x [metre], y [mm], z [mm], flux [W/m^2]\n1, 0, 0, 1\n",
+            "mem": header + "5 mem, 0, 0, 1\n",
+            "microinch": header + "5 " + chr(0xB5) + "in, 0, 0, 1\n",
+            "thousands": header + "1 000 mm, 0, 0, 1\n",
+        }
+        accepted = {
+            "centimetre": (
+                "x [cm], y [ mm ], z [mm], flux [kW/m^2]\n1, 0, 0, 3\n1 mm, 0, 0, 3\n",
+                [[10, 0, 0, 3000], [1, 0, 0, 3000]],
+            ),
+            "nbsp": (header + "0" + chr(0xA0) + "mm, 0, 0, 1\n", [[0, 0, 0, 1]]),
+            "second": ("x [mm], y [mm], z [mm], 2nd flux [W/m^2]\n0, 0, 0, 1\n", [[0, 0, 0, 1]]),
+            "spatial": ("x [mm], y [mm], z [mm], 3D flux\n0, 0, 0, 1 W/m^2\n", [[0, 0, 0, 1]]),
+            "noted": (
+                "x [mm] [note], y [mm], z [mm], flux [W/m^2]\n0, 0, 0, 1000\n",
+                [expected[0]],
+            ),
+        }
+        for name, (text, points) in accepted.items():
+            csv_files[name] = text
+        for name, text in csv_files.items():
+            with open(join(tmp_dir, name + ".csv"), "w", encoding="utf-8", newline="") as handle:
+                handle.write(text)
+        with open(join(tmp_dir, "latin.csv"), "w", encoding="latin-1", newline="") as handle:
+            handle.write("x [mm], y [mm], z [mm], flux [W/m" + chr(0xB2) + "]\n0, 0, 0, 1\n")
+
+        def from_csv(name):
+            return lambda: loadtable.points_from_csv(join(tmp_dir, name + ".csv"), "W/m^2", sheet)
+
+        def from_rows(*lines):
+            return lambda: loadtable.points_from_rows(list(lines), "W/m^2", sheet)
+
+        refused = [
+            (from_csv("comma"), r"line 2 has 5 values, .* decimal comma"),
+            (from_csv("empty"), r"line 4 \(0, , 0, 1\): empty cell in column y$"),
+            (from_csv("kelvin"), r"header 'y \[K\]': 'K' is not a length"),
+            (from_csv("bom"), r"header 'x \[K\]': 'K' is not a length"),
+            (from_csv("headless"), r"line 1 \(0, 0, 0, 1000\) reads as data"),
+            (from_csv("late"), r"line 4 \(0 mm, .*\) reads as data"),
+            (from_csv("typo"), r"line 1 \(.*W/m2\) reads as data"),
+            (from_csv("short"), r"header has 3 columns"),
+            (from_csv("semicolon"), r"header has 1 column \(.*\), .* the separator is a comma"),
+            (from_csv("plus"), r"header 'x \[\+ 2 mm\]': '\+ 2 mm' is not unit names joined"),
+            (from_csv("brackets"), r"header 'x \[\]': no unit between the brackets, like \[mm\]"),
+            (from_csv("void"), r"void.csv is empty, give a header"),
+            (from_csv("bare"), r"line 2 \(0, 0, 0, 1000\): column x has no unit, .* '\[mm\]'$"),
+            (from_csv("lonely"), r"Load table has no point"),
+            (from_csv("quoted"), r"line 2 \(0 x, 0, 0, 1\): '0 x' is not a number"),
+            (from_csv("spanning"), r"line 4 \(0, 0, 0, zz\)"),
+            (from_csv("greek"), r"line 2 .*: '\Sm' is not a unit FreeCAD reads, like mm"),
+            (from_csv("accent"), r"line 2 .*: 'mm\S' is not a unit FreeCAD reads, like mm"),
+            (from_csv("power"), r"'W/m\^8' has an exponent FreeCAD can't hold"),
+            (from_csv("metre"), r"line 2 .*: 'metre' is not a unit FreeCAD reads, like mm"),
+            (from_csv("metres"), r"header 'x \[metre\]': 'metre' is not a unit FreeCAD reads"),
+            (from_csv("mem"), r"'mem' is not a unit FreeCAD reads"),
+            (from_csv("microinch"), r"'\Sin' is not a unit FreeCAD reads"),
+            (from_csv("thousands"), r"'1 000 mm' has a space inside a number"),
+            (from_csv("overflow"), r"'mm\^4\*mm\^4' has an exponent FreeCAD can't hold"),
+            (from_csv("fifth"), r"header has 5 columns"),
+            (from_csv("decimal"), r"line 2 .*: '1,5' has a decimal comma"),
+            (from_csv("stray"), r"Load table line 2 of .*stray.csv: field larger"),
+            (from_csv("latin"), r"latin.csv is not UTF-8 text"),
+            (from_csv("missing"), r"missing.csv can't be read"),
+            (lambda: loadtable.points_from_csv("", "W/m^2", sheet), r"has no CSV file"),
+            (lambda: loadtable.points_from_sheet(None, "W/m^2"), r"has no spreadsheet"),
+            (from_rows("0, 0, 0, 1000"), r"column x has no unit, write it in the cell like '1 mm'"),
+            (from_rows("1 mm, 0 mm, 0 mm, 1000"), r"column value has no unit, .* like '1 W/m\^2'$"),
+            (from_rows("0 mm, 0 mm, 0 mm, 1 W/m^-9"), r"'W/m\^-9' has an exponent FreeCAD can't"),
+            (from_rows("5 mm^257, 0 mm, 0 mm, 1 W/m^2"), r"'mm\^257' is not unit names joined"),
+            (from_rows('1 ", 0 mm, 0 mm, 1 W/m^2'), r"""'"' is not unit names joined by \*"""),
+            (from_rows("0 mm, 0 mm, 0 mm, 4 W/(m^2)"), r"'W/\(m\^2\)' is not unit names joined"),
+            (from_rows("0 mm, 0 mm, 0 mm, 5 qq"), r"'qq' is not a unit FreeCAD reads, like W/m\^2"),
+            (
+                from_rows("0 mm, 0 mm, 0 mm, " + "9" * 60 + " qq"),
+                r"\(0 mm, 0 mm, 0 mm, 9{37}\.\.\.\)",
+            ),
+            (
+                from_rows(rows[0], "", "1 cm, 0 mm, 0 mm, 3 mmW/mm^2"),
+                r"row 3 \(1 cm, 0 mm, 0 mm, 3 mmW/mm\^2\): 'mmW/mm\^2' is not a unit",
+            ),
+            (from_rows("0 mm, 1,5 mm, 0 mm, 1000 W/m^2"), r"row 1 has 5 values"),
+            (from_rows("0 mm, 0 mm, 0 mm, 1e999 W/m^2"), r"row 1 .*: '1e999 W/m\^2' is not finite"),
+            (from_rows("0 mm, 0 mm, 0 mm, 10 mm"), r"'10 mm' does not have the dimension"),
+            (from_rows("0 mm, 0 K, 0 mm, 1 W/m^2"), r"row 1 .*: '0 K' is not a length"),
+            (from_rows("0 mm, 0 mm, 0 mm, 2 + 3 W/m^2"), r"'\+ 3 W/m\^2' is not unit names"),
+            (from_rows(), r"Load table has no point"),
+        ]
+        for call, message in refused:
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                call()
+        for name, (text, points) in accepted.items():
+            with self.subTest(name=name):
+                self.assertEqual(from_csv(name)().tolist(), points)
+        self.assertEqual(
+            loadtable.points_from_rows([rows[0] + ","], "W/m^2", sheet).tolist(), [expected[0]]
+        )
+        # A unit is built left to right, / divides by the next name and 1/ by the 1st one
+        signed = from_rows(
+            "1 mm^7/mm^7*mm, 0 mm, 0 mm, 1 W/m^2", "1 1/mm^-7*mm^-6, 0 mm, 0 mm, 1 W/m^2"
+        )
+        self.assertEqual(signed().tolist(), [[1, 0, 0, 1], [1, 0, 0, 1]])
+
+        # Sheets refused as a whole : blank header row, no unit anywhere, stale or in error
+        def table(name, cells):
+            new = self.document.addObject("Spreadsheet::Sheet", name)
+            for row, values in cells.items():
+                for col, text in zip("ABCDEFG", values):
+                    new.set(f"{col}{row}", text)
+            self.document.recompute()
+            return new
+
+        names = ("x [mm]", "y [mm]", "z [mm]", "flux [W/m^2]")
+        wide = table("WideTable", {1: names + ("id",), 2: ("0", "0", "0", "1", "7")})
+        self.assertEqual(loadtable.points_from_sheet(wide, "W/m^2").tolist(), [[0, 0, 0, 1]])
+        broken = table("BrokenTable", {1: names, 2: ("0", "0", "0", "1", "", "", "=1/0")})
+        with self.assertRaisesRegex(ValueError, r"'BrokenTable' has an error in a cell"):
+            loadtable.points_from_sheet(broken, "W/m^2")
+        blank = table("BlankHeaderTable", {2: names})
+        with self.assertRaisesRegex(ValueError, r"row 1 is empty, it has to be the header"):
+            loadtable.points_from_sheet(blank, "W/m^2")
+        unitless = table("UnitlessTable", {1: ("x", "y", "z", "flux"), 2: ("0", "0", "0", "1")})
+        with self.assertRaisesRegex(
+            ValueError, r"row 2 \(0, 0, 0, 1\): column x has no unit, .* header like '\[mm\]'$"
+        ):
+            loadtable.points_from_sheet(unitless, "W/m^2")
+        source = table("SourceTable", {1: ("7",)})
+        stale = table("StaleTable", {1: names, 2: ("=SourceTable.A1", "1", "1", "1")})
+        for cell, text, message in (
+            ("A2", "99", r"'StaleTable' is not recomputed, recompute it$"),
+            ("A2", "=1/0", r"'StaleTable' has an error in a cell, check its formulas"),
+            ("SourceTable", "8", r"'StaleTable', it depends on 'SourceTable' which is not"),
+        ):
+            stale.set("A2", "=SourceTable.A1")
+            self.document.recompute()
+            if cell == "SourceTable":
+                source.set("A1", text)
+            else:
+                stale.set(cell, text)
+                if text.startswith("="):
+                    self.document.recompute()
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                loadtable.points_from_sheet(stale, "W/m^2")
+        self.document.recompute()
+        group = self.document.addObject("App::DocumentObjectGroup", "NotATable")
+        with self.assertRaisesRegex(ValueError, r"object 'NotATable' is not a spreadsheet"):
+            loadtable.points_from_sheet(group, "W/m^2")
+
+        # A gap in any column of a sheet row is refused, a blank row is skipped
+        for cell, back, message in (
+            ("B3", "0", r"row 3 \(1 cm, , 0, 3 kW/m\^2\): empty cell in column y$"),
+            ("A3", "1 cm", r"row 3 \(, 0, 0, 3 kW/m\^2\): empty cell in column x$"),
+        ):
+            sheet.set(cell, "")
+            self.document.recompute()
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                loadtable.points_from_sheet(sheet, "W/m^2")
+            sheet.set(cell, back)
+        for col in "ABCD":
+            sheet.set(f"{col}3", "")
+        self.document.recompute()
+        points = loadtable.points_from_sheet(sheet, "W/m^2")
+        self.assertEqual(points.tolist(), [expected[0], expected[2]])
+        sheet.set("A4", "")
+        self.document.recompute()
+        gap = r"row 4 \(, 10, 0, 5000\): empty cell in column x$"
+        with self.assertRaisesRegex(ValueError, gap):
+            loadtable.points_from_sheet(sheet, "W/m^2")
+        headless = table("HeadlessTable", {1: ("0", "=2*3", "0", "1"), 2: ("5", "0", "0", "2")})
+        with self.assertRaisesRegex(ValueError, r"row 1 \(0, 2 \* 3, 0, 1\) reads as data"):
+            loadtable.points_from_sheet(headless, "W/m^2")
+        # A text cell typed 'x [K] is stored ''x [K], only the 1st apostrophe is a marker
+        sheet.set("A4", "10")
+        for cell, text, message in (
+            ("D1", "flux [mmW/mm^2]", r"header 'flux \[mmW/mm\^2\]': 'mmW/mm\^2' is not a unit"),
+            (
+                "D1",
+                "flux [mm]",
+                r"header 'flux \[mm\]': 'mm' is not a unit of the value, like W/m\^2",
+            ),
+            ("A1", "''x [K]", r"header ''x \[K\]': 'K' is not a length"),
+        ):
+            sheet.set(cell, text)
+            self.document.recompute()
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                loadtable.points_from_sheet(sheet, "t/s^3")
 
     # ********************************************************************************************
     def input_file_writing_test(
