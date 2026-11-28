@@ -241,6 +241,8 @@ def GenerateGCode(op, obj, adaptiveResults):
             z_finish_step=finishStep,
             final_depth=region.get("BottomDepth", obj.FinalDepth.Value),
             user_depths=None,
+            equalstep=obj.StepDownMode == "Multi pass with equal steps",
+            single_pass=obj.StepDownMode == "Single pass",
         )
 
         for passEndDepth in depthParams.data:
@@ -1370,6 +1372,8 @@ def _getWorkingEdgesModelAware(op, obj):
         z_finish_step=0.0,
         final_depth=obj.FinalDepth.Value,
         user_depths=None,
+        equalstep=obj.StepDownMode == "Multi pass with equal steps",
+        single_pass=obj.StepDownMode == "Single pass",
     )
 
     # d < op.stock.Shape.BoundBox.ZMax may be true even if slicing at that

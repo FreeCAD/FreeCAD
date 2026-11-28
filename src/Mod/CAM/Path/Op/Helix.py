@@ -31,6 +31,7 @@ import Path.Op.CircularHoleBase as PathCircularHoleBase
 import Path.Base.Language as PathLanguage
 import Path.Base.MachineState as PathMachineState
 from Path.Geom import isRoughly
+from PathScripts import PathUtils
 
 import math
 
@@ -121,7 +122,7 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
 
     def circularHoleFeatures(self, obj):
         """circularHoleFeatures(obj) ... enable features supported by Helix."""
-        return PathOp.FeatureStepDown | PathOp.FeatureBaseEdges | PathOp.FeatureBaseFaces
+        return PathOp.FeatureStepDown | PathOp.FeatureFinishDepth
 
     def initCircularHoleOperation(self, obj):
         """initCircularHoleOperation(obj) ... create helix specific properties."""
@@ -362,13 +363,13 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
         obj.CutMode = "Conventional"
         obj.FinishHelixCircle = True
         obj.FinishSpiralCircle = True
+        obj.StepDownMode = "Single pass"
         obj.OverrideArcFeedRate = True
         obj.RetractFromWall = True
         obj.RotationAngle = -1
         obj.StepOver = 50
 
         obj.setExpression("HelixMaxPitch", job.SetupSheet.StepDownExpression)
-        obj.setExpression("StepDown", "StartDepth - FinalDepth")
 
     def opCheckParameters(self, obj):
         if getattr(obj, "ToolController", None):
@@ -545,12 +546,12 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
                     "\nSet to zero to disable limitation by pitch",
                 ),
             )
+            obj.StepDownMode = "Single pass"
             expressions = dict(obj.ExpressionEngine)
             if stepDownExpr := expressions.get("StepDown"):
                 obj.setExpression("HelixMaxPitch", stepDownExpr)
             else:
                 obj.HelixMaxPitch = obj.StepDown
-            obj.setExpression("StepDown", "StartDepth - FinalDepth")
         if not hasattr(obj, "HelixMaxRampAngle"):
             obj.addProperty(
                 "App::PropertyAngle",
@@ -625,25 +626,10 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
         # validate that SafeHeight doesn't exceed ClearanceHeight
         safeHeight = obj.SafeHeight.Value
         clearanceHeight = obj.ClearanceHeight.Value
+        startDepth = obj.StartDepth.Value
+        stepDown = obj.StepDown.Value
         tooldiameter = obj.ToolController.Tool.Diameter.Value
         toolradius = tooldiameter / 2
-
-        if obj.StartDepth < obj.FinalDepth or isRoughly(obj.StartDepth.Value, obj.FinalDepth.Value):
-            obj.Path = Path.Path()
-            Path.Log.warning("StartDepth should be greater than FinalDepth")
-            return
-
-        if obj.StepDown < 0 or isRoughly(obj.StepDown.Value, 0):
-            obj.Path = Path.Path()
-            Path.Log.warning("StepDown should be greater than 0")
-            return
-
-        if safeHeight > clearanceHeight:
-            Path.Log.warning(
-                f"SafeHeight ({safeHeight}) is above ClearanceHeight ({clearanceHeight}). "
-                f"Using ClearanceHeight instead."
-            )
-            safeHeight = clearanceHeight
 
         singleHelix = obj.SingleHelix or obj.SpiralMill
 
@@ -787,28 +773,37 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
                 Path.Log.warning(translate("CAM_Helix", "Skipped hole at position %s") % posStr)
                 continue
 
-            # Split depth by step down
-            work_distance = obj.StartDepth.Value - finalDepth
-            iters = Path.Geom.ceil(work_distance / obj.StepDown.Value)
-            centerTop = FreeCAD.Vector(hole["x"], hole["y"], obj.StartDepth.Value)
-            centerBottom = FreeCAD.Vector(centerTop.x, centerTop.y, centerTop.z)
-            retractDistance = safeHeight - obj.StartDepth.Value
-            for iter_num in range(iters):
-                if iters > 1:
+            depthparams = PathUtils.depth_params(
+                clearance_height=clearanceHeight,
+                safe_height=safeHeight,
+                start_depth=startDepth,
+                step_down=stepDown,
+                z_finish_step=obj.FinishDepth.Value,
+                final_depth=finalDepth,
+                equalstep=obj.StepDownMode == "Multi pass with equal steps",
+                single_pass=obj.StepDownMode == "Single pass",
+            )
+            depths = list(depthparams)
+            centerTop = FreeCAD.Vector(hole["x"], hole["y"], startDepth)
+            centerBottom = FreeCAD.Vector(centerTop)
+            retractDistance = safeHeight - startDepth
+            for iter_num, depth in enumerate(depths):
+                if len(depths) > 1:
                     self.commandlist.append(
-                        Path.Command(f"(hole {hole_index + 1}, step down {iter_num + 1}/{iters})")
+                        Path.Command(
+                            f"(hole {hole_index + 1}, step down {iter_num + 1}/{len(depths)})"
+                        )
                     )
                 else:
                     self.commandlist.append(Path.Command(f"(hole {hole_index + 1})"))
-                centerBottom.z = max(centerTop.z - obj.StepDown.Value, finalDepth)
-                if isRoughly(centerBottom.z, finalDepth):
-                    centerBottom.z = finalDepth
+
+                centerBottom.z = depth
+                retractHeight = centerTop.z + retractDistance
 
                 if obj.StartConeFromBottom:
                     args["edge"] = Part.makeLine(centerBottom, centerTop)
                 else:
                     args["edge"] = Part.makeLine(centerTop, centerBottom)
-                retractHeight = centerTop.z + retractDistance
 
                 if isRoughly(args["inner_radius"], 0) or isRoughly(args["outer_radius"], 0):
                     # vertical drilling for zero radius
@@ -829,7 +824,7 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
                     else:
                         cmd = Path.Command("G0", {"X": hole["x"], "Y": hole["y"]})
                         self.commandlist.append(cmd)
-                    drillStep = obj.HelixMaxPitch.Value or obj.StepDown.Value
+                    drillStep = obj.HelixMaxPitch.Value or stepDown
                     drillSteps = Path.Geom.ceil((centerTop.z - centerBottom.z) / drillStep)
                     for iDrill in range(1, drillSteps + 1):
                         # drilling in peck mode
