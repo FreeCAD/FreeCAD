@@ -2367,6 +2367,7 @@ TopoDS_Wire DrawComplexSection::closeSingleEdgeProfile(const TopoDS_Edge& single
         }
     }
 
+    const std::pair<Base::Vector3d, Base::Vector3d> profileEnds = edgeEnds;
     Base::Vector3d profileDirection = edgeEnds.second - edgeEnds.first;
     profileDirection.Normalize();
     if (!keepFirstEndpoint) {
@@ -2375,9 +2376,25 @@ TopoDS_Wire DrawComplexSection::closeSingleEdgeProfile(const TopoDS_Edge& single
     if (!keepSecondEndpoint) {
         edgeEnds.second += profileDirection * dMax;
     }
-    const TopoDS_Edge nearEdge = BRepBuilderAPI_MakeEdge(
-        Base::convertTo<gp_Pnt>(edgeEnds.first),
-        Base::convertTo<gp_Pnt>(edgeEnds.second));
+
+    BRepBuilderAPI_MakeWire mkWire;
+    if (BRepAdaptor_Curve(singleEdge).GetType() == GeomAbs_Line) {
+        mkWire.Add(BRepBuilderAPI_MakeEdge(Base::convertTo<gp_Pnt>(edgeEnds.first),
+                                           Base::convertTo<gp_Pnt>(edgeEnds.second)).Edge());
+    }
+    else {
+        // The cut follows a curved profile, not its chord. Only the extensions
+        // beyond its end points are straight.
+        if (!keepFirstEndpoint) {
+            mkWire.Add(BRepBuilderAPI_MakeEdge(Base::convertTo<gp_Pnt>(edgeEnds.first),
+                                               Base::convertTo<gp_Pnt>(profileEnds.first)).Edge());
+        }
+        mkWire.Add(singleEdge);
+        if (!keepSecondEndpoint) {
+            mkWire.Add(BRepBuilderAPI_MakeEdge(Base::convertTo<gp_Pnt>(profileEnds.second),
+                                               Base::convertTo<gp_Pnt>(edgeEnds.second)).Edge());
+        }
+    }
 
     Base::Vector3d awayDirection = SectionNormal.getValue();
     awayDirection.Normalize();
@@ -2391,8 +2408,6 @@ TopoDS_Wire DrawComplexSection::closeSingleEdgeProfile(const TopoDS_Edge& single
     TopoDS_Edge farToNearEdge = BRepBuilderAPI_MakeEdge(Base::convertTo<gp_Pnt>(far0),
                                                         Base::convertTo<gp_Pnt>(edgeEnds.first));
 
-    BRepBuilderAPI_MakeWire mkWire;
-    mkWire.Add(nearEdge);
     mkWire.Add(nearToFarEdge);
     mkWire.Add(farEdge);
     mkWire.Add(farToNearEdge);

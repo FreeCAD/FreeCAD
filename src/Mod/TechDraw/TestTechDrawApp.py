@@ -33,5 +33,6 @@ from TDTest.DrawViewScaleTypeTest import DrawViewScaleTypeTest  # noqa: F401
 from TDTest.PythonFeatureTest import PythonFeatureTest  # noqa: F401
 from TDTest.DrawViewSectionCycleTest import DrawViewSectionCycleTest  # noqa: F401
 from TDTest.DrawComplexSectionAlignedHeadlessTest import DrawComplexSectionAlignedHeadlessTest  # noqa: F401
+from TDTest.DrawComplexSectionSingleArcTest import DrawComplexSectionSingleArcTest  # noqa: F401
 from TDTest.DrawViewSectionDisplayPropertyTest import DrawViewSectionDisplayPropertyTest  # noqa: F401
 
