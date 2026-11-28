@@ -1343,8 +1343,10 @@ std::string ThreadUtils::getThreadDesignations(
         };
 
         if (id == "ISOMetricProfile" || id == "ISOMetricFineProfile") {
-            std::string result = "M" + formatNumber(selection.majorDiameter) + "x"
-                + formatNumber(selection.pitch);
+            std::string result = "M" + formatNumber(selection.majorDiameter);
+            if (id == "ISOMetricFineProfile" || isCustom) {
+                result += "x" + formatNumber(selection.pitch);
+            }
             if (hasClass) {
                 result += "-" + threadClass;
             }
@@ -1366,12 +1368,23 @@ std::string ThreadUtils::getThreadDesignations(
         }
 
         if (id == "BSW" || id == "BSF") {
-            return size + " in - " + threadsPerInch() + " " + seriesCode
+            std::string result = size + " in - " + threadsPerInch() + " " + seriesCode
                 + (leftHanded ? ", LH" : "");
+            if (hasClass) {
+                std::string lowerClass = threadClass;
+                std::transform(
+                    lowerClass.begin(),
+                    lowerClass.end(),
+                    lowerClass.begin(),
+                    [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); }
+                );
+                result += " (" + lowerClass + ")";
+            }
+            return result;
         }
 
         if (isAnsiPipeThread(id)) {
-            return size + "-" + threadsPerInch() + " " + id + handSuffix;
+            return size + "-" + threadsPerInch() + " " + id + (leftHanded ? "-LH" : "");
         }
 
         if (id == "BSP") {
