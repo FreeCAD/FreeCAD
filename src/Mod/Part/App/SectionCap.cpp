@@ -49,14 +49,14 @@ namespace
 {
 
 
-/// The aim here is to replace an exhaustive spatial search 
+/// The aim here is to replace an exhaustive spatial search
 /// with a fixed number of hash lookups and local distance comparisons.
 /// Convert solid to triangle soup (meshSolid)
 /// Merge coincident mesh verticies (weldPoints)
 /// Intersect triangles with plane (sliceTriangles)
-/// Generate cap triangles. And hatching triangles. And fill triangles. And so on. 
+/// Generate cap triangles. And hatching triangles. And fill triangles. And so on.
 /// In chainLoops, fillLoops, hatchTriangles.
-/// Scans are inefficient, O(n^2). 
+/// Scans are inefficient, O(n^2).
 /// This implementation is O(n) with a small constant factor
 /// and the constant is independent of the number of triangles in the soup.
 
@@ -277,9 +277,8 @@ SectionCap::TriangleSoup SectionCap::meshSolid(const TopoDS_Shape& shape, double
     BRepTools::Clean(shape);
 
     const Part::TopoShape topo(shape);
-    const double accuracy = std::isfinite(deflection) && deflection > 0.0
-                            ? deflection
-                            : topo.getAccuracy();
+    const double accuracy = std::isfinite(deflection) && deflection > 0.0 ? deflection
+                                                                          : topo.getAccuracy();
 
     // Meshed on one thread. In parallel OCCT gives each face its own
     // discretisation of an edge they share, leaving the patches millimetres
