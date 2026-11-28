@@ -144,6 +144,7 @@ public:
     void applyParameters();
 
     void setSelectionMode(SelectionMode mode, Side side = Side::First);
+    void focusSideInput(Side side) const;
 
 protected:
     // This struct holds all pointers for one side's UI and properties
@@ -181,6 +182,11 @@ protected:
     SideController m_side2;
 
     SideController& getSideController(Side side)
+    {
+        return (side == Side::First) ? m_side1 : m_side2;
+    }
+
+    const SideController& getSideController(Side side) const
     {
         return (side == Side::First) ? m_side1 : m_side2;
     }
@@ -253,6 +259,7 @@ protected:
 
 private:
     void setupSideDialog(SideController& side);
+    void focusSideControl(const SideController& sideCtrl, Mode sideMode) const;
 
     void selectedReferenceAxis(const Gui::SelectionChanges& msg);
     void selectedFace(const Gui::SelectionChanges& msg, SideController& side);
@@ -306,6 +313,7 @@ public:
     explicit TaskDlgExtrudeParameters(PartDesignGui::ViewProviderExtrude* vp);
     ~TaskDlgExtrudeParameters() override = default;
 
+    void open() override;
     bool accept() override;
     bool reject() override;
 

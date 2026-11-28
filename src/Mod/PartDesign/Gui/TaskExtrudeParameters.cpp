@@ -871,6 +871,29 @@ void TaskExtrudeParameters::updateWholeUI(Type type, Side side)
     ui->checkBoxReversed->setEnabled(sidesMode != SidesMode::Symmetric || mode1 != Mode::Dimension);
 }
 
+void TaskExtrudeParameters::focusSideInput(Side side) const
+{
+    const auto sidesMode = static_cast<SidesMode>(ui->sidesMode->currentIndex());
+    if (side == Side::Second && sidesMode != SidesMode::TwoSides) {
+        return;
+    }
+
+    const auto& sideCtrl = getSideController(side);
+    const auto sideMode = static_cast<Mode>(sideCtrl.changeMode->currentIndex());
+    focusSideControl(sideCtrl, sideMode);
+}
+
+void TaskExtrudeParameters::focusSideControl(const SideController& sideCtrl, Mode sideMode) const
+{
+    if (sideMode == Mode::Dimension) {
+        sideCtrl.lengthEdit->selectNumber();
+        QMetaObject::invokeMethod(sideCtrl.lengthEdit, "setFocus", Qt::QueuedConnection);
+    }
+    else if (sideMode == Mode::ToFace) {
+        QMetaObject::invokeMethod(sideCtrl.lineFaceName, "setFocus", Qt::QueuedConnection);
+    }
+}
+
 void TaskExtrudeParameters::updateSideUI(
     const SideController& s,
     Type featureType,
@@ -890,10 +913,6 @@ void TaskExtrudeParameters::updateSideUI(
     if (sideMode == Mode::Dimension) {
         isLengthVisible = true;
         isTaperVisible = true;
-        if (setFocus) {
-            s.lengthEdit->selectNumber();
-            QMetaObject::invokeMethod(s.lengthEdit, "setFocus", Qt::QueuedConnection);
-        }
     }
     else if (sideMode == Mode::ThroughAll && featureType == Type::Pocket) {
         isTaperVisible = true;
@@ -908,7 +927,6 @@ void TaskExtrudeParameters::updateSideUI(
         isOffsetVisible = true;
         isFaceVisible = true;
         if (setFocus) {
-            QMetaObject::invokeMethod(s.lineFaceName, "setFocus", Qt::QueuedConnection);
             // Go into reference selection mode if no face has been selected yet
             if (s.lineFaceName->property("FeatureName").isNull()) {
                 s.buttonFace->setChecked(true);
@@ -948,6 +966,10 @@ void TaskExtrudeParameters::updateSideUI(
     }
 
     s.upToShapeList->setVisible(isParentVisible && isShapeVisible);
+
+    if (setFocus && isParentVisible && parentWidget()) {
+        focusSideControl(s, sideMode);
+    }
 }
 
 void TaskExtrudeParameters::onDirectionCBChanged(int num)
@@ -1588,6 +1610,12 @@ void TaskExtrudeParameters::setGizmoPositions()
 TaskDlgExtrudeParameters::TaskDlgExtrudeParameters(PartDesignGui::ViewProviderExtrude* vp)
     : TaskDlgSketchBasedParameters(vp)
 {}
+
+void TaskDlgExtrudeParameters::open()
+{
+    TaskDlgSketchBasedParameters::open();
+    getTaskParameters()->focusSideInput(TaskExtrudeParameters::Side::First);
+}
 
 bool TaskDlgExtrudeParameters::accept()
 {
