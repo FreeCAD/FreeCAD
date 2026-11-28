@@ -238,7 +238,7 @@ private:
 
 }  // namespace
 
-void BRepMesh::getFacesFromDomains(
+void BRepMesh::getFacesFromDomainsWithoutToleranceMerge(
     const std::vector<Domain>& domains,
     std::vector<Base::Vector3d>& points,
     std::vector<Facet>& faces
@@ -288,7 +288,15 @@ void BRepMesh::getFacesFromDomains(
         meshPoints[vertex.i] = vertex.toPoint();
     }
     points.swap(meshPoints);
+}
 
+void BRepMesh::getFacesFromDomains(
+    const std::vector<Domain>& domains,
+    std::vector<Base::Vector3d>& points,
+    std::vector<Facet>& faces
+)
+{
+    getFacesFromDomainsWithoutToleranceMerge(domains, points, faces);
     MergeVertex merge(points, faces, Precision::Confusion());
     if (merge.hasDuplicatedPoints()) {
         merge.mergeDuplicatedPoints();
