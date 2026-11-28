@@ -72,6 +72,7 @@ public:
     void setArrowClickCallback(std::function<void()> callback);
     void setPathMode(bool mode) { m_pathMode = mode; }
     void setShowLine(bool state) { m_showLine = state; }
+    void setShowArrowShafts(bool state) { m_showArrowShafts = state; }
     bool pathMode() const { return m_pathMode; }
     QPointF lineCenter() const;
     QPointF lineDirection() const;
@@ -138,6 +139,7 @@ private:
     TechDraw::ChangePointVector m_changePointData;
 
     bool m_showLine{true};
+    bool m_showArrowShafts{false};
     QColor m_arrowColor;
     std::function<void()> m_arrowClickCallback;
 };

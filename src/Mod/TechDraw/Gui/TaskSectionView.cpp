@@ -1405,6 +1405,7 @@ void TaskSectionView::configureTemporarySectionLine()
     m_temporarySectionLine->setPathMode(true);
     m_temporarySectionLine->setSectionColor(Qt::black);
     m_temporarySectionLine->setArrowColor(QColor(35, 95, 210));
+    m_temporarySectionLine->setShowArrowShafts(true);
     m_temporarySectionLine->setArrowClickCallback([this]() {
         if (m_compass) {
             m_compass->reverseDirection();
@@ -5463,6 +5464,7 @@ private:
         m_preview->setPathMode(false);
         m_preview->setSectionColor(Qt::black);
         m_preview->setArrowColor(QColor(35, 95, 210));
+        m_preview->setShowArrowShafts(true);
 
         double lineWidth = 0.5;
         size_t lineStyle = 1;

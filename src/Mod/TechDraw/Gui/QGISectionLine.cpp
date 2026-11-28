@@ -150,6 +150,11 @@ void QGISectionLine::makeArrows()
 void QGISectionLine::makeArrowBases()
 {
     QPainterPath path;
+    if (!m_showArrowShafts) {
+        // Normal section lines are drawn with their extension lines only.
+        m_arrowBases->setPath(path);
+        return;
+    }
     const double arrowLength = Rez::guiX(m_arrowSize);
     const double baseLength = Rez::guiX(m_arrowSize * 1.35);
     auto addBase = [&](QGIArrow* arrow, const Base::Vector3d& direction) {
