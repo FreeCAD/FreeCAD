@@ -22,6 +22,8 @@
  *                                                                         *
  ***************************************************************************/
 
+# include <limits>
+# include <set>
 # include <sstream>
 
 # include <Precision.hxx>
@@ -39,8 +41,10 @@
 #include "DrawTemplate.h"
 #include "DrawView.h"
 #include "DrawViewBalloon.h"
+#include "DrawViewDetail.h"
 #include "DrawViewDimension.h"
 #include "DrawViewPart.h"
+#include "DrawViewSection.h"
 #include "Preferences.h"
 #include "DrawUtil.h"
 
@@ -487,11 +491,27 @@ int DrawPage::getNextBalloonIndex(void)
 
 std::string DrawPage::getNextViewIdentifier(bool advance)
 {
-    const long index = std::max(NextViewIdentifierIndex.getValue(), 1L);
+    // Skip the identifiers already taken by a section or detail on this page: pages made
+    // before the counter existed, or views made by script, never advanced it.
+    std::set<std::string> usedIdentifiers;
+    for (auto* view : getAllViews()) {
+        if (auto* section = freecad_cast<DrawViewSection*>(view)) {
+            usedIdentifiers.insert(section->SectionSymbol.getValue());
+        }
+        else if (auto* detail = freecad_cast<DrawViewDetail*>(view)) {
+            usedIdentifiers.insert(detail->Reference.getValue());
+        }
+    }
+
+    long index = std::max(NextViewIdentifierIndex.getValue(), 1L);
+    std::string identifier = alphabeticIdentifier(index);
+    while (usedIdentifiers.count(identifier) > 0 && index < std::numeric_limits<long>::max()) {
+        identifier = alphabeticIdentifier(++index);
+    }
     if (advance && index < std::numeric_limits<long>::max()) {
         NextViewIdentifierIndex.setValue(index + 1);
     }
-    return alphabeticIdentifier(index);
+    return identifier;
 }
 
 void DrawPage::handleChangedPropertyType(Base::XMLReader& reader, const char* TypeName,
