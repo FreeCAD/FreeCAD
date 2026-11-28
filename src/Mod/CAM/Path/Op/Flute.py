@@ -1998,13 +1998,6 @@ class ObjectFlute(PathOp.ObjectOp):
             )
             return False
 
-        step_down = obj.StepDown.Value
-        if step_down <= 0:
-            FreeCAD.Console.PrintError(
-                translate("CAM_Flute", "StepDown must be greater than zero.\n")
-            )
-            return False
-
         # All absolute-distance tolerances used below scale with the Job's
         # configured GeometryTolerance (same property Profile/Deburr/Engrave/
         # Waterline/etc. already use), rather than being fixed mm values.
@@ -2082,6 +2075,9 @@ class ObjectFlute(PathOp.ObjectOp):
 
         op_start_z = obj.StartDepth.Value
         op_final_z = obj.FinalDepth.Value
+        step_down = PathUtils.evalStepDown(
+            op_start_z, op_final_z, obj.StepDown.Value, obj.StepDownMode
+        )
         axial_leave = getattr(obj, "AxialStockToLeave", None)
         axial_leave = axial_leave.Value if axial_leave is not None else 0.0
         finish_d = getattr(obj, "FinishDepth", None)
