@@ -58,6 +58,7 @@ class TestSketchAttachmentSupport(unittest.TestCase):
 
         self.doc = App.newDocument("TestSketchAttachmentSupport")
 
+        # test_attachment_link_to_part, test_attachment_original_part, test_attachment_original_box
         self.box = self.doc.addObject("Part::Box", "Box")
 
         self.originalPart = self.doc.addObject("App::Part", "OriginalPart")
@@ -71,6 +72,16 @@ class TestSketchAttachmentSupport(unittest.TestCase):
         self.linkToPart = self.doc.addObject("App::Link", "LinkToPart")
         self.linkToPart.setLink(self.originalPart)
         self.partWithSketch.addObject(self.linkToPart)
+
+        # test_attachment_nested_part
+        self.nestedBox = self.doc.addObject("Part::Box", "NestedBox")
+        self.parentPart = self.doc.addObject("App::Part", "ParentPart")
+        self.nestedPart = self.doc.addObject("App::Part", "NestedPart")
+        self.parentPart.addObject(self.nestedPart)
+        self.nestedPart.addObject(self.nestedBox)
+
+        self.linkToNestedPart = self.doc.addObject("App::Link", "LinkToNestedPart")
+        self.linkToNestedPart.setLink(self.parentPart)
 
         self.doc.recompute()
         Gui.Selection.clearSelection()
@@ -118,3 +129,13 @@ class TestSketchAttachmentSupport(unittest.TestCase):
         self.assertTrue(App.ActiveDocument.Sketch.isValid())
         self.assertEqual(self.sketchSupport[0][0], self.box)  # compare support object
         self.assertEqual(self.sketchSupport[0][1][0], "Face6")  # compare support face
+
+    @unittest.skipIf(not GUI_AVAILABLE, "GUI not available")
+    def test_attachment_nested_part(self):
+        Gui.Selection.addSelection(self.doc.Name, self.linkToNestedPart.Name, f"{self.nestedPart.Name}.{self.nestedBox.Name}.Face6")
+
+        self._runCommand()
+        
+        self.assertTrue(App.ActiveDocument.Sketch.isValid())
+        self.assertEqual(self.sketchSupport[0][0], self.linkToNestedPart)  # compare support object
+        self.assertEqual(self.sketchSupport[0][1][0], f"NestedPart.NestedBox.Face6")  # compare support face
