@@ -4,12 +4,18 @@
 
 """Shared GUI fixtures and image comparison for visual tests."""
 
+from __future__ import annotations
+
 import os
 import sys
 import time
 import unittest
 import warnings
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from PySide6.QtGui import QImage
 
 try:
     import FreeCAD  # type: ignore
@@ -35,7 +41,6 @@ SNAPSHOT_WIDTH = 300
 SNAPSHOT_HEIGHT = 300
 
 _FONT_REL = Path("tests") / "visual" / "fonts"
-_DEFAULT_FONT_FAMILY = "Noto Sans"
 _DEFAULT_FONT_FILES = ("NotoSans-Regular.ttf",)
 
 
@@ -75,22 +80,16 @@ def _font_files() -> list[Path]:
     return [base / n for n in _DEFAULT_FONT_FILES]
 
 
-def _configure_fontconfig(font_dir: Path):
-    if not sys.platform.startswith("linux"):
-        return
-
-    os.environ["FONTCONFIG_FILE"] = str(font_dir / "fonts.conf")
-    os.environ["FONTCONFIG_PATH"] = str(font_dir)
-
-
 def _register_visual_fonts():
+    """
+    Each OS has its own native font system, and this registers the font that we use
+    for the test cases across OSes so that we get relatively consistent snapshots
+    """
     font_dir = _font_dir()
     font_files = _font_files()
     missing = [p for p in font_files if not p.is_file()]
     if missing:
         raise FileNotFoundError(f"missing font file(s): {', '.join(str(p) for p in missing)}")
-
-    _configure_fontconfig(font_dir)
 
     # Register for Qt text rendering (e.g. SoStringLabel uses QPainter).
     from PySide import QtGui  # type: ignore
@@ -98,9 +97,8 @@ def _register_visual_fonts():
     for p in font_files:
         QtGui.QFontDatabase.addApplicationFont(str(p))
 
-    # Register for native font backends (important on Windows, where FreeCAD forces Coin
-    # not to use FreeType/fontconfig).
     if sys.platform.startswith("win"):
+        # see https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-addfontresourceexw for details
         import ctypes
 
         FR_PRIVATE = 0x10
@@ -109,6 +107,8 @@ def _register_visual_fonts():
             gdi32.AddFontResourceExW(str(p), FR_PRIVATE, 0)
 
     elif sys.platform == "darwin":
+        # see https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontsforurl(_:_:_:) for details
+        # ugly, but we just don't get the darwin headers in the python stdlib so we have to declare them ourselves.
         import ctypes
         import ctypes.util
 
@@ -149,6 +149,12 @@ def _register_visual_fonts():
                 err = CFErrorRef()
                 CTFontManagerRegisterFontsForURL(url, kCTFontManagerScopeProcess, ctypes.byref(err))
                 CFRelease(url)
+
+    else:
+        # on linux & bsd, we rely on fontconfig
+        os.environ["FONTCONFIG_FILE"] = str(font_dir / "fonts.conf")
+        os.environ["FONTCONFIG_PATH"] = str(font_dir)
+
 
 
 def _configure_software_gl_for_snapshots():
@@ -334,6 +340,27 @@ def write_baseline(actual_path: Path, baseline_path: Path):
     # Qt selects lossless WebP at quality 100.
     if not _load_image(actual_path).save(str(baseline_path), "WEBP", 100):
         raise RuntimeError(f"cannot write WebP baseline: {baseline_path}")
+
+
+def changed_pixels(expected: QImage, actual: QImage, tolerance: int = 8) -> int:
+    """
+    Counts the number of pixels changed between the two images, but excludes small diffs
+    in color < tolerance.
+    """
+    from PySide6.QtGui import QImage
+
+    if expected.size() != actual.size():
+        return actual.width() * actual.height()
+
+    expected = expected.convertToFormat(QImage.Format_RGBA8888)
+    actual = actual.convertToFormat(QImage.Format_RGBA8888)
+    left = bytes(expected.constBits())
+    right = bytes(actual.constBits())
+    return sum(
+        (left[i + 3] != 0 or right[i + 3] != 0)
+        and max(abs(left[i + c] - right[i + c]) for c in range(3)) > tolerance
+        for i in range(0, len(left), 4)
+    )
 
 
 def compare_images(

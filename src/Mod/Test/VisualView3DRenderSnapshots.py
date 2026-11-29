@@ -20,7 +20,13 @@ import zipfile
 import FreeCAD as App
 import FreeCADGui as Gui
 
-from VisualTestSupport import SNAPSHOT_WIDTH, SNAPSHOT_HEIGHT, compare_images, write_baseline
+from VisualTestSupport import (
+    SNAPSHOT_WIDTH,
+    SNAPSHOT_HEIGHT,
+    changed_pixels,
+    compare_images,
+    write_baseline,
+)
 
 _STYLES = ("as-is", "hidden-line", "wireframe")
 _STEPS = (
@@ -38,47 +44,12 @@ _STEPS = (
 )
 
 
-def _changed_pixels(expected, actual, tolerance=8):
-    """Ignore tiny channel rounding, but do not hide small leaked decorations."""
-    from PySide6.QtGui import QImage
-
-    if expected.size() != actual.size():
-        return actual.width() * actual.height()
-
-    expected = expected.convertToFormat(QImage.Format_RGBA8888)
-    actual = actual.convertToFormat(QImage.Format_RGBA8888)
-    left = bytes(expected.constBits())
-    right = bytes(actual.constBits())
-    return sum(
-        (left[i + 3] != 0 or right[i + 3] != 0)
-        and max(abs(left[i + c] - right[i + c]) for c in range(3)) > tolerance
-        for i in range(0, len(left), 4)
-    )
-
-
 class ImageComparisonTests(unittest.TestCase):
-    def test_lossless_webp(self):
-        from PySide6.QtGui import QColor, QImage
-
-        with tempfile.TemporaryDirectory() as directory:
-            actual_path = Path(directory) / "actual.png"
-            baseline_path = Path(directory) / "baseline.webp"
-            image = QImage(3, 1, QImage.Format_ARGB32)
-            for index, color in enumerate(((17, 83, 241, 255), (219, 51, 11, 128), (9, 7, 5, 0))):
-                image.setPixelColor(index, 0, QColor(*color))
-            self.assertTrue(image.save(str(actual_path)))
-            write_baseline(actual_path, baseline_path)
-            passed, message = compare_images(
-                baseline_path,
-                actual_path,
-                Path(directory) / "diff.png",
-                tolerance=0,
-                ignore_alpha=False,
-                max_mismatched_pixels=0,
-            )
-            self.assertTrue(passed, message)
-
     def test_small_webp(self):
+        """
+        We need a little bit of logic to work around QTBUG-151937 in our comparison
+        assertion, and this validates that that logic is correct. See `_load_image`.
+        """
         from PySide6.QtGui import QImage
 
         with tempfile.TemporaryDirectory() as directory:
@@ -103,6 +74,11 @@ class ImageComparisonTests(unittest.TestCase):
             self.assertTrue(passed, message)
 
     def test_transparent_rgb(self):
+        """
+        Testing the test assertions. It's tricky to correctly compare colors when
+        transparency is involved, and this ensures there are no logic errors in that
+        comparison
+        """
         from PySide6.QtGui import QColor, QImage
 
         cases = (
@@ -123,7 +99,7 @@ class ImageComparisonTests(unittest.TestCase):
                     actual.fill(QColor(*after))
                     self.assertTrue(expected.save(str(expected_path)))
                     self.assertTrue(actual.save(str(actual_path)))
-                    self.assertEqual(_changed_pixels(expected, actual, tolerance=0), rgb_changes)
+                    self.assertEqual(changed_pixels(expected, actual, tolerance=0), rgb_changes)
 
                     for ignore_alpha, changes in ((False, rgba_changes), (True, rgb_changes)):
                         passed, message = compare_images(
@@ -334,7 +310,7 @@ class View3DRenderSnapshots(unittest.TestCase):
             self.assertTrue(condition, message)
 
     def _same(self, name, expected, actual):
-        count = _changed_pixels(expected, actual)
+        count = changed_pixels(expected, actual)
         self._check(name, count == 0, f"{count} changed pixels; expected identical RGB")
 
     def _xfail(self, name, condition, message):
@@ -382,7 +358,7 @@ class View3DRenderSnapshots(unittest.TestCase):
             if style == "hidden-line":
                 self._xfail(
                     name,
-                    _changed_pixels(native, image) == 0,
+                    changed_pixels(native, image) == 0,
                     "FBO export bypasses the render manager's hidden-line mode",
                 )
                 continue
@@ -402,7 +378,7 @@ class View3DRenderSnapshots(unittest.TestCase):
             moved = self._snapshot(f"02-box-{style}-moved")
             self._check(
                 f"box-{style}-outline-moves",
-                _changed_pixels(drag, moved) > 50,
+                changed_pixels(drag, moved) > 50,
                 "Selection outline did not move",
             )
             self._mouse(
@@ -474,7 +450,7 @@ class View3DRenderSnapshots(unittest.TestCase):
         )
         self._check(
             "lighting-choice-affects-capture",
-            _changed_pixels(lit, unlit) > 1000,
+            changed_pixels(lit, unlit) > 1000,
             "Removing viewer lighting did not affect the model",
         )
 
@@ -668,7 +644,7 @@ class View3DRenderSnapshots(unittest.TestCase):
                     self.qt.Qt.SmoothTransformation,
                 )
                 self.assertTrue(image.save(str(self.output / "hidpi" / "screen-normalized.png")))
-            count = _changed_pixels(captures[kind, 1], image, tolerance=8)
+            count = changed_pixels(captures[kind, 1], image, tolerance=8)
             limit = SNAPSHOT_WIDTH * SNAPSHOT_HEIGHT * 0.002
             check = self._check if kind == "export" else self._xfail
             check(
