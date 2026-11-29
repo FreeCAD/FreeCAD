@@ -156,7 +156,6 @@ def _register_visual_fonts():
         os.environ["FONTCONFIG_PATH"] = str(font_dir)
 
 
-
 def _configure_software_gl_for_snapshots():
     if not sys.platform.startswith("linux"):
         return
