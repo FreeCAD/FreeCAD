@@ -118,7 +118,7 @@ def autogroup(obj):
     and Arch Workbench containers like `'Site'`, `'Building'`, `'Floor'`,
     and `'BuildingPart'`.
 
-    Now it works with Draft Layers.
+    Now it also works with Draft Layers.
 
     Parameters
     ----------
@@ -126,7 +126,7 @@ def autogroup(obj):
         Any type of object that will be stored in the group.
     """
 
-    # check for required conditions for autogroup to work
+    # Check for required conditions.
     if not App.GuiUp:
         return
     if not hasattr(Gui, "draftToolBar"):
@@ -136,36 +136,45 @@ def autogroup(obj):
     if Gui.draftToolBar.isConstructionMode():
         return
 
-    # check first for objects that do autogroup themselves
-    # at the moment only Arch_BuildingPart, which is an App::GeometryPython
+    active_autogroup = None
+
+    # Get active autogroup.
+    if Gui.draftToolBar.autogroup is not None:
+        active_autogroup = App.ActiveDocument.getObject(Gui.draftToolBar.autogroup)
+        if active_autogroup is None:
+            # Layer/group does not exist (anymore).
+            Gui.draftToolBar.setAutoGroup()  # Change active layer/group in Tray to None.
+
+    # Always handle a layer. Objects can be put in a layer and an additional group.
+    if active_autogroup is not None and utils.get_type(active_autogroup) == "Layer":
+        if not obj in active_autogroup.Group:
+            active_autogroup.Group += [obj]
+
+    # Do not group objects that are hosted (windows and rebar).
+    # This avoids dulicate so-called ghost objects in the Tree View.
+    if getattr(obj, "Hosts", []) + getattr(obj, "Host", []):
+        return
+
+    # Check for objects that handle autogrouping themselves.
+    # At the moment only Arch_BuildingPart, which is an App::GeometryPython.
     for par in App.ActiveDocument.findObjects(Type="App::GeometryPython"):
         if hasattr(par.Proxy, "autogroup"):
             if par.Proxy.autogroup(par, obj):
                 return
 
-    # autogroup code
-    if Gui.draftToolBar.autogroup is not None:
-        active_group = App.ActiveDocument.getObject(Gui.draftToolBar.autogroup)
-        if active_group is None:
-            # Layer/group does not exist (anymore)
-            Gui.draftToolBar.setAutoGroup()  # Change active layer/group in Tray to None.
-        elif utils.get_type(active_group) == "Layer":
-            if not obj in active_group.Group:
-                active_group.Group += [obj]
-            # No return statement here as objects can be in a layer and in
-            # a normal group or group-like BIM object at the same time.
-        elif obj in active_group.InListRecursive:
+    # Handle active autogroup that is not a layer.
+    if active_autogroup is not None and utils.get_type(active_autogroup) != "Layer":
+        if obj in active_autogroup.InListRecursive:
             return
-        else:
-            if not obj in active_group.Group:
-                if hasattr(active_group, "addObject"):
-                    active_group.addObject(obj)
-                else:
-                    active_group.Group += [obj]
-            return
+        if not obj in active_autogroup.Group:
+            if hasattr(active_autogroup, "addObject"):
+                active_autogroup.addObject(obj)
+            else:
+                active_autogroup.Group += [obj]
+        return
 
+    # NativeIFC handling.
     if Gui.ActiveDocument.ActiveView.getActiveObject("NativeIFC") is not None:
-        # NativeIFC handling
         try:
             from nativeifc import ifc_tools
 
@@ -173,22 +182,25 @@ def autogroup(obj):
             ifc_tools.aggregate(obj, parent)
         except:
             pass
+        finally:
+            return
 
-    elif Gui.ActiveDocument.ActiveView.getActiveObject("Arch") is not None:
-        # add object to active Arch Container
+    # Add object to active Arch Container.
+    if Gui.ActiveDocument.ActiveView.getActiveObject("Arch") is not None:
         active_arch_obj = Gui.ActiveDocument.ActiveView.getActiveObject("Arch")
         if obj in active_arch_obj.InListRecursive:
-            # do not autogroup if obj points to active_arch_obj to prevent cyclic references
+            # Do not autogroup if obj points to active_arch_obj to prevent cyclic references.
             return
         active_arch_obj.addObject(obj)
+        return
 
-    elif Gui.ActiveDocument.ActiveView.getActiveObject("part") is not None:
-        # add object to active part and change it's placement accordingly
-        # so object does not jump to different position, works with App::Link
-        # if not scaled. Modified accordingly to realthunder suggestions
+    # Add object to active part and change it's placement accordingly
+    # so object does not jump to different position, works with App::Link
+    # if not scaled. Modified accordingly to realthunder suggestions.
+    if Gui.ActiveDocument.ActiveView.getActiveObject("part") is not None:
         active_part, parent, sub = Gui.ActiveDocument.ActiveView.getActiveObject("part", False)
         if obj in active_part.InListRecursive:
-            # do not autogroup if obj points to active_part to prevent cyclic references
+            # Do not autogroup if obj points to active_part to prevent cyclic references.
             return
         matrix = parent.getSubObject(sub, retType=4)
         if matrix.hasScale() == App.ScaleType.Uniform:
@@ -212,7 +224,7 @@ def autogroup(obj):
             obj.Placement = App.Placement(inverse_placement.multiply(obj.Placement))
             obj.TargetPoint = inverse_placement.multVec(obj.TargetPoint)
         elif hasattr(obj, "Placement"):
-            # every object that have a placement is processed here
+            # Every object that has a placement is processed here.
             obj.Placement = App.Placement(inverse_placement.multiply(obj.Placement))
 
         active_part.addObject(obj)
