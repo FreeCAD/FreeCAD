@@ -151,7 +151,7 @@ def autogroup(obj):
             active_autogroup.Group += [obj]
 
     # Do not group objects that are hosted (windows and rebar).
-    # This avoids dulicate so-called ghost objects in the Tree View.
+    # This avoids duplicate so-called ghost objects in the Tree View.
     if getattr(obj, "Hosts", []) + getattr(obj, "Host", []):
         return
 
