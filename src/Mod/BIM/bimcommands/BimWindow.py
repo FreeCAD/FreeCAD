@@ -135,7 +135,9 @@ class Arch_Window:
                     self.doc.openTransaction(translate("Arch", "Create Window"))
                     FreeCADGui.addModule("Arch")
                     FreeCADGui.addModule("Draft")
-                    FreeCADGui.doCommand("win = Arch.makeWindow(FreeCAD.ActiveDocument." + obj.Name + ")")
+                    FreeCADGui.doCommand(
+                        "win = Arch.makeWindow(FreeCAD.ActiveDocument." + obj.Name + ")"
+                    )
                     FreeCADGui.doCommand("Draft.autogroup(win)")
                     self.doc.commitTransaction()
                     self.doc.recompute()
