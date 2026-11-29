@@ -89,6 +89,48 @@ class TestPathVcarve(PathTestWithAssets):
 
         self.assertRoughly(min_z_with_finish - min_z_no_finish, finishing_offset, 1.0)
 
+    def testCarveLeavesHole(self):
+        """Check that a face with a hole does not misclassify and carve out the hole"""
+        self.doc = FreeCAD.newDocument()
+
+        top = 10
+        stock = FreeCAD.ActiveDocument.addObject("Part::Feature", "Stock")
+        stock.Shape = Part.makeBox(40, 40, top, FreeCAD.Vector(-10, -10, 0))
+
+        rect = Part.makePolygon(
+            [(0, 0, top), (20, 0, top), (20, 20, top), (0, 20, top), (0, 0, top)]
+        )
+
+        hole_center = FreeCAD.Vector(10, 10, top)
+        hole_radius = 4
+        hole = Part.Wire(Part.makeCircle(hole_radius, hole_center))
+        feat = FreeCAD.ActiveDocument.addObject("Part::Feature", "Face")
+        feat.Shape = Part.makeFace([rect, hole], "Part::FaceMakerBullseye")
+
+        job = PathJob.Create("Job", [stock, feat])
+
+        toolbit = self.assets.get("toolbit://60degree_Vbit")
+        loaded_tool = toolbit.attach_to_doc(doc=job.Document)
+        job.Tools.Group[0].Tool = loaded_tool
+
+        op = PathVcarve.Create("TestVCarve")
+        op.BaseShapes = job.Model.Group[1]
+
+        op.Proxy.execute(op)
+
+        cutting = [
+            c
+            for c in op.Path.Commands
+            if c.Name == "G1" and "X" in c.Parameters and "Y" in c.Parameters
+        ]
+        self.assertGreater(len(cutting), 0)
+
+        closest_to_hole = min(
+            math.hypot(c.Parameters["X"] - hole_center.x, c.Parameters["Y"] - hole_center.y)
+            for c in cutting
+        )
+        self.assertGreaterEqual(closest_to_hole, hole_radius)
+
     def test00(self):
         """Verify 90 deg depth calculation"""
         tool = VbitTool(10, 90, 0)
