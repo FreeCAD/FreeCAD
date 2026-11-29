@@ -57,6 +57,24 @@ else:
 translate = FreeCAD.Qt.translate
 
 
+def _exteriorVertices(vd, face) -> dict[int, bool]:
+    """
+    Classify candidate vertices in one batch to avoid per-vertex calls to isPartOfDomain which
+    rebuilds the classifier every call. isPartOfDomain is faster than face.isInside(...).
+    :returns: dict mapping vertex.Index to True if vertex is outside the face
+    """
+    uncolored = [v for v in vd.Vertices if v.Color == 0]
+
+    # Surface and BoundBox are recomputed every access, loop hoists them for performance (measured)
+    surface = face.Surface
+    zmin = face.BoundBox.ZMin
+
+    vertices_uv = [surface.parameter(FreeCAD.Vector(v.toPoint(zmin))) for v in uncolored]
+    inside = face.isPartOfDomain(vertices_uv)
+    classified_vertices = {v.Index: not is_inside for v, is_inside in zip(uncolored, inside)}
+    return classified_vertices
+
+
 def _collectVoronoiWires(vd):
     edges = [e for e in vd.Edges if e.Color == PRIMARY]
     vertex = {}
@@ -488,12 +506,6 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
         self.voronoiDebugMedialCache = dict()
         self.voronoiDebugEdgeCache = dict()
 
-        def is_exterior(vertex, face):
-            vector = FreeCAD.Vector(vertex.toPoint(face.BoundBox.ZMin))
-            u, v = face.Surface.parameter(vector)
-            # isPartOfDomain is faster than face.IsInside(...)
-            return not face.isPartOfDomain(u, v)
-
         def insert_many_wires(vd, wires):
             for wire in wires:
                 Path.Log.debug("discretize value: {}".format(obj.Discretize))
@@ -541,7 +553,8 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
             vd.colorColinear(COLINEAR, obj.Colinear)
 
             vd.colorExterior(EXTERIOR1)
-            vd.colorExterior(EXTERIOR2, lambda v: is_exterior(v, f))
+            exterior_vertices = _exteriorVertices(vd, f)
+            vd.colorExterior(EXTERIOR2, lambda v: exterior_vertices[v.Index])
 
             # if colorTwin is done before colorExterior we seem to have
             # much more weird exterior edges needed to be filtered out,
