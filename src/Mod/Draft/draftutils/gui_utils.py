@@ -182,8 +182,7 @@ def autogroup(obj):
             ifc_tools.aggregate(obj, parent)
         except:
             pass
-        finally:
-            return
+        return
 
     # Add object to active Arch Container.
     if Gui.ActiveDocument.ActiveView.getActiveObject("Arch") is not None:
