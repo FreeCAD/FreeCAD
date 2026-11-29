@@ -263,6 +263,7 @@ void QGIViewDimension::updateView(bool update)
         return;
     }
 
+    setNormalColorAll();
     updateDim();
 
     if (update || dim->X.isTouched() || dim->Y.isTouched()) {

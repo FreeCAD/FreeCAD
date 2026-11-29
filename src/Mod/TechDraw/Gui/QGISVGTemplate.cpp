@@ -246,7 +246,9 @@ void QGISVGTemplate::load(QByteArray svgCode)
     qtrans.scale(Rez::guiX(xaspect), Rez::guiX(yaspect));
     m_svgItem->setTransform(qtrans);
 
-    if (Preferences::lightOnDark()) {
+    const auto* pageScene = static_cast<const QGSPage*>(scene());
+    const bool printing = pageScene && pageScene->getExportingPdf();
+    if (Preferences::lightOnDark() && !printing) {
         auto color = PreferencesGui::getAccessibleQColor(QColor(Qt::black));
         auto* colorizeEffect = new QGraphicsColorizeEffect();
         colorizeEffect->setColor(color);
@@ -302,7 +304,10 @@ void QGISVGTemplate::drawPageRectangle()
         pageHeight = Rez::guiX(ourPage->getPageHeight());
     }
     QRectF paperRect(0, -pageHeight, pageWidth, pageHeight);
-    QBrush pageBrush(PreferencesGui::pageQColor());
+    const auto* pageScene = static_cast<const QGSPage*>(scene());
+    const bool printingLightOnDark =
+        pageScene && pageScene->getExportingPdf() && Preferences::lightOnDark();
+    QBrush pageBrush(printingLightOnDark ? QColor(Qt::white) : PreferencesGui::pageQColor());
     m_pageRectangle->setRect(paperRect);
     m_pageRectangle->setBrush(pageBrush);
 }
