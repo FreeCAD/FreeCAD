@@ -68,13 +68,15 @@ class Arch_Rebar:
                                 translate("Arch", "Create Rebar")
                             )
                             FreeCADGui.addModule("Arch")
+                            FreeCADGui.addModule("Draft")
                             FreeCADGui.doCommand(
-                                "Arch.makeRebar(FreeCAD.ActiveDocument."
+                                "rebar = Arch.makeRebar(FreeCAD.ActiveDocument."
                                 + obj.Name
-                                + ",FreeCAD.ActiveDocument."
+                                + ", FreeCAD.ActiveDocument."
                                 + sk.Name
                                 + ")"
                             )
+                            FreeCADGui.doCommand("Draft.autogroup(rebar)")
                             FreeCAD.ActiveDocument.commitTransaction()
                             FreeCAD.ActiveDocument.recompute()
                             return
@@ -102,9 +104,11 @@ class Arch_Rebar:
                                 )
                     FreeCAD.ActiveDocument.openTransaction(translate("Arch", "Create Rebar"))
                     FreeCADGui.addModule("Arch")
+                    FreeCADGui.addModule("Draft")
                     FreeCADGui.doCommand(
-                        "Arch.makeRebar(" + support + ",FreeCAD.ActiveDocument." + obj.Name + ")"
+                        "rebar = Arch.makeRebar(" + support + ", FreeCAD.ActiveDocument." + obj.Name + ")"
                     )
+                    FreeCADGui.doCommand("Draft.autogroup(rebar)")
                     FreeCAD.ActiveDocument.commitTransaction()
                     FreeCAD.ActiveDocument.recompute()
                     return

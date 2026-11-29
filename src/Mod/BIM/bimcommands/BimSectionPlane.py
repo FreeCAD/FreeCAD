@@ -61,7 +61,9 @@ class Arch_SectionPlane:
         ss += "]"
         FreeCAD.ActiveDocument.openTransaction(translate("Arch", "Create Section Plane"))
         FreeCADGui.addModule("Arch")
+        FreeCADGui.addModule("Draft")
         FreeCADGui.doCommand("section = Arch.makeSectionPlane(" + ss + ")")
+        FreeCADGui.doCommand("Draft.autogroup(section)")
         FreeCAD.ActiveDocument.commitTransaction()
         FreeCAD.ActiveDocument.recompute()
         if len(sel) == 1 and getattr(sel[0], "IfcClass", None) == "IfcProject":

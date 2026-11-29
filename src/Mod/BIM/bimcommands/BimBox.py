@@ -284,7 +284,8 @@ class BIM_Box:
 
     def _makeBox(self):
         import DraftGeomUtils
-
+        import Draft
+        
         p1 = self.cubetracker[0].p1()
         p2 = self.cubetracker[0].p2()
         p3 = self.cubetracker[0].p4()
@@ -303,6 +304,7 @@ class BIM_Box:
         cube.Length = self.LengthValue
         cube.Width = self.WidthValue
         cube.Height = abs(self.HeightValue)
+        Draft.autogroup(cube)
         self.doc.commitTransaction()
         self.doc.recompute()
 
