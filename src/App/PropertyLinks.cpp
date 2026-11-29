@@ -270,6 +270,13 @@ PropertyLinkBase::getElementReferences(DocumentObject* feature)
     return it->second;
 }
 
+// Given a feature and a property, see if the feature contains a reference to the property.
+static bool propertyIsRegistered(DocumentObject* feature, PropertyLinkBase* property)
+{
+    const auto it = _ElementRefMap.find(feature);
+    return it != _ElementRefMap.end() && it->second.contains(property);
+}
+
 void PropertyLinkBase::updateElementReferences(DocumentObject* feature, bool reverse)
 {
     if (!feature || !feature->getNameInDocument()) {
@@ -279,10 +286,11 @@ void PropertyLinkBase::updateElementReferences(DocumentObject* feature, bool rev
     if (it == _ElementRefMap.end()) {
         return;
     }
-    std::vector<PropertyLinkBase*> props;
-    props.reserve(it->second.size());
-    props.insert(props.end(), it->second.begin(), it->second.end());
+    std::vector<PropertyLinkBase*> props(it->second.begin(), it->second.end());
     for (auto prop : props) {
+        if (!propertyIsRegistered(feature, prop)) {
+            continue;
+        }
         if (prop->getContainer()) {
             try {
                 prop->updateElementReference(feature, reverse, true);
@@ -308,16 +316,22 @@ void PropertyLinkBase::updateAllElementReferences(const std::vector<App::Documen
         }
     }
 
-    for (auto reference : _ElementRefMap) {
-        const bool targetIsNew = newDocSet.contains(reference.first->getDocument());
-        for (auto prop : reference.second) {
+    auto const mapSnapshot = _ElementRefMap;
+    for (const auto& [feature, props] : mapSnapshot) {
+        const bool targetIsNew = newDocSet.contains(feature->getDocument());
+        for (auto prop : props) {
+            // Check to see if the property is no longer registered (because the code below can
+            // remove them and we're working off a snapshot from before that). See #29673.
+            if (!propertyIsRegistered(feature, prop) || !prop->getContainer()) {
+                continue;
+            }
             if (prop->getContainer()) {
                 const auto docObj = freecad_cast<App::DocumentObject*>(prop->getContainer());
                 if (!docObj || (!targetIsNew && !newDocSet.contains(docObj->getDocument()))) {
                     continue;
                 }
                 try {
-                    prop->updateElementReference(reference.first, reverse, true);
+                    prop->updateElementReference(feature, reverse, true);
                 }
                 catch (Base::Exception& e) {
                     e.reportException();
@@ -5791,6 +5805,7 @@ void PropertyXLinkContainer::breakLink(App::DocumentObject* obj, bool clear)
             obj->_removeBackLinkProp(getName(), owner);
         }
         _Deps.erase(it);
+        removePropDeps(obj, owner);
         onRemoveDep(obj);
         hasSetValue();
         return;
@@ -5808,6 +5823,7 @@ void PropertyXLinkContainer::breakLink(App::DocumentObject* obj, bool clear)
             key->_removeBackLink(owner);
         }
     }
+    removePropDeps(nullptr, owner);
     _XLinks.clear();
     _Deps.clear();
 }
@@ -5933,6 +5949,7 @@ void PropertyXLinkContainer::aboutToSetChildValue(App::Property& prop)
             _onBreakLink(xlink->getValue());
             onRemoveDep(obj);
         }
+        removePropDeps(obj, nullptr);
     }
 }
 
@@ -6129,9 +6146,25 @@ void PropertyXLinkContainer::clearDeps()
         }
     }
 
+    removePropDeps(nullptr, owner->testStatus(ObjectStatus::Destroy) ? nullptr : owner);
     _Deps.clear();
     _XLinks.clear();
     _LinkRestored = false;
+}
+
+void PropertyXLinkContainer::removePropDeps(DocumentObject* obj, DocumentObject* owner)
+{
+    std::erase_if(_PropDeps, [name = getName(), obj, owner](auto const& kv) {
+        auto const& [pair, hidden] = kv;
+        DocumentObject* dep = pair.second;
+        if (obj && dep != obj) {
+            return false;
+        }
+        if (owner && !hidden && dep && dep->isAttachedToDocument()) {
+            dep->_removeBackLinkProp(name, owner, pair.first.c_str());
+        }
+        return true;
+    });
 }
 
 void PropertyXLinkContainer::getLinks(std::vector<App::DocumentObject*>& objs,
