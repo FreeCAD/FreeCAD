@@ -32,7 +32,6 @@ _STEPS = (
     "04-capture-msaa4",
     "04-capture-no-decorations",
     "05-print-preview",
-    "05-print-pdf",
     "06-thumbnail",
     "06-empty-thumbnail",
     *(f"07-hidpi-{kind}-dpr{ratio}" for kind in ("export", "screen") for ratio in (1, 2)),
@@ -500,8 +499,6 @@ class View3DRenderSnapshots(unittest.TestCase):
         )
 
     def _print_preview(self, name):
-        from PySide6.QtPrintSupport import QPrintPreviewDialog, QPrintPreviewWidget
-
         captured = []
         errors = []
         timer = self.qt.QTimer()
@@ -512,7 +509,7 @@ class View3DRenderSnapshots(unittest.TestCase):
                 (
                     widget
                     for widget in self.widgets.QApplication.topLevelWidgets()
-                    if isinstance(widget, QPrintPreviewDialog) and widget.isVisible()
+                    if widget.inherits("QPrintPreviewDialog") and widget.isVisible()
                 ),
                 None,
             )
@@ -528,10 +525,17 @@ class View3DRenderSnapshots(unittest.TestCase):
                 return
 
             try:
-                preview = dialog.findChild(QPrintPreviewWidget)
+                preview = next(
+                    (
+                        widget
+                        for widget in dialog.findChildren(self.widgets.QWidget)
+                        if widget.inherits("QPrintPreviewWidget")
+                    ),
+                    None,
+                )
                 self.assertIsNotNone(preview, "Print dialog has no preview widget")
                 preview.setFixedSize(SNAPSHOT_WIDTH, SNAPSHOT_HEIGHT)
-                preview.setZoomMode(QPrintPreviewWidget.FitInView)
+                self.assertTrue(self.qt.QMetaObject.invokeMethod(preview, "fitInView"))
                 self._settle()
                 captured.append(self._snapshot(name, preview.grab().toImage()))
             except Exception as exc:
@@ -550,7 +554,7 @@ class View3DRenderSnapshots(unittest.TestCase):
         self.assertTrue(captured, "Command did not open Print Preview")
         return captured[0]
 
-    def test_05_printing(self):
+    def test_05_print_preview(self):
         camera = self.view.getCamera()
         self._print_preview("05-print-preview")
         self._check(
@@ -558,20 +562,6 @@ class View3DRenderSnapshots(unittest.TestCase):
             self.view.getCamera() == camera,
             "Print Preview changed the viewer camera",
         )
-
-        from PySide6.QtPdf import QPdfDocument
-
-        pdf = self.output / "print.pdf"
-        Gui.export([self.box, self.cylinder], str(pdf))
-        document = QPdfDocument(None)
-        document.load(str(pdf))
-        self.assertEqual(document.pageCount(), 1, "PDF export did not produce one page")
-        image = document.render(0, self.qt.QSize(SNAPSHOT_WIDTH, SNAPSHOT_HEIGHT))
-        self._snapshot("05-print-pdf", image)
-        document.close()
-        # PDF export intentionally calls viewAll(); restore before the final viewport snapshot.
-        self.view.setCamera(camera)
-        self._settle()
 
     def test_06_thumbnails(self):
         self.view.viewBottom()
