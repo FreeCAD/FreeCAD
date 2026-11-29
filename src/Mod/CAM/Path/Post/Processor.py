@@ -50,7 +50,7 @@ from Path.Post.PostList import Postable
 from Path.Post.DrillCycleExpander import DrillCycleExpander
 from Path.Post import TiltedWorkPlane
 from Path.Post.UtilsParse import format_command_line
-from Path.Post.PathOptimizationUtils import modal_gcode, modal_axis
+from Path.Post.PathOptimizationUtils import modal_gcode, modal_axis, collapse_g0
 from Path.Post.CAMErrors import CAMError, CAMValueError, CAMAttributeError, CAMNotImplementedError
 from Path.Base.MachineState import MachineState
 import Path.Base.FeedRate as PathFeedRate
@@ -2953,24 +2953,17 @@ class PostProcessor:
     def _optimize_g0(self, postables):
         """Collapse g0 chains, conservatively"""
 
+        if not self.values["FILTER_INEFFICIENT_MOVES"]:
+            return
+
         def edit(section_name, item, section_state):
             if not item.path:
-                return None, None
-
-            # "previous" crosses postables, but not sections
-            if "previous" not in section_state:
-                section_state["previous"] = None
-
-            # A non-path.command postable: is a dedup barrier
-            if cmd is None:
-                section_state["previous"] = None
                 return None, None  # no-edit, not used
 
-            else:
-                item.Path = Path.Path(list(collapse_g0(item.path.Commands)))
-                return None, None  # updated item.Path, in place
+            item.Path = Path.Path(list(collapse_g0(item.path.Commands)))
+            return None, None  # updated item.Path, in place
 
-        self._edit_item_list(self, postables, edit)
+        self._edit_item_list(postables, edit)
 
     def _expand_trailing_lines(self, postables) -> None:
         """Append post_job and postamble lines, to each section."""
@@ -3103,6 +3096,9 @@ class PostProcessor:
         self._expand_rotary_move(postables)
 
         # must be after all expansions
+        # collapse rapids before the modal deduplication passes: those strip
+        # the command words and parameters the collapse needs to see
+        self._optimize_g0(postables)
         self._optimize_duplicates_doubles(postables)
 
         # Add line-numbers to all Path.Command's (if option is on)
