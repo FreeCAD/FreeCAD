@@ -92,7 +92,9 @@ class TestSketchAttachmentSupport(unittest.TestCase):
 
     @unittest.skipIf(not GUI_AVAILABLE, "GUI not available")
     def test_attachment_link_to_part(self):
-        Gui.Selection.addSelection(self.doc.Name, self.linkToPart.Name, f"{self.boxInPart.Name}.Face6")
+        Gui.Selection.addSelection(
+            self.doc.Name, self.linkToPart.Name, f"{self.boxInPart.Name}.Face6"
+        )
 
         self._runCommand()
 
@@ -102,7 +104,9 @@ class TestSketchAttachmentSupport(unittest.TestCase):
 
     @unittest.skipIf(not GUI_AVAILABLE, "GUI not available")
     def test_attachment_original_part(self):
-        Gui.Selection.addSelection(self.doc.Name, self.originalPart.Name, f"{self.boxInPart.Name}.Face6")
+        Gui.Selection.addSelection(
+            self.doc.Name, self.originalPart.Name, f"{self.boxInPart.Name}.Face6"
+        )
 
         self._runCommand()
 
@@ -132,10 +136,16 @@ class TestSketchAttachmentSupport(unittest.TestCase):
 
     @unittest.skipIf(not GUI_AVAILABLE, "GUI not available")
     def test_attachment_nested_part(self):
-        Gui.Selection.addSelection(self.doc.Name, self.linkToNestedPart.Name, f"{self.nestedPart.Name}.{self.nestedBox.Name}.Face6")
+        Gui.Selection.addSelection(
+            self.doc.Name,
+            self.linkToNestedPart.Name,
+            f"{self.nestedPart.Name}.{self.nestedBox.Name}.Face6",
+        )
 
         self._runCommand()
-        
+
         self.assertTrue(App.ActiveDocument.Sketch.isValid())
         self.assertEqual(self.sketchSupport[0][0], self.linkToNestedPart)  # compare support object
-        self.assertEqual(self.sketchSupport[0][1][0], f"NestedPart.NestedBox.Face6")  # compare support face
+        self.assertEqual(
+            self.sketchSupport[0][1][0], f"NestedPart.NestedBox.Face6"
+        )  # compare support face

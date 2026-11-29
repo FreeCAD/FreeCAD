@@ -252,8 +252,8 @@ void CmdSketcherNewSketch::activated(int iMsg)
                         return fullPrefix + val;
                     });
                 };
-                
-                std::vector<std::string> subValues;                
+
+                std::vector<std::string> subValues;
                 if(const auto linkParentSelection = Gui::Selection().getSelectionIn(linkParentObj); !linkParentSelection.empty()) {
                     subValues = linkParentSelection[0].getSubNames();
                     if(const std::string featName = linkParentSelection[0].getFeatName(); !featName.empty()) {
@@ -265,7 +265,7 @@ void CmdSketcherNewSketch::activated(int iMsg)
                         prependDot(subValues, linkedObjName);
                     }
                 }
-                
+
                 support.setValue(linkParentObj, subValues);
             }
         }
