@@ -349,3 +349,22 @@ class ModelTestCases(unittest.TestCase):
         self.assertEqual(prop.URL, "https://en.wikipedia.org/wiki/Young%27s_modulus")
         self.assertEqual(prop.Units, "kPa")
         self.assertEqual(prop.Description, "Young's modulus (or E-Module) in [FreeCAD Pressure unit]")
+
+    def testArrayTemperatureUnits(self):
+        """A temperature column of a shipped model is a temperature, the parser reads C as coulomb"""
+        checked = 0
+        for model in self.ModelManager.Models.values():
+            # A user library may hold its own models, only the shipped ones are checked
+            if model.LibraryName != "System" or model.Directory == "Test":
+                continue
+            for prop in model.Properties.values():
+                if prop.Type not in ("2DArray", "3DArray"):
+                    continue
+                for column in prop.Columns:
+                    if column.Name != "Temperature":
+                        continue
+                    with self.subTest(model=model.Name, property=prop.Name):
+                        unit = parseQuantity("1 " + column.Units).Unit
+                        self.assertEqual(unit.Type, "Temperature")
+                    checked += 1
+        self.assertGreater(checked, 0)

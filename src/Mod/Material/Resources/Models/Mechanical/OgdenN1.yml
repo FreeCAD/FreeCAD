@@ -37,7 +37,7 @@ Model:
     Columns:
       Temperature:
         Type: 'Quantity'
-        Units: 'C'
+        Units: 'K'
         URL: ''
         Description: "Temperature"
       Mu1:

@@ -479,16 +479,8 @@ class TestCcxTools(unittest.TestCase):
         typed = Units.Quantity(250, Units.Quantity("1 " + column.Units).Unit)
         cells = (typed, Units.Quantity("210 GPa"), Units.Quantity("0.3"))
         row = ", ".join(str(cell) for cell in cells)
-        if typed.Unit.Type == "Temperature":
-            rows = materialtables.sorted_rows([row], "ElasticTable", "Steel")
-            self.assertEqual(rows[0][0], 250.0)
-        else:
-            # FIXME the models declare this column in C, read as coulomb, it waits on Materials
-            self.assertEqual(column.Units, "C")
-            with self.assertRaises(ValueError) as caught:
-                materialtables.sorted_rows([row], "ElasticTable", "Steel")
-            self.assertIn("C is the coulomb", str(caught.exception))
-            self.assertIn("ElasticTable property of Steel", str(caught.exception))
+        rows = materialtables.sorted_rows([row], "ElasticTable", "Steel")
+        self.assertEqual(rows[0][0], 250.0)
 
     # ********************************************************************************************
     def input_file_writing_test(
