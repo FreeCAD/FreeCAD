@@ -304,6 +304,7 @@ class GenericMultiAxisIndustrial(PostProcessor):
                             {
                                 **cmd.Annotations,
                                 "PARAMETER_MODAL": True,
+                                Constants.ANNOT_MODAL_BARRIER: True,
                             },
                         )
                         changed = True
