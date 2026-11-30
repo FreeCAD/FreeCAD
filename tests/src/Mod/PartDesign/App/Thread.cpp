@@ -995,23 +995,23 @@ TEST_F(ThreadTest, ExternalThreadModeledBSPHalfInchSignature)
     const TopoDS_Shape& shape = thread->Shape.getValue();
     const ThreadShapeSignature signature = getThreadShapeSignature(shape);
 
-    EXPECT_NEAR(signature.volume, 7338.01619667068, 1e-3);
-    EXPECT_NEAR(signature.surface, 3018.00537029963, 1e-3);
+    EXPECT_NEAR(signature.volume, 7304.03951478177, 1e-3);
+    EXPECT_NEAR(signature.surface, 2933.22186766592, 1e-3);
 
     EXPECT_NEAR(signature.centerOfMass.X(), -0.0132596030688335, 1e-3);
     EXPECT_NEAR(signature.centerOfMass.Y(), -0.0165485382413947, 1e-3);
     EXPECT_NEAR(signature.centerOfMass.Z(), 12.0000064330152, 1e-3);
 
-    EXPECT_NEAR(signature.xmin, -10.5118406489529, 1e-3);
-    EXPECT_NEAR(signature.ymin, -11.7766673958061, 1e-3);
+    EXPECT_NEAR(signature.xmin, -10.3434468403217, 1e-3);
+    EXPECT_NEAR(signature.ymin, -11.588024567086, 1e-3);
     EXPECT_NEAR(signature.zmin, -0.0494698965083938, 1e-3);
-    EXPECT_NEAR(signature.xmax, 10.9834152303562, 1e-3);
-    EXPECT_NEAR(signature.ymax, 10.7476245833315, 1e-3);
+    EXPECT_NEAR(signature.xmax, 11.2714906195806, 1e-3);
+    EXPECT_NEAR(signature.ymax, 11.5880424268381, 1e-3);
     EXPECT_NEAR(signature.zmax, 24.0494393526971, 1e-3);
 
-    EXPECT_EQ(signature.faces, 83);
-    EXPECT_EQ(signature.edges, 334);
-    EXPECT_EQ(signature.vertices, 668);
+    EXPECT_EQ(signature.faces, 109);
+    EXPECT_EQ(signature.edges, 440);
+    EXPECT_EQ(signature.vertices, 880);
 
     EXPECT_NEAR(thread->Diameter.getValue(), majorDiameter, 1e-9);
     EXPECT_FALSE(thread->IsInternal.getValue());

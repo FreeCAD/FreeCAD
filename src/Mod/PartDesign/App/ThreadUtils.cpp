@@ -176,6 +176,11 @@ bool isTruncationOffered(const ThreadUtils::ThreadDefinition& definition)
         && definition.truncatedProfile.has_value();
 }
 
+bool designatesTruncation(const std::string& threadType)
+{
+    return threadType == "BSW" || threadType == "BSF" || threadType == "WhitS";
+}
+
 double truncationDiameterOffset(const ThreadUtils::ThreadDefinition& definition, double pitch)
 {
     return isTruncationOffered(definition) ? -2.0 * definition.truncatedProfile->maxX * pitch : 0.0;
@@ -1346,7 +1351,8 @@ std::string ThreadUtils::getThreadDesignations(
         series,
         custom
     );
-    if (truncated && designation != "---" && threadAllowsTruncation(threadType)) {
+    if (truncated && designation != "---" && threadAllowsTruncation(threadType)
+        && designatesTruncation(checkedThreadDefinition(getThreadDefinitions(), threadType).id)) {
         designation += " trunc";
     }
     return designation;

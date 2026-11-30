@@ -33,6 +33,8 @@
 #include <gp_Lin.hxx>
 #include <Bnd_Box.hxx>
 #include <BRepBndLib.hxx>
+#include <TopExp_Explorer.hxx>
+#include <TopTools_ListOfShape.hxx>
 
 #include <Base/Tools.h>
 #include <Mod/Part/App/TopoShapeOpCode.h>
@@ -47,6 +49,7 @@ namespace PartDesign
 namespace
 {
 constexpr double supportDiameterTolerance = 0.001;
+constexpr double threadTrimFuzzyValue = 1e-4;
 }
 
 PROPERTY_SOURCE(PartDesign::Thread, PartDesign::DressUp)
@@ -688,9 +691,17 @@ try {
                 trimmingRadius,
                 trimmingEnd - trimmingStart
             );
-            BRepAlgoAPI_Common trimOperation(thread, trimmingCylinder.Shape());
+            TopTools_ListOfShape trimArguments;
+            trimArguments.Append(thread);
+            TopTools_ListOfShape trimTools;
+            trimTools.Append(trimmingCylinder.Shape());
+            BRepAlgoAPI_Common trimOperation;
+            trimOperation.SetArguments(trimArguments);
+            trimOperation.SetTools(trimTools);
+            trimOperation.SetFuzzyValue(threadTrimFuzzyValue);
             trimOperation.Build();
-            if (!trimOperation.IsDone() || trimOperation.Shape().IsNull()) {
+            if (!trimOperation.IsDone() || trimOperation.Shape().IsNull()
+                || !TopExp_Explorer(trimOperation.Shape(), TopAbs_SOLID).More()) {
                 return new App::DocumentObjectExecReturn(
                     QT_TRANSLATE_NOOP("Exception", "Thread error: Failed to trim thread ends")
                 );
