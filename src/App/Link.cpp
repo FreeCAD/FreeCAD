@@ -19,6 +19,7 @@
  *                                                                            *
  ******************************************************************************/
 
+#include <algorithm>
 #include <limits>
 
 #include <boost/algorithm/string/predicate.hpp>
@@ -1910,6 +1911,15 @@ void LinkBaseExtension::update(App::DocumentObject* parent, const Property* prop
         }
         else {
             auto objs = getElementListValue();
+            const bool hasReferencedElement = std::ranges::any_of(objs, [parent](const auto* obj) {
+                return obj && std::ranges::any_of(obj->getInList(), [parent](const auto* dependent) {
+                    return dependent != parent;
+                });
+            });
+            if (hasReferencedElement) {
+                _getShowElementProperty()->setValue(true);
+                throw Base::ValueError("Cannot hide array elements while they are referenced");
+            }
 
             // preserve element properties in ourself
             std::vector<Base::Placement> placements;
