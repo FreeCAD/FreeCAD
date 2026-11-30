@@ -6,7 +6,7 @@
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="563"/>
       <source>&lt;empty&gt;</source>
-      <translation>&lt;empty&gt;</translation>
+      <translation>&lt;buit&gt;</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyItem.cpp" line="2444"/>
@@ -55,12 +55,12 @@
     <message>
       <location filename="../ViewProviderDocumentObject.cpp" line="372"/>
       <source>Edit</source>
-      <translation>Edita</translation>
+      <translation>Editar</translation>
     </message>
     <message>
       <location filename="../Application.cpp" line="876"/>
       <source>Import</source>
-      <translation>Importa</translation>
+      <translation>Importar</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="1615"/>
@@ -70,42 +70,42 @@
     <message>
       <location filename="../CommandDoc.cpp" line="2419"/>
       <source>Paste expressions</source>
-      <translation>Enganxa expressions</translation>
+      <translation>Enganxar expresions</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="152"/>
       <source>Make link group</source>
-      <translation>Crea un grup d'enllaç</translation>
+      <translation>Crear un grup d'enllaç</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="286"/>
       <source>Make link</source>
-      <translation>Crea un enllaç</translation>
+      <translation>Crear un enllaç</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="375"/>
       <source>Make sub-link</source>
-      <translation>Crea un subenllaç</translation>
+      <translation>Crear un subenllaç</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="706"/>
       <source>Import links</source>
-      <translation>Importa enllaços</translation>
+      <translation>Importar enllaços</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="754"/>
       <source>Import all links</source>
-      <translation>Importa tots els enllaços</translation>
+      <translation>Importar tots els enllaços</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="839"/>
       <source>Insert text document</source>
-      <translation>Afegeix document de text</translation>
+      <translation>Insereix un document de text</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="1071"/>
       <source>Create Annotation Label</source>
-      <translation>Crea una etiqueta d'anotació</translation>
+      <translation>Crear una etiqueta d'anotació</translation>
     </message>
     <message>
       <location filename="../CommandStructure.cpp" line="64"/>
@@ -125,7 +125,7 @@
     <message>
       <location filename="../ManualAlignment.cpp" line="1081"/>
       <source>Align</source>
-      <translation>Alinea</translation>
+      <translation>Alinear</translation>
     </message>
     <message>
       <location filename="../Placement.cpp" line="467"/>
@@ -143,48 +143,48 @@
     <message>
       <location filename="../ViewProviderLink.cpp" line="3223"/>
       <source>Toggle array elements</source>
-      <translation>Commuta els elements de la matriu</translation>
+      <translation>Commutar els elements de la matriu</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskOrientation.cpp" line="66"/>
       <location filename="../TaskView/TaskImage.cpp" line="342"/>
       <source>Edit image</source>
-      <translation>Edita la imatge</translation>
+      <translation>Editar imatge</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="157"/>
       <source>Set Random Color</source>
-      <translation>Estableix un Color Aleatori</translation>
+      <translation>Estableix un color aleatori</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="209"/>
       <source>Toggle freeze</source>
-      <translation>Commuta la congelació</translation>
+      <translation>Commutar la congelació</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="259"/>
       <source>Toggle suppress</source>
-      <translation>Commuta la supressió</translation>
+      <translation>Commutar la supressió</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="390"/>
       <source>Skip recomputes</source>
-      <translation>Omet el recàlcul</translation>
+      <translation>Ometre el recàlcul</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="985"/>
       <source>Toggle Visibility</source>
-      <translation>Commuta la visibilitat</translation>
+      <translation>Commutar la visibilitat</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1020"/>
       <source>Toggle Transparency</source>
-      <translation>Commuta la transparència</translation>
+      <translation>Commutar la transparència</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1139"/>
       <source>Toggle Selectability</source>
-      <translation>Commuta la selectivitat</translation>
+      <translation>Commutar la selectivitat</translation>
     </message>
     <message>
       <location filename="../TaskElementColors.cpp" line="202"/>
@@ -202,7 +202,7 @@
     <message>
       <location filename="../Workbench.cpp" line="574"/>
       <source>Edit</source>
-      <translation>Edita</translation>
+      <translation>Editar</translation>
     </message>
     <message>
       <location filename="../Workbench.cpp" line="575"/>
@@ -262,7 +262,7 @@
     <message>
       <location filename="../Workbench.cpp" line="586"/>
       <source>Tree View</source>
-      <translation>Vista d'Arbre</translation>
+      <translation>Vista d'arbre</translation>
     </message>
     <message>
       <location filename="../Workbench.cpp" line="587"/>
@@ -305,12 +305,12 @@
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="107"/>
       <source>Calibrate</source>
-      <translation>Calibra</translation>
+      <translation>Calibrar</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="114"/>
       <source>Default</source>
-      <translation>Per defecte</translation>
+      <translation>Predeterminat</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="212"/>
@@ -320,7 +320,7 @@
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="308"/>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="332"/>
       <source>Enable</source>
-      <translation>Habilita</translation>
+      <translation>Habilitar</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="222"/>
@@ -330,7 +330,7 @@
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="318"/>
       <location filename="../Dialogs/DlgCustomizeSpNavSettings.ui" line="342"/>
       <source>Reverse</source>
-      <translation>Revers</translation>
+      <translation>Inverteix</translation>
     </message>
   </context>
   <context>
@@ -360,7 +360,7 @@ La propietat d'aquest objecte farà referència a la propietat del conjunt de va
     <message>
       <location filename="../Dialogs/DlgExpressionInput.ui" line="284"/>
       <source>Variable Set</source>
-      <translation>Conjunt de Variables</translation>
+      <translation>Conjunt de variables</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.ui" line="301"/>
@@ -536,7 +536,7 @@ La propietat d'aquest objecte farà referència a la propietat del conjunt de va
     <message>
       <location filename="../Navigation/BlenderNavigationStyle.cpp" line="55"/>
       <source>Scroll mouse wheel</source>
-      <translation>Desplaça la roda del ratolí</translation>
+      <translation>Gireu la rodeta del ratolí</translation>
     </message>
   </context>
   <context>
@@ -554,7 +554,7 @@ La propietat d'aquest objecte farà referència a la propietat del conjunt de va
     <message>
       <location filename="../Navigation/CADNavigationStyle.cpp" line="53"/>
       <source>Press middle+left, middle+right or shift+right mouse button</source>
-      <translation>Premeu els botons central+esquerre, central+dret o Maj+botó dret del ratolí</translation>
+      <translation>Premeu els botons central+esquerre, central+dret o Maúsj+botó dret del ratolí</translation>
     </message>
     <message>
       <location filename="../Navigation/CADNavigationStyle.cpp" line="55"/>
@@ -581,7 +581,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../DAGView/DAGModel.cpp" line="122"/>
       <source>Rename</source>
-      <translation>Reanomena</translation>
+      <translation>Reanomenar</translation>
     </message>
     <message>
       <location filename="../DAGView/DAGModel.cpp" line="123"/>
@@ -591,7 +591,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../DAGView/DAGModel.cpp" line="130"/>
       <source>Finish Editing</source>
-      <translation>Finalitza l'edició</translation>
+      <translation>Finalitzar l'edició</translation>
     </message>
     <message>
       <location filename="../DAGView/DAGModel.cpp" line="131"/>
@@ -781,7 +781,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.cpp" line="457"/>
       <source>Current View</source>
-      <translation>Vista Actual</translation>
+      <translation>Vista actual</translation>
     </message>
   </context>
   <context>
@@ -809,7 +809,7 @@ while doing a left or right click and move the mouse up or down</source>
       <location filename="../Clipping.ui" line="100"/>
       <location filename="../Clipping.ui" line="145"/>
       <source>Flip</source>
-      <translation>Invertir</translation>
+      <translation>Inverteix</translation>
     </message>
     <message>
       <location filename="../Clipping.ui" line="65"/>
@@ -885,7 +885,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../DemoMode.ui" line="153"/>
       <source>Enable timer</source>
-      <translation>Activa el temporitzador</translation>
+      <translation>Activar el temporitzador</translation>
     </message>
     <message>
       <location filename="../DemoMode.ui" line="163"/>
@@ -940,7 +940,7 @@ while doing a left or right click and move the mouse up or down</source>
       <location filename="../Dialogs/DlgAddProperty.ui" line="14"/>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="574"/>
       <source>Add Property</source>
-      <translation>Afegir Propietat</translation>
+      <translation>Afegir propietat</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.ui" line="27"/>
@@ -980,17 +980,17 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="669"/>
       <source>Invalid type name</source>
-      <translation>El tipus de fitxer no és vàlid</translation>
+      <translation>El nom del fitxer no és vàlid</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="675"/>
       <source>Invalid property name '%1'</source>
-      <translation>El nom de propietat '%1' no és vàlid</translation>
+      <translation>El nom de la propietat '%1' no és vàlid</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="678"/>
       <source>Property '%1' already exists</source>
-      <translation>La propietat '%1' ja existeix en</translation>
+      <translation>La propietat '%1' ja existeix</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="681"/>
@@ -1122,7 +1122,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="23"/>
       <source>Setup Custom Macros</source>
-      <translation>Configuració personalitzada de Macros</translation>
+      <translation>Configuració personalitzada de macros</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="60"/>
@@ -1177,7 +1177,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgActions.ui" line="248"/>
       <source>Replace</source>
-      <translation>Reemplaça</translation>
+      <translation>Reemplaçar</translation>
     </message>
   </context>
   <context>
@@ -1200,13 +1200,13 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="239"/>
       <source>Empty Macro</source>
-      <translation>Macro buida</translation>
+      <translation>La macro és buida</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="244"/>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="314"/>
       <source>Empty Text</source>
-      <translation>Text buit</translation>
+      <translation>El text és buit</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgActionsImp.cpp" line="309"/>
@@ -1274,7 +1274,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgKeyboardImp.cpp" line="240"/>
       <source>Default</source>
-      <translation>Per defecte</translation>
+      <translation>Predeterminat</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgKeyboardImp.cpp" line="280"/>
@@ -1327,7 +1327,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="177"/>
       <source>Move Up</source>
-      <translation>Mou amunt</translation>
+      <translation>Moure cap amunt</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="180"/>
@@ -1337,7 +1337,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="203"/>
       <source>Move Down</source>
-      <translation>Mou avall</translation>
+      <translation>Moure cap avall</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="206"/>
@@ -1352,12 +1352,12 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="307"/>
       <source>Rename</source>
-      <translation>Reanomena</translation>
+      <translation>Reanomenar</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="314"/>
       <source>Delete</source>
-      <translation>Elimina</translation>
+      <translation>Eliminar</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgToolbars.ui" line="346"/>
@@ -1378,7 +1378,7 @@ while doing a left or right click and move the mouse up or down</source>
       <location filename="../Dialogs/DlgToolbarsImp.cpp" line="72"/>
       <location filename="../Dialogs/DlgToolbarsImp.cpp" line="223"/>
       <source>&lt;Separator&gt;</source>
-      <translation>&lt;Separator&gt;</translation>
+      <translation>&lt;Separador&gt;</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgToolbarsImp.cpp" line="247"/>
@@ -5971,14 +5971,14 @@ Voleu desar tots els canvis?</translation>
       <translation>Mapa de bits</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="411"/>
-      <location filename="../CommandDoc.cpp" line="765"/>
-      <source>Export Graph</source>
+      <location filename="../GraphvizView.cpp" line="474"/>
+      <source>Export graph</source>
       <translation>Exporta el graf</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="474"/>
-      <source>Export graph</source>
+      <location filename="../CommandDoc.cpp" line="765"/>
+      <location filename="../GraphvizView.cpp" line="411"/>
+      <source>Export Graph</source>
       <translation>Exporta el graf</translation>
     </message>
   </context>
@@ -6029,66 +6029,66 @@ Voleu desar tots els canvis?</translation>
   <context>
     <name>Gui::LocationDialog</name>
     <message>
-      <location filename="../InputVector.cpp" line="104"/>
-      <location filename="../InputVector.cpp" line="118"/>
       <location filename="../InputVector.h" line="131"/>
       <location filename="../InputVector.h" line="154"/>
       <location filename="../InputVector.h" line="277"/>
       <location filename="../InputVector.h" line="300"/>
       <location filename="../InputVector.h" line="475"/>
       <location filename="../InputVector.h" line="489"/>
+      <location filename="../InputVector.cpp" line="104"/>
+      <location filename="../InputVector.cpp" line="118"/>
       <source>X</source>
       <translation>X</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="105"/>
-      <location filename="../InputVector.cpp" line="119"/>
       <location filename="../InputVector.h" line="132"/>
       <location filename="../InputVector.h" line="155"/>
       <location filename="../InputVector.h" line="278"/>
       <location filename="../InputVector.h" line="301"/>
       <location filename="../InputVector.h" line="476"/>
       <location filename="../InputVector.h" line="490"/>
+      <location filename="../InputVector.cpp" line="105"/>
+      <location filename="../InputVector.cpp" line="119"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="106"/>
-      <location filename="../InputVector.cpp" line="120"/>
       <location filename="../InputVector.h" line="133"/>
       <location filename="../InputVector.h" line="156"/>
       <location filename="../InputVector.h" line="279"/>
       <location filename="../InputVector.h" line="302"/>
       <location filename="../InputVector.h" line="477"/>
       <location filename="../InputVector.h" line="491"/>
+      <location filename="../InputVector.cpp" line="106"/>
+      <location filename="../InputVector.cpp" line="120"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="107"/>
-      <location filename="../InputVector.cpp" line="123"/>
       <location filename="../InputVector.h" line="134"/>
       <location filename="../InputVector.h" line="159"/>
       <location filename="../InputVector.h" line="280"/>
       <location filename="../InputVector.h" line="305"/>
       <location filename="../InputVector.h" line="478"/>
       <location filename="../InputVector.h" line="494"/>
+      <location filename="../InputVector.cpp" line="107"/>
+      <location filename="../InputVector.cpp" line="123"/>
       <source>User defined…</source>
       <translation>Definit per l'usuari…</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="215"/>
       <location filename="../InputVector.h" line="240"/>
       <location filename="../InputVector.h" line="375"/>
       <location filename="../InputVector.h" line="564"/>
+      <location filename="../InputVector.cpp" line="215"/>
       <source>Wrong direction</source>
       <translation>Direcció incorrecta</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="216"/>
       <location filename="../InputVector.h" line="241"/>
       <location filename="../InputVector.h" line="376"/>
       <location filename="../InputVector.h" line="565"/>
+      <location filename="../InputVector.cpp" line="216"/>
       <source>Direction must not be the null vector</source>
       <translation>La direcció no pot ser un vector nul.</translation>
     </message>
@@ -8162,6 +8162,13 @@ Comproveu la vista d'informes per a veure més detalls.</translation>
       <translation>Fusiona el document</translation>
     </message>
     <message>
+      <location filename="../CommandDoc.cpp" line="676"/>
+      <location filename="../Document.cpp" line="1775"/>
+      <location filename="../Document.cpp" line="1911"/>
+      <source>%1 document</source>
+      <translation>Document de %1</translation>
+    </message>
+    <message>
       <location filename="../CommandDoc.cpp" line="687"/>
       <source>Cannot merge document with itself.</source>
       <translation>No es pot fusionar un document amb sí mateix.</translation>
@@ -8537,18 +8544,18 @@ Voleu desar-lo amb un nom diferent?</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1531"/>
-      <location filename="../Document.cpp" line="1788"/>
-      <location filename="../Document.cpp" line="1897"/>
+      <location filename="../Document.cpp" line="1814"/>
+      <location filename="../Document.cpp" line="1929"/>
       <source>Saving aborted</source>
       <translation>S'ha interromput el desament</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1582"/>
+      <location filename="../Document.cpp" line="1602"/>
       <source>File Created with Older FreeCAD Version</source>
       <translation>Fitxer creat amb una versió anterior del FreeCAD</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1585"/>
+      <location filename="../Document.cpp" line="1605"/>
       <source>This file was created with %1, but you are using v%2.%3.
 
 Saving will upgrade the file format. The file may not be readable by older versions of FreeCAD after saving.
@@ -8563,122 +8570,115 @@ Useu 'Anomena i desa…' per a conservar el fitxer original.
 </translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1594"/>
+      <location filename="../Document.cpp" line="1614"/>
       <source>an unknown older version of FreeCAD</source>
       <translation>una versió anterior desconeguda del FreeCAD</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1595"/>
+      <location filename="../Document.cpp" line="1615"/>
       <source>FreeCAD version %1</source>
       <translation>FreeCAD versió %1</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1600"/>
+      <location filename="../Document.cpp" line="1620"/>
       <source>Save</source>
       <translation>Desa</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1601"/>
+      <location filename="../Document.cpp" line="1621"/>
       <source>Save As…</source>
       <translation>Desa com…</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1605"/>
+      <location filename="../Document.cpp" line="1625"/>
       <source>Do not show this warning again</source>
       <translation>No tornis a mostrar aquest avís</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1670"/>
+      <location filename="../Document.cpp" line="1691"/>
       <source>Save dependent files</source>
       <translation>Desa els fitxers dependents</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1671"/>
+      <location filename="../Document.cpp" line="1692"/>
       <source>The file contains external dependencies. Do you want to save the dependent files, too?</source>
       <translation>El fitxer conté dependències externes. Voleu desar també els fitxers dependents?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1717"/>
-      <location filename="../Document.cpp" line="1781"/>
+      <location filename="../Document.cpp" line="1743"/>
+      <location filename="../Document.cpp" line="1807"/>
       <source>Saving document failed</source>
       <translation>No s'ha pogut desar el document</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1732"/>
+      <location filename="../Document.cpp" line="1758"/>
       <source>Save document under new filename…</source>
       <translation>Desa el document amb un altre nom…</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1749"/>
-      <location filename="../Document.cpp" line="1879"/>
-      <location filename="../CommandDoc.cpp" line="676"/>
-      <source>%1 document</source>
-      <translation>Document de %1</translation>
-    </message>
-    <message>
-      <location filename="../Document.cpp" line="1865"/>
+      <location filename="../Document.cpp" line="1897"/>
       <source>Save a copy of the document under new filename…</source>
       <translation>Desa una còpia del document amb un altre nom…</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1747"/>
-      <location filename="../Document.cpp" line="1877"/>
+      <location filename="../Document.cpp" line="1773"/>
+      <location filename="../Document.cpp" line="1909"/>
       <source>Save %1 Document</source>
       <translation>Desa el document %1</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1803"/>
-      <location filename="../Document.cpp" line="1853"/>
+      <location filename="../Document.cpp" line="1829"/>
+      <location filename="../Document.cpp" line="1885"/>
       <source>Failed to save document</source>
       <translation>No s'ha pogut desar el document</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1804"/>
+      <location filename="../Document.cpp" line="1830"/>
       <source>Documents contains cyclic dependencies. Do you still want to save them?</source>
       <translation>Els documents contenen dependències cícliques. Encara voleu desar-los?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2554"/>
+      <location filename="../Document.cpp" line="2586"/>
       <source>Document not closable</source>
       <translation>No es pot tancar el document.</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2555"/>
+      <location filename="../Document.cpp" line="2587"/>
       <source>The document is not closable for the moment.</source>
       <translation>De moment el document no es pot tancar.</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2595"/>
+      <location filename="../Document.cpp" line="2627"/>
       <source>Failed to save document '%1'. Would you like to cancel the closure?</source>
       <translation>No s'ha pogut desar el document '%1'. Voleu cancel·lar el tancament?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2597"/>
+      <location filename="../Document.cpp" line="2629"/>
       <source>Document saving failed. Would you like to cancel the closure?</source>
       <translation>No s'ha pogut desar el document. Voleu cancel·lar el tancament?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2602"/>
+      <location filename="../Document.cpp" line="2634"/>
       <source>Unable to save document</source>
       <translation>No puc desar el document</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2972"/>
+      <location filename="../Document.cpp" line="3004"/>
       <source>Undo</source>
       <translation>Desfés</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2972"/>
+      <location filename="../Document.cpp" line="3004"/>
       <source>Redo</source>
       <translation>Refés</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2975"/>
+      <location filename="../Document.cpp" line="3007"/>
       <source>There are grouped transactions in the following documents with other preceding transactions</source>
       <translation>Hi ha transaccions agrupades en els documents següents amb altres transaccions anteriors</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2980"/>
+      <location filename="../Document.cpp" line="3012"/>
       <source>Choose 'Yes' to roll back all preceding transactions.
 Choose 'No' to roll back in the active document only.
 Choose 'Abort' to abort</source>
@@ -8772,8 +8772,8 @@ Trieu «Interromp» per a interrompre</translation>
       <translation>Aclarir la selecció</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="996"/>
       <location filename="../CommandDoc.cpp" line="1466"/>
+      <location filename="../MainWindow.cpp" line="996"/>
       <source>Unsaved Document</source>
       <translation>Document no desat</translation>
     </message>
@@ -9201,6 +9201,11 @@ la còpia actual es perdrà.
       <translation>Peça</translation>
     </message>
     <message>
+      <location filename="../FileDialog.cpp" line="301"/>
+      <source>All Files</source>
+      <translation>Tots els fitxers</translation>
+    </message>
+    <message>
       <location filename="../ViewProviderImagePlane.cpp" line="172"/>
       <source>Edit Image Plane</source>
       <translation>Edita el pla d'imatge</translation>
@@ -9209,11 +9214,6 @@ la còpia actual es perdrà.
       <location filename="../ViewProviderImagePlane.cpp" line="252"/>
       <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
       <translation>No es pot carregar el fitxer d'imatge %1. La imatge descodificada requereix almenys %2 MiB, cosa que supera el límit de %3 MiB. Reduïu-ne les dimensions abans de carregar-la.</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="301"/>
-      <source>All Files</source>
-      <translation>Tots els fitxers</translation>
     </message>
   </context>
   <context>
@@ -9538,8 +9538,8 @@ la còpia actual es perdrà.
   <context>
     <name>StdCmdNew</name>
     <message>
-      <location filename="../DocumentRecovery.cpp" line="410"/>
       <location filename="../MainWindow.cpp" line="2644"/>
+      <location filename="../DocumentRecovery.cpp" line="410"/>
       <source>Unnamed</source>
       <translation>Sense nom</translation>
     </message>
@@ -14738,6 +14738,14 @@ Això fa que les finestres acoblables siguin sempre transparents.</translation>
     </message>
   </context>
   <context>
+    <name>Gui::TaskCommandLinkDialog</name>
+    <message>
+      <location filename="../TaskCommandLink.ui" line="14"/>
+      <source>Insert</source>
+      <translation>Insereix</translation>
+    </message>
+  </context>
+  <context>
     <name>FileFormat</name>
     <message>
       <location filename="../FreeCADGuiInit.py" line="567"/>
@@ -14746,11 +14754,46 @@ Això fa que les finestres acoblables siguin sempre transparents.</translation>
     </message>
   </context>
   <context>
-    <name>Gui::TaskCommandLinkDialog</name>
+    <name>Gui::Dialog::DlgDocumentObject</name>
     <message>
-      <location filename="../TaskCommandLink.ui" line="14"/>
-      <source>Insert</source>
-      <translation>Insereix</translation>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="14"/>
+      <source>Object</source>
+      <translation>Objecte</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="46"/>
+      <source>Filter by type</source>
+      <translation>Filtra per tipus</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="53"/>
+      <source>Synchronizes the 3D view selection with the full object hierarchy</source>
+      <translation>Sincronitza la selecció de la vista 3D amb la jerarquia completa d'objectes</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="56"/>
+      <source>Sync sub-object selection</source>
+      <translation>Sincronitza la selecció dels subobjectes</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="88"/>
+      <source>Search</source>
+      <translation>Cerca</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="95"/>
+      <source>A search pattern to filter the results above</source>
+      <translation>Un patró de cerca per filtrar els resultats anteriors</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.cpp" line="118"/>
+      <source>Reset</source>
+      <translation>Reinicia</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.cpp" line="119"/>
+      <source>Clear</source>
+      <translation>Neteja</translation>
     </message>
   </context>
   <context>
@@ -14854,46 +14897,100 @@ treated as shortcut key sequence 'F, F'.</source>
     </message>
   </context>
   <context>
-    <name>Gui::Dialog::DlgDocumentObject</name>
+    <name>StdCmdOpenGroup</name>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="14"/>
-      <source>Object</source>
-      <translation>Objecte</translation>
+      <location filename="../CommandDoc.cpp" line="85"/>
+      <source>&amp;Open…</source>
+      <translation>&amp;Obrir…</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="46"/>
-      <source>Filter by type</source>
-      <translation>Filtra per tipus</translation>
+      <location filename="../CommandDoc.cpp" line="86"/>
+      <source>Opens a document or imports files</source>
+      <translation>Obre un document o importa fitxers</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdSaveGroup</name>
+    <message>
+      <location filename="../CommandDoc.cpp" line="966"/>
+      <source>Save</source>
+      <translation>Desa</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="53"/>
-      <source>Synchronizes the 3D view selection with the full object hierarchy</source>
-      <translation>Sincronitza la selecció de la vista 3D amb la jerarquia completa d'objectes</translation>
+      <location filename="../CommandDoc.cpp" line="967"/>
+      <source>Saves the active document</source>
+      <translation>Desa el document actiu</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdToggleBottomPanels</name>
+    <message>
+      <location filename="../CommandView.cpp" line="3858"/>
+      <source>Toggle Bottom Panels</source>
+      <translation>Commuta els panells inferiors</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="56"/>
-      <source>Sync sub-object selection</source>
-      <translation>Sincronitza la selecció dels subobjectes</translation>
+      <location filename="../CommandView.cpp" line="3859"/>
+      <source>Toggles the bottom dock panels</source>
+      <translation>Commuta els panells acoblats inferiors</translation>
+    </message>
+  </context>
+  <context>
+    <name>FileDialog</name>
+    <message>
+      <location filename="../FileDialog.cpp" line="579"/>
+      <source>Save As</source>
+      <translation>Anomena i desa</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="88"/>
-      <source>Search</source>
-      <translation>Cerca</translation>
+      <location filename="../FileDialog.cpp" line="715"/>
+      <location filename="../FileDialog.cpp" line="811"/>
+      <source>Open</source>
+      <translation>Obre</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdHelpGroup</name>
+    <message>
+      <location filename="../CommandStd.cpp" line="322"/>
+      <source>Help</source>
+      <translation>Ajuda</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="95"/>
-      <source>A search pattern to filter the results above</source>
-      <translation>Un patró de cerca per filtrar els resultats anteriors</translation>
+      <location filename="../CommandStd.cpp" line="323"/>
+      <source>Opens the documentation corresponding to the selection</source>
+      <translation>Obre la documentació corresponent a la selecció</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdAnnotationLabel</name>
+    <message>
+      <location filename="../CommandStd.cpp" line="1024"/>
+      <source>Tools</source>
+      <translation>Eines</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.cpp" line="118"/>
-      <source>Reset</source>
-      <translation>Reinicia</translation>
+      <location filename="../CommandStd.cpp" line="1025"/>
+      <source>Annotation Label</source>
+      <translation>Etiqueta d'anotació</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.cpp" line="119"/>
-      <source>Clear</source>
-      <translation>Neteja</translation>
+      <location filename="../CommandStd.cpp" line="1026"/>
+      <source>Creates a new annotation label at the picked location in the 3D view</source>
+      <translation>Crea una etiqueta d'anotació nova a la ubicació triada a la vista 3D</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::PropertyMapEditor</name>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Key</source>
+      <translation>Clau</translation>
+    </message>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Value</source>
+      <translation>Valor</translation>
     </message>
   </context>
   <context>
@@ -14958,64 +15055,6 @@ treated as shortcut key sequence 'F, F'.</source>
     </message>
   </context>
   <context>
-    <name>FileDialog</name>
-    <message>
-      <location filename="../FileDialog.cpp" line="579"/>
-      <source>Save As</source>
-      <translation>Anomena i desa</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="715"/>
-      <location filename="../FileDialog.cpp" line="811"/>
-      <source>Open</source>
-      <translation>Obre</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui::PropertyMapEditor</name>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Key</source>
-      <translation>Clau</translation>
-    </message>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Value</source>
-      <translation>Valor</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdHelpGroup</name>
-    <message>
-      <location filename="../CommandStd.cpp" line="322"/>
-      <source>Help</source>
-      <translation>Ajuda</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="323"/>
-      <source>Opens the documentation corresponding to the selection</source>
-      <translation>Obre la documentació corresponent a la selecció</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdAnnotationLabel</name>
-    <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
-      <source>Tools</source>
-      <translation>Eines</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
-      <source>Annotation Label</source>
-      <translation>Etiqueta d'anotació</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
-      <source>Creates a new annotation label at the picked location in the 3D view</source>
-      <translation>Crea una etiqueta d'anotació nova a la ubicació triada a la vista 3D</translation>
-    </message>
-  </context>
-  <context>
     <name>StdCmdToggleSuppress</name>
     <message>
       <location filename="../CommandFeat.cpp" line="240"/>
@@ -15026,45 +15065,6 @@ treated as shortcut key sequence 'F, F'.</source>
       <location filename="../CommandFeat.cpp" line="242"/>
       <source>Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</source>
       <translation>Commuta l'estat suprimit dels objectes seleccionats. Un objecte suprimit es comporta com si s'hagués eliminat.</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdToggleBottomPanels</name>
-    <message>
-      <location filename="../CommandView.cpp" line="3858"/>
-      <source>Toggle Bottom Panels</source>
-      <translation>Commuta els panells inferiors</translation>
-    </message>
-    <message>
-      <location filename="../CommandView.cpp" line="3859"/>
-      <source>Toggles the bottom dock panels</source>
-      <translation>Commuta els panells acoblats inferiors</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdOpenGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="85"/>
-      <source>&amp;Open…</source>
-      <translation>&amp;Obrir…</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="86"/>
-      <source>Opens a document or imports files</source>
-      <translation>Obre un document o importa fitxers</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdSaveGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="966"/>
-      <source>Save</source>
-      <translation>Desa</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="967"/>
-      <source>Saves the active document</source>
-      <translation>Desa el document actiu</translation>
     </message>
   </context>
   <context>

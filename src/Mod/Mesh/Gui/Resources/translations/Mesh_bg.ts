@@ -4,56 +4,53 @@
   <context>
     <name>CmdMeshAddFacet</name>
     <message>
-      <location filename="../../Command.cpp" line="847"/>
+      <location filename="../../Command.cpp" line="751"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="848"/>
-      <source>Add triangle</source>
+      <location filename="../../Command.cpp" line="752"/>
+      <source>Add Triangle</source>
       <translation>Добавяне на триъгълник</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="849"/>
-      <location filename="../../Command.cpp" line="851"/>
-      <source>Add triangle manually to a mesh</source>
-      <translation>Ръчно добавя триъгълник към мрежа</translation>
+      <location filename="../../Command.cpp" line="753"/>
+      <source>Adds a triangle manually to a mesh</source>
+      <translation type="unfinished">Adds a triangle manually to a mesh</translation>
     </message>
   </context>
   <context>
     <name>CmdMeshBoundingBox</name>
     <message>
-      <location filename="../../Command.cpp" line="1562"/>
+      <location filename="../../Command.cpp" line="1488"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1563"/>
-      <source>Boundings info...</source>
-      <translation>Инфо за ограниченията...</translation>
+      <location filename="../../Command.cpp" line="1489"/>
+      <source>Bounding Box Info</source>
+      <translation type="unfinished">Bounding Box Info</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1564"/>
-      <location filename="../../Command.cpp" line="1566"/>
-      <source>Shows the boundings of the selected mesh</source>
-      <translation type="unfinished">Shows the boundings of the selected mesh</translation>
+      <location filename="../../Command.cpp" line="1490"/>
+      <source>Shows the bounding box coordinates of the selected mesh</source>
+      <translation type="unfinished">Shows the bounding box coordinates of the selected mesh</translation>
     </message>
   </context>
   <context>
     <name>CmdMeshBuildRegularSolid</name>
     <message>
-      <location filename="../../Command.cpp" line="1604"/>
+      <location filename="../../Command.cpp" line="1543"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1605"/>
-      <source>Regular solid...</source>
-      <translation>Правилен многостен...</translation>
+      <location filename="../../Command.cpp" line="1544"/>
+      <source>Regular Solid</source>
+      <translation>Правилен многостен</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1606"/>
-      <location filename="../../Command.cpp" line="1608"/>
+      <location filename="../../Command.cpp" line="1545"/>
       <source>Builds a regular solid</source>
       <translation>Построяване на правилен многостен</translation>
     </message>
@@ -61,573 +58,41 @@
   <context>
     <name>CmdMeshCrossSections</name>
     <message>
-      <location filename="../../Command.cpp" line="1074"/>
+      <location filename="../../Command.cpp" line="993"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1075"/>
-      <source>Cross-sections...</source>
-      <translation>Сечения...</translation>
+      <location filename="../../Command.cpp" line="994"/>
+      <source>Cross-Sections</source>
+      <translation>Напречни сечения</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1076"/>
-      <location filename="../../Command.cpp" line="1077"/>
-      <source>Cross-sections</source>
-      <translation>Напречни сечения</translation>
+      <location filename="../../Command.cpp" line="995"/>
+      <source>Creates cross-sections of the mesh</source>
+      <translation type="unfinished">Creates cross-sections of the mesh</translation>
     </message>
   </context>
   <context>
     <name>CmdMeshDecimating</name>
     <message>
-      <location filename="../../Command.cpp" line="1463"/>
+      <location filename="../../Command.cpp" line="1378"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1464"/>
-      <source>Decimation...</source>
-      <translation type="unfinished">Decimation...</translation>
+      <location filename="../../Command.cpp" line="1379"/>
+      <source>Decimate</source>
+      <translation type="unfinished">Decimate</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1465"/>
-      <location filename="../../Command.cpp" line="1466"/>
-      <location filename="../../Command.cpp" line="1467"/>
+      <location filename="../../Command.cpp" line="1380"/>
       <source>Decimates a mesh</source>
       <translation type="unfinished">Decimates a mesh</translation>
     </message>
   </context>
   <context>
-    <name>CmdMeshDemolding</name>
-    <message>
-      <location filename="../../Command.cpp" line="133"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="134"/>
-      <source>Interactive demolding direction</source>
-      <translation type="unfinished">Interactive demolding direction</translation>
-    </message>
-  </context>
-  <context>
     <name>CmdMeshDifference</name>
-    <message>
-      <location filename="../../Command.cpp" line="298"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="299"/>
-      <source>Difference</source>
-      <translation>Разлика</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshEvaluateFacet</name>
-    <message>
-      <location filename="../../Command.cpp" line="1197"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1198"/>
-      <source>Face info</source>
-      <translation>Информация за стената</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1199"/>
-      <location filename="../../Command.cpp" line="1201"/>
-      <source>Information about face</source>
-      <translation>Информация за стената</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshEvaluateSolid</name>
-    <message>
-      <location filename="../../Command.cpp" line="1362"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1363"/>
-      <source>Check solid mesh</source>
-      <translation>Провери цялоста на мрежата</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1364"/>
-      <location filename="../../Command.cpp" line="1366"/>
-      <source>Checks whether the mesh is a solid</source>
-      <translation>Проверка дали мрежата е твърдо тяло</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshEvaluation</name>
-    <message>
-      <location filename="../../Command.cpp" line="1154"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1156"/>
-      <source>Evaluate and repair mesh...</source>
-      <translation type="unfinished">Evaluate and repair mesh...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1157"/>
-      <location filename="../../Command.cpp" line="1159"/>
-      <source>Opens a dialog to analyze and repair a mesh</source>
-      <translation>Отваряне на диалогов прозорец за анализа и поправка на тяло</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshExport</name>
-    <message>
-      <location filename="../../Command.cpp" line="491"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="492"/>
-      <source>Export mesh...</source>
-      <translation>Експортирай тяло...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="493"/>
-      <location filename="../../Command.cpp" line="495"/>
-      <source>Exports a mesh to file</source>
-      <translation>Експортиране тяло към файл</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshFillInteractiveHole</name>
-    <message>
-      <location filename="../../Command.cpp" line="1673"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1674"/>
-      <source>Close hole</source>
-      <translation>Затвори дупка</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1675"/>
-      <location filename="../../Command.cpp" line="1677"/>
-      <source>Close holes interactively</source>
-      <translation>Интерактивно затваряне на дупки</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshFillupHoles</name>
-    <message>
-      <location filename="../../Command.cpp" line="1635"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1636"/>
-      <source>Fill holes...</source>
-      <translation>Запълни дупки...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1637"/>
-      <location filename="../../Command.cpp" line="1639"/>
-      <source>Fill holes of the mesh</source>
-      <translation>Запълване на дупките в мрежата</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshFlipNormals</name>
-    <message>
-      <location filename="../../Command.cpp" line="1528"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1529"/>
-      <source>Flip normals</source>
-      <translation>Обърни нормали</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1530"/>
-      <location filename="../../Command.cpp" line="1532"/>
-      <source>Flips the normals of the mesh</source>
-      <translation>Обръщане на нормалите на мрежа</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshFromGeometry</name>
-    <message>
-      <location filename="../../Command.cpp" line="565"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="566"/>
-      <source>Create mesh from geometry...</source>
-      <translation type="unfinished">Create mesh from geometry...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="567"/>
-      <location filename="../../Command.cpp" line="569"/>
-      <source>Create mesh from the selected geometry</source>
-      <translation type="unfinished">Create mesh from the selected geometry</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshFromPartShape</name>
-    <message>
-      <location filename="../../Command.cpp" line="623"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="624"/>
-      <source>Create mesh from shape...</source>
-      <translation>Създаване на полигонално омрежване от облик...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="625"/>
-      <source>Tessellate shape</source>
-      <translation>Омозайкване от облика</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshHarmonizeNormals</name>
-    <message>
-      <location filename="../../Command.cpp" line="1494"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1495"/>
-      <source>Harmonize normals</source>
-      <translation type="unfinished">Harmonize normals</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1496"/>
-      <location filename="../../Command.cpp" line="1498"/>
-      <source>Harmonizes the normals of the mesh</source>
-      <translation type="unfinished">Harmonizes the normals of the mesh</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshImport</name>
-    <message>
-      <location filename="../../Command.cpp" line="440"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="441"/>
-      <source>Import mesh...</source>
-      <translation>Импортирай мрежа...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="442"/>
-      <location filename="../../Command.cpp" line="444"/>
-      <source>Imports a mesh from file</source>
-      <translation>Импортиране на мрежа от файл</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshIntersection</name>
-    <message>
-      <location filename="../../Command.cpp" line="369"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="370"/>
-      <source>Intersection</source>
-      <translation>Пресичане</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshMerge</name>
-    <message>
-      <location filename="../../Command.cpp" line="1787"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1788"/>
-      <source>Merge</source>
-      <translation>Сливане</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1789"/>
-      <source>Merges selected meshes into one</source>
-      <translation>Съединява избраните мрежи в една</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshPolyCut</name>
-    <message>
-      <location filename="../../Command.cpp" line="894"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="895"/>
-      <source>Cut mesh</source>
-      <translation>Разрежи мрежа</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="896"/>
-      <location filename="../../Command.cpp" line="898"/>
-      <source>Cuts a mesh with a picked polygon</source>
-      <translation>Разрязва мрежа с избран многоъгълник</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshPolySegm</name>
-    <message>
-      <location filename="../../Command.cpp" line="738"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="739"/>
-      <source>Make segment</source>
-      <translation type="unfinished">Make segment</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="740"/>
-      <location filename="../../Command.cpp" line="742"/>
-      <source>Creates a mesh segment</source>
-      <translation type="unfinished">Creates a mesh segment</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshPolySelect</name>
-    <message>
-      <location filename="../../Command.cpp" line="794"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="795"/>
-      <source>Select mesh</source>
-      <translation>Изберете полигонално омрежване</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="796"/>
-      <location filename="../../Command.cpp" line="798"/>
-      <source>Select an area of the mesh</source>
-      <translation type="unfinished">Select an area of the mesh</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshPolySplit</name>
-    <message>
-      <location filename="../../Command.cpp" line="1100"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1101"/>
-      <source>Split mesh</source>
-      <translation>Раздели мрежа</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1102"/>
-      <location filename="../../Command.cpp" line="1104"/>
-      <source>Splits a mesh into two meshes</source>
-      <translation>Разделяне мрежа на две</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshPolyTrim</name>
-    <message>
-      <location filename="../../Command.cpp" line="955"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="956"/>
-      <source>Trim mesh</source>
-      <translation>Съкрати мрежа</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="957"/>
-      <location filename="../../Command.cpp" line="959"/>
-      <source>Trims a mesh with a picked polygon</source>
-      <translation>Съкращава мрежа с избран многоъгълник</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshRemeshGmsh</name>
-    <message>
-      <location filename="../../Command.cpp" line="1285"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1286"/>
-      <source>Refinement...</source>
-      <translation type="unfinished">Refinement...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1287"/>
-      <location filename="../../Command.cpp" line="1288"/>
-      <source>Refine existing mesh</source>
-      <translation type="unfinished">Refine existing mesh</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshRemoveCompByHand</name>
-    <message>
-      <location filename="../../Command.cpp" line="1318"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1319"/>
-      <source>Remove components by hand...</source>
-      <translation type="unfinished">Remove components by hand...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1320"/>
-      <location filename="../../Command.cpp" line="1322"/>
-      <source>Mark a component to remove it from the mesh</source>
-      <translation type="unfinished">Mark a component to remove it from the mesh</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshRemoveComponents</name>
-    <message>
-      <location filename="../../Command.cpp" line="1240"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1241"/>
-      <source>Remove components...</source>
-      <translation>Премахни компоненти...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1242"/>
-      <location filename="../../Command.cpp" line="1244"/>
-      <source>Remove topologic independent components from the mesh</source>
-      <translation>Премахване на топологично независими компоненти от мрежата</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshScale</name>
-    <message>
-      <location filename="../../Command.cpp" line="1876"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1877"/>
-      <source>Scale...</source>
-      <translation type="unfinished">Scale...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1878"/>
-      <source>Scale selected meshes</source>
-      <translation type="unfinished">Scale selected meshes</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshSectionByPlane</name>
-    <message>
-      <location filename="../../Command.cpp" line="1045"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1046"/>
-      <source>Create section from mesh and plane</source>
-      <translation type="unfinished">Create section from mesh and plane</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1047"/>
-      <location filename="../../Command.cpp" line="1048"/>
-      <source>Section from mesh and plane</source>
-      <translation type="unfinished">Section from mesh and plane</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshSegmentation</name>
-    <message>
-      <location filename="../../Command.cpp" line="1715"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1716"/>
-      <source>Create mesh segments...</source>
-      <translation type="unfinished">Create mesh segments...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1717"/>
-      <location filename="../../Command.cpp" line="1719"/>
-      <source>Create mesh segments</source>
-      <translation type="unfinished">Create mesh segments</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshSegmentationBestFit</name>
-    <message>
-      <location filename="../../Command.cpp" line="1751"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1752"/>
-      <source>Create mesh segments from best-fit surfaces...</source>
-      <translation type="unfinished">Create mesh segments from best-fit surfaces...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1753"/>
-      <location filename="../../Command.cpp" line="1755"/>
-      <source>Create mesh segments from best-fit surfaces</source>
-      <translation type="unfinished">Create mesh segments from best-fit surfaces</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshSmoothing</name>
-    <message>
-      <location filename="../../Command.cpp" line="1400"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1401"/>
-      <source>Smooth...</source>
-      <translation>Заглади...</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1402"/>
-      <location filename="../../Command.cpp" line="1404"/>
-      <source>Smooth the selected meshes</source>
-      <translation>Заглаждане на избраните мрежи</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshSplitComponents</name>
-    <message>
-      <location filename="../../Command.cpp" line="1830"/>
-      <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1831"/>
-      <source>Split by components</source>
-      <translation type="unfinished">Split by components</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1832"/>
-      <source>Split selected mesh into its components</source>
-      <translation type="unfinished">Split selected mesh into its components</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdMeshToolMesh</name>
     <message>
       <location filename="../../Command.cpp" line="172"/>
       <source>Mesh</source>
@@ -635,82 +100,538 @@
     </message>
     <message>
       <location filename="../../Command.cpp" line="173"/>
-      <source>Segment by tool mesh</source>
-      <translation type="unfinished">Segment by tool mesh</translation>
+      <source>Difference</source>
+      <translation>Разлика</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="174"/>
-      <location filename="../../Command.cpp" line="176"/>
-      <source>Creates a segment from a given tool mesh</source>
-      <translation type="unfinished">Creates a segment from a given tool mesh</translation>
+      <source>Creates a boolean difference of the selected meshes</source>
+      <translation type="unfinished">Creates a boolean difference of the selected meshes</translation>
     </message>
   </context>
   <context>
-    <name>CmdMeshTransform</name>
+    <name>CmdMeshEvaluateFacet</name>
     <message>
-      <location filename="../../Command.cpp" line="94"/>
+      <location filename="../../Command.cpp" line="1126"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="95"/>
-      <source>Transform mesh</source>
-      <translation type="unfinished">Transform mesh</translation>
+      <location filename="../../Command.cpp" line="1127"/>
+      <source>Face Info</source>
+      <translation type="unfinished">Face Info</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="96"/>
-      <location filename="../../Command.cpp" line="98"/>
-      <source>Rotate or move a mesh</source>
-      <translation type="unfinished">Rotate or move a mesh</translation>
+      <location filename="../../Command.cpp" line="1128"/>
+      <source>Displays information about the selected faces</source>
+      <translation type="unfinished">Displays information about the selected faces</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshEvaluateSolid</name>
+    <message>
+      <location filename="../../Command.cpp" line="1307"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1308"/>
+      <source>Evaluate Solid</source>
+      <translation type="unfinished">Evaluate Solid</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1309"/>
+      <source>Checks whether the mesh is a solid</source>
+      <translation>Проверка дали мрежата е твърдо тяло</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshEvaluation</name>
+    <message>
+      <location filename="../../Command.cpp" line="1080"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1082"/>
+      <source>Evaluate and Repair</source>
+      <translation type="unfinished">Evaluate and Repair</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1083"/>
+      <source>Opens a dialog to analyze and repair a mesh</source>
+      <translation>Отваряне на диалогов прозорец за анализа и поправка на тяло</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshExport</name>
+    <message>
+      <location filename="../../Command.cpp" line="402"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="403"/>
+      <source>Export Mesh…</source>
+      <translation type="unfinished">Export Mesh…</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="404"/>
+      <source>Exports a mesh to a file</source>
+      <translation type="unfinished">Exports a mesh to a file</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshFillInteractiveHole</name>
+    <message>
+      <location filename="../../Command.cpp" line="1630"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1631"/>
+      <source>Close Hole</source>
+      <translation type="unfinished">Close Hole</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1632"/>
+      <source>Closes a hole interactively in the mesh</source>
+      <translation type="unfinished">Closes a hole interactively in the mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshFillupHoles</name>
+    <message>
+      <location filename="../../Command.cpp" line="1575"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1576"/>
+      <source>Fill Holes</source>
+      <translation type="unfinished">Fill Holes</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1577"/>
+      <source>Fills holes in the mesh</source>
+      <translation type="unfinished">Fills holes in the mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshFlipNormals</name>
+    <message>
+      <location filename="../../Command.cpp" line="1449"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1450"/>
+      <source>Flip Normals</source>
+      <translation type="unfinished">Flip Normals</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1451"/>
+      <source>Flips the normals of the selected mesh</source>
+      <translation type="unfinished">Flips the normals of the selected mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshFromGeometry</name>
+    <message>
+      <location filename="../../Command.cpp" line="483"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="484"/>
+      <source>Mesh From Geometry</source>
+      <translation type="unfinished">Mesh From Geometry</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="485"/>
+      <source>Creates a mesh from the selected geometry</source>
+      <translation type="unfinished">Creates a mesh from the selected geometry</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshFromPartShape</name>
+    <message>
+      <location filename="../../Command.cpp" line="556"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="557"/>
+      <source>Mesh From Shape</source>
+      <translation type="unfinished">Mesh From Shape</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="558"/>
+      <source>Tessellates the selected shape to a mesh</source>
+      <translation type="unfinished">Tessellates the selected shape to a mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshHarmonizeNormals</name>
+    <message>
+      <location filename="../../Command.cpp" line="1410"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1411"/>
+      <source>Harmonize Normals</source>
+      <translation type="unfinished">Harmonize Normals</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1412"/>
+      <source>Harmonizes the normals of the mesh</source>
+      <translation type="unfinished">Harmonizes the normals of the mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshImport</name>
+    <message>
+      <location filename="../../Command.cpp" line="344"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="345"/>
+      <source>Import Mesh…</source>
+      <translation type="unfinished">Import Mesh…</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="346"/>
+      <source>Imports a mesh from a file</source>
+      <translation type="unfinished">Imports a mesh from a file</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshIntersection</name>
+    <message>
+      <location filename="../../Command.cpp" line="258"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="259"/>
+      <source>Intersection</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="260"/>
+      <source>Creates a boolean intersection from the selected meshes</source>
+      <translation type="unfinished">Creates a boolean intersection from the selected meshes</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshMerge</name>
+    <message>
+      <location filename="../../Command.cpp" line="1752"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1753"/>
+      <source>Merge</source>
+      <translation>Сливане</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1754"/>
+      <source>Merges selected meshes into one</source>
+      <translation>Съединява избраните мрежи в една</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshPolyCut</name>
+    <message>
+      <location filename="../../Command.cpp" line="801"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="802"/>
+      <source>Cut</source>
+      <translation>Изваждане</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="803"/>
+      <source>Cuts the mesh with a selected polygon</source>
+      <translation type="unfinished">Cuts the mesh with a selected polygon</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshPolySegm</name>
+    <message>
+      <location filename="../../Command.cpp" line="690"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="691"/>
+      <source>Segment</source>
+      <translation type="unfinished">Segment</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="692"/>
+      <source>Creates a mesh segment</source>
+      <translation type="unfinished">Creates a mesh segment</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshPolySplit</name>
+    <message>
+      <location filename="../../Command.cpp" line="1021"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1022"/>
+      <source>Split</source>
+      <translation>Разделяне</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1023"/>
+      <source>Splits a mesh into 2 meshes</source>
+      <translation type="unfinished">Splits a mesh into 2 meshes</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshPolyTrim</name>
+    <message>
+      <location filename="../../Command.cpp" line="868"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="869"/>
+      <source>Trim</source>
+      <translation type="unfinished">Trim</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="870"/>
+      <source>Trims a mesh with a selected polygon</source>
+      <translation type="unfinished">Trims a mesh with a selected polygon</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="872"/>
+      <source>Trims a mesh with a picked polygon</source>
+      <translation>Съкращава мрежа с избран многоъгълник</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshRemeshGmsh</name>
+    <message>
+      <location filename="../../Command.cpp" line="1223"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1224"/>
+      <source>Refinement</source>
+      <translation type="unfinished">Refinement</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1225"/>
+      <source>Refines an existing mesh</source>
+      <translation type="unfinished">Refines an existing mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshRemoveCompByHand</name>
+    <message>
+      <location filename="../../Command.cpp" line="1257"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1258"/>
+      <source>Remove Components Manually</source>
+      <translation type="unfinished">Remove Components Manually</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1259"/>
+      <source>Marks a component to remove it from the mesh</source>
+      <translation type="unfinished">Marks a component to remove it from the mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshRemoveComponents</name>
+    <message>
+      <location filename="../../Command.cpp" line="1175"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1176"/>
+      <source>Remove Components</source>
+      <translation type="unfinished">Remove Components</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1177"/>
+      <source>Removes topologically independent components from the mesh</source>
+      <translation type="unfinished">Removes topologically independent components from the mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshScale</name>
+    <message>
+      <location filename="../../Command.cpp" line="1847"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1848"/>
+      <source>Scale</source>
+      <translation>Мащаб</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1849"/>
+      <source>Scales the selected mesh objects</source>
+      <translation type="unfinished">Scales the selected mesh objects</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshSectionByPlane</name>
+    <message>
+      <location filename="../../Command.cpp" line="964"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="965"/>
+      <source>Section From Plane</source>
+      <translation type="unfinished">Section From Plane</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="966"/>
+      <source>Sections the mesh with the selected plane</source>
+      <translation type="unfinished">Sections the mesh with the selected plane</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshSegmentation</name>
+    <message>
+      <location filename="../../Command.cpp" line="1678"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1679"/>
+      <source>Segmentation</source>
+      <translation type="unfinished">Segmentation</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1680"/>
+      <source>Creates new mesh segments from the mesh</source>
+      <translation type="unfinished">Creates new mesh segments from the mesh</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshSegmentationBestFit</name>
+    <message>
+      <location filename="../../Command.cpp" line="1715"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1716"/>
+      <source>Segmentation From Best-Fit Surfaces</source>
+      <translation type="unfinished">Segmentation From Best-Fit Surfaces</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1717"/>
+      <source>Creates new mesh segments from the best-fit surfaces</source>
+      <translation type="unfinished">Creates new mesh segments from the best-fit surfaces</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshSmoothing</name>
+    <message>
+      <location filename="../../Command.cpp" line="1349"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1350"/>
+      <source>Smooth</source>
+      <translation type="unfinished">Smooth</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1351"/>
+      <source>Smoothes the selected meshes</source>
+      <translation type="unfinished">Smoothes the selected meshes</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdMeshSplitComponents</name>
+    <message>
+      <location filename="../../Command.cpp" line="1798"/>
+      <source>Mesh</source>
+      <translation type="unfinished">Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1799"/>
+      <source>Split by Components</source>
+      <translation type="unfinished">Split by Components</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1800"/>
+      <source>Splits the selected mesh into its components</source>
+      <translation type="unfinished">Splits the selected mesh into its components</translation>
     </message>
   </context>
   <context>
     <name>CmdMeshTrimByPlane</name>
     <message>
-      <location filename="../../Command.cpp" line="1016"/>
+      <location filename="../../Command.cpp" line="935"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1017"/>
-      <source>Trim mesh with a plane</source>
-      <translation type="unfinished">Trim mesh with a plane</translation>
+      <location filename="../../Command.cpp" line="936"/>
+      <source>Trim With Plane</source>
+      <translation type="unfinished">Trim With Plane</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1018"/>
-      <location filename="../../Command.cpp" line="1019"/>
-      <source>Trims a mesh with a plane</source>
-      <translation type="unfinished">Trims a mesh with a plane</translation>
+      <location filename="../../Command.cpp" line="937"/>
+      <source>Trims a mesh by removing faces on one side of a selected plane</source>
+      <translation type="unfinished">Trims a mesh by removing faces on one side of a selected plane</translation>
     </message>
   </context>
   <context>
     <name>CmdMeshUnion</name>
     <message>
-      <location filename="../../Command.cpp" line="227"/>
+      <location filename="../../Command.cpp" line="86"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="228"/>
+      <location filename="../../Command.cpp" line="87"/>
       <source>Union</source>
-      <translation>Съюз</translation>
+      <translation>Обединение</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="88"/>
+      <source>Unifies the selected meshes</source>
+      <translation type="unfinished">Unifies the selected meshes</translation>
     </message>
   </context>
   <context>
     <name>CmdMeshVertexCurvature</name>
     <message>
-      <location filename="../../Command.cpp" line="649"/>
+      <location filename="../../Command.cpp" line="582"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="650"/>
-      <source>Curvature plot</source>
-      <translation type="unfinished">Curvature plot</translation>
+      <location filename="../../Command.cpp" line="583"/>
+      <source>Curvature Plot</source>
+      <translation type="unfinished">Curvature Plot</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="651"/>
-      <location filename="../../Command.cpp" line="653"/>
+      <location filename="../../Command.cpp" line="584"/>
       <source>Calculates the curvature of the vertices of a mesh</source>
       <translation type="unfinished">Calculates the curvature of the vertices of a mesh</translation>
     </message>
@@ -718,180 +639,167 @@
   <context>
     <name>CmdMeshVertexCurvatureInfo</name>
     <message>
-      <location filename="../../Command.cpp" line="692"/>
+      <location filename="../../Command.cpp" line="639"/>
       <source>Mesh</source>
       <translation type="unfinished">Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="693"/>
-      <source>Curvature info</source>
-      <translation>Инфо за кривината</translation>
+      <location filename="../../Command.cpp" line="640"/>
+      <source>Curvature Info</source>
+      <translation type="unfinished">Curvature Info</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="694"/>
-      <location filename="../../Command.cpp" line="696"/>
-      <source>Information about curvature</source>
-      <translation>Информация за кривината</translation>
+      <location filename="../../Command.cpp" line="641"/>
+      <source>Displays information about the curvature</source>
+      <translation type="unfinished">Displays information about the curvature</translation>
     </message>
   </context>
   <context>
     <name>Command</name>
     <message>
-      <location filename="../../Command.cpp" line="110"/>
-      <location filename="../../Command.cpp" line="149"/>
-      <source>Mesh Create</source>
-      <translation type="unfinished">Mesh Create</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="188"/>
-      <source>Segment by tool mesh</source>
-      <translation type="unfinished">Segment by tool mesh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="243"/>
+      <location filename="../../Command.cpp" line="104"/>
       <source>Mesh union</source>
       <translation type="unfinished">Mesh union</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="312"/>
+      <location filename="../../Command.cpp" line="188"/>
       <source>Mesh difference</source>
       <translation type="unfinished">Mesh difference</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="383"/>
+      <location filename="../../Command.cpp" line="274"/>
       <source>Mesh intersection</source>
       <translation type="unfinished">Mesh intersection</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="469"/>
+      <location filename="../../Command.cpp" line="381"/>
       <source>Import Mesh</source>
       <translation type="unfinished">Import Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="665"/>
+      <location filename="../../Command.cpp" line="600"/>
       <source>Mesh VertexCurvature</source>
       <translation type="unfinished">Mesh VertexCurvature</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1414"/>
-      <location filename="../../DlgSmoothing.cpp" line="178"/>
+      <location filename="../../DlgSmoothing.cpp" line="175"/>
       <source>Mesh Smoothing</source>
       <translation type="unfinished">Mesh Smoothing</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1505"/>
+      <location filename="../../Command.cpp" line="1423"/>
       <source>Harmonize mesh normals</source>
       <translation type="unfinished">Harmonize mesh normals</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1539"/>
+      <location filename="../../Command.cpp" line="1462"/>
       <source>Flip mesh normals</source>
       <translation type="unfinished">Flip mesh normals</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1650"/>
+      <location filename="../../Command.cpp" line="1603"/>
       <source>Fill up holes</source>
       <translation type="unfinished">Fill up holes</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1801"/>
+      <location filename="../../Command.cpp" line="1767"/>
       <source>Mesh merge</source>
       <translation type="unfinished">Mesh merge</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1844"/>
+      <location filename="../../Command.cpp" line="1813"/>
       <source>Mesh split</source>
       <translation type="unfinished">Mesh split</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1896"/>
+      <location filename="../../Command.cpp" line="1878"/>
       <source>Mesh scale</source>
       <translation type="unfinished">Mesh scale</translation>
     </message>
     <message>
-      <location filename="../../DlgDecimating.cpp" line="147"/>
+      <location filename="../../DlgDecimating.cpp" line="180"/>
       <source>Mesh Decimating</source>
       <translation type="unfinished">Mesh Decimating</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="483"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="552"/>
       <source>Harmonize normals</source>
       <translation type="unfinished">Harmonize normals</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="586"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="666"/>
       <source>Remove non-manifolds</source>
       <translation type="unfinished">Remove non-manifolds</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="685"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="773"/>
       <source>Fix indices</source>
       <translation type="unfinished">Fix indices</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="751"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="844"/>
       <source>Remove degenerated faces</source>
       <translation type="unfinished">Remove degenerated faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="818"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="917"/>
       <source>Remove duplicated faces</source>
       <translation type="unfinished">Remove duplicated faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="883"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="987"/>
       <source>Remove duplicated points</source>
       <translation type="unfinished">Remove duplicated points</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="967"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1073"/>
       <source>Fix self-intersections</source>
       <translation type="unfinished">Fix self-intersections</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1054"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1151"/>
       <source>Remove folds</source>
       <translation type="unfinished">Remove folds</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1094"/>
-      <source>Repair mesh</source>
-      <translation type="unfinished">Repair mesh</translation>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1196"/>
+      <source>Repair Mesh</source>
+      <translation type="unfinished">Repair Mesh</translation>
     </message>
     <message>
-      <location filename="../../RemoveComponents.cpp" line="130"/>
+      <location filename="../../RemoveComponents.cpp" line="164"/>
       <source>Delete selection</source>
       <translation type="unfinished">Delete selection</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="874"/>
-      <location filename="../../ViewProvider.cpp" line="929"/>
+      <location filename="../../ViewProvider.cpp" line="955"/>
+      <location filename="../../ViewProvider.cpp" line="1016"/>
       <source>Cut</source>
-      <translation>Изрязване</translation>
+      <translation>Изваждане</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="883"/>
-      <location filename="../../ViewProvider.cpp" line="990"/>
+      <location filename="../../ViewProvider.cpp" line="965"/>
+      <location filename="../../ViewProvider.cpp" line="1082"/>
       <source>Trim</source>
       <translation type="unfinished">Trim</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1067"/>
+      <location filename="../../ViewProvider.cpp" line="1167"/>
       <source>Split</source>
       <translation>Разделяне</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1131"/>
+      <location filename="../../ViewProvider.cpp" line="1242"/>
       <source>Segment</source>
       <translation type="unfinished">Segment</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1726"/>
+      <location filename="../../ViewProvider.cpp" line="1870"/>
       <source>Delete</source>
       <translation>Изтриване</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1833"/>
+      <location filename="../../ViewProvider.cpp" line="2001"/>
       <source>Fill hole</source>
       <translation type="unfinished">Fill hole</translation>
     </message>
@@ -920,7 +828,7 @@
     </message>
     <message>
       <location filename="../../DlgDecimating.ui" line="66"/>
-      <location filename="../../DlgDecimating.cpp" line="91"/>
+      <location filename="../../DlgDecimating.cpp" line="107"/>
       <source>Absolute number</source>
       <translation type="unfinished">Absolute number</translation>
     </message>
@@ -930,7 +838,7 @@
       <translation>Допуск</translation>
     </message>
     <message>
-      <location filename="../../DlgDecimating.cpp" line="85"/>
+      <location filename="../../DlgDecimating.cpp" line="101"/>
       <source>Absolute number (Maximum: %1)</source>
       <translation type="unfinished">Absolute number (Maximum: %1)</translation>
     </message>
@@ -938,123 +846,123 @@
   <context>
     <name>MeshGui::DlgEvaluateMesh</name>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="14"/>
-      <source>Evaluate &amp; Repair Mesh</source>
-      <translation type="unfinished">Evaluate &amp; Repair Mesh</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="23"/>
-      <source>Mesh information</source>
-      <translation>Инфо за полигоналното омрежване</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="43"/>
-      <source>Number of points:</source>
-      <translation>Брой на точките:</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="50"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="67"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="116"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="211"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="291"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="371"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="451"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="531"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="611"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="691"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="753"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="61"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="141"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="221"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="301"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="381"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="461"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="541"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="603"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="795"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="828"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="861"/>
       <source>No information</source>
       <translation>Няма информация</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="60"/>
-      <source>Number of faces:</source>
-      <translation>Брой на лицата:</translation>
+      <location filename="../../DlgEvaluateMesh.ui" line="745"/>
+      <source>Mesh Information</source>
+      <translation type="unfinished">Mesh Information</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="77"/>
-      <source>Number of edges:</source>
-      <translation>Брой на ъглите:</translation>
+      <location filename="../../DlgEvaluateMesh.ui" line="772"/>
+      <source>Number of faces</source>
+      <translation type="unfinished">Number of faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="160"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="805"/>
+      <source>Number of edges</source>
+      <translation type="unfinished">Number of edges</translation>
+    </message>
+    <message>
+      <location filename="../../DlgEvaluateMesh.ui" line="838"/>
+      <source>Number of points</source>
+      <translation>Брой на точките</translation>
+    </message>
+    <message>
+      <location filename="../../DlgEvaluateMesh.ui" line="754"/>
       <source>Refresh</source>
       <translation>Опресняване</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="187"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="14"/>
+      <source>Evaluate and Repair Mesh</source>
+      <translation type="unfinished">Evaluate and Repair Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../DlgEvaluateMesh.ui" line="37"/>
       <source>Orientation</source>
       <translation>Ориентиране</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="234"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="314"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="394"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="474"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="554"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="634"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="714"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="773"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="853"/>
-      <source>Analyze</source>
-      <translation>Анализиране</translation>
-    </message>
-    <message>
+      <location filename="../../DlgEvaluateMesh.ui" line="84"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="164"/>
       <location filename="../../DlgEvaluateMesh.ui" line="244"/>
       <location filename="../../DlgEvaluateMesh.ui" line="324"/>
       <location filename="../../DlgEvaluateMesh.ui" line="404"/>
       <location filename="../../DlgEvaluateMesh.ui" line="484"/>
       <location filename="../../DlgEvaluateMesh.ui" line="564"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="644"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="724"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="783"/>
-      <location filename="../../DlgEvaluateMesh.ui" line="863"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="623"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="703"/>
+      <source>Analyze</source>
+      <translation>Анализиране</translation>
+    </message>
+    <message>
+      <location filename="../../DlgEvaluateMesh.ui" line="94"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="174"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="254"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="334"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="414"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="494"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="574"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="633"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="713"/>
       <source>Repair</source>
       <translation>Поправка</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="267"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="117"/>
       <source>Duplicated faces</source>
       <translation type="unfinished">Duplicated faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="347"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="197"/>
       <source>Duplicated points</source>
       <translation type="unfinished">Duplicated points</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="427"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="277"/>
       <source>Non-manifolds</source>
       <translation type="unfinished">Non-manifolds</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="507"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="357"/>
       <source>Degenerated faces</source>
       <translation type="unfinished">Degenerated faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="587"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="437"/>
       <source>Face indices</source>
       <translation type="unfinished">Face indices</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="667"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="517"/>
       <source>Self-intersections</source>
       <translation type="unfinished">Self-intersections</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="735"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="585"/>
       <source>Folds on surface</source>
       <translation type="unfinished">Folds on surface</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="806"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="656"/>
       <source>All above tests together</source>
       <translation>Всички горни тестове заедно</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMesh.ui" line="830"/>
+      <location filename="../../DlgEvaluateMesh.ui" line="680"/>
       <source>Repetitive repair</source>
       <translation>Повторна поправка</translation>
     </message>
@@ -1062,190 +970,176 @@
   <context>
     <name>MeshGui::DlgEvaluateMeshImp</name>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="150"/>
-      <source>Settings...</source>
-      <translation>Настройки...</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="186"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="347"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="255"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="424"/>
       <source>No selection</source>
       <translation>Няма избран елемент</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="374"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="375"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="376"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="377"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="378"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="379"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="380"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="381"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="382"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="383"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="384"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="454"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="455"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="456"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="457"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="458"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="459"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="460"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="461"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="462"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="463"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="464"/>
       <source>No information</source>
       <translation>Няма информация</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="446"/>
-      <source>Flipped normals found</source>
-      <translation type="unfinished">Flipped normals found</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="450"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="490"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="562"/>
       <source>Orientation</source>
       <translation>Ориентиране</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="451"/>
-      <source>Check failed due to folds on the surface.
-Please run the command to repair folds first</source>
-      <translation type="unfinished">Check failed due to folds on the surface.
-Please run the command to repair folds first</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="459"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="528"/>
       <source>No flipped normals</source>
       <translation>Без обърнати нормали</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="465"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="142"/>
+      <source>Settings</source>
+      <translation>Настройки</translation>
+    </message>
+    <message>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="534"/>
       <source>%1 flipped normals</source>
       <translation>%1обърнати нормали</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="545"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="622"/>
       <source>No non-manifolds</source>
       <translation type="unfinished">No non-manifolds</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="552"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="630"/>
       <source>%1 non-manifolds</source>
       <translation type="unfinished">%1 non-manifolds</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="599"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="602"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="685"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="688"/>
       <source>Non-manifolds</source>
       <translation type="unfinished">Non-manifolds</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="602"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="688"/>
       <source>Cannot remove non-manifolds</source>
       <translation type="unfinished">Cannot remove non-manifolds</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="640"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="728"/>
       <source>Invalid face indices</source>
       <translation type="unfinished">Invalid face indices</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="647"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="735"/>
       <source>Invalid point indices</source>
       <translation type="unfinished">Invalid point indices</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="654"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="742"/>
       <source>Multiple point indices</source>
       <translation type="unfinished">Multiple point indices</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="661"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="749"/>
       <source>Invalid neighbour indices</source>
       <translation type="unfinished">Invalid neighbour indices</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="668"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="756"/>
       <source>No invalid indices</source>
       <translation>Няма невалидни показатели</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="692"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="783"/>
       <source>Indices</source>
       <translation>Показатели</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="727"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="820"/>
       <source>No degenerations</source>
       <translation>Няма дегенерирания</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="733"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="826"/>
       <source>%1 degenerated faces</source>
       <translation type="unfinished">%1 degenerated faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="758"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="855"/>
       <source>Degenerations</source>
       <translation>Дегенериране</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="793"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="892"/>
       <source>No duplicated faces</source>
       <translation type="unfinished">No duplicated faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="799"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="898"/>
       <source>%1 duplicated faces</source>
       <translation type="unfinished">%1 duplicated faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="825"/>
-      <source>Duplicated faces</source>
-      <translation type="unfinished">Duplicated faces</translation>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="927"/>
+      <source>Duplicated Faces</source>
+      <translation type="unfinished">Duplicated Faces</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="859"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="969"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="997"/>
+      <source>Duplicated Points</source>
+      <translation type="unfinished">Duplicated Points</translation>
+    </message>
+    <message>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1295"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1298"/>
+      <source>Mesh Repair</source>
+      <translation type="unfinished">Mesh Repair</translation>
+    </message>
+    <message>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="963"/>
       <source>No duplicated points</source>
       <translation type="unfinished">No duplicated points</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="865"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="890"/>
-      <source>Duplicated points</source>
-      <translation type="unfinished">Duplicated points</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="931"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1040"/>
       <source>No self-intersections</source>
       <translation type="unfinished">No self-intersections</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="937"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="975"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1046"/>
       <source>Self-intersections</source>
       <translation type="unfinished">Self-intersections</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1019"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1116"/>
       <source>No folds on surface</source>
       <translation type="unfinished">No folds on surface</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1035"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1132"/>
       <source>%1 folds on surface</source>
       <translation type="unfinished">%1 folds on surface</translation>
     </message>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1061"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1161"/>
       <source>Folds</source>
       <translation type="unfinished">Folds</translation>
-    </message>
-    <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1193"/>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1196"/>
-      <source>Mesh repair</source>
-      <translation type="unfinished">Mesh repair</translation>
     </message>
   </context>
   <context>
     <name>MeshGui::DlgEvaluateSettings</name>
     <message>
       <location filename="../../DlgEvaluateSettings.ui" line="14"/>
-      <source>Evaluation settings</source>
-      <translation type="unfinished">Evaluation settings</translation>
+      <source>Evaluation Settings</source>
+      <translation type="unfinished">Evaluation Settings</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateSettings.ui" line="20"/>
@@ -1276,132 +1170,127 @@ Please run the command to repair folds first</translation>
       <translation>Правилен многостен</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="53"/>
-      <source>&amp;Create</source>
-      <translation>&amp;Създаване</translation>
+      <location filename="../../DlgRegularSolid.ui" line="29"/>
+      <source>Solid</source>
+      <translation>Твърдо тяло</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="56"/>
-      <source>Alt+C</source>
-      <translation>Клавишите ALT + C </translation>
-    </message>
-    <message>
-      <location filename="../../DlgRegularSolid.ui" line="69"/>
-      <source>Cl&amp;ose</source>
-      <translation>За&amp;тваряне</translation>
-    </message>
-    <message>
-      <location filename="../../DlgRegularSolid.ui" line="72"/>
-      <source>Alt+O</source>
-      <translation>Alt+O</translation>
-    </message>
-    <message>
-      <location filename="../../DlgRegularSolid.ui" line="84"/>
-      <source>Solid:</source>
-      <translation>Твърдо тяло:</translation>
-    </message>
-    <message>
-      <location filename="../../DlgRegularSolid.ui" line="97"/>
+      <location filename="../../DlgRegularSolid.ui" line="42"/>
       <source>Cube</source>
       <translation>Куб</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="106"/>
+      <location filename="../../DlgRegularSolid.ui" line="51"/>
       <source>Cylinder</source>
       <translation>Цилиндър</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="115"/>
+      <location filename="../../DlgRegularSolid.ui" line="60"/>
       <source>Cone</source>
       <translation>Конус</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="124"/>
+      <location filename="../../DlgRegularSolid.ui" line="69"/>
       <source>Sphere</source>
       <translation>Сфера</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="133"/>
+      <location filename="../../DlgRegularSolid.ui" line="78"/>
       <source>Ellipsoid</source>
       <translation>Елипсоид</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="142"/>
+      <location filename="../../DlgRegularSolid.ui" line="87"/>
       <source>Torus</source>
-      <translation>Тороид</translation>
+      <translation>Тор</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="175"/>
-      <source>Height:</source>
-      <translation>Височина:</translation>
+      <location filename="../../DlgRegularSolid.ui" line="120"/>
+      <location filename="../../DlgRegularSolid.ui" line="236"/>
+      <location filename="../../DlgRegularSolid.ui" line="387"/>
+      <source>Length</source>
+      <translation>Дължина</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="211"/>
-      <location filename="../../DlgRegularSolid.ui" line="301"/>
-      <location filename="../../DlgRegularSolid.ui" line="418"/>
-      <source>Length:</source>
-      <translation>Дължина:</translation>
+      <location filename="../../DlgRegularSolid.ui" line="143"/>
+      <source>Width</source>
+      <translation>Ширина</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="231"/>
-      <source>Width:</source>
-      <translation>Ширина:</translation>
+      <location filename="../../DlgRegularSolid.ui" line="163"/>
+      <source>Height</source>
+      <translation>Височина</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="274"/>
-      <location filename="../../DlgRegularSolid.ui" line="556"/>
-      <source>Radius:</source>
-      <translation>Радиус:</translation>
+      <location filename="../../DlgRegularSolid.ui" line="219"/>
+      <location filename="../../DlgRegularSolid.ui" line="501"/>
+      <source>Radius</source>
+      <translation>Радиус</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="328"/>
-      <location filename="../../DlgRegularSolid.ui" line="496"/>
+      <location filename="../../DlgRegularSolid.ui" line="273"/>
+      <location filename="../../DlgRegularSolid.ui" line="424"/>
+      <source>Edge length</source>
+      <translation type="unfinished">Edge length</translation>
+    </message>
+    <message>
+      <location filename="../../DlgRegularSolid.ui" line="293"/>
+      <location filename="../../DlgRegularSolid.ui" line="441"/>
+      <location filename="../../DlgRegularSolid.ui" line="538"/>
+      <location filename="../../DlgRegularSolid.ui" line="642"/>
+      <location filename="../../DlgRegularSolid.ui" line="746"/>
+      <source>Sampling</source>
+      <translation type="unfinished">Sampling</translation>
+    </message>
+    <message>
+      <location filename="../../DlgRegularSolid.ui" line="353"/>
+      <location filename="../../DlgRegularSolid.ui" line="588"/>
+      <location filename="../../DlgRegularSolid.ui" line="692"/>
+      <source>Radius 1</source>
+      <translation>Радиус 1</translation>
+    </message>
+    <message>
+      <location filename="../../DlgRegularSolid.ui" line="370"/>
+      <location filename="../../DlgRegularSolid.ui" line="605"/>
+      <location filename="../../DlgRegularSolid.ui" line="709"/>
+      <source>Radius 2</source>
+      <translation type="unfinished">Radius 2</translation>
+    </message>
+    <message>
+      <location filename="../../DlgRegularSolid.ui" line="307"/>
+      <location filename="../../DlgRegularSolid.ui" line="455"/>
       <source>Closed</source>
       <translation>Затворено</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="345"/>
-      <location filename="../../DlgRegularSolid.ui" line="489"/>
-      <location filename="../../DlgRegularSolid.ui" line="593"/>
-      <location filename="../../DlgRegularSolid.ui" line="697"/>
-      <location filename="../../DlgRegularSolid.ui" line="801"/>
-      <source>Sampling:</source>
-      <translation type="unfinished">Sampling:</translation>
+      <location filename="../../DlgRegularSolid.ui" line="809"/>
+      <source>&amp;Create</source>
+      <translation>&amp;Създаване</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="352"/>
-      <location filename="../../DlgRegularSolid.ui" line="513"/>
-      <source>Edge length:</source>
-      <translation>Дължина на ръб:</translation>
+      <location filename="../../DlgRegularSolid.ui" line="812"/>
+      <source>Alt+C</source>
+      <translation>Клавишите ALT + C </translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolid.ui" line="435"/>
-      <location filename="../../DlgRegularSolid.ui" line="670"/>
-      <location filename="../../DlgRegularSolid.ui" line="754"/>
-      <source>Radius 1:</source>
-      <translation>Радиус 1:</translation>
-    </message>
-    <message>
-      <location filename="../../DlgRegularSolid.ui" line="442"/>
-      <location filename="../../DlgRegularSolid.ui" line="653"/>
-      <location filename="../../DlgRegularSolid.ui" line="747"/>
-      <source>Radius 2:</source>
-      <translation>Радиус 2:</translation>
+      <location filename="../../DlgRegularSolid.ui" line="825"/>
+      <source>Close</source>
+      <translation>Затваряне</translation>
     </message>
   </context>
   <context>
     <name>MeshGui::DlgRegularSolidImp</name>
     <message>
-      <location filename="../../DlgRegularSolidImp.cpp" line="127"/>
+      <location filename="../../DlgRegularSolidImp.cpp" line="123"/>
+      <location filename="../../DlgRegularSolidImp.cpp" line="204"/>
       <location filename="../../DlgRegularSolidImp.cpp" line="212"/>
-      <location filename="../../DlgRegularSolidImp.cpp" line="220"/>
       <source>Create %1</source>
       <translation type="unfinished">Create %1</translation>
     </message>
     <message>
-      <location filename="../../DlgRegularSolidImp.cpp" line="127"/>
-      <source>No active document</source>
-      <translation type="unfinished">No active document</translation>
+      <location filename="../../DlgRegularSolidImp.cpp" line="123"/>
+      <source>No Active Document</source>
+      <translation type="unfinished">No Active Document</translation>
     </message>
   </context>
   <context>
@@ -1418,23 +1307,23 @@ Please run the command to repair folds first</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="28"/>
-      <source>Maximal deviation between mesh and object</source>
-      <translation type="unfinished">Maximal deviation between mesh and object</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsImportExport.ui" line="50"/>
       <source>Deviation of tessellation to the actual surface</source>
       <translation type="unfinished">Deviation of tessellation to the actual surface</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsImportExport.ui" line="53"/>
-      <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-family:MS Shell Dlg 2; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Tessellation&lt;/span&gt;&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;span style=" font-weight:400;"&gt;Defines the maximum deviation of the tessellated mesh to the surface. The smaller the value is the slower the render speed which results in increased detail/resolution.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-family:MS Shell Dlg 2; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Tessellation&lt;/span&gt;&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;span style=" font-weight:400;"&gt;Defines the maximum deviation of the tessellated mesh to the surface. The smaller the value is the slower the render speed which results in increased detail/resolution.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <location filename="../../DlgSettingsImportExport.ui" line="31"/>
+      <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Tessellation&lt;/span&gt;&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;span style=" font-weight:400;"&gt;Defines the maximum deviation of the tessellated mesh to the surface. The smaller the value is the slower the render speed which results in increased detail/resolution.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation type="unfinished">&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Tessellation&lt;/span&gt;&lt;/p&gt;&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;span style=" font-weight:400;"&gt;Defines the maximum deviation of the tessellated mesh to the surface. The smaller the value is the slower the render speed which results in increased detail/resolution.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsImportExport.ui" line="56"/>
+      <location filename="../../DlgSettingsImportExport.ui" line="34"/>
       <source>Maximum mesh deviation</source>
       <translation type="unfinished">Maximum mesh deviation</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsImportExport.ui" line="41"/>
+      <source>Maximal deviation between mesh and object</source>
+      <translation type="unfinished">Maximal deviation between mesh and object</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsImportExport.ui" line="63"/>
@@ -1447,17 +1336,27 @@ Please run the command to repair folds first</translation>
       <translation>Експортиране на AMF файлове с компресия</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsImportExport.ui" line="95"/>
-      <source>Width:</source>
-      <translation>Ширина:</translation>
+      <location filename="../../DlgSettingsImportExport.ui" line="82"/>
+      <source>Always export mesh as model type in 3MF format even if not a solid</source>
+      <translation type="unfinished">Always export mesh as model type in 3MF format even if not a solid</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsImportExport.ui" line="119"/>
-      <source>Height:</source>
-      <translation>Височина:</translation>
+      <location filename="../../DlgSettingsImportExport.ui" line="85"/>
+      <source>Export 3MF files as model type</source>
+      <translation type="unfinished">Export 3MF files as model type</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsImportExportImp.cpp" line="37"/>
+      <location filename="../../DlgSettingsImportExport.ui" line="114"/>
+      <source>Width</source>
+      <translation>Ширина</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsImportExport.ui" line="138"/>
+      <source>Height</source>
+      <translation>Височина</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsImportExportImp.cpp" line="41"/>
       <source>This parameter indicates whether ZIP compression
 is used when writing a file in AMF format</source>
       <translation type="unfinished">This parameter indicates whether ZIP compression
@@ -1467,121 +1366,120 @@ is used when writing a file in AMF format</translation>
   <context>
     <name>MeshGui::DlgSettingsMeshView</name>
     <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="14"/>
-      <source>Mesh view</source>
-      <translation type="unfinished">Mesh view</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="26"/>
-      <source>Default appearance for new meshes</source>
-      <translation type="unfinished">Default appearance for new meshes</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="62"/>
-      <source>Default line color</source>
-      <translation type="unfinished">Default line color</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="69"/>
-      <source>Mesh transparency</source>
-      <translation>Прозрачност на мрежата</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="76"/>
-      <source>Default color for new meshes</source>
-      <translation type="unfinished">Default color for new meshes</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="96"/>
-      <location filename="../../DlgSettingsMeshView.ui" line="119"/>
-      <source>%</source>
-      <translation>%</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="112"/>
+      <location filename="../../DlgSettingsMeshView.ui" line="73"/>
       <source>Default mesh color</source>
       <translation>Цвят по подразбиране на мрежата</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="148"/>
-      <source>A bounding box will be displayed</source>
-      <translation type="unfinished">A bounding box will be displayed</translation>
+      <location filename="../../DlgSettingsMeshView.ui" line="80"/>
+      <source>Default color for new meshes</source>
+      <translation type="unfinished">Default color for new meshes</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="151"/>
-      <source>Show bounding-box for highlighted or selected meshes</source>
-      <translation type="unfinished">Show bounding-box for highlighted or selected meshes</translation>
+      <location filename="../../DlgSettingsMeshView.ui" line="116"/>
+      <source>Mesh transparency</source>
+      <translation>Прозрачност на мрежата</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="187"/>
+      <location filename="../../DlgSettingsMeshView.ui" line="142"/>
+      <source>Default line color</source>
+      <translation type="unfinished">Default line color</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="149"/>
       <source>Default line color for new meshes</source>
       <translation type="unfinished">Default line color for new meshes</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="207"/>
-      <source>The bottom side of surface will be rendered the same way than top side.
+      <location filename="../../DlgSettingsMeshView.ui" line="185"/>
+      <source>Line transparency</source>
+      <translation>Прозрачност на линията</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="211"/>
+      <source>Backface color</source>
+      <translation type="unfinished">Backface color</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="257"/>
+      <source>Two-side rendering</source>
+      <translation>Двустранно рендиране</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="273"/>
+      <source>A bounding box will be displayed</source>
+      <translation type="unfinished">A bounding box will be displayed</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="276"/>
+      <source>Show bounding-box for highlighted or selected meshes</source>
+      <translation type="unfinished">Show bounding-box for highlighted or selected meshes</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="313"/>
+      <source>Smoothing</source>
+      <translation>Изглаждане</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="343"/>
+      <source>Define normal per vertex</source>
+      <translation type="unfinished">Define normal per vertex</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="356"/>
+      <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;This is the smallest angle between two faces where normals get calculated to do flat shading.&lt;/p&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;If the angle between the normals of two neighbouring faces is less than the crease angle, the faces will be smoothshaded around their common edge.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation type="unfinished">&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;This is the smallest angle between two faces where normals get calculated to do flat shading.&lt;/p&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;If the angle between the normals of two neighbouring faces is less than the crease angle, the faces will be smoothshaded around their common edge.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="404"/>
+      <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Hint&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Defining the normals per vertex is also called &lt;span style=" font-style:italic;"&gt;Phong shading&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt; font-style:italic;"&gt;&lt;span style=" font-style:normal;"&gt;while defining the normals per face is called &lt;/span&gt;Flat shading&lt;span style=" font-style:normal;"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation type="unfinished">&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Hint&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Defining the normals per vertex is also called &lt;span style=" font-style:italic;"&gt;Phong shading&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt; font-style:italic;"&gt;&lt;span style=" font-style:normal;"&gt;while defining the normals per face is called &lt;/span&gt;Flat shading&lt;span style=" font-style:normal;"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="359"/>
+      <source>Crease angle</source>
+      <translation type="unfinished">Crease angle</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="14"/>
+      <source>Mesh View</source>
+      <translation type="unfinished">Mesh View</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="35"/>
+      <source>Default Appearance for New Meshes</source>
+      <translation type="unfinished">Default Appearance for New Meshes</translation>
+    </message>
+    <message>
+      <location filename="../../DlgSettingsMeshView.ui" line="251"/>
+      <source>The bottom side of the surface will be rendered the same way as the top side.
 If not checked, it depends on the option "Enable backlight color"
 (preferences section Display -&gt; 3D View). Either the backlight color
 will be used or black.</source>
-      <translation type="unfinished">The bottom side of surface will be rendered the same way than top side.
+      <translation type="unfinished">The bottom side of the surface will be rendered the same way as the top side.
 If not checked, it depends on the option "Enable backlight color"
 (preferences section Display -&gt; 3D View). Either the backlight color
 will be used or black.</translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="213"/>
-      <source>Two-side rendering</source>
-      <translation>Двустранно рендиране</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="229"/>
-      <source>Line transparency</source>
-      <translation>Прозрачност на линията</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="236"/>
-      <source>Backface color</source>
-      <translation type="unfinished">Backface color</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="280"/>
-      <source>Smoothing</source>
-      <translation>Изглаждане</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="292"/>
-      <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-family:MS Shell Dlg 2; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;This is the smallest angle between two faces where normals get calculated to do flat shading.&lt;/p&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;If the angle between the normals of two neighbouring faces is less than the crease angle, the faces will be smoothshaded around their common edge.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-family:MS Shell Dlg 2; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;This is the smallest angle between two faces where normals get calculated to do flat shading.&lt;/p&gt;&lt;p style=" margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;If the angle between the normals of two neighbouring faces is less than the crease angle, the faces will be smoothshaded around their common edge.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="295"/>
-      <source>Crease angle</source>
-      <translation type="unfinished">Crease angle</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="302"/>
+      <location filename="../../DlgSettingsMeshView.ui" line="334"/>
       <source>If this option is set Phong shading is used, otherwise flat shading.
 Shading defines the appearance of surfaces.
 
 With flat shading the surface normals are not defined per vertex that leads
-to a unreal appearance for curved surfaces while using Phong shading leads
+to an unreal appearance for curved surfaces while using Phong shading leads
 to a smoother appearance.
 </source>
       <translation type="unfinished">If this option is set Phong shading is used, otherwise flat shading.
 Shading defines the appearance of surfaces.
 
 With flat shading the surface normals are not defined per vertex that leads
-to a unreal appearance for curved surfaces while using Phong shading leads
+to an unreal appearance for curved surfaces while using Phong shading leads
 to a smoother appearance.
 </translation>
     </message>
     <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="311"/>
-      <source>Define normal per vertex</source>
-      <translation type="unfinished">Define normal per vertex</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="340"/>
+      <location filename="../../DlgSettingsMeshView.ui" line="369"/>
       <source>Crease angle is a threshold angle between two faces.
 
  If face angle ≥ crease angle, facet shading is used
@@ -1590,16 +1488,6 @@ to a smoother appearance.
 
  If face angle ≥ crease angle, facet shading is used
  If face angle &lt; crease angle, smooth shading is used</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="346"/>
-      <source> °</source>
-      <translation> °</translation>
-    </message>
-    <message>
-      <location filename="../../DlgSettingsMeshView.ui" line="362"/>
-      <source>&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-family:MS Shell Dlg 2; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Hint&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Defining the normals per vertex is also called &lt;span style=" font-style:italic;"&gt;Phong shading&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt; font-style:italic;"&gt;&lt;span style=" font-style:normal;"&gt;while defining the normals per face is called &lt;/span&gt;Flat shading&lt;span style=" font-style:normal;"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;/head&gt;&lt;body style=" white-space: pre-wrap; font-family:MS Shell Dlg 2; font-size:7.8pt; font-weight:400; font-style:normal; text-decoration:none;"&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;&lt;span style=" font-weight:600;"&gt;Hint&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt;"&gt;Defining the normals per vertex is also called &lt;span style=" font-style:italic;"&gt;Phong shading&lt;/span&gt;&lt;/p&gt;&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-size:8pt; font-style:italic;"&gt;&lt;span style=" font-style:normal;"&gt;while defining the normals per face is called &lt;/span&gt;Flat shading&lt;span style=" font-style:normal;"&gt;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
   </context>
   <context>
@@ -1631,18 +1519,18 @@ to a smoother appearance.
     </message>
     <message>
       <location filename="../../DlgSmoothing.ui" line="55"/>
-      <source>Iterations:</source>
-      <translation>Итерации:</translation>
+      <source>Iterations</source>
+      <translation>Итерации</translation>
     </message>
     <message>
       <location filename="../../DlgSmoothing.ui" line="72"/>
-      <source>Lambda:</source>
-      <translation>Ламбда:</translation>
+      <source>Lambda</source>
+      <translation type="unfinished">Lambda</translation>
     </message>
     <message>
       <location filename="../../DlgSmoothing.ui" line="95"/>
-      <source>Mu:</source>
-      <translation type="unfinished">Mu:</translation>
+      <source>Mu</source>
+      <translation type="unfinished">Mu</translation>
     </message>
     <message>
       <location filename="../../DlgSmoothing.ui" line="118"/>
@@ -1653,48 +1541,57 @@ to a smoother appearance.
   <context>
     <name>MeshGui::GmshWidget</name>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="107"/>
+      <location filename="../../RemeshGmsh.cpp" line="100"/>
       <source>Automatic</source>
-      <translation>Автоматично</translation>
+      <translation>Автоматичен</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="108"/>
+      <location filename="../../RemeshGmsh.cpp" line="101"/>
       <source>Adaptive</source>
       <translation>Адаптивен</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="110"/>
+      <location filename="../../RemeshGmsh.cpp" line="103"/>
       <source>Frontal</source>
       <translation type="unfinished">Frontal</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="112"/>
-      <source>Frontal Quad</source>
-      <translation type="unfinished">Frontal Quad</translation>
-    </message>
-    <message>
-      <location filename="../../RemeshGmsh.cpp" line="113"/>
+      <location filename="../../RemeshGmsh.cpp" line="106"/>
       <source>Parallelograms</source>
       <translation type="unfinished">Parallelograms</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="184"/>
-      <location filename="../../RemeshGmsh.cpp" line="240"/>
+      <location filename="../../RemeshGmsh.cpp" line="105"/>
+      <source>Frontal quad</source>
+      <translation type="unfinished">Frontal quad</translation>
+    </message>
+    <message>
+      <location filename="../../RemeshGmsh.cpp" line="107"/>
+      <source>Quasi-structured quad</source>
+      <translation type="unfinished">Quasi-structured quad</translation>
+    </message>
+    <message>
+      <location filename="../../RemeshGmsh.cpp" line="201"/>
+      <source>Time</source>
+      <translation>Време</translation>
+    </message>
+    <message>
+      <location filename="../../RemeshGmsh.cpp" line="259"/>
       <source>Time:</source>
       <translation>Време:</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="229"/>
-      <source>Running gmsh...</source>
-      <translation type="unfinished">Running gmsh...</translation>
+      <location filename="../../RemeshGmsh.cpp" line="247"/>
+      <source>Running Gmsh…</source>
+      <translation type="unfinished">Running Gmsh…</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="251"/>
+      <location filename="../../RemeshGmsh.cpp" line="270"/>
       <source>Failed to start</source>
       <translation type="unfinished">Failed to start</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.cpp" line="258"/>
+      <location filename="../../RemeshGmsh.cpp" line="277"/>
       <source>Error</source>
       <translation>Грешка</translation>
     </message>
@@ -1702,22 +1599,27 @@ to a smoother appearance.
   <context>
     <name>MeshGui::MeshFaceAddition</name>
     <message>
-      <location filename="../../MeshEditor.cpp" line="379"/>
-      <source>Add triangle</source>
+      <location filename="../../MeshEditor.cpp" line="255"/>
+      <source>Cannot add triangle to avoid non-manifolds.</source>
+      <translation type="unfinished">Cannot add triangle to avoid non-manifolds.</translation>
+    </message>
+    <message>
+      <location filename="../../MeshEditor.cpp" line="407"/>
+      <source>Add Triangle</source>
       <translation>Добавяне на триъгълник</translation>
     </message>
     <message>
-      <location filename="../../MeshEditor.cpp" line="380"/>
-      <source>Flip normal</source>
-      <translation type="unfinished">Flip normal</translation>
+      <location filename="../../MeshEditor.cpp" line="408"/>
+      <source>Flip Normal</source>
+      <translation type="unfinished">Flip Normal</translation>
     </message>
     <message>
-      <location filename="../../MeshEditor.cpp" line="381"/>
+      <location filename="../../MeshEditor.cpp" line="409"/>
       <source>Clear</source>
       <translation>Изчистване</translation>
     </message>
     <message>
-      <location filename="../../MeshEditor.cpp" line="396"/>
+      <location filename="../../MeshEditor.cpp" line="426"/>
       <source>Finish</source>
       <translation>Край</translation>
     </message>
@@ -1725,7 +1627,7 @@ to a smoother appearance.
   <context>
     <name>MeshGui::MeshFillHole</name>
     <message>
-      <location filename="../../MeshEditor.cpp" line="729"/>
+      <location filename="../../MeshEditor.cpp" line="778"/>
       <source>Finish</source>
       <translation>Край</translation>
     </message>
@@ -1733,47 +1635,47 @@ to a smoother appearance.
   <context>
     <name>MeshGui::ParametersDialog</name>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="159"/>
-      <source>Surface fit</source>
-      <translation type="unfinished">Surface fit</translation>
+      <location filename="../../SegmentationBestFit.cpp" line="176"/>
+      <source>Surface Fit</source>
+      <translation type="unfinished">Surface Fit</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="166"/>
+      <location filename="../../SegmentationBestFit.cpp" line="183"/>
       <source>Parameters</source>
       <translation>Параметри</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="171"/>
+      <location filename="../../SegmentationBestFit.cpp" line="188"/>
       <source>Selection</source>
       <translation>Избор</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="179"/>
+      <location filename="../../SegmentationBestFit.cpp" line="196"/>
       <source>Region</source>
       <translation>Регион</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="185"/>
+      <location filename="../../SegmentationBestFit.cpp" line="202"/>
       <source>Triangle</source>
       <translation>Триъгълник</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="191"/>
+      <location filename="../../SegmentationBestFit.cpp" line="208"/>
       <source>Clear</source>
       <translation>Изчистване</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="197"/>
+      <location filename="../../SegmentationBestFit.cpp" line="214"/>
       <source>Compute</source>
       <translation>Изчисли</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="285"/>
+      <location filename="../../SegmentationBestFit.cpp" line="311"/>
       <source>No selection</source>
       <translation>Няма избран елемент</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="285"/>
+      <location filename="../../SegmentationBestFit.cpp" line="311"/>
       <source>Before fitting the surface select an area.</source>
       <translation type="unfinished">Before fitting the surface select an area.</translation>
     </message>
@@ -1782,8 +1684,8 @@ to a smoother appearance.
     <name>MeshGui::RemeshGmsh</name>
     <message>
       <location filename="../../RemeshGmsh.ui" line="14"/>
-      <source>Remesh by gmsh</source>
-      <translation type="unfinished">Remesh by gmsh</translation>
+      <source>Remesh by Gmsh</source>
+      <translation type="unfinished">Remesh by Gmsh</translation>
     </message>
     <message>
       <location filename="../../RemeshGmsh.ui" line="26"/>
@@ -1792,23 +1694,23 @@ to a smoother appearance.
     </message>
     <message>
       <location filename="../../RemeshGmsh.ui" line="32"/>
-      <source>Meshing:</source>
-      <translation type="unfinished">Meshing:</translation>
+      <source>Meshing</source>
+      <translation type="unfinished">Meshing</translation>
     </message>
     <message>
       <location filename="../../RemeshGmsh.ui" line="42"/>
-      <source>Max element size (0.0 = Auto):</source>
-      <translation type="unfinished">Max element size (0.0 = Auto):</translation>
+      <source>Max element size (0.0 = Auto)</source>
+      <translation type="unfinished">Max element size (0.0 = Auto)</translation>
     </message>
     <message>
       <location filename="../../RemeshGmsh.ui" line="68"/>
-      <source>Min element size (0.0 = Auto):</source>
-      <translation type="unfinished">Min element size (0.0 = Auto):</translation>
+      <source>Min element size (0.0 = Auto)</source>
+      <translation type="unfinished">Min element size (0.0 = Auto)</translation>
     </message>
     <message>
       <location filename="../../RemeshGmsh.ui" line="94"/>
-      <source>Angle:</source>
-      <translation>Ъгъл:</translation>
+      <source>Angle</source>
+      <translation>Ъгъл</translation>
     </message>
     <message>
       <location filename="../../RemeshGmsh.ui" line="126"/>
@@ -1818,20 +1720,25 @@ to a smoother appearance.
     <message>
       <location filename="../../RemeshGmsh.ui" line="134"/>
       <source>Path</source>
-      <translation type="unfinished">Path</translation>
+      <translation>Път</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.ui" line="154"/>
+      <location filename="../../RemeshGmsh.ui" line="141"/>
+      <source>Leave empty to use default gmsh executable</source>
+      <translation type="unfinished">Leave empty to use default gmsh executable</translation>
+    </message>
+    <message>
+      <location filename="../../RemeshGmsh.ui" line="157"/>
       <source>Kill</source>
       <translation type="unfinished">Kill</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.ui" line="181"/>
-      <source>Time:</source>
-      <translation>Време:</translation>
+      <location filename="../../RemeshGmsh.ui" line="184"/>
+      <source>Time</source>
+      <translation>Време</translation>
     </message>
     <message>
-      <location filename="../../RemeshGmsh.ui" line="188"/>
+      <location filename="../../RemeshGmsh.ui" line="191"/>
       <source>Clear</source>
       <translation>Изчистване</translation>
     </message>
@@ -1840,8 +1747,8 @@ to a smoother appearance.
     <name>MeshGui::RemoveComponents</name>
     <message>
       <location filename="../../RemoveComponents.ui" line="14"/>
-      <source>Remove components</source>
-      <translation>Премахване на компоненти</translation>
+      <source>Remove Components</source>
+      <translation type="unfinished">Remove Components</translation>
     </message>
     <message>
       <location filename="../../RemoveComponents.ui" line="20"/>
@@ -1850,37 +1757,47 @@ to a smoother appearance.
     </message>
     <message>
       <location filename="../../RemoveComponents.ui" line="32"/>
-      <source>Select whole component</source>
-      <translation type="unfinished">Select whole component</translation>
-    </message>
-    <message>
-      <location filename="../../RemoveComponents.ui" line="39"/>
-      <location filename="../../RemoveComponents.ui" line="125"/>
-      <source>Pick triangle</source>
-      <translation type="unfinished">Pick triangle</translation>
-    </message>
-    <message>
-      <location filename="../../RemoveComponents.ui" line="49"/>
-      <source>&lt; faces than</source>
-      <translation type="unfinished">&lt; faces than</translation>
-    </message>
-    <message>
-      <location filename="../../RemoveComponents.ui" line="56"/>
-      <location filename="../../RemoveComponents.ui" line="155"/>
+      <location filename="../../RemoveComponents.ui" line="118"/>
       <source>Region</source>
       <translation>Регион</translation>
     </message>
     <message>
-      <location filename="../../RemoveComponents.ui" line="63"/>
-      <location filename="../../RemoveComponents.ui" line="182"/>
+      <location filename="../../RemoveComponents.ui" line="52"/>
+      <location filename="../../RemoveComponents.ui" line="138"/>
+      <source>All</source>
+      <translation>Всички</translation>
+    </message>
+    <message>
+      <location filename="../../RemoveComponents.ui" line="72"/>
+      <location filename="../../RemoveComponents.ui" line="158"/>
       <source>Components</source>
       <translation>Компоненти</translation>
     </message>
     <message>
-      <location filename="../../RemoveComponents.ui" line="83"/>
+      <location filename="../../RemoveComponents.ui" line="79"/>
+      <source>&lt; faces than</source>
+      <translation type="unfinished">&lt; faces than</translation>
+    </message>
+    <message>
+      <location filename="../../RemoveComponents.ui" line="89"/>
       <location filename="../../RemoveComponents.ui" line="175"/>
-      <source>All</source>
-      <translation type="unfinished">All</translation>
+      <source>Pick Triangle</source>
+      <translation type="unfinished">Pick Triangle</translation>
+    </message>
+    <message>
+      <location filename="../../RemoveComponents.ui" line="192"/>
+      <source>Region Options</source>
+      <translation type="unfinished">Region Options</translation>
+    </message>
+    <message>
+      <location filename="../../RemoveComponents.ui" line="208"/>
+      <source>Respect only triangles with screen-facing normals</source>
+      <translation type="unfinished">Respect only triangles with screen-facing normals</translation>
+    </message>
+    <message>
+      <location filename="../../RemoveComponents.ui" line="96"/>
+      <source>Select whole component</source>
+      <translation type="unfinished">Select whole component</translation>
     </message>
     <message>
       <location filename="../../RemoveComponents.ui" line="106"/>
@@ -1888,37 +1805,27 @@ to a smoother appearance.
       <translation>Отмяна на избора</translation>
     </message>
     <message>
-      <location filename="../../RemoveComponents.ui" line="118"/>
-      <source>Deselect whole component</source>
-      <translation type="unfinished">Deselect whole component</translation>
-    </message>
-    <message>
-      <location filename="../../RemoveComponents.ui" line="135"/>
+      <location filename="../../RemoveComponents.ui" line="165"/>
       <source>&gt; faces than</source>
       <translation type="unfinished">&gt; faces than</translation>
     </message>
     <message>
-      <location filename="../../RemoveComponents.ui" line="192"/>
-      <source>Region options</source>
-      <translation>Опции за региона</translation>
+      <location filename="../../RemoveComponents.ui" line="182"/>
+      <source>Deselect whole component</source>
+      <translation type="unfinished">Deselect whole component</translation>
     </message>
     <message>
       <location filename="../../RemoveComponents.ui" line="198"/>
       <source>Respect only visible triangles</source>
       <translation type="unfinished">Respect only visible triangles</translation>
     </message>
-    <message>
-      <location filename="../../RemoveComponents.ui" line="208"/>
-      <source>Respect only triangles with normals facing screen</source>
-      <translation type="unfinished">Respect only triangles with normals facing screen</translation>
-    </message>
   </context>
   <context>
     <name>MeshGui::Segmentation</name>
     <message>
       <location filename="../../Segmentation.ui" line="14"/>
-      <source>Mesh segmentation</source>
-      <translation>Сегментиране на омрежването</translation>
+      <source>Mesh Segmentation</source>
+      <translation type="unfinished">Mesh Segmentation</translation>
     </message>
     <message>
       <location filename="../../Segmentation.ui" line="20"/>
@@ -1959,13 +1866,23 @@ to a smoother appearance.
     </message>
     <message>
       <location filename="../../Segmentation.ui" line="109"/>
-      <source>Tolerance (Flat)</source>
-      <translation>Толеранс (по повърхнина)</translation>
+      <source>Tolerance (flat)</source>
+      <translation type="unfinished">Tolerance (flat)</translation>
     </message>
     <message>
       <location filename="../../Segmentation.ui" line="126"/>
-      <source>Tolerance (Curved)</source>
-      <translation>Толеранс (кривина)</translation>
+      <source>Tolerance (curved)</source>
+      <translation type="unfinished">Tolerance (curved)</translation>
+    </message>
+    <message>
+      <location filename="../../Segmentation.ui" line="235"/>
+      <source>Maximum curvature</source>
+      <translation type="unfinished">Maximum curvature</translation>
+    </message>
+    <message>
+      <location filename="../../Segmentation.ui" line="269"/>
+      <source>Minimum curvature</source>
+      <translation type="unfinished">Minimum curvature</translation>
     </message>
     <message>
       <location filename="../../Segmentation.ui" line="163"/>
@@ -1977,84 +1894,74 @@ to a smoother appearance.
       <source>Freeform</source>
       <translation type="unfinished">Freeform</translation>
     </message>
-    <message>
-      <location filename="../../Segmentation.ui" line="235"/>
-      <source>Max. Curvature</source>
-      <translation>Макс. кривина</translation>
-    </message>
-    <message>
-      <location filename="../../Segmentation.ui" line="269"/>
-      <source>Min. Curvature</source>
-      <translation>Мин. кривина</translation>
-    </message>
   </context>
   <context>
     <name>MeshGui::SegmentationBestFit</name>
     <message>
-      <location filename="../../SegmentationBestFit.ui" line="14"/>
-      <source>Mesh segmentation</source>
-      <translation>Сегментиране на омрежването</translation>
+      <location filename="../../SegmentationBestFit.ui" line="20"/>
+      <source>Plane</source>
+      <translation>Равнина</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.ui" line="20"/>
-      <source>Sphere</source>
-      <translation>Сфера</translation>
+      <location filename="../../SegmentationBestFit.ui" line="14"/>
+      <source>Mesh Segmentation</source>
+      <translation type="unfinished">Mesh Segmentation</translation>
     </message>
     <message>
       <location filename="../../SegmentationBestFit.ui" line="29"/>
       <location filename="../../SegmentationBestFit.ui" line="82"/>
       <location filename="../../SegmentationBestFit.ui" line="135"/>
+      <source>Parameters</source>
+      <translation>Параметри</translation>
+    </message>
+    <message>
+      <location filename="../../SegmentationBestFit.ui" line="36"/>
+      <location filename="../../SegmentationBestFit.ui" line="89"/>
+      <location filename="../../SegmentationBestFit.ui" line="142"/>
       <source>Tolerance</source>
       <translation>Допуск</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.ui" line="46"/>
-      <location filename="../../SegmentationBestFit.ui" line="99"/>
-      <location filename="../../SegmentationBestFit.ui" line="152"/>
+      <location filename="../../SegmentationBestFit.ui" line="53"/>
+      <location filename="../../SegmentationBestFit.ui" line="106"/>
+      <location filename="../../SegmentationBestFit.ui" line="159"/>
       <source>Minimum number of faces</source>
       <translation type="unfinished">Minimum number of faces</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.ui" line="63"/>
-      <location filename="../../SegmentationBestFit.ui" line="116"/>
-      <location filename="../../SegmentationBestFit.ui" line="169"/>
-      <source>Parameters...</source>
-      <translation>Параметри...</translation>
-    </message>
-    <message>
       <location filename="../../SegmentationBestFit.ui" line="73"/>
-      <source>Plane</source>
-      <translation>Равнина</translation>
-    </message>
-    <message>
-      <location filename="../../SegmentationBestFit.ui" line="126"/>
       <source>Cylinder</source>
       <translation>Цилиндър</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="337"/>
-      <location filename="../../SegmentationBestFit.cpp" line="363"/>
+      <location filename="../../SegmentationBestFit.ui" line="126"/>
+      <source>Sphere</source>
+      <translation>Сфера</translation>
+    </message>
+    <message>
+      <location filename="../../SegmentationBestFit.cpp" line="379"/>
+      <location filename="../../SegmentationBestFit.cpp" line="404"/>
       <source>Base</source>
       <translation>Основа</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="338"/>
+      <location filename="../../SegmentationBestFit.cpp" line="380"/>
       <source>Normal</source>
       <translation type="unfinished">Normal</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="364"/>
+      <location filename="../../SegmentationBestFit.cpp" line="405"/>
       <source>Axis</source>
       <translation>Ос</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="365"/>
-      <location filename="../../SegmentationBestFit.cpp" line="392"/>
+      <location filename="../../SegmentationBestFit.cpp" line="406"/>
+      <location filename="../../SegmentationBestFit.cpp" line="433"/>
       <source>Radius</source>
       <translation>Радиус</translation>
     </message>
     <message>
-      <location filename="../../SegmentationBestFit.cpp" line="391"/>
+      <location filename="../../SegmentationBestFit.cpp" line="432"/>
       <source>Center</source>
       <translation>Център</translation>
     </message>
@@ -2070,7 +1977,7 @@ to a smoother appearance.
     <message>
       <location filename="../../Selection.ui" line="39"/>
       <source>Add</source>
-      <translation>Добавяне на </translation>
+      <translation>Добави</translation>
     </message>
     <message>
       <location filename="../../Selection.ui" line="46"/>
@@ -2079,21 +1986,21 @@ to a smoother appearance.
     </message>
     <message>
       <location filename="../../Selection.ui" line="53"/>
-      <source>Respect only visible triangles</source>
-      <translation type="unfinished">Respect only visible triangles</translation>
+      <source>Accept only visible triangles</source>
+      <translation type="unfinished">Accept only visible triangles</translation>
     </message>
     <message>
       <location filename="../../Selection.ui" line="63"/>
-      <source>Respect only triangles with normals facing screen</source>
-      <translation type="unfinished">Respect only triangles with normals facing screen</translation>
+      <source>Accept only triangles with screen-facing normals</source>
+      <translation type="unfinished">Accept only triangles with screen-facing normals</translation>
     </message>
     <message>
-      <location filename="../../Selection.cpp" line="72"/>
+      <location filename="../../Selection.cpp" line="87"/>
       <source>Use a brush tool to select the area</source>
       <translation type="unfinished">Use a brush tool to select the area</translation>
     </message>
     <message>
-      <location filename="../../Selection.cpp" line="75"/>
+      <location filename="../../Selection.cpp" line="90"/>
       <source>Clears completely the selected area</source>
       <translation>Напълно изчиства избраната област</translation>
     </message>
@@ -2101,22 +2008,31 @@ to a smoother appearance.
   <context>
     <name>MeshGui::TaskRemoveComponents</name>
     <message>
-      <location filename="../../RemoveComponents.cpp" line="174"/>
-      <location filename="../../RemoveComponents.cpp" line="231"/>
+      <location filename="../../RemoveComponents.cpp" line="210"/>
+      <location filename="../../RemoveComponents.cpp" line="255"/>
       <source>Delete</source>
       <translation>Изтриване</translation>
     </message>
     <message>
-      <location filename="../../RemoveComponents.cpp" line="175"/>
-      <location filename="../../RemoveComponents.cpp" line="232"/>
+      <location filename="../../RemoveComponents.cpp" line="211"/>
+      <location filename="../../RemoveComponents.cpp" line="256"/>
       <source>Invert</source>
       <translation>Инвертиране</translation>
     </message>
   </context>
   <context>
+    <name>MeshInfoWatcher</name>
+    <message>
+      <location filename="../../Workbench.cpp" line="122"/>
+      <location filename="../../Workbench.cpp" line="123"/>
+      <source>X: %1	Y: %2	Z: %3</source>
+      <translation type="unfinished">X: %1	Y: %2	Z: %3</translation>
+    </message>
+  </context>
+  <context>
     <name>Mesh_BoundingBox</name>
     <message>
-      <location filename="../../Command.cpp" line="1580"/>
+      <location filename="../../Command.cpp" line="1515"/>
       <source>Boundings of %1:</source>
       <translation>Ограничение от %1:</translation>
     </message>
@@ -2124,36 +2040,36 @@ to a smoother appearance.
   <context>
     <name>Mesh_Union</name>
     <message>
-      <location filename="../../Command.cpp" line="273"/>
-      <location filename="../../Command.cpp" line="278"/>
-      <location filename="../../Command.cpp" line="344"/>
-      <location filename="../../Command.cpp" line="349"/>
-      <location filename="../../Command.cpp" line="415"/>
-      <location filename="../../Command.cpp" line="420"/>
+      <location filename="../../Command.cpp" line="141"/>
+      <location filename="../../Command.cpp" line="148"/>
+      <location filename="../../Command.cpp" line="227"/>
+      <location filename="../../Command.cpp" line="234"/>
+      <location filename="../../Command.cpp" line="313"/>
+      <location filename="../../Command.cpp" line="320"/>
       <source>OpenSCAD</source>
       <translation>OpenSCAD</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="274"/>
-      <location filename="../../Command.cpp" line="345"/>
-      <location filename="../../Command.cpp" line="416"/>
+      <location filename="../../Command.cpp" line="142"/>
+      <location filename="../../Command.cpp" line="228"/>
+      <location filename="../../Command.cpp" line="314"/>
       <source>Unknown error occurred while running OpenSCAD.</source>
       <translation>Възникна неизвестна грешка, изпълнявайки OpenSCAD.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="279"/>
-      <location filename="../../Command.cpp" line="350"/>
-      <location filename="../../Command.cpp" line="421"/>
-      <source>OpenSCAD cannot be found on your system.
-Please visit http://www.openscad.org/index.html to install it.</source>
-      <translation>В системата ви няма открито приложение OpenSCAD.
-Изтеглете го от http://www.openscad.org/index.html и инсталирайте.</translation>
+      <location filename="../../Command.cpp" line="149"/>
+      <location filename="../../Command.cpp" line="235"/>
+      <location filename="../../Command.cpp" line="321"/>
+      <source>OpenSCAD cannot be found on the system.
+Visit https://openscad.org/ to install it.</source>
+      <translation type="unfinished">OpenSCAD cannot be found on the system.
+Visit https://openscad.org/ to install it.</translation>
     </message>
   </context>
   <context>
     <name>QDockWidget</name>
     <message>
-      <location filename="../../DlgEvaluateMeshImp.cpp" line="1239"/>
+      <location filename="../../DlgEvaluateMeshImp.cpp" line="1345"/>
       <source>Evaluate &amp; Repair Mesh</source>
       <translation type="unfinished">Evaluate &amp; Repair Mesh</translation>
     </message>
@@ -2161,242 +2077,356 @@ Please visit http://www.openscad.org/index.html to install it.</source>
   <context>
     <name>QObject</name>
     <message>
-      <location filename="../../AppMeshGui.cpp" line="160"/>
+      <location filename="../../AppMeshGui.cpp" line="156"/>
+      <source>Display</source>
+      <translation>Визуализиране</translation>
+    </message>
+    <message>
+      <location filename="../../AppMeshGui.cpp" line="159"/>
       <source>Import-Export</source>
       <translation type="unfinished">Import-Export</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="452"/>
+      <location filename="../../Command.cpp" line="357"/>
       <source>All Mesh Files</source>
       <translation>Всички файлове с полигонни мрежи</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="453"/>
-      <location filename="../../Command.cpp" line="510"/>
+      <location filename="../../Command.cpp" line="359"/>
+      <location filename="../../Command.cpp" line="425"/>
       <source>Binary STL</source>
       <translation>Двоичен STL</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="454"/>
-      <location filename="../../Command.cpp" line="511"/>
-      <location filename="../../Command.cpp" line="512"/>
+      <location filename="../../Command.cpp" line="360"/>
+      <location filename="../../Command.cpp" line="426"/>
+      <location filename="../../Command.cpp" line="427"/>
       <source>ASCII STL</source>
       <translation>ASCII STL</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="455"/>
-      <location filename="../../Command.cpp" line="513"/>
+      <location filename="../../Command.cpp" line="361"/>
+      <location filename="../../Command.cpp" line="428"/>
       <source>Binary Mesh</source>
       <translation>Двоична полигонна мрежа</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="456"/>
-      <location filename="../../Command.cpp" line="514"/>
+      <location filename="../../Command.cpp" line="362"/>
+      <location filename="../../Command.cpp" line="429"/>
       <source>Alias Mesh</source>
       <translation type="unfinished">Alias Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="457"/>
-      <location filename="../../Command.cpp" line="516"/>
+      <location filename="../../Command.cpp" line="363"/>
+      <location filename="../../Command.cpp" line="431"/>
       <source>Object File Format</source>
       <translation>Формат на файла на обекта</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="458"/>
-      <location filename="../../Command.cpp" line="517"/>
-      <source>Inventor V2.1 ascii</source>
-      <translation>Inventor V2.1 ascii</translation>
+      <location filename="../../Command.cpp" line="364"/>
+      <source>Inventor V2.1 ASCII</source>
+      <translation type="unfinished">Inventor V2.1 ASCII</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="459"/>
-      <location filename="../../Command.cpp" line="521"/>
+      <location filename="../../Command.cpp" line="365"/>
+      <location filename="../../Command.cpp" line="436"/>
       <source>Stanford Polygon</source>
       <translation>Многоъгълник Станфорд</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="461"/>
-      <location filename="../../Command.cpp" line="527"/>
-      <source>All Files</source>
-      <translation>Всички файлове</translation>
+      <location filename="../../Command.cpp" line="374"/>
+      <source>Import Mesh</source>
+      <translation type="unfinished">Import Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="465"/>
-      <source>Import mesh</source>
-      <translation>Внос на полигонна мрежа</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="515"/>
+      <location filename="../../Command.cpp" line="430"/>
       <source>Simple Model Format</source>
       <translation>Прост формат на модела</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="518"/>
+      <location filename="../../Command.cpp" line="432"/>
+      <source>Inventor V2.1 ascii</source>
+      <translation>Inventor V2.1 ascii</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="433"/>
       <source>X3D Extensible 3D</source>
       <translation>X3D разширено 3D(*. x3d)</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="519"/>
+      <location filename="../../Command.cpp" line="434"/>
       <source>Compressed X3D</source>
       <translation type="unfinished">Compressed X3D</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="520"/>
+      <location filename="../../Command.cpp" line="435"/>
       <source>WebGL/X3D</source>
       <translation type="unfinished">WebGL/X3D</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="522"/>
+      <location filename="../../Command.cpp" line="437"/>
       <source>VRML V2.0</source>
       <translation>VRML V2.0</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="523"/>
+      <location filename="../../Command.cpp" line="438"/>
       <source>Compressed VRML 2.0</source>
       <translation>Компресиран VRML 2.0</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="524"/>
-      <source>Nastran</source>
-      <translation>Nastran</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="525"/>
+      <location filename="../../Command.cpp" line="440"/>
       <source>Python module def</source>
       <translation>Модул на Python</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="526"/>
+      <location filename="../../Command.cpp" line="441"/>
       <source>Asymptote Format</source>
       <translation type="unfinished">Asymptote Format</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="534"/>
-      <source>Export mesh</source>
-      <translation>Износ на полигонна мрежа</translation>
+      <location filename="../../Command.cpp" line="366"/>
+      <location filename="../../Command.cpp" line="442"/>
+      <source>3D Manufacturing Format</source>
+      <translation type="unfinished">3D Manufacturing Format</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="575"/>
+      <location filename="../../Command.cpp" line="453"/>
+      <source>Export Mesh</source>
+      <translation type="unfinished">Export Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="495"/>
       <source>Meshing Tolerance</source>
       <translation>Толеранс на полигонното омрежване</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="576"/>
+      <location filename="../../Command.cpp" line="496"/>
       <source>Enter tolerance for meshing geometry:</source>
       <translation type="unfinished">Enter tolerance for meshing geometry:</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1377"/>
+      <location filename="../../Command.cpp" line="1324"/>
       <source>The mesh '%1' is not a solid.</source>
       <translation type="unfinished">The mesh '%1' is not a solid.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1380"/>
+      <location filename="../../Command.cpp" line="1328"/>
       <source>The mesh '%1' is a solid.</source>
       <translation type="unfinished">The mesh '%1' is a solid.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1382"/>
+      <location filename="../../Command.cpp" line="1331"/>
       <source>Solid Mesh</source>
       <translation type="unfinished">Solid Mesh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1585"/>
+      <location filename="../../Command.cpp" line="1524"/>
       <source>Boundings</source>
       <translation>Ограничавания</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1647"/>
-      <source>Fill holes</source>
-      <translation>Запълване на дупки</translation>
+      <location filename="../../Command.cpp" line="1591"/>
+      <source>Fill Holes</source>
+      <translation type="unfinished">Fill Holes</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1648"/>
-      <source>Fill holes with maximum number of edges:</source>
-      <translation>Запълнете дупките с максимален брой ръбове:</translation>
+      <location filename="../../Command.cpp" line="1592"/>
+      <source>Fill holes with maximum number of edges</source>
+      <translation type="unfinished">Fill holes with maximum number of edges</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1891"/>
+      <location filename="../../Command.cpp" line="1865"/>
       <source>Scaling</source>
       <translation>Мащабиране</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1892"/>
+      <location filename="../../Command.cpp" line="1866"/>
       <source>Enter scaling factor:</source>
       <translation>Въведете коефициент на мащабиране:</translation>
     </message>
     <message>
-      <location filename="../../PropertyEditorMesh.cpp" line="77"/>
+      <location filename="../../PropertyEditorMesh.cpp" line="81"/>
       <source>[Points: %1, Edges: %2, Faces: %3]</source>
       <translation>[Точки: %1, ръбове: %2, лица: %3]</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="740"/>
-      <source>Display components</source>
-      <translation>Показване на компонентите</translation>
+      <location filename="../../ViewProvider.cpp" line="796"/>
+      <source>Display Components</source>
+      <translation type="unfinished">Display Components</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="746"/>
-      <source>Display segments</source>
-      <translation type="unfinished">Display segments</translation>
+      <location filename="../../ViewProvider.cpp" line="804"/>
+      <source>Display Segments</source>
+      <translation type="unfinished">Display Segments</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1577"/>
-      <location filename="../../ViewProviderCurvature.cpp" line="491"/>
-      <source>Leave info mode</source>
-      <translation>Напускане на режим инфо</translation>
+      <location filename="../../ViewProvider.cpp" line="812"/>
+      <source>Display Colors</source>
+      <translation type="unfinished">Display Colors</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1636"/>
+      <location filename="../../ViewProviderCurvature.cpp" line="475"/>
+      <location filename="../../ViewProvider.cpp" line="1701"/>
+      <source>Leave Info Mode</source>
+      <translation>Изход от информационен режим</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProvider.cpp" line="1745"/>
+      <source>Mesh: %1</source>
+      <translation type="unfinished">Mesh: %1</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProvider.cpp" line="1748"/>
       <source>Index: %1</source>
       <translation>Показател: %1</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1659"/>
-      <source>Leave hole-filling mode</source>
-      <translation>Напускане на режима за запълване на дупки</translation>
+      <location filename="../../ViewProvider.cpp" line="1751"/>
+      <source>Points: &lt;%1, %2, %3&gt;</source>
+      <translation type="unfinished">Points: &lt;%1, %2, %3&gt;</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1705"/>
-      <source>Leave removal mode</source>
-      <translation>Напускане на режима за премахване</translation>
+      <location filename="../../ViewProvider.cpp" line="1758"/>
+      <source>Neighbours: &lt;%1, %2, %3&gt;</source>
+      <translation type="unfinished">Neighbours: &lt;%1, %2, %3&gt;</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1706"/>
-      <source>Delete selected faces</source>
-      <translation>Изтриване на избраните повърхнини</translation>
+      <location filename="../../ViewProvider.cpp" line="1764"/>
+      <source>Triangle:</source>
+      <translation type="unfinished">Triangle:</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="1707"/>
-      <source>Clear selected faces</source>
-      <translation>Изчистване на избраните повърхнини</translation>
+      <location filename="../../ViewProvider.cpp" line="1798"/>
+      <source>Leave Hole-Filling Mode</source>
+      <translation type="unfinished">Leave Hole-Filling Mode</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderCurvature.cpp" line="488"/>
+      <location filename="../../ViewProvider.cpp" line="1844"/>
+      <source>Leave Removal Mode</source>
+      <translation type="unfinished">Leave Removal Mode</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProvider.cpp" line="1845"/>
+      <source>Delete Selected Faces</source>
+      <translation type="unfinished">Delete Selected Faces</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProvider.cpp" line="1846"/>
+      <source>Clear Selected Faces</source>
+      <translation type="unfinished">Clear Selected Faces</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderCurvature.cpp" line="472"/>
       <source>Annotation</source>
       <translation>Анотация</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="69"/>
+      <source>Number of points</source>
+      <translation>Брой на точките</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="72"/>
+      <source>Number of facets</source>
+      <translation type="unfinished">Number of facets</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="78"/>
+      <source>Minimum bound</source>
+      <translation type="unfinished">Minimum bound</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="81"/>
+      <source>Maximum bound</source>
+      <translation type="unfinished">Maximum bound</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="88"/>
+      <source>Mesh Info Box</source>
+      <translation type="unfinished">Mesh Info Box</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="89"/>
+      <source>Mesh Info</source>
+      <translation type="unfinished">Mesh Info</translation>
     </message>
   </context>
   <context>
     <name>Workbench</name>
     <message>
-      <location filename="../../Workbench.cpp" line="45"/>
+      <location filename="../../Workbench.cpp" line="44"/>
       <source>Analyze</source>
       <translation>Анализиране</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="46"/>
+      <location filename="../../Workbench.cpp" line="45"/>
       <source>Boolean</source>
       <translation type="unfinished">Boolean</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="47"/>
+      <location filename="../../Workbench.cpp" line="46"/>
       <source>&amp;Meshes</source>
       <translation>&amp;Омрежвания</translation>
     </message>
     <message>
+      <location filename="../../Workbench.cpp" line="47"/>
+      <source>Cutting</source>
+      <translation>Изрязване</translation>
+    </message>
+    <message>
       <location filename="../../Workbench.cpp" line="48"/>
-      <source>Mesh tools</source>
-      <translation>Средства за полигонно омрежване</translation>
+      <source>Mesh Tools</source>
+      <translation type="unfinished">Mesh Tools</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="49"/>
+      <source>Mesh Modify</source>
+      <translation type="unfinished">Mesh Modify</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="50"/>
+      <source>Mesh Boolean</source>
+      <translation type="unfinished">Mesh Boolean</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="51"/>
+      <source>Mesh Cutting</source>
+      <translation type="unfinished">Mesh Cutting</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="52"/>
+      <source>Mesh Segmentation</source>
+      <translation type="unfinished">Mesh Segmentation</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="53"/>
+      <source>Mesh Analyze</source>
+      <translation type="unfinished">Mesh Analyze</translation>
+    </message>
+  </context>
+  <context>
+    <name>FileFormat</name>
+    <message>
+      <location filename="../../../Init.py" line="19"/>
+      <source>STL Mesh</source>
+      <translation type="unfinished">STL Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../../Init.py" line="20"/>
+      <source>Binary Mesh</source>
+      <translation>Двоична полигонна мрежа</translation>
+    </message>
+    <message>
+      <location filename="../../../Init.py" line="23"/>
+      <source>Alias Mesh</source>
+      <extracomment>Translation note: "Alias" in this case is a product/format name and should not be translated</extracomment>
+      <translation type="unfinished">Alias Mesh</translation>
+    </message>
+    <message>
+      <location filename="../../../Init.py" line="27"/>
+      <source>Object File Format Mesh</source>
+      <extracomment>Translation note: "Object File Format" is the official name and should not be translated</extracomment>
+      <translation type="unfinished">Object File Format Mesh</translation>
     </message>
   </context>
 </TS>

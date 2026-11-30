@@ -64,12 +64,12 @@
     <message>
       <location filename="../../Exception.cpp" line="323"/>
       <source>No permission to read the file</source>
-      <translation>No hi ha permís per llegir el fitxer</translation>
+      <translation>No tens permís per llegir el fitxer</translation>
     </message>
     <message>
       <location filename="../../Exception.cpp" line="325"/>
       <source>No write permission for the file or the file is read-only</source>
-      <translation>No hi ha permís d'escriptura per al fitxer o el fitxer és de només lectura</translation>
+      <translation>No tens permís d'escriptura per al fitxer, o bé el fitxer és de només lectura</translation>
     </message>
     <message>
       <location filename="../../Exception.cpp" line="326"/>

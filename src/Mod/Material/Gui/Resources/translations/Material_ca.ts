@@ -1195,8 +1195,8 @@ Si no es marca, s'ordenaran pel seu nom.</translation>
       <translation>Altrament, es perdran tots els canvis.</translation>
     </message>
     <message>
-      <location filename="../../MaterialSave.cpp" line="568"/>
       <location filename="../../ListEdit.cpp" line="142"/>
+      <location filename="../../MaterialSave.cpp" line="568"/>
       <location filename="../../Array2D.cpp" line="170"/>
       <source>Confirm Delete</source>
       <translation>Confirma la supressió</translation>
@@ -1395,7 +1395,7 @@ Si no es marca, s'ordenaran pel seu nom.</translation>
     <message>
       <location filename="../../Command.cpp" line="54"/>
       <source>Edit</source>
-      <translation>Edita</translation>
+      <translation>Editar</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="55"/>
