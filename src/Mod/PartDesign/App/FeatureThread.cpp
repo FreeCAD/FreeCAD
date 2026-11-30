@@ -44,6 +44,11 @@
 namespace PartDesign
 {
 
+namespace
+{
+constexpr double supportDiameterTolerance = 0.001;
+}
+
 PROPERTY_SOURCE(PartDesign::Thread, PartDesign::DressUp)
 
 Thread::Thread()
@@ -193,6 +198,18 @@ Thread::Thread()
     );
 
     ADD_PROPERTY_TYPE(
+        ThreadTruncated,
+        (false),
+        "Thread",
+        App::Prop_None,
+        QT_TRANSLATE_NOOP(
+            "App::Property",
+            "Flat crests: at the major diameter of external threads and at the minor diameter of "
+            "internal threads"
+        )
+    );
+
+    ADD_PROPERTY_TYPE(
         ThreadDesignation,
         ("---"),
         "Thread",
@@ -259,6 +276,7 @@ Thread::Thread()
     try {
         updateThreadClasses();
         updateCustomPropertyStatus();
+        updateTruncationStatus(true);
     }
     catch (const Base::Exception& e) {
         Base::Console().warning("Thread: %s\n", e.what());
@@ -371,6 +389,7 @@ try {
 
     const std::string series = getThreadSeriesName();
     const ThreadUtils::CustomThreadValues custom = getCustomThreadValues();
+    const bool truncated = isThreadTruncated();
 
     int nearestSize = -1;
     int nearestPitch = -1;
@@ -383,7 +402,8 @@ try {
             ThreadSizePitch.getValue(),
             IsInternal.getValue(),
             series,
-            custom
+            custom,
+            truncated
         );
     }
     else if (!IsInternal.getValue()) {
@@ -403,7 +423,8 @@ try {
             ThreadType.getValue(),
             diameter,
             series,
-            custom.pitch
+            custom.pitch,
+            truncated
         );
         if (!selection) {
             return new App::DocumentObjectExecReturn(QT_TRANSLATE_NOOP(
@@ -427,7 +448,7 @@ try {
     const bool sizeMismatch = nearestSize != ThreadSize.getValue();
     const bool pitchMismatch = IsInternal.getValue() && !custom.pitch
         && nearestPitch != ThreadSizePitch.getValue();
-    const bool diameterMismatch = std::abs(diameter - definedDiameter) > Precision::Confusion();
+    const bool diameterMismatch = std::abs(diameter - definedDiameter) > supportDiameterTolerance;
     if (ModelThread.getValue() && isCylindricalSupport
         && (sizeMismatch || pitchMismatch || diameterMismatch)) {
         const auto formatMillimeters = [](double value) {
@@ -450,7 +471,8 @@ try {
                 ThreadSizePitch.getValue(),
                 IsInternal.getValue(),
                 series,
-                custom
+                custom,
+                truncated
             );
             msg += " Try " + formatMillimeters(supportDiameter) + " mm.";
         }
@@ -533,7 +555,8 @@ try {
                 true,
                 faceSlope,
                 series,
-                custom
+                custom,
+                truncated
             );
             const std::string depthType(DepthType.getValueAsString());
             const bool limitInternalToolToFace = IsInternal.getValue()
@@ -590,7 +613,8 @@ try {
                 endTrims.farEnd,
                 usefulThreadLength,
                 series,
-                custom
+                custom,
+                truncated
             );
 
             gp_Vec zDirUnit = zDir;
@@ -812,6 +836,7 @@ void Thread::onDocumentRestored()
     try {
         updateThreadClasses();
         updateCustomPropertyStatus();
+        updateTruncationStatus(false);
     }
     catch (const Base::Exception& e) {
         Base::Console().warning("Thread::onDocumentRestored: %s\n", e.what());
@@ -870,6 +895,24 @@ bool Thread::allowsCustomSize() const
     catch (const Base::Exception&) {
         return false;
     }
+}
+
+bool Thread::allowsTruncation() const
+{
+    if (!ThreadType.isValid() || std::string(ThreadType.getValueAsString()) == "None") {
+        return false;
+    }
+    try {
+        return threadUtils.threadAllowsTruncation(ThreadType.getValue());
+    }
+    catch (const Base::Exception&) {
+        return false;
+    }
+}
+
+bool Thread::isThreadTruncated() const
+{
+    return ThreadTruncated.getValue() && allowsTruncation();
 }
 
 bool Thread::hasThreadClasses() const
@@ -1075,7 +1118,8 @@ void Thread::updateThreadDesignation()
             ThreadDirection.getValue() == 1,
             threadClass,
             getThreadSeriesName(),
-            getCustomThreadValues()
+            getCustomThreadValues(),
+            isThreadTruncated()
         );
     }
 
@@ -1161,6 +1205,21 @@ void Thread::updateCustomPropertyStatus()
     CustomThreadSize.setReadOnly(!sizeAllowed);
 }
 
+void Thread::updateTruncationStatus(bool applyDefault)
+{
+    const bool allowed = allowsTruncation();
+    ThreadTruncated.setReadOnly(!allowed);
+    const std::string standard = allowed ? getThreadStandardName(ThreadType.getValue())
+                                         : std::string();
+    if (applyDefault && allowed && standard != truncationStandard) {
+        const bool truncatedDefault = threadUtils.getThreadTruncatedDefault(ThreadType.getValue());
+        if (truncatedDefault != ThreadTruncated.getValue()) {
+            ThreadTruncated.setValue(truncatedDefault);
+        }
+    }
+    truncationStandard = standard;
+}
+
 void Thread::seedCustomThreadValues()
 {
     if (!ThreadType.isValid() || !ThreadSize.isValid()) {
@@ -1214,6 +1273,7 @@ try {
                 updateThreadSeries();
                 updateThreadSizePitches();
                 updateCustomPropertyStatus();
+                updateTruncationStatus(true);
             }
         }
         else {
@@ -1256,7 +1316,8 @@ try {
     else if (prop == &CustomThreadPitch || prop == &CustomThreadSize) {
         updateThreadDesignation();
     }
-    else if (prop == &ThreadSizePitch || prop == &ThreadDirection || prop == &ThreadClass) {
+    else if (prop == &ThreadSizePitch || prop == &ThreadDirection || prop == &ThreadClass
+             || prop == &ThreadTruncated) {
         updateThreadDesignation();
     }
     else if (prop == &LateralFace || prop == &StartPlane) {
@@ -1331,12 +1392,14 @@ try {
         IsInternal.setValue(isInternal);
 
         const ThreadUtils::CustomThreadValues custom = getCustomThreadValues();
+        const bool truncated = isThreadTruncated();
         if (custom.size) {
             const double size = IsInternal.getValue()
                 ? threadUtils.getMajorDiameterForMinor(
                       ThreadType.getValue(),
                       diameter,
-                      *custom.pitch
+                      *custom.pitch,
+                      truncated
                   )
                 : diameter;
             if (std::abs(size - CustomThreadSize.getValue()) > Precision::Confusion()) {
@@ -1356,7 +1419,8 @@ try {
                 ThreadType.getValue(),
                 diameter,
                 getThreadSeriesName(),
-                custom.pitch
+                custom.pitch,
+                truncated
             );
             if (selection) {
                 nearestSize = selection->sizeIndex;

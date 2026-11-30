@@ -103,6 +103,7 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
 
     ui->customPitchField->setRange(0.001, 1000.0);
     updateCustomFields();
+    populateTruncatedCheck();
 
     ui->directionCombo->clear();
     const std::vector<std::string> cursorDirection = thread->ThreadDirection.getEnumVector();
@@ -142,6 +143,13 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
         &QCheckBox::toggled,
         this,
         &TaskThreadParameters::threadRTypeChanged
+    );
+
+    connect(
+        ui->truncatedCheck,
+        &QCheckBox::toggled,
+        this,
+        &TaskThreadParameters::threadTruncatedChanged
     );
 
     connect(
@@ -500,6 +508,18 @@ void TaskThreadParameters::threadRTypeChanged(bool checked)
     recomputeFeature();
 }
 
+void TaskThreadParameters::threadTruncatedChanged(bool checked)
+{
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread || checked == thread->ThreadTruncated.getValue()) {
+        return;
+    }
+
+    setupTransaction();
+    thread->ThreadTruncated.setValue(checked);
+    recomputeFeature();
+}
+
 void TaskThreadParameters::threadSizeChanged(int index)
 {
     if (index < 0) {
@@ -815,6 +835,17 @@ void TaskThreadParameters::populateRTypeCheck()
     ui->rTypeCheck->setVisible(visible);
 }
 
+void TaskThreadParameters::populateTruncatedCheck()
+{
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread) {
+        return;
+    }
+
+    QSignalBlocker blocker(ui->truncatedCheck);
+    ui->truncatedCheck->setChecked(thread->ThreadTruncated.getValue());
+}
+
 void TaskThreadParameters::populateStyleCombo()
 {
     auto thread = getObject<PartDesign::Thread>();
@@ -1019,6 +1050,7 @@ void TaskThreadParameters::updateFieldVisibility()
     const bool pitchVisible = thread->isPitchSelectable() && !customPitch;
     const bool classVisible = thread->hasThreadClasses();
     const bool directionVisible = thread->allowsLeftHand();
+    const bool truncatedVisible = thread->allowsTruncation();
 
     ui->customSizeField->setVisible(customSize);
 
@@ -1030,6 +1062,8 @@ void TaskThreadParameters::updateFieldVisibility()
 
     ui->labelPitch->setVisible(pitchVisible);
     ui->pitchCombo->setVisible(pitchVisible);
+
+    ui->truncatedCheck->setVisible(truncatedVisible);
 
     ui->labelClass->setVisible(classVisible);
     ui->classCombo->setVisible(classVisible);
@@ -1093,8 +1127,13 @@ void TaskThreadParameters::changedObject(const App::Document&, const App::Proper
         }
         updateComboBoxItems(ui->classCombo, translatedClassTypes, thread->ThreadClass.getValue());
 
+        populateTruncatedCheck();
         ui->designationEdit->setText(thread->ThreadDesignation.getValue());
         updateFieldVisibility();
+    }
+    else if (&property == &thread->ThreadTruncated) {
+        populateTruncatedCheck();
+        ui->designationEdit->setText(thread->ThreadDesignation.getValue());
     }
     else if (&property == &thread->ThreadDirection) {
         QSignalBlocker blocker(ui->directionCombo);

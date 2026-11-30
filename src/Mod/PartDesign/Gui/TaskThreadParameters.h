@@ -86,6 +86,7 @@ protected:
     void populateStandardCombo();
     void populateStyleCombo();
     void populateRTypeCheck();
+    void populateTruncatedCheck();
     void populateSizeCombo();
     void populateSeriesCombo();
     void updateCustomFields();
@@ -97,6 +98,7 @@ private Q_SLOTS:
     void threadTypeChanged(int index);
     void threadStyleChanged(int index);
     void threadRTypeChanged(bool checked);
+    void threadTruncatedChanged(bool checked);
     void threadSizeChanged(int index);
     void threadSeriesChanged(int index);
     void threadSizePitchChanged(int index);

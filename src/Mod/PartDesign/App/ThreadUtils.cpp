@@ -169,6 +169,38 @@ const ThreadUtils::ThreadDefinition& checkedThreadDefinition(
     return definitions[threadType];
 }
 
+bool isTruncationOffered(const ThreadUtils::ThreadDefinition& definition)
+{
+    return definition.truncatedDefault.has_value()
+        && definition.truncatedProfileStatus == ThreadUtils::ThreadDefinition::ProfileStatus::Valid
+        && definition.truncatedProfile.has_value();
+}
+
+double truncationDiameterOffset(const ThreadUtils::ThreadDefinition& definition, double pitch)
+{
+    return isTruncationOffered(definition) ? -2.0 * definition.truncatedProfile->maxX * pitch : 0.0;
+}
+
+const ThreadUtils::ThreadDefinition::Profile* selectThreadProfile(
+    const ThreadUtils::ThreadDefinition& definition,
+    bool isInternalThread,
+    bool truncated
+)
+{
+    using ProfileStatus = ThreadUtils::ThreadDefinition::ProfileStatus;
+    if (!isInternalThread && truncated && isTruncationOffered(definition)) {
+        return &*definition.truncatedProfile;
+    }
+    if (!isInternalThread && definition.externalProfileStatus == ProfileStatus::Valid
+        && definition.externalProfile) {
+        return &*definition.externalProfile;
+    }
+    if (definition.profileStatus == ProfileStatus::Valid && definition.profile) {
+        return &*definition.profile;
+    }
+    return nullptr;
+}
+
 bool rowMatchesSeries(
     const ThreadUtils::ThreadDefinition& definition,
     size_t row,
@@ -723,6 +755,7 @@ ThreadUtils::ResolvedThreadSelection ThreadUtils::resolveThreadSelection(
 std::optional<Part::TopoShape> ThreadUtils::prepareThreadProfile(
     const ResolvedThreadSelection& selection,
     bool isInternalThread,
+    bool truncated,
     double majorRadius,
     const gp_Vec& xDir,
     const gp_Vec& zDir
@@ -730,14 +763,8 @@ std::optional<Part::TopoShape> ThreadUtils::prepareThreadProfile(
 {
     const ThreadDefinition& definition = *selection.definition;
 
-    const ThreadDefinition::Profile* profile = nullptr;
-    if (!isInternalThread && definition.externalProfileStatus == ThreadDefinition::ProfileStatus::Valid
-        && definition.externalProfile) {
-        profile = &*definition.externalProfile;
-    }
-    else if (definition.profileStatus == ThreadDefinition::ProfileStatus::Valid && definition.profile) {
-        profile = &*definition.profile;
-    }
+    const ThreadDefinition::Profile* profile
+        = selectThreadProfile(definition, isInternalThread, truncated);
 
     if (!profile) {
         return std::nullopt;
@@ -934,7 +961,8 @@ double ThreadUtils::getSupportDiameter(
     const int pitch,
     const bool isInternalThread,
     const std::string& series,
-    const CustomThreadValues& custom
+    const CustomThreadValues& custom,
+    const bool truncated
 ) const
 {
     const ResolvedThreadSelection selection
@@ -942,16 +970,19 @@ double ThreadUtils::getSupportDiameter(
     if (!isInternalThread) {
         return selection.majorDiameter;
     }
-    return getMinorDiameterForSelection(selection, false);
+    const double offset = truncated ? truncationDiameterOffset(*selection.definition, selection.pitch)
+                                    : 0.0;
+    return getMinorDiameterForSelection(selection, false) + offset;
 }
 
 double ThreadUtils::getMajorDiameterForMinor(
     const int threadType,
-    const double minorDiameter,
-    const double pitch
+    const double supportDiameter,
+    const double pitch,
+    const bool truncated
 ) const
 {
-    if (!std::isfinite(minorDiameter) || !std::isfinite(pitch) || minorDiameter <= 0.0
+    if (!std::isfinite(supportDiameter) || !std::isfinite(pitch) || supportDiameter <= 0.0
         || pitch <= 0.0) {
         throw Base::ValueError(QT_TRANSLATE_NOOP(
             "Exception",
@@ -959,6 +990,8 @@ double ThreadUtils::getMajorDiameterForMinor(
         ));
     }
     const auto& definition = checkedThreadDefinition(getThreadDefinitions(), threadType);
+    const double minorDiameter
+        = supportDiameter - (truncated ? truncationDiameterOffset(definition, pitch) : 0.0);
     const size_t rowCount = std::min(definition.sizes.size(), definition.pitches.size());
     for (size_t row = 0; row < rowCount; ++row) {
         if (definition.sizes[row].empty() || definition.pitches[row].empty()
@@ -1150,6 +1183,17 @@ bool ThreadUtils::threadAllowsCustomSize(const int threadType) const
     return leader.customPitch && leader.customSize;
 }
 
+bool ThreadUtils::threadAllowsTruncation(const int threadType) const
+{
+    return isTruncationOffered(checkedThreadDefinition(getThreadDefinitions(), threadType));
+}
+
+bool ThreadUtils::getThreadTruncatedDefault(const int threadType) const
+{
+    const auto& definition = checkedThreadDefinition(getThreadDefinitions(), threadType);
+    return isTruncationOffered(definition) && *definition.truncatedDefault;
+}
+
 std::string ThreadUtils::getThreadStandardName(const int threadType) const
 {
     const auto& leader = getSeriesGroupLeader(threadType);
@@ -1283,6 +1327,32 @@ std::vector<int> ThreadUtils::getThreadSeriesGroupMembers(const int threadType) 
 }
 
 std::string ThreadUtils::getThreadDesignations(
+    const int threadType,
+    const int threadDiameter,
+    const int threadPitch,
+    const bool isLeftHanded,
+    const std::string& threadClass,
+    const std::string& series,
+    const CustomThreadValues& custom,
+    const bool truncated
+)
+{
+    std::string designation = buildThreadDesignation(
+        threadType,
+        threadDiameter,
+        threadPitch,
+        isLeftHanded,
+        threadClass,
+        series,
+        custom
+    );
+    if (truncated && designation != "---" && threadAllowsTruncation(threadType)) {
+        designation += " trunc";
+    }
+    return designation;
+}
+
+std::string ThreadUtils::buildThreadDesignation(
     const int threadType,
     const int threadDiameter,
     const int threadPitch,
@@ -1799,21 +1869,16 @@ ThreadUtils::ThreadEndTrims ThreadUtils::getThreadEndTrims(
     bool referenceAtStart,
     double supportTaperSlope,
     const std::string& series,
-    const CustomThreadValues& custom
+    const CustomThreadValues& custom,
+    bool truncated
 ) const
 {
     const ResolvedThreadSelection selection
         = resolveThreadSelection(threadType, sizeIndex, pitchIndex, series, custom);
     const ThreadDefinition& definition = *selection.definition;
 
-    const ThreadDefinition::Profile* selectedProfile = nullptr;
-    if (!isInternalThread && definition.externalProfileStatus == ThreadDefinition::ProfileStatus::Valid
-        && definition.externalProfile) {
-        selectedProfile = &*definition.externalProfile;
-    }
-    else if (definition.profileStatus == ThreadDefinition::ProfileStatus::Valid && definition.profile) {
-        selectedProfile = &*definition.profile;
-    }
+    const ThreadDefinition::Profile* selectedProfile
+        = selectThreadProfile(definition, isInternalThread, truncated);
 
     if (!std::isfinite(supportDiameter) || !std::isfinite(usefulThreadLength)
         || !std::isfinite(supportTaperSlope) || supportDiameter <= Precision::Confusion()
@@ -1901,7 +1966,8 @@ TopoDS_Shape ThreadUtils::makeThread(
     const double farEndTrim,
     const double usefulThreadLength,
     const std::string& series,
-    const CustomThreadValues& custom
+    const CustomThreadValues& custom,
+    const bool truncated
 )
 {
     if (threadType < 0) {
@@ -1973,6 +2039,7 @@ TopoDS_Shape ThreadUtils::makeThread(
     const auto preparedProfile = prepareThreadProfile(
         selection,
         isInternalThread,
+        truncated,
         correctedMajorRadius,
         xDir,
         zDir
@@ -2220,7 +2287,8 @@ std::optional<ThreadUtils::ThreadSizeSelection> ThreadUtils::findNearestMinorThr
     const int threadType,
     const double diameter,
     const std::string& series,
-    const std::optional<double>& customPitch
+    const std::optional<double>& customPitch,
+    const bool truncated
 ) const
 {
     const auto& definitions = getThreadDefinitions();
@@ -2266,6 +2334,9 @@ std::optional<ThreadUtils::ThreadSizeSelection> ThreadUtils::findNearestMinorThr
             catch (const Base::ValueError&) {
                 continue;
             }
+            if (truncated) {
+                minorDiameter += truncationDiameterOffset(definition, *customPitch);
+            }
             const double distance = std::abs(minorDiameter - diameter);
             if (distance < bestDistance) {
                 bestDistance = distance;
@@ -2286,7 +2357,8 @@ std::optional<ThreadUtils::ThreadSizeSelection> ThreadUtils::findNearestMinorThr
             continue;
         }
 
-        const double minorDiameter = getMinorDiameterForRow(definition, row, false);
+        const double minorDiameter = getMinorDiameterForRow(definition, row, false)
+            + (truncated ? truncationDiameterOffset(definition, rowPitch) : 0.0);
         const double distance = std::abs(minorDiameter - diameter);
         if (distance < bestDistance) {
             bestDistance = distance;
@@ -2629,7 +2701,8 @@ std::optional<ThreadUtils::ThreadDefinition::Profile> readThreadProfile(
     App::Document* doc,
     const char* objectName,
     ThreadUtils::ThreadDefinition::ProfileStatus& status,
-    std::string& diagnostic
+    std::string& diagnostic,
+    bool truncatedCrest = false
 )
 {
     using Profile = ThreadUtils::ThreadDefinition::Profile;
@@ -2704,7 +2777,15 @@ std::optional<ThreadUtils::ThreadDefinition::Profile> readThreadProfile(
         return std::nullopt;
     }
 
-    if (bounds.MinX > tolerance || bounds.MaxX < -tolerance) {
+    if (truncatedCrest) {
+        if (bounds.MaxX > tolerance) {
+            status = ProfileStatus::Invalid;
+            diagnostic = std::string("Object '") + objectName
+                + "' must not reach beyond X = 0 at the major-radius reference";
+            return std::nullopt;
+        }
+    }
+    else if (bounds.MinX > tolerance || bounds.MaxX < -tolerance) {
         status = ProfileStatus::Invalid;
         diagnostic = std::string("Object '") + objectName
             + "' must reach X = 0 at the major-radius reference";
@@ -2790,6 +2871,24 @@ void ThreadUtils::findThreadProfiles(
     }
     else if (definition.externalProfileStatus == ThreadDefinition::ProfileStatus::Valid) {
         definition.sketches.emplace_back("ExternalThreadProfile");
+    }
+
+    definition.truncatedProfile = readThreadProfile(
+        doc,
+        "TruncatedThreadProfile",
+        definition.truncatedProfileStatus,
+        definition.truncatedProfileDiagnostic,
+        true
+    );
+    if (definition.truncatedProfileStatus == ThreadDefinition::ProfileStatus::Valid) {
+        definition.sketches.emplace_back("TruncatedThreadProfile");
+    }
+    else if (definition.truncatedDefault) {
+        Base::Console().warning(
+            "Thread definition '%s': %s. Truncated threads will not be offered.\n",
+            source.c_str(),
+            definition.truncatedProfileDiagnostic.c_str()
+        );
     }
 }
 
@@ -2982,6 +3081,15 @@ std::optional<ThreadUtils::ThreadDefinition> ThreadUtils::findMetadata(App::Docu
     readBool("CustomSize", definition.customSize);
     readUnit("CustomSizeUnit", definition.customSizeUnit, {"mm", "in"});
     readString("CustomSeriesDesignation", definition.customSeriesDesignation);
+
+    if (auto* prop = varset->getPropertyByName("Truncated")) {
+        if (auto* boolProp = dynamic_cast<App::PropertyBool*>(prop)) {
+            definition.truncatedDefault = boolProp->getValue();
+        }
+        else {
+            Base::Console().log("Property 'Truncated' found in VarSet but is not bool. Ignoring it.\n");
+        }
+    }
 
     if (definition.customSize && !definition.customPitch) {
         Base::Console().warning(

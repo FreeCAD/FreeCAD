@@ -75,6 +75,7 @@ public:
     App::PropertyLength CustomThreadPitch;
     App::PropertyBool UseCustomThreadSize;
     App::PropertyLength CustomThreadSize;
+    App::PropertyBool ThreadTruncated;
     App::PropertyBool ModelThread;
     App::PropertyBool CosmeticThread;
     App::PropertyBool IsInternal;
@@ -114,6 +115,8 @@ public:
     bool allowsLeftHand() const;
     bool allowsCustomPitch() const;
     bool allowsCustomSize() const;
+    bool allowsTruncation() const;
+    bool isThreadTruncated() const;
     bool hasThreadClasses() const;
     std::vector<int> getThreadTypeGroupMembers(int threadType) const;
     std::vector<int> getThreadSeriesGroupMembers(int threadType) const;
@@ -148,11 +151,13 @@ private:
     void updateThreadSeries();
     void updateThreadSizePitches();
     void updateCustomPropertyStatus();
+    void updateTruncationStatus(bool applyDefault);
     void seedCustomThreadValues();
     std::string getThreadSeriesName() const;
     ThreadExtent resolveThreadExtent(const Part::TopoShape& base);
     ThreadUtils threadUtils;
     Part::TopoShape reducedBasePreviewShape;
+    std::string truncationStandard;
 };
 
 }  // namespace PartDesign

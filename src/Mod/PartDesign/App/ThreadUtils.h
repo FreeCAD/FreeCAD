@@ -62,7 +62,8 @@ public:
         const double farEndTrim,
         const double usefulThreadLength = 0.0,
         const std::string& series = {},
-        const CustomThreadValues& custom = {}
+        const CustomThreadValues& custom = {},
+        const bool truncated = false
     );
     App::DocumentObjectExecReturn* validateParameters(const App::PropertyLinkSub& lateralFace);
     bool isInternalFace(const App::PropertyLinkSub& faceProp, const TopoDS_Shape& solid);
@@ -99,12 +100,14 @@ public:
         const int pitch,
         const bool isInternalThread,
         const std::string& series = {},
-        const CustomThreadValues& custom = {}
+        const CustomThreadValues& custom = {},
+        const bool truncated = false
     ) const;
     double getMajorDiameterForMinor(
         const int threadType,
         const double minorDiameter,
-        const double pitch
+        const double pitch,
+        const bool truncated = false
     ) const;
     gp_Pnt getThreadStartPoint(const App::PropertyLinkSub& lateralFace, const gp_Dir& zDir) const;
     gp_Dir getThreadAxisDir(const App::PropertyLinkSub& lateralFace);
@@ -166,13 +169,16 @@ public:
         bool referenceAtStart = false,
         double supportTaperSlope = 0.0,
         const std::string& series = {},
-        const CustomThreadValues& custom = {}
+        const CustomThreadValues& custom = {},
+        bool truncated = false
     ) const;
     std::vector<std::string> getThreadClasses(const int threadType, const bool isInternal) const;
     bool threadPitchSelectable(const int threadType) const;
     bool threadAllowsLeftHand(const int threadType) const;
     bool threadAllowsCustomPitch(const int threadType) const;
     bool threadAllowsCustomSize(const int threadType) const;
+    bool threadAllowsTruncation(const int threadType) const;
+    bool getThreadTruncatedDefault(const int threadType) const;
     std::string getThreadStandardName(const int threadType) const;
     std::string getPitchUnit(const int threadType) const;
     std::string getCustomSizeUnit(const int threadType) const;
@@ -191,7 +197,8 @@ public:
         const bool isLeftHanded,
         const std::string& threadClass,
         const std::string& series = {},
-        const CustomThreadValues& custom = {}
+        const CustomThreadValues& custom = {},
+        const bool truncated = false
     );
 
     double getThroughAllLength(TopoShape base) const;
@@ -290,6 +297,10 @@ public:
         ProfileStatus externalProfileStatus;
         std::string profileDiagnostic;
         std::string externalProfileDiagnostic;
+        std::optional<bool> truncatedDefault;
+        std::optional<Profile> truncatedProfile;
+        ProfileStatus truncatedProfileStatus {ProfileStatus::Missing};
+        std::string truncatedProfileDiagnostic;
 
         ThreadDefinition()
             : isConical(false)
@@ -364,7 +375,8 @@ public:
         const int threadType,
         const double diameter,
         const std::string& series = {},
-        const std::optional<double>& customPitch = std::nullopt
+        const std::optional<double>& customPitch = std::nullopt,
+        const bool truncated = false
     ) const;
 
 private:
@@ -392,6 +404,7 @@ private:
     std::optional<Part::TopoShape> prepareThreadProfile(
         const ResolvedThreadSelection& selection,
         bool isInternalThread,
+        bool truncated,
         double majorRadius,
         const gp_Vec& xDir,
         const gp_Vec& zDir
@@ -430,6 +443,15 @@ private:
         bool preferExternalProfile
     ) const;
     const ThreadDefinition& getSeriesGroupLeader(const int threadType) const;
+    std::string buildThreadDesignation(
+        const int threadType,
+        const int threadDiameter,
+        const int threadPitch,
+        const bool isLeftHanded,
+        const std::string& threadClass,
+        const std::string& series,
+        const CustomThreadValues& custom
+    );
     double getThreadClassClearance(double pitch, const App::PropertyEnumeration& threadClass) const;
     void rotateToNormal(const gp_Dir& helixAxis, const gp_Dir& normalAxis, TopoDS_Shape& helixShape) const;
 
