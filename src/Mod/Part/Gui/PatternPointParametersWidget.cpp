@@ -32,7 +32,7 @@ PatternPointParametersWidget::PatternPointParametersWidget(QWidget* parent)
             Q_EMIT parametersChanged();
         }
     });
-    connect(ui->relativeToFirst, &QCheckBox::toggled, this, [this](bool newValue) {
+    connect(ui->distanceBasedIndex, &QCheckBox::toggled, this, [this](bool newValue) {
         if (!blockUpdate && distanceBasedIndexProperty) {
             distanceBasedIndexProperty->setValue(newValue);
             updateVisibility();

@@ -501,6 +501,7 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         FCMD_OBJ_CMD(pattern, "PointObject = " + patternReferenceCommand(object, subnames));
         FCMD_OBJ_CMD(pattern, "RelativeToFirst = " << pointParametersWidget->getRelativeToFirst());
         FCMD_OBJ_CMD(pattern, "OriginPointIndex = " << pointParametersWidget->getOriginPointIndex());
+        FCMD_OBJ_CMD(pattern, "DistanceBasedIndex = " << pointParametersWidget->getDistanceBasedIndex());
         return;
     }
 
