@@ -472,7 +472,9 @@ class TestBooleanSelection(unittest.TestCase):
             tools.setCurrentRow(1)
             tools.setFocus()
             Gui.updateGui()
-            delete_key = QtCore.Qt.Key_Backspace if sys.platform == "darwin" else QtCore.Qt.Key_Delete
+            delete_key = (
+                QtCore.Qt.Key_Backspace if sys.platform == "darwin" else QtCore.Qt.Key_Delete
+            )
             event = QtGui.QKeyEvent(QtCore.QEvent.KeyPress, delete_key, QtCore.Qt.NoModifier)
             QApplication.sendEvent(tools, event)
             self.assertEqual(boolean.Group, [links[0], links[2]])

@@ -41,7 +41,7 @@ namespace App
 {
 class Property;
 class SubObjectT;
-}
+}  // namespace App
 
 namespace PartDesign
 {
