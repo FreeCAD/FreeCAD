@@ -71,8 +71,7 @@ Py::List Array2DPy::getArray() const
     for (auto& row : array) {
         Py::List rowList;
         for (auto& column : *row) {
-            auto quantity =
-                new Base::QuantityPy(new Base::Quantity(column.value<Base::Quantity>()));
+            auto quantity = new Base::QuantityPy(new Base::Quantity(MaterialValue::quantityOf(column)));
             rowList.append(Py::asObject(quantity));
         }
 
@@ -119,8 +118,7 @@ PyObject* Array2DPy::getRow(PyObject* args) const
 
         auto arrayRow = getArray2DPtr()->getRow(row);
         for (auto& column : *arrayRow) {
-            auto quantity =
-                new Base::QuantityPy(new Base::Quantity(column.value<Base::Quantity>()));
+            auto quantity = new Base::QuantityPy(new Base::Quantity(MaterialValue::quantityOf(column)));
             list.append(Py::asObject(quantity));
         }
 
@@ -143,7 +141,7 @@ PyObject* Array2DPy::getValue(PyObject* args) const
 
     try {
         auto value = getArray2DPtr()->getValue(row, column);
-        return new Base::QuantityPy(new Base::Quantity(value.value<Base::Quantity>()));
+        return new Base::QuantityPy(new Base::Quantity(MaterialValue::quantityOf(value)));
     }
     catch (const InvalidIndex&) {
     }

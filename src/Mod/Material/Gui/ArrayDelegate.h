@@ -52,11 +52,13 @@ public:
                           const QStyleOptionViewItem& styleOption,
                           const QModelIndex& index) const override;
     void setEditorData(QWidget* editor, const QModelIndex& index) const override;
+    void setModelData(QWidget* editor, QAbstractItemModel* model, const QModelIndex& index) const override;
 
 private:
     Materials::MaterialValue::ValueType _type;
     QString _units;
 
+    bool isNumeric() const;
     QWidget* createWidget(QWidget* parent, const QVariant& item) const;
 };
 

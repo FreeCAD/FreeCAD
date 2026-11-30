@@ -110,6 +110,11 @@ public:
     static ValueType mapType(const QString& stringType);
 
     static const Base::QuantityFormat getQuantityFormat();
+    // An array cell as a quantity, a plain number as a dimensionless one
+    static Base::Quantity quantityOf(const QVariant& value);
+    // A cell left empty in a card is read as a dimensionless DBL_MIN
+    static bool isEmptyCell(const QVariant& value);
+    static QVariant emptyCell();
 
     // The precision is based on the value from the original materials editor
     static const int PRECISION = 6;

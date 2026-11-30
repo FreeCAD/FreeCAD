@@ -22,6 +22,7 @@
  **************************************************************************/
 
 #include <format>
+#include <limits>
 
 #include <QMetaType>
 #include <QRegularExpression>
@@ -333,6 +334,37 @@ const Base::QuantityFormat MaterialValue::getQuantityFormat()
     return Base::QuantityFormat(Base::QuantityFormat::NumberFormat::Default, PRECISION);
 }
 
+Base::Quantity MaterialValue::quantityOf(const QVariant& value)
+{
+    if (value.canConvert<Base::Quantity>()) {
+        return value.value<Base::Quantity>();
+    }
+    // The array editor stores a Float cell as a double and a new one as an int, no converter reads them
+    bool isNumber = false;
+    double number = value.toDouble(&isNumber);
+    if (isNumber) {
+        Base::Quantity quantity(number);
+        quantity.setFormat(getQuantityFormat());
+        return quantity;
+    }
+    return value.value<Base::Quantity>();
+}
+
+bool MaterialValue::isEmptyCell(const QVariant& value)
+{
+    if (value.isNull()) {
+        return true;
+    }
+    auto quantity = quantityOf(value);
+    return quantity.getUnit() == Base::Unit::One
+        && quantity.getValue() == std::numeric_limits<double>::min();
+}
+
+QVariant MaterialValue::emptyCell()
+{
+    return QVariant::fromValue(Base::Quantity(std::numeric_limits<double>::min()));
+}
+
 //===
 
 TYPESYSTEM_SOURCE(Materials::Array2D, Materials::MaterialValue)
@@ -560,8 +592,9 @@ QString Array2D::getYAMLString() const
                 first = false;
             }
             yaml += QStringLiteral("\"");
-            auto quantity = column.value<Base::Quantity>();
-            yaml += QString::fromStdString(quantity.getUserString());
+            if (!isEmptyCell(column)) {
+                yaml += QString::fromStdString(quantityOf(column).getUserString());
+            }
             yaml += QStringLiteral("\"");
         }
 

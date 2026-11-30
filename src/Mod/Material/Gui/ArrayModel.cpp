@@ -154,7 +154,13 @@ bool Array2DModel::insertRows(int row, int count, const QModelIndex& parent)
     for (int i = 0; i < count; i++) {
         auto rowPtr = std::make_shared<QList<QVariant>>();
         for (int j = 0; j < columns; j++) {
-            rowPtr->push_back(_property->getColumnNull(j));
+            // A column the user hasn't filled is empty, not a modulus of 0
+            auto type = _property->getColumnType(j);
+            bool isNumber = type == Materials::MaterialValue::Quantity
+                || type == Materials::MaterialValue::Float;
+            rowPtr->push_back(
+                isNumber ? Materials::MaterialValue::emptyCell() : _property->getColumnNull(j)
+            );
         }
 
         _value->insertRow(row, rowPtr);
