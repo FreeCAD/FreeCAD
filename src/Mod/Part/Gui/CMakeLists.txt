@@ -83,6 +83,7 @@ SET(PartGui_SRCS
     AppPartGui.cpp
     AttacherTexts.h
     AttacherTexts.cpp
+    BooleanToolSelection.h
     BoxSelection.cpp
     BoxSelection.h
     Command.cpp

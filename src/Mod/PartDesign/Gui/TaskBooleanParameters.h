@@ -40,6 +40,7 @@ class QListWidgetItem;
 namespace App
 {
 class Property;
+class SubObjectT;
 }
 
 namespace PartDesign
@@ -56,9 +57,9 @@ class ViewProvider;
 namespace PartDesignGui
 {
 
-App::DocumentObject* getBooleanSelectionObject(App::DocumentObject* object, const char* subname);
-App::DocumentObject* getBooleanTool(App::DocumentObject* object, const PartDesign::Body* body);
-bool isSolidBooleanTool(const App::DocumentObject* object);
+App::SubObjectT getBooleanSelection(App::DocumentObject* object, const char* subname);
+App::SubObjectT getBooleanTool(const App::SubObjectT& selection, const PartDesign::Body* body);
+bool isSolidBooleanTool(const App::SubObjectT& tool);
 
 class TaskBooleanParameters: public Gui::TaskView::TaskBox, public Gui::SelectionObserver
 {

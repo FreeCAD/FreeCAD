@@ -164,18 +164,24 @@ class ViewProviderBooleanFragments:
         self.Object.Objects = self.Object.Objects + [incoming_object]
 
 
+def _boolean_operand_names(create_links=False):
+    from PartGui import _getBooleanOperandNames
+
+    return _getBooleanOperandNames(create_links)
+
+
 def cmdCreateBooleanFragmentsFeature(name, mode):
     """cmdCreateBooleanFragmentsFeature(name, mode): implementation of GUI command to create
     BooleanFragments feature (GFA). Mode can be "Standard", "Split", or "CompSolid"."""
-    sel = FreeCADGui.Selection.getSelectionEx()
     FreeCAD.ActiveDocument.openTransaction("Create Boolean Fragments")
+    sel = _boolean_operand_names(create_links=True)
     FreeCADGui.addModule("BOPTools.SplitFeatures")
     FreeCADGui.doCommand(
         "j = BOPTools.SplitFeatures.makeBooleanFragments(name='{name}')".format(name=name)
     )
     FreeCADGui.doCommand(
         "j.Objects = {sel}".format(
-            sel="[" + ", ".join(["App.ActiveDocument." + so.Object.Name for so in sel]) + "]"
+            sel="[" + ", ".join(["App.ActiveDocument." + name for name in sel]) + "]"
         )
     )
     FreeCADGui.doCommand("j.Mode = {mode}".format(mode=repr(mode)))
@@ -228,7 +234,7 @@ class CommandBooleanFragments:
         }
 
     def Activated(self):
-        if len(FreeCADGui.Selection.getSelectionEx()) >= 1:
+        if len(_boolean_operand_names()) >= 1:
             cmdCreateBooleanFragmentsFeature(name="BooleanFragments", mode="Standard")
         else:
             mb = QtGui.QMessageBox()
@@ -371,15 +377,15 @@ class ViewProviderSlice:
 def cmdCreateSliceFeature(name, mode, transaction=True):
     """cmdCreateSliceFeature(name, mode): implementation of GUI command to create
     Slice feature. Mode can be "Standard", "Split", or "CompSolid"."""
-    sel = FreeCADGui.Selection.getSelectionEx()
     if transaction:
         FreeCAD.ActiveDocument.openTransaction("Create Slice")
+    sel = _boolean_operand_names(create_links=True)
     FreeCADGui.addModule("BOPTools.SplitFeatures")
     FreeCADGui.doCommand("f = BOPTools.SplitFeatures.makeSlice(name='{name}')".format(name=name))
     FreeCADGui.doCommand(
         "f.Base = {sel}[0]\n"
         "f.Tools = {sel}[1:]".format(
-            sel="[" + ", ".join(["App.ActiveDocument." + so.Object.Name for so in sel]) + "]"
+            sel="[" + ", ".join(["App.ActiveDocument." + name for name in sel]) + "]"
         )
     )
     FreeCADGui.doCommand("f.Mode = {mode}".format(mode=repr(mode)))
@@ -449,7 +455,7 @@ class CommandSlice:
         }
 
     def Activated(self):
-        if len(FreeCADGui.Selection.getSelectionEx()) > 1:
+        if len(_boolean_operand_names()) > 1:
             cmdCreateSliceFeature(name="Slice", mode="Split")
         else:
             mb = QtGui.QMessageBox()
@@ -488,7 +494,7 @@ class CommandSliceApart:
         }
 
     def Activated(self):
-        if len(FreeCADGui.Selection.getSelectionEx()) > 1:
+        if len(_boolean_operand_names()) > 1:
             cmdSliceApart()
         else:
             mb = QtGui.QMessageBox()
@@ -616,13 +622,13 @@ class ViewProviderXOR:
 def cmdCreateXORFeature(name):
     """cmdCreateXORFeature(name): implementation of GUI command to create
     XOR feature (GFA). Mode can be "Standard", "Split", or "CompSolid"."""
-    sel = FreeCADGui.Selection.getSelectionEx()
     FreeCAD.ActiveDocument.openTransaction("Create Boolean XOR")
+    sel = _boolean_operand_names(create_links=True)
     FreeCADGui.addModule("BOPTools.SplitFeatures")
     FreeCADGui.doCommand("j = BOPTools.SplitFeatures.makeXOR(name='{name}')".format(name=name))
     FreeCADGui.doCommand(
         "j.Objects = {sel}".format(
-            sel="[" + ", ".join(["App.ActiveDocument." + so.Object.Name for so in sel]) + "]"
+            sel="[" + ", ".join(["App.ActiveDocument." + name for name in sel]) + "]"
         )
     )
 
@@ -676,7 +682,7 @@ class CommandXOR:
         }
 
     def Activated(self):
-        if len(FreeCADGui.Selection.getSelectionEx()) >= 1:
+        if len(_boolean_operand_names()) >= 1:
             cmdCreateXORFeature(name="XOR")
         else:
             mb = QtGui.QMessageBox()

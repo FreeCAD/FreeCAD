@@ -43,6 +43,7 @@
 #include <Gui/Tools.h>
 #include <Gui/ViewProvider.h>
 #include <Mod/Part/App/PartFeature.h>
+#include <Mod/Part/Gui/BooleanToolSelection.h>
 #include <Mod/PartDesign/App/Body.h>
 #include <Mod/PartDesign/App/FeatureBoolean.h>
 
@@ -56,13 +57,14 @@ using namespace Gui;
 
 /* TRANSLATOR PartDesignGui::TaskBooleanParameters */
 
-App::DocumentObject* PartDesignGui::getBooleanSelectionObject(
-    App::DocumentObject* object,
-    const char* subname
-)
+App::SubObjectT PartDesignGui::getBooleanSelection(App::DocumentObject* object, const char* subname)
 {
     if (!object) {
-        return nullptr;
+        return {};
+    }
+    if (auto occurrence = PartGui::getBooleanArrayOccurrence(object, subname);
+        occurrence.getObject()) {
+        return occurrence;
     }
     const auto path = object->getSubObjectList(subname);
     const auto link = std::ranges::find_if(path, [](const App::DocumentObject* item) {
@@ -80,13 +82,17 @@ App::DocumentObject* PartDesignGui::getBooleanSelectionObject(
     return path.back();
 }
 
-App::DocumentObject* PartDesignGui::getBooleanTool(
-    App::DocumentObject* object,
+App::SubObjectT PartDesignGui::getBooleanTool(
+    const App::SubObjectT& selection,
     const PartDesign::Body* body
 )
 {
+    auto* object = selection.getObject();
     if (!object || !body || object->getDocument() != body->getDocument()) {
-        return nullptr;
+        return {};
+    }
+    if (selection.hasSubObject()) {
+        return selection;
     }
     if (!object->isDerivedFrom<App::Link>()) {
         if (auto* owner = PartDesign::Body::findBodyOf(object)) {
@@ -96,12 +102,12 @@ App::DocumentObject* PartDesignGui::getBooleanTool(
     return object == body ? nullptr : object;
 }
 
-bool PartDesignGui::isSolidBooleanTool(const App::DocumentObject* object)
+bool PartDesignGui::isSolidBooleanTool(const App::SubObjectT& tool)
 {
-    if (!object) {
+    if (!tool.getObject()) {
         return false;
     }
-    const auto shape = Part::Feature::getShape(object, Part::ShapeOption::ResolveLink);
+    const auto shape = PartGui::getBooleanOperandShape(tool);
     return !shape.IsNull() && BOPTools_AlgoTools::Dimension(shape) == 3;
 }
 
@@ -120,9 +126,9 @@ public:
             return false;
         }
 
-        auto* tool
-            = getBooleanTool(getBooleanSelectionObject(object, subname), boolean->getFeatureBody());
-        if (!isSolidBooleanTool(tool) || !boolean->testIfLinkDAGCompatible(tool)) {
+        const auto tool
+            = getBooleanTool(getBooleanSelection(object, subname), boolean->getFeatureBody());
+        if (!isSolidBooleanTool(tool) || !boolean->testIfLinkDAGCompatible(tool.getObject())) {
             notAllowedReason = QT_TR_NOOP("Select a solid tool that does not depend on the Boolean.");
             return false;
         }
@@ -186,64 +192,68 @@ TaskBooleanParameters::TaskBooleanParameters(ViewProviderBoolean* BooleanView, Q
 
 void TaskBooleanParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
 {
-    if (selectionMode == none) {
+    if (selectionMode == none || msg.Type != Gui::SelectionChanges::AddSelection) {
         return;
     }
 
-    if (msg.Type == Gui::SelectionChanges::AddSelection) {
-        if (strcmp(msg.pDocName, BooleanView->getObject()->getDocument()->getName()) != 0) {
+    auto* boolean = BooleanView->getObject<PartDesign::Boolean>();
+    auto* picked = msg.Object.getObject();
+    if (!picked || picked->getDocument() != boolean->getDocument()) {
+        return;
+    }
+
+    const auto selection = getBooleanSelection(picked, msg.Object.getSubName().c_str());
+    const auto& currentTools = boolean->Group.getValues();
+    auto* tool = selection.getObject();
+
+    // The selection gate validates new tools. Removal only needs to match a listed operand.
+    if (selection.hasSubObject()) {
+        const auto existing = std::ranges::find_if(currentTools, [&selection](const auto* entry) {
+            return PartGui::matchesBooleanOccurrence(entry, selection);
+        });
+        if (existing != currentTools.end()) {
+            tool = *existing;
+        }
+        else if (selectionMode == bodyAdd) {
+            tool = PartGui::makeBooleanOperand(selection);
+        }
+        else {
             return;
         }
+    }
+    else if (selectionMode == bodyAdd || std::ranges::find(currentTools, tool) == currentTools.end()) {
+        tool = getBooleanTool(selection, boolean->getFeatureBody()).getObject();
+    }
+    if (!tool) {
+        return;
+    }
 
-        // get the selected object
-        PartDesign::Boolean* pcBoolean = BooleanView->getObject<PartDesign::Boolean>();
-        std::string body(msg.pObjectName);
-        if (body.empty()) {
+    if (selectionMode == bodyAdd) {
+        if (std::ranges::find(currentTools, tool) != currentTools.end()) {
             return;
         }
-        App::DocumentObject* pcBody = pcBoolean->getDocument()->getObject(body.c_str());
-        if (!pcBody) {
-            return;
-        }
-
-        pcBody = getBooleanSelectionObject(pcBody, msg.pSubName);
-        // The selection gate validates new tools. Removal only needs to match a listed operand.
-        const auto& currentTools = pcBoolean->Group.getValues();
-        if (selectionMode == bodyAdd
-            || std::ranges::find(currentTools, pcBody) == currentTools.end()) {
-            pcBody = getBooleanTool(pcBody, pcBoolean->getFeatureBody());
-        }
-        if (!pcBody) {
-            return;
-        }
-        if (selectionMode == bodyAdd) {
-            if (std::ranges::find(currentTools, pcBody) == currentTools.end()) {
-                const bool firstTool = currentTools.empty();
-                pcBoolean->addObjects({pcBody});
-
-                addToolItem(*pcBody);
-
-                pcBoolean->getDocument()->recomputeFeature(pcBoolean);
-                ui->buttonBodyAdd->setChecked(false);
-                auto* guiDocument = BooleanView->getDocument();
-                guiDocument->setHide(pcBody->getNameInDocument());
-                if (firstTool) {
-                    if (auto* base = pcBoolean->BaseFeature.getValue()) {
-                        guiDocument->setHide(base->getNameInDocument());
-                    }
-                }
+        const bool firstTool = currentTools.empty();
+        boolean->addObjects({tool});
+        addToolItem(*tool);
+        boolean->getDocument()->recomputeFeature(boolean);
+        ui->buttonBodyAdd->setChecked(false);
+        auto* guiDocument = BooleanView->getDocument();
+        guiDocument->setHide(tool->getNameInDocument());
+        if (firstTool) {
+            if (auto* base = boolean->BaseFeature.getValue()) {
+                guiDocument->setHide(base->getNameInDocument());
             }
         }
-        else if (selectionMode == bodyRemove) {
-            const auto name = QString::fromUtf8(pcBody->getNameInDocument());
-            for (int row = 0; row < ui->listWidgetBodies->count(); ++row) {
-                auto* item = ui->listWidgetBodies->item(row);
-                if (item->data(Qt::UserRole).toString() == name) {
-                    ui->buttonBodyRemove->setChecked(false);
-                    removeTools({item});
-                    break;
-                }
-            }
+        return;
+    }
+
+    const auto name = QString::fromUtf8(tool->getNameInDocument());
+    for (int row = 0; row < ui->listWidgetBodies->count(); ++row) {
+        auto* item = ui->listWidgetBodies->item(row);
+        if (item->data(Qt::UserRole).toString() == name) {
+            ui->buttonBodyRemove->setChecked(false);
+            removeTools({item});
+            return;
         }
     }
 }
