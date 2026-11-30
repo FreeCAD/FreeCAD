@@ -26,8 +26,8 @@
       <translation>Posición</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgAddProperty.cpp" line="376"/>
       <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
+      <location filename="../Dialogs/DlgAddProperty.cpp" line="376"/>
       <source>Enum</source>
       <translation>Enumeración</translation>
     </message>
@@ -133,9 +133,9 @@
       <translation>Posicionamiento</translation>
     </message>
     <message>
+      <location filename="../Transform.cpp" line="108"/>
       <location filename="../TaskTransform.cpp" line="152"/>
       <location filename="../TaskTransform.cpp" line="1069"/>
-      <location filename="../Transform.cpp" line="108"/>
       <location filename="../ViewProviderAnnotation.cpp" line="514"/>
       <source>Transform</source>
       <translation>Transformar</translation>
@@ -146,8 +146,8 @@
       <translation>Alternar elementos de matriz</translation>
     </message>
     <message>
-      <location filename="../TaskView/TaskOrientation.cpp" line="66"/>
       <location filename="../TaskView/TaskImage.cpp" line="342"/>
+      <location filename="../TaskView/TaskOrientation.cpp" line="66"/>
       <source>Edit image</source>
       <translation>Editar imagen</translation>
     </message>
@@ -5991,12 +5991,12 @@ Save all changes?</source>
   <context>
     <name>Gui::InputField</name>
     <message>
-      <location filename="../InputField.cpp" line="267"/>
+      <location filename="../InputField.cpp" line="253"/>
       <source>Edit</source>
       <translation>Editar</translation>
     </message>
     <message>
-      <location filename="../InputField.cpp" line="287"/>
+      <location filename="../InputField.cpp" line="273"/>
       <source>Save Value</source>
       <translation>Guardar valor</translation>
     </message>
@@ -6035,66 +6035,66 @@ Save all changes?</source>
   <context>
     <name>Gui::LocationDialog</name>
     <message>
-      <location filename="../InputVector.cpp" line="104"/>
-      <location filename="../InputVector.cpp" line="118"/>
       <location filename="../InputVector.h" line="131"/>
       <location filename="../InputVector.h" line="154"/>
       <location filename="../InputVector.h" line="277"/>
       <location filename="../InputVector.h" line="300"/>
       <location filename="../InputVector.h" line="475"/>
       <location filename="../InputVector.h" line="489"/>
+      <location filename="../InputVector.cpp" line="104"/>
+      <location filename="../InputVector.cpp" line="118"/>
       <source>X</source>
       <translation>X</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="105"/>
-      <location filename="../InputVector.cpp" line="119"/>
       <location filename="../InputVector.h" line="132"/>
       <location filename="../InputVector.h" line="155"/>
       <location filename="../InputVector.h" line="278"/>
       <location filename="../InputVector.h" line="301"/>
       <location filename="../InputVector.h" line="476"/>
       <location filename="../InputVector.h" line="490"/>
+      <location filename="../InputVector.cpp" line="105"/>
+      <location filename="../InputVector.cpp" line="119"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="106"/>
-      <location filename="../InputVector.cpp" line="120"/>
       <location filename="../InputVector.h" line="133"/>
       <location filename="../InputVector.h" line="156"/>
       <location filename="../InputVector.h" line="279"/>
       <location filename="../InputVector.h" line="302"/>
       <location filename="../InputVector.h" line="477"/>
       <location filename="../InputVector.h" line="491"/>
+      <location filename="../InputVector.cpp" line="106"/>
+      <location filename="../InputVector.cpp" line="120"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="107"/>
-      <location filename="../InputVector.cpp" line="123"/>
       <location filename="../InputVector.h" line="134"/>
       <location filename="../InputVector.h" line="159"/>
       <location filename="../InputVector.h" line="280"/>
       <location filename="../InputVector.h" line="305"/>
       <location filename="../InputVector.h" line="478"/>
       <location filename="../InputVector.h" line="494"/>
+      <location filename="../InputVector.cpp" line="107"/>
+      <location filename="../InputVector.cpp" line="123"/>
       <source>User defined…</source>
       <translation>Definido por el usuario…</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="215"/>
       <location filename="../InputVector.h" line="240"/>
       <location filename="../InputVector.h" line="375"/>
       <location filename="../InputVector.h" line="564"/>
+      <location filename="../InputVector.cpp" line="215"/>
       <source>Wrong direction</source>
       <translation>Dirección incorrecta</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="216"/>
       <location filename="../InputVector.h" line="241"/>
       <location filename="../InputVector.h" line="376"/>
       <location filename="../InputVector.h" line="565"/>
+      <location filename="../InputVector.cpp" line="216"/>
       <source>Direction must not be the null vector</source>
       <translation>La dirección no puede ser el vector nulo</translation>
     </message>
@@ -6130,12 +6130,12 @@ Save all changes?</source>
       <translation>Macros</translation>
     </message>
     <message>
-      <location filename="../Command.cpp" line="1368"/>
+      <location filename="../Command.cpp" line="1372"/>
       <source>Macro file doesn't exist</source>
       <translation>El archivo de macro no existe</translation>
     </message>
     <message>
-      <location filename="../Command.cpp" line="1369"/>
+      <location filename="../Command.cpp" line="1373"/>
       <source>No such macro file: '%1'</source>
       <translation>No existe el archivo de macro: '%1'</translation>
     </message>
@@ -8551,18 +8551,18 @@ Would you like to save the file with a different name?</source>
     </message>
     <message>
       <location filename="../Document.cpp" line="1531"/>
-      <location filename="../Document.cpp" line="1788"/>
-      <location filename="../Document.cpp" line="1897"/>
+      <location filename="../Document.cpp" line="1814"/>
+      <location filename="../Document.cpp" line="1929"/>
       <source>Saving aborted</source>
       <translation>Guardado cancelado</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1582"/>
+      <location filename="../Document.cpp" line="1602"/>
       <source>File Created with Older FreeCAD Version</source>
       <translation>Archivo creado con una versión anterior de FreeCAD</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1585"/>
+      <location filename="../Document.cpp" line="1605"/>
       <source>This file was created with %1, but you are using v%2.%3.
 
 Saving will upgrade the file format. The file may not be readable by older versions of FreeCAD after saving.
@@ -8577,122 +8577,122 @@ Use 'Guardar como…' para conservar el archivo original.
 </translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1594"/>
+      <location filename="../Document.cpp" line="1614"/>
       <source>an unknown older version of FreeCAD</source>
       <translation>una versión anterior desconocida de FreeCAD</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1595"/>
+      <location filename="../Document.cpp" line="1615"/>
       <source>FreeCAD version %1</source>
       <translation>FreeCAD versión %1</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1600"/>
+      <location filename="../Document.cpp" line="1620"/>
       <source>Save</source>
       <translation>Guardar</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1601"/>
+      <location filename="../Document.cpp" line="1621"/>
       <source>Save As…</source>
       <translation>Guardar como…</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1605"/>
+      <location filename="../Document.cpp" line="1625"/>
       <source>Do not show this warning again</source>
       <translation>No volver a mostrar esta advertencia</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1670"/>
+      <location filename="../Document.cpp" line="1691"/>
       <source>Save dependent files</source>
       <translation>Guardar los archivos dependientes</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1671"/>
+      <location filename="../Document.cpp" line="1692"/>
       <source>The file contains external dependencies. Do you want to save the dependent files, too?</source>
       <translation>El archivo tiene dependencias externas. ¿Desea guardar también los archivos dependientes?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1717"/>
-      <location filename="../Document.cpp" line="1781"/>
+      <location filename="../Document.cpp" line="1743"/>
+      <location filename="../Document.cpp" line="1807"/>
       <source>Saving document failed</source>
       <translation>No se pudo guardar el documento</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1732"/>
+      <location filename="../Document.cpp" line="1758"/>
       <source>Save document under new filename…</source>
       <translation>Guardar el documento con otro nombre de archivo…</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1749"/>
-      <location filename="../Document.cpp" line="1879"/>
+      <location filename="../Document.cpp" line="1775"/>
+      <location filename="../Document.cpp" line="1911"/>
       <location filename="../CommandDoc.cpp" line="676"/>
       <source>%1 document</source>
       <translation>Documento de %1</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1865"/>
+      <location filename="../Document.cpp" line="1897"/>
       <source>Save a copy of the document under new filename…</source>
       <translation>Guardar una copia del documento con otro nombre de archivo…</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1747"/>
-      <location filename="../Document.cpp" line="1877"/>
+      <location filename="../Document.cpp" line="1773"/>
+      <location filename="../Document.cpp" line="1909"/>
       <source>Save %1 Document</source>
       <translation>Guardar el documento %1</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1803"/>
-      <location filename="../Document.cpp" line="1853"/>
+      <location filename="../Document.cpp" line="1829"/>
+      <location filename="../Document.cpp" line="1885"/>
       <source>Failed to save document</source>
       <translation>No se pudo guardar el documento</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1804"/>
+      <location filename="../Document.cpp" line="1830"/>
       <source>Documents contains cyclic dependencies. Do you still want to save them?</source>
       <translation>Los documentos tienen dependencias cíclicas. ¿Desea guardarlos de todas formas?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2554"/>
+      <location filename="../Document.cpp" line="2586"/>
       <source>Document not closable</source>
       <translation>No se puede cerrar el documento</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2555"/>
+      <location filename="../Document.cpp" line="2587"/>
       <source>The document is not closable for the moment.</source>
       <translation>Por el momento no se puede cerrar el documento.</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2595"/>
+      <location filename="../Document.cpp" line="2627"/>
       <source>Failed to save document '%1'. Would you like to cancel the closure?</source>
       <translation>No se pudo guardar el documento '%1'. ¿Desea cancelar el cierre?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2597"/>
+      <location filename="../Document.cpp" line="2629"/>
       <source>Document saving failed. Would you like to cancel the closure?</source>
       <translation>No se pudo guardar el documento. ¿Desea cancelar el cierre?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2602"/>
+      <location filename="../Document.cpp" line="2634"/>
       <source>Unable to save document</source>
       <translation>No se puede guardar el documento</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2972"/>
+      <location filename="../Document.cpp" line="3004"/>
       <source>Undo</source>
       <translation>Deshacer</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2972"/>
+      <location filename="../Document.cpp" line="3004"/>
       <source>Redo</source>
       <translation>Rehacer</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2975"/>
+      <location filename="../Document.cpp" line="3007"/>
       <source>There are grouped transactions in the following documents with other preceding transactions</source>
       <translation>Hay transacciones agrupadas en los siguientes documentos con otras transacciones anteriores</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2980"/>
+      <location filename="../Document.cpp" line="3012"/>
       <source>Choose 'Yes' to roll back all preceding transactions.
 Choose 'No' to roll back in the active document only.
 Choose 'Abort' to abort</source>
@@ -8911,8 +8911,8 @@ Elija 'Interrumpir' para cancelar</translation>
       <translation>Falló el arrastrar y soltar</translation>
     </message>
     <message>
-      <location filename="../ViewProviderLink.cpp" line="3055"/>
       <location filename="../MainWindow.cpp" line="1010"/>
+      <location filename="../ViewProviderLink.cpp" line="3055"/>
       <source>Apply to all</source>
       <translation>Aplicar a todos</translation>
     </message>
@@ -9210,6 +9210,11 @@ hechos en la copia actual.
       <translation>Aplicar a todos los objetos seleccionados (%1) y a sus hijos</translation>
     </message>
     <message>
+      <location filename="../FileDialog.cpp" line="301"/>
+      <source>All Files</source>
+      <translation>Todos los archivos</translation>
+    </message>
+    <message>
       <location filename="../CommandStructure.cpp" line="78"/>
       <source>Part</source>
       <translation>Pieza</translation>
@@ -9223,11 +9228,6 @@ hechos en la copia actual.
       <location filename="../ViewProviderImagePlane.cpp" line="252"/>
       <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
       <translation>No se puede cargar el archivo de imagen %1. La imagen decodificada requiere al menos %2 MiB, más que el límite de %3 MiB. Reduzca sus dimensiones antes de cargarla.</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="301"/>
-      <source>All Files</source>
-      <translation>Todos los archivos</translation>
     </message>
   </context>
   <context>
@@ -14919,94 +14919,6 @@ se interpretará como la secuencia de atajo 'F, F'.</translation>
     </message>
   </context>
   <context>
-    <name>Gui::Command</name>
-    <message>
-      <location filename="../Command.cpp" line="1067"/>
-      <source>Experimental</source>
-      <translation>Experimental</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1069"/>
-      <source>EXPERIMENTAL: this command may change.</source>
-      <translation>EXPERIMENTAL: este comando puede cambiar.</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1073"/>
-      <source>Development preview</source>
-      <translation>Versión preliminar de desarrollo</translation>
-    </message>
-    <message>
-      <location filename="../Command.cpp" line="1074"/>
-      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
-      <translation>VERSIÓN PRELIMINAR DE DESARROLLO: este comando puede cambiar o eliminarse.</translation>
-    </message>
-  </context>
-  <context>
-    <name>NumericInput</name>
-    <message>
-      <location filename="../NumericLocale.cpp" line="86"/>
-      <source>Incomplete number</source>
-      <translation>Número incompleto</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="88"/>
-      <source>Malformed grouping separator placement</source>
-      <translation>Separador de miles mal ubicado</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="90"/>
-      <source>Invalid number</source>
-      <translation>Número no válido</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="92"/>
-      <source>Invalid expression</source>
-      <translation>Expresión no válida</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="94"/>
-      <source>Expression could not be evaluated</source>
-      <translation>No se pudo evaluar la expresión</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="96"/>
-      <source>Incompatible unit</source>
-      <translation>Unidad incompatible</translation>
-    </message>
-    <message>
-      <location filename="../NumericLocale.cpp" line="98"/>
-      <source>Value is outside the allowed range</source>
-      <translation>El valor está fuera del rango permitido</translation>
-    </message>
-  </context>
-  <context>
-    <name>FileDialog</name>
-    <message>
-      <location filename="../FileDialog.cpp" line="579"/>
-      <source>Save As</source>
-      <translation>Guardar como</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="715"/>
-      <location filename="../FileDialog.cpp" line="811"/>
-      <source>Open</source>
-      <translation>Abrir</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui::PropertyMapEditor</name>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Key</source>
-      <translation>Clave</translation>
-    </message>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Value</source>
-      <translation>Valor</translation>
-    </message>
-  </context>
-  <context>
     <name>StdCmdHelpGroup</name>
     <message>
       <location filename="../CommandStd.cpp" line="322"/>
@@ -15064,6 +14976,94 @@ se interpretará como la secuencia de atajo 'F, F'.</translation>
     </message>
   </context>
   <context>
+    <name>FileDialog</name>
+    <message>
+      <location filename="../FileDialog.cpp" line="579"/>
+      <source>Save As</source>
+      <translation>Guardar como</translation>
+    </message>
+    <message>
+      <location filename="../FileDialog.cpp" line="715"/>
+      <location filename="../FileDialog.cpp" line="811"/>
+      <source>Open</source>
+      <translation>Abrir</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::Command</name>
+    <message>
+      <location filename="../Command.cpp" line="1071"/>
+      <source>Experimental</source>
+      <translation>Experimental</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1073"/>
+      <source>EXPERIMENTAL: this command may change.</source>
+      <translation>EXPERIMENTAL: este comando puede cambiar.</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1077"/>
+      <source>Development preview</source>
+      <translation>Versión preliminar de desarrollo</translation>
+    </message>
+    <message>
+      <location filename="../Command.cpp" line="1078"/>
+      <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
+      <translation>VERSIÓN PRELIMINAR DE DESARROLLO: este comando puede cambiar o eliminarse.</translation>
+    </message>
+  </context>
+  <context>
+    <name>NumericInput</name>
+    <message>
+      <location filename="../NumericLocale.cpp" line="86"/>
+      <source>Incomplete number</source>
+      <translation>Número incompleto</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="88"/>
+      <source>Malformed grouping separator placement</source>
+      <translation>Separador de miles mal ubicado</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="90"/>
+      <source>Invalid number</source>
+      <translation>Número no válido</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="92"/>
+      <source>Invalid expression</source>
+      <translation>Expresión no válida</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="94"/>
+      <source>Expression could not be evaluated</source>
+      <translation>No se pudo evaluar la expresión</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="96"/>
+      <source>Incompatible unit</source>
+      <translation>Unidad incompatible</translation>
+    </message>
+    <message>
+      <location filename="../NumericLocale.cpp" line="98"/>
+      <source>Value is outside the allowed range</source>
+      <translation>El valor está fuera del rango permitido</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::PropertyMapEditor</name>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Key</source>
+      <translation>Clave</translation>
+    </message>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Value</source>
+      <translation>Valor</translation>
+    </message>
+  </context>
+  <context>
     <name>StdCmdOpenGroup</name>
     <message>
       <location filename="../CommandDoc.cpp" line="85"/>
@@ -15087,14 +15087,6 @@ se interpretará como la secuencia de atajo 'F, F'.</translation>
       <location filename="../CommandDoc.cpp" line="967"/>
       <source>Saves the active document</source>
       <translation>Guarda el documento activo</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui</name>
-    <message>
-      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
-      <source>New parameter…</source>
-      <translation>Parámetro nuevo…</translation>
     </message>
   </context>
   <context>
@@ -15169,6 +15161,14 @@ se interpretará como la secuencia de atajo 'F, F'.</translation>
       <location filename="../propertyeditor/PropertyItem.cpp" line="4928"/>
       <source>Map</source>
       <translation>Mapa</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui</name>
+    <message>
+      <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
+      <source>New parameter…</source>
+      <translation>Parámetro nuevo…</translation>
     </message>
   </context>
 </TS>

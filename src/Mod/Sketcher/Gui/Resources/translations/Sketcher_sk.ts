@@ -17,27 +17,27 @@
   <context>
     <name>CmdSketcherCompConstrainRadDia</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8953"/>
+      <location filename="../../CommandConstraints.cpp" line="8955"/>
       <source>Radius/Diameter Dimension</source>
       <translation>Hodnota Polomeru/Priemeru</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8954"/>
+      <location filename="../../CommandConstraints.cpp" line="8956"/>
       <source>Constrains the radius or diameter of an arc or a circle</source>
       <translation>Väzba polomeru alebo priemeru oblúka alebo kružnice</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9064"/>
+      <location filename="../../CommandConstraints.cpp" line="9066"/>
       <source>Constrain radius</source>
       <translation>Väzba polomeru</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9070"/>
+      <location filename="../../CommandConstraints.cpp" line="9072"/>
       <source>Constrain diameter</source>
       <translation>Zaväzbiť priemer</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9076"/>
+      <location filename="../../CommandConstraints.cpp" line="9078"/>
       <source>Constrain auto radius/diameter</source>
       <translation>Väzba automatického polomeru/priemeru</translation>
     </message>
@@ -319,46 +319,46 @@ neplatné väzby a degenerovanú geometriu</translation>
   <context>
     <name>Command</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4643"/>
+      <location filename="../../CommandConstraints.cpp" line="4645"/>
       <source>Add 'Lock' constraint</source>
       <translation>Pridať väzbu „zámok“</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4697"/>
+      <location filename="../../CommandConstraints.cpp" line="4699"/>
       <source>Add relative 'Lock' constraint</source>
       <translation>Pridať relatívnu väzbu „zámok“</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4757"/>
+      <location filename="../../CommandConstraints.cpp" line="4759"/>
       <source>Add fixed constraint</source>
       <translation>Pridať pevnú väzbu</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4953"/>
+      <location filename="../../CommandConstraints.cpp" line="4955"/>
       <source>Add block constraint</source>
       <translation>Pridať blokovaciu väzbu</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5318"/>
-      <location filename="../../CommandConstraints.cpp" line="5505"/>
+      <location filename="../../CommandConstraints.cpp" line="5320"/>
+      <location filename="../../CommandConstraints.cpp" line="5507"/>
       <source>Add coincident constraint</source>
       <translation>Pridať väzbu splynutia</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5988"/>
-      <location filename="../../CommandConstraints.cpp" line="6242"/>
+      <location filename="../../CommandConstraints.cpp" line="5990"/>
+      <location filename="../../CommandConstraints.cpp" line="6244"/>
       <source>Add distance from horizontal axis constraint</source>
       <translation>Pridá väzbu vzdialenosti od vodorovnej osy</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6000"/>
-      <location filename="../../CommandConstraints.cpp" line="6256"/>
+      <location filename="../../CommandConstraints.cpp" line="6002"/>
+      <location filename="../../CommandConstraints.cpp" line="6258"/>
       <source>Add distance from vertical axis constraint</source>
       <translation>Pridá väzbu vzdialenosti od zvislej osy</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6012"/>
-      <location filename="../../CommandConstraints.cpp" line="6269"/>
+      <location filename="../../CommandConstraints.cpp" line="6014"/>
+      <location filename="../../CommandConstraints.cpp" line="6271"/>
       <source>Add point to point distance constraint</source>
       <translation>Pridať väzbu vzdialenosti dvoch bodov</translation>
     </message>
@@ -368,13 +368,13 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Pridať väzbu vzdialenosti bodu od čiary</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6101"/>
-      <location filename="../../CommandConstraints.cpp" line="6393"/>
+      <location filename="../../CommandConstraints.cpp" line="6103"/>
+      <location filename="../../CommandConstraints.cpp" line="6395"/>
       <source>Add circle to circle distance constraint</source>
       <translation>Pridať väzbu vzdialenosti dvoch kružníc</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6132"/>
+      <location filename="../../CommandConstraints.cpp" line="6134"/>
       <source>Add circle to line distance constraint</source>
       <translation>Pridať väzbu vzdialenosti kružnice od čiary</translation>
     </message>
@@ -383,16 +383,16 @@ neplatné väzby a degenerovanú geometriu</translation>
       <location filename="../../CommandConstraints.cpp" line="3195"/>
       <location filename="../../CommandConstraints.cpp" line="3263"/>
       <location filename="../../CommandConstraints.cpp" line="3347"/>
-      <location filename="../../CommandConstraints.cpp" line="6180"/>
-      <location filename="../../CommandConstraints.cpp" line="6196"/>
-      <location filename="../../CommandConstraints.cpp" line="6305"/>
+      <location filename="../../CommandConstraints.cpp" line="6182"/>
+      <location filename="../../CommandConstraints.cpp" line="6198"/>
+      <location filename="../../CommandConstraints.cpp" line="6307"/>
       <source>Add length constraint</source>
       <translation>Pridať väzbu dĺžky</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2307"/>
       <location filename="../../CommandConstraints.cpp" line="2566"/>
-      <location filename="../../CommandConstraints.cpp" line="4059"/>
+      <location filename="../../CommandConstraints.cpp" line="4061"/>
       <source>Dimension</source>
       <translation>Kóta</translation>
     </message>
@@ -409,7 +409,7 @@ neplatné väzby a degenerovanú geometriu</translation>
     <message>
       <location filename="../../CommandConstraints.cpp" line="3055"/>
       <location filename="../../CommandConstraints.cpp" line="3669"/>
-      <location filename="../../CommandConstraints.cpp" line="3906"/>
+      <location filename="../../CommandConstraints.cpp" line="3908"/>
       <source>Add Distance constraint</source>
       <translation>Pridať väzbu vzdialenosti</translation>
     </message>
@@ -457,7 +457,7 @@ neplatné väzby a degenerovanú geometriu</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="3214"/>
-      <location filename="../../CommandConstraints.cpp" line="4905"/>
+      <location filename="../../CommandConstraints.cpp" line="4907"/>
       <source>Add Block constraint</source>
       <translation>Pridať väzbu zablokovania</translation>
     </message>
@@ -480,12 +480,12 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Pridať väzby rovnosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10422"/>
+      <location filename="../../CommandConstraints.cpp" line="10424"/>
       <source>Add Group constraint</source>
       <translation>Pridať skupinovú väzbu</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10842"/>
+      <location filename="../../CommandConstraints.cpp" line="10844"/>
       <source>Activate/Deactivate constraints</source>
       <translation>Aktivovať alebo deaktivovať väzby</translation>
     </message>
@@ -501,18 +501,18 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Pridať väzbu sústrednosti a dĺžky</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="3886"/>
+      <location filename="../../CommandConstraints.cpp" line="3888"/>
       <source>Add DistanceX constraint</source>
       <translation>Pridať väzbu vzdialenosti X</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="3896"/>
+      <location filename="../../CommandConstraints.cpp" line="3898"/>
       <source>Add DistanceY constraint</source>
       <translation>Pridať väzbu vzdialenosti Y</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5236"/>
-      <location filename="../../CommandConstraints.cpp" line="5422"/>
+      <location filename="../../CommandConstraints.cpp" line="5238"/>
+      <location filename="../../CommandConstraints.cpp" line="5424"/>
       <source>Add point on object constraint</source>
       <translation>Pridať väzbu bodu na objekt</translation>
     </message>
@@ -523,92 +523,92 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Pridať väzbu dĺžky oblúka</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6044"/>
-      <location filename="../../CommandConstraints.cpp" line="6346"/>
+      <location filename="../../CommandConstraints.cpp" line="6046"/>
+      <location filename="../../CommandConstraints.cpp" line="6348"/>
       <source>Add point to line distance constraint</source>
       <translation>Pridať väzbu vzdialenosti bodu od čiary</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6062"/>
+      <location filename="../../CommandConstraints.cpp" line="6064"/>
       <source>Add point to circle distance constraint</source>
       <translation>Pridať väzbu vzdialenosti bodu ku kružnici</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6542"/>
-      <location filename="../../CommandConstraints.cpp" line="6663"/>
+      <location filename="../../CommandConstraints.cpp" line="6544"/>
+      <location filename="../../CommandConstraints.cpp" line="6665"/>
       <source>Add point to point horizontal distance constraint</source>
       <translation>Pridá zaväzbenie vodorovnej vzdialenosti dvoch bodov</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6576"/>
+      <location filename="../../CommandConstraints.cpp" line="6578"/>
       <source>Add fixed x-coordinate constraint</source>
       <translation>Pridá fixné zaväzbenie súradnice x</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6543"/>
-      <location filename="../../CommandConstraints.cpp" line="6664"/>
+      <location filename="../../CommandConstraints.cpp" line="6545"/>
+      <location filename="../../CommandConstraints.cpp" line="6666"/>
       <source>Add point to point vertical distance constraint</source>
       <translation>Pridá zaväzbenie zvislej vzdialenosti dvoch bodov</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6577"/>
+      <location filename="../../CommandConstraints.cpp" line="6579"/>
       <source>Add fixed y-coordinate constraint</source>
       <translation>Pridá fixné zaväzbenie súradnice y</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6833"/>
-      <location filename="../../CommandConstraints.cpp" line="6872"/>
+      <location filename="../../CommandConstraints.cpp" line="6835"/>
+      <location filename="../../CommandConstraints.cpp" line="6874"/>
       <source>Add parallel constraint</source>
       <translation>Vytvorí rovnobežné zaväzbenie</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6965"/>
-      <location filename="../../CommandConstraints.cpp" line="7001"/>
-      <location filename="../../CommandConstraints.cpp" line="7098"/>
-      <location filename="../../CommandConstraints.cpp" line="7256"/>
-      <location filename="../../CommandConstraints.cpp" line="7303"/>
-      <location filename="../../CommandConstraints.cpp" line="7450"/>
-      <location filename="../../CommandConstraints.cpp" line="7495"/>
-      <location filename="../../CommandConstraints.cpp" line="7549"/>
+      <location filename="../../CommandConstraints.cpp" line="6967"/>
+      <location filename="../../CommandConstraints.cpp" line="7003"/>
+      <location filename="../../CommandConstraints.cpp" line="7100"/>
+      <location filename="../../CommandConstraints.cpp" line="7258"/>
+      <location filename="../../CommandConstraints.cpp" line="7305"/>
+      <location filename="../../CommandConstraints.cpp" line="7452"/>
+      <location filename="../../CommandConstraints.cpp" line="7497"/>
+      <location filename="../../CommandConstraints.cpp" line="7551"/>
       <source>Add perpendicular constraint</source>
       <translation>Pridá kolmé zaväzbenie</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7134"/>
+      <location filename="../../CommandConstraints.cpp" line="7136"/>
       <source>Add perpendicularity constraint</source>
       <translation>Pridá zaväzbenie kolmosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7682"/>
+      <location filename="../../CommandConstraints.cpp" line="7684"/>
       <source>Swap coincident+tangency with ptp tangency</source>
       <translation>Nahradiť totožnosť a dotyk dotykom v spoločnom bode</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7786"/>
-      <location filename="../../CommandConstraints.cpp" line="7885"/>
-      <location filename="../../CommandConstraints.cpp" line="7931"/>
-      <location filename="../../CommandConstraints.cpp" line="8137"/>
-      <location filename="../../CommandConstraints.cpp" line="8327"/>
-      <location filename="../../CommandConstraints.cpp" line="8396"/>
-      <location filename="../../CommandConstraints.cpp" line="8426"/>
+      <location filename="../../CommandConstraints.cpp" line="7788"/>
+      <location filename="../../CommandConstraints.cpp" line="7887"/>
+      <location filename="../../CommandConstraints.cpp" line="7933"/>
+      <location filename="../../CommandConstraints.cpp" line="8139"/>
+      <location filename="../../CommandConstraints.cpp" line="8329"/>
+      <location filename="../../CommandConstraints.cpp" line="8398"/>
+      <location filename="../../CommandConstraints.cpp" line="8428"/>
       <source>Add tangent constraint</source>
       <translation>Pridať väzbu dotyčnicou</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7974"/>
-      <location filename="../../CommandConstraints.cpp" line="7988"/>
-      <location filename="../../CommandConstraints.cpp" line="8002"/>
-      <location filename="../../CommandConstraints.cpp" line="8029"/>
-      <location filename="../../CommandConstraints.cpp" line="8044"/>
-      <location filename="../../CommandConstraints.cpp" line="8071"/>
-      <location filename="../../CommandConstraints.cpp" line="8086"/>
-      <location filename="../../CommandConstraints.cpp" line="8114"/>
-      <location filename="../../CommandConstraints.cpp" line="8214"/>
-      <location filename="../../CommandConstraints.cpp" line="8228"/>
-      <location filename="../../CommandConstraints.cpp" line="8243"/>
-      <location filename="../../CommandConstraints.cpp" line="8270"/>
-      <location filename="../../CommandConstraints.cpp" line="8285"/>
-      <location filename="../../CommandConstraints.cpp" line="8312"/>
+      <location filename="../../CommandConstraints.cpp" line="7976"/>
+      <location filename="../../CommandConstraints.cpp" line="7990"/>
+      <location filename="../../CommandConstraints.cpp" line="8004"/>
+      <location filename="../../CommandConstraints.cpp" line="8031"/>
+      <location filename="../../CommandConstraints.cpp" line="8046"/>
+      <location filename="../../CommandConstraints.cpp" line="8073"/>
+      <location filename="../../CommandConstraints.cpp" line="8088"/>
+      <location filename="../../CommandConstraints.cpp" line="8116"/>
+      <location filename="../../CommandConstraints.cpp" line="8216"/>
+      <location filename="../../CommandConstraints.cpp" line="8230"/>
+      <location filename="../../CommandConstraints.cpp" line="8245"/>
+      <location filename="../../CommandConstraints.cpp" line="8272"/>
+      <location filename="../../CommandConstraints.cpp" line="8287"/>
+      <location filename="../../CommandConstraints.cpp" line="8314"/>
       <source>Add tangent constraint point</source>
       <translation>Pridať bod väzby dotyčnicou</translation>
     </message>
@@ -617,58 +617,58 @@ neplatné väzby a degenerovanú geometriu</translation>
       <location filename="../../CommandConstraints.cpp" line="3311"/>
       <location filename="../../CommandConstraints.cpp" line="3318"/>
       <location filename="../../CommandConstraints.cpp" line="3323"/>
-      <location filename="../../CommandConstraints.cpp" line="8499"/>
+      <location filename="../../CommandConstraints.cpp" line="8501"/>
       <source>Add radius constraint</source>
       <translation>Pridá zaväzbenie polomeru</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8501"/>
+      <location filename="../../CommandConstraints.cpp" line="8503"/>
       <source>Add diameter constraint</source>
       <translation>Pridá zaväzbenie priemeru</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8503"/>
+      <location filename="../../CommandConstraints.cpp" line="8505"/>
       <source>Add radiam constraint</source>
       <translation>Pridá automatické zaväzbenie polomeru/priemeru</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="570"/>
-      <location filename="../../CommandConstraints.cpp" line="9199"/>
-      <location filename="../../CommandConstraints.cpp" line="9303"/>
-      <location filename="../../CommandConstraints.cpp" line="9318"/>
-      <location filename="../../CommandConstraints.cpp" line="9396"/>
-      <location filename="../../CommandConstraints.cpp" line="9425"/>
+      <location filename="../../CommandConstraints.cpp" line="9201"/>
+      <location filename="../../CommandConstraints.cpp" line="9305"/>
+      <location filename="../../CommandConstraints.cpp" line="9320"/>
+      <location filename="../../CommandConstraints.cpp" line="9398"/>
+      <location filename="../../CommandConstraints.cpp" line="9427"/>
       <source>Add angle constraint</source>
       <translation>Pridá uhlové zaväzbenie</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7705"/>
+      <location filename="../../CommandConstraints.cpp" line="7707"/>
       <source>Swap point on object and tangency with point to curve tangency</source>
       <translation>Nahradiť bod na objekte a dotyk dotykom bodu s krivkou</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9649"/>
-      <location filename="../../CommandConstraints.cpp" line="9699"/>
+      <location filename="../../CommandConstraints.cpp" line="9651"/>
+      <location filename="../../CommandConstraints.cpp" line="9701"/>
       <source>Add equality constraint</source>
       <translation>Pridať väzbu rovnosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9845"/>
-      <location filename="../../CommandConstraints.cpp" line="9899"/>
-      <location filename="../../CommandConstraints.cpp" line="9915"/>
-      <location filename="../../CommandConstraints.cpp" line="10026"/>
-      <location filename="../../CommandConstraints.cpp" line="10065"/>
-      <location filename="../../CommandConstraints.cpp" line="10136"/>
+      <location filename="../../CommandConstraints.cpp" line="9847"/>
+      <location filename="../../CommandConstraints.cpp" line="9901"/>
+      <location filename="../../CommandConstraints.cpp" line="9917"/>
+      <location filename="../../CommandConstraints.cpp" line="10028"/>
+      <location filename="../../CommandConstraints.cpp" line="10067"/>
+      <location filename="../../CommandConstraints.cpp" line="10138"/>
       <source>Add symmetric constraint</source>
       <translation>Pridá zaväzbenie symetriou</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10293"/>
+      <location filename="../../CommandConstraints.cpp" line="10295"/>
       <source>Add Snell's law constraint</source>
       <translation>Pridá zaväzbenie Snellovým zákonom (lom svetla)</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10755"/>
+      <location filename="../../CommandConstraints.cpp" line="10757"/>
       <source>Toggle constraint to driving/reference</source>
       <translation>Prepnúť zaväzbenie na riadiace/referenčné</translation>
     </message>
@@ -769,8 +769,8 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Rozdeliť hranu</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerExternal.h" line="181"/>
       <location filename="../../CommandConstraints.cpp" line="2049"/>
+      <location filename="../../DrawSketchHandlerExternal.h" line="181"/>
       <source>Add external geometry</source>
       <translation>Pridať externú geometriu</translation>
     </message>
@@ -845,8 +845,8 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Zmazať všetku geometriu</translation>
     </message>
     <message>
-      <location filename="../../CommandSketcherTools.cpp" line="2273"/>
       <location filename="../../TaskSketcherConstraints.cpp" line="1245"/>
+      <location filename="../../CommandSketcherTools.cpp" line="2273"/>
       <source>Delete all constraints</source>
       <translation>Vymazať všetky väzby</translation>
     </message>
@@ -901,9 +901,9 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Potiahnuť väzbu</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderSketch.cpp" line="1666"/>
-      <location filename="../../CommandConstraints.cpp" line="10620"/>
       <location filename="../../TaskSketcherConstraints.cpp" line="1350"/>
+      <location filename="../../CommandConstraints.cpp" line="10622"/>
+      <location filename="../../ViewProviderSketch.cpp" line="1666"/>
       <source>Modify sketch constraints</source>
       <translation>Upraví zaväzbenia náčrtu</translation>
     </message>
@@ -982,9 +982,9 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Pridať B-spline skice</translation>
     </message>
     <message>
-      <location filename="../../EditTextDialog.cpp" line="115"/>
-      <source>Modify sketch text constraint</source>
-      <translation>Upraviť textovú väzbu skice</translation>
+      <location filename="../../DrawSketchHandlerText.h" line="131"/>
+      <source>Add sketch Text</source>
+      <translation>Pridať text skice</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerArcOfParabola.h" line="170"/>
@@ -992,9 +992,9 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Pridať parabolický oblúk skice</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerText.h" line="131"/>
-      <source>Add sketch Text</source>
-      <translation>Pridať text skice</translation>
+      <location filename="../../EditTextDialog.cpp" line="115"/>
+      <source>Modify sketch text constraint</source>
+      <translation>Upraviť textovú väzbu skice</translation>
     </message>
   </context>
   <context>
@@ -1180,20 +1180,6 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Nepripájať</translation>
     </message>
     <message>
-      <location filename="../../CommandSketcherBSpline.cpp" line="169"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="271"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="356"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="450"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="518"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="607"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="661"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="1050"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="1171"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="116"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="127"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="157"/>
-      <location filename="../../CommandAlterGeometry.cpp" line="231"/>
-      <location filename="../../CommandAlterGeometry.cpp" line="242"/>
       <location filename="../../CommandSketcherTools.cpp" line="468"/>
       <location filename="../../CommandSketcherTools.cpp" line="1118"/>
       <location filename="../../CommandSketcherTools.cpp" line="1447"/>
@@ -1206,109 +1192,123 @@ neplatné väzby a degenerovanú geometriu</translation>
       <location filename="../../CommandSketcherTools.cpp" line="2345"/>
       <location filename="../../CommandSketcherTools.cpp" line="2392"/>
       <location filename="../../CommandSketcherTools.cpp" line="2457"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="169"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="271"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="356"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="450"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="518"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="607"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="661"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="1050"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="1171"/>
+      <location filename="../../CommandAlterGeometry.cpp" line="231"/>
+      <location filename="../../CommandAlterGeometry.cpp" line="242"/>
       <location filename="../../CommandConstraints.cpp" line="480"/>
       <location filename="../../CommandConstraints.cpp" line="487"/>
       <location filename="../../CommandConstraints.cpp" line="3648"/>
       <location filename="../../CommandConstraints.cpp" line="3807"/>
       <location filename="../../CommandConstraints.cpp" line="3823"/>
-      <location filename="../../CommandConstraints.cpp" line="4208"/>
-      <location filename="../../CommandConstraints.cpp" line="4622"/>
-      <location filename="../../CommandConstraints.cpp" line="4884"/>
-      <location filename="../../CommandConstraints.cpp" line="5230"/>
-      <location filename="../../CommandConstraints.cpp" line="5253"/>
-      <location filename="../../CommandConstraints.cpp" line="5283"/>
-      <location filename="../../CommandConstraints.cpp" line="5300"/>
-      <location filename="../../CommandConstraints.cpp" line="5437"/>
-      <location filename="../../CommandConstraints.cpp" line="5458"/>
-      <location filename="../../CommandConstraints.cpp" line="5487"/>
-      <location filename="../../CommandConstraints.cpp" line="5605"/>
-      <location filename="../../CommandConstraints.cpp" line="5612"/>
-      <location filename="../../CommandConstraints.cpp" line="5619"/>
-      <location filename="../../CommandConstraints.cpp" line="5957"/>
-      <location filename="../../CommandConstraints.cpp" line="6159"/>
-      <location filename="../../CommandConstraints.cpp" line="6167"/>
-      <location filename="../../CommandConstraints.cpp" line="6211"/>
-      <location filename="../../CommandConstraints.cpp" line="6320"/>
-      <location filename="../../CommandConstraints.cpp" line="6408"/>
-      <location filename="../../CommandConstraints.cpp" line="6475"/>
-      <location filename="../../CommandConstraints.cpp" line="6510"/>
-      <location filename="../../CommandConstraints.cpp" line="6564"/>
-      <location filename="../../CommandConstraints.cpp" line="6594"/>
-      <location filename="../../CommandConstraints.cpp" line="6638"/>
-      <location filename="../../CommandConstraints.cpp" line="6818"/>
-      <location filename="../../CommandConstraints.cpp" line="6827"/>
-      <location filename="../../CommandConstraints.cpp" line="6861"/>
-      <location filename="../../CommandConstraints.cpp" line="6944"/>
-      <location filename="../../CommandConstraints.cpp" line="6996"/>
-      <location filename="../../CommandConstraints.cpp" line="7070"/>
-      <location filename="../../CommandConstraints.cpp" line="7080"/>
-      <location filename="../../CommandConstraints.cpp" line="7118"/>
-      <location filename="../../CommandConstraints.cpp" line="7129"/>
-      <location filename="../../CommandConstraints.cpp" line="7156"/>
-      <location filename="../../CommandConstraints.cpp" line="7177"/>
-      <location filename="../../CommandConstraints.cpp" line="7350"/>
-      <location filename="../../CommandConstraints.cpp" line="7371"/>
-      <location filename="../../CommandConstraints.cpp" line="7544"/>
-      <location filename="../../CommandConstraints.cpp" line="7747"/>
-      <location filename="../../CommandConstraints.cpp" line="7781"/>
-      <location filename="../../CommandConstraints.cpp" line="7850"/>
-      <location filename="../../CommandConstraints.cpp" line="7870"/>
-      <location filename="../../CommandConstraints.cpp" line="7879"/>
-      <location filename="../../CommandConstraints.cpp" line="7905"/>
-      <location filename="../../CommandConstraints.cpp" line="7914"/>
-      <location filename="../../CommandConstraints.cpp" line="7925"/>
-      <location filename="../../CommandConstraints.cpp" line="7950"/>
-      <location filename="../../CommandConstraints.cpp" line="8131"/>
-      <location filename="../../CommandConstraints.cpp" line="8171"/>
-      <location filename="../../CommandConstraints.cpp" line="8188"/>
-      <location filename="../../CommandConstraints.cpp" line="8379"/>
-      <location filename="../../CommandConstraints.cpp" line="8421"/>
-      <location filename="../../CommandConstraints.cpp" line="8544"/>
-      <location filename="../../CommandConstraints.cpp" line="8594"/>
-      <location filename="../../CommandConstraints.cpp" line="8618"/>
-      <location filename="../../CommandConstraints.cpp" line="8626"/>
-      <location filename="../../CommandConstraints.cpp" line="8752"/>
-      <location filename="../../CommandConstraints.cpp" line="8760"/>
-      <location filename="../../CommandConstraints.cpp" line="9156"/>
-      <location filename="../../CommandConstraints.cpp" line="9192"/>
-      <location filename="../../CommandConstraints.cpp" line="9278"/>
-      <location filename="../../CommandConstraints.cpp" line="9291"/>
-      <location filename="../../CommandConstraints.cpp" line="9334"/>
-      <location filename="../../CommandConstraints.cpp" line="9418"/>
-      <location filename="../../CommandConstraints.cpp" line="9548"/>
-      <location filename="../../CommandConstraints.cpp" line="9566"/>
-      <location filename="../../CommandConstraints.cpp" line="9573"/>
-      <location filename="../../CommandConstraints.cpp" line="9594"/>
-      <location filename="../../CommandConstraints.cpp" line="9627"/>
-      <location filename="../../CommandConstraints.cpp" line="9643"/>
-      <location filename="../../CommandConstraints.cpp" line="9693"/>
-      <location filename="../../CommandConstraints.cpp" line="9781"/>
-      <location filename="../../CommandConstraints.cpp" line="9814"/>
-      <location filename="../../CommandConstraints.cpp" line="9825"/>
-      <location filename="../../CommandConstraints.cpp" line="9838"/>
-      <location filename="../../CommandConstraints.cpp" line="9861"/>
-      <location filename="../../CommandConstraints.cpp" line="9892"/>
-      <location filename="../../CommandConstraints.cpp" line="9932"/>
-      <location filename="../../CommandConstraints.cpp" line="9963"/>
-      <location filename="../../CommandConstraints.cpp" line="9978"/>
-      <location filename="../../CommandConstraints.cpp" line="10019"/>
-      <location filename="../../CommandConstraints.cpp" line="10041"/>
-      <location filename="../../CommandConstraints.cpp" line="10103"/>
-      <location filename="../../CommandConstraints.cpp" line="10113"/>
-      <location filename="../../CommandConstraints.cpp" line="10123"/>
-      <location filename="../../CommandConstraints.cpp" line="10194"/>
-      <location filename="../../CommandConstraints.cpp" line="10204"/>
-      <location filename="../../CommandConstraints.cpp" line="10229"/>
-      <location filename="../../CommandConstraints.cpp" line="10239"/>
-      <location filename="../../CommandConstraints.cpp" line="10257"/>
-      <location filename="../../CommandConstraints.cpp" line="10383"/>
-      <location filename="../../CommandConstraints.cpp" line="10393"/>
-      <location filename="../../CommandConstraints.cpp" line="10625"/>
-      <location filename="../../CommandConstraints.cpp" line="10701"/>
-      <location filename="../../CommandConstraints.cpp" line="10713"/>
-      <location filename="../../CommandConstraints.cpp" line="10749"/>
-      <location filename="../../CommandConstraints.cpp" line="10824"/>
-      <location filename="../../CommandConstraints.cpp" line="10836"/>
+      <location filename="../../CommandConstraints.cpp" line="4210"/>
+      <location filename="../../CommandConstraints.cpp" line="4624"/>
+      <location filename="../../CommandConstraints.cpp" line="4886"/>
+      <location filename="../../CommandConstraints.cpp" line="5232"/>
+      <location filename="../../CommandConstraints.cpp" line="5255"/>
+      <location filename="../../CommandConstraints.cpp" line="5285"/>
+      <location filename="../../CommandConstraints.cpp" line="5302"/>
+      <location filename="../../CommandConstraints.cpp" line="5439"/>
+      <location filename="../../CommandConstraints.cpp" line="5460"/>
+      <location filename="../../CommandConstraints.cpp" line="5489"/>
+      <location filename="../../CommandConstraints.cpp" line="5607"/>
+      <location filename="../../CommandConstraints.cpp" line="5614"/>
+      <location filename="../../CommandConstraints.cpp" line="5621"/>
+      <location filename="../../CommandConstraints.cpp" line="5959"/>
+      <location filename="../../CommandConstraints.cpp" line="6161"/>
+      <location filename="../../CommandConstraints.cpp" line="6169"/>
+      <location filename="../../CommandConstraints.cpp" line="6213"/>
+      <location filename="../../CommandConstraints.cpp" line="6322"/>
+      <location filename="../../CommandConstraints.cpp" line="6410"/>
+      <location filename="../../CommandConstraints.cpp" line="6477"/>
+      <location filename="../../CommandConstraints.cpp" line="6512"/>
+      <location filename="../../CommandConstraints.cpp" line="6566"/>
+      <location filename="../../CommandConstraints.cpp" line="6596"/>
+      <location filename="../../CommandConstraints.cpp" line="6640"/>
+      <location filename="../../CommandConstraints.cpp" line="6820"/>
+      <location filename="../../CommandConstraints.cpp" line="6829"/>
+      <location filename="../../CommandConstraints.cpp" line="6863"/>
+      <location filename="../../CommandConstraints.cpp" line="6946"/>
+      <location filename="../../CommandConstraints.cpp" line="6998"/>
+      <location filename="../../CommandConstraints.cpp" line="7072"/>
+      <location filename="../../CommandConstraints.cpp" line="7082"/>
+      <location filename="../../CommandConstraints.cpp" line="7120"/>
+      <location filename="../../CommandConstraints.cpp" line="7131"/>
+      <location filename="../../CommandConstraints.cpp" line="7158"/>
+      <location filename="../../CommandConstraints.cpp" line="7179"/>
+      <location filename="../../CommandConstraints.cpp" line="7352"/>
+      <location filename="../../CommandConstraints.cpp" line="7373"/>
+      <location filename="../../CommandConstraints.cpp" line="7546"/>
+      <location filename="../../CommandConstraints.cpp" line="7749"/>
+      <location filename="../../CommandConstraints.cpp" line="7783"/>
+      <location filename="../../CommandConstraints.cpp" line="7852"/>
+      <location filename="../../CommandConstraints.cpp" line="7872"/>
+      <location filename="../../CommandConstraints.cpp" line="7881"/>
+      <location filename="../../CommandConstraints.cpp" line="7907"/>
+      <location filename="../../CommandConstraints.cpp" line="7916"/>
+      <location filename="../../CommandConstraints.cpp" line="7927"/>
+      <location filename="../../CommandConstraints.cpp" line="7952"/>
+      <location filename="../../CommandConstraints.cpp" line="8133"/>
+      <location filename="../../CommandConstraints.cpp" line="8173"/>
+      <location filename="../../CommandConstraints.cpp" line="8190"/>
+      <location filename="../../CommandConstraints.cpp" line="8381"/>
+      <location filename="../../CommandConstraints.cpp" line="8423"/>
+      <location filename="../../CommandConstraints.cpp" line="8546"/>
+      <location filename="../../CommandConstraints.cpp" line="8596"/>
+      <location filename="../../CommandConstraints.cpp" line="8620"/>
+      <location filename="../../CommandConstraints.cpp" line="8628"/>
+      <location filename="../../CommandConstraints.cpp" line="8754"/>
+      <location filename="../../CommandConstraints.cpp" line="8762"/>
+      <location filename="../../CommandConstraints.cpp" line="9158"/>
+      <location filename="../../CommandConstraints.cpp" line="9194"/>
+      <location filename="../../CommandConstraints.cpp" line="9280"/>
+      <location filename="../../CommandConstraints.cpp" line="9293"/>
+      <location filename="../../CommandConstraints.cpp" line="9336"/>
+      <location filename="../../CommandConstraints.cpp" line="9420"/>
+      <location filename="../../CommandConstraints.cpp" line="9550"/>
+      <location filename="../../CommandConstraints.cpp" line="9568"/>
+      <location filename="../../CommandConstraints.cpp" line="9575"/>
+      <location filename="../../CommandConstraints.cpp" line="9596"/>
+      <location filename="../../CommandConstraints.cpp" line="9629"/>
+      <location filename="../../CommandConstraints.cpp" line="9645"/>
+      <location filename="../../CommandConstraints.cpp" line="9695"/>
+      <location filename="../../CommandConstraints.cpp" line="9783"/>
+      <location filename="../../CommandConstraints.cpp" line="9816"/>
+      <location filename="../../CommandConstraints.cpp" line="9827"/>
+      <location filename="../../CommandConstraints.cpp" line="9840"/>
+      <location filename="../../CommandConstraints.cpp" line="9863"/>
+      <location filename="../../CommandConstraints.cpp" line="9894"/>
+      <location filename="../../CommandConstraints.cpp" line="9934"/>
+      <location filename="../../CommandConstraints.cpp" line="9965"/>
+      <location filename="../../CommandConstraints.cpp" line="9980"/>
+      <location filename="../../CommandConstraints.cpp" line="10021"/>
+      <location filename="../../CommandConstraints.cpp" line="10043"/>
+      <location filename="../../CommandConstraints.cpp" line="10105"/>
+      <location filename="../../CommandConstraints.cpp" line="10115"/>
+      <location filename="../../CommandConstraints.cpp" line="10125"/>
+      <location filename="../../CommandConstraints.cpp" line="10196"/>
+      <location filename="../../CommandConstraints.cpp" line="10206"/>
+      <location filename="../../CommandConstraints.cpp" line="10231"/>
+      <location filename="../../CommandConstraints.cpp" line="10241"/>
+      <location filename="../../CommandConstraints.cpp" line="10259"/>
+      <location filename="../../CommandConstraints.cpp" line="10385"/>
+      <location filename="../../CommandConstraints.cpp" line="10395"/>
+      <location filename="../../CommandConstraints.cpp" line="10627"/>
+      <location filename="../../CommandConstraints.cpp" line="10703"/>
+      <location filename="../../CommandConstraints.cpp" line="10715"/>
+      <location filename="../../CommandConstraints.cpp" line="10751"/>
+      <location filename="../../CommandConstraints.cpp" line="10826"/>
+      <location filename="../../CommandConstraints.cpp" line="10838"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="116"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="127"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="157"/>
       <source>Wrong selection</source>
       <translation>Nesprávny výber</translation>
     </message>
@@ -1349,113 +1349,81 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Aspoň jeden z vybraných prvkov musí byť na skici.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4172"/>
-      <location filename="../../CommandConstraints.cpp" line="4181"/>
-      <location filename="../../CommandConstraints.cpp" line="4241"/>
-      <location filename="../../CommandConstraints.cpp" line="4265"/>
-      <location filename="../../CommandConstraints.cpp" line="4319"/>
-      <location filename="../../CommandConstraints.cpp" line="4348"/>
+      <location filename="../../CommandConstraints.cpp" line="4174"/>
+      <location filename="../../CommandConstraints.cpp" line="4183"/>
+      <location filename="../../CommandConstraints.cpp" line="4243"/>
+      <location filename="../../CommandConstraints.cpp" line="4267"/>
+      <location filename="../../CommandConstraints.cpp" line="4321"/>
+      <location filename="../../CommandConstraints.cpp" line="4350"/>
       <source>Impossible constraint</source>
       <translation>Zaväzbenie nie je možné</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4242"/>
-      <location filename="../../CommandConstraints.cpp" line="4349"/>
+      <location filename="../../CommandConstraints.cpp" line="4244"/>
+      <location filename="../../CommandConstraints.cpp" line="4351"/>
       <source>The selected edge is not a line segment.</source>
       <translation>Vybraná hrana nie je úsečka.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4164"/>
-      <location filename="../../CommandConstraints.cpp" line="4895"/>
-      <location filename="../../CommandConstraints.cpp" line="4947"/>
+      <location filename="../../CommandConstraints.cpp" line="4166"/>
+      <location filename="../../CommandConstraints.cpp" line="4897"/>
+      <location filename="../../CommandConstraints.cpp" line="4949"/>
       <source>Double constraint</source>
       <translation>Dvojité zaväzbenie</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4165"/>
+      <location filename="../../CommandConstraints.cpp" line="4167"/>
       <source>The selected edge already has a horizontal constraint!</source>
       <translation>Vybraná hrana už má vodorovnú väzbu!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4173"/>
+      <location filename="../../CommandConstraints.cpp" line="4175"/>
       <source>The selected edge already has a vertical constraint!</source>
       <translation>Vybraná hrana už má zvislú väzbu!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4320"/>
+      <location filename="../../CommandConstraints.cpp" line="4322"/>
       <source>There are more than one fixed points selected. Select a maximum of one fixed point!</source>
       <translation>Je vybraných viac pevných bodov. Vyberte najviac jeden pevný bod!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4623"/>
+      <location filename="../../CommandConstraints.cpp" line="4625"/>
       <source>Select one vertex from the sketch other than the origin.</source>
       <translation>Vyberte jeden vrchol skice mimo začiatku súradnicovej sústavy.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4866"/>
+      <location filename="../../CommandConstraints.cpp" line="4868"/>
       <source>Wrong solver status</source>
       <translation>Nesprávny stav riešiteľa</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4885"/>
+      <location filename="../../CommandConstraints.cpp" line="4887"/>
       <source>Select one edge from the sketch.</source>
       <translation>Vyberte jednu hranu skice.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5284"/>
+      <location filename="../../CommandConstraints.cpp" line="5286"/>
       <source>None of the selected points were constrained onto the respective curves, because they are part of the same element, they are both external geometry, or the edge is not eligible.</source>
       <translation>Žiadny z vybraných bodov sa neviaže na príslušnú krivku, pretože patria k tomu istému prvku, oba sú externou geometriou alebo hrana túto väzbu nepodporuje.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8132"/>
+      <location filename="../../CommandConstraints.cpp" line="8134"/>
       <source>Only tangent-via-point is supported with a B-spline.</source>
       <translation>Pri B-spline je podporovaná iba dotyková väzba cez bod.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8627"/>
+      <location filename="../../CommandConstraints.cpp" line="8629"/>
       <source>Select either only one or more B-spline poles or only one or more arcs or circles from the sketch, but not mixed.</source>
       <translation>Zo skice vyberte buď jeden alebo viac riadiacich bodov B-splinu, alebo jeden alebo viac oblúkov či kružníc. Tieto typy nekombinujte.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9782"/>
-      <location filename="../../CommandConstraints.cpp" line="9862"/>
-      <location filename="../../CommandConstraints.cpp" line="9933"/>
-      <location filename="../../CommandConstraints.cpp" line="10042"/>
-      <source>Select two points and a symmetry line, two points and a symmetry point, an element and a symmetry line or an element and a symmetry point from the sketch.</source>
-      <translation>Zo skice vyberte dva body a os súmernosti, dva body a stred súmernosti, prvok a os súmernosti alebo prvok a stred súmernosti.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="9815"/>
-      <location filename="../../CommandConstraints.cpp" line="9979"/>
-      <location filename="../../CommandConstraints.cpp" line="10114"/>
-      <source>Cannot add a symmetry constraint because the first selected element has no endpoints. Select a line or an open curve instead.</source>
-      <translation>Väzbu súmernosti nemožno pridať, pretože prvý vybraný prvok nemá koncové body. Vyberte čiaru alebo otvorenú krivku.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="9826"/>
-      <location filename="../../CommandConstraints.cpp" line="10124"/>
-      <source>Cannot add a symmetry constraint because the second selected element is not a line. Select a line or an axis instead.</source>
-      <translation>Väzbu súmernosti nemožno pridať, pretože druhý vybraný prvok nie je čiara. Vyberte čiaru alebo os.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="9839"/>
-      <location filename="../../CommandConstraints.cpp" line="9964"/>
-      <source>Cannot add a symmetry constraint between an element and its end points!</source>
-      <translation>Medzi prvkom a jeho koncovými bodmi nemožno pridať väzbu súmernosti!</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="10104"/>
-      <source>Cannot add a symmetry constraint between an element and itself.</source>
-      <translation>Prvok nemožno naviazať súmerne na seba samého.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="10179"/>
+      <location filename="../../CommandConstraints.cpp" line="10181"/>
       <source>Select two endpoints of lines to act as rays, and an edge representing a boundary. The first selected point corresponds to index n1, second to n2, and the value sets the ratio n2/n1.</source>
       <comment>Constraint_SnellsLaw</comment>
       <translation>Vyberte dva koncové body čiar, ktoré budú slúžiť ako lúče, a hranu predstavujúcu rozhranie. Prvý vybraný bod zodpovedá indexu n1, druhý indexu n2 a hodnota určuje pomer n2/n1.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10205"/>
+      <location filename="../../CommandConstraints.cpp" line="10207"/>
       <source>Number of selected objects is not 3</source>
       <translation>Počet vybraných objektov nie je 3</translation>
     </message>
@@ -1467,172 +1435,172 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Chyba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5150"/>
+      <location filename="../../CommandConstraints.cpp" line="5152"/>
       <source>Endpoint to endpoint tangency was applied instead.</source>
       <translation>Namiesto toho sa použila dotyková väzba medzi koncovými bodmi.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5301"/>
+      <location filename="../../CommandConstraints.cpp" line="5303"/>
       <source>Select two or more vertices from the sketch for a coincident constraint, or two or more circles, ellipses, arcs or arcs of ellipse for a concentric constraint.</source>
       <translation>Na väzbu totožnosti vyberte dva alebo viac vrcholov skice. Na väzbu sústrednosti vyberte dve alebo viac kružníc, elíps, oblúkov alebo eliptických oblúkov.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5488"/>
+      <location filename="../../CommandConstraints.cpp" line="5490"/>
       <source>Select two vertices from the sketch for a coincident constraint, or two circles, ellipses, arcs or arcs of ellipse for a concentric constraint.</source>
       <translation>Na väzbu totožnosti vyberte dva vrcholy skice. Na väzbu sústrednosti vyberte dve kružnice, elipsy, oblúky alebo eliptické oblúky.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5958"/>
+      <location filename="../../CommandConstraints.cpp" line="5960"/>
       <source>Select exactly one line or one point and one line or two points from the sketch.</source>
       <translation>Vyberte presne jednu čiaru alebo jeden bod a jednu čiaru alebo dva body z náčrtu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6168"/>
+      <location filename="../../CommandConstraints.cpp" line="6170"/>
       <source>Cannot add a length constraint on an axis!</source>
       <translation>Na os nemožno pridať väzbu dĺžky!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6212"/>
-      <location filename="../../CommandConstraints.cpp" line="6409"/>
+      <location filename="../../CommandConstraints.cpp" line="6214"/>
+      <location filename="../../CommandConstraints.cpp" line="6411"/>
       <source>Select exactly one line or one point and one line or two points or two circles from the sketch.</source>
       <translation>Zo skice vyberte presne jednu čiaru, jeden bod a jednu čiaru, dva body alebo dve kružnice.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6321"/>
+      <location filename="../../CommandConstraints.cpp" line="6323"/>
       <source>This constraint does not make sense for non-linear curves.</source>
       <translation>Táto väzba sa nedá použiť na nelineárne krivky.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5102"/>
+      <location filename="../../CommandConstraints.cpp" line="5104"/>
       <source>Endpoint to edge tangency was applied instead.</source>
       <translation>Namiesto toho sa použila dotyková väzba koncového bodu s hranou.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5254"/>
-      <location filename="../../CommandConstraints.cpp" line="5438"/>
-      <location filename="../../CommandConstraints.cpp" line="6997"/>
-      <location filename="../../CommandConstraints.cpp" line="7130"/>
-      <location filename="../../CommandConstraints.cpp" line="7178"/>
-      <location filename="../../CommandConstraints.cpp" line="7372"/>
-      <location filename="../../CommandConstraints.cpp" line="7545"/>
-      <location filename="../../CommandConstraints.cpp" line="7782"/>
-      <location filename="../../CommandConstraints.cpp" line="7926"/>
-      <location filename="../../CommandConstraints.cpp" line="7951"/>
-      <location filename="../../CommandConstraints.cpp" line="8189"/>
-      <location filename="../../CommandConstraints.cpp" line="8422"/>
-      <location filename="../../CommandConstraints.cpp" line="8595"/>
-      <location filename="../../CommandConstraints.cpp" line="8761"/>
-      <location filename="../../CommandConstraints.cpp" line="9193"/>
-      <location filename="../../CommandConstraints.cpp" line="9279"/>
-      <location filename="../../CommandConstraints.cpp" line="9419"/>
-      <location filename="../../CommandConstraints.cpp" line="10258"/>
+      <location filename="../../CommandConstraints.cpp" line="5256"/>
+      <location filename="../../CommandConstraints.cpp" line="5440"/>
+      <location filename="../../CommandConstraints.cpp" line="6999"/>
+      <location filename="../../CommandConstraints.cpp" line="7132"/>
+      <location filename="../../CommandConstraints.cpp" line="7180"/>
+      <location filename="../../CommandConstraints.cpp" line="7374"/>
+      <location filename="../../CommandConstraints.cpp" line="7547"/>
+      <location filename="../../CommandConstraints.cpp" line="7784"/>
+      <location filename="../../CommandConstraints.cpp" line="7928"/>
+      <location filename="../../CommandConstraints.cpp" line="7953"/>
+      <location filename="../../CommandConstraints.cpp" line="8191"/>
+      <location filename="../../CommandConstraints.cpp" line="8424"/>
+      <location filename="../../CommandConstraints.cpp" line="8597"/>
+      <location filename="../../CommandConstraints.cpp" line="8763"/>
+      <location filename="../../CommandConstraints.cpp" line="9195"/>
+      <location filename="../../CommandConstraints.cpp" line="9281"/>
+      <location filename="../../CommandConstraints.cpp" line="9421"/>
+      <location filename="../../CommandConstraints.cpp" line="10260"/>
       <source>Select an edge that is not a B-spline weight.</source>
       <translation>Vyberte hranu, ktorá nepredstavuje váhu B-splinu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5190"/>
+      <location filename="../../CommandConstraints.cpp" line="5192"/>
       <source>Select either several points, or several conics for concentricity.</source>
       <translation>Vyberte buď viacero bodov, alebo viacero kužeľosečiek na väzbu sústrednosti.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5193"/>
+      <location filename="../../CommandConstraints.cpp" line="5195"/>
       <source>Select either one point and several curves, or one curve and several points</source>
       <translation>Vyberte jeden bod a viacero kriviek alebo jednu krivku a viacero bodov</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5196"/>
+      <location filename="../../CommandConstraints.cpp" line="5198"/>
       <source>Select either one point and several curves or one curve and several points for pointOnObject, or several points for coincidence, or several conics for concentricity.</source>
       <translation>Na väzbu bodu na objekte vyberte jeden bod a viacero kriviek alebo jednu krivku a viacero bodov. Na väzbu totožnosti vyberte viacero bodov a na väzbu sústrednosti viacero kužeľosečiek.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5459"/>
+      <location filename="../../CommandConstraints.cpp" line="5461"/>
       <source>None of the selected points were constrained onto the respective curves, either because they are parts of the same element, or because they are both external geometry.</source>
       <translation>Žiadny z vybraných bodov sa neviaže na príslušnú krivku, pretože patria k tomu istému prvku alebo oba predstavujú externú geometriu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6160"/>
+      <location filename="../../CommandConstraints.cpp" line="6162"/>
       <source>Cannot add a length constraint on this selection!</source>
       <translation>Na vybrané prvky nemožno pridať väzbu dĺžky!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6476"/>
-      <location filename="../../CommandConstraints.cpp" line="6595"/>
+      <location filename="../../CommandConstraints.cpp" line="6478"/>
+      <location filename="../../CommandConstraints.cpp" line="6597"/>
       <source>Select exactly one line or up to two points from the sketch.</source>
       <translation>Vyberte presne jednu čiaru alebo jeden až dva body z náčrtu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6511"/>
+      <location filename="../../CommandConstraints.cpp" line="6513"/>
       <source>Cannot add a horizontal length constraint on an axis!</source>
       <translation>Na os nemožno pridať väzbu vodorovnej dĺžky!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6565"/>
+      <location filename="../../CommandConstraints.cpp" line="6567"/>
       <source>Cannot add a fixed x-coordinate constraint on the origin point!</source>
       <translation>Začiatku súradnicovej sústavy nemožno pridať väzbu pevnej súradnice x!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6639"/>
+      <location filename="../../CommandConstraints.cpp" line="6641"/>
       <source>This constraint only makes sense on a line segment or a pair of points.</source>
       <translation>Táto väzba sa dá použiť iba na úsečku alebo dvojicu bodov.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6512"/>
+      <location filename="../../CommandConstraints.cpp" line="6514"/>
       <source>Cannot add a vertical length constraint on an axis!</source>
       <translation>Na os nemožno pridať väzbu zvislej dĺžky!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6566"/>
+      <location filename="../../CommandConstraints.cpp" line="6568"/>
       <source>Cannot add a fixed y-coordinate constraint on the origin point!</source>
       <translation>Začiatku súradnicovej sústavy nemožno pridať väzbu pevnej súradnice y!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6819"/>
+      <location filename="../../CommandConstraints.cpp" line="6821"/>
       <source>One selected edge is not a valid line.</source>
       <translation>Jedna z vybraných hrán nie je platná čiara.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6828"/>
-      <location filename="../../CommandConstraints.cpp" line="9549"/>
+      <location filename="../../CommandConstraints.cpp" line="6830"/>
+      <location filename="../../CommandConstraints.cpp" line="9551"/>
       <source>Select at least two lines from the sketch.</source>
       <translation>Zo skice vyberte aspoň dve čiary.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6862"/>
+      <location filename="../../CommandConstraints.cpp" line="6864"/>
       <source>The selected edge is not a valid line.</source>
       <translation>Vybraná hrana nie je platná čiara.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7081"/>
-      <location filename="../../CommandConstraints.cpp" line="7119"/>
+      <location filename="../../CommandConstraints.cpp" line="7083"/>
+      <location filename="../../CommandConstraints.cpp" line="7121"/>
       <source>Cannot add a perpendicularity constraint at an unconnected point!</source>
       <translation>V nepripojenom bode nemožno pridať väzbu kolmosti!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7157"/>
-      <location filename="../../CommandConstraints.cpp" line="7351"/>
+      <location filename="../../CommandConstraints.cpp" line="7159"/>
+      <location filename="../../CommandConstraints.cpp" line="7353"/>
       <source>One of the selected edges should be a line.</source>
       <translation>Jedna z vybraných hrán musí byť čiara.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7693"/>
+      <location filename="../../CommandConstraints.cpp" line="7695"/>
       <source>Endpoint to endpoint tangency was applied. The coincident constraint was deleted.</source>
       <translation>Použila sa dotyková väzba medzi koncovými bodmi. Väzba totožnosti sa odstránila.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7721"/>
+      <location filename="../../CommandConstraints.cpp" line="7723"/>
       <source>Endpoint to edge tangency was applied. The point on object constraint was deleted.</source>
       <translation>Použila sa dotyková väzba koncového bodu s hranou. Väzba bodu na objekte sa odstránila.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7880"/>
-      <location filename="../../CommandConstraints.cpp" line="7915"/>
-      <location filename="../../CommandConstraints.cpp" line="8380"/>
+      <location filename="../../CommandConstraints.cpp" line="7882"/>
+      <location filename="../../CommandConstraints.cpp" line="7917"/>
+      <location filename="../../CommandConstraints.cpp" line="8382"/>
       <source>Cannot add a tangency constraint at an unconnected point!</source>
       <translation>V nepripojenom bode nemožno pridať dotykovú väzbu!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7871"/>
-      <location filename="../../CommandConstraints.cpp" line="7906"/>
+      <location filename="../../CommandConstraints.cpp" line="7873"/>
+      <location filename="../../CommandConstraints.cpp" line="7908"/>
       <source>Tangent constraint at B-spline knot is only supported with lines!</source>
       <translation>Dotyková väzba v uzle B-splinu je podporovaná iba s čiarami!</translation>
     </message>
@@ -1667,106 +1635,106 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Vybrať možno iba skicu a jej podklad</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4182"/>
-      <location filename="../../CommandConstraints.cpp" line="4896"/>
-      <location filename="../../CommandConstraints.cpp" line="4948"/>
+      <location filename="../../CommandConstraints.cpp" line="4184"/>
+      <location filename="../../CommandConstraints.cpp" line="4898"/>
+      <location filename="../../CommandConstraints.cpp" line="4950"/>
       <source>The selected edge already has a block constraint!</source>
       <translation>Vybraná hrana už má väzbu zablokovania!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4209"/>
+      <location filename="../../CommandConstraints.cpp" line="4211"/>
       <source>Select geometry from a single sketch.</source>
       <translation>Vyberte geometriu z jednej skice.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4266"/>
+      <location filename="../../CommandConstraints.cpp" line="4268"/>
       <source>The selected items cannot be constrained horizontally or vertically!</source>
       <translation>Vybrané prvky nemožno viazať vodorovne ani zvislo!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4867"/>
+      <location filename="../../CommandConstraints.cpp" line="4869"/>
       <source>A block constraint cannot be added if the sketch is unsolved or there are redundant and conflicting constraints.</source>
       <translation>Väzbu zablokovania nemožno pridať, ak skica nie je vyriešená alebo obsahuje nadbytočné a konfliktné väzby.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5169"/>
+      <location filename="../../CommandConstraints.cpp" line="5171"/>
       <source>B-spline knot to endpoint tangency was applied instead.</source>
       <translation>Namiesto toho sa použila dotyková väzba medzi uzlom B-splinu a koncovým bodom.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5569"/>
-      <location filename="../../CommandConstraints.cpp" line="5575"/>
-      <location filename="../../CommandConstraints.cpp" line="5591"/>
-      <location filename="../../CommandConstraints.cpp" line="5598"/>
+      <location filename="../../CommandConstraints.cpp" line="5571"/>
+      <location filename="../../CommandConstraints.cpp" line="5577"/>
+      <location filename="../../CommandConstraints.cpp" line="5593"/>
+      <location filename="../../CommandConstraints.cpp" line="5600"/>
       <source>Coincident constraint not added</source>
       <translation>Väzba totožnosti sa nepridala</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5570"/>
+      <location filename="../../CommandConstraints.cpp" line="5572"/>
       <source>The selected points are already coincident.</source>
       <translation>Vybrané body sú už totožné.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5576"/>
+      <location filename="../../CommandConstraints.cpp" line="5578"/>
       <source>Cannot add a coincident constraint because it would collapse geometry to zero length.</source>
       <translation>Väzbu totožnosti nemožno pridať, pretože by sa dĺžka geometrie zmenšila na nulu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5592"/>
+      <location filename="../../CommandConstraints.cpp" line="5594"/>
       <source>Cannot add the coincident constraint because it would conflict with existing constraints.</source>
       <translation>Väzbu totožnosti nemožno pridať, pretože by bola v konflikte s existujúcimi väzbami.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5599"/>
+      <location filename="../../CommandConstraints.cpp" line="5601"/>
       <source>Cannot add the coincident constraint because it would over-constrain the sketch.</source>
       <translation>Väzbu totožnosti nemožno pridať, pretože by mala skica príliš veľa väzieb.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5606"/>
+      <location filename="../../CommandConstraints.cpp" line="5608"/>
       <source>Cannot add the coincident constraint because the sketch has malformed constraints.</source>
       <translation>Väzbu totožnosti nemožno pridať, pretože skica obsahuje chybné väzby.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5613"/>
+      <location filename="../../CommandConstraints.cpp" line="5615"/>
       <source>Cannot add the coincident constraint because the solver failed to converge.</source>
       <translation>Väzbu totožnosti nemožno pridať, pretože riešič nedosiahol konvergenciu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5620"/>
+      <location filename="../../CommandConstraints.cpp" line="5622"/>
       <source>Cannot add the coincident constraint because the sketch contains constraints that refer to invalid geometry.</source>
       <translation>Väzbu totožnosti nemožno pridať, pretože skica obsahuje väzby odkazujúce na neplatnú geometriu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6945"/>
-      <location filename="../../CommandConstraints.cpp" line="7748"/>
+      <location filename="../../CommandConstraints.cpp" line="6947"/>
+      <location filename="../../CommandConstraints.cpp" line="7750"/>
       <source>Wrong number of selected objects!</source>
       <translation>Nesprávny počet vybraných objektov!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7071"/>
-      <location filename="../../CommandConstraints.cpp" line="7851"/>
+      <location filename="../../CommandConstraints.cpp" line="7073"/>
+      <location filename="../../CommandConstraints.cpp" line="7853"/>
       <source>With 3 objects, there must be 2 curves and 1 point.</source>
       <translation>Pri 3 objektoch musia byť vybrané 2 krivky a 1 bod.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8172"/>
+      <location filename="../../CommandConstraints.cpp" line="8174"/>
       <source>Geometry cannot be tangent to itself</source>
       <translation>Geometria nemôže byť dotyčnicou samej seba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8545"/>
-      <location filename="../../CommandConstraints.cpp" line="8619"/>
+      <location filename="../../CommandConstraints.cpp" line="8547"/>
+      <location filename="../../CommandConstraints.cpp" line="8621"/>
       <source>Select one or more arcs or circles from the sketch.</source>
       <translation>Vyberte jeden alebo viac oblúkov či kružníc zo skice.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8753"/>
+      <location filename="../../CommandConstraints.cpp" line="8755"/>
       <source>Constraint only applies to arcs or circles.</source>
       <translation>Väzba platí iba pre oblúky alebo kružnice.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9157"/>
-      <location filename="../../CommandConstraints.cpp" line="9335"/>
+      <location filename="../../CommandConstraints.cpp" line="9159"/>
+      <location filename="../../CommandConstraints.cpp" line="9337"/>
       <source>Select one or two lines from the sketch. Or select two edges and a point.</source>
       <translation>Zo skice vyberte jednu alebo dve čiary. Prípadne vyberte dve hrany a bod.</translation>
     </message>
@@ -1781,80 +1749,112 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Medzi dvoma rovnobežnými čiarami nemožno nastaviť uhlovú väzbu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9292"/>
+      <location filename="../../CommandConstraints.cpp" line="9294"/>
       <source>Cannot add an angle constraint on an axis!</source>
       <translation>Na os nemožno pridať uhlovú väzbu!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9567"/>
+      <location filename="../../CommandConstraints.cpp" line="9569"/>
       <source>Select two or more compatible edges.</source>
       <translation>Vyberte dve alebo viac kompatibilných hrán.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9574"/>
+      <location filename="../../CommandConstraints.cpp" line="9576"/>
       <source>Sketch axes cannot be used in equality constraints.</source>
       <translation>Osi skice nemožno použiť vo väzbách rovnosti.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9595"/>
+      <location filename="../../CommandConstraints.cpp" line="9597"/>
       <source>Equality for B-spline edge currently unsupported.</source>
       <translation>Väzba rovnosti pre hranu B-splinu zatiaľ nie je podporovaná.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="3649"/>
-      <location filename="../../CommandConstraints.cpp" line="9628"/>
-      <location filename="../../CommandConstraints.cpp" line="9644"/>
-      <location filename="../../CommandConstraints.cpp" line="9694"/>
+      <location filename="../../CommandConstraints.cpp" line="9630"/>
+      <location filename="../../CommandConstraints.cpp" line="9646"/>
+      <location filename="../../CommandConstraints.cpp" line="9696"/>
       <source>Select two or more edges of similar type.</source>
       <translation>Vyberte dve alebo viac hrán podobného typu.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10020"/>
+      <location filename="../../CommandConstraints.cpp" line="10022"/>
       <source>Cannot add a symmetry constraint between a line and its end points.</source>
       <translation>Medzi čiarou a jej koncovými bodmi nemožno pridať väzbu súmernosti.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="3808"/>
       <location filename="../../CommandConstraints.cpp" line="3824"/>
-      <location filename="../../CommandConstraints.cpp" line="9893"/>
+      <location filename="../../CommandConstraints.cpp" line="9895"/>
       <source>Cannot add a symmetry constraint between a line and its end points!</source>
       <translation>Medzi čiarou a jej koncovými bodmi nemožno pridať väzbu súmernosti!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10188"/>
-      <location filename="../../CommandConstraints.cpp" line="10378"/>
+      <location filename="../../CommandConstraints.cpp" line="9784"/>
+      <location filename="../../CommandConstraints.cpp" line="9864"/>
+      <location filename="../../CommandConstraints.cpp" line="9935"/>
+      <location filename="../../CommandConstraints.cpp" line="10044"/>
+      <source>Select two points and a symmetry line, two points and a symmetry point, an element and a symmetry line or an element and a symmetry point from the sketch.</source>
+      <translation>Zo skice vyberte dva body a os súmernosti, dva body a stred súmernosti, prvok a os súmernosti alebo prvok a stred súmernosti.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="9817"/>
+      <location filename="../../CommandConstraints.cpp" line="9981"/>
+      <location filename="../../CommandConstraints.cpp" line="10116"/>
+      <source>Cannot add a symmetry constraint because the first selected element has no endpoints. Select a line or an open curve instead.</source>
+      <translation>Väzbu súmernosti nemožno pridať, pretože prvý vybraný prvok nemá koncové body. Vyberte čiaru alebo otvorenú krivku.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="9828"/>
+      <location filename="../../CommandConstraints.cpp" line="10126"/>
+      <source>Cannot add a symmetry constraint because the second selected element is not a line. Select a line or an axis instead.</source>
+      <translation>Väzbu súmernosti nemožno pridať, pretože druhý vybraný prvok nie je čiara. Vyberte čiaru alebo os.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="9841"/>
+      <location filename="../../CommandConstraints.cpp" line="9966"/>
+      <source>Cannot add a symmetry constraint between an element and its end points!</source>
+      <translation>Medzi prvkom a jeho koncovými bodmi nemožno pridať väzbu súmernosti!</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="10106"/>
+      <source>Cannot add a symmetry constraint between an element and itself.</source>
+      <translation>Prvok nemožno naviazať súmerne na seba samého.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="10190"/>
+      <location filename="../../CommandConstraints.cpp" line="10380"/>
       <source>Selected objects are not just geometry from one sketch.</source>
       <translation>Výber musí obsahovať iba geometriu jednej skice.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10230"/>
+      <location filename="../../CommandConstraints.cpp" line="10232"/>
       <source>Cannot create constraint with external geometry only.</source>
       <translation>Väzbu nemožno vytvoriť iba z externej geometrie.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10240"/>
+      <location filename="../../CommandConstraints.cpp" line="10242"/>
       <source>Incompatible geometry is selected.</source>
       <translation>Je vybraná nekompatibilná geometria.</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10394"/>
+      <location filename="../../CommandConstraints.cpp" line="10396"/>
       <source>No geometries selected</source>
       <translation>Nie je vybraná žiadna geometria</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10626"/>
+      <location filename="../../CommandConstraints.cpp" line="10628"/>
       <source>Select one dimensional constraint from the sketch.</source>
       <translation>Vyberte jednu rozmerovú väzbu skice.</translation>
     </message>
     <message>
+      <location filename="../../CommandConstraints.cpp" line="10704"/>
+      <location filename="../../CommandConstraints.cpp" line="10716"/>
+      <location filename="../../CommandConstraints.cpp" line="10752"/>
+      <location filename="../../CommandConstraints.cpp" line="10827"/>
+      <location filename="../../CommandConstraints.cpp" line="10839"/>
       <location filename="../../CommandSketcherVirtualSpace.cpp" line="117"/>
       <location filename="../../CommandSketcherVirtualSpace.cpp" line="128"/>
       <location filename="../../CommandSketcherVirtualSpace.cpp" line="158"/>
-      <location filename="../../CommandConstraints.cpp" line="10702"/>
-      <location filename="../../CommandConstraints.cpp" line="10714"/>
-      <location filename="../../CommandConstraints.cpp" line="10750"/>
-      <location filename="../../CommandConstraints.cpp" line="10825"/>
-      <location filename="../../CommandConstraints.cpp" line="10837"/>
       <source>Select constraints from the sketch.</source>
       <translation>Vyberte väzby skice.</translation>
     </message>
@@ -2008,11 +2008,6 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Presun externej geometrie do inej vrstvy zobrazenia zatiaľ nie je podporovaný. Externá geometria sa vynechá</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1059"/>
-      <source>Polyline Parameters</source>
-      <translation>Parametre lomenej čiary</translation>
-    </message>
-    <message>
       <location filename="../../DrawSketchHandlerText.h" line="92"/>
       <source>Text</source>
       <translation>Text</translation>
@@ -2042,6 +2037,11 @@ neplatné väzby a degenerovanú geometriu</translation>
       <location filename="../../DrawSketchHandlerText.h" line="748"/>
       <source>%1 pick bottom-right point</source>
       <translation>%1 vybrať pravý dolný bod</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1059"/>
+      <source>Polyline Parameters</source>
+      <translation>Parametre lomenej čiary</translation>
     </message>
   </context>
   <context>
@@ -2477,12 +2477,12 @@ neplatné väzby a degenerovanú geometriu</translation>
       <translation>Pomer n2/n1:</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10269"/>
+      <location filename="../../CommandConstraints.cpp" line="10271"/>
       <source>Refractive Index Ratio</source>
       <translation>Pomer indexov lomu</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10270"/>
+      <location filename="../../CommandConstraints.cpp" line="10272"/>
       <source>Ratio n2/n1:</source>
       <translation>Pomer n2/n1:</translation>
     </message>
@@ -4222,8 +4222,8 @@ Vychádza pritom z geometrie a väzieb skice.</translation>
   <context>
     <name>Sketcher_ConstrainDiameter</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9071"/>
       <location filename="../../CommandConstraints.cpp" line="9073"/>
+      <location filename="../../CommandConstraints.cpp" line="9075"/>
       <source>Fix the diameter of a circle or an arc</source>
       <translation>Zafixuje priemer kružnice alebo oblúka</translation>
     </message>
@@ -4888,41 +4888,46 @@ Rozstup mriežky sa zmení, ak klesne pod zadanú veľkosť v pixeloch.</transla
 </translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerExternal.h" line="209"/>
-      <location filename="../../DrawSketchHandlerCarbonCopy.h" line="225"/>
-      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="185"/>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="482"/>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="514"/>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1412"/>
-      <location filename="../../DrawSketchHandlerEllipse.h" line="229"/>
-      <location filename="../../DrawSketchHandlerRectangle.h" line="523"/>
-      <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="225"/>
-      <location filename="../../DrawSketchHandlerSplitting.h" line="170"/>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="390"/>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="685"/>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="762"/>
-      <location filename="../../DrawSketchHandlerPolygon.h" line="132"/>
-      <location filename="../../DrawSketchHandlerArcSlot.h" line="212"/>
-      <location filename="../../DrawSketchHandlerArcOfEllipse.h" line="226"/>
-      <location filename="../../DrawSketchHandlerSymmetry.h" line="154"/>
       <location filename="../../DrawSketchHandlerText.h" line="182"/>
+      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="185"/>
+      <location filename="../../DrawSketchHandlerScale.h" line="151"/>
+      <location filename="../../DrawSketchHandlerCarbonCopy.h" line="225"/>
       <location filename="../../CommandSketcherTools.cpp" line="1396"/>
       <location filename="../../CommandSketcherTools.cpp" line="1977"/>
       <location filename="../../CommandSketcherTools.cpp" line="2414"/>
-      <location filename="../../DrawSketchHandlerLine.h" line="144"/>
       <location filename="../../DrawSketchHandlerExtend.h" line="341"/>
+      <location filename="../../DrawSketchHandlerCircle.h" line="220"/>
+      <location filename="../../DrawSketchHandlerArcOfEllipse.h" line="226"/>
       <location filename="../../CommandConstraints.cpp" line="2059"/>
       <location filename="../../CommandConstraints.cpp" line="2066"/>
-      <location filename="../../CommandConstraints.cpp" line="3987"/>
-      <location filename="../../DrawSketchHandlerSlot.h" line="186"/>
-      <location filename="../../DrawSketchHandlerTranslate.h" line="154"/>
-      <location filename="../../DrawSketchHandlerCircle.h" line="220"/>
-      <location filename="../../DrawSketchHandlerScale.h" line="151"/>
-      <location filename="../../DrawSketchHandlerRotate.h" line="237"/>
-      <location filename="../../DrawSketchHandlerPoint.h" line="109"/>
+      <location filename="../../CommandConstraints.cpp" line="3989"/>
+      <location filename="../../DrawSketchHandlerRectangle.h" line="523"/>
+      <location filename="../../DrawSketchHandlerPolygon.h" line="132"/>
+      <location filename="../../DrawSketchHandlerSymmetry.h" line="154"/>
+      <location filename="../../DrawSketchHandlerLine.h" line="144"/>
       <location filename="../../DrawSketchHandlerTrimming.h" line="214"/>
+      <location filename="../../DrawSketchHandlerTranslate.h" line="154"/>
+      <location filename="../../DrawSketchHandlerExternal.h" line="209"/>
+      <location filename="../../DrawSketchHandlerSplitting.h" line="170"/>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="482"/>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="514"/>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1412"/>
+      <location filename="../../DrawSketchHandlerSlot.h" line="186"/>
+      <location filename="../../DrawSketchHandlerArcSlot.h" line="212"/>
+      <location filename="../../DrawSketchHandlerEllipse.h" line="229"/>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="390"/>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="685"/>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="762"/>
+      <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="225"/>
+      <location filename="../../DrawSketchHandlerPoint.h" line="109"/>
+      <location filename="../../DrawSketchHandlerRotate.h" line="237"/>
       <source>Error</source>
       <translation>Chyba</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerText.h" line="183"/>
+      <source>Failed to add text</source>
+      <translation>Text sa nepodarilo pridať</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="2215"/>
@@ -4956,16 +4961,16 @@ Rozstup mriežky sa zmení, ak klesne pod zadanú veľkosť v pixeloch.</transla
       <translation>Väzba má neplatné údaje o indexoch a je chybná.</translation>
     </message>
     <message>
+      <location filename="../../CommandSketcherTools.cpp" line="1182"/>
       <location filename="../../CommandSketcherBSpline.cpp" line="546"/>
       <location filename="../../CommandSketcherBSpline.cpp" line="689"/>
       <location filename="../../CommandSketcherBSpline.cpp" line="937"/>
-      <location filename="../../CommandSketcherTools.cpp" line="1182"/>
       <location filename="../../CommandConstraints.cpp" line="748"/>
       <location filename="../../CommandConstraints.cpp" line="825"/>
       <location filename="../../CommandConstraints.cpp" line="917"/>
       <location filename="../../CommandConstraints.cpp" line="1001"/>
-      <location filename="../../CommandConstraints.cpp" line="7291"/>
-      <location filename="../../CommandConstraints.cpp" line="7486"/>
+      <location filename="../../CommandConstraints.cpp" line="7293"/>
+      <location filename="../../CommandConstraints.cpp" line="7488"/>
       <source>Invalid Constraint</source>
       <translation>Neplatná väzba</translation>
     </message>
@@ -5016,10 +5021,10 @@ Rozstup mriežky sa zmení, ak klesne pod zadanú veľkosť v pixeloch.</transla
       <translation>Hranu sa nepodarilo predĺžiť</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerExternal.h" line="210"/>
       <location filename="../../CommandConstraints.cpp" line="2060"/>
       <location filename="../../CommandConstraints.cpp" line="2067"/>
-      <location filename="../../CommandConstraints.cpp" line="3988"/>
+      <location filename="../../CommandConstraints.cpp" line="3990"/>
+      <location filename="../../DrawSketchHandlerExternal.h" line="210"/>
       <source>Failed to add external geometry</source>
       <translation>Externú geometriu sa nepodarilo pridať</translation>
     </message>
@@ -5029,26 +5034,31 @@ Rozstup mriežky sa zmení, ak klesne pod zadanú veľkosť v pixeloch.</transla
       <translation>Zaoblenie sa nepodarilo vytvoriť</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="483"/>
       <location filename="../../DrawSketchHandlerLine.h" line="145"/>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="483"/>
       <source>Failed to add line</source>
       <translation>Čiaru sa nepodarilo pridať</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerArc.h" line="295"/>
+      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="186"/>
+      <source>Failed to add arc of parabola</source>
+      <translation>Parabolický oblúk sa nepodarilo pridať</translation>
+    </message>
+    <message>
       <location filename="../../DrawSketchHandlerArcOfParabola.h" line="192"/>
-      <location filename="../../DrawSketchHandlerEllipse.h" line="236"/>
-      <location filename="../../DrawSketchHandlerRectangle.h" line="530"/>
-      <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="232"/>
-      <location filename="../../DrawSketchHandlerPolygon.h" line="139"/>
-      <location filename="../../DrawSketchHandlerArcSlot.h" line="219"/>
+      <location filename="../../DrawSketchHandlerScale.h" line="160"/>
+      <location filename="../../DrawSketchHandlerCircle.h" line="227"/>
       <location filename="../../DrawSketchHandlerArcOfEllipse.h" line="233"/>
+      <location filename="../../DrawSketchHandlerRectangle.h" line="530"/>
+      <location filename="../../DrawSketchHandlerPolygon.h" line="139"/>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="161"/>
       <location filename="../../DrawSketchHandlerLine.h" line="151"/>
-      <location filename="../../DrawSketchHandlerSlot.h" line="193"/>
       <location filename="../../DrawSketchHandlerTranslate.h" line="161"/>
-      <location filename="../../DrawSketchHandlerCircle.h" line="227"/>
-      <location filename="../../DrawSketchHandlerScale.h" line="160"/>
+      <location filename="../../DrawSketchHandlerSlot.h" line="193"/>
+      <location filename="../../DrawSketchHandlerArcSlot.h" line="219"/>
+      <location filename="../../DrawSketchHandlerArc.h" line="295"/>
+      <location filename="../../DrawSketchHandlerEllipse.h" line="236"/>
+      <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="232"/>
       <location filename="../../DrawSketchHandlerRotate.h" line="244"/>
       <source>Tool execution aborted</source>
       <translation>Vykonávanie nástroja bolo prerušené</translation>
@@ -5089,9 +5099,9 @@ Rozstup mriežky sa zmení, ak klesne pod zadanú veľkosť v pixeloch.</transla
       <translation>Hranu sa nepodarilo orezať</translation>
     </message>
     <message>
+      <location filename="../../TaskSketcherConstraints.cpp" line="1393"/>
       <location filename="../../EditDatumDialog.cpp" line="66"/>
       <location filename="../../EditDatumDialog.cpp" line="339"/>
-      <location filename="../../TaskSketcherConstraints.cpp" line="1393"/>
       <source>Value Error</source>
       <translation>Chyba hodnoty</translation>
     </message>
@@ -5171,30 +5181,20 @@ Rozstup mriežky sa zmení, ak klesne pod zadanú veľkosť v pixeloch.</transla
       <translation>Neplatný názov väzby (smie obsahovať iba písmená, číslice a podčiarkovníky a nesmie sa začínať číslicou)</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="186"/>
-      <source>Failed to add arc of parabola</source>
-      <translation>Parabolický oblúk sa nepodarilo pridať</translation>
-    </message>
-    <message>
       <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="226"/>
       <source>Failed to add arc of hyperbola</source>
       <translation>Hyperbolický oblúk sa nepodarilo pridať</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerText.h" line="183"/>
-      <source>Failed to add text</source>
-      <translation>Text sa nepodarilo pridať</translation>
     </message>
   </context>
   <context>
     <name>CmdSketcherDimension</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4074"/>
+      <location filename="../../CommandConstraints.cpp" line="4076"/>
       <source>Dimension</source>
       <translation>Kóta</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4075"/>
+      <location filename="../../CommandConstraints.cpp" line="4077"/>
       <source>Constrains contextually based on the selection. The type can be changed with the M key.</source>
       <translation>Pridá väzbu podľa vybraných prvkov. Typ väzby zmeníte klávesom M.</translation>
     </message>
@@ -5903,8 +5903,8 @@ Namiesto nich sa medzi pôvodnými objektmi a ich kópiami použijú väzby rovn
   <context>
     <name>Sketcher_ConstrainRadius</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9065"/>
       <location filename="../../CommandConstraints.cpp" line="9067"/>
+      <location filename="../../CommandConstraints.cpp" line="9069"/>
       <source>Fix the radius of an arc or a circle</source>
       <translation>Zafixovať polomer oblúka alebo kružnice</translation>
     </message>
@@ -5912,8 +5912,8 @@ Namiesto nich sa medzi pôvodnými objektmi a ich kópiami použijú väzby rovn
   <context>
     <name>Sketcher_ConstrainRadiam</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9078"/>
       <location filename="../../CommandConstraints.cpp" line="9080"/>
+      <location filename="../../CommandConstraints.cpp" line="9082"/>
       <source>Fix the radius/diameter of an arc or a circle</source>
       <translation>Zafixovať polomer alebo priemer oblúka či kružnice</translation>
     </message>
@@ -6190,12 +6190,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherCompHorizontalVertical</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4128"/>
+      <location filename="../../CommandConstraints.cpp" line="4130"/>
       <source>Horizontal/Vertical Constraint</source>
       <translation>Vodorovná alebo zvislá väzba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4129"/>
+      <location filename="../../CommandConstraints.cpp" line="4131"/>
       <source>Constrains the selected elements either horizontally or vertically</source>
       <translation>Viaže vybrané prvky vodorovne alebo zvislo</translation>
     </message>
@@ -6203,12 +6203,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainHorVer</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4445"/>
+      <location filename="../../CommandConstraints.cpp" line="4447"/>
       <source>Horizontal/Vertical Constraint</source>
       <translation>Vodorovná alebo zvislá väzba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4446"/>
+      <location filename="../../CommandConstraints.cpp" line="4448"/>
       <source>Constrains the selected elements either horizontally or vertically, based on their closest alignment</source>
       <translation>Viaže vybrané prvky vodorovne alebo zvislo podľa toho, ku ktorému smeru majú bližšie</translation>
     </message>
@@ -6216,12 +6216,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainHorizontal</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4491"/>
+      <location filename="../../CommandConstraints.cpp" line="4493"/>
       <source>Horizontal Constraint</source>
       <translation>Vodorovná väzba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4492"/>
+      <location filename="../../CommandConstraints.cpp" line="4494"/>
       <source>Constrains the selected elements horizontally</source>
       <translation>Viaže vybrané prvky vodorovne</translation>
     </message>
@@ -6229,12 +6229,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainVertical</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4536"/>
+      <location filename="../../CommandConstraints.cpp" line="4538"/>
       <source>Vertical Constraint</source>
       <translation>Zvislá väzba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4537"/>
+      <location filename="../../CommandConstraints.cpp" line="4539"/>
       <source>Constrains the selected elements vertically</source>
       <translation>Viaže vybrané prvky zvislo</translation>
     </message>
@@ -6242,12 +6242,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainLock</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4582"/>
+      <location filename="../../CommandConstraints.cpp" line="4584"/>
       <source>Lock Position</source>
       <translation>Uzamknúť polohu</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4583"/>
+      <location filename="../../CommandConstraints.cpp" line="4585"/>
       <source>Constrains the selected vertices by adding horizontal and vertical distance constraints</source>
       <translation>Viaže vybrané vrcholy pridaním vodorovnej a zvislej vzdialenosti</translation>
     </message>
@@ -6255,12 +6255,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainBlock</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4838"/>
+      <location filename="../../CommandConstraints.cpp" line="4840"/>
       <source>Block Constraint</source>
       <translation>Väzba zablokovania</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="4839"/>
+      <location filename="../../CommandConstraints.cpp" line="4841"/>
       <source>Constrains the selected edges as fixed</source>
       <translation>Zafixuje vybrané hrany</translation>
     </message>
@@ -6268,12 +6268,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainCoincidentUnified</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5055"/>
+      <location filename="../../CommandConstraints.cpp" line="5057"/>
       <source>Coincident Constraint</source>
       <translation>Väzba totožnosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5056"/>
+      <location filename="../../CommandConstraints.cpp" line="5058"/>
       <source>Constrains the selected elements to be coincident</source>
       <translation>Viaže vybrané prvky tak, aby boli totožné</translation>
     </message>
@@ -6281,12 +6281,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainCoincident</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5824"/>
+      <location filename="../../CommandConstraints.cpp" line="5826"/>
       <source>Coincident Constraint</source>
       <translation>Väzba totožnosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5825"/>
+      <location filename="../../CommandConstraints.cpp" line="5827"/>
       <source>Constrains the selected elements to be coincident</source>
       <translation>Viaže vybrané prvky tak, aby boli totožné</translation>
     </message>
@@ -6294,12 +6294,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainPointOnObject</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5874"/>
+      <location filename="../../CommandConstraints.cpp" line="5876"/>
       <source>Point-On-Object Constraint</source>
       <translation>Väzba bodu na objekte</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5875"/>
+      <location filename="../../CommandConstraints.cpp" line="5877"/>
       <source>Constrains the selected point onto the selected object</source>
       <translation>Viaže vybraný bod na vybraný objekt</translation>
     </message>
@@ -6307,12 +6307,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainDistance</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5926"/>
+      <location filename="../../CommandConstraints.cpp" line="5928"/>
       <source>Distance Dimension</source>
       <translation>Rozmer vzdialenosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="5927"/>
+      <location filename="../../CommandConstraints.cpp" line="5929"/>
       <source>Constrains the vertical distance between two points, or from a point to the origin if one is selected</source>
       <translation>Vytvoriť väzbu zvislého rozmeru medzi dvoma bodmi alebo od bodu k počiatku, ak je vybratý len jeden</translation>
     </message>
@@ -6320,12 +6320,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainDistanceX</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6447"/>
+      <location filename="../../CommandConstraints.cpp" line="6449"/>
       <source>Horizontal Dimension</source>
       <translation>Vodorovný rozmer</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6448"/>
+      <location filename="../../CommandConstraints.cpp" line="6450"/>
       <source>Constrains the horizontal distance between two points, or from a point to the origin if only one is selected</source>
       <translation>Viaže vodorovnú vzdialenosť medzi dvoma bodmi. Ak je vybraný jeden bod, viaže jeho vzdialenosť od začiatku súradnicovej sústavy</translation>
     </message>
@@ -6333,12 +6333,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainDistanceY</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6713"/>
+      <location filename="../../CommandConstraints.cpp" line="6715"/>
       <source>Vertical Dimension</source>
       <translation>Zvyslý rozmer</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6714"/>
+      <location filename="../../CommandConstraints.cpp" line="6716"/>
       <source>Constrains the vertical distance between two points, or from a point to the origin if only one is selected</source>
       <translation>Viaže zvislú vzdialenosť medzi dvoma bodmi. Ak je vybraný jeden bod, viaže jeho vzdialenosť od začiatku súradnicovej sústavy</translation>
     </message>
@@ -6346,12 +6346,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainParallel</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6766"/>
+      <location filename="../../CommandConstraints.cpp" line="6768"/>
       <source>Parallel Constraint</source>
       <translation>Väzba rovnobežnosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6767"/>
+      <location filename="../../CommandConstraints.cpp" line="6769"/>
       <source>Constrains the selected lines to be parallel</source>
       <translation>Viaže vybrané čiary rovnobežne</translation>
     </message>
@@ -6359,12 +6359,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainPerpendicular</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6905"/>
+      <location filename="../../CommandConstraints.cpp" line="6907"/>
       <source>Perpendicular Constraint</source>
       <translation>Väzba kolmosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="6906"/>
+      <location filename="../../CommandConstraints.cpp" line="6908"/>
       <source>Constrains the selected lines to be perpendicular</source>
       <translation>Viaže vybrané čiary kolmo</translation>
     </message>
@@ -6372,12 +6372,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainTangent</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7636"/>
+      <location filename="../../CommandConstraints.cpp" line="7638"/>
       <source>Tangent/Collinear Constraint</source>
       <translation>Dotyková alebo kolineárna väzba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="7637"/>
+      <location filename="../../CommandConstraints.cpp" line="7639"/>
       <source>Constrains the selected elements to be tangent or collinear</source>
       <translation>Viaže vybrané prvky dotykom alebo ich umiestni na spoločnú priamku</translation>
     </message>
@@ -6385,12 +6385,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainRadius</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8815"/>
+      <location filename="../../CommandConstraints.cpp" line="8817"/>
       <source>Radius Dimension</source>
       <translation>Kóta Polomeru</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8816"/>
+      <location filename="../../CommandConstraints.cpp" line="8818"/>
       <source>Constrains the radius of the selected circle or arc</source>
       <translation>Väzba polomeru vybranej kružnice alebo oblúka</translation>
     </message>
@@ -6398,12 +6398,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainDiameter</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8866"/>
+      <location filename="../../CommandConstraints.cpp" line="8868"/>
       <source>Diameter Dimension</source>
       <translation>Kóta priemeru</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8867"/>
+      <location filename="../../CommandConstraints.cpp" line="8869"/>
       <source>Constrains the diameter of the selected circle or arc</source>
       <translation>Väzbí priemer vybranej kružnice alebo oblúka</translation>
     </message>
@@ -6411,12 +6411,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainRadiam</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8917"/>
+      <location filename="../../CommandConstraints.cpp" line="8919"/>
       <source>Radius/Diameter Dimension</source>
       <translation>Kóta Polomeru/Priemeru</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="8918"/>
+      <location filename="../../CommandConstraints.cpp" line="8920"/>
       <source>Constrains the radius of the selected arc or the diameter of the selected circle</source>
       <translation>Väzbí polomer vybraného oblúka alebo priemer vybranej kružnice</translation>
     </message>
@@ -6424,12 +6424,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainAngle</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9113"/>
+      <location filename="../../CommandConstraints.cpp" line="9115"/>
       <source>Angle Dimension</source>
       <translation>Uhlová kóta</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9114"/>
+      <location filename="../../CommandConstraints.cpp" line="9116"/>
       <source>Constrains the angle between two straight lines or between one line and the X-axis of the sketch if only one is selected</source>
       <translation>Viaže uhol medzi dvoma priamymi čiarami. Ak je vybraná iba jedna, viaže uhol medzi ňou a osou X skice</translation>
     </message>
@@ -6437,12 +6437,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainEqual</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9518"/>
+      <location filename="../../CommandConstraints.cpp" line="9520"/>
       <source>Equal Constraint</source>
       <translation>Väzba rovnosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9520"/>
+      <location filename="../../CommandConstraints.cpp" line="9522"/>
       <source>Constrains the selected edges or circles to be equal</source>
       <translation>Viaže vybrané hrany alebo kružnice tak, aby boli rovnaké</translation>
     </message>
@@ -6450,12 +6450,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainSymmetric</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9744"/>
+      <location filename="../../CommandConstraints.cpp" line="9746"/>
       <source>Symmetric Constraint</source>
       <translation>Väzba súmernosti</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9745"/>
+      <location filename="../../CommandConstraints.cpp" line="9747"/>
       <source>Constrains the selected elements to be symmetric</source>
       <translation>Viaže vybrané prvky súmerne</translation>
     </message>
@@ -6463,12 +6463,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherConstrainSnellsLaw</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10159"/>
+      <location filename="../../CommandConstraints.cpp" line="10161"/>
       <source>Refraction Constraint</source>
       <translation>Väzba lomu</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10160"/>
+      <location filename="../../CommandConstraints.cpp" line="10162"/>
       <source>Constrains the selected elements based on the refraction law (Snell's Law)</source>
       <translation>Viaže vybrané prvky podľa zákona lomu (Snellov zákon)</translation>
     </message>
@@ -6476,12 +6476,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherChangeDimensionConstraint</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10590"/>
+      <location filename="../../CommandConstraints.cpp" line="10592"/>
       <source>Edit Value</source>
       <translation>Upraviť hodnotu</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10591"/>
+      <location filename="../../CommandConstraints.cpp" line="10593"/>
       <source>Edits the value of a dimensional constraint</source>
       <translation>Upraví hodnotu rozmerovej väzby</translation>
     </message>
@@ -6489,12 +6489,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherToggleDrivingConstraint</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10644"/>
+      <location filename="../../CommandConstraints.cpp" line="10646"/>
       <source>Toggle Driving/Reference Constraints</source>
       <translation>Prepnúť riadiace alebo referenčné väzby</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10645"/>
+      <location filename="../../CommandConstraints.cpp" line="10647"/>
       <source>Toggles between driving and reference mode of the selected constraints and commands</source>
       <translation>Prepína vybrané väzby a príkazy medzi riadiacim a referenčným režimom</translation>
     </message>
@@ -6502,12 +6502,12 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
   <context>
     <name>CmdSketcherToggleActiveConstraint</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10799"/>
+      <location filename="../../CommandConstraints.cpp" line="10801"/>
       <source>Toggle Constraints</source>
       <translation>Prepnúť väzby</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10800"/>
+      <location filename="../../CommandConstraints.cpp" line="10802"/>
       <source>Toggles the state of the selected constraints</source>
       <translation>Prepína stav vybraných väzieb</translation>
     </message>
@@ -8323,42 +8323,29 @@ Bod sa prichytí, ak je od čiary vzdialený menej než pätinu rozstupu mriežk
     </message>
   </context>
   <context>
-    <name>CmdSketcherCancelSketch</name>
+    <name>TaskSketcherTool_c1_text</name>
     <message>
-      <location filename="../../Command.cpp" line="410"/>
-      <source>Cancel Editing</source>
-      <translation>Zrušiť úpravy</translation>
+      <location filename="../../DrawSketchHandlerText.h" line="362"/>
+      <source>Width</source>
+      <translation>Šírka</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="411"/>
-      <source>Leaves 'edit' mode and reverts any changes</source>
-      <translation>Ukončí režim 'úprav' a vráti všetky zmeny</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdSketcherLeaveGroup</name>
-    <message>
-      <location filename="../../Command.cpp" line="455"/>
-      <source>Leave</source>
-      <translation>Ukončiť</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="456"/>
-      <source>Leaves the sketch editing mode</source>
-      <translation>Ukončí režim úprav skice</translation>
+      <location filename="../../DrawSketchHandlerText.h" line="363"/>
+      <source>Height</source>
+      <translation>Výška</translation>
     </message>
   </context>
   <context>
-    <name>SketcherGui::EditTextDialog</name>
+    <name>TaskSketcherTool_Text</name>
     <message>
-      <location filename="../../EditTextDialog.cpp" line="73"/>
-      <source>Font not found</source>
-      <translation>Písmo sa nenašlo</translation>
+      <location filename="../../DrawSketchHandlerText.h" line="369"/>
+      <source>Text</source>
+      <translation>Text</translation>
     </message>
     <message>
-      <location filename="../../EditTextDialog.cpp" line="74"/>
-      <source>The original font '%1' is not found on your system. A default font has been selected.</source>
-      <translation>Pôvodné písmo '%1' sa v systéme nenašlo. Použilo sa predvolené písmo.</translation>
+      <location filename="../../DrawSketchHandlerText.h" line="375"/>
+      <source>Font</source>
+      <translation>Písmo</translation>
     </message>
   </context>
   <context>
@@ -8402,109 +8389,6 @@ Note: While the Text constraint is active, any constraints applied directly to t
 Poloha a veľkosť: pridajte väzby ku konštrukčnej čiare skupiny.
 Poznámka: kým je väzba Text aktívna, väzby pridané priamo k textovej geometrii sa ignorujú.
 </translation>
-    </message>
-  </context>
-  <context>
-    <name>SketcherGui::DrawSketchHandlerPolyLine</name>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1015"/>
-      <source>%1 switch to arc</source>
-      <translation>%1 prepnúť na oblúk</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1016"/>
-      <source>%1 switch to line</source>
-      <translation>%1 prepnúť na čiaru</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1019"/>
-      <source>%1 toggle fillet</source>
-      <translation>%1 prepnúť zaoblenie</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1020"/>
-      <source>%1 undo last point</source>
-      <translation>%1 vrátiť posledný bod</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1028"/>
-      <source>%1 pick first point</source>
-      <translation>%1 vybrať prvý bod</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1033"/>
-      <source>%1 pick next point</source>
-      <translation>%1 vybrať ďalší bod</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1034"/>
-      <source>%1 finish</source>
-      <translation>%1 dokončiť</translation>
-    </message>
-  </context>
-  <context>
-    <name>Sketcher_CreatePolyline</name>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1767"/>
-      <source>Line</source>
-      <translation>čiara</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1768"/>
-      <source>Arc</source>
-      <translation>Oblúk</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskSketcherTool_c1_PolyLine</name>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1774"/>
-      <source>Fillet (F)</source>
-      <translation>Zaoblenie (F)</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerLineSet.h" line="1778"/>
-      <source>Adds a fillet between the current and previous line</source>
-      <translation>Pridá zaoblenie medzi aktuálnu a predchádzajúcu čiaru</translation>
-    </message>
-  </context>
-  <context>
-    <name>ToolWidgetManager_p4</name>
-    <message>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="994"/>
-      <source>Degree</source>
-      <translation>Stupeň</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerPolygon.h" line="342"/>
-      <source>Sides</source>
-      <translation>Strany</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskSketcherTool_c1_text</name>
-    <message>
-      <location filename="../../DrawSketchHandlerText.h" line="362"/>
-      <source>Width</source>
-      <translation>Šírka</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerText.h" line="363"/>
-      <source>Height</source>
-      <translation>Výška</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskSketcherTool_Text</name>
-    <message>
-      <location filename="../../DrawSketchHandlerText.h" line="369"/>
-      <source>Text</source>
-      <translation>Text</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerText.h" line="375"/>
-      <source>Font</source>
-      <translation>Písmo</translation>
     </message>
   </context>
   <context>
@@ -8609,14 +8493,66 @@ Poznámka: kým je väzba Text aktívna, väzby pridané priamo k textovej geome
   <context>
     <name>CmdSketcherConstrainGroup</name>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10353"/>
+      <location filename="../../CommandConstraints.cpp" line="10355"/>
       <source>Group Constraint</source>
       <translation>Skupinová väzba</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="10354"/>
+      <location filename="../../CommandConstraints.cpp" line="10356"/>
       <source>Constrains the selected geometries together as a single entity.The position and size of the grouped geometries can be defined by constraining the construction line that is generated.Constraints applied to grouped edges are ignored as long as the Group constraint is here.</source>
       <translation>Zviaže vybrané geometrické prvky do jedného celku. Polohu a veľkosť skupiny možno určiť väzbami na vytvorenú konštrukčnú čiaru. Väzby na zoskupené hrany sa ignorujú, kým existuje skupinová väzba.</translation>
+    </message>
+  </context>
+  <context>
+    <name>ToolWidgetManager_p4</name>
+    <message>
+      <location filename="../../DrawSketchHandlerPolygon.h" line="342"/>
+      <source>Sides</source>
+      <translation>Strany</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="994"/>
+      <source>Degree</source>
+      <translation>Stupeň</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskSketcherTool_c1_trimming</name>
+    <message>
+      <location filename="../../DrawSketchHandlerTrimming.h" line="282"/>
+      <source>Include axes (U)</source>
+      <translation>Zahrnúť osi (U)</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerTrimming.h" line="286"/>
+      <source>Include axes as trim boundaries</source>
+      <translation>Zahrnúť osi ako hranice orezania</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdSketcherCancelSketch</name>
+    <message>
+      <location filename="../../Command.cpp" line="410"/>
+      <source>Cancel Editing</source>
+      <translation>Zrušiť úpravy</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="411"/>
+      <source>Leaves 'edit' mode and reverts any changes</source>
+      <translation>Ukončí režim 'úprav' a vráti všetky zmeny</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdSketcherLeaveGroup</name>
+    <message>
+      <location filename="../../Command.cpp" line="455"/>
+      <source>Leave</source>
+      <translation>Ukončiť</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="456"/>
+      <source>Leaves the sketch editing mode</source>
+      <translation>Ukončí režim úprav skice</translation>
     </message>
   </context>
   <context>
@@ -8649,6 +8585,83 @@ Poznámka: kým je väzba Text aktívna, väzby pridané priamo k textovej geome
     </message>
   </context>
   <context>
+    <name>SketcherGui::EditTextDialog</name>
+    <message>
+      <location filename="../../EditTextDialog.cpp" line="73"/>
+      <source>Font not found</source>
+      <translation>Písmo sa nenašlo</translation>
+    </message>
+    <message>
+      <location filename="../../EditTextDialog.cpp" line="74"/>
+      <source>The original font '%1' is not found on your system. A default font has been selected.</source>
+      <translation>Pôvodné písmo '%1' sa v systéme nenašlo. Použilo sa predvolené písmo.</translation>
+    </message>
+  </context>
+  <context>
+    <name>SketcherGui::DrawSketchHandlerPolyLine</name>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1015"/>
+      <source>%1 switch to arc</source>
+      <translation>%1 prepnúť na oblúk</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1016"/>
+      <source>%1 switch to line</source>
+      <translation>%1 prepnúť na čiaru</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1019"/>
+      <source>%1 toggle fillet</source>
+      <translation>%1 prepnúť zaoblenie</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1020"/>
+      <source>%1 undo last point</source>
+      <translation>%1 vrátiť posledný bod</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1028"/>
+      <source>%1 pick first point</source>
+      <translation>%1 vybrať prvý bod</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1033"/>
+      <source>%1 pick next point</source>
+      <translation>%1 vybrať ďalší bod</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1034"/>
+      <source>%1 finish</source>
+      <translation>%1 dokončiť</translation>
+    </message>
+  </context>
+  <context>
+    <name>Sketcher_CreatePolyline</name>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1767"/>
+      <source>Line</source>
+      <translation>čiara</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1768"/>
+      <source>Arc</source>
+      <translation>Oblúk</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskSketcherTool_c1_PolyLine</name>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1774"/>
+      <source>Fillet (F)</source>
+      <translation>Zaoblenie (F)</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerLineSet.h" line="1778"/>
+      <source>Adds a fillet between the current and previous line</source>
+      <translation>Pridá zaoblenie medzi aktuálnu a predchádzajúcu čiaru</translation>
+    </message>
+  </context>
+  <context>
     <name>TaskSketcherTool_c2_rotate</name>
     <message>
       <location filename="../../DrawSketchHandlerRotate.h" line="576"/>
@@ -8667,19 +8680,6 @@ Poznámka: kým je väzba Text aktívna, väzby pridané priamo k textovej geome
       <location filename="../../DrawSketchHandlerRotate.h" line="600"/>
       <source>Elements</source>
       <translation>Prvky</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskSketcherTool_c1_trimming</name>
-    <message>
-      <location filename="../../DrawSketchHandlerTrimming.h" line="282"/>
-      <source>Include axes (U)</source>
-      <translation>Zahrnúť osi (U)</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerTrimming.h" line="286"/>
-      <source>Include axes as trim boundaries</source>
-      <translation>Zahrnúť osi ako hranice orezania</translation>
     </message>
   </context>
 </TS>

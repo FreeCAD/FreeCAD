@@ -5976,14 +5976,14 @@ Save all changes?</source>
       <translation>מפת סיביות</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="411"/>
-      <location filename="../CommandDoc.cpp" line="765"/>
-      <source>Export Graph</source>
+      <location filename="../GraphvizView.cpp" line="474"/>
+      <source>Export graph</source>
       <translation>ייצוא גרף</translation>
     </message>
     <message>
-      <location filename="../GraphvizView.cpp" line="474"/>
-      <source>Export graph</source>
+      <location filename="../CommandDoc.cpp" line="765"/>
+      <location filename="../GraphvizView.cpp" line="411"/>
+      <source>Export Graph</source>
       <translation>ייצוא גרף</translation>
     </message>
   </context>
@@ -6034,66 +6034,66 @@ Save all changes?</source>
   <context>
     <name>Gui::LocationDialog</name>
     <message>
-      <location filename="../InputVector.cpp" line="104"/>
-      <location filename="../InputVector.cpp" line="118"/>
       <location filename="../InputVector.h" line="131"/>
       <location filename="../InputVector.h" line="154"/>
       <location filename="../InputVector.h" line="277"/>
       <location filename="../InputVector.h" line="300"/>
       <location filename="../InputVector.h" line="475"/>
       <location filename="../InputVector.h" line="489"/>
+      <location filename="../InputVector.cpp" line="104"/>
+      <location filename="../InputVector.cpp" line="118"/>
       <source>X</source>
       <translation>X</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="105"/>
-      <location filename="../InputVector.cpp" line="119"/>
       <location filename="../InputVector.h" line="132"/>
       <location filename="../InputVector.h" line="155"/>
       <location filename="../InputVector.h" line="278"/>
       <location filename="../InputVector.h" line="301"/>
       <location filename="../InputVector.h" line="476"/>
       <location filename="../InputVector.h" line="490"/>
+      <location filename="../InputVector.cpp" line="105"/>
+      <location filename="../InputVector.cpp" line="119"/>
       <source>Y</source>
       <translation>Y</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="106"/>
-      <location filename="../InputVector.cpp" line="120"/>
       <location filename="../InputVector.h" line="133"/>
       <location filename="../InputVector.h" line="156"/>
       <location filename="../InputVector.h" line="279"/>
       <location filename="../InputVector.h" line="302"/>
       <location filename="../InputVector.h" line="477"/>
       <location filename="../InputVector.h" line="491"/>
+      <location filename="../InputVector.cpp" line="106"/>
+      <location filename="../InputVector.cpp" line="120"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="107"/>
-      <location filename="../InputVector.cpp" line="123"/>
       <location filename="../InputVector.h" line="134"/>
       <location filename="../InputVector.h" line="159"/>
       <location filename="../InputVector.h" line="280"/>
       <location filename="../InputVector.h" line="305"/>
       <location filename="../InputVector.h" line="478"/>
       <location filename="../InputVector.h" line="494"/>
+      <location filename="../InputVector.cpp" line="107"/>
+      <location filename="../InputVector.cpp" line="123"/>
       <source>User defined…</source>
       <translation>משתמש מוגדר...</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="215"/>
       <location filename="../InputVector.h" line="240"/>
       <location filename="../InputVector.h" line="375"/>
       <location filename="../InputVector.h" line="564"/>
+      <location filename="../InputVector.cpp" line="215"/>
       <source>Wrong direction</source>
       <translation>כיוון לא נכון</translation>
     </message>
     <message>
-      <location filename="../InputVector.cpp" line="216"/>
       <location filename="../InputVector.h" line="241"/>
       <location filename="../InputVector.h" line="376"/>
       <location filename="../InputVector.h" line="565"/>
+      <location filename="../InputVector.cpp" line="216"/>
       <source>Direction must not be the null vector</source>
       <translation>הכיוון לא חייב להיות הווקטור האפס</translation>
     </message>
@@ -8172,6 +8172,13 @@ Check the report view for more details.</source>
       <translation>מיזוג מסמך</translation>
     </message>
     <message>
+      <location filename="../CommandDoc.cpp" line="676"/>
+      <location filename="../Document.cpp" line="1775"/>
+      <location filename="../Document.cpp" line="1911"/>
+      <source>%1 document</source>
+      <translation>מסמך %1</translation>
+    </message>
+    <message>
       <location filename="../CommandDoc.cpp" line="687"/>
       <source>Cannot merge document with itself.</source>
       <translation>לא ניתן למזג את המסמך עם עצמו.</translation>
@@ -8546,18 +8553,18 @@ Would you like to save the file with a different name?</source>
     </message>
     <message>
       <location filename="../Document.cpp" line="1531"/>
-      <location filename="../Document.cpp" line="1788"/>
-      <location filename="../Document.cpp" line="1897"/>
+      <location filename="../Document.cpp" line="1814"/>
+      <location filename="../Document.cpp" line="1929"/>
       <source>Saving aborted</source>
       <translation>השמירה הופסקה</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1582"/>
+      <location filename="../Document.cpp" line="1602"/>
       <source>File Created with Older FreeCAD Version</source>
       <translation>קובץ נוצר עם גרסה ישנה יותר של FreeCAD</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1585"/>
+      <location filename="../Document.cpp" line="1605"/>
       <source>This file was created with %1, but you are using v%2.%3.
 
 Saving will upgrade the file format. The file may not be readable by older versions of FreeCAD after saving.
@@ -8571,122 +8578,115 @@ Use 'Save As…' to preserve the original file.
 השתמש ב'שמור בשם...' כדי לשמר את הקובץ המקורי.</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1594"/>
+      <location filename="../Document.cpp" line="1614"/>
       <source>an unknown older version of FreeCAD</source>
       <translation>גרסה ישנה לא ידועה של FreeCAD</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1595"/>
+      <location filename="../Document.cpp" line="1615"/>
       <source>FreeCAD version %1</source>
       <translation>גרסת FreeCAD% 1</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1600"/>
+      <location filename="../Document.cpp" line="1620"/>
       <source>Save</source>
       <translation>שמור</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1601"/>
+      <location filename="../Document.cpp" line="1621"/>
       <source>Save As…</source>
       <translation>שמור בשם...</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1605"/>
+      <location filename="../Document.cpp" line="1625"/>
       <source>Do not show this warning again</source>
       <translation>אל תציג את האזהרה הזו שוב</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1670"/>
+      <location filename="../Document.cpp" line="1691"/>
       <source>Save dependent files</source>
       <translation>שמור קבצים תלויים</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1671"/>
+      <location filename="../Document.cpp" line="1692"/>
       <source>The file contains external dependencies. Do you want to save the dependent files, too?</source>
       <translation>הקובץ מכיל תלות חיצונית. האם אתה רוצה לשמור גם את הקבצים התלויים?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1717"/>
-      <location filename="../Document.cpp" line="1781"/>
+      <location filename="../Document.cpp" line="1743"/>
+      <location filename="../Document.cpp" line="1807"/>
       <source>Saving document failed</source>
       <translation>שמירת המסמך נכשלה</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1732"/>
+      <location filename="../Document.cpp" line="1758"/>
       <source>Save document under new filename…</source>
       <translation>שמור מסמך תחת שם קובץ חדש...</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1749"/>
-      <location filename="../Document.cpp" line="1879"/>
-      <location filename="../CommandDoc.cpp" line="676"/>
-      <source>%1 document</source>
-      <translation>מסמך %1</translation>
-    </message>
-    <message>
-      <location filename="../Document.cpp" line="1865"/>
+      <location filename="../Document.cpp" line="1897"/>
       <source>Save a copy of the document under new filename…</source>
       <translation>שמור עותק של המסמך תחת שם קובץ חדש...</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1747"/>
-      <location filename="../Document.cpp" line="1877"/>
+      <location filename="../Document.cpp" line="1773"/>
+      <location filename="../Document.cpp" line="1909"/>
       <source>Save %1 Document</source>
       <translation>שמור מסמך %1</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1803"/>
-      <location filename="../Document.cpp" line="1853"/>
+      <location filename="../Document.cpp" line="1829"/>
+      <location filename="../Document.cpp" line="1885"/>
       <source>Failed to save document</source>
       <translation>שמירת המסמך נכשלה</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="1804"/>
+      <location filename="../Document.cpp" line="1830"/>
       <source>Documents contains cyclic dependencies. Do you still want to save them?</source>
       <translation>מסמכים מכילים תלות מחזורית. האם אתה עדיין רוצה להציל אותם?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2554"/>
+      <location filename="../Document.cpp" line="2586"/>
       <source>Document not closable</source>
       <translation>מסמך לא ניתן לסגירה</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2555"/>
+      <location filename="../Document.cpp" line="2587"/>
       <source>The document is not closable for the moment.</source>
       <translation>המסמך אינו בר סגירה לעת עתה.</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2595"/>
+      <location filename="../Document.cpp" line="2627"/>
       <source>Failed to save document '%1'. Would you like to cancel the closure?</source>
       <translation>שמירת המסמך '% 1' נכשלה. האם תרצה לבטל את הסגירה?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2597"/>
+      <location filename="../Document.cpp" line="2629"/>
       <source>Document saving failed. Would you like to cancel the closure?</source>
       <translation>שמירת המסמך נכשלה. האם תרצה לבטל את הסגירה?</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2602"/>
+      <location filename="../Document.cpp" line="2634"/>
       <source>Unable to save document</source>
       <translation>לא ניתן לשמור את המסמך</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2972"/>
+      <location filename="../Document.cpp" line="3004"/>
       <source>Undo</source>
       <translation>לְבַטֵל</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2972"/>
+      <location filename="../Document.cpp" line="3004"/>
       <source>Redo</source>
       <translation>לַעֲשׂוֹת שׁוּב</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2975"/>
+      <location filename="../Document.cpp" line="3007"/>
       <source>There are grouped transactions in the following documents with other preceding transactions</source>
       <translation>ישנן עסקאות מקובצות במסמכים הבאים עם עסקאות קודמות אחרות</translation>
     </message>
     <message>
-      <location filename="../Document.cpp" line="2980"/>
+      <location filename="../Document.cpp" line="3012"/>
       <source>Choose 'Yes' to roll back all preceding transactions.
 Choose 'No' to roll back in the active document only.
 Choose 'Abort' to abort</source>
@@ -8780,8 +8780,8 @@ Choose 'Abort' to abort</source>
       <translation>הבהרת בחירה</translation>
     </message>
     <message>
-      <location filename="../MainWindow.cpp" line="996"/>
       <location filename="../CommandDoc.cpp" line="1466"/>
+      <location filename="../MainWindow.cpp" line="996"/>
       <source>Unsaved Document</source>
       <translation>מסמך לא נשמר</translation>
     </message>
@@ -9207,6 +9207,11 @@ the current copy will be lost.
       <translation>חלק</translation>
     </message>
     <message>
+      <location filename="../FileDialog.cpp" line="301"/>
+      <source>All Files</source>
+      <translation>כל הקבצים</translation>
+    </message>
+    <message>
       <location filename="../ViewProviderImagePlane.cpp" line="172"/>
       <source>Edit Image Plane</source>
       <translation>ערוך מישור תמונה</translation>
@@ -9215,11 +9220,6 @@ the current copy will be lost.
       <location filename="../ViewProviderImagePlane.cpp" line="252"/>
       <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
       <translation type="unfinished">Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="301"/>
-      <source>All Files</source>
-      <translation>כל הקבצים</translation>
     </message>
   </context>
   <context>
@@ -9544,8 +9544,8 @@ the current copy will be lost.
   <context>
     <name>StdCmdNew</name>
     <message>
-      <location filename="../DocumentRecovery.cpp" line="410"/>
       <location filename="../MainWindow.cpp" line="2644"/>
+      <location filename="../DocumentRecovery.cpp" line="410"/>
       <source>Unnamed</source>
       <translation>ללא שם</translation>
     </message>
@@ -14751,6 +14751,14 @@ This makes the docked panel stay transparent at all times.</source>
     </message>
   </context>
   <context>
+    <name>Gui::TaskCommandLinkDialog</name>
+    <message>
+      <location filename="../TaskCommandLink.ui" line="14"/>
+      <source>Insert</source>
+      <translation>הכנס</translation>
+    </message>
+  </context>
+  <context>
     <name>FileFormat</name>
     <message>
       <location filename="../FreeCADGuiInit.py" line="567"/>
@@ -14759,11 +14767,46 @@ This makes the docked panel stay transparent at all times.</source>
     </message>
   </context>
   <context>
-    <name>Gui::TaskCommandLinkDialog</name>
+    <name>Gui::Dialog::DlgDocumentObject</name>
     <message>
-      <location filename="../TaskCommandLink.ui" line="14"/>
-      <source>Insert</source>
-      <translation>הכנס</translation>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="14"/>
+      <source>Object</source>
+      <translation>אובייקט</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="46"/>
+      <source>Filter by type</source>
+      <translation>סנן על פי סוג</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="53"/>
+      <source>Synchronizes the 3D view selection with the full object hierarchy</source>
+      <translation>מסנכרן את בחירת תצוגת 3D עם היררכיית האובייקטים המלאה</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="56"/>
+      <source>Sync sub-object selection</source>
+      <translation>סנכרון בחירת אובייקט משנה</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="88"/>
+      <source>Search</source>
+      <translation>חיפוש</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.ui" line="95"/>
+      <source>A search pattern to filter the results above</source>
+      <translation>דפוס חיפוש לסינון התוצאות למעלה</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.cpp" line="118"/>
+      <source>Reset</source>
+      <translation>אתחל</translation>
+    </message>
+    <message>
+      <location filename="../Dialogs/DlgDocumentObject.cpp" line="119"/>
+      <source>Clear</source>
+      <translation>נקה</translation>
     </message>
   </context>
   <context>
@@ -14869,46 +14912,100 @@ treated as shortcut key sequence 'F, F'.</source>
     </message>
   </context>
   <context>
-    <name>Gui::Dialog::DlgDocumentObject</name>
+    <name>StdCmdOpenGroup</name>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="14"/>
-      <source>Object</source>
-      <translation>אובייקט</translation>
+      <location filename="../CommandDoc.cpp" line="85"/>
+      <source>&amp;Open…</source>
+      <translation>&amp;לִפְתוֹחַ…</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="46"/>
-      <source>Filter by type</source>
-      <translation>סנן על פי סוג</translation>
+      <location filename="../CommandDoc.cpp" line="86"/>
+      <source>Opens a document or imports files</source>
+      <translation>פותח מסמך או מייבא קבצים</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdSaveGroup</name>
+    <message>
+      <location filename="../CommandDoc.cpp" line="966"/>
+      <source>Save</source>
+      <translation>שמור</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="53"/>
-      <source>Synchronizes the 3D view selection with the full object hierarchy</source>
-      <translation>מסנכרן את בחירת תצוגת 3D עם היררכיית האובייקטים המלאה</translation>
+      <location filename="../CommandDoc.cpp" line="967"/>
+      <source>Saves the active document</source>
+      <translation>שומר את המסמך הפעיל</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdToggleBottomPanels</name>
+    <message>
+      <location filename="../CommandView.cpp" line="3858"/>
+      <source>Toggle Bottom Panels</source>
+      <translation>החלף לוחות תחתונים</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="56"/>
-      <source>Sync sub-object selection</source>
-      <translation>סנכרון בחירת אובייקט משנה</translation>
+      <location filename="../CommandView.cpp" line="3859"/>
+      <source>Toggles the bottom dock panels</source>
+      <translation>מחליף את לוחות העגינה התחתונים</translation>
+    </message>
+  </context>
+  <context>
+    <name>FileDialog</name>
+    <message>
+      <location filename="../FileDialog.cpp" line="579"/>
+      <source>Save As</source>
+      <translation>שמור בשם</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="88"/>
-      <source>Search</source>
-      <translation>חיפוש</translation>
+      <location filename="../FileDialog.cpp" line="715"/>
+      <location filename="../FileDialog.cpp" line="811"/>
+      <source>Open</source>
+      <translation>לִפְתוֹחַ</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdHelpGroup</name>
+    <message>
+      <location filename="../CommandStd.cpp" line="322"/>
+      <source>Help</source>
+      <translation>עזרה</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.ui" line="95"/>
-      <source>A search pattern to filter the results above</source>
-      <translation>דפוס חיפוש לסינון התוצאות למעלה</translation>
+      <location filename="../CommandStd.cpp" line="323"/>
+      <source>Opens the documentation corresponding to the selection</source>
+      <translation type="unfinished">Opens the documentation corresponding to the selection</translation>
+    </message>
+  </context>
+  <context>
+    <name>StdCmdAnnotationLabel</name>
+    <message>
+      <location filename="../CommandStd.cpp" line="1024"/>
+      <source>Tools</source>
+      <translation>כלים</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.cpp" line="118"/>
-      <source>Reset</source>
-      <translation>אתחל</translation>
+      <location filename="../CommandStd.cpp" line="1025"/>
+      <source>Annotation Label</source>
+      <translation>תווית הערות</translation>
     </message>
     <message>
-      <location filename="../Dialogs/DlgDocumentObject.cpp" line="119"/>
-      <source>Clear</source>
-      <translation>נקה</translation>
+      <location filename="../CommandStd.cpp" line="1026"/>
+      <source>Creates a new annotation label at the picked location in the 3D view</source>
+      <translation>יוצר תווית הערה חדשה במיקום שנבחר בתצוגת התלת-ממד</translation>
+    </message>
+  </context>
+  <context>
+    <name>Gui::PropertyMapEditor</name>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Key</source>
+      <translation>מַפְתֵחַ</translation>
+    </message>
+    <message>
+      <location filename="../Widgets.cpp" line="1924"/>
+      <source>Value</source>
+      <translation>ערך</translation>
     </message>
   </context>
   <context>
@@ -14973,64 +15070,6 @@ treated as shortcut key sequence 'F, F'.</source>
     </message>
   </context>
   <context>
-    <name>FileDialog</name>
-    <message>
-      <location filename="../FileDialog.cpp" line="579"/>
-      <source>Save As</source>
-      <translation>שמור בשם</translation>
-    </message>
-    <message>
-      <location filename="../FileDialog.cpp" line="715"/>
-      <location filename="../FileDialog.cpp" line="811"/>
-      <source>Open</source>
-      <translation>לִפְתוֹחַ</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui::PropertyMapEditor</name>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Key</source>
-      <translation>מַפְתֵחַ</translation>
-    </message>
-    <message>
-      <location filename="../Widgets.cpp" line="1924"/>
-      <source>Value</source>
-      <translation>ערך</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdHelpGroup</name>
-    <message>
-      <location filename="../CommandStd.cpp" line="322"/>
-      <source>Help</source>
-      <translation>עזרה</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="323"/>
-      <source>Opens the documentation corresponding to the selection</source>
-      <translation type="unfinished">Opens the documentation corresponding to the selection</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdAnnotationLabel</name>
-    <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
-      <source>Tools</source>
-      <translation>כלים</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
-      <source>Annotation Label</source>
-      <translation>תווית הערות</translation>
-    </message>
-    <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
-      <source>Creates a new annotation label at the picked location in the 3D view</source>
-      <translation>יוצר תווית הערה חדשה במיקום שנבחר בתצוגת התלת-ממד</translation>
-    </message>
-  </context>
-  <context>
     <name>StdCmdToggleSuppress</name>
     <message>
       <location filename="../CommandFeat.cpp" line="240"/>
@@ -15041,45 +15080,6 @@ treated as shortcut key sequence 'F, F'.</source>
       <location filename="../CommandFeat.cpp" line="242"/>
       <source>Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</source>
       <translation>מחליף מצב מודחק של האובייקטים שנבחרו. אובייקט מודחק מתנהג כאילו הוא נמחק.</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdToggleBottomPanels</name>
-    <message>
-      <location filename="../CommandView.cpp" line="3858"/>
-      <source>Toggle Bottom Panels</source>
-      <translation>החלף לוחות תחתונים</translation>
-    </message>
-    <message>
-      <location filename="../CommandView.cpp" line="3859"/>
-      <source>Toggles the bottom dock panels</source>
-      <translation>מחליף את לוחות העגינה התחתונים</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdOpenGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="85"/>
-      <source>&amp;Open…</source>
-      <translation>&amp;לִפְתוֹחַ…</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="86"/>
-      <source>Opens a document or imports files</source>
-      <translation>פותח מסמך או מייבא קבצים</translation>
-    </message>
-  </context>
-  <context>
-    <name>StdCmdSaveGroup</name>
-    <message>
-      <location filename="../CommandDoc.cpp" line="966"/>
-      <source>Save</source>
-      <translation>שמור</translation>
-    </message>
-    <message>
-      <location filename="../CommandDoc.cpp" line="967"/>
-      <source>Saves the active document</source>
-      <translation>שומר את המסמך הפעיל</translation>
     </message>
   </context>
   <context>

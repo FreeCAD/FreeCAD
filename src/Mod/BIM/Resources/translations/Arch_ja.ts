@@ -236,7 +236,7 @@ IFCネイティブオブジェクトを扱う場合は、FreeCADのプロパテ�
     <message>
       <location filename="../ui/ArchSchedule.ui" line="136"/>
       <source>If this is enabled, additional rows will be filled with each object considered. If not, only the totals.</source>
-      <translation type="unfinished">If this is enabled, additional rows will be filled with each object considered. If not, only the totals.</translation>
+      <translation>これを有効にすると、対象となる各オブジェクトが追加の行に入力されます。そうでない場合は合計のみ。</translation>
     </message>
     <message>
       <location filename="../ui/ArchSchedule.ui" line="149"/>
@@ -246,7 +246,7 @@ IFCネイティブオブジェクトを扱う場合は、FreeCADのプロパテ�
     <message>
       <location filename="../ui/ArchSchedule.ui" line="160"/>
       <source>Adds a row below the selected row/cell</source>
-      <translation type="unfinished">Adds a row below the selected row/cell</translation>
+      <translation>選択した行/セルの下に行を追加します</translation>
     </message>
     <message>
       <location filename="../ui/ArchSchedule.ui" line="163"/>
@@ -256,7 +256,7 @@ IFCネイティブオブジェクトを扱う場合は、FreeCADのプロパテ�
     <message>
       <location filename="../ui/ArchSchedule.ui" line="174"/>
       <source>Deletes the selected row</source>
-      <translation type="unfinished">Deletes the selected row</translation>
+      <translation>選択した行を削除します</translation>
     </message>
     <message>
       <location filename="../ui/ArchSchedule.ui" line="205"/>
@@ -417,11 +417,11 @@ LibreOffice v6.x以降の場合：
       <translation>FreeCADを再起動してもログイン状態を保持します</translation>
     </message>
     <message>
-      <location filename="../ui/DialogDisplayText.ui" line="14"/>
-      <location filename="../ui/dialogListWidget.ui" line="14"/>
-      <location filename="../ui/dialogQuantitySurveying.ui" line="14"/>
-      <location filename="../ui/dialogPhases.ui" line="14"/>
       <location filename="../ui/dialogExport.ui" line="14"/>
+      <location filename="../ui/dialogQuantitySurveying.ui" line="14"/>
+      <location filename="../ui/dialogListWidget.ui" line="14"/>
+      <location filename="../ui/dialogPhases.ui" line="14"/>
+      <location filename="../ui/DialogDisplayText.ui" line="14"/>
       <source>Dialog</source>
       <translation>ダイアログ</translation>
     </message>
@@ -441,9 +441,9 @@ LibreOffice v6.x以降の場合：
       <translation>選択オブジェクトのみ</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcElements.ui" line="30"/>
-      <location filename="../ui/dialogIfcProperties.ui" line="39"/>
       <location filename="../ui/dialogIfcQuantities.ui" line="30"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="39"/>
+      <location filename="../ui/dialogIfcElements.ui" line="30"/>
       <source>Only visible BIM objects</source>
       <translation>表示されているBIMオブジェクトのみ</translation>
     </message>
@@ -463,9 +463,9 @@ LibreOffice v6.x以降の場合：
       <translation>一致するものを表示</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcProperties.ui" line="141"/>
-      <location filename="../ui/dialogLayersIFC.ui" line="53"/>
       <location filename="../ui/dialogIfcQuantities.ui" line="80"/>
+      <location filename="../ui/dialogLayersIFC.ui" line="53"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="141"/>
       <source>Select All</source>
       <translation>全て選択</translation>
     </message>
@@ -481,8 +481,8 @@ LibreOffice v6.x以降の場合：
       <translation>IFCプロパティ</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcPropertiesRedux.ui" line="63"/>
       <location filename="../ui/dialogIfcProperties.ui" line="182"/>
+      <location filename="../ui/dialogIfcPropertiesRedux.ui" line="63"/>
       <source>Delete Selected Property/Property Set</source>
       <translation>選択したプロパティ/プロパティセットを削除</translation>
     </message>
@@ -513,20 +513,20 @@ LibreOffice v6.x以降の場合：
       <translation>FreeCADのパラメトリックデータをすべて強制的にエクスポートします</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcElements.ui" line="39"/>
       <location filename="../ui/dialogIfcProperties.ui" line="50"/>
+      <location filename="../ui/dialogIfcElements.ui" line="39"/>
       <source>Order by</source>
       <translation>並べ替え</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcElements.ui" line="47"/>
       <location filename="../ui/dialogIfcProperties.ui" line="58"/>
+      <location filename="../ui/dialogIfcElements.ui" line="47"/>
       <source>Alphabetical</source>
       <translation>アルファベット順</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcElements.ui" line="56"/>
       <location filename="../ui/dialogIfcProperties.ui" line="68"/>
+      <location filename="../ui/dialogIfcElements.ui" line="56"/>
       <source>IFC type</source>
       <translation>IFCタイプ</translation>
     </message>
@@ -536,8 +536,8 @@ LibreOffice v6.x以降の場合：
       <translation>マテリアル</translation>
     </message>
     <message>
-      <location filename="../ui/dialogIfcElements.ui" line="70"/>
       <location filename="../ui/dialogIfcProperties.ui" line="78"/>
+      <location filename="../ui/dialogIfcElements.ui" line="70"/>
       <source>Model structure</source>
       <translation>モデル構造</translation>
     </message>
@@ -581,8 +581,8 @@ LibreOffice v6.x以降の場合：
 新しいドキュメントは自動的にIFCに変換されませんが、後から [Utils → Create IFC Project] を使用して変換することは可能です。</translation>
     </message>
     <message>
-      <location filename="../ui/dialogCreateProject.ui" line="30"/>
       <location filename="../ui/dialogConvertDocument.ui" line="43"/>
+      <location filename="../ui/dialogCreateProject.ui" line="30"/>
       <source>Do not ask again</source>
       <translation>次回から表示しない</translation>
     </message>
@@ -772,8 +772,8 @@ LibreOffice v6.x以降の場合：
       <translation>このレイヤーをIFCプロジェクトに追加</translation>
     </message>
     <message>
-      <location filename="../ui/dialogPhases.ui" line="55"/>
       <location filename="../ui/dialogLayersIFC.ui" line="46"/>
+      <location filename="../ui/dialogPhases.ui" line="55"/>
       <location filename="../ui/dialogProjectManager.ui" line="679"/>
       <source>Delete</source>
       <translation>削除</translation>
@@ -811,10 +811,10 @@ LibreOffice v6.x以降の場合：
       <translation>キャンセル</translation>
     </message>
     <message>
-      <location filename="../ui/dialogQuantitySurveying.ui" line="26"/>
       <location filename="../ui/dialogLayersIFC.ui" line="104"/>
-      <location filename="../ui/dialogPreflightResults.ui" line="103"/>
+      <location filename="../ui/dialogQuantitySurveying.ui" line="26"/>
       <location filename="../ui/dialogProjectManager.ui" line="717"/>
+      <location filename="../ui/dialogPreflightResults.ui" line="103"/>
       <source>OK</source>
       <translation>OK</translation>
     </message>
@@ -874,8 +874,8 @@ LibreOffice v6.x以降の場合：
       <translation>標準IFCのPセットを追加</translation>
     </message>
     <message>
-      <location filename="../ui/dialogAddProperty.ui" line="87"/>
       <location filename="../ui/dialogAddPSet.ui" line="43"/>
+      <location filename="../ui/dialogAddProperty.ui" line="87"/>
       <location filename="../ui/dialogProjectManager.ui" line="246"/>
       <location filename="../ui/dialogProjectManager.ui" line="366"/>
       <source>Name</source>
@@ -1188,7 +1188,7 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="580"/>
       <source>BIM projects are typically organized into levels that represent the different storeys of a building. Although it is not mandatory to work with levels in FreeCAD, the default levels can be set here.</source>
-      <translation type="unfinished">BIM projects are typically organized into levels that represent the different storeys of a building. Although it is not mandatory to work with levels in FreeCAD, the default levels can be set here.</translation>
+      <translation>BIM プロジェクトは通常、建物のさまざまな階を表すレベルに編成されます。 FreeCAD でレベルを操作することは必須ではありませんが、既定のレベルをここで設定できます。</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="592"/>
@@ -1213,7 +1213,7 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogPhases.ui" line="20"/>
       <source>Below are the phases currently configured for this model</source>
-      <translation type="unfinished">Below are the phases currently configured for this model</translation>
+      <translation>以下は、このモデルに現在構成されているフェーズです</translation>
     </message>
     <message>
       <location filename="../ui/dialogPhases.ui" line="48"/>
@@ -1224,32 +1224,32 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="62"/>
       <source>This display lists all the components of the current document. Select them to create a FreeCAD spreadsheet containing information from them.</source>
-      <translation type="unfinished">This display lists all the components of the current document. Select them to create a FreeCAD spreadsheet containing information from them.</translation>
+      <translation>この表示には、現在のドキュメントのすべてのコンポーネントがリストされます。それらを選択して、そこからの情報を含む FreeCAD スプレッドシートを作成します。</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="78"/>
       <source>This dialog window will help generate a list of components, dimensions, and materials from an opened BIM file for quantity surveyor purposes.</source>
-      <translation type="unfinished">This dialog window will help generate a list of components, dimensions, and materials from an opened BIM file for quantity surveyor purposes.</translation>
+      <translation>このダイアログ ウィンドウは、数量調査の目的で、開いている BIM ファイルからコンポーネント、寸法、材料のリストを生成するのに役立ちます。</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="94"/>
       <source>Select from these options the values desired from each component. FreeCAD will generate a line in the spreadsheet with these values (if they are present).</source>
-      <translation type="unfinished">Select from these options the values desired from each component. FreeCAD will generate a line in the spreadsheet with these values (if they are present).</translation>
+      <translation>これらのオプションから、各コンポーネントに必要な値を選択します。 FreeCAD は、これらの値を含む行をスプレッドシートに生成します (存在する場合)。</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="110"/>
       <source>object.Length</source>
-      <translation type="unfinished">object.Length</translation>
+      <translation>オブジェクトの長さ</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="123"/>
       <source>Shape.Volume</source>
-      <translation type="unfinished">Shape.Volume</translation>
+      <translation>形状.ボリューム</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="136"/>
       <source>object.Label</source>
-      <translation type="unfinished">object.Label</translation>
+      <translation>オブジェクト.ラベル</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="149"/>
@@ -1259,12 +1259,12 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="175"/>
       <source>Select these components from the list to hide the rest of them and move to survey mode.</source>
-      <translation type="unfinished">Select these components from the list to hide the rest of them and move to survey mode.</translation>
+      <translation>リストからこれらのコンポーネントを選択すると、残りのコンポーネントが非表示になり、調査モードに移行します。</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="217"/>
       <source>Select these components from the list to hide the rest of them and move to schedule definition mode.</source>
-      <translation type="unfinished">Select these components from the list to hide the rest of them and move to schedule definition mode.</translation>
+      <translation>リストからこれらのコンポーネントを選択すると、残りのコンポーネントが非表示になり、スケジュール定義モードに移動します。</translation>
     </message>
     <message>
       <location filename="../ui/dialogSpaces.ui" line="14"/>
@@ -1274,7 +1274,7 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogSpaces.ui" line="20"/>
       <source>This screen enables checking the spaces configuration and editing of attributes in the project.</source>
-      <translation type="unfinished">This screen enables checking the spaces configuration and editing of attributes in the project.</translation>
+      <translation>この画面では、プロジェクト内のスペース構成の確認や属性の編集が可能です。</translation>
     </message>
     <message>
       <location filename="../ui/dialogSpaces.ui" line="37"/>
@@ -1303,7 +1303,7 @@ LibreOffice v6.x以降の場合：
       <location filename="../ui/dialogSpaces.ui" line="68"/>
       <location filename="../ui/dialogSpaces.ui" line="135"/>
       <source>Occupants</source>
-      <translation type="unfinished">Occupants</translation>
+      <translation>占有者</translation>
     </message>
     <message>
       <location filename="../ui/dialogSpaces.ui" line="75"/>
@@ -1390,37 +1390,37 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogWelcome.ui" line="78"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This appears to be the first time BIM workbench is used. Selecting OK will open a setup screen with a few recommended FreeCAD options tailored for BIM workflows. These settings can be modified later under &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; BIM Setup…&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This appears to be the first time BIM workbench is used. Selecting OK will open a setup screen with a few recommended FreeCAD options tailored for BIM workflows. These settings can be modified later under &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; BIM Setup…&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;初めてBIMワークベンチを使用しています。OKを選ぶと、BIM向けのFreeCAD推奨設定を確認できるセットアップ画面が開きます。設定を後から変更するには、次のメニューを開いてください：&lt;span style=" font-weight:600;"&gt;管理 -&amp;gt; BIMセットアップ…&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="100"/>
       <source>FreeCAD is a complex application. For those new to FreeCAD, or without prior experience in 3D modelling or BIM, it is recommended to begin with the &lt;a href="https://wiki.freecad.org/BIM_ingame_tutorial"&gt;BIM tutorial&lt;/a&gt;. This can also be accessed under menu &lt;span style=" font-weight:600;"&gt;Help -&amp;gt; BIM Tutorial&lt;/span&gt;.</source>
-      <translation type="unfinished">FreeCAD is a complex application. For those new to FreeCAD, or without prior experience in 3D modelling or BIM, it is recommended to begin with the &lt;a href="https://wiki.freecad.org/BIM_ingame_tutorial"&gt;BIM tutorial&lt;/a&gt;. This can also be accessed under menu &lt;span style=" font-weight:600;"&gt;Help -&amp;gt; BIM Tutorial&lt;/span&gt;.</translation>
+      <translation>FreeCAD は複雑なアプリケーションです。 FreeCAD を初めて使用する場合、または 3D モデリングや BIM の経験がない場合は、&lt;a href="https://wiki.freecad.org/BIM_ingame_tutorial"&gt;BIM チュートリアル&lt;/a&gt;から始めることをお勧めします。これには、メニュー&lt;span style=" font-weight:600;"&gt;ヘルプ -&amp;gt;BIM チュートリアル&lt;/span&gt;からもアクセスできます。</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="110"/>
       <source>The BIM workbench also has a &lt;a href="https://wiki.freecad.org/BIM_Workbench"&gt;complete documentation&lt;/a&gt; available under the Help menu. The "What's This?" button will open the help page of any tool from the toolbars.</source>
-      <translation type="unfinished">The BIM workbench also has a &lt;a href="https://wiki.freecad.org/BIM_Workbench"&gt;complete documentation&lt;/a&gt; available under the Help menu. The "What's This?" button will open the help page of any tool from the toolbars.</translation>
+      <translation>BIM ワークベンチには、[ヘルプ] メニューから利用できる&lt;a href="https://wiki.freecad.org/BIM_Workbench"&gt;完全なドキュメント&lt;/a&gt;もあります。 「これは何ですか？」ボタンをクリックすると、ツールバーから任意のツールのヘルプ ページが開きます。</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="120"/>
       <source>A good way to start building a BIM model is by setting up basic characteristics of the project, under menu &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Project setup&lt;/span&gt;. Different floor plans for the project can be configured via &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Levels.&lt;/span&gt;</source>
-      <translation type="unfinished">A good way to start building a BIM model is by setting up basic characteristics of the project, under menu &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Project setup&lt;/span&gt;. Different floor plans for the project can be configured via &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Levels.&lt;/span&gt;</translation>
+      <translation>BIM モデルの構築を始める良い方法は、メニュー&lt;span style=" font-weight:600;"&gt;管理 -&amp;gt;プロジェクト設定&lt;/span&gt;でプロジェクトの基本特性を設定することです。プロジェクトのさまざまなフロアプランは、&lt;span style=" font-weight:600;"&gt;管理 -&amp;gt;レベルを通じて構成できます。&lt;/span&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="130"/>
       <source>There is no required workflow; walls and columns can be created directly, with levels organised later if preferred.</source>
-      <translation type="unfinished">There is no required workflow; walls and columns can be created directly, with levels organised later if preferred.</translation>
+      <translation>必須のワークフローはありません。壁と柱は直接作成でき、必要に応じて後でレベルを編成できます。</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="140"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;An existing floor plan or 3D model created in another application can also be used as a starting point. Under menu &lt;span style=" font-weight:600;"&gt;File -&amp;gt; Import&lt;/span&gt;, a wide range of file formats that can be imported into FreeCAD is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;An existing floor plan or 3D model created in another application can also be used as a starting point. Under menu &lt;span style=" font-weight:600;"&gt;File -&amp;gt; Import&lt;/span&gt;, a wide range of file formats that can be imported into FreeCAD is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;既存のフロア プランや、別のアプリケーションで作成した 3D モデルを開始点として使用することもできます。メニュー&lt;span style=" font-weight:600;"&gt;ファイル -&amp;gt;インポート&lt;/span&gt;では、FreeCAD にインポートできる幅広いファイル形式が利用可能です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="93"/>
       <source>How to get started?</source>
-      <translation type="unfinished">How to get started?</translation>
+      <translation>始め方は？</translation>
     </message>
     <message>
       <location filename="../ui/dialogConvertType.ui" line="14"/>
@@ -1430,7 +1430,7 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogConvertType.ui" line="26"/>
       <source>This object will be converted to a %1 type. Types can be used to give common attributes and properties to several objects at once.</source>
-      <translation type="unfinished">This object will be converted to a %1 type. Types can be used to give common attributes and properties to several objects at once.</translation>
+      <translation>このオブジェクトは%1型に変換されます。タイプを使用すると、複数のオブジェクトに共通の属性とプロパティを一度に与えることができます。</translation>
     </message>
     <message>
       <location filename="../ui/dialogConvertType.ui" line="36"/>
@@ -1504,8 +1504,8 @@ LibreOffice v6.x以降の場合：
 これらのドキュメントは自動で保存されます。</translation>
     </message>
     <message>
-      <location filename="../ui/dialogImport.ui" line="162"/>
       <location filename="../ui/dialogExport.ui" line="30"/>
+      <location filename="../ui/dialogImport.ui" line="162"/>
       <source>Ask again next time</source>
       <translation>次回も確認する</translation>
     </message>
@@ -1731,8 +1731,8 @@ LibreOffice v6.x以降の場合：
       <translation>停止</translation>
     </message>
     <message>
-      <location filename="../ui/ArchNest.ui" line="177"/>
       <location filename="../ui/dialogLibrary.ui" line="95"/>
+      <location filename="../ui/ArchNest.ui" line="177"/>
       <source>Preview</source>
       <translation>プレビュー</translation>
     </message>
@@ -1747,9 +1747,9 @@ LibreOffice v6.x以降の場合：
       <translation>クラス</translation>
     </message>
     <message>
+      <location filename="../ui/dialogClasses.ui" line="39"/>
       <location filename="../ui/dialogWindows.ui" line="80"/>
       <location filename="../ui/dialogWindows.ui" line="182"/>
-      <location filename="../ui/dialogClasses.ui" line="39"/>
       <source>Material</source>
       <translation>マテリアル</translation>
     </message>
@@ -1765,8 +1765,8 @@ LibreOffice v6.x以降の場合：
       <translation>英数字のみ使用でき、スペースは含められません。スペースを表現したい場合は、キャメルケース（CamelCase）で入力してください</translation>
     </message>
     <message>
-      <location filename="../ui/dialogWindows.ui" line="189"/>
       <location filename="../ui/dialogCustomProperties.ui" line="37"/>
+      <location filename="../ui/dialogWindows.ui" line="189"/>
       <source>Description</source>
       <translation>説明</translation>
     </message>
@@ -1848,7 +1848,7 @@ LibreOffice v6.x以降の場合：
     <message>
       <location filename="../ui/dialogLibrary.ui" line="219"/>
       <source>Show available alternative file formats for library items (STEP, IFC, etc.)</source>
-      <translation type="unfinished">Show available alternative file formats for library items (STEP, IFC, etc.)</translation>
+      <translation>ライブラリ項目 (STEP、IFC など) で利用可能な代替ファイル形式を表示します</translation>
     </message>
     <message>
       <location filename="../ui/dialogLibrary.ui" line="14"/>
@@ -1984,7 +1984,7 @@ FCStdおよびIFCファイルは、ファイル内でオブジェクトが定義
     <message>
       <location filename="../ui/dialogPreflight.ui" line="220"/>
       <source>Are all BIM objects of a defined IFC type?</source>
-      <translation type="unfinished">Are all BIM objects of a defined IFC type?</translation>
+      <translation>すべての BIM オブジェクトは定義された IFC タイプですか？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="240"/>
@@ -1994,27 +1994,27 @@ FCStdおよびIFCファイルは、ファイル内でオブジェクトが定義
     <message>
       <location filename="../ui/dialogPreflight.ui" line="249"/>
       <source>Do all BIM objects and materials have a standard classification code defined?</source>
-      <translation type="unfinished">Do all BIM objects and materials have a standard classification code defined?</translation>
+      <translation>すべての BIM オブジェクトとマテリアルには標準分類コードが定義されていますか？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="276"/>
       <source>Do all common IFC types have the corresponding Property Set?</source>
-      <translation type="unfinished">Do all common IFC types have the corresponding Property Set?</translation>
+      <translation>すべての一般的な IFC タイプには対応するプロパティ セットがありますか？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="289"/>
       <source>Do all geometric BIM objects have explicit dimensions set?</source>
-      <translation type="unfinished">Do all geometric BIM objects have explicit dimensions set?</translation>
+      <translation>すべての幾何学的な BIM オブジェクトには明示的な寸法が設定されていますか？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="20"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The following test will check the model or the selected object(s) and their children for conformity to IFC standards.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Important&lt;/span&gt;: None of the failed tests below will prevent exporting IFC files, nor do these tests guarantee that the IFC files meets some specific quality or standard requirement. They are there to assess which elements are included or excluded from the exported file. Choose which item is of importance manually. Hovering the mouse over each description will show more information.&lt;/p&gt;&lt;p&gt;After a test is run, clicking the corresponding button will show more information to help fix the problems.&lt;/p&gt;&lt;p&gt;The &lt;a href="http://www.buildingsmart-tech.org/specifications"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;official IFC website&lt;/span&gt;&lt;/a&gt; contains a lot of useful information about IFC standards.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The following test will check the model or the selected object(s) and their children for conformity to IFC standards.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Important&lt;/span&gt;: None of the failed tests below will prevent exporting IFC files, nor do these tests guarantee that the IFC files meets some specific quality or standard requirement. They are there to assess which elements are included or excluded from the exported file. Choose which item is of importance manually. Hovering the mouse over each description will show more information.&lt;/p&gt;&lt;p&gt;After a test is run, clicking the corresponding button will show more information to help fix the problems.&lt;/p&gt;&lt;p&gt;The &lt;a href="http://www.buildingsmart-tech.org/specifications"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;official IFC website&lt;/span&gt;&lt;/a&gt; contains a lot of useful information about IFC standards.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;次のテストでは、モデルまたは選択したオブジェクト（一つまたは複数）とその子オブジェクトが IFC 標準に準拠しているかどうかをチェックします。&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;重要&lt;/span&gt;: 以下のテストが失敗しても、IFC ファイルのエクスポートが妨げられることはありません。また、これらのテストは、IFC ファイルが特定の品質要件または標準要件を満たしていることを保証しません。これらは、エクスポートされたファイルにどの要素が含まれるか除外されるかを評価するためにあります。どの項目が重要であるかを手動で選択します。各説明の上にマウスを置くと、詳細情報が表示されます。&lt;/p&gt;&lt;p&gt;テストの実行後、対応するボタンをクリックすると、問題の解決に役立つ詳細情報が表示されます。&lt;/p&gt;&lt;p&gt;&lt;a href="http://www.buildingsmart-tech.org/specifications"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;IFC 公式 Web サイト&lt;/span&gt;&lt;/a&gt;には、IFC 標準に関する役立つ情報が数多く含まれています。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="30"/>
       <source>Warning, this may take a large amount of time!</source>
-      <translation type="unfinished">Warning, this may take a large amount of time!</translation>
+      <translation>警告、これにはかなりの時間がかかる場合があります！</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="33"/>
@@ -2024,7 +2024,7 @@ FCStdおよびIFCファイルは、ファイル内でオブジェクトが定義
     <message>
       <location filename="../ui/dialogPreflight.ui" line="40"/>
       <source>Work On</source>
-      <translation type="unfinished">Work On</translation>
+      <translation>取り組む</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="73"/>
@@ -2034,7 +2034,7 @@ FCStdおよびIFCファイルは、ファイル内でオブジェクトが定義
     <message>
       <location filename="../ui/dialogPreflight.ui" line="79"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC export in FreeCAD is performed by an open-source third-party library called IfcOpenShell. To be able to export to the newer IFC4 standard, IfcOpenShell must have been compiled with IFC4 support enabled. This test will check if IFC4 support is available in the installed version of IfcOpenShell. If not, FreeCAD will only export IFC files in the older IFC2x3 standard. Note that some applications out there still have incomplete or inexistent IFC4 support, so in some cases IFC2x3 might still work better.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC export in FreeCAD is performed by an open-source third-party library called IfcOpenShell. To be able to export to the newer IFC4 standard, IfcOpenShell must have been compiled with IFC4 support enabled. This test will check if IFC4 support is available in the installed version of IfcOpenShell. If not, FreeCAD will only export IFC files in the older IFC2x3 standard. Note that some applications out there still have incomplete or inexistent IFC4 support, so in some cases IFC2x3 might still work better.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FreeCAD での IFC エクスポートは、IfcOpenShell と呼ばれるオープンソースのサードパーティ ライブラリによって実行されます。新しい IFC4 標準にエクスポートできるようにするには、IfcOpenShell が IFC4 サポートを有効にしてコンパイルされている必要があります。このテストでは、インストールされているバージョンの IfcOpenShell で IFC4 サポートが利用できるかどうかを確認します。そうでない場合、FreeCAD は古い IFC2x3 標準の IFC ファイルのみをエクスポートします。一部のアプリケーションは依然として IFC4 サポートが不完全または存在しないため、場合によっては IFC2x3 の方が適切に動作する可能性があることに注意してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="102"/>
@@ -2044,52 +2044,52 @@ FCStdおよびIFCファイルは、ファイル内でオブジェクトが定義
     <message>
       <location filename="../ui/dialogPreflight.ui" line="115"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All IfcBuildingStorey (levels) elements are required to be inside an IfcBuilding element. This is a mandatory requirement of the IFC standard. When exporting the FreeCAD model to IFC, a default IfcBuilding will be created for all level objects (BuildingPart objects with their IFC role set as Building Storey) found that are not inside a Building. However, it is best to manually create that building, to have more control over its name and properties. This test is here to help find those levels without buildings.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All IfcBuildingStorey (levels) elements are required to be inside an IfcBuilding element. This is a mandatory requirement of the IFC standard. When exporting the FreeCAD model to IFC, a default IfcBuilding will be created for all level objects (BuildingPart objects with their IFC role set as Building Storey) found that are not inside a Building. However, it is best to manually create that building, to have more control over its name and properties. This test is here to help find those levels without buildings.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;すべての IfcBuildingStorey (レベル) 要素は、IfcBuilding 要素内にある必要があります。これは IFC 標準の必須要件です。 FreeCAD モデルを IFC にエクスポートすると、建物内にないすべてのレベル オブジェクト (IFC 役割が Building Story に設定されている BuildingPart オブジェクト) に対して既定の IfcBuilding が作成されます。ただし、その名前とプロパティをより詳細に制御するには、その建物を手動で作成するのが最善です。このテストは、建物のないレベルを見つけるのに役立ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="128"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All elements derived from IfcProduct (that is, all the BIM elements that compose the model) are required to be inside an IfcBuildingStorey (level) element. This is a mandatory requirement of the IFC standard. When exporting the FreeCAD model to IFC, a default IfcBuildingStorey will be created for all BIM objects found that are not inside one already. However, it is best to check that all elements are correctly located inside a level to have more control over it. This test is here to help find those BIM objects without a level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All elements derived from IfcProduct (that is, all the BIM elements that compose the model) are required to be inside an IfcBuildingStorey (level) element. This is a mandatory requirement of the IFC standard. When exporting the FreeCAD model to IFC, a default IfcBuildingStorey will be created for all BIM objects found that are not inside one already. However, it is best to check that all elements are correctly located inside a level to have more control over it. This test is here to help find those BIM objects without a level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IfcProduct から派生したすべての要素 (つまり、モデルを構成するすべての BIM 要素) は、IfcBuildingStorey (レベル) 要素内にある必要があります。これは IFC 標準の必須要件です。 FreeCAD モデルを IFC にエクスポートすると、まだ内部に存在しないすべての BIM オブジェクトに対して既定の IfcBuildingStorey が作成されます。ただし、レベルをより詳細に制御するには、すべての要素がレベル内に正しく配置されていることを確認することが最善です。このテストは、レベルのない BIM オブジェクトを見つけるのに役立ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="148"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All IfcBuilding elements are required to be inside an IfcSite element. This is a mandatory requirement of the IFC standard. When exporting the FreeCAD model to IFC, a default IfcSite will be created for all Building objects found that are not inside a Site. However, it is best to manually create that site to have more control over its name and properties. This test is here to help find those buildings without sites.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All IfcBuilding elements are required to be inside an IfcSite element. This is a mandatory requirement of the IFC standard. When exporting the FreeCAD model to IFC, a default IfcSite will be created for all Building objects found that are not inside a Site. However, it is best to manually create that site to have more control over its name and properties. This test is here to help find those buildings without sites.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;すべての IfcBuilding 要素は IfcSite 要素内にある必要があります。これは IFC 標準の必須要件です。 FreeCAD モデルを IFC にエクスポートすると、サイト内にないすべての Building オブジェクトに対して既定の IfcSite が作成されます。ただし、名前とプロパティをより詳細に制御するには、そのサイトを手動で作成することをお勧めします。このテストは、敷地のない建物を見つけるのに役立ちます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="168"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The IFC standard requires at least one site, one building and one level or building storey per project. This test will ensure that at least one object of each of these 3 types exists in the model.&lt;/p&gt;&lt;p&gt;Note that, as this is a mandatory requirement, FreeCAD will automatically add a default site, a default building and/or a default building storey if any of these is missing. So even if this test did not pass, the exported IFC file will meet the requirements.&lt;/p&gt;&lt;p&gt;However, it is always better to manually create these projects to gain more control over naming and properties.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The IFC standard requires at least one site, one building and one level or building storey per project. This test will ensure that at least one object of each of these 3 types exists in the model.&lt;/p&gt;&lt;p&gt;Note that, as this is a mandatory requirement, FreeCAD will automatically add a default site, a default building and/or a default building storey if any of these is missing. So even if this test did not pass, the exported IFC file will meet the requirements.&lt;/p&gt;&lt;p&gt;However, it is always better to manually create these projects to gain more control over naming and properties.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC 標準では、プロジェクトごとに少なくとも 一つの敷地、一つの建物、および 一つのレベルまたは建物の階数が必要です。このテストでは、これら 3 つのタイプそれぞれの少なくとも 一つのオブジェクトがモデル内に存在することを確認します。&lt;/p&gt;&lt;p&gt;これは必須の要件であるため、FreeCAD は既定のサイト、既定の建物、既定の建物の階のいずれかが不足している場合、それらを自動的に追加することに注意してください。したがって、このテストに合格しなかったとしても、エクスポートされた IFC ファイルは要件を満たします。&lt;/p&gt;&lt;p&gt;ただし、名前とプロパティをより詳細に制御するには、これらのプロジェクトを手動で作成することをお勧めします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="204"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Although it is not a requirement for IFC objects to have fully clean and solid geometry, it is better if they do. This will reduce chances of problems with other applications. In real life, all objects have solid shapes.&lt;/p&gt;&lt;p&gt;FreeCAD has a lot of tools to check for geometry quality, and most parametric objects, including BIM objects, will usually warn the user if their geometry becomes unclean or not solid at some point. This test makes validates the solidity of the geometry.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Although it is not a requirement for IFC objects to have fully clean and solid geometry, it is better if they do. This will reduce chances of problems with other applications. In real life, all objects have solid shapes.&lt;/p&gt;&lt;p&gt;FreeCAD has a lot of tools to check for geometry quality, and most parametric objects, including BIM objects, will usually warn the user if their geometry becomes unclean or not solid at some point. This test makes validates the solidity of the geometry.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC オブジェクトが完全にクリーンでソリッドなジオメトリを持つことは必須ではありませんが、そうである方が望ましいです。これにより、他のアプリケーションで問題が発生する可能性が減ります。現実世界では、すべての物体は固体の形状を持っています。&lt;/p&gt;&lt;p&gt;FreeCAD にはジオメトリの品質をチェックするためのツールが多数あり、BIM オブジェクトを含むほとんどのパラメトリック オブジェクトは通常、ある時点でジオメトリが汚れたりソリッドでなくなったりすると、ユーザーに警告を発します。このテストでは、ジオメトリの堅牢性を検証します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="217"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The IFC format provides a defined type for most of the objects that compose a building, for example walls, columns, doors, or sinks. But it also supports undefined objects, which are given the generic BuildingElementProxy type. This test will check that all objects have a defined type.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Note that failing this test is not necessarily bad, as it may be desirable for some object to not have any defined type. In some cases, this might even give better results, as some applications like Revit might add unwanted additional constraints or transformations to some known types such as structural elements (beams or columns). Exporting them as BuildingElementProxies will prevent that.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The IFC format provides a defined type for most of the objects that compose a building, for example walls, columns, doors, or sinks. But it also supports undefined objects, which are given the generic BuildingElementProxy type. This test will check that all objects have a defined type.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Note that failing this test is not necessarily bad, as it may be desirable for some object to not have any defined type. In some cases, this might even give better results, as some applications like Revit might add unwanted additional constraints or transformations to some known types such as structural elements (beams or columns). Exporting them as BuildingElementProxies will prevent that.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC 形式は、壁、柱、ドア、シンクなど、建物を構成するほとんどのオブジェクトに対して定義されたタイプを提供します。ただし、汎用の BuildingElementProxy タイプが与えられる未定義のオブジェクトもサポートします。このテストでは、すべてのオブジェクトに定義されたタイプがあるかどうかを確認します。&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;オブジェクトによってはタイプが定義されていないことが望ましい場合があるため、このテストに失敗することは必ずしも悪いわけではないことに注意してください。 Revit などの一部のアプリケーションでは、構造要素(梁や柱)などの既知のタイプに不要な追加の拘束や変換を追加する可能性があるため、場合によっては、これにより良い結果が得られることもあります。それらを BuildingElementProxies としてエクスポートすると、それを防ぐことができます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="246"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Classification systems, such as UniClass or MasterFormat, or even a custom system, are in some cases an important part of a building project. This test will ensure that all BIM objects and materials found in the model have their standard code property dutifully filled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Classification systems, such as UniClass or MasterFormat, or even a custom system, are in some cases an important part of a building project. This test will ensure that all BIM objects and materials found in the model have their standard code property dutifully filled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;UniClass や MasterFormat などの分類システム、あるいはカスタム システムは、場合によっては建築プロジェクトの重要な部分になります。このテストでは、モデル内で見つかったすべての BIM オブジェクトとマテリアルが標準コード プロパティを忠実に満たしていることを確認します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="273"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The IFC standard offers standard, predefined property sets for many object types. For example, the property set Pset_WallCommon contains properties that the IFC standard thinks all walls should have. This test will check that all BIM objects have the right property set, if available.&lt;/p&gt;&lt;p&gt;Note that this is by no means a formal requirement, and these will inflate the size of the IFC file consequently. It is recommended to add standard property sets only if they are in use.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The IFC standard offers standard, predefined property sets for many object types. For example, the property set Pset_WallCommon contains properties that the IFC standard thinks all walls should have. This test will check that all BIM objects have the right property set, if available.&lt;/p&gt;&lt;p&gt;Note that this is by no means a formal requirement, and these will inflate the size of the IFC file consequently. It is recommended to add standard property sets only if they are in use.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC 標準は、多くのオブジェクト タイプに対して標準の事前定義されたプロパティ セットを提供します。たとえば、プロパティ セット Pset_WallCommon には、IFC 標準がすべての壁に持つべきと考えるプロパティが含まれています。このテストでは、すべての BIM オブジェクトに適用可能なプロパティセットが設定されているかを確認します。&lt;/p&gt;&lt;p&gt;これは決して正式な要件ではなく、結果として IFC ファイルのサイズが大きくなることに注意してください。標準プロパティ セットは、使用中の場合にのみ追加することをお勧めします。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="286"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC objects have a geometry representation, which defines the shape of the object, but can also have some or their dimensions, such as height, width or area, explicitly stated. This is very useful for BIM applications that do not process the geometry, such as spreadsheets. Those applications are still able to get and estimate quantities from IFC objects without the need to analyze the geometry.&lt;/p&gt;&lt;p&gt;It is also a possibility for errors (or even fraud), as nothing guarantees that those explicitly stated dimensions match what is inside the geometry.&lt;/p&gt;&lt;p&gt;This test will find any BIM object that has available dimension properties such as width or height, for example walls and structures, but such properties are not marked for explicit export to IFC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC objects have a geometry representation, which defines the shape of the object, but can also have some or their dimensions, such as height, width or area, explicitly stated. This is very useful for BIM applications that do not process the geometry, such as spreadsheets. Those applications are still able to get and estimate quantities from IFC objects without the need to analyze the geometry.&lt;/p&gt;&lt;p&gt;It is also a possibility for errors (or even fraud), as nothing guarantees that those explicitly stated dimensions match what is inside the geometry.&lt;/p&gt;&lt;p&gt;This test will find any BIM object that has available dimension properties such as width or height, for example walls and structures, but such properties are not marked for explicit export to IFC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC オブジェクトには、オブジェクトの形状を定義するジオメトリ表現がありますが、高さ、幅、面積などの一部の寸法を明示的に指定することもできます。これは、スプレッドシートなど、ジオメトリを処理しない BIM アプリケーションにとって非常に便利です。これらのアプリケーションは、ジオメトリを解析することなく、IFC オブジェクトから数量を取得して推定することができます。&lt;/p&gt;&lt;p&gt;また、明示的に指定された寸法がジオメトリ内の内容と一致することを保証するものがないため、エラー (または詐欺) の可能性もあります。&lt;/p&gt;&lt;p&gt;このテストでは、壁や構造物など、幅や高さなどの利用可能な寸法プロパティを持つ BIM オブジェクトが検索されますが、そのようなプロパティは IFC への明示的なエクスポートとしてマークされていません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="299"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Although there is no requirement for IFC objects to have a material defined, in the real world, it is an important layer of information to be added to the model. This test will find BIM objects without a material defined.&lt;/p&gt;&lt;p&gt;If a BIM object is exported without a material, it will nevertheless be assigned an IfcSurfaceStyle, which will be created from the object color. Some BIM applications disregard materials, and only consider the surface style of an object. No IfcMaterial will be attributed to that object.&lt;/p&gt;&lt;p&gt;If a BIM object has a material defined, a surface style will still be created (an IfcMaterial too), but its surface style will take the same name and properties as the material, thus giving more consistency to the file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Although there is no requirement for IFC objects to have a material defined, in the real world, it is an important layer of information to be added to the model. This test will find BIM objects without a material defined.&lt;/p&gt;&lt;p&gt;If a BIM object is exported without a material, it will nevertheless be assigned an IfcSurfaceStyle, which will be created from the object color. Some BIM applications disregard materials, and only consider the surface style of an object. No IfcMaterial will be attributed to that object.&lt;/p&gt;&lt;p&gt;If a BIM object has a material defined, a surface style will still be created (an IfcMaterial too), but its surface style will take the same name and properties as the material, thus giving more consistency to the file.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC オブジェクトにマテリアルを定義する必要はありませんが、現実の世界では、これはモデルに追加される重要な情報層です。このテストでは、マテリアルが定義されていない BIM オブジェクトが検出されます。&lt;/p&gt;&lt;p&gt;BIM オブジェクトがマテリアルなしでエクスポートされた場合でも、オブジェクトの色から作成される IfcSurfaceStyle が割り当てられます。一部の BIM アプリケーションはマテリアルを無視し、オブジェクトの表面スタイルのみを考慮します。 Ifcmaterial はそのオブジェクトに帰属されません。&lt;/p&gt;&lt;p&gt;BIM オブジェクトにマテリアルが定義されている場合でも、サーフェス スタイルは引き続き作成されます (Ifcmaterial も)。ただし、そのサーフェス スタイルはマテリアルと同じ名前とプロパティを取得するため、ファイルの一貫性が高まります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="302"/>
@@ -2099,57 +2099,57 @@ FCStdおよびIFCファイルは、ファイル内でオブジェクトが定義
     <message>
       <location filename="../ui/dialogPreflight.ui" line="319"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Even if a BIM object has a standard property set for its type attributed, there is no guarantee that this property set still contains or only contains all the properties that the IFC standard has defined for that set. They might have been modified after the property set has been added.&lt;/p&gt;&lt;p&gt;This test will check that all standard property sets found throughout the model contain all and only the properties specified in the standard definition.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Even if a BIM object has a standard property set for its type attributed, there is no guarantee that this property set still contains or only contains all the properties that the IFC standard has defined for that set. They might have been modified after the property set has been added.&lt;/p&gt;&lt;p&gt;This test will check that all standard property sets found throughout the model contain all and only the properties specified in the standard definition.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;BIM オブジェクトにそのタイプ属性の標準プロパティ セットがある場合でも、このプロパティ セットに IFC 標準がそのセットに対して定義したすべてのプロパティがまだ含まれている、または含まれているだけであるという保証はありません。プロパティ セットの追加後に変更された可能性があります。&lt;/p&gt;&lt;p&gt;このテストでは、モデル全体で見つかったすべての標準プロパティ セットに、標準定義で指定されたすべてのプロパティのみが含まれていることを確認します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="322"/>
       <source>Do all standard Property Set contain the correct properties?</source>
-      <translation type="unfinished">Do all standard Property Set contain the correct properties?</translation>
+      <translation>すべての標準プロパティ セットには正しいプロパティが含まれていますか？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="349"/>
       <source>Optional/Compatibility</source>
-      <translation type="unfinished">Optional/Compatibility</translation>
+      <translation>オプション/互換性</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="362"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The geometry of IFC objects can be defined in a large number of ways, such as extrusions, subtractions, revolutions, or even faceted objects.&lt;/p&gt;&lt;p&gt;However, extrusions of flat shapes, which is the most basic and common type, often offer advantages over other types in other BIM applications.&lt;/p&gt;&lt;p&gt;This test will find any object that cannot be exported to IFC as an extrusion, or as a shared extrusion (clone).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The geometry of IFC objects can be defined in a large number of ways, such as extrusions, subtractions, revolutions, or even faceted objects.&lt;/p&gt;&lt;p&gt;However, extrusions of flat shapes, which is the most basic and common type, often offer advantages over other types in other BIM applications.&lt;/p&gt;&lt;p&gt;This test will find any object that cannot be exported to IFC as an extrusion, or as a shared extrusion (clone).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;IFC オブジェクトのジオメトリは、押し出し、減算、回転、ファセット オブジェクトなど、さまざまな方法で定義できます。&lt;/p&gt;&lt;p&gt;ただし、最も基本的で一般的なタイプである平らな形状の押し出しは、多くの場合、他の BIM アプリケーションでは他のタイプよりも利点があります。&lt;/p&gt;&lt;p&gt;このテストでは、押し出しまたは共有押し出し (クローン) として IFC にエクスポートできないオブジェクトを検索します。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="365"/>
       <source>Are all object exportable as extrusions?</source>
-      <translation type="unfinished">Are all object exportable as extrusions?</translation>
+      <translation>すべてのオブジェクトは押し出しとしてエクスポート可能ですか？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="375"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Walls, columns and beams in FreeCAD can be constructed in a wide number of ways, but some simpler BIM applications might have difficulties with walls that are not of the most simple type. That is, a single, straight piece of wall (which correspond to the IfcWallStandardCase type) or beams and columns that are not based on a straight extrusion of a flat profile (BeamStandardCase, ColumnStandardCase)&lt;/p&gt;&lt;p&gt;This test will find any wall which is not such a standard case.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Note&lt;/span&gt;: At the moment, BIM objects that meet the requirements to be of a standard case, are still exported as IfcWall, IfcBeam, IfcColumn.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Walls, columns and beams in FreeCAD can be constructed in a wide number of ways, but some simpler BIM applications might have difficulties with walls that are not of the most simple type. That is, a single, straight piece of wall (which correspond to the IfcWallStandardCase type) or beams and columns that are not based on a straight extrusion of a flat profile (BeamStandardCase, ColumnStandardCase)&lt;/p&gt;&lt;p&gt;This test will find any wall which is not such a standard case.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Note&lt;/span&gt;: At the moment, BIM objects that meet the requirements to be of a standard case, are still exported as IfcWall, IfcBeam, IfcColumn.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;FreeCAD の壁、柱、梁はさまざまな方法で構築できますが、一部の単純な BIM アプリケーションでは、最も単純なタイプでない壁では問題が発生する可能性があります。つまり、単一の真っ直ぐな壁 (IfcWallStandardCase タイプに対応)、または平らなプロファイルの直線押し出しに基づいていない梁と柱 (BeamStandardCase、ColumnStandardCase)&lt;/p&gt;&lt;p&gt;このテストでは、そのような標準的なケースではない壁が検索されます。&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;注&lt;/span&gt;: 現時点では、標準ケースの要件を満たす BIM オブジェクトは、引き続き IfcWall、IfcBeam、IfcColumn としてエクスポートされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="415"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When exporting a model to IFC, all BIM objects that are an extrusion of a rectangular profile will use an IfcRectangleProfileDef entity as their extrusion profile. However, Revit will not import these correctly. If using the IFC file in Revit, it is recommended to disable this behavior by checking the option under menu &lt;span style=" font-weight:600;"&gt;Edit -&amp;gt; Preferences -&amp;gt; BIM -&amp;gt; Native IFC -&amp;gt; Disable IfcRectangularProfileDef&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;When that option is checked, all extrusion profiles will be exported as generic IfcArbitraryProfileDef entities, regardless of if they are rectangular or not, which will contain a little less information, but will open correctly in Revit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When exporting a model to IFC, all BIM objects that are an extrusion of a rectangular profile will use an IfcRectangleProfileDef entity as their extrusion profile. However, Revit will not import these correctly. If using the IFC file in Revit, it is recommended to disable this behavior by checking the option under menu &lt;span style=" font-weight:600;"&gt;Edit -&amp;gt; Preferences -&amp;gt; BIM -&amp;gt; Native IFC -&amp;gt; Disable IfcRectangularProfileDef&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;When that option is checked, all extrusion profiles will be exported as generic IfcArbitraryProfileDef entities, regardless of if they are rectangular or not, which will contain a little less information, but will open correctly in Revit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;モデルを IFC にエクスポートする場合、長方形プロファイルの押し出しであるすべての BIM オブジェクトは、押し出しプロファイルとして IfcRectangleProfileDef エンティティを使用します。ただし、Revit はこれらを正しくインポートしません。 Revit で IFC ファイルを使用する場合は、メニュー&lt;span style=" font-weight:600;"&gt;編集 -&amp;gt;環境設定 -&amp;gt;BIM -&amp;gt;ネイティブ IFC -&amp;gt;Disable IfcRectangularProfileDef&lt;/span&gt;の下のオプションをチェックして、この動作を無効にすることをお勧めします。&lt;/p&gt;&lt;p&gt;このオプションをオンにすると、長方形であるかどうかに関係なく、すべての押し出しプロファイルが汎用の IfcArbitraryProfileDef エンティティとしてエクスポートされ、含まれる情報は少し少なくなりますが、Revit で正しく開きます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="378"/>
       <source>Are all walls, beams and columns based on a single line or profile (standard case)?</source>
-      <translation type="unfinished">Are all walls, beams and columns based on a single line or profile (standard case)?</translation>
+      <translation>すべての壁、梁、柱は単一の線またはプロファイルに基づいていますか (標準の場合)？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="395"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revit discards all objects that contain lines smaller than 1/32 inch (0.8mm). This test will find any object containing lines smaller than that value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revit discards all objects that contain lines smaller than 1/32 inch (0.8mm). This test will find any object containing lines smaller than that value.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Revit は、1/32 インチ(0.8mm) より小さい線分を含むオブジェクトをすべて破棄します。このテストでは、その値よりも小さい行を含むオブジェクトが検出されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="398"/>
       <source>Are all lines bigger than 1/32 inches (minimum accepted by Revit)?</source>
-      <translation type="unfinished">Are all lines bigger than 1/32 inches (minimum accepted by Revit)?</translation>
+      <translation>すべての線は 1/32 インチ(Revit で許容される最小値)より大きいですか？</translation>
     </message>
     <message>
       <location filename="../ui/dialogPreflight.ui" line="418"/>
       <source>Is IfcRectangleProfileDef export disabled? (Revit only)</source>
-      <translation type="unfinished">Is IfcRectangleProfileDef export disabled? (Revit only)</translation>
+      <translation>IfcRectangleProfileDef エクスポートは無効になっていますか? (Revit のみ)</translation>
     </message>
     <message>
       <location filename="../ui/dialogReorder.ui" line="14"/>
@@ -2182,24 +2182,24 @@ p, li { white-space: pre-wrap; }
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;If this is the first time viewing the tutorial, this can take a while. Subsequent runs will complete more quickly.&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+      <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
-p, li { white-space: pre-wrap; }
+p、li{ white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Fira Sans'; font-size:9pt; font-weight:400; font-style:normal;"&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Loading tutorial contents from the FreeCAD wiki. Please wait…&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;FreeCAD wiki からチュートリアル コンテンツをロードしています。お待ちください…&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;If this is the first time viewing the tutorial, this can take a while. Subsequent runs will complete more quickly.&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;チュートリアルを初めて見る場合は、時間がかかることがあります。後続の実行はより迅速に完了します。&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogTutorial.ui" line="40"/>
       <source>Tasks to complete</source>
-      <translation type="unfinished">Tasks to complete</translation>
+      <translation>完了するタスク</translation>
     </message>
     <message>
       <location filename="../ui/dialogTutorial.ui" line="49"/>
       <source>Goal1</source>
-      <translation type="unfinished">Goal1</translation>
+      <translation>目標その一</translation>
     </message>
     <message>
       <location filename="../ui/dialogTutorial.ui" line="59"/>
@@ -2210,7 +2210,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/dialogTutorial.ui" line="69"/>
       <source>Goal2</source>
-      <translation type="unfinished">Goal2</translation>
+      <translation>目標その二</translation>
     </message>
     <message>
       <location filename="../ui/dialogTutorial.ui" line="90"/>
@@ -2272,7 +2272,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/dialogWindows.ui" line="32"/>
       <source>Group by</source>
-      <translation type="unfinished">Group by</translation>
+      <translation>グループ化</translation>
     </message>
     <message>
       <location filename="../ui/dialogWindows.ui" line="97"/>
@@ -2301,8 +2301,8 @@ p, li { white-space: pre-wrap; }
       <translation>ラベル</translation>
     </message>
     <message>
-      <location filename="../ui/dialogWindows.ui" line="175"/>
       <location filename="../ui/dialogViews.ui" line="74"/>
+      <location filename="../ui/dialogWindows.ui" line="175"/>
       <source>Height</source>
       <translation>高さ</translation>
     </message>
@@ -2370,7 +2370,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="70"/>
       <source>The type of object created at import. Coin only is much faster, but does not provide the full shape information. Convert between the two anytime by right-clicking the object tree</source>
-      <translation type="unfinished">The type of object created at import. Coin only is much faster, but does not provide the full shape information. Convert between the two anytime by right-clicking the object tree</translation>
+      <translation>インポート時に作成するオブジェクトの種類です。Coinのみの場合は処理が大幅に速くなりますが、完全な形状情報は得られません。オブジェクトツリーの右クリックメニューから、どちらの種類にも変換できます</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="93"/>
@@ -2380,7 +2380,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="103"/>
       <source>If this is checked, the BIM workbench will be loaded after import</source>
-      <translation type="unfinished">If this is checked, the BIM workbench will be loaded after import</translation>
+      <translation>これをチェックすると、インポート後に BIM ワークベンチがロードされます</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="106"/>
@@ -2430,7 +2430,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="183"/>
       <source>When enabling this, the original version of objects dropped onto an IFC project tree will not be deleted</source>
-      <translation type="unfinished">When enabling this, the original version of objects dropped onto an IFC project tree will not be deleted</translation>
+      <translation>これを有効にすると、IFC プロジェクト ツリーにドロップされたオブジェクトの元のバージョンは削除されません</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="246"/>
@@ -2445,7 +2445,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="306"/>
       <source>Enables asking the above question every time a project is created</source>
-      <translation type="unfinished">Enables asking the above question every time a project is created</translation>
+      <translation>プロジェクトが作成されるたびに上記の質問をできるようにします</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="328"/>
@@ -2455,17 +2455,17 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="334"/>
       <source>When enabled, converting objects to IFC types will always keep the original object</source>
-      <translation type="unfinished">When enabled, converting objects to IFC types will always keep the original object</translation>
+      <translation>有効にすると、オブジェクトを IFC タイプに変換すると、常に元のオブジェクトが保持されます</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="337"/>
       <source>Always keep original object when converting to type</source>
-      <translation type="unfinished">Always keep original object when converting to type</translation>
+      <translation>型に変換するときは常に元のオブジェクトを保持する</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="350"/>
       <source>When enabled, a dialog will be shown each time when converting objects to IFC types</source>
-      <translation type="unfinished">When enabled, a dialog will be shown each time when converting objects to IFC types</translation>
+      <translation>有効にすると、オブジェクトを IFC タイプに変換するたびにダイアログが表示されます</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="353"/>
@@ -2475,7 +2475,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="186"/>
       <source>Keep original version of aggregated objects</source>
-      <translation type="unfinished">Keep original version of aggregated objects</translation>
+      <translation>集約されたオブジェクトの元のバージョンを保持する</translation>
     </message>
     <message>
       <location filename="../ui/preferencesNativeIFC.ui" line="199"/>
@@ -2569,7 +2569,7 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferences-arch.ui" line="42"/>
       <source>When two similar walls are connected, their underlying sketches are merged and the walls are combined into a single object</source>
-      <translation type="unfinished">When two similar walls are connected, their underlying sketches are merged and the walls are combined into a single object</translation>
+      <translation>二つの類似した壁が接続されると、その下にあるスケッチがマージされ、壁は 一つのオブジェクトに結合されます</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="77"/>
@@ -2634,27 +2634,27 @@ p, li { white-space: pre-wrap; }
     <message>
       <location filename="../ui/preferences-arch.ui" line="61"/>
       <source>Remove external geometry of base sketches if needed</source>
-      <translation type="unfinished">Remove external geometry of base sketches if needed</translation>
+      <translation>必要に応じて、ベース スケッチの外部ジオメトリを削除します</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="74"/>
       <source>If this is checked, when a BIM object has a material, the object will take the color of the material. This can be overridden for each object.</source>
-      <translation type="unfinished">If this is checked, when a BIM object has a material, the object will take the color of the material. This can be overridden for each object.</translation>
+      <translation>これをチェックすると、BIM オブジェクトにマテリアルがある場合、オブジェクトはマテリアルの色になります。これはオブジェクトごとにオーバーライドできます。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="93"/>
       <source>If this is checked, when an object becomes subtraction or addition of a BIM object, it will receive the Draft construction color.</source>
-      <translation type="unfinished">If this is checked, when an object becomes subtraction or addition of a BIM object, it will receive the Draft construction color.</translation>
+      <translation>これがチェックされている場合、オブジェクトが BIM オブジェクトの減算または追加になったときに、そのオブジェクトはドラフトの建設カラーを受け取ります。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="109"/>
       <source>By default, new objects will have their "Move with host" property set to True, which means they will move when their host object is moved</source>
-      <translation type="unfinished">By default, new objects will have their "Move with host" property set to True, which means they will move when their host object is moved</translation>
+      <translation>既定では、新しいオブジェクトの「ホストとともに移動」プロパティは True に設定されます。これは、ホスト オブジェクトが移動されるとオブジェクトも移動することを意味します</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="144"/>
       <source>Do not compute areas for objects with more than</source>
-      <translation type="unfinished">Do not compute areas for objects with more than</translation>
+      <translation>以下のオブジェクトの面積を計算しないでください</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="279"/>
@@ -2720,16 +2720,16 @@ to projections of hidden objects.</source>
     <message>
       <location filename="../ui/preferences-arch.ui" line="528"/>
       <source>The URL of a BIM server instance (www.bimserver.org) to connect to.</source>
-      <translation type="unfinished">The URL of a BIM server instance (www.bimserver.org) to connect to.</translation>
+      <translation>接続先の BIM サーバー インスタンス (www.bimserver.org) の URL。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="544"/>
       <source>If this is selected, the "Open BIM Server in browser"
 button will open the BIM Server interface in an external browser
 instead of the FreeCAD web workbench</source>
-      <translation type="unfinished">If this is selected, the "Open BIM Server in browser"
-button will open the BIM Server interface in an external browser
-instead of the FreeCAD web workbench</translation>
+      <translation>これを選択すると、「ブラウザで BIM サーバーを開く」
+ボタンをクリックすると、外部ブラウザで BIM サーバー インターフェイスが開きます
+FreeCAD Web ワークベンチの代わりに</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="521"/>
@@ -2745,8 +2745,8 @@ instead of the FreeCAD web workbench</translation>
       <location filename="../ui/preferences-arch.ui" line="486"/>
       <source>Scaling factor for patterns used by objects that have
 a footprint display mode</source>
-      <translation type="unfinished">Scaling factor for patterns used by objects that have
-a footprint display mode</translation>
+      <translation>オブジェクトによって使用されるパターンの倍率。
+足跡表示モード</translation>
     </message>
     <message>
       <location filename="../ui/preferences-arch.ui" line="515"/>
@@ -2877,7 +2877,7 @@ a footprint display mode</translation>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="541"/>
       <source>When clicking a view or level in the BIM Views Manager, this switches the background to plain color when activating a 2D view, and to gradient color when activating a level</source>
-      <translation type="unfinished">When clicking a view or level in the BIM Views Manager, this switches the background to plain color when activating a 2D view, and to gradient color when activating a level</translation>
+      <translation>BIM ビュー マネージャーでビューまたはレベルをクリックすると、2D ビューをアクティブ化すると背景が単色に切り替わり、レベルをアクティブ化すると背景がグラデーション カラーに切り替わります</translation>
     </message>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="379"/>
@@ -2902,22 +2902,22 @@ a footprint display mode</translation>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="321"/>
       <source>Wall baseline</source>
-      <translation type="unfinished">Wall baseline</translation>
+      <translation>壁の基準線</translation>
     </message>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="335"/>
       <source>No baseline</source>
-      <translation type="unfinished">No baseline</translation>
+      <translation>ベースラインなし</translation>
     </message>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="340"/>
       <source>Draft line</source>
-      <translation type="unfinished">Draft line</translation>
+      <translation>ドラフトライン</translation>
     </message>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="345"/>
       <source>Sketch</source>
-      <translation type="unfinished">Sketch</translation>
+      <translation>スケッチ</translation>
     </message>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="353"/>
@@ -2937,7 +2937,7 @@ a footprint display mode</translation>
     <message>
       <location filename="../ui/preferences-archdefaults.ui" line="462"/>
       <source>Number of stair steps</source>
-      <translation type="unfinished">Number of stair steps</translation>
+      <translation>階段の段数</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="32"/>
@@ -2952,32 +2952,32 @@ a footprint display mode</translation>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="48"/>
       <source>DEBUG: keep the construction geometries in the active document. Useful when debugging a failed import</source>
-      <translation type="unfinished">DEBUG: keep the construction geometries in the active document. Useful when debugging a failed import</translation>
+      <translation>デバッグ: アクティブなドキュメントに作図ジオメトリを保持します。失敗したインポートをデバッグするときに役立ちます</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="51"/>
       <source>Debug geometry</source>
-      <translation type="unfinished">Debug geometry</translation>
+      <translation>デバッグジオメトリ</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="73"/>
       <source>Merge imported element with existing FreeCAD object</source>
-      <translation type="unfinished">Merge imported element with existing FreeCAD object</translation>
+      <translation>インポートされた要素を既存の FreeCAD オブジェクトとマージします</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="90"/>
       <source>Whether to import the model's doors and windows</source>
-      <translation type="unfinished">Whether to import the model's doors and windows</translation>
+      <translation>モデルのドアと窓をインポートするかどうか</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="93"/>
       <source>Doors and Windows</source>
-      <translation type="unfinished">Doors and Windows</translation>
+      <translation>ドアと窓</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="109"/>
       <source>Whether to import the model's furnitures</source>
-      <translation type="unfinished">Whether to import the model's furnitures</translation>
+      <translation>モデルの家具をインポートするかどうか</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="112"/>
@@ -2987,142 +2987,142 @@ a footprint display mode</translation>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="128"/>
       <source>Whether to create Arch::Equipment for each furniture defined in the model (NOTE: this can negatively impact the import process speed)</source>
-      <translation type="unfinished">Whether to create Arch::Equipment for each furniture defined in the model (NOTE: this can negatively impact the import process speed)</translation>
+      <translation>モデルで定義された家具ごとに Arch::Equipment を作成するかどうか (注: これはインポート プロセスの速度に悪影響を与える可能性があります)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="131"/>
       <source>Create Arch::Equipment</source>
-      <translation type="unfinished">Create Arch::Equipment</translation>
+      <translation>Arch::Equipment の作成</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="144"/>
       <source>Whether to join the different Arch::Wall together</source>
-      <translation type="unfinished">Whether to join the different Arch::Wall together</translation>
+      <translation>異なる Arch::Wall を結合するかどうか</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="147"/>
       <source>Join Arch::Wall</source>
-      <translation type="unfinished">Join Arch::Wall</translation>
+      <translation>Arch::Wall に参加する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="160"/>
       <source>Whether to import the model's lights. Note that you also need to import
                     the model's furnitures.</source>
-      <translation type="unfinished">Whether to import the model's lights. Note that you also need to import
-                    the model's furnitures.</translation>
+      <translation>モデルのライトをインポートするかどうか。インポートする必要があることに注意してください
+                    モデルの家具。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="164"/>
       <source>Lights (requires Render)</source>
-      <translation type="unfinished">Lights (requires Render)</translation>
+      <translation>ライト (レンダリングが必要)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="177"/>
       <source>Whether to import the model's cameras</source>
-      <translation type="unfinished">Whether to import the model's cameras</translation>
+      <translation>モデルのカメラをインポートするかどうか</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="180"/>
       <source>Cameras (requires Render)</source>
-      <translation type="unfinished">Cameras (requires Render)</translation>
+      <translation>カメラ (レンダリングが必要)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="193"/>
       <source>Create a default Render project with the newly created site (requires the Render workbench to be installed)</source>
-      <translation type="unfinished">Create a default Render project with the newly created site (requires the Render workbench to be installed)</translation>
+      <translation>新しく作成したサイトで既定のレンダー プロジェクトを作成します (レンダー ワークベンチをインストールする必要があります)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="196"/>
       <source>Create render project</source>
-      <translation type="unfinished">Create render project</translation>
+      <translation>レンダープロジェクトを作成する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="212"/>
       <source>Default floor color</source>
-      <translation type="unfinished">Default floor color</translation>
+      <translation>既定の床の色</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="228"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="268"/>
       <source>This color might be used when a room does not define its own color</source>
-      <translation type="unfinished">This color might be used when a room does not define its own color</translation>
+      <translation>この色は、部屋が独自の色を定義していない場合に使用される可能性があります</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="252"/>
       <source>Default ceiling color</source>
-      <translation type="unfinished">Default ceiling color</translation>
+      <translation>既定の天井色</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="290"/>
       <source>Create a default IFC project with the newly created site</source>
-      <translation type="unfinished">Create a default IFC project with the newly created site</translation>
+      <translation>新しく作成したサイトで既定の IFC プロジェクトを作成する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="293"/>
       <source>Create IFC project</source>
-      <translation type="unfinished">Create IFC project</translation>
+      <translation>IFCプロジェクトの作成</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="306"/>
       <source>Create a mesh to represent the default ground level</source>
-      <translation type="unfinished">Create a mesh to represent the default ground level</translation>
+      <translation>既定の地面レベルを表すメッシュを作成する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="309"/>
       <source>Create ground level mesh</source>
-      <translation type="unfinished">Create ground level mesh</translation>
+      <translation>地面レベルのメッシュを作成する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="327"/>
       <source>Default ground color</source>
-      <translation type="unfinished">Default ground color</translation>
+      <translation>既定の地色</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="343"/>
       <source>This color might be used when the environment does not define a color for the ground</source>
-      <translation type="unfinished">This color might be used when the environment does not define a color for the ground</translation>
+      <translation>この色は、環境によって地面の色が定義されていない場合に使用される可能性があります</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="367"/>
       <source>Default sky color</source>
-      <translation type="unfinished">Default sky color</translation>
+      <translation>既定の空の色</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="383"/>
       <source>This color might be used when the environment does not define a color for the sky</source>
-      <translation type="unfinished">This color might be used when the environment does not define a color for the sky</translation>
+      <translation>この色は、環境によって空の色が定義されていない場合に使用される可能性があります</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="405"/>
       <source>Create face binders and baseboards for walls, and floors and ceilings for rooms</source>
-      <translation type="unfinished">Create face binders and baseboards for walls, and floors and ceilings for rooms</translation>
+      <translation>壁の面バインダーと巾木、部屋の床と天井を作成する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="408"/>
       <source>Decorate surfaces</source>
-      <translation type="unfinished">Decorate surfaces</translation>
+      <translation>表面を装飾する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="426"/>
       <source>Default furniture color</source>
-      <translation type="unfinished">Default furniture color</translation>
+      <translation>既定の家具の色</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="442"/>
       <source>This color is used when a furniture does not define its own color</source>
-      <translation type="unfinished">This color is used when a furniture does not define its own color</translation>
+      <translation>この色は、家具が独自の色を定義していない場合に使用されます</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="76"/>
       <source>Merge into existing document</source>
-      <translation type="unfinished">Merge into existing document</translation>
+      <translation>既存の文書に結合</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="32"/>
       <source>Shows verbose debug messages during import and export
 of IFC files in the Report view panel</source>
-      <translation type="unfinished">Shows verbose debug messages during import and export
-of IFC files in the Report view panel</translation>
+      <translation>IFCファイルのインポート・エクスポート中に、
+レポートビューに詳細なデバッグメッセージを表示します</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="36"/>
@@ -3133,8 +3133,8 @@ of IFC files in the Report view panel</translation>
       <location filename="../ui/preferences-ifc.ui" line="49"/>
       <source>Clones are used when objects have shared geometry
 One object is the base object, the others are clones.</source>
-      <translation type="unfinished">Clones are used when objects have shared geometry
-One object is the base object, the others are clones.</translation>
+      <translation>複数のオブジェクトが同じジオメトリを共有する場合は、クローンを使います。
+一つを元のオブジェクトとし、それ以外をクローンにします。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="53"/>
@@ -3160,13 +3160,13 @@ One object is the base object, the others are clones.</translation>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="160"/>
       <source>Parametric BIM objects</source>
-      <translation type="unfinished">Parametric BIM objects</translation>
+      <translation>パラメトリック BIM オブジェクト</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="165"/>
       <location filename="../ui/preferences-ifc.ui" line="209"/>
       <source>Non-parametric BIM objects</source>
-      <translation type="unfinished">Non-parametric BIM objects</translation>
+      <translation>ノンパラメトリック BIM オブジェクト</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="170"/>
@@ -3182,7 +3182,7 @@ One object is the base object, the others are clones.</translation>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="14"/>
       <source>IFC Import</source>
-      <translation type="unfinished">IFC Import</translation>
+      <translation>IFCインポート</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="77"/>
@@ -3195,30 +3195,30 @@ for example, 3 cores for a 4-core CPU.
 
 Set it to 1 to use multicore mode in single-core mode; this is safer
 if crashes occur when multiple cores are set.</source>
-      <translation type="unfinished">EXPERIMENTAL
-The number of cores to use in multicore mode.
-Keep 0 to disable multicore mode.
-The maximum value should be the number of cores in the CPU minus 1,
-for example, 3 cores for a 4-core CPU.
+      <translation>実験的
+マルチコア モードで使用するコアの数。
+マルチコア モードを無効にするには、0 を維持します。
+最大値は、CPU のコア数から 1 を引いた値である必要があります。
+たとえば、4 コア CPU の場合は 3 コアです。
 
-Set it to 1 to use multicore mode in single-core mode; this is safer
-if crashes occur when multiple cores are set.</translation>
+シングルコア モードでマルチコア モードを使用するには、これを 1 に設定します。これはより安全です
+複数のコアが設定されているときにクラッシュが発生する場合。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="67"/>
       <location filename="../ui/preferences-ifc.ui" line="135"/>
       <source>Import Options</source>
-      <translation type="unfinished">Import Options</translation>
+      <translation>インポートオプション</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="180"/>
       <source>Do not import BIM objects</source>
-      <translation type="unfinished">Do not import BIM objects</translation>
+      <translation>BIM オブジェクトをインポートしないでください</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="192"/>
       <source>Import structure IFC objects as</source>
-      <translation type="unfinished">Import structure IFC objects as</translation>
+      <translation>構造 IFC オブジェクトを次のようにインポートします</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="219"/>
@@ -3233,21 +3233,21 @@ if crashes occur when multiple cores are set.</translation>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="236"/>
       <source>Root element</source>
-      <translation type="unfinished">Root element</translation>
+      <translation>ルート要素</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="243"/>
       <source>Only subtypes of the specified element will be imported.
 Keep the element IfcProduct to import all building elements.</source>
-      <translation type="unfinished">Only subtypes of the specified element will be imported.
-Keep the element IfcProduct to import all building elements.</translation>
+      <translation>指定した要素のサブタイプのみをインポートします。
+すべての建築要素をインポートするには、IfcProductを指定したままにしてください。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="262"/>
       <source>Openings will be imported as subtractions, otherwise wall shapes
 will already have their openings subtracted</source>
-      <translation type="unfinished">Openings will be imported as subtractions, otherwise wall shapes
-will already have their openings subtracted</translation>
+      <translation>開口部を減算オブジェクトとしてインポートします。
+無効の場合は、開口部が差し引かれた状態で壁の形状をインポートします</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="266"/>
@@ -3279,7 +3279,7 @@ Note that this might slow things down.</source>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="312"/>
       <source>Object names will be prefixed with the IFC ID number</source>
-      <translation type="unfinished">Object names will be prefixed with the IFC ID number</translation>
+      <translation>オブジェクト名の先頭にIFC IDを付けます</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="315"/>
@@ -3300,7 +3300,7 @@ they will be treated as one.</source>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="345"/>
       <source>Each object will have their IFC properties stored in a spreadsheet object</source>
-      <translation type="unfinished">Each object will have their IFC properties stored in a spreadsheet object</translation>
+      <translation>各オブジェクトのIFCプロパティをスプレッドシートオブジェクトに保存します</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="348"/>
@@ -3320,19 +3320,19 @@ they will be treated as one.</source>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="379"/>
       <source>Exclude list</source>
-      <translation type="unfinished">Exclude list</translation>
+      <translation>除外リスト</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="386"/>
       <source>Comma-separated list of IFC entities to be excluded from imports</source>
-      <translation type="unfinished">Comma-separated list of IFC entities to be excluded from imports</translation>
+      <translation>インポートから除外するIFCエンティティをカンマ区切りで指定します</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="407"/>
       <source>Fit view during import on the imported objects.
 This will slow down the import, but one can watch the import.</source>
-      <translation type="unfinished">Fit view during import on the imported objects.
-This will slow down the import, but one can watch the import.</translation>
+      <translation>インポート中のオブジェクトが画面に収まるよう、ビューを自動調整します。
+処理が遅くなる代わりに、インポートの様子を確認できます。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-sh3d-import.ui" line="464"/>
@@ -3358,15 +3358,15 @@ FreeCAD object properties</source>
 objects that are usually found in an IFC file are not imported, and all objects
 are placed in a 'Group' instead.
 'Buildings' and 'Storeys' are still imported if there is more than one.</source>
-      <translation type="unfinished">If this option is checked, the default 'Project', 'Site', 'Building', and 'Storeys'
-objects that are usually found in an IFC file are not imported, and all objects
-are placed in a 'Group' instead.
-'Buildings' and 'Storeys' are still imported if there is more than one.</translation>
+      <translation>有効にすると、通常IFCファイルに含まれる既定の「プロジェクト」「サイト」「建物」「階」を
+インポートせず、すべてのオブジェクトを代わりに
+「グループ」に配置します。
+「建物」または「階」が複数ある場合は、それらもインポートします。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="447"/>
       <source>Replace 'Project', 'Site', 'Building', and 'Storey' with 'Group'</source>
-      <translation type="unfinished">Replace 'Project', 'Site', 'Building', and 'Storey' with 'Group'</translation>
+      <translation>「プロジェクト」「サイト」「建物」「階」を「グループ」に置き換える</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dae.ui" line="14"/>
@@ -3413,7 +3413,7 @@ Netgen を利用する場合は、利用可能であることを確認してく�
     <message>
       <location filename="../ui/preferences-dae.ui" line="108"/>
       <source>Builtin and Mefisto mesher options</source>
-      <translation type="unfinished">Builtin and Mefisto mesher options</translation>
+      <translation>組み込みおよび Mefisto メッシャー オプション</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dae.ui" line="116"/>
@@ -3421,16 +3421,16 @@ Netgen を利用する場合は、利用可能であることを確認してく�
       <translation>テッセレーション</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc-export.ui" line="35"/>
-      <location filename="../ui/preferences-webgl.ui" line="26"/>
       <location filename="../ui/preferences-dae.ui" line="26"/>
+      <location filename="../ui/preferences-webgl.ui" line="26"/>
+      <location filename="../ui/preferences-ifc-export.ui" line="35"/>
       <source>Export Options</source>
-      <translation type="unfinished">Export Options</translation>
+      <translation>エクスポートオプション</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dae.ui" line="123"/>
       <source>Tessellation value to use with the Builtin and the Mefisto meshing program</source>
-      <translation type="unfinished">Tessellation value to use with the Builtin and the Mefisto meshing program</translation>
+      <translation>Builtin および Mefisto メッシュ プログラムで使用するテッセレーション値</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dae.ui" line="147"/>
@@ -3474,7 +3474,7 @@ The gradient of the local mesh size h(x) is bound by |Δh(x)| ≤ 1/value.</sour
     <message>
       <location filename="../ui/preferences-dae.ui" line="247"/>
       <source>Allow a second order mesh</source>
-      <translation type="unfinished">Allow a second order mesh</translation>
+      <translation>二次要素のメッシュを許可</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dae.ui" line="250"/>
@@ -3519,7 +3519,7 @@ The gradient of the local mesh size h(x) is bound by |Δh(x)| ≤ 1/value.</sour
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="79"/>
       <source>Standard + structural</source>
-      <translation type="unfinished">Standard + structural</translation>
+      <translation>標準＋構造</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="106"/>
@@ -3536,9 +3536,9 @@ The gradient of the local mesh size h(x) is bound by |Δh(x)| ≤ 1/value.</sour
       <source>Curved shapes that cannot be represented as curves in IFC
 are decomposed into flat facets.
 If this is checked, an additional calculation is done to join coplanar facets.</source>
-      <translation type="unfinished">Curved shapes that cannot be represented as curves in IFC
-are decomposed into flat facets.
-If this is checked, an additional calculation is done to join coplanar facets.</translation>
+      <translation>IFCで曲線として表現できない曲面は、
+平面ファセットに分割されます。
+有効にすると、同一平面上のファセットを結合する追加処理を行います。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="127"/>
@@ -3597,8 +3597,8 @@ allowing to recreate a full parametric model on reimport.</source>
       <location filename="../ui/preferences-ifc-export.ui" line="255"/>
       <source>Some IFC types such as IfcWall or IfcBeam have special standard versions like IfcWallStandardCase or IfcBeamStandardCase. If this option is turned on, FreeCAD will automatically export such objects
 as standard cases when the necessary conditions are met.</source>
-      <translation type="unfinished">Some IFC types such as IfcWall or IfcBeam have special standard versions like IfcWallStandardCase or IfcBeamStandardCase. If this option is turned on, FreeCAD will automatically export such objects
-as standard cases when the necessary conditions are met.</translation>
+      <translation>IfcWall や IfcBeam などの一部の IFC タイプには、IfcWallStandardCase や IfcBeamStandardCase などの特別な標準バージョンがあります。このオプションがオンになっている場合、FreeCAD はそのようなオブジェクトを自動的にエクスポートします。
+必要な条件が満たされた場合の標準的なケースとして。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="308"/>
@@ -3609,40 +3609,40 @@ Note that IFC files are ALWAYS written in metric units; imperial units
 are only a conversion factor applied on top of them.
 However, some BIM applications will use this factor to choose which
 unit to work with when opening the file.</source>
-      <translation type="unfinished">Desired units in the exported IFC file.
+      <translation>エクスポートされた IFC ファイル内の必要な単位。
 
-Note that IFC files are ALWAYS written in metric units; imperial units
-are only a conversion factor applied on top of them.
-However, some BIM applications will use this factor to choose which
-unit to work with when opening the file.</translation>
+IFC ファイルは常にメートル単位で記述されることに注意してください。帝国単位
+それらの上に適用される換算係数にすぎません。
+ただし、一部の BIM アプリケーションでは、この要素を使用して選択します。
+ファイルを開くときに使用する単位。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="460"/>
       <location filename="../ui/preferences-ifc-export.ui" line="353"/>
       <source>Check also native-IFC-specific preferences under BIM -&gt; Native IFC</source>
-      <translation type="unfinished">Check also native-IFC-specific preferences under BIM -&gt; Native IFC</translation>
+      <translation>BIM -&gt; ネイティブ IFC でネイティブ IFC 固有の設定も確認してください</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="369"/>
       <source>If no building is found in the FreeCAD document, a default one will be added.
 Warning: The IFC standard asks for at least one building in each file. By turning this option off, a non-standard IFC file will be produced.</source>
-      <translation type="unfinished">If no building is found in the FreeCAD document, a default one will be added.
-Warning: The IFC standard asks for at least one building in each file. By turning this option off, a non-standard IFC file will be produced.</translation>
+      <translation>FreeCAD ドキュメント内に建物が見つからない場合は、既定の建物が追加されます。
+警告: IFC 標準では、各ファイルに少なくとも 一つの建物が必要です。このオプションをオフにすると、非標準の IFC ファイルが生成されます。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="373"/>
       <source>Add default building if one is not found in the document</source>
-      <translation type="unfinished">Add default building if one is not found in the document</translation>
+      <translation>ドキュメント内に既定の建物が見つからない場合は追加します</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="392"/>
       <source>Export FreeCAD groups</source>
-      <translation type="unfinished">Export FreeCAD groups</translation>
+      <translation>FreeCAD グループをエクスポートする</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="413"/>
       <source>Export nested groups as assemblies</source>
-      <translation type="unfinished">Export nested groups as assemblies</translation>
+      <translation>入れ子になったグループをアセンブリとしてエクスポートする</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="259"/>
@@ -3658,7 +3658,7 @@ Warning: The IFC standard asks for at least one building in each file. By turnin
       <location filename="../ui/preferences-sh3d-import.ui" line="26"/>
       <location filename="../ui/preferences-ifc.ui" line="26"/>
       <source>General Options</source>
-      <translation type="unfinished">General Options</translation>
+      <translation>一般的なオプション</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="43"/>
@@ -3667,22 +3667,22 @@ Warning: The IFC standard asks for at least one building in each file. By turnin
 - Standard model: solid objects
 - Structural analysis: wireframe model for structural calculations
 - Standard + structural: both types of models</source>
-      <translation type="unfinished">The type of objects to export:
-- Standard model: solid objects
-- Structural analysis: wireframe model for structural calculations
-- Standard + structural: both types of models</translation>
+      <translation>エクスポートするオブジェクトのタイプ:
+- 標準モデル: 固体物
+- 構造解析: 構造計算用のワイヤーフレーム モデル
+- 標準 + 構造: 両タイプのモデル</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="89"/>
       <source>Some IFC viewers do not like objects exported as extrusions.
 Use this to force all objects to be exported as BREP geometry.</source>
-      <translation type="unfinished">Some IFC viewers do not like objects exported as extrusions.
-Use this to force all objects to be exported as BREP geometry.</translation>
+      <translation>一部の IFC ビューアは、押し出しとしてエクスポートされたオブジェクトを好みません。
+これを使用して、すべてのオブジェクトを BREP ジオメトリとして強制的にエクスポートします。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="93"/>
       <source>Force export as BREP</source>
-      <translation type="unfinished">Force export as BREP</translation>
+      <translation>BREP として強制エクスポート</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="161"/>
@@ -3690,17 +3690,17 @@ Use this to force all objects to be exported as BREP geometry.</translation>
 Its serializer functionality allows giving it an OCC shape and it will
 produce adequate IFC geometry: NURBS, faceted, or anything else.
 Note: The serializer is still an experimental feature!</source>
-      <translation type="unfinished">IFCOpenShell is a library that enables importing IFC files.
-Its serializer functionality allows giving it an OCC shape and it will
-produce adequate IFC geometry: NURBS, faceted, or anything else.
-Note: The serializer is still an experimental feature!</translation>
+      <translation>IfcOpenShellは、IFCファイルをインポートするためのライブラリです。
+シリアライザーにOCC形状を渡すと、NURBSやファセットなどの
+適切なIFCジオメトリに変換できます。
+注：シリアライザーはまだ実験的な機能です！</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="216"/>
       <source>When possible, similar entities will be used only once in the file if possible.
 This can reduce the file size considerably, but will make it less easily readable.</source>
-      <translation type="unfinished">When possible, similar entities will be used only once in the file if possible.
-This can reduce the file size considerably, but will make it less easily readable.</translation>
+      <translation>可能な場合、同様のエンティティはファイル内で 一回だけ使用されます。
+これによりファイル サイズは大幅に削減されますが、読みにくくなります。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="236"/>
@@ -3708,10 +3708,10 @@ This can reduce the file size considerably, but will make it less easily readabl
 exported as IfcRectangleProfileDef.
 However, some other applications might have problems importing that entity.
 If this is the case, it can disabled and then all profiles will be exported as IfcArbitraryClosedProfileDef.</source>
-      <translation type="unfinished">When possible, IFC objects that are extruded rectangles will be
-exported as IfcRectangleProfileDef.
-However, some other applications might have problems importing that entity.
-If this is the case, it can disabled and then all profiles will be exported as IfcArbitraryClosedProfileDef.</translation>
+      <translation>可能な場合、押し出された長方形である IFC オブジェクトは
+IfcRectangleProfileDef としてエクスポートされます。
+ただし、他の一部のアプリケーションでは、そのエンティティのインポートで問題が発生する可能性があります。
+この場合、これを無効にすると、すべてのプロファイルが IfcArbitraryClosedProfileDef としてエクスポートされます。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="272"/>
@@ -3728,17 +3728,17 @@ A site is not mandatory but a common practice is to have at least one in the fil
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="363"/>
       <source>IFC Standard Compliance</source>
-      <translation type="unfinished">IFC Standard Compliance</translation>
+      <translation>IFC規格への準拠</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="389"/>
       <source>If not checked, standard FreeCAD groups (App::DocumentObjectGroup) will not be exported as IfcGroup or IfcElementAssembly.\nTheir children will be re-parented to the container of the skipped group in the IFC structure.</source>
-      <translation type="unfinished">If not checked, standard FreeCAD groups (App::DocumentObjectGroup) will not be exported as IfcGroup or IfcElementAssembly.\nTheir children will be re-parented to the container of the skipped group in the IFC structure.</translation>
+      <translation>チェックされていない場合、標準の FreeCAD グループ (App::DocumentObjectGroup) は IfcGroup または IfcElementAssembly としてエクスポートされません。\nそれらの子は、IFC 構造内でスキップされたグループのコンテナに再び親化されます。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="410"/>
       <source>In FreeCAD, it is possible to nest groups inside buildings or storeys. If this option is disabled, FreeCAD groups will be saved as IfcGroups and aggregated to the building structure. Aggregating non-building elements such as IfcGroups is however not recommended by the IFC standards. It is therefore also possible to export these groups as IfcElementAssemblies, which produces an IFC-compliant file.</source>
-      <translation type="unfinished">In FreeCAD, it is possible to nest groups inside buildings or storeys. If this option is disabled, FreeCAD groups will be saved as IfcGroups and aggregated to the building structure. Aggregating non-building elements such as IfcGroups is however not recommended by the IFC standards. It is therefore also possible to export these groups as IfcElementAssemblies, which produces an IFC-compliant file.</translation>
+      <translation>FreeCAD では、建物または階内にグループをネストすることができます。このオプションが無効になっている場合、FreeCAD グループは IfcGroups として保存され、建物構造に集約されます。ただし、IfcGroups などの非構築要素を集約することは、IFC 標準では推奨されていません。したがって、これらのグループを IfcElementAssemblies としてエクスポートし、IFC 準拠のファイルを生成することもできます。</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="289"/>
@@ -3750,7 +3750,7 @@ A building storey is not mandatory but a common practice to have at least one in
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="293"/>
       <source>Add default building storey if one is not found in the document</source>
-      <translation type="unfinished">Add default building storey if one is not found in the document</translation>
+      <translation>ドキュメントに階がない場合は、既定の階を追加します</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="316"/>
@@ -3770,7 +3770,7 @@ A building storey is not mandatory but a common practice to have at least one in
     <message>
       <location filename="../ui/preferences-webgl.ui" line="14"/>
       <source>WebGL</source>
-      <translation type="unfinished">WebGL</translation>
+      <translation>WebGL</translation>
     </message>
     <message>
       <location filename="../ui/preferences-webgl.ui" line="32"/>
@@ -3778,25 +3778,25 @@ A building storey is not mandatory but a common practice to have at least one in
 
 The default template is located at:
 &lt;FreeCAD installation directory&gt;/Resources/Mod/BIM/templates/webgl_export_template.html </source>
-      <translation type="unfinished">A custom WebGL HTML template is used for export. Otherwise, the default template will be used.
+      <translation>エクスポートにはカスタム WebGL HTML テンプレートが使用されます。それ以外の場合は、既定のテンプレートが使用されます。
 
-The default template is located at:
-&lt;FreeCAD installation directory&gt;/Resources/Mod/BIM/templates/webgl_export_template.html </translation>
+既定のテンプレートは次の場所にあります。
+&lt;FreeCAD installation directory&gt;/リソース/Mod/BIM/テンプレート/webgl_export_template.html </translation>
     </message>
     <message>
       <location filename="../ui/preferences-webgl.ui" line="38"/>
       <source>Use custom export template</source>
-      <translation type="unfinished">Use custom export template</translation>
+      <translation>カスタム エクスポート テンプレートを使用する</translation>
     </message>
     <message>
       <location filename="../ui/preferences-webgl.ui" line="59"/>
       <source>Path to template</source>
-      <translation type="unfinished">Path to template</translation>
+      <translation>テンプレートへのパス</translation>
     </message>
     <message>
       <location filename="../ui/preferences-webgl.ui" line="70"/>
       <source>The path to the custom WebGL HTML template</source>
-      <translation type="unfinished">The path to the custom WebGL HTML template</translation>
+      <translation>カスタム WebGL HTML テンプレートへのパス</translation>
     </message>
   </context>
   <context>
@@ -3811,33 +3811,33 @@ The default template is located at:
       <location filename="../../ArchStructure.py" line="451"/>
       <location filename="../../Arch.py" line="2580"/>
       <source>Column</source>
-      <translation type="unfinished">Column</translation>
+      <translation>柱</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="2629"/>
       <source>StructuralSystem</source>
-      <translation type="unfinished">StructuralSystem</translation>
+      <translation>構造システム</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="116"/>
       <source>Create Structures From Selection</source>
-      <translation type="unfinished">Create Structures From Selection</translation>
+      <translation>選択項目から構造体を作成</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="185"/>
       <source>Create Structural System</source>
-      <translation type="unfinished">Create Structural System</translation>
+      <translation>構造システムを作成</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="248"/>
       <location filename="../../ArchStructure.py" line="338"/>
       <source>Create Structure</source>
-      <translation type="unfinished">Create Structure</translation>
+      <translation>構造体を作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="201"/>
       <source>Next point</source>
-      <translation type="unfinished">Next point</translation>
+      <translation>次の点</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="461"/>
@@ -3849,22 +3849,22 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="524"/>
       <source>Solid Tiles</source>
-      <translation type="unfinished">Solid Tiles</translation>
+      <translation>ソリッドタイル</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="525"/>
       <source>Parametric Pattern</source>
-      <translation type="unfinished">Parametric Pattern</translation>
+      <translation>パラメトリックパターン</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="526"/>
       <source>Monolithic</source>
-      <translation type="unfinished">Monolithic</translation>
+      <translation>モノリシック</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="527"/>
       <source>Hatch Pattern</source>
-      <translation type="unfinished">Hatch Pattern</translation>
+      <translation>ハッチングパターン</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="531"/>
@@ -3889,22 +3889,22 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="537"/>
       <source>Stacked (None)</source>
-      <translation type="unfinished">Stacked (None)</translation>
+      <translation>積み上げ（なし）</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="538"/>
       <source>Half Bond (1/2)</source>
-      <translation type="unfinished">Half Bond (1/2)</translation>
+      <translation>ハーフボンド(1/2)</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="539"/>
       <source>Third Bond (1/3)</source>
-      <translation type="unfinished">Third Bond (1/3)</translation>
+      <translation>三分の一ずらしの組積（1/3）</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="540"/>
       <source>Quarter Bond (1/4)</source>
-      <translation type="unfinished">Quarter Bond (1/4)</translation>
+      <translation>クォーターボンド (1/4)</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="541"/>
@@ -3915,12 +3915,12 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="619"/>
       <source>Covering Definition</source>
-      <translation type="unfinished">Covering Definition</translation>
+      <translation>対象範囲の定義</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="634"/>
       <source>Layout and Boundaries</source>
-      <translation type="unfinished">Layout and Boundaries</translation>
+      <translation>レイアウトと境界</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="640"/>
@@ -3939,23 +3939,23 @@ The default template is located at:
       <location filename="../../ArchCoveringGui.py" line="675"/>
       <location filename="../../ArchCoveringGui.py" line="731"/>
       <source>The object or face this covering is applied to:</source>
-      <translation type="unfinished">The object or face this covering is applied to:</translation>
+      <translation>このカバーが適用されるオブジェクトまたは面:</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="686"/>
       <location filename="../../ArchCoveringGui.py" line="746"/>
       <source>The object or face this covering is applied to</source>
-      <translation type="unfinished">The object or face this covering is applied to</translation>
+      <translation>このカバーが適用されるオブジェクトまたは面</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="718"/>
       <source>%1 (%2 faces)</source>
-      <translation type="unfinished">%1 (%2 faces)</translation>
+      <translation>%1(%2の顔)</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="725"/>
       <source>%1 objects selected</source>
-      <translation type="unfinished">%1 objects selected</translation>
+      <translation>%1オブジェクトが選択されました</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="748"/>
@@ -3966,12 +3966,12 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="752"/>
       <source>Enable interactive face selection in the 3D view</source>
-      <translation type="unfinished">Enable interactive face selection in the 3D view</translation>
+      <translation>3D ビューでインタラクティブな顔の選択を有効にする</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="770"/>
       <source>Picking…</source>
-      <translation type="unfinished">Picking…</translation>
+      <translation>ピッキング…</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="779"/>
@@ -3985,11 +3985,11 @@ The default template is located at:
 - Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
 - Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
 - Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</source>
-      <translation type="unfinished">How the finish is created and displayed:
-- Solid Tiles: Physical 3D tiles with real gaps. Best for accurate detail and counting.
-- Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
-- Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
-- Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</translation>
+      <translation>仕上げがどのように作成され、表示されるか:
+- ソリッド タイル: 実際のギャップのある物理的な 3D タイル。正確な詳細とカウントに最適です。
+- パラメトリック パターン: 単一のスラブ上の線のグリッド。実際のタイルよりも高速に表示されます。
+- モノリシック: 単一の滑らかな表面。ペイント、漆喰、継ぎ目のない床材に最適です。
+- ハッチング パターン: 単一のスラブ上の技術製図記号 (ハッチング)。</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="796"/>
@@ -3999,7 +3999,7 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="801"/>
       <source>The thickness of the finish</source>
-      <translation type="unfinished">The thickness of the finish</translation>
+      <translation>仕上がりの厚み</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="817"/>
@@ -4009,76 +4009,76 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="824"/>
       <source>If checked, the dialog stays open after creating the covering, allowing to pick another face</source>
-      <translation type="unfinished">If checked, the dialog stays open after creating the covering, allowing to pick another face</translation>
+      <translation>チェックすると、カバーを作成した後もダイアログが開いたままになり、別の面を選択できるようになります</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="842"/>
       <location filename="../../ArchStructure.py" line="468"/>
-      <location filename="../../bimcommands/BimPanel.py" line="201"/>
       <location filename="../../bimcommands/BimWindow.py" line="447"/>
       <location filename="../../bimcommands/BimProfile.py" line="103"/>
+      <location filename="../../bimcommands/BimPanel.py" line="201"/>
       <source>Preset</source>
       <translation>プリセット</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="847"/>
       <source>Use standard corner or center alignment relative to the boundary</source>
-      <translation type="unfinished">Use standard corner or center alignment relative to the boundary</translation>
+      <translation>境界を基準にして標準のコーナーまたは中央の位置合わせを使用します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="855"/>
       <source>Select which part of the usable boundary to anchor the pattern origin to</source>
-      <translation type="unfinished">Select which part of the usable boundary to anchor the pattern origin to</translation>
+      <translation>使用可能な境界のどの部分にパターン原点を固定するかを選択します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="867"/>
       <source>Use a manually picked 3D point or match the current Working Plane</source>
-      <translation type="unfinished">Use a manually picked 3D point or match the current Working Plane</translation>
+      <translation>手動で選択した 3D ポイントを使用するか、現在の作業平面に一致させます</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="868"/>
       <source>Interactive</source>
-      <translation type="unfinished">Interactive</translation>
+      <translation>インタラクティブ</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="878"/>
       <source>Enter interactive mode to visually place the grid origin and rotate the grid. Click to finish and set the origin. Optionally press R / Shift+R to rotate the tile preview by the PickRotationStep angle (configurable in the View properties).</source>
-      <translation type="unfinished">Enter interactive mode to visually place the grid origin and rotate the grid. Click to finish and set the origin. Optionally press R / Shift+R to rotate the tile preview by the PickRotationStep angle (configurable in the View properties).</translation>
+      <translation>インタラクティブ モードに入り、グリッドの原点を視覚的に配置し、グリッドを回転します。クリックして終了し、原点を設定します。必要に応じて、R / Shift+R を押して、PickRotationStep 角度 (View プロパティで構成可能) だけタイル プレビューを回転します。</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="879"/>
       <source>Match Working Plane</source>
-      <translation type="unfinished">Match Working Plane</translation>
+      <translation>作業平面の一致</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="885"/>
       <source>Use the position and orientation of the active Working Plane for the covering</source>
-      <translation type="unfinished">Use the position and orientation of the active Working Plane for the covering</translation>
+      <translation>アクティブな作業面の位置と方向をカバーに使用します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="895"/>
       <source>Shift the grid along U</source>
-      <translation type="unfinished">Shift the grid along U</translation>
+      <translation>グリッドを U に沿って移動します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="900"/>
       <source>Shift the grid along V</source>
-      <translation type="unfinished">Shift the grid along V</translation>
+      <translation>グリッドを V に沿って移動します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="904"/>
       <source>U offset</source>
-      <translation type="unfinished">U offset</translation>
+      <translation>Uオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="905"/>
       <source>V offset</source>
-      <translation type="unfinished">V offset</translation>
+      <translation>Vオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="912"/>
       <source>Manual rotation of the tile grid</source>
-      <translation type="unfinished">Manual rotation of the tile grid</translation>
+      <translation>タイルグリッドの手動回転</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="925"/>
@@ -4088,27 +4088,27 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="930"/>
       <source>Distance to offset the covering inwards from the boundary</source>
-      <translation type="unfinished">Distance to offset the covering inwards from the boundary</translation>
+      <translation>境界から内側にカバーをオフセットする距離</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="932"/>
       <source>Border setback</source>
-      <translation type="unfinished">Border setback</translation>
+      <translation>ボーダーセットバック</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="995"/>
       <source>The length of the tiles</source>
-      <translation type="unfinished">The length of the tiles</translation>
+      <translation>タイルの長さ</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="996"/>
       <location filename="../../ArchCoveringGui.py" line="1077"/>
+      <location filename="../../ArchPanel.py" line="576"/>
       <location filename="../../ArchStructure.py" line="477"/>
       <location filename="../../ArchStructure.py" line="1610"/>
-      <location filename="../../ArchPanel.py" line="576"/>
-      <location filename="../../ArchWall.py" line="1814"/>
-      <location filename="../../ArchCommands.py" line="1361"/>
       <location filename="../../ArchPrecast.py" line="1719"/>
+      <location filename="../../ArchCommands.py" line="1361"/>
+      <location filename="../../ArchWall.py" line="1814"/>
       <location filename="../../bimcommands/BimWall.py" line="506"/>
       <location filename="../../bimcommands/BimPanel.py" line="211"/>
       <source>Length</source>
@@ -4117,17 +4117,31 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="1001"/>
       <source>The width of the tiles</source>
-      <translation type="unfinished">The width of the tiles</translation>
+      <translation>タイルの幅</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1002"/>
+      <location filename="../../ArchCoveringGui.py" line="1078"/>
+      <location filename="../../ArchPanel.py" line="577"/>
+      <location filename="../../ArchWindow.py" line="1212"/>
+      <location filename="../../ArchStructure.py" line="484"/>
+      <location filename="../../ArchStructure.py" line="1611"/>
+      <location filename="../../ArchPrecast.py" line="1720"/>
+      <location filename="../../ArchWall.py" line="1823"/>
+      <location filename="../../bimcommands/BimWall.py" line="513"/>
+      <location filename="../../bimcommands/BimPanel.py" line="218"/>
+      <source>Width</source>
+      <translation>幅</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1007"/>
       <source>The width of the joints between tiles</source>
-      <translation type="unfinished">The width of the joints between tiles</translation>
+      <translation>タイル間の目地の幅</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1008"/>
       <source>Joint width</source>
-      <translation type="unfinished">Joint width</translation>
+      <translation>目地幅</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1022"/>
@@ -4135,25 +4149,25 @@ The default template is located at:
 - Stacked: all joints align vertically
 - Half/Third/Quarter Bond: shifts by a fraction of the tile length
 - Custom: manual offset value</source>
-      <translation type="unfinished">The horizontal shift applied to every second row:
-- Stacked: all joints align vertically
-- Half/Third/Quarter Bond: shifts by a fraction of the tile length
-- Custom: manual offset value</translation>
+      <translation>二行ごとに適用される水平シフト:
+- 積み重ね: すべてのジョイントが垂直方向に整列します
+- ハーフ/サード/クォーターボンド: タイルの長さの一部だけシフトします
+- カスタム: 手動オフセット値</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1028"/>
       <source>Custom offset for running bond rows</source>
-      <translation type="unfinished">Custom offset for running bond rows</translation>
+      <translation>実行中の債券行のカスタム オフセット</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1030"/>
       <source>Stagger</source>
-      <translation type="unfinished">Stagger</translation>
+      <translation>よろめき</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1041"/>
       <source>The PAT file to use for hatching</source>
-      <translation type="unfinished">The PAT file to use for hatching</translation>
+      <translation>ハッチングに使用する PAT ファイル</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1048"/>
@@ -4163,7 +4177,7 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="1052"/>
       <source>The name of the pattern to use</source>
-      <translation type="unfinished">The name of the pattern to use</translation>
+      <translation>使用するパターンの名前</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1053"/>
@@ -4173,7 +4187,7 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="1058"/>
       <source>The scale of the hatch pattern</source>
-      <translation type="unfinished">The scale of the hatch pattern</translation>
+      <translation>ハッチングパターンのスケール</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1060"/>
@@ -4183,109 +4197,95 @@ The default template is located at:
     <message>
       <location filename="../../ArchCoveringGui.py" line="1072"/>
       <source>Texture repeat interval along U</source>
-      <translation type="unfinished">Texture repeat interval along U</translation>
+      <translation>U に沿ったテクスチャの繰り返し間隔</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1075"/>
       <source>Texture repeat interval along V</source>
-      <translation type="unfinished">Texture repeat interval along V</translation>
+      <translation>V に沿ったテクスチャの繰り返し間隔</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1086"/>
       <source>Note: In Monolithic mode, dimensions control the repeat interval of the optional surface texture.</source>
-      <translation type="unfinished">Note: In Monolithic mode, dimensions control the repeat interval of the optional surface texture.</translation>
+      <translation>注: モノリシック モードでは、寸法によってオプションの表面テクスチャの繰り返し間隔が制御されます。</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1097"/>
       <source>An image file to map onto each tile or substrate</source>
-      <translation type="unfinished">An image file to map onto each tile or substrate</translation>
+      <translation>各タイルまたは素材にマッピングする画像ファイル</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1104"/>
       <source>Texture image</source>
-      <translation type="unfinished">Texture image</translation>
+      <translation>テクスチャ画像</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1111"/>
       <source>Horizontal texture multiplier</source>
-      <translation type="unfinished">Horizontal texture multiplier</translation>
+      <translation>水平テクスチャ乗数</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1115"/>
       <source>Vertical texture multiplier</source>
-      <translation type="unfinished">Vertical texture multiplier</translation>
+      <translation>垂直テクスチャ乗数</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1118"/>
       <source>Texture scale</source>
-      <translation type="unfinished">Texture scale</translation>
+      <translation>テクスチャスケール</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1165"/>
       <source>Select Texture</source>
-      <translation type="unfinished">Select Texture</translation>
+      <translation>テクスチャの選択</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1174"/>
       <source>Select Pattern</source>
-      <translation type="unfinished">Select Pattern</translation>
+      <translation>パターンの選択</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1390"/>
       <source>Could not resolve base geometry.</source>
-      <translation type="unfinished">Could not resolve base geometry.</translation>
+      <translation>基本ジオメトリを解決できませんでした。</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1589"/>
       <source>%1 pick tile origin</source>
-      <translation type="unfinished">%1 pick tile origin</translation>
+      <translation>%1タイルの原点を選択します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1593"/>
       <source>%1 rotate tile CW / Shift+%1 rotate tile CCW</source>
-      <translation type="unfinished">%1 rotate tile CW / Shift+%1 rotate tile CCW</translation>
+      <translation>%1タイルを時計回りに回転 / Shift+%1タイルを反時計回りに回転</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1601"/>
       <source>%1 pick new base face or object</source>
-      <translation type="unfinished">%1 pick new base face or object</translation>
+      <translation>%1新しいベース面またはオブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1605"/>
       <source>%1+%2 add face or object</source>
-      <translation type="unfinished">%1+%2 add face or object</translation>
+      <translation>%1+%2面またはオブジェクトを追加</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1612"/>
       <source>%1 pick planar face or object</source>
-      <translation type="unfinished">%1 pick planar face or object</translation>
+      <translation>%1平面またはオブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="1616"/>
       <source>%1+%2 add planar face or object</source>
-      <translation type="unfinished">%1+%2 add planar face or object</translation>
+      <translation>%1+%2平面またはオブジェクトを追加します</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1212"/>
-      <location filename="../../ArchCoveringGui.py" line="1002"/>
-      <location filename="../../ArchCoveringGui.py" line="1078"/>
-      <location filename="../../ArchStructure.py" line="484"/>
-      <location filename="../../ArchStructure.py" line="1611"/>
-      <location filename="../../ArchPanel.py" line="577"/>
-      <location filename="../../ArchWall.py" line="1823"/>
-      <location filename="../../ArchPrecast.py" line="1720"/>
-      <location filename="../../bimcommands/BimWall.py" line="513"/>
-      <location filename="../../bimcommands/BimPanel.py" line="218"/>
-      <source>Width</source>
-      <translation>幅</translation>
-    </message>
-    <message>
+      <location filename="../../ArchRoof.py" line="1086"/>
       <location filename="../../ArchWindow.py" line="1215"/>
       <location filename="../../ArchStructure.py" line="491"/>
       <location filename="../../ArchStructure.py" line="1612"/>
-      <location filename="../../ArchWall.py" line="1832"/>
       <location filename="../../ArchPrecast.py" line="1721"/>
-      <location filename="../../ArchRoof.py" line="1086"/>
+      <location filename="../../ArchWall.py" line="1832"/>
       <location filename="../../bimcommands/BimWall.py" line="520"/>
       <source>Height</source>
       <translation>高さ</translation>
@@ -4293,88 +4293,88 @@ The default template is located at:
     <message>
       <location filename="../../ArchStructure.py" line="449"/>
       <source>Parameters of the structure</source>
-      <translation type="unfinished">Parameters of the structure</translation>
+      <translation>構造体のパラメータ</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="498"/>
       <source>Switch Length/Height</source>
-      <translation type="unfinished">Switch Length/Height</translation>
+      <translation>スイッチの長さ/高さ</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="500"/>
       <source>Switch Length/Width</source>
-      <translation type="unfinished">Switch Length/Width</translation>
+      <translation>スイッチの長さ/幅</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1091"/>
       <location filename="../../ArchWall.py" line="617"/>
       <source>This mesh is an invalid solid</source>
-      <translation type="unfinished">This mesh is an invalid solid</translation>
+      <translation>このメッシュは無効なソリッドです</translation>
     </message>
     <message>
-      <location filename="../../ArchStructure.py" line="1195"/>
       <location filename="../../ArchPanel.py" line="319"/>
+      <location filename="../../ArchStructure.py" line="1195"/>
       <source>Facemaker returned an error</source>
-      <translation type="unfinished">Facemaker returned an error</translation>
+      <translation>Facemaker がエラーを返しました</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1622"/>
       <source>Node Tools</source>
-      <translation type="unfinished">Node Tools</translation>
+      <translation>ノードツール</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1646"/>
       <source>Extends the nodes of this element to reach the nodes of another element</source>
-      <translation type="unfinished">Extends the nodes of this element to reach the nodes of another element</translation>
+      <translation>この要素のノードを、別の要素のノードに届くまで延長します</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1657"/>
       <source>Connects nodes of this element with the nodes of another element</source>
-      <translation type="unfinished">Connects nodes of this element with the nodes of another element</translation>
+      <translation>この要素のノードを別の要素のノードに接続します</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1668"/>
       <source>Toggles all structural nodes of the document on/off</source>
-      <translation type="unfinished">Toggles all structural nodes of the document on/off</translation>
+      <translation>ドキュメント内のすべての構造ノードの表示を切り替えます</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1675"/>
       <source>Extrusion Tools</source>
-      <translation type="unfinished">Extrusion Tools</translation>
+      <translation>押し出しツール</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="154"/>
       <source>Select the base object first and then the edges to use as extrusion paths</source>
-      <translation type="unfinished">Select the base object first and then the edges to use as extrusion paths</translation>
+      <translation>最初にベース オブジェクトを選択し、次に押し出しパスとして使用するエッジを選択します</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="207"/>
       <source>Select at least an axis object</source>
-      <translation type="unfinished">Select at least an axis object</translation>
+      <translation>少なくとも 一つの軸オブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="278"/>
       <source>First Point of Beam</source>
-      <translation type="unfinished">First Point of Beam</translation>
+      <translation>ビームの最初の点</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="280"/>
       <source>Base Point of Column</source>
-      <translation type="unfinished">Base Point of Column</translation>
+      <translation>柱の基点</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="295"/>
+      <location filename="../../bimcommands/BimCurtainwall.py" line="91"/>
       <location filename="../../bimcommands/BimWall.py" line="154"/>
       <location filename="../../bimcommands/BimTruss.py" line="80"/>
-      <location filename="../../bimcommands/BimCurtainwall.py" line="91"/>
       <source>%1 pick first point</source>
       <translation>%1 最初の点を選択</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="297"/>
+      <location filename="../../bimcommands/BimCurtainwall.py" line="93"/>
       <location filename="../../bimcommands/BimWall.py" line="156"/>
       <location filename="../../bimcommands/BimTruss.py" line="82"/>
-      <location filename="../../bimcommands/BimCurtainwall.py" line="93"/>
       <source>%1 pick next point</source>
       <translation>%1 次の点を選択</translation>
     </message>
@@ -4386,95 +4386,95 @@ The default template is located at:
     <message>
       <location filename="../../ArchStructure.py" line="328"/>
       <source>Next Point</source>
-      <translation type="unfinished">Next Point</translation>
+      <translation>次のポイント</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="445"/>
       <source>Structure Options</source>
-      <translation type="unfinished">Structure Options</translation>
+      <translation>構造オプション</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1063"/>
       <source>Error: The base shape could not be extruded along this tool object</source>
-      <translation type="unfinished">Error: The base shape could not be extruded along this tool object</translation>
+      <translation>エラー: 基本シェイプをこのツール オブジェクトに沿って押し出すことができませんでした</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1627"/>
       <source>Reset Nodes</source>
-      <translation type="unfinished">Reset Nodes</translation>
+      <translation>ノードのリセット</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1633"/>
       <source>Edit Nodes</source>
-      <translation type="unfinished">Edit Nodes</translation>
+      <translation>ノードの編集</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1639"/>
       <source>Extend Nodes</source>
-      <translation type="unfinished">Extend Nodes</translation>
+      <translation>ノードの拡張</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1652"/>
       <source>Connect Nodes</source>
-      <translation type="unfinished">Connect Nodes</translation>
+      <translation>ノードを接続する</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1663"/>
       <source>Toggle All Nodes</source>
-      <translation type="unfinished">Toggle All Nodes</translation>
+      <translation>すべてのノードを切り替え</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1680"/>
       <location filename="../../ArchStructure.py" line="1881"/>
       <source>Select Tool</source>
-      <translation type="unfinished">Select Tool</translation>
+      <translation>ツールを選択</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1685"/>
       <source>Selects object or edges to be used as a tool (extrusion path)</source>
-      <translation type="unfinished">Selects object or edges to be used as a tool (extrusion path)</translation>
+      <translation>ツール(押し出しパス)として使用するオブジェクトまたはエッジを選択します</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1709"/>
       <location filename="../../ArchStructure.py" line="1759"/>
       <source>Choose another Structure object:</source>
-      <translation type="unfinished">Choose another Structure object:</translation>
+      <translation>別の構造体オブジェクトを選択：</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1715"/>
       <location filename="../../ArchStructure.py" line="1765"/>
       <source>The chosen object is not a Structure</source>
-      <translation type="unfinished">The chosen object is not a Structure</translation>
+      <translation>選択したオブジェクトは構造体ではありません</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1720"/>
       <location filename="../../ArchStructure.py" line="1770"/>
       <source>The chosen object has no structural nodes</source>
-      <translation type="unfinished">The chosen object has no structural nodes</translation>
+      <translation>選択したオブジェクトには構造ノードがありません</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1725"/>
       <location filename="../../ArchStructure.py" line="1775"/>
       <source>One of these objects has more than 2 nodes</source>
-      <translation type="unfinished">One of these objects has more than 2 nodes</translation>
+      <translation>いずれかのオブジェクトでノードの数が2つを超えています</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1738"/>
       <location filename="../../ArchStructure.py" line="1788"/>
       <source>Unable to find a suitable intersection point</source>
-      <translation type="unfinished">Unable to find a suitable intersection point</translation>
+      <translation>適切な交点が見つかりません</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1742"/>
       <source>Intersection found.
 </source>
-      <translation type="unfinished">Intersection found.
+      <translation>交点が見つかりました。
 </translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1793"/>
       <source>Intersection found.</source>
-      <translation type="unfinished">Intersection found.</translation>
+      <translation>交点が見つかりました。</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1846"/>
@@ -4489,12 +4489,12 @@ The default template is located at:
     <message>
       <location filename="../../bimcommands/BimEquipment.py" line="58"/>
       <source>Select a base shape object and optionally a mesh object</source>
-      <translation type="unfinished">Select a base shape object and optionally a mesh object</translation>
+      <translation>基本シェイプ オブジェクトとオプションでメッシュ オブジェクトを選択します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimEquipment.py" line="78"/>
       <source>Create Equipment</source>
-      <translation type="unfinished">Create Equipment</translation>
+      <translation>設備を作成</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="173"/>
@@ -4504,7 +4504,7 @@ The default template is located at:
     <message>
       <location filename="../../ArchFloor.py" line="96"/>
       <source>Floor</source>
-      <translation type="unfinished">Floor</translation>
+      <translation>床</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProfile.py" line="65"/>
@@ -4513,9 +4513,15 @@ The default template is located at:
       <translation>プロファイルを作成</translation>
     </message>
     <message>
+      <location filename="../../bimcommands/BimProfile.py" line="76"/>
+      <location filename="../../bimcommands/BimPanel.py" line="126"/>
+      <source>%1 pick point</source>
+      <translation>%1 点を選択</translation>
+    </message>
+    <message>
       <location filename="../../bimcommands/BimProfile.py" line="92"/>
       <source>Profile Settings</source>
-      <translation type="unfinished">Profile Settings</translation>
+      <translation>プロファイル設定</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="792"/>
@@ -4530,19 +4536,25 @@ The default template is located at:
     <message>
       <location filename="../../bimcommands/BimSite.py" line="55"/>
       <source>Create Site</source>
-      <translation type="unfinished">Create Site</translation>
+      <translation>サイトを作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimRoof.py" line="62"/>
       <location filename="../../bimcommands/BimRoof.py" line="78"/>
       <source>Create Roof</source>
-      <translation type="unfinished">Create Roof</translation>
+      <translation>屋根の作成</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimRoof.py" line="94"/>
+      <location filename="../../bimcommands/BimSpace.py" line="71"/>
+      <source>%1 select a base object</source>
+      <translation>%1ベース オブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="829"/>
       <location filename="../../bimcommands/BimRoof.py" line="89"/>
       <source>Unable to create a roof</source>
-      <translation type="unfinished">Unable to create a roof</translation>
+      <translation>屋根を作成できません</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="1077"/>
@@ -4557,17 +4569,17 @@ The default template is located at:
 If Angle = 0 and Run = 0 then the profile is identical to the relative profile.
 If Angle = 0 then the angle is calculated so that the height is the same as the relative profile.
 If Run = 0 then the run is calculated so that the height is the same as the relative profile.</source>
-      <translation type="unfinished">Parameters of the roof profiles:
-* Angle: slope in degrees relative to the horizontal.
-* Run: horizontal distance between the wall and the ridge.
-* IdRel: Id of the relative profile used for automatic calculations.
-* Thickness: thickness of the roof.
-* Overhang: horizontal distance between the eave and the wall.
-* Height: height of the ridge above the base (calculated automatically).
+      <translation>屋根の断面プロファイルのパラメーター：
+* Angle：水平面に対する勾配の角度。単位は度です。
+* Run：壁から棟までの水平距離。
+* IdRel：自動計算に使う参照プロファイルのID。
+* Thickness：屋根の厚さ。
+* Overhang：軒先から壁までの水平距離。
+* Height：基準面から棟までの高さ（自動計算）。
 ---
-If Angle = 0 and Run = 0 then the profile is identical to the relative profile.
-If Angle = 0 then the angle is calculated so that the height is the same as the relative profile.
-If Run = 0 then the run is calculated so that the height is the same as the relative profile.</translation>
+Angle = 0、Run = 0 の場合は、参照プロファイルと同じになります。
+Angle = 0 の場合は、参照プロファイルと同じ高さになるよう角度を計算します。
+Run = 0 の場合は、参照プロファイルと同じ高さになるよう水平距離を計算します。</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="1082"/>
@@ -4580,10 +4592,10 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <translation>軒</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="1155"/>
       <location filename="../../ArchRoof.py" line="1070"/>
+      <location filename="../../Arch.py" line="1155"/>
       <source>Roof</source>
-      <translation type="unfinished">Roof</translation>
+      <translation>屋根</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="1080"/>
@@ -4593,33 +4605,33 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchRoof.py" line="1083"/>
       <source>IdRel</source>
-      <translation type="unfinished">IdRel</translation>
+      <translation>イドレル</translation>
     </message>
     <message>
       <location filename="../../ArchWindowPresets.py" line="563"/>
       <source>Door</source>
-      <translation type="unfinished">Door</translation>
+      <translation>ドア</translation>
     </message>
     <message>
-      <location filename="../../ArchWindowPresets.py" line="566"/>
       <location filename="../../ArchWindow.py" line="1218"/>
+      <location filename="../../ArchWindowPresets.py" line="566"/>
       <source>Opening</source>
-      <translation type="unfinished">Opening</translation>
+      <translation>オープニング</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="61"/>
       <source>Select two objects, an object to be cut and an object defining a cutting plane, in that order</source>
-      <translation type="unfinished">Select two objects, an object to be cut and an object defining a cutting plane, in that order</translation>
+      <translation>切断するオブジェクトと切断面を定義するオブジェクトの 二つのオブジェクトをこの順序で選択します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="66"/>
       <source>The first object does not have a shape</source>
-      <translation type="unfinished">The first object does not have a shape</translation>
+      <translation>最初のオブジェクトには形状がありません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="71"/>
       <source>The second object does not define a plane</source>
-      <translation type="unfinished">The second object does not define a plane</translation>
+      <translation>二番目のオブジェクトは平面を定義していません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="115"/>
@@ -4629,22 +4641,22 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="144"/>
       <source>Cut Plane</source>
-      <translation type="unfinished">Cut Plane</translation>
+      <translation>切断面</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="145"/>
       <source>Cut Plane Options</source>
-      <translation type="unfinished">Cut Plane Options</translation>
+      <translation>切断面のオプション</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="146"/>
       <source>Which side to cut</source>
-      <translation type="unfinished">Which side to cut</translation>
+      <translation>どちら側を切るか</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="147"/>
       <source>Behind</source>
-      <translation type="unfinished">Behind</translation>
+      <translation>後ろ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="147"/>
@@ -4652,25 +4664,25 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <translation>前面</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="1086"/>
       <location filename="../../ArchReference.py" line="909"/>
+      <location filename="../../Arch.py" line="1086"/>
       <source>External Reference</source>
-      <translation type="unfinished">External Reference</translation>
+      <translation>外部リファレンス</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="95"/>
       <source>TransientReference property to ReferenceMode</source>
-      <translation type="unfinished">TransientReference property to ReferenceMode</translation>
+      <translation>TransientReference プロパティから ReferenceMode へ</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="96"/>
       <source>Upgrading</source>
-      <translation type="unfinished">Upgrading</translation>
+      <translation>アップグレード中</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="171"/>
       <source>Part not found in file</source>
-      <translation type="unfinished">Part not found in file</translation>
+      <translation>ファイル内にパーツが見つかりません</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="198"/>
@@ -4678,44 +4690,44 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <location filename="../../ArchReference.py" line="443"/>
       <location filename="../../ArchReference.py" line="885"/>
       <source>NativeIFC not available - unable to process IFC files</source>
-      <translation type="unfinished">NativeIFC not available - unable to process IFC files</translation>
+      <translation>NativeIFC は使用できません - IFC ファイルを処理できません</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="296"/>
       <source>Error removing splitter</source>
-      <translation type="unfinished">Error removing splitter</translation>
+      <translation>スプリッターの削除中にエラーが発生しました</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="722"/>
       <source>Reload reference</source>
-      <translation type="unfinished">Reload reference</translation>
+      <translation>リロードリファレンス</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="728"/>
       <source>Open reference</source>
-      <translation type="unfinished">Open reference</translation>
+      <translation>オープンリファレンス</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="766"/>
       <source>Unable to get lightWeight node for object referenced in</source>
-      <translation type="unfinished">Unable to get lightWeight node for object referenced in</translation>
+      <translation>で参照されるオブジェクトの lightWeight ノードを取得できません</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="776"/>
       <location filename="../../ArchReference.py" line="780"/>
       <source>Invalid lightWeight node for object referenced in</source>
-      <translation type="unfinished">Invalid lightWeight node for object referenced in</translation>
+      <translation>で参照されているオブジェクトの lightWeight ノードが無効です</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="792"/>
       <location filename="../../ArchReference.py" line="824"/>
       <source>Invalid root node in</source>
-      <translation type="unfinished">Invalid root node in</translation>
+      <translation>無効なルートノードです</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="991"/>
       <source>Choose Reference File</source>
-      <translation type="unfinished">Choose Reference File</translation>
+      <translation>参照ファイルの選択</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="911"/>
@@ -4735,13 +4747,13 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchReference.py" line="927"/>
       <source>Choose File</source>
-      <translation type="unfinished">Choose File</translation>
+      <translation>ファイルを選択</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="938"/>
       <location filename="../../ArchReference.py" line="1001"/>
       <source>None (Use whole object)</source>
-      <translation type="unfinished">None (Use whole object)</translation>
+      <translation>なし (オブジェクト全体を使用)</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="989"/>
@@ -4751,67 +4763,67 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../bimcommands/BimReference.py" line="53"/>
       <source>Create external reference</source>
-      <translation type="unfinished">Create external reference</translation>
+      <translation>外部参照の作成</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="472"/>
       <source>Frame</source>
-      <translation type="unfinished">Frame</translation>
+      <translation>フレーム</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimFrame.py" line="57"/>
       <source>Create Frame</source>
-      <translation type="unfinished">Create Frame</translation>
+      <translation>フレームの作成</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="274"/>
       <source>Crossing point not found in profile.</source>
-      <translation type="unfinished">Crossing point not found in profile.</translation>
+      <translation>プロファイル内に交点が見つかりません。</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="71"/>
       <source>Choose which field provides shapes elevations:</source>
-      <translation type="unfinished">Choose which field provides shapes elevations:</translation>
+      <translation>形状の標高を提供するフィールドを選択します：</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="113"/>
       <source>No shape found in this file</source>
-      <translation type="unfinished">No shape found in this file</translation>
+      <translation>このファイルには形状が見つかりません</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="70"/>
       <source>Shapes Elevation</source>
-      <translation type="unfinished">Shapes Elevation</translation>
+      <translation>形状の立面図</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="144"/>
       <source>Shapefile Module Not Found</source>
-      <translation type="unfinished">Shapefile Module Not Found</translation>
+      <translation>シェープファイルモジュールが見つかりません</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="148"/>
       <source>The shapefile Python library was not found on your system. Would you like to download it now from %1? It will be placed in your macros folder.</source>
-      <translation type="unfinished">The shapefile Python library was not found on your system. Would you like to download it now from %1? It will be placed in your macros folder.</translation>
+      <translation>シェープファイル Python ライブラリがシステム上に見つかりませんでした。%1から今すぐダウンロードしますか?これはマクロフォルダーに配置されます。</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="159"/>
       <source>Error: Unable to download from %1</source>
-      <translation type="unfinished">Error: Unable to download from %1</translation>
+      <translation>エラー:%1からダウンロードできません</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="170"/>
       <source>Shapefile module not downloaded. Aborting.</source>
-      <translation type="unfinished">Shapefile module not downloaded. Aborting.</translation>
+      <translation>シェープファイル モジュールがダウンロードされていません。中止中。</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="175"/>
       <source>Shapefile module not found. Aborting.</source>
-      <translation type="unfinished">Shapefile module not found. Aborting.</translation>
+      <translation>シェープファイル モジュールが見つかりません。中止中。</translation>
     </message>
     <message>
       <location filename="../../importers/importSHP.py" line="182"/>
       <source>The shapefile library can be downloaded from the following URL and installed in your macros folder:</source>
-      <translation type="unfinished">The shapefile library can be downloaded from the following URL and installed in your macros folder:</translation>
+      <translation>シェープファイル ライブラリは次の URL からダウンロードして、マクロ フォルダーにインストールできます：</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="2100"/>
@@ -4828,86 +4840,86 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="151"/>
       <source>Choose a face on an existing object or select a preset</source>
-      <translation type="unfinished">Choose a face on an existing object or select a preset</translation>
+      <translation>既存のオブジェクト上の面を選択するか、プリセットを選択します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="168"/>
       <source>%1 pick point on host</source>
-      <translation type="unfinished">%1 pick point on host</translation>
+      <translation>%1ホスト上のポイントを選択します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="260"/>
       <source>Window not based on sketch. Window not aligned or resized.</source>
-      <translation type="unfinished">Window not based on sketch. Window not aligned or resized.</translation>
+      <translation>スケッチに基づいていないウィンドウ。ウィンドウが整列またはサイズ変更されていません。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="279"/>
       <source>No Width and/or Height constraint in window sketch. Window not resized.</source>
-      <translation type="unfinished">No Width and/or Height constraint in window sketch. Window not resized.</translation>
+      <translation>窓スケッチに幅や高さの制約がありません。ウィンドウのサイズが変更されていません。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="282"/>
       <source>No window found. Cannot continue.</source>
-      <translation type="unfinished">No window found. Cannot continue.</translation>
+      <translation>窓が見つかりません。続行できません。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="400"/>
       <source>Auto include in host object</source>
-      <translation type="unfinished">Auto include in host object</translation>
+      <translation>ホストオブジェクトに自動で含める</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="409"/>
       <source>Sill height</source>
-      <translation type="unfinished">Sill height</translation>
+      <translation>敷居の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1115"/>
       <location filename="../../ArchWindow.py" line="1772"/>
       <source>Invert Opening Direction</source>
-      <translation type="unfinished">Invert Opening Direction</translation>
+      <translation>開く方向を反転する</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1130"/>
       <location filename="../../ArchWindow.py" line="1775"/>
       <source>Invert Hinge Position</source>
-      <translation type="unfinished">Invert Hinge Position</translation>
+      <translation>ヒンジ位置を反転する</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1192"/>
       <source>This window has no defined opening</source>
-      <translation type="unfinished">This window has no defined opening</translation>
+      <translation>このウィンドウには定義された開口部がありません</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1207"/>
       <location filename="../../bimcommands/BimWindow.py" line="396"/>
       <source>Window Options</source>
-      <translation type="unfinished">Window Options</translation>
+      <translation>ウィンドウのオプション</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1532"/>
       <location filename="../../ArchWindow.py" line="1583"/>
       <source>Get selected edge</source>
-      <translation type="unfinished">Get selected edge</translation>
+      <translation>選択したエッジを取得します</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1685"/>
       <source>Unable to create component</source>
-      <translation type="unfinished">Unable to create component</translation>
+      <translation>コンポーネントを作成できません</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1723"/>
       <source>Window Elements</source>
-      <translation type="unfinished">Window Elements</translation>
+      <translation>ウィンドウ要素</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1724"/>
       <source>Hole wire</source>
-      <translation type="unfinished">Hole wire</translation>
+      <translation>ホールワイヤー</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1731"/>
       <source>The number of the wire that defines a hole in the host object. A value of zero will automatically adopt the largest wire</source>
-      <translation type="unfinished">The number of the wire that defines a hole in the host object. A value of zero will automatically adopt the largest wire</translation>
+      <translation>ホスト オブジェクトの穴を定義するワイヤの番号。値をゼロにすると、最大のワイヤが自動的に採用されます</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1732"/>
@@ -4917,83 +4929,83 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchWindow.py" line="1738"/>
       <source>Create/Update Component</source>
-      <translation type="unfinished">Create/Update Component</translation>
+      <translation>コンポーネントの作成/更新</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1742"/>
       <source>Create new Component</source>
-      <translation type="unfinished">Create new Component</translation>
+      <translation>新しいコンポーネントの作成</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1746"/>
       <source>Frame depth</source>
-      <translation type="unfinished">Frame depth</translation>
+      <translation>フレームの奥行き</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1748"/>
       <source>Hinge/Track</source>
-      <translation type="unfinished">Hinge/Track</translation>
+      <translation>ヒンジ/トラック</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1757"/>
       <source>If this is checked, the window's Frame property value will be added to the value entered here</source>
-      <translation type="unfinished">If this is checked, the window's Frame property value will be added to the value entered here</translation>
+      <translation>これをチェックすると、ここで入力した値にウィンドウの Frame プロパティ値が追加されます</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1765"/>
       <source>If this is checked, the window's Offset property value will be added to the value entered here</source>
-      <translation type="unfinished">If this is checked, the window's Offset property value will be added to the value entered here</translation>
+      <translation>これをチェックすると、ここで入力した値にウィンドウの Offset プロパティ値が追加されます</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1769"/>
       <source>Retrieves the selected edge</source>
-      <translation type="unfinished">Retrieves the selected edge</translation>
+      <translation>選択したエッジを取得します</translation>
     </message>
     <message>
+      <location filename="../../ArchAxisSystem.py" line="338"/>
       <location filename="../../ArchSpace.py" line="954"/>
+      <location filename="../../ArchAxis.py" line="999"/>
       <location filename="../../ArchWindow.py" line="1733"/>
       <location filename="../../ArchSectionPlane.py" line="1805"/>
       <location filename="../../ArchComponent.py" line="2467"/>
-      <location filename="../../ArchAxis.py" line="999"/>
-      <location filename="../../ArchAxisSystem.py" line="338"/>
       <source>Remove</source>
       <translation>削除</translation>
     </message>
     <message>
+      <location filename="../../ArchAxisSystem.py" line="339"/>
       <location filename="../../ArchSpace.py" line="949"/>
+      <location filename="../../ArchAxis.py" line="1000"/>
       <location filename="../../ArchWindow.py" line="1734"/>
       <location filename="../../ArchComponent.py" line="2468"/>
-      <location filename="../../ArchAxis.py" line="1000"/>
-      <location filename="../../ArchAxisSystem.py" line="339"/>
       <source>Add</source>
       <translation>追加</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1735"/>
-      <location filename="../../ArchGrid.py" line="384"/>
-      <location filename="../../ArchSectionPlane.py" line="1592"/>
-      <location filename="../../ArchSite.py" line="1588"/>
-      <location filename="../../ArchComponent.py" line="1975"/>
-      <location filename="../../ArchAxis.py" line="831"/>
-      <location filename="../../ArchIFCView.py" line="63"/>
+      <location filename="../../ArchSchedule.py" line="765"/>
       <location filename="../../ArchAxisSystem.py" line="222"/>
+      <location filename="../../ArchReference.py" line="717"/>
+      <location filename="../../ArchGrid.py" line="384"/>
       <location filename="../../ArchMaterial.py" line="471"/>
       <location filename="../../ArchMaterial.py" line="798"/>
-      <location filename="../../ArchSchedule.py" line="765"/>
-      <location filename="../../ArchReference.py" line="717"/>
+      <location filename="../../ArchSite.py" line="1588"/>
+      <location filename="../../ArchAxis.py" line="831"/>
+      <location filename="../../ArchWindow.py" line="1735"/>
+      <location filename="../../ArchSectionPlane.py" line="1592"/>
+      <location filename="../../ArchComponent.py" line="1975"/>
+      <location filename="../../ArchIFCView.py" line="63"/>
       <source>Edit</source>
       <translation>編集</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1739"/>
       <source>Base 2D object</source>
-      <translation type="unfinished">Base 2D object</translation>
+      <translation>基本 2D オブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1740"/>
       <location filename="../../ArchWindow.py" line="1745"/>
       <source>Wires</source>
-      <translation type="unfinished">Wires</translation>
+      <translation>ワイヤー</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1741"/>
@@ -5002,16 +5014,16 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <translation>コンポーネント</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1743"/>
       <location filename="../../ArchMaterial.py" line="895"/>
       <location filename="../../ArchMaterial.py" line="921"/>
+      <location filename="../../ArchWindow.py" line="1743"/>
       <source>Name</source>
       <translation>名前</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1744"/>
-      <location filename="../../ArchComponent.py" line="2543"/>
       <location filename="../../ArchCommands.py" line="1730"/>
+      <location filename="../../ArchComponent.py" line="2543"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="476"/>
       <source>Type</source>
       <translation>タイプ</translation>
@@ -5020,9 +5032,9 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <location filename="../../ArchCoveringGui.py" line="802"/>
       <location filename="../../ArchMaterial.py" line="897"/>
       <location filename="../../ArchMaterial.py" line="923"/>
-      <location filename="../../ArchStructure.py" line="1605"/>
-      <location filename="../../ArchPanel.py" line="578"/>
       <location filename="../../ArchRoof.py" line="1084"/>
+      <location filename="../../ArchPanel.py" line="578"/>
+      <location filename="../../ArchStructure.py" line="1605"/>
       <location filename="../../bimcommands/BimPanel.py" line="225"/>
       <source>Thickness</source>
       <translation>厚み</translation>
@@ -5037,22 +5049,22 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchWindow.py" line="1749"/>
       <source>Opening mode</source>
-      <translation type="unfinished">Opening mode</translation>
+      <translation>オープニングモード</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1750"/>
       <source>+ Frame property</source>
-      <translation type="unfinished">+ Frame property</translation>
+      <translation>+ フレームプロパティ</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1758"/>
       <source>+ Offset property</source>
-      <translation type="unfinished">+ Offset property</translation>
+      <translation>+ オフセットプロパティ</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1766"/>
       <source>Get Selected Edge</source>
-      <translation type="unfinished">Get Selected Edge</translation>
+      <translation>選択したエッジを取得</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="142"/>
@@ -5062,22 +5074,22 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="82"/>
       <source>Only axes must be selected</source>
-      <translation type="unfinished">Only axes must be selected</translation>
+      <translation>軸のみを選択する必要があります</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="87"/>
       <source>Create Axis System</source>
-      <translation type="unfinished">Create Axis System</translation>
+      <translation>軸システムの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="92"/>
       <source>Select at least one axis</source>
-      <translation type="unfinished">Select at least one axis</translation>
+      <translation>少なくとも 一つの軸を選択してください</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="2474"/>
-      <location filename="../../ArchAxis.py" line="998"/>
       <location filename="../../ArchAxisSystem.py" line="337"/>
+      <location filename="../../ArchAxis.py" line="998"/>
+      <location filename="../../ArchComponent.py" line="2474"/>
       <location filename="../../Arch.py" line="102"/>
       <source>Axes</source>
       <translation>軸</translation>
@@ -5085,50 +5097,50 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchAxisSystem.py" line="340"/>
       <source>Axis system components</source>
-      <translation type="unfinished">Axis system components</translation>
+      <translation>軸システムのコンポーネント</translation>
     </message>
     <message>
-      <location filename="../../importers/importWebGL.py" line="372"/>
-      <location filename="../../importers/importJSON.py" line="62"/>
       <location filename="../../importers/importOBJ.py" line="300"/>
       <location filename="../../importers/importOBJ.py" line="338"/>
+      <location filename="../../importers/importWebGL.py" line="372"/>
+      <location filename="../../importers/importJSON.py" line="62"/>
       <source>Successfully written</source>
-      <translation type="unfinished">Successfully written</translation>
+      <translation>正常に書き込まれました</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="1663"/>
       <source>Truss</source>
-      <translation type="unfinished">Truss</translation>
+      <translation>トラス</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTruss.py" line="114"/>
       <source>Create Truss</source>
-      <translation type="unfinished">Create Truss</translation>
+      <translation>トラスの作成</translation>
     </message>
     <message>
       <location filename="../../importers/importIFClegacy.py" line="160"/>
       <source>Could not locate IfcOpenShell</source>
-      <translation type="unfinished">Could not locate IfcOpenShell</translation>
+      <translation>IfcOpenShell が見つかりませんでした</translation>
     </message>
     <message>
       <location filename="../../importers/importIFClegacy.py" line="479"/>
       <source>IfcOpenShell not found or disabled, falling back on internal parser.</source>
-      <translation type="unfinished">IfcOpenShell not found or disabled, falling back on internal parser.</translation>
+      <translation>IfcOpenShell が見つからないか無効になっており、内部パーサーにフォールバックしています。</translation>
     </message>
     <message>
       <location filename="../../importers/importIFClegacy.py" line="488"/>
       <source>IFC Schema not found, IFC import disabled.</source>
-      <translation type="unfinished">IFC Schema not found, IFC import disabled.</translation>
+      <translation>IFC スキーマが見つからないため、IFC インポートが無効になっています。</translation>
     </message>
     <message>
       <location filename="../../importers/importIFClegacy.py" line="1110"/>
       <source>Error: IfcOpenShell is not installed</source>
-      <translation type="unfinished">Error: IfcOpenShell is not installed</translation>
+      <translation>エラー: IfcOpenShell がインストールされていません</translation>
     </message>
     <message>
       <location filename="../../importers/importIFClegacy.py" line="1119"/>
       <source>Error: your IfcOpenShell version is too old</source>
-      <translation type="unfinished">Error: your IfcOpenShell version is too old</translation>
+      <translation>エラー: IfcOpenShell のバージョンが古すぎます</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="262"/>
@@ -5148,7 +5160,7 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../Arch.py" line="696"/>
       <source>View of {panel.Label}</source>
-      <translation type="unfinished">View of {panel.Label}</translation>
+      <translation>{panel.Label}のビュー</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="926"/>
@@ -5163,18 +5175,12 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../Arch.py" line="1609"/>
       <source>Railing</source>
-      <translation type="unfinished">Railing</translation>
+      <translation>手すり</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="2436"/>
       <source>Report</source>
       <translation>レポート</translation>
-    </message>
-    <message>
-      <location filename="../../Arch.py" line="2449"/>
-      <location filename="../../ArchReport.py" line="436"/>
-      <source>New Statement</source>
-      <translation type="unfinished">New Statement</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="2514"/>
@@ -5184,17 +5190,17 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../Arch.py" line="2733"/>
       <source>Covering</source>
-      <translation type="unfinished">Covering</translation>
+      <translation>カバーリング</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimStairs.py" line="55"/>
       <source>Create Stairs</source>
-      <translation type="unfinished">Create Stairs</translation>
+      <translation>階段の作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="540"/>
       <source>Create material</source>
-      <translation type="unfinished">Create material</translation>
+      <translation>マテリアルの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="573"/>
@@ -5216,7 +5222,7 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchMaterial.py" line="94"/>
       <source>Merge Duplicates</source>
-      <translation type="unfinished">Merge Duplicates</translation>
+      <translation>重複をマージする</translation>
     </message>
     <message>
       <location filename="../../ArchMaterial.py" line="961"/>
@@ -5231,18 +5237,18 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchMaterial.py" line="1014"/>
       <source>depends on the object</source>
-      <translation type="unfinished">depends on the object</translation>
+      <translation>オブジェクトによって異なります</translation>
     </message>
     <message>
       <location filename="../../importers/importGBXML.py" line="54"/>
       <location filename="../../importers/importGBXML.py" line="60"/>
       <source>This exporter can currently only export one site object</source>
-      <translation type="unfinished">This exporter can currently only export one site object</translation>
+      <translation>このエクスポーターは現在 一つのサイト オブジェクトのみをエクスポートできます</translation>
     </message>
     <message>
       <location filename="../../importers/importGBXML.py" line="112"/>
       <source>Error: Space '%s' has no Zone. Aborting.</source>
-      <translation type="unfinished">Error: Space '%s' has no Zone. Aborting.</translation>
+      <translation>エラー: スペース「%s」にはゾーンがありません。中止中。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="114"/>
@@ -5252,22 +5258,22 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchGrid.py" line="194"/>
       <source>Auto height is larger than height</source>
-      <translation type="unfinished">Auto height is larger than height</translation>
+      <translation>自動高さが高さよりも大きい</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="205"/>
       <source>Total row size is larger than height</source>
-      <translation type="unfinished">Total row size is larger than height</translation>
+      <translation>行の合計サイズが高さよりも大きいです</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="227"/>
       <source>Auto width is larger than width</source>
-      <translation type="unfinished">Auto width is larger than width</translation>
+      <translation>自動幅が幅より大きい</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="238"/>
       <source>Total column size is larger than width</source>
-      <translation type="unfinished">Total column size is larger than width</translation>
+      <translation>列の合計サイズが幅より大きい</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="491"/>
@@ -5287,17 +5293,17 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchGrid.py" line="494"/>
       <source>Delete Column</source>
-      <translation type="unfinished">Delete Column</translation>
+      <translation>列の削除</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="495"/>
       <source>Create Span</source>
-      <translation type="unfinished">Create Span</translation>
+      <translation>スパンの作成</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="496"/>
       <source>Remove Span</source>
-      <translation type="unfinished">Remove Span</translation>
+      <translation>スパンの削除</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="488"/>
@@ -5328,12 +5334,12 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchPrecast.py" line="1249"/>
       <source>Precast Elements</source>
-      <translation type="unfinished">Precast Elements</translation>
+      <translation>プレキャスト要素</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1250"/>
       <source>Slab type</source>
-      <translation type="unfinished">Slab type</translation>
+      <translation>スラブタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1251"/>
@@ -5343,113 +5349,113 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchPrecast.py" line="1252"/>
       <source>Dent length</source>
-      <translation type="unfinished">Dent length</translation>
+      <translation>デントの長さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1253"/>
       <source>Dent width</source>
-      <translation type="unfinished">Dent width</translation>
+      <translation>デント幅</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1254"/>
       <source>Dent height</source>
-      <translation type="unfinished">Dent height</translation>
+      <translation>へこみの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1255"/>
       <source>Slab base</source>
-      <translation type="unfinished">Slab base</translation>
+      <translation>スラブベース</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1256"/>
       <source>Number of holes</source>
-      <translation type="unfinished">Number of holes</translation>
+      <translation>穴の数</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1257"/>
       <source>Major diameter of holes</source>
-      <translation type="unfinished">Major diameter of holes</translation>
+      <translation>穴の外径</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1258"/>
       <source>Minor diameter of holes</source>
-      <translation type="unfinished">Minor diameter of holes</translation>
+      <translation>穴の内径</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1259"/>
       <source>Spacing between holes</source>
-      <translation type="unfinished">Spacing between holes</translation>
+      <translation>穴間の間隔</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1260"/>
       <source>Number of grooves</source>
-      <translation type="unfinished">Number of grooves</translation>
+      <translation>溝の数</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1261"/>
       <source>Depth of grooves</source>
-      <translation type="unfinished">Depth of grooves</translation>
+      <translation>溝の深さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1262"/>
       <source>Height of grooves</source>
-      <translation type="unfinished">Height of grooves</translation>
+      <translation>溝の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1263"/>
       <source>Spacing between grooves</source>
-      <translation type="unfinished">Spacing between grooves</translation>
+      <translation>溝の間隔</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1264"/>
       <source>Number of risers</source>
-      <translation type="unfinished">Number of risers</translation>
+      <translation>ライザーの数</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1265"/>
       <source>Length of down floor</source>
-      <translation type="unfinished">Length of down floor</translation>
+      <translation>下り床の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1266"/>
       <source>Height of risers</source>
-      <translation type="unfinished">Height of risers</translation>
+      <translation>ライザーの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1267"/>
       <source>Depth of treads</source>
-      <translation type="unfinished">Depth of treads</translation>
+      <translation>踏面の深さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1715"/>
       <source>Precast Options</source>
-      <translation type="unfinished">Precast Options</translation>
+      <translation>プレキャストオプション</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1717"/>
       <source>Add Dent</source>
-      <translation type="unfinished">Add Dent</translation>
+      <translation>くぼみを追加する</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1718"/>
       <source>Remove Dent</source>
-      <translation type="unfinished">Remove Dent</translation>
+      <translation>へこみを取り除く</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1716"/>
       <source>Dents list</source>
-      <translation type="unfinished">Dents list</translation>
+      <translation>デントリスト</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1722"/>
       <source>Slant</source>
-      <translation type="unfinished">Slant</translation>
+      <translation>斜め</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="205"/>
       <location filename="../../ArchPrecast.py" line="1723"/>
+      <location filename="../../Arch.py" line="205"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>レベル</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="913"/>
@@ -5460,29 +5466,23 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../Arch.py" line="658"/>
       <source>Panel</source>
-      <translation type="unfinished">Panel</translation>
+      <translation>パネル</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="724"/>
       <source>PanelSheet</source>
-      <translation type="unfinished">PanelSheet</translation>
+      <translation>パネルシート</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="84"/>
       <location filename="../../bimcommands/BimPanel.py" line="145"/>
       <source>Create Panel</source>
-      <translation type="unfinished">Create Panel</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimPanel.py" line="126"/>
-      <location filename="../../bimcommands/BimProfile.py" line="76"/>
-      <source>%1 pick point</source>
-      <translation>%1 点を選択</translation>
+      <translation>パネルの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="197"/>
       <source>Panel Options</source>
-      <translation type="unfinished">Panel Options</translation>
+      <translation>パネルオプション</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="234"/>
@@ -5492,48 +5492,48 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="319"/>
       <source>Create Panel Cut</source>
-      <translation type="unfinished">Create Panel Cut</translation>
+      <translation>パネルカットの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="351"/>
       <source>Create Panel Sheet</source>
-      <translation type="unfinished">Create Panel Sheet</translation>
+      <translation>パネルシートの作成</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="532"/>
       <source>Error computing shape of</source>
-      <translation type="unfinished">Error computing shape of</translation>
+      <translation>の形状計算エラー</translation>
     </message>
     <message>
-      <location filename="../../ArchStructure.py" line="1994"/>
       <location filename="../../ArchPanel.py" line="563"/>
+      <location filename="../../ArchStructure.py" line="1994"/>
       <source>Could not compute a shape</source>
-      <translation type="unfinished">Could not compute a shape</translation>
+      <translation>形状を計算できませんでした</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="579"/>
       <source>Sheets</source>
-      <translation type="unfinished">Sheets</translation>
+      <translation>シート</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="580"/>
       <source>Wave Length</source>
-      <translation type="unfinished">Wave Length</translation>
+      <translation>波長</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="581"/>
       <source>Wave Height</source>
-      <translation type="unfinished">Wave Height</translation>
+      <translation>波の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="582"/>
       <source>Wave Bottom</source>
-      <translation type="unfinished">Wave Bottom</translation>
+      <translation>波底</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="583"/>
       <source>Wave Type</source>
-      <translation type="unfinished">Wave Type</translation>
+      <translation>波形の種類</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1421"/>
@@ -5543,12 +5543,12 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchPanel.py" line="1425"/>
       <source>Edit views positions</source>
-      <translation type="unfinished">Edit views positions</translation>
+      <translation>ビューの位置を編集する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="452"/>
       <source>This object has no face</source>
-      <translation type="unfinished">This object has no face</translation>
+      <translation>このオブジェクトには顔がありません</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="362"/>
@@ -5556,10 +5556,10 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <translation>カーテンウォール</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimTruss.py" line="58"/>
       <location filename="../../bimcommands/BimCurtainwall.py" line="59"/>
+      <location filename="../../bimcommands/BimTruss.py" line="58"/>
       <source>Select only one base object or none</source>
-      <translation type="unfinished">Select only one base object or none</translation>
+      <translation>基本オブジェクトを 一つだけ選択するか、何も選択しません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCurtainwall.py" line="64"/>
@@ -5568,97 +5568,627 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <translation>カーテンウォールを作成</translation>
     </message>
     <message>
-      <location filename="../../Arch.py" line="759"/>
+      <location filename="../../ArchReport.py" line="436"/>
+      <location filename="../../Arch.py" line="2449"/>
+      <source>New Statement</source>
+      <translation>新しい声明</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="884"/>
+      <location filename="../../ArchReport.py" line="1878"/>
+      <source>Report Statements</source>
+      <translation>レポートステートメント</translation>
+    </message>
+    <message>
       <location filename="../../ArchReport.py" line="894"/>
+      <location filename="../../Arch.py" line="759"/>
       <source>Pipe</source>
       <translation>パイプ</translation>
     </message>
     <message>
+      <location filename="../../ArchReport.py" line="895"/>
+      <source>Header</source>
+      <translation>ヘッダー</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="896"/>
+      <source>Cols</source>
+      <translation>コル</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="897"/>
+      <source>Status</source>
+      <translation>ステータス</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="904"/>
+      <source>A user-defined description for this statement.</source>
+      <translation>このステートメントのユーザー定義の説明。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="910"/>
+      <source>If checked, this statement will use the results of the previous statement as its data source.</source>
+      <translation>チェックすると、このステートメントは前のステートメントの結果をデータ ソースとして使用します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="916"/>
+      <source>If checked, the Description will be used as a section header in the report.</source>
+      <translation>チェックすると、説明がレポートのセクション ヘッダーとして使用されます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="922"/>
+      <source>If checked, the column names (e.g., 'Label', 'Area') will be included in the report.</source>
+      <translation>チェックすると、列名 (「ラベル」、「エリア」など) がレポートに含まれます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="925"/>
+      <source>Indicates the status of the SQL query.</source>
+      <translation>SQLクエリのステータスを示します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="958"/>
+      <source>Load a full report template, replacing all current statements.</source>
+      <translation>完全なレポート テンプレートをロードし、現在のステートメントをすべて置き換えます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="961"/>
+      <location filename="../../ArchReport.py" line="1032"/>
+      <source>Manage…</source>
+      <translation>管理…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="964"/>
+      <source>Rename, delete, or edit saved report templates.</source>
+      <translation>保存されているレポート テンプレートの名前を変更、削除、または編集します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="965"/>
+      <source>Save as Template…</source>
+      <translation>テンプレートとして保存…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="968"/>
+      <source>Save the current set of statements as a new report template.</source>
+      <translation>現在のステートメントのセットを新しいレポート テンプレートとして保存します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="973"/>
+      <source>Report Templates:</source>
+      <translation>レポートテンプレート:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="979"/>
+      <source>Add Statement</source>
+      <translation>ステートメントの追加</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="982"/>
+      <source>Add a new blank statement to the report.</source>
+      <translation>新しい空のステートメントをレポートに追加します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="985"/>
+      <source>Remove Selected</source>
+      <translation>選択したものを削除</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="988"/>
+      <source>Remove the selected statement from the report.</source>
+      <translation>選択したステートメントをレポートから削除します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="991"/>
+      <source>Duplicate Selected</source>
+      <translation>選択したものを重複して選択</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="994"/>
+      <source>Create a copy of the selected statement.</source>
+      <translation>選択したステートメントのコピーを作成します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="997"/>
+      <source>Edit Selected</source>
+      <translation>選択したものを編集</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1000"/>
+      <source>Load the selected statement into the editor below.</source>
+      <translation>選択したステートメントを以下のエディターにロードします。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1011"/>
+      <source>Statement Editor</source>
+      <translation>ステートメントエディター</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1022"/>
+      <source>Description:</source>
+      <translation>説明:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1029"/>
+      <source>Load a saved query preset into the editor.</source>
+      <translation>保存したクエリ プリセットをエディタにロードします。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1035"/>
+      <source>Rename, delete, or edit your saved query presets.</source>
+      <translation>保存したクエリ プリセットの名前を変更、削除、または編集します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1036"/>
+      <source>Save…</source>
+      <translation>保存…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1039"/>
+      <source>Save the current query as a new preset.</source>
+      <translation>現在のクエリを新しいプリセットとして保存します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1043"/>
+      <source>Query Presets:</source>
+      <translation>クエリのプリセット:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1048"/>
+      <source>SQL Query:</source>
+      <translation>SQL クエリ:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1050"/>
+      <location filename="../../ArchReport.py" line="1872"/>
+      <location filename="../../ArchSql.py" line="2255"/>
+      <location filename="../../ArchSql.py" line="2282"/>
+      <location filename="../../ArchSql.py" line="2304"/>
+      <source>Ready</source>
+      <translation>準備完了</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1078"/>
+      <location filename="../../ArchReport.py" line="2047"/>
+      <source>Show Preview</source>
+      <translation>プレビューを表示</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1082"/>
+      <source>Show a preview pane to test the current query in isolation.</source>
+      <translation>プレビュー ペインを表示して、現在のクエリを単独でテストします。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1085"/>
+      <source>SQL Cheatsheet</source>
+      <translation>SQL チートシート</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1089"/>
+      <source>Show a cheatsheet of the supported SQL syntax.</source>
+      <translation>サポートされている SQL 構文のチートシートを表示します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1102"/>
+      <source>Refresh</source>
+      <translation>更新</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1106"/>
+      <source>Re-run the query and update the preview table.</source>
+      <translation>クエリを再実行し、プレビュー テーブルを更新します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1108"/>
+      <source>&lt;b&gt;Query Results Preview&lt;/b&gt;</source>
+      <translation>&lt;b&gt;クエリ結果のプレビュー&lt;/b&gt;</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1124"/>
+      <source>Display Options</source>
+      <translation>表示オプション</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1127"/>
+      <source>Use as Pipeline Step</source>
+      <translation>パイプラインステップとして使用</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1133"/>
+      <source>When checked, this statement will use the results of the previous statement as its data source.</source>
+      <translation>チェックすると、このステートメントは前のステートメントの結果をデータ ソースとして使用します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1136"/>
+      <source>Use Description as Section Header</source>
+      <translation>説明をセクションヘッダーとして使用する</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1142"/>
+      <source>When checked, the statement's description will be written as a merged header row before its results.</source>
+      <translation>チェックすると、ステートメントの説明が結果の前に結合されたヘッダー行として書き込まれます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1145"/>
+      <source>Include Column Names as Headers</source>
+      <translation>列名をヘッダーとして含める</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1151"/>
+      <source>Include the column headers (Label, IfcType, ...) in the spreadsheet output.</source>
+      <translation>スプレッドシート出力に列ヘッダー (Label、IfcType など) を含めます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1152"/>
+      <source>Add Empty Row After</source>
+      <translation>空の行を後に追加</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1155"/>
+      <source>Insert one empty row after this statement's results.</source>
+      <translation>このステートメントの結果の後に空の行を 一行挿入します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1158"/>
+      <source>Print Results in Bold</source>
+      <translation>結果を太字で印刷</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1161"/>
+      <source>Render the result cells in bold font for emphasis.</source>
+      <translation>結果のセルを強調するために太字で表示します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1171"/>
+      <source>Save and Next</source>
+      <translation>保存して次へ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1177"/>
+      <source>If checked, clicking 'Save' will automatically load the next statement for editing.</source>
+      <translation>チェックすると、「保存」をクリックすると、次のステートメントが編集のために自動的にロードされます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1178"/>
+      <source>Save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1182"/>
+      <source>Save changes to this statement and close the statement editor.</source>
+      <translation>このステートメントへの変更を保存し、ステートメント エディタを閉じます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1183"/>
+      <source>Discard</source>
+      <translation>廃棄する</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1187"/>
+      <source>Discard all changes made in the statement editor.</source>
+      <translation>ステートメントエディターで行われたすべての変更を破棄します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1293"/>
+      <source>--- Select a Query Preset ---</source>
+      <translation>--- クエリ プリセットを選択 ---</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1296"/>
+      <source>--- Load a Report Template ---</source>
+      <translation>--- レポート テンプレートをロード ---</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1332"/>
+      <source>Double-click to edit description in place.</source>
+      <translation>ダブルクリックしてその場で説明を編集します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1347"/>
+      <source>The first statement cannot be pipelined.</source>
+      <translation>最初のステートメントはパイプライン化できません。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1353"/>
+      <source>Toggles whether to use the previous statement's results as input</source>
+      <translation>前のステートメントの結果を入力として使用するかどうかを切り替えます</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1369"/>
+      <source>Toggles whether to use this statement's Description as a section header</source>
+      <translation>このステートメントの説明をセクション ヘッダーとして使用するかどうかを切り替えます</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1385"/>
+      <source>Toggles whether to include this statement's column names in the report</source>
+      <translation>このステートメントの列名をレポートに含めるかどうかを切り替えます</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1495"/>
+      <source>New Statement {len(self.obj.Proxy.live_statements) + 1}</source>
+      <translation>新しいステートメント{len(self.obj.Proxy.live_statements) + 1}</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1523"/>
+      <source>Remove Statement</source>
+      <translation>ステートメントの削除</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1526"/>
+      <source>Are you sure you want to remove statement '{description_to_remove}'?</source>
+      <translation>ステートメント「{description_to_remove}」を削除してもよろしいですか？</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1549"/>
+      <source>Copy of {original.description}</source>
+      <translation>{original.description}のコピー</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1606"/>
+      <source>&lt;i&gt;Typing...&lt;/i&gt;</source>
+      <translation>&lt;i&gt;入力中…&lt;/i&gt;</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1640"/>
+      <source>Overwrite Query?</source>
+      <translation>クエリを上書きしますか？</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1644"/>
+      <source>Loading a preset will overwrite the current text in the query editor. Continue?</source>
+      <translation>プリセットをロードすると、クエリ エディターの現在のテキストが上書きされます。続く？</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1665"/>
+      <source>Empty Query</source>
+      <translation>空のクエリ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1666"/>
+      <source>Cannot save an empty query as a preset.</source>
+      <translation>空のクエリをプリセットとして保存することはできません。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1671"/>
+      <source>Save Query Preset</source>
+      <translation>クエリプリセットの保存</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1672"/>
+      <source>Preset Name:</source>
+      <translation>プリセット名:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1698"/>
+      <source>Overwrite Report?</source>
+      <translation>レポートを上書きしますか？</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1702"/>
+      <source>Loading a template will replace all current statements in this report. Continue?</source>
+      <translation>テンプレートをロードすると、このレポート内の現在のステートメントがすべて置き換えられます。続く？</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1734"/>
+      <source>Empty Report</source>
+      <translation>空のレポート</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1735"/>
+      <source>Cannot save an empty report as a template.</source>
+      <translation>空のレポートをテンプレートとして保存することはできません。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1740"/>
+      <source>Save Report Template</source>
+      <translation>レポートテンプレートの保存</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1741"/>
+      <source>Template Name:</source>
+      <translation>テンプレート名:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1778"/>
+      <source> (from {input_count} in pipeline)</source>
+      <translation> (パイプラインの{input_count}から)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1793"/>
+      <source>Query is incomplete</source>
+      <translation>クエリが不完全です</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="1870"/>
+      <source>Query incomplete or typing…</source>
+      <translation>クエリが不完全か入力中です…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2041"/>
+      <source>Hide Preview</source>
+      <translation>プレビューを非表示にする</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2116"/>
+      <source>Unsaved Changes</source>
+      <translation>未保存の変更</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2120"/>
+      <source>You have unsaved changes in the statement editor. Do you want to save them before closing?</source>
+      <translation>ステートメントエディターに保存されていない変更があります。閉じる前に保存しますか？</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2177"/>
+      <source>Manage {mode.capitalize()} Presets</source>
+      <translation>{mode.capitalize()}プリセットの管理</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2187"/>
+      <source>Rename…</source>
+      <translation>名前を変更…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2188"/>
+      <source>Delete</source>
+      <translation>削除</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2189"/>
+      <source>Edit Source…</source>
+      <translation>ソースを編集…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2190"/>
+      <source>Close</source>
+      <translation>閉じる</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2252"/>
+      <source>This action is only available for user-created presets.</source>
+      <translation>このアクションは、ユーザーが作成したプリセットに対してのみ使用できます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2267"/>
+      <source>Rename Preset</source>
+      <translation>プリセット名の変更</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2268"/>
+      <source>New name:</source>
+      <translation>新しい名前:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2275"/>
+      <source>Name Conflict</source>
+      <translation>名前の競合</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2279"/>
+      <source>A preset with this name already exists. Please choose a different name.</source>
+      <translation>この名前のプリセットはすでに存在します。別の名前を選択してください。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2294"/>
+      <source>Delete Preset</source>
+      <translation>プリセットの削除</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2297"/>
+      <source>Are you sure you want to permanently delete the preset '{name}'?</source>
+      <translation>プリセット「{name}」を完全に削除してもよろしいですか？</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2316"/>
+      <source>File Not Found</source>
+      <translation>ファイルが見つかりません</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2317"/>
+      <source>Could not find the preset file at:
+{file_path}</source>
+      <translation>次の場所にプリセット ファイルが見つかりませんでした。
+{file_path}</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2326"/>
+      <source>Could Not Open File</source>
+      <translation>ファイルを開けませんでした</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2330"/>
+      <source>FreeCAD could not open the file. Please check if you have a default text editor configured in your operating system.</source>
+      <translation>FreeCAD はファイルを開けませんでした。オペレーティング システムに既定のテキスト エディタが設定されているかどうかを確認してください。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchReport.py" line="2468"/>
+      <source>BIM SQL Cheatsheet</source>
+      <translation>BIM SQL チートシート</translation>
+    </message>
+    <message>
       <location filename="../../Arch.py" line="806"/>
       <source>Connector</source>
-      <translation type="unfinished">Connector</translation>
+      <translation>コネクタ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="59"/>
       <location filename="../../bimcommands/BimPipe.py" line="68"/>
       <source>Create Pipe</source>
-      <translation type="unfinished">Create Pipe</translation>
+      <translation>パイプの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="103"/>
       <source>Select exactly 2 or 3 pipe objects</source>
-      <translation type="unfinished">Select exactly 2 or 3 pipe objects</translation>
+      <translation>正確に 2 つまたは 3 つのパイプ オブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="109"/>
       <source>Select only pipe objects</source>
-      <translation type="unfinished">Select only pipe objects</translation>
+      <translation>パイプ オブジェクトのみを選択します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="113"/>
       <source>Create Connector</source>
-      <translation type="unfinished">Create Connector</translation>
+      <translation>コネクタの作成</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="205"/>
       <source>corrected 'Height' and 'Width' properties</source>
-      <translation type="unfinished">corrected 'Height' and 'Width' properties</translation>
+      <translation>「高さ」と「幅」プロパティを修正しました</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="241"/>
       <source>Unable to build the base path</source>
-      <translation type="unfinished">Unable to build the base path</translation>
+      <translation>ベースパスを構築できません</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="257"/>
       <source>Unable to build the profile</source>
-      <translation type="unfinished">Unable to build the profile</translation>
+      <translation>プロファイルを構築できません</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="285"/>
       <source>Unable to build the pipe</source>
-      <translation type="unfinished">Unable to build the pipe</translation>
+      <translation>パイプを構築できません</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="306"/>
       <source>The base object is not a Part</source>
-      <translation type="unfinished">The base object is not a Part</translation>
+      <translation>ベースオブジェクトはパーツではありません</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="311"/>
       <source>Too many wires in the base shape</source>
-      <translation type="unfinished">Too many wires in the base shape</translation>
+      <translation>ベース形状のワイヤーが多すぎます</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="315"/>
       <source>The base wire is closed</source>
-      <translation type="unfinished">The base wire is closed</translation>
+      <translation>ベースワイヤーが閉じられています</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="336"/>
       <source>The profile is not a 2D Part</source>
-      <translation type="unfinished">The profile is not a 2D Part</translation>
+      <translation>プロファイルは 2D パーツではありません</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="339"/>
       <source>The profile is not closed</source>
-      <translation type="unfinished">The profile is not closed</translation>
+      <translation>プロフィールが閉じられていない</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="488"/>
       <source>Only the 3 first wires will be connected</source>
-      <translation type="unfinished">Only the 3 first wires will be connected</translation>
+      <translation>最初の 3 本のワイヤのみが接続されます</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="509"/>
       <location filename="../../ArchPipe.py" line="562"/>
       <source>Common vertex not found</source>
-      <translation type="unfinished">Common vertex not found</translation>
+      <translation>共通の頂点が見つかりません</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="530"/>
       <source>Pipes are already aligned</source>
-      <translation type="unfinished">Pipes are already aligned</translation>
+      <translation>パイプはすでに位置合わせされています</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="550"/>
@@ -5668,12 +6198,12 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchPipe.py" line="581"/>
       <source>At least 2 pipes must align</source>
-      <translation type="unfinished">At least 2 pipes must align</translation>
+      <translation>少なくとも 2 つのパイプを揃える必要があります</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="516"/>
       <source>Unable to retrieve value from object</source>
-      <translation type="unfinished">Unable to retrieve value from object</translation>
+      <translation>オブジェクトから値を取得できません</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="987"/>
@@ -5690,39 +6220,39 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../ArchSchedule.py" line="771"/>
       <source>Remove Spreadsheet</source>
-      <translation type="unfinished">Remove Spreadsheet</translation>
+      <translation>スプレッドシートの削除</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="773"/>
       <source>Attach Spreadsheet</source>
-      <translation type="unfinished">Attach Spreadsheet</translation>
+      <translation>スプレッドシートを添付</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="899"/>
       <source>Import CSV File</source>
-      <translation type="unfinished">Import CSV File</translation>
+      <translation>CSVファイルのインポート</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="963"/>
       <source>Unable to recognize that file type</source>
-      <translation type="unfinished">Unable to recognize that file type</translation>
+      <translation>そのファイルの種類を認識できません</translation>
     </message>
     <message>
-      <location filename="../../ArchCommands.py" line="1360"/>
       <location filename="../../ArchReport.py" line="893"/>
+      <location filename="../../ArchCommands.py" line="1360"/>
       <source>Description</source>
       <translation>説明</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1497"/>
       <source>Object does not have settable IFC attributes</source>
-      <translation type="unfinished">Object does not have settable IFC attributes</translation>
+      <translation>オブジェクトには設定可能な IFC 属性がありません</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="2544"/>
       <location filename="../../ArchSchedule.py" line="988"/>
       <location filename="../../ArchSchedule.py" line="1013"/>
       <location filename="../../ArchCommands.py" line="1731"/>
+      <location filename="../../ArchComponent.py" line="2544"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="477"/>
       <source>Value</source>
       <translation>値</translation>
@@ -5737,7 +6267,7 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
     <message>
       <location filename="../../Arch.py" line="1206"/>
       <source>Schedule</source>
-      <translation type="unfinished">Schedule</translation>
+      <translation>スケジュール</translation>
     </message>
     <message>
       <location filename="../../ArchFloor.py" line="169"/>
@@ -5748,27 +6278,27 @@ Floor object is not allowed to accept Site, Building, or Floor objects.
 Site, Building, and Floor objects will be removed from the selection.
 
 You can change that in the preferences.</source>
-      <translation type="unfinished">You can put anything but the following objects: Site, Building, and Floor - in a Floor object.
+      <translation>Floor オブジェクトには、Site、Building、Floor 以外のオブジェクトを含めることができます。
 
-Floor object is not allowed to accept Site, Building, or Floor objects.
+床オブジェクトは、サイト、建物、または床オブジェクトを受け入れることができません。
 
-Site, Building, and Floor objects will be removed from the selection.
+敷地、建物、およびフロアのオブジェクトが選択から削除されます。
 
-You can change that in the preferences.</translation>
+これは環境設定で変更できます。</translation>
     </message>
     <message>
       <location filename="../../ArchFloor.py" line="179"/>
       <source>There is no valid object in the selection.
 
 Floor creation aborted.</source>
-      <translation type="unfinished">There is no valid object in the selection.
+      <translation>選択範囲に有効なオブジェクトがありません。
 
-Floor creation aborted.</translation>
+フロアの作成が中止されました。</translation>
     </message>
     <message>
       <location filename="../../ArchFloor.py" line="187"/>
       <source>Create Floor</source>
-      <translation type="unfinished">Create Floor</translation>
+      <translation>フロアの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="47"/>
@@ -5799,70 +6329,70 @@ Floor creation aborted.</translation>
     <message>
       <location filename="../../importers/importOBJ.py" line="91"/>
       <source>Found a shape containing curves, triangulating</source>
-      <translation type="unfinished">Found a shape containing curves, triangulating</translation>
+      <translation>曲線を含む形状が見つかり、三角形化されました</translation>
     </message>
     <message>
       <location filename="../../importers/importOBJ.py" line="449"/>
       <source>Successfully imported</source>
-      <translation type="unfinished">Successfully imported</translation>
+      <translation>正常にインポートされました</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1132"/>
       <source>Error computing the shape of this object</source>
-      <translation type="unfinished">Error computing the shape of this object</translation>
+      <translation>このオブジェクトの形状計算中にエラーが発生しました</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1158"/>
       <source>has no solid</source>
-      <translation type="unfinished">has no solid</translation>
+      <translation>固体がありません</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1167"/>
       <source>has an invalid shape</source>
-      <translation type="unfinished">has an invalid shape</translation>
+      <translation>無効な形状をしています</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="1171"/>
       <location filename="../../ArchPrecast.py" line="192"/>
       <location filename="../../ArchPrecast.py" line="324"/>
       <location filename="../../ArchPrecast.py" line="444"/>
       <location filename="../../ArchPrecast.py" line="605"/>
       <location filename="../../ArchPrecast.py" line="773"/>
       <location filename="../../ArchPrecast.py" line="894"/>
+      <location filename="../../ArchComponent.py" line="1171"/>
       <source>has a null shape</source>
-      <translation type="unfinished">has a null shape</translation>
+      <translation>ヌル形状をしています</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1569"/>
       <source>Error computing areas for {self.obj.Label}: unable to project or make face with normal {face.normalAt(0, 0)}. Area values will be reset to 0.
 </source>
-      <translation type="unfinished">Error computing areas for {self.obj.Label}: unable to project or make face with normal {face.normalAt(0, 0)}. Area values will be reset to 0.
+      <translation>{self.obj.Label}の領域計算エラー: 通常の{face.normalAt(0, 0)}を投影したり、面を作成したりできません。エリア値は 0 にリセットされます。
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2469"/>
       <source>Components of This Object</source>
-      <translation type="unfinished">Components of This Object</translation>
+      <translation>このオブジェクトのコンポーネント</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2479"/>
       <source>Edit IFC Properties</source>
-      <translation type="unfinished">Edit IFC Properties</translation>
+      <translation>IFCプロパティの編集</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2480"/>
       <source>Edit Standard Code</source>
-      <translation type="unfinished">Edit Standard Code</translation>
+      <translation>標準コードの編集</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1310"/>
       <source>Wrong base type</source>
-      <translation type="unfinished">Wrong base type</translation>
+      <translation>間違ったベースタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1053"/>
       <source>Solar Diagrams</source>
-      <translation type="unfinished">Solar Diagrams</translation>
+      <translation>太陽図</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1057"/>
@@ -5873,8 +6403,8 @@ Floor creation aborted.</translation>
       <location filename="../../ArchSite.py" line="1072"/>
       <source>The latitude of this site in decimal degrees.
 Positive values are north of the Equator, negative values are south.</source>
-      <translation type="unfinished">The latitude of this site in decimal degrees.
-Positive values are north of the Equator, negative values are south.</translation>
+      <translation>このサイトの緯度を十進度で表します。
+正の値は赤道より北、負の値は南です。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1073"/>
@@ -5885,8 +6415,8 @@ Positive values are north of the Equator, negative values are south.</translatio
       <location filename="../../ArchSite.py" line="1087"/>
       <source>The longitude of this site in decimal degrees.
 Positive values are east of the Prime Meridian, negative values are west.</source>
-      <translation type="unfinished">The longitude of this site in decimal degrees.
-Positive values are east of the Prime Meridian, negative values are west.</translation>
+      <translation>このサイトの経度を十進度で表します。
+正の値は本初子午線より東、負の値は西です。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1088"/>
@@ -5897,44 +6427,44 @@ Positive values are east of the Prime Meridian, negative values are west.</trans
       <location filename="../../ArchSite.py" line="1100"/>
       <source>The UTC offset of the time zone where this site is located.
 Used when calculating the sun position.</source>
-      <translation type="unfinished">The UTC offset of the time zone where this site is located.
-Used when calculating the sun position.</translation>
+      <translation>このサイトが存在するタイムゾーンの UTC オフセット。
+太陽の位置を計算するときに使用します。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1101"/>
       <source>Time zone</source>
-      <translation type="unfinished">Time zone</translation>
+      <translation>タイムゾーン</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1118"/>
       <source>The angle between the model's north and geographic north.
 Drives the compass orientation and the declination used to
 align the solar diagram and sun path.</source>
-      <translation type="unfinished">The angle between the model's north and geographic north.
-Drives the compass orientation and the declination used to
-align the solar diagram and sun path.</translation>
+      <translation>モデルの北と地理的な北の間の角度。
+コンパスの方向と赤緯を駆動します。
+太陽図と太陽の軌道を合わせます。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1119"/>
       <source>North offset</source>
-      <translation type="unfinished">North offset</translation>
+      <translation>北オフセット</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1123"/>
       <source>Diagrams</source>
-      <translation type="unfinished">Diagrams</translation>
+      <translation>図表</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1126"/>
       <source>Solar Diagram</source>
-      <translation type="unfinished">Solar Diagram</translation>
+      <translation>太陽の図</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1136"/>
       <source>Shows a sun path arc diagram projected onto the site,
 computed from the site's latitude, longitude and north offset.</source>
-      <translation type="unfinished">Shows a sun path arc diagram projected onto the site,
-computed from the site's latitude, longitude and north offset.</translation>
+      <translation>敷地に投影された太陽経路アーク図を示します。
+サイトの緯度、経度、北方オフセットから計算されます。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1139"/>
@@ -5945,27 +6475,27 @@ computed from the site's latitude, longitude and north offset.</translation>
       <location filename="../../ArchSite.py" line="1147"/>
       <source>Shows a compass rose overlay on the site,
 oriented according to the north offset.</source>
-      <translation type="unfinished">Shows a compass rose overlay on the site,
-oriented according to the north offset.</translation>
+      <translation>サイト上にコンパスローズのオーバーレイを表示します。
+北のオフセットに従って方向付けされます。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1153"/>
       <source>Sun Position</source>
-      <translation type="unfinished">Sun Position</translation>
+      <translation>太陽の位置</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1164"/>
       <source>Shows a sphere and ray indicating the sun position
 for the selected date and time.</source>
-      <translation type="unfinished">Shows a sphere and ray indicating the sun position
-for the selected date and time.</translation>
+      <translation>太陽の位置を示す球と光線を表示します
+選択した日付と時刻の場合。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1184"/>
       <source>The day and month for which the sun position is shown.
 The year is ignored.</source>
-      <translation type="unfinished">The day and month for which the sun position is shown.
-The year is ignored.</translation>
+      <translation>太陽の位置が表示される日と月。
+年は無視されます。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1185"/>
@@ -5976,104 +6506,104 @@ The year is ignored.</translation>
       <location filename="../../ArchSite.py" line="1196"/>
       <source>The time of day for which the sun position is shown,
 in 24-hour local time. Steps in half-hour increments.</source>
-      <translation type="unfinished">The time of day for which the sun position is shown,
-in 24-hour local time. Steps in half-hour increments.</translation>
+      <translation>太陽の位置を表示する時刻です。
+現地時刻を24時間表記で指定し、半時間刻みで調整できます。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1209"/>
       <source>Hour</source>
-      <translation type="unfinished">Hour</translation>
+      <translation>時間</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1214"/>
       <source>Show Hour Labels</source>
-      <translation type="unfinished">Show Hour Labels</translation>
+      <translation>時間ラベルを表示する</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1220"/>
       <source>Shows text labels at key hours along the sun path arc</source>
-      <translation type="unfinished">Shows text labels at key hours along the sun path arc</translation>
+      <translation>太陽の軌跡の弧に沿って主要な時間にテキスト ラベルを表示します</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1233"/>
       <source>Solar calculations require the ladybug or pysolar Python module,
 which was not found.</source>
-      <translation type="unfinished">Solar calculations require the ladybug or pysolar Python module,
-which was not found.</translation>
+      <translation>太陽の計算には、ladybug または pysolar Python モジュールが必要です。
+見つかりませんでした。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1243"/>
       <source>Solar calculations unavailable.
 The ladybug or pysolar Python module is required.</source>
-      <translation type="unfinished">Solar calculations unavailable.
-The ladybug or pysolar Python module is required.</translation>
+      <translation>太陽光発電の計算はできません。
+ladybug または pysolar Python モジュールが必要です。</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1594"/>
       <location filename="../../ArchComponent.py" line="1982"/>
       <source>Toggle Subcomponents</source>
-      <translation type="unfinished">Toggle Subcomponents</translation>
+      <translation>サブコンポーネントの切り替え</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2112"/>
       <source>Closing Sketch edit</source>
-      <translation type="unfinished">Closing Sketch edit</translation>
+      <translation>最後のスケッチ編集</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="2466"/>
       <location filename="../../ArchCommands.py" line="315"/>
+      <location filename="../../ArchComponent.py" line="2466"/>
       <source>Component</source>
-      <translation type="unfinished">Component</translation>
-    </message>
-    <message>
-      <location filename="../../ArchComponent.py" line="2136"/>
-      <location filename="../../bimcommands/BimSpace.py" line="68"/>
-      <location filename="../../bimcommands/BimRoof.py" line="91"/>
-      <source>Select a base object</source>
-      <translation type="unfinished">Select a base object</translation>
+      <translation>コンポーネント</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1439"/>
       <source>Could not project face{face_name} from {self.obj.Label}
 </source>
-      <translation type="unfinished">Could not project face{face_name} from {self.obj.Label}
+      <translation>{self.obj.Label}から面{face_name}を投影できませんでした
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1452"/>
       <source>Could not determine if face{face_name} from {self.obj.Label} is vertical: normalAt() failed
 </source>
-      <translation type="unfinished">Could not determine if face{face_name} from {self.obj.Label} is vertical: normalAt() failed
+      <translation>{self.obj.Label}の面{face_name}が垂直かどうかを判断できませんでした:normalAt() が失敗しました
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1541"/>
       <source>Error computing areas for {self.obj.Label}: unable to project non-planar faces with holes. Area values will be reset to 0.
 </source>
-      <translation type="unfinished">Error computing areas for {self.obj.Label}: unable to project non-planar faces with holes. Area values will be reset to 0.
+      <translation>{self.obj.Label}の領域計算エラー: 穴のある非平面を投影できません。エリア値は 0 にリセットされます。
 </translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1589"/>
       <source>Error computing areas for {self.obj.Label}: unable to combine projected horizontal faces. Area values will be reset to 0.
 </source>
-      <translation type="unfinished">Error computing areas for {self.obj.Label}: unable to combine projected horizontal faces. Area values will be reset to 0.
+      <translation>{self.obj.Label}の領域計算エラー: 投影された水平面を結合できません。エリア値は 0 にリセットされます。
 </translation>
+    </message>
+    <message>
+      <location filename="../../ArchComponent.py" line="2136"/>
+      <location filename="../../bimcommands/BimRoof.py" line="91"/>
+      <location filename="../../bimcommands/BimSpace.py" line="68"/>
+      <source>Select a base object</source>
+      <translation>ベースオブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2470"/>
       <source>Base component</source>
-      <translation type="unfinished">Base component</translation>
+      <translation>ベースコンポーネント</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2471"/>
       <source>Additions</source>
-      <translation type="unfinished">Additions</translation>
+      <translation>追加</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2472"/>
       <source>Subtractions</source>
-      <translation type="unfinished">Subtractions</translation>
+      <translation>引き算</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2473"/>
@@ -6083,7 +6613,7 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchComponent.py" line="2476"/>
       <source>Fixtures</source>
-      <translation type="unfinished">Fixtures</translation>
+      <translation>備品</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2477"/>
@@ -6109,12 +6639,12 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchComponent.py" line="2554"/>
       <source>Add property set</source>
-      <translation type="unfinished">Add property set</translation>
+      <translation>プロパティセットを追加</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2555"/>
       <source>New…</source>
-      <translation type="unfinished">New…</translation>
+      <translation>新しい…</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2821"/>
@@ -6124,19 +6654,19 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchComponent.py" line="2962"/>
       <source>Error saving property</source>
-      <translation type="unfinished">Error saving property</translation>
+      <translation>プロパティの保存中にエラーが発生しました</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2704"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="632"/>
       <source>New property</source>
-      <translation type="unfinished">New property</translation>
+      <translation>新しい物件</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2741"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="681"/>
       <source>New property set</source>
-      <translation type="unfinished">New property set</translation>
+      <translation>新しいプロパティセット</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="1013"/>
@@ -6147,12 +6677,12 @@ The ladybug or pysolar Python module is required.</translation>
       <location filename="../../bimcommands/BimRebar.py" line="69"/>
       <location filename="../../bimcommands/BimRebar.py" line="103"/>
       <source>Create Rebar</source>
-      <translation type="unfinished">Create Rebar</translation>
+      <translation>鉄筋の作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimRebar.py" line="113"/>
       <source>Select a base face on a structural object</source>
-      <translation type="unfinished">Select a base face on a structural object</translation>
+      <translation>構造体オブジェクトのベース面を選択します</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="1240"/>
@@ -6162,7 +6692,7 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../bimcommands/BimSectionPlane.py" line="62"/>
       <source>Create Section Plane</source>
-      <translation type="unfinished">Create Section Plane</translation>
+      <translation>断面平面の作成</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1798"/>
@@ -6172,17 +6702,17 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1801"/>
       <source>Placement and Visuals</source>
-      <translation type="unfinished">Placement and Visuals</translation>
+      <translation>配置とビジュアル</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1804"/>
       <source>Objects seen by this section plane</source>
-      <translation type="unfinished">Objects seen by this section plane</translation>
+      <translation>この断面から見えるオブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1810"/>
       <source>Removes highlighted objects from the list above</source>
-      <translation type="unfinished">Removes highlighted objects from the list above</translation>
+      <translation>強調表示されたオブジェクトを上のリストから削除します</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1811"/>
@@ -6192,72 +6722,72 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1816"/>
       <source>Adds selected objects to the scope of this section plane</source>
-      <translation type="unfinished">Adds selected objects to the scope of this section plane</translation>
+      <translation>選択したオブジェクトをこの断面平面の範囲に追加します</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1817"/>
       <source>Cut View</source>
-      <translation type="unfinished">Cut View</translation>
+      <translation>カットビュー</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1824"/>
       <source>Creates a live cut in the 3D view, hiding geometry on one side of the plane to see inside your model</source>
-      <translation type="unfinished">Creates a live cut in the 3D view, hiding geometry on one side of the plane to see inside your model</translation>
+      <translation>3D ビューでライブ カットを作成し、平面の片側のジオメトリを非表示にしてモデルの内部を確認します</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1825"/>
       <source>Rotate by 90°</source>
-      <translation type="unfinished">Rotate by 90°</translation>
+      <translation>90°回転</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1829"/>
       <source>Rotates the plane around its local X-axis</source>
-      <translation type="unfinished">Rotates the plane around its local X-axis</translation>
+      <translation>ローカル X 軸を中心に平面を回転します</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1833"/>
       <source>Rotates the plane around its local Y-axis</source>
-      <translation type="unfinished">Rotates the plane around its local Y-axis</translation>
+      <translation>ローカル Y 軸を中心に平面を回転します</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1837"/>
       <source>Rotates the plane around its local Z-axis</source>
-      <translation type="unfinished">Rotates the plane around its local Z-axis</translation>
+      <translation>ローカル Z 軸を中心に平面を回転します</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1838"/>
       <source>Resize to Fit</source>
-      <translation type="unfinished">Resize to Fit</translation>
+      <translation>フィットするようにサイズを変更する</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1844"/>
       <source>Recenter Plane</source>
-      <translation type="unfinished">Recenter Plane</translation>
+      <translation>平面を再中心化する</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1826"/>
       <source>Rotate X</source>
-      <translation type="unfinished">Rotate X</translation>
+      <translation>Xを回転</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1597"/>
       <source>Toggle Cut View</source>
-      <translation type="unfinished">Toggle Cut View</translation>
+      <translation>カットビューの切り替え</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1830"/>
       <source>Rotate Y</source>
-      <translation type="unfinished">Rotate Y</translation>
+      <translation>Y 回転</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1834"/>
       <source>Rotate Z</source>
-      <translation type="unfinished">Rotate Z</translation>
+      <translation>Z回転</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1843"/>
       <source>Resizes the plane to fit the objects in the list above</source>
-      <translation type="unfinished">Resizes the plane to fit the objects in the list above</translation>
+      <translation>上のリスト内のオブジェクトに合わせて平面のサイズを変更します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="530"/>
@@ -6269,7 +6799,7 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1849"/>
       <source>Centers the plane on the objects in the list above</source>
-      <translation type="unfinished">Centers the plane on the objects in the list above</translation>
+      <translation>平面を上のリストのオブジェクトの中心に配置します</translation>
     </message>
     <message>
       <location filename="../../ArchBuilding.py" line="214"/>
@@ -6286,28 +6816,28 @@ Building object is not allowed to accept Site and Building objects.
 Site and Building objects will be removed from the selection.
 
 You can change that in the preferences.</source>
-      <translation type="unfinished">You can put anything but Site and Building objects in a Building object.
+      <translation>Building オブジェクトには、Site オブジェクトと Building オブジェクト以外のものを含めることができます。
 
-Building object is not allowed to accept Site and Building objects.
+建物オブジェクトは、サイト オブジェクトと建物オブジェクトを受け入れることができません。
 
-Site and Building objects will be removed from the selection.
+敷地および建物オブジェクトが選択から削除されます。
 
-You can change that in the preferences.</translation>
+これは環境設定で変更できます。</translation>
     </message>
     <message>
       <location filename="../../ArchBuilding.py" line="273"/>
       <source>There is no valid object in the selection.
 
 Building creation aborted.</source>
-      <translation type="unfinished">There is no valid object in the selection.
+      <translation>選択範囲に有効なオブジェクトがありません。
 
-Building creation aborted.</translation>
+建物の作成が中止されました。</translation>
     </message>
     <message>
       <location filename="../../ArchBuilding.py" line="281"/>
       <location filename="../../bimcommands/BimBuildingPart.py" line="87"/>
       <source>Create Building</source>
-      <translation type="unfinished">Create Building</translation>
+      <translation>建物を作成</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="1343"/>
@@ -6317,18 +6847,12 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../bimcommands/BimSpace.py" line="56"/>
       <source>Create Space</source>
-      <translation type="unfinished">Create Space</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimSpace.py" line="71"/>
-      <location filename="../../bimcommands/BimRoof.py" line="94"/>
-      <source>%1 select a base object</source>
-      <translation type="unfinished">%1 select a base object</translation>
+      <translation>スペースを作成する</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="920"/>
       <source>Space Type</source>
-      <translation type="unfinished">Space Type</translation>
+      <translation>スペースタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="921"/>
@@ -6338,32 +6862,32 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../ArchSpace.py" line="922"/>
       <source>Finish Floor</source>
-      <translation type="unfinished">Finish Floor</translation>
+      <translation>仕上げ床</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="923"/>
       <source>Finish Walls</source>
-      <translation type="unfinished">Finish Walls</translation>
+      <translation>壁を仕上げる</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="924"/>
       <source>Finish Ceiling</source>
-      <translation type="unfinished">Finish Ceiling</translation>
+      <translation>天井の仕上げ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="932"/>
       <source>Space Tools</source>
-      <translation type="unfinished">Space Tools</translation>
+      <translation>スペースツール</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="937"/>
       <source>Set text position</source>
-      <translation type="unfinished">Set text position</translation>
+      <translation>テキストの位置を設定する</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="941"/>
       <source>Space boundaries</source>
-      <translation type="unfinished">Space boundaries</translation>
+      <translation>空間境界線</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="1731"/>
@@ -6373,7 +6897,7 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../Arch.py" line="1742"/>
       <source>Walls can only be based on Part or Mesh objects</source>
-      <translation type="unfinished">Walls can only be based on Part or Mesh objects</translation>
+      <translation>壁はパーツ オブジェクトまたはメッシュ オブジェクトにのみ基づくことができます</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="107"/>
@@ -6385,12 +6909,12 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="143"/>
       <source>First Point of Wall</source>
-      <translation type="unfinished">First Point of Wall</translation>
+      <translation>壁の最初の点</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="485"/>
       <source>Wall Presets</source>
-      <translation type="unfinished">Wall Presets</translation>
+      <translation>壁のプリセット</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="491"/>
@@ -6400,29 +6924,29 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="543"/>
       <source>Baseline</source>
-      <translation type="unfinished">Baseline</translation>
+      <translation>ベースライン</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="549"/>
       <source>No baseline</source>
-      <translation type="unfinished">No baseline</translation>
+      <translation>ベースラインなし</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="550"/>
       <source>Draft line</source>
-      <translation type="unfinished">Draft line</translation>
+      <translation>ドラフトライン</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="551"/>
       <source>Sketch</source>
-      <translation type="unfinished">Sketch</translation>
+      <translation>スケッチ</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="837"/>
       <location filename="../../ArchWall.py" line="1860"/>
       <location filename="../../bimcommands/BimWall.py" line="527"/>
       <source>Alignment</source>
-      <translation type="unfinished">Alignment</translation>
+      <translation>位置合わせ</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="1836"/>
@@ -6445,73 +6969,73 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../ArchWall.py" line="1615"/>
       <source>Cannot compute blocks for wall</source>
-      <translation type="unfinished">Cannot compute blocks for wall</translation>
+      <translation>壁のブロックを計算できません</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="720"/>
       <source>Error: Unable to modify the base object of this wall</source>
-      <translation type="unfinished">Error: Unable to modify the base object of this wall</translation>
+      <translation>エラー: この壁のベース オブジェクトを変更できません</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="642"/>
       <source>Cannot create or update {obj.Label} as its length, height or width is zero, and there are no solids in its additions</source>
-      <translation type="unfinished">Cannot create or update {obj.Label} as its length, height or width is zero, and there are no solids in its additions</translation>
+      <translation>{obj.Label}は、長さ、高さ、幅がゼロであり、追加部分にソリッドがないため、作成または更新できません</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="1428"/>
       <source>No supported edges in Base object of {obj.Label} (line, circle, arc, ellipse)</source>
-      <translation type="unfinished">No supported edges in Base object of {obj.Label} (line, circle, arc, ellipse)</translation>
+      <translation>{obj.Label}のベース オブジェクトでサポートされているエッジはありません (線、円、円弧、楕円)</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="1802"/>
       <location filename="../../bimcommands/BimWall.py" line="480"/>
       <source>Wall Options</source>
-      <translation type="unfinished">Wall Options</translation>
+      <translation>壁のオプション</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="2082"/>
       <source>Flip Direction</source>
-      <translation type="unfinished">Flip Direction</translation>
+      <translation>反転方向</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="521"/>
       <source>Invalid cut plane</source>
-      <translation type="unfinished">Invalid cut plane</translation>
+      <translation>無効な切断面です</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="824"/>
       <source>is not closed</source>
-      <translation type="unfinished">is not closed</translation>
+      <translation>閉まっていない</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="826"/>
       <source>is not valid</source>
-      <translation type="unfinished">is not valid</translation>
+      <translation>無効です</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="165"/>
       <source>Cannot add {0} as it is already referenced by {1}.</source>
-      <translation type="unfinished">Cannot add {0} as it is already referenced by {1}.</translation>
+      <translation>{0}はすでに{1}によって参照されているため、追加できません。</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="246"/>
       <source>{0} is mapped to {1}, removing the former's Attachment Support to avoid cyclic dependency.</source>
-      <translation type="unfinished">{0} is mapped to {1}, removing the former's Attachment Support to avoid cyclic dependency.</translation>
+      <translation>{0}は{1}にマップされ、循環依存関係を避けるために前者の添付ファイルのサポートが削除されます。</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="828"/>
       <source>does not contain any solid</source>
-      <translation type="unfinished">does not contain any solid</translation>
+      <translation>固体は含まれていません</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="834"/>
       <source>contains a non-closed solid</source>
-      <translation type="unfinished">contains a non-closed solid</translation>
+      <translation>閉じていないソリッドが含まれています</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="838"/>
       <source>contains faces that are not part of any solid</source>
-      <translation type="unfinished">contains faces that are not part of any solid</translation>
+      <translation>ソリッドの一部ではない面が含まれています</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1352"/>
@@ -6526,7 +7050,7 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../ArchCommands.py" line="1357"/>
       <source>Export CSV</source>
-      <translation type="unfinished">Export CSV</translation>
+      <translation>CSVのエクスポート</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1362"/>
@@ -6541,120 +7065,120 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../ArchCommands.py" line="1744"/>
       <source>The object does not have an IfcProperties attribute. Cancel spreadsheet creation for object:</source>
-      <translation type="unfinished">The object does not have an IfcProperties attribute. Cancel spreadsheet creation for object:</translation>
+      <translation>オブジェクトには IfcProperties 属性がありません。オブジェクトのスプレッドシートの作成をキャンセルします:</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1959"/>
       <source>No closed wires found.</source>
-      <translation type="unfinished">No closed wires found.</translation>
+      <translation>閉じたワイヤは見つかりませんでした。</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1505"/>
       <source>Disabling B-rep force flag of object</source>
-      <translation type="unfinished">Disabling B-rep force flag of object</translation>
+      <translation>オブジェクトの B-rep 強制フラグを無効にする</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1353"/>
       <source>Set Description</source>
-      <translation type="unfinished">Set Description</translation>
+      <translation>セットの説明</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1355"/>
       <source>Copy Total Length</source>
-      <translation type="unfinished">Copy Total Length</translation>
+      <translation>コピー全長</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1356"/>
       <source>Copy Total Area</source>
-      <translation type="unfinished">Copy Total Area</translation>
+      <translation>総面積をコピー</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1513"/>
       <location filename="../../ArchCommands.py" line="1520"/>
       <source>Enabling B-rep force flag of object</source>
-      <translation type="unfinished">Enabling B-rep force flag of object</translation>
+      <translation>オブジェクトの B-rep 強制フラグを有効にする</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="55"/>
       <source>Add space boundary</source>
-      <translation type="unfinished">Add space boundary</translation>
+      <translation>スペース境界を追加する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="73"/>
       <source>Grouping</source>
-      <translation type="unfinished">Grouping</translation>
+      <translation>グループ化</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="112"/>
       <source>Remove space boundary</source>
-      <translation type="unfinished">Remove space boundary</translation>
+      <translation>空間境界を削除する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="130"/>
       <source>Ungrouping</source>
-      <translation type="unfinished">Ungrouping</translation>
+      <translation>グループを解除する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="173"/>
       <source>Split Mesh</source>
-      <translation type="unfinished">Split Mesh</translation>
+      <translation>メッシュの分割</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="221"/>
       <source>Mesh to shape</source>
-      <translation type="unfinished">Mesh to shape</translation>
+      <translation>メッシュをシェイプする</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="288"/>
       <source>Remove shape</source>
-      <translation type="unfinished">Remove shape</translation>
+      <translation>形状を削除する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="340"/>
       <source>No problems found!</source>
-      <translation type="unfinished">No problems found!</translation>
+      <translation>問題は見つかりませんでした！</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="589"/>
       <source>The selected wall contains no subwalls to merge</source>
-      <translation type="unfinished">The selected wall contains no subwalls to merge</translation>
+      <translation>選択した壁には結合するサブ壁が含まれていません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="592"/>
       <location filename="../../bimcommands/BimArchUtils.py" line="596"/>
       <source>Select only wall objects</source>
-      <translation type="unfinished">Select only wall objects</translation>
+      <translation>壁オブジェクトのみを選択</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="604"/>
       <source>Walls with different 'Width', 'Height' and 'Align' properties cannot be merged</source>
-      <translation type="unfinished">Walls with different 'Width', 'Height' and 'Align' properties cannot be merged</translation>
+      <translation>「幅」、「高さ」、「整列」プロパティが異なる壁は結合できません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="412"/>
       <location filename="../../bimcommands/BimArchUtils.py" line="445"/>
       <source>Create Component</source>
-      <translation type="unfinished">Create Component</translation>
+      <translation>コンポーネントの作成</translation>
     </message>
     <message>
       <location filename="../../ArchCommands.py" line="1729"/>
       <source>Key</source>
-      <translation type="unfinished">Key</translation>
+      <translation>キー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="479"/>
       <source>Create IFC properties spreadsheet</source>
-      <translation type="unfinished">Create IFC properties spreadsheet</translation>
+      <translation>IFC プロパティ スプレッドシートを作成する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="57"/>
       <source>Create Level</source>
-      <translation type="unfinished">Create Level</translation>
+      <translation>レベルの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimFence.py" line="60"/>
       <source>Create Fence</source>
-      <translation type="unfinished">Create Fence</translation>
+      <translation>フェンスの作成</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimBox.py" line="299"/>
@@ -6664,12 +7188,12 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../bimcommands/BimDrawingView.py" line="62"/>
       <source>Create 2D View</source>
-      <translation type="unfinished">Create 2D View</translation>
+      <translation>2D ビューの作成</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1156"/>
       <source>Active</source>
-      <translation type="unfinished">Active</translation>
+      <translation>アクティブ</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1167"/>
@@ -6684,12 +7208,12 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1219"/>
       <source>Active working plane set to Top</source>
-      <translation type="unfinished">Active working plane set to Top</translation>
+      <translation>アクティブな作業平面を上部に設定</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1224"/>
       <source>Active working plane set to {self.Object.Label}</source>
-      <translation type="unfinished">Active working plane set to {self.Object.Label}</translation>
+      <translation>アクティブな作業平面を{self.Object.Label}に設定</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1183"/>
@@ -6700,47 +7224,87 @@ Building creation aborted.</translation>
       <location filename="../../ArchMaterial.py" line="100"/>
       <location filename="../../ArchBuildingPart.py" line="1187"/>
       <source>Reorder Children Alphabetically</source>
-      <translation type="unfinished">Reorder Children Alphabetically</translation>
+      <translation>子をアルファベット順に並べ替えます</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1191"/>
       <source>Clone Level Up</source>
-      <translation type="unfinished">Clone Level Up</translation>
+      <translation>クローンのレベルアップ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCovering.py" line="505"/>
+      <source>The specified tile size is too small to be modeled.</source>
+      <translation>指定されたタイル サイズはモデル化するには小さすぎます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCovering.py" line="512"/>
+      <source>The joint width is too small to model individual units.</source>
+      <translation>ジョイントの幅が小さすぎるため、個々のユニットをモデル化できません。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCovering.py" line="520"/>
+      <source>The number of tiles is too high for individual units to be modeled.</source>
+      <translation>タイルの数が多すぎるため、個々のユニットをモデル化できません。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCovering.py" line="528"/>
+      <source>The number of tiles is extremely high. Layout lines are hidden.</source>
+      <translation>タイルの数が非常に多いです。レイアウト線が非表示になります。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCovering.py" line="677"/>
+      <source>Border setback is too large and collapses the face. Setback ignored.</source>
+      <translation>ボーダーのセットバックが大きすぎて顔が崩れてしまいます。セットバックは無視されました。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCovering.py" line="717"/>
+      <source>A hole is larger than the shrunken area. Skipping this hole.</source>
+      <translation>穴は収縮した領域よりも大きいです。このホールはスキップします。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="2312"/>
+      <source>Typing…</source>
+      <translation>入力中…</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="2320"/>
+      <source>Query is valid, but found 0 objects.</source>
+      <translation>クエリは有効ですが、オブジェクトが 0 個見つかりました。</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="725"/>
       <source>Vertical Sections</source>
-      <translation type="unfinished">Vertical Sections</translation>
+      <translation>垂直断面図</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="726"/>
       <source>Horizontal Sections</source>
-      <translation type="unfinished">Horizontal Sections</translation>
+      <translation>水平断面図</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="727"/>
       <source>Vertical Mullion Width</source>
-      <translation type="unfinished">Vertical Mullion Width</translation>
+      <translation>垂直マリオン幅</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="730"/>
       <source>Vertical Mullion Height</source>
-      <translation type="unfinished">Vertical Mullion Height</translation>
+      <translation>垂直マリオンの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="734"/>
       <source>Horizontal Mullion Width</source>
-      <translation type="unfinished">Horizontal Mullion Width</translation>
+      <translation>水平マリオン幅</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="738"/>
       <source>Horizontal Mullion Height</source>
-      <translation type="unfinished">Horizontal Mullion Height</translation>
+      <translation>水平マリオンの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="740"/>
       <source>Panel Thickness</source>
-      <translation type="unfinished">Panel Thickness</translation>
+      <translation>パネルの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="741"/>
@@ -6758,613 +7322,49 @@ Building creation aborted.</translation>
       <translation>設備電力</translation>
     </message>
     <message>
-      <location filename="../../ArchCovering.py" line="505"/>
-      <source>The specified tile size is too small to be modeled.</source>
-      <translation type="unfinished">The specified tile size is too small to be modeled.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCovering.py" line="512"/>
-      <source>The joint width is too small to model individual units.</source>
-      <translation type="unfinished">The joint width is too small to model individual units.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCovering.py" line="520"/>
-      <source>The number of tiles is too high for individual units to be modeled.</source>
-      <translation type="unfinished">The number of tiles is too high for individual units to be modeled.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCovering.py" line="528"/>
-      <source>The number of tiles is extremely high. Layout lines are hidden.</source>
-      <translation type="unfinished">The number of tiles is extremely high. Layout lines are hidden.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCovering.py" line="677"/>
-      <source>Border setback is too large and collapses the face. Setback ignored.</source>
-      <translation type="unfinished">Border setback is too large and collapses the face. Setback ignored.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCovering.py" line="717"/>
-      <source>A hole is larger than the shrunken area. Skipping this hole.</source>
-      <translation type="unfinished">A hole is larger than the shrunken area. Skipping this hole.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="2255"/>
-      <location filename="../../ArchSql.py" line="2282"/>
-      <location filename="../../ArchSql.py" line="2304"/>
-      <location filename="../../ArchReport.py" line="1050"/>
-      <location filename="../../ArchReport.py" line="1872"/>
-      <source>Ready</source>
-      <translation>準備完了</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="2312"/>
-      <source>Typing…</source>
-      <translation type="unfinished">Typing…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="2320"/>
-      <source>Query is valid, but found 0 objects.</source>
-      <translation type="unfinished">Query is valid, but found 0 objects.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="884"/>
-      <location filename="../../ArchReport.py" line="1878"/>
-      <source>Report Statements</source>
-      <translation type="unfinished">Report Statements</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="895"/>
-      <source>Header</source>
-      <translation>ヘッダー</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="896"/>
-      <source>Cols</source>
-      <translation type="unfinished">Cols</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="897"/>
-      <source>Status</source>
-      <translation>ステータス</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="904"/>
-      <source>A user-defined description for this statement.</source>
-      <translation type="unfinished">A user-defined description for this statement.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="910"/>
-      <source>If checked, this statement will use the results of the previous statement as its data source.</source>
-      <translation type="unfinished">If checked, this statement will use the results of the previous statement as its data source.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="916"/>
-      <source>If checked, the Description will be used as a section header in the report.</source>
-      <translation type="unfinished">If checked, the Description will be used as a section header in the report.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="922"/>
-      <source>If checked, the column names (e.g., 'Label', 'Area') will be included in the report.</source>
-      <translation type="unfinished">If checked, the column names (e.g., 'Label', 'Area') will be included in the report.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="925"/>
-      <source>Indicates the status of the SQL query.</source>
-      <translation type="unfinished">Indicates the status of the SQL query.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="958"/>
-      <source>Load a full report template, replacing all current statements.</source>
-      <translation type="unfinished">Load a full report template, replacing all current statements.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="961"/>
-      <location filename="../../ArchReport.py" line="1032"/>
-      <source>Manage…</source>
-      <translation type="unfinished">Manage…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="964"/>
-      <source>Rename, delete, or edit saved report templates.</source>
-      <translation type="unfinished">Rename, delete, or edit saved report templates.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="965"/>
-      <source>Save as Template…</source>
-      <translation type="unfinished">Save as Template…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="968"/>
-      <source>Save the current set of statements as a new report template.</source>
-      <translation type="unfinished">Save the current set of statements as a new report template.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="973"/>
-      <source>Report Templates:</source>
-      <translation type="unfinished">Report Templates:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="979"/>
-      <source>Add Statement</source>
-      <translation type="unfinished">Add Statement</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="982"/>
-      <source>Add a new blank statement to the report.</source>
-      <translation type="unfinished">Add a new blank statement to the report.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="985"/>
-      <source>Remove Selected</source>
-      <translation type="unfinished">Remove Selected</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="988"/>
-      <source>Remove the selected statement from the report.</source>
-      <translation type="unfinished">Remove the selected statement from the report.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="991"/>
-      <source>Duplicate Selected</source>
-      <translation type="unfinished">Duplicate Selected</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="994"/>
-      <source>Create a copy of the selected statement.</source>
-      <translation type="unfinished">Create a copy of the selected statement.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="997"/>
-      <source>Edit Selected</source>
-      <translation type="unfinished">Edit Selected</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1000"/>
-      <source>Load the selected statement into the editor below.</source>
-      <translation type="unfinished">Load the selected statement into the editor below.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1011"/>
-      <source>Statement Editor</source>
-      <translation type="unfinished">Statement Editor</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1022"/>
-      <source>Description:</source>
-      <translation type="unfinished">Description:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1029"/>
-      <source>Load a saved query preset into the editor.</source>
-      <translation type="unfinished">Load a saved query preset into the editor.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1035"/>
-      <source>Rename, delete, or edit your saved query presets.</source>
-      <translation type="unfinished">Rename, delete, or edit your saved query presets.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1036"/>
-      <source>Save…</source>
-      <translation>保存…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1039"/>
-      <source>Save the current query as a new preset.</source>
-      <translation type="unfinished">Save the current query as a new preset.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1043"/>
-      <source>Query Presets:</source>
-      <translation type="unfinished">Query Presets:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1048"/>
-      <source>SQL Query:</source>
-      <translation type="unfinished">SQL Query:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1078"/>
-      <location filename="../../ArchReport.py" line="2047"/>
-      <source>Show Preview</source>
-      <translation type="unfinished">Show Preview</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1082"/>
-      <source>Show a preview pane to test the current query in isolation.</source>
-      <translation type="unfinished">Show a preview pane to test the current query in isolation.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1085"/>
-      <source>SQL Cheatsheet</source>
-      <translation type="unfinished">SQL Cheatsheet</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1089"/>
-      <source>Show a cheatsheet of the supported SQL syntax.</source>
-      <translation type="unfinished">Show a cheatsheet of the supported SQL syntax.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1102"/>
-      <source>Refresh</source>
-      <translation>更新</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1106"/>
-      <source>Re-run the query and update the preview table.</source>
-      <translation type="unfinished">Re-run the query and update the preview table.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1108"/>
-      <source>&lt;b&gt;Query Results Preview&lt;/b&gt;</source>
-      <translation type="unfinished">&lt;b&gt;Query Results Preview&lt;/b&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1124"/>
-      <source>Display Options</source>
-      <translation type="unfinished">Display Options</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1127"/>
-      <source>Use as Pipeline Step</source>
-      <translation type="unfinished">Use as Pipeline Step</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1133"/>
-      <source>When checked, this statement will use the results of the previous statement as its data source.</source>
-      <translation type="unfinished">When checked, this statement will use the results of the previous statement as its data source.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1136"/>
-      <source>Use Description as Section Header</source>
-      <translation type="unfinished">Use Description as Section Header</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1142"/>
-      <source>When checked, the statement's description will be written as a merged header row before its results.</source>
-      <translation type="unfinished">When checked, the statement's description will be written as a merged header row before its results.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1145"/>
-      <source>Include Column Names as Headers</source>
-      <translation type="unfinished">Include Column Names as Headers</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1151"/>
-      <source>Include the column headers (Label, IfcType, ...) in the spreadsheet output.</source>
-      <translation type="unfinished">Include the column headers (Label, IfcType, ...) in the spreadsheet output.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1152"/>
-      <source>Add Empty Row After</source>
-      <translation type="unfinished">Add Empty Row After</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1155"/>
-      <source>Insert one empty row after this statement's results.</source>
-      <translation type="unfinished">Insert one empty row after this statement's results.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1158"/>
-      <source>Print Results in Bold</source>
-      <translation type="unfinished">Print Results in Bold</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1161"/>
-      <source>Render the result cells in bold font for emphasis.</source>
-      <translation type="unfinished">Render the result cells in bold font for emphasis.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1171"/>
-      <source>Save and Next</source>
-      <translation type="unfinished">Save and Next</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1177"/>
-      <source>If checked, clicking 'Save' will automatically load the next statement for editing.</source>
-      <translation type="unfinished">If checked, clicking 'Save' will automatically load the next statement for editing.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1178"/>
-      <source>Save</source>
-      <translation>保存</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1182"/>
-      <source>Save changes to this statement and close the statement editor.</source>
-      <translation type="unfinished">Save changes to this statement and close the statement editor.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1183"/>
-      <source>Discard</source>
-      <translation type="unfinished">Discard</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1187"/>
-      <source>Discard all changes made in the statement editor.</source>
-      <translation type="unfinished">Discard all changes made in the statement editor.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1293"/>
-      <source>--- Select a Query Preset ---</source>
-      <translation type="unfinished">--- Select a Query Preset ---</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1296"/>
-      <source>--- Load a Report Template ---</source>
-      <translation type="unfinished">--- Load a Report Template ---</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1332"/>
-      <source>Double-click to edit description in place.</source>
-      <translation type="unfinished">Double-click to edit description in place.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1347"/>
-      <source>The first statement cannot be pipelined.</source>
-      <translation type="unfinished">The first statement cannot be pipelined.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1353"/>
-      <source>Toggles whether to use the previous statement's results as input</source>
-      <translation type="unfinished">Toggles whether to use the previous statement's results as input</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1369"/>
-      <source>Toggles whether to use this statement's Description as a section header</source>
-      <translation type="unfinished">Toggles whether to use this statement's Description as a section header</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1385"/>
-      <source>Toggles whether to include this statement's column names in the report</source>
-      <translation type="unfinished">Toggles whether to include this statement's column names in the report</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1495"/>
-      <source>New Statement {len(self.obj.Proxy.live_statements) + 1}</source>
-      <translation type="unfinished">New Statement {len(self.obj.Proxy.live_statements) + 1}</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1523"/>
-      <source>Remove Statement</source>
-      <translation type="unfinished">Remove Statement</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1526"/>
-      <source>Are you sure you want to remove statement '{description_to_remove}'?</source>
-      <translation type="unfinished">Are you sure you want to remove statement '{description_to_remove}'?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1549"/>
-      <source>Copy of {original.description}</source>
-      <translation type="unfinished">Copy of {original.description}</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1606"/>
-      <source>&lt;i&gt;Typing...&lt;/i&gt;</source>
-      <translation type="unfinished">&lt;i&gt;Typing...&lt;/i&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1640"/>
-      <source>Overwrite Query?</source>
-      <translation type="unfinished">Overwrite Query?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1644"/>
-      <source>Loading a preset will overwrite the current text in the query editor. Continue?</source>
-      <translation type="unfinished">Loading a preset will overwrite the current text in the query editor. Continue?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1665"/>
-      <source>Empty Query</source>
-      <translation type="unfinished">Empty Query</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1666"/>
-      <source>Cannot save an empty query as a preset.</source>
-      <translation type="unfinished">Cannot save an empty query as a preset.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1671"/>
-      <source>Save Query Preset</source>
-      <translation type="unfinished">Save Query Preset</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1672"/>
-      <source>Preset Name:</source>
-      <translation type="unfinished">Preset Name:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1698"/>
-      <source>Overwrite Report?</source>
-      <translation type="unfinished">Overwrite Report?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1702"/>
-      <source>Loading a template will replace all current statements in this report. Continue?</source>
-      <translation type="unfinished">Loading a template will replace all current statements in this report. Continue?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1734"/>
-      <source>Empty Report</source>
-      <translation type="unfinished">Empty Report</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1735"/>
-      <source>Cannot save an empty report as a template.</source>
-      <translation type="unfinished">Cannot save an empty report as a template.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1740"/>
-      <source>Save Report Template</source>
-      <translation type="unfinished">Save Report Template</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1741"/>
-      <source>Template Name:</source>
-      <translation type="unfinished">Template Name:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1778"/>
-      <source> (from {input_count} in pipeline)</source>
-      <translation type="unfinished"> (from {input_count} in pipeline)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1793"/>
-      <source>Query is incomplete</source>
-      <translation type="unfinished">Query is incomplete</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1870"/>
-      <source>Query incomplete or typing…</source>
-      <translation type="unfinished">Query incomplete or typing…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2041"/>
-      <source>Hide Preview</source>
-      <translation type="unfinished">Hide Preview</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2116"/>
-      <source>Unsaved Changes</source>
-      <translation type="unfinished">Unsaved Changes</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2120"/>
-      <source>You have unsaved changes in the statement editor. Do you want to save them before closing?</source>
-      <translation type="unfinished">You have unsaved changes in the statement editor. Do you want to save them before closing?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2177"/>
-      <source>Manage {mode.capitalize()} Presets</source>
-      <translation type="unfinished">Manage {mode.capitalize()} Presets</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2187"/>
-      <source>Rename…</source>
-      <translation type="unfinished">Rename…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2188"/>
-      <source>Delete</source>
-      <translation>削除</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2189"/>
-      <source>Edit Source…</source>
-      <translation type="unfinished">Edit Source…</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2190"/>
-      <source>Close</source>
-      <translation>閉じる</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2252"/>
-      <source>This action is only available for user-created presets.</source>
-      <translation type="unfinished">This action is only available for user-created presets.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2267"/>
-      <source>Rename Preset</source>
-      <translation type="unfinished">Rename Preset</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2268"/>
-      <source>New name:</source>
-      <translation type="unfinished">New name:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2275"/>
-      <source>Name Conflict</source>
-      <translation type="unfinished">Name Conflict</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2279"/>
-      <source>A preset with this name already exists. Please choose a different name.</source>
-      <translation type="unfinished">A preset with this name already exists. Please choose a different name.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2294"/>
-      <source>Delete Preset</source>
-      <translation type="unfinished">Delete Preset</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2297"/>
-      <source>Are you sure you want to permanently delete the preset '{name}'?</source>
-      <translation type="unfinished">Are you sure you want to permanently delete the preset '{name}'?</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2316"/>
-      <source>File Not Found</source>
-      <translation type="unfinished">File Not Found</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2317"/>
-      <source>Could not find the preset file at:
-{file_path}</source>
-      <translation type="unfinished">Could not find the preset file at:
-{file_path}</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2326"/>
-      <source>Could Not Open File</source>
-      <translation type="unfinished">Could Not Open File</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2330"/>
-      <source>FreeCAD could not open the file. Please check if you have a default text editor configured in your operating system.</source>
-      <translation type="unfinished">FreeCAD could not open the file. Please check if you have a default text editor configured in your operating system.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="2468"/>
-      <source>BIM SQL Cheatsheet</source>
-      <translation type="unfinished">BIM SQL Cheatsheet</translation>
-    </message>
-    <message>
       <location filename="../../ArchTruss.py" line="414"/>
       <source>Height Start</source>
-      <translation type="unfinished">Height Start</translation>
+      <translation>開始高さ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="415"/>
       <source>Height End</source>
-      <translation type="unfinished">Height End</translation>
+      <translation>高さの端</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="416"/>
       <source>Strut Height</source>
-      <translation type="unfinished">Strut Height</translation>
+      <translation>ストラットの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="417"/>
       <source>Strut Width</source>
-      <translation type="unfinished">Strut Width</translation>
+      <translation>ストラット幅</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="418"/>
       <source>Rod Sections</source>
-      <translation type="unfinished">Rod Sections</translation>
+      <translation>ロッドセクション</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="419"/>
       <source>Rod Size</source>
-      <translation type="unfinished">Rod Size</translation>
+      <translation>ロッドサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="420"/>
       <source>Rod Mode</source>
-      <translation type="unfinished">Rod Mode</translation>
+      <translation>ロッドモード</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="421"/>
       <source>Rod Type</source>
-      <translation type="unfinished">Rod Type</translation>
+      <translation>ロッドタイプ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSketch.py" line="54"/>
       <source>Create Sketch</source>
-      <translation type="unfinished">Create Sketch</translation>
+      <translation>スケッチの作成</translation>
     </message>
   </context>
   <context>
@@ -7372,12 +7372,12 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../ArchStructure.py" line="100"/>
       <source>Multiple Structures</source>
-      <translation type="unfinished">Multiple Structures</translation>
+      <translation>複数の構造</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="104"/>
       <source>Creates multiple BIM Structures from a selected base, using each selected edge as an extrusion path</source>
-      <translation type="unfinished">Creates multiple BIM Structures from a selected base, using each selected edge as an extrusion path</translation>
+      <translation>選択した各エッジを押し出しパスとして使用して、選択したベースから複数の BIM 構造を作成します</translation>
     </message>
   </context>
   <context>
@@ -7385,12 +7385,12 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../ArchStructure.py" line="167"/>
       <source>Structural System</source>
-      <translation type="unfinished">Structural System</translation>
+      <translation>構造システム</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="171"/>
       <source>Create a structural system from a selected structure and axis</source>
-      <translation type="unfinished">Create a structural system from a selected structure and axis</translation>
+      <translation>選択した構造と軸から構造システムを作成します</translation>
     </message>
   </context>
   <context>
@@ -7399,122 +7399,122 @@ Building creation aborted.</translation>
       <location filename="../../ArchStructure.py" line="684"/>
       <location filename="../../ArchStructure.py" line="1871"/>
       <source>An optional extrusion path for this element</source>
-      <translation type="unfinished">An optional extrusion path for this element</translation>
+      <translation>この要素のオプションの押し出しパス</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="692"/>
       <source>The computed length of the extrusion path</source>
-      <translation type="unfinished">The computed length of the extrusion path</translation>
+      <translation>計算された押し出しパスの長さ</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="704"/>
       <source>Start offset distance along the extrusion path (positive: extend, negative: trim)</source>
-      <translation type="unfinished">Start offset distance along the extrusion path (positive: extend, negative: trim)</translation>
+      <translation>押し出しパスに沿った開始オフセット距離 (正: 延長、負: トリム)</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="715"/>
       <source>End offset distance along the extrusion path (positive: extend, negative: trim)</source>
-      <translation type="unfinished">End offset distance along the extrusion path (positive: extend, negative: trim)</translation>
+      <translation>押し出しパスに沿った終了オフセット距離 (正: 延長、負: トリム)</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="726"/>
       <source>Automatically align the Base of the Structure perpendicular to the Tool axis</source>
-      <translation type="unfinished">Automatically align the Base of the Structure perpendicular to the Tool axis</translation>
+      <translation>構造物のベースをツール軸に対して垂直に自動的に位置合わせします</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="737"/>
       <source>X offset between the Base origin and the Tool axis (only used if BasePerpendicularToTool is True)</source>
-      <translation type="unfinished">X offset between the Base origin and the Tool axis (only used if BasePerpendicularToTool is True)</translation>
+      <translation>ベース原点とツール軸の間の X オフセット (BasePerpendicularToTool が True の場合にのみ使用されます)</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="748"/>
       <source>Y offset between the Base origin and the Tool axis (only used if BasePerpendicularToTool is True)</source>
-      <translation type="unfinished">Y offset between the Base origin and the Tool axis (only used if BasePerpendicularToTool is True)</translation>
+      <translation>ベース原点とツール軸の間の Y オフセット (BasePerpendicularToTool が True の場合にのみ使用されます)</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="759"/>
       <source>Mirror the Base along its Y axis (only used if BasePerpendicularToTool is True)</source>
-      <translation type="unfinished">Mirror the Base along its Y axis (only used if BasePerpendicularToTool is True)</translation>
+      <translation>Y 軸に沿って Base をミラーリングします (BasePerpendicularToTool が True の場合にのみ使用されます)</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="770"/>
       <source>Base rotation around the Tool axis (only used if BasePerpendicularToTool is True)</source>
-      <translation type="unfinished">Base rotation around the Tool axis (only used if BasePerpendicularToTool is True)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchStructure.py" line="780"/>
-      <location filename="../../ArchPanel.py" line="85"/>
-      <source>The length of this element, if not based on a profile</source>
-      <translation type="unfinished">The length of this element, if not based on a profile</translation>
-    </message>
-    <message>
-      <location filename="../../ArchStructure.py" line="790"/>
-      <location filename="../../ArchPanel.py" line="95"/>
-      <source>The width of this element, if not based on a profile</source>
-      <translation type="unfinished">The width of this element, if not based on a profile</translation>
+      <translation>ツール軸を中心としたベース回転 (BasePerpendicularToTool が True の場合のみ使用)</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="801"/>
       <source>The height or extrusion depth of this element.
 Keep 0 to automatically match the height of the enclosing Level or Building.</source>
-      <translation type="unfinished">The height or extrusion depth of this element.
-Keep 0 to automatically match the height of the enclosing Level or Building.</translation>
+      <translation>この要素の高さ、または押し出しの深さです。
+0にすると、この要素を含むレベルまたは建物の高さに自動で合わせます。</translation>
     </message>
     <message>
-      <location filename="../../ArchStructure.py" line="812"/>
+      <location filename="../../ArchPanel.py" line="85"/>
+      <location filename="../../ArchStructure.py" line="780"/>
+      <source>The length of this element, if not based on a profile</source>
+      <translation>プロファイルに基づいていない場合、この要素の長さ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchPanel.py" line="95"/>
+      <location filename="../../ArchStructure.py" line="790"/>
+      <source>The width of this element, if not based on a profile</source>
+      <translation>この要素の幅：プロファイルに基づいていない場合</translation>
+    </message>
+    <message>
       <location filename="../../ArchPanel.py" line="209"/>
+      <location filename="../../ArchStructure.py" line="812"/>
       <location filename="../../ArchWall.py" line="272"/>
       <source>The normal extrusion direction of this object (keep (0,0,0) for automatic normal)</source>
-      <translation type="unfinished">The normal extrusion direction of this object (keep (0,0,0) for automatic normal)</translation>
+      <translation>このオブジェクトの法線押し出し方向 (自動法線の場合は (0,0,0) を維持します)</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="820"/>
       <location filename="../../ArchPrecast.py" line="101"/>
       <source>The structural nodes of this element</source>
-      <translation type="unfinished">The structural nodes of this element</translation>
+      <translation>この要素の構造ノード</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="831"/>
       <source>A description of the standard profile this element is based upon</source>
-      <translation type="unfinished">A description of the standard profile this element is based upon</translation>
+      <translation>この要素が基づいている標準プロファイルの説明</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="841"/>
       <source>Offset distance between the centerline and the nodes line</source>
-      <translation type="unfinished">Offset distance between the centerline and the nodes line</translation>
+      <translation>中心線とノード線の間のオフセット距離</translation>
     </message>
     <message>
-      <location filename="../../ArchStructure.py" line="851"/>
       <location filename="../../ArchPanel.py" line="197"/>
+      <location filename="../../ArchStructure.py" line="851"/>
       <source>The facemaker type to use to build the profile of this object</source>
-      <translation type="unfinished">The facemaker type to use to build the profile of this object</translation>
+      <translation>このオブジェクトのプロファイルを構築するために使用するフェイスメーカーのタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="875"/>
       <location filename="../../ArchStructure.py" line="892"/>
       <source>Selected edges (or group of edges) of the base ArchSketch, to use in creating the shape of this BIM Structure (instead of using all the Base shape's edges by default).  Input are index numbers of edges or groups.</source>
-      <translation type="unfinished">Selected edges (or group of edges) of the base ArchSketch, to use in creating the shape of this BIM Structure (instead of using all the Base shape's edges by default).  Input are index numbers of edges or groups.</translation>
+      <translation>この BIM 構造の形状を作成する際に使用する、ベース ArchSketch の選択されたエッジ (またはエッジのグループ) (既定ですべてのベース形状のエッジを使用する代わりに)。  入力はエッジまたはグループのインデックス番号です。</translation>
     </message>
     <message>
-      <location filename="../../ArchStructure.py" line="904"/>
       <location filename="../../ArchStairs.py" line="547"/>
+      <location filename="../../ArchStructure.py" line="904"/>
       <source>Select User Defined PropertySet to use in creating variant shape, with same ArchSketch </source>
-      <translation type="unfinished">Select User Defined PropertySet to use in creating variant shape, with same ArchSketch </translation>
+      <translation>同じ ArchSketch でバリアント形状の作成に使用するユーザー定義 PropertySet を選択します </translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1438"/>
       <source>If the nodes are visible or not</source>
-      <translation type="unfinished">If the nodes are visible or not</translation>
+      <translation>ノードが表示されるかどうか</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1446"/>
       <source>The width of the nodes line</source>
-      <translation type="unfinished">The width of the nodes line</translation>
+      <translation>ノード線の幅</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1454"/>
       <source>The size of the node points</source>
-      <translation type="unfinished">The size of the node points</translation>
+      <translation>ノードポイントのサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1463"/>
@@ -7524,146 +7524,146 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchStructure.py" line="1472"/>
       <source>The type of structural node</source>
-      <translation type="unfinished">The type of structural node</translation>
+      <translation>構造ノードのタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1918"/>
       <source>Axes systems this structure is built on</source>
-      <translation type="unfinished">Axes systems this structure is built on</translation>
+      <translation>この構造が構築されている軸システム</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1928"/>
       <source>The element numbers to exclude when this structure is based on axes</source>
-      <translation type="unfinished">The element numbers to exclude when this structure is based on axes</translation>
+      <translation>この構造が軸に基づいている場合に除外する要素番号</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="1935"/>
       <source>If true the element are aligned with axes</source>
-      <translation type="unfinished">If true the element are aligned with axes</translation>
+      <translation>有効にすると、要素は軸に合わせて配置されます</translation>
     </message>
     <message>
       <location filename="../../ArchEquipment.py" line="115"/>
       <source>The model description of this equipment</source>
-      <translation type="unfinished">The model description of this equipment</translation>
+      <translation>この装置の型式説明</translation>
     </message>
     <message>
       <location filename="../../ArchEquipment.py" line="123"/>
       <source>The URL of the product page of this equipment</source>
-      <translation type="unfinished">The URL of the product page of this equipment</translation>
+      <translation>この機器の製品ページのURL</translation>
     </message>
     <message>
-      <location filename="../../ArchEquipment.py" line="131"/>
       <location filename="../../ArchMaterial.py" line="208"/>
+      <location filename="../../ArchEquipment.py" line="131"/>
       <source>A standard code (MasterFormat, OmniClass,…)</source>
-      <translation type="unfinished">A standard code (MasterFormat, OmniClass,…)</translation>
+      <translation>標準コード (MasterFormat、OmniClass など)</translation>
     </message>
     <message>
       <location filename="../../ArchEquipment.py" line="139"/>
       <source>Additional snap points for this equipment</source>
-      <translation type="unfinished">Additional snap points for this equipment</translation>
+      <translation>この機器の追加スナップポイント</translation>
     </message>
     <message>
       <location filename="../../ArchEquipment.py" line="149"/>
       <source>The electric power needed by this equipment in Watts</source>
-      <translation type="unfinished">The electric power needed by this equipment in Watts</translation>
+      <translation>この機器に必要な電力：ワット単位</translation>
     </message>
     <message>
       <location filename="../../ArchBuilding.py" line="308"/>
       <location filename="../../Arch.py" line="235"/>
       <location filename="../../Arch.py" line="317"/>
       <source>The type of this building</source>
-      <translation type="unfinished">The type of this building</translation>
+      <translation>この建物の種類</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="230"/>
       <location filename="../../ArchFloor.py" line="236"/>
+      <location filename="../../ArchBuildingPart.py" line="230"/>
       <source>The height of this object</source>
-      <translation type="unfinished">The height of this object</translation>
+      <translation>このオブジェクトの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="241"/>
       <source>If true, the height value propagates to contained objects if the height of those objects is set to 0</source>
-      <translation type="unfinished">If true, the height value propagates to contained objects if the height of those objects is set to 0</translation>
+      <translation>有効にすると、含まれるオブジェクトの高さが 0 に設定されている場合、その高さの値がそのオブジェクトに反映されます</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="250"/>
       <source>The level of the (0,0,0) point of this level</source>
-      <translation type="unfinished">The level of the (0,0,0) point of this level</translation>
+      <translation>このレベルの(0,0,0)点のレベル</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="258"/>
       <location filename="../../ArchFloor.py" line="244"/>
+      <location filename="../../ArchBuildingPart.py" line="258"/>
       <source>The computed floor area of this floor</source>
-      <translation type="unfinished">The computed floor area of this floor</translation>
+      <translation>このフロアの計算された床面積</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="250"/>
       <location filename="../../ArchBuildingPart.py" line="266"/>
+      <location filename="../../ArchComponent.py" line="250"/>
       <source>An optional description for this component</source>
-      <translation type="unfinished">An optional description for this component</translation>
+      <translation>このコンポーネントの説明：オプション</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="258"/>
       <location filename="../../ArchBuildingPart.py" line="274"/>
+      <location filename="../../ArchComponent.py" line="258"/>
       <source>An optional tag for this component</source>
-      <translation type="unfinished">An optional tag for this component</translation>
+      <translation>このコンポーネントのオプションのタグ</translation>
     </message>
     <message>
-      <location filename="../../ArchSectionPlane.py" line="1049"/>
       <location filename="../../ArchBuildingPart.py" line="282"/>
+      <location filename="../../ArchSectionPlane.py" line="1049"/>
       <source>The shape of this object</source>
-      <translation type="unfinished">The shape of this object</translation>
+      <translation>この物体の形は</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="293"/>
       <source>This property stores an OpenInventor representation for this object</source>
-      <translation type="unfinished">This property stores an OpenInventor representation for this object</translation>
+      <translation>このプロパティは、このオブジェクトの OpenInventor 表現を保存します</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="305"/>
       <source>If true, only solids will be collected by this object when referenced from other files</source>
-      <translation type="unfinished">If true, only solids will be collected by this object when referenced from other files</translation>
+      <translation>有効にすると、他のファイルから参照されたときにこのオブジェクトによってソリッドのみが収集されます</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="317"/>
       <source>A MaterialName:SolidIndexesList map that relates material names with solid indexes to be used when referencing this object from other files</source>
-      <translation type="unfinished">A MaterialName:SolidIndexesList map that relates material names with solid indexes to be used when referencing this object from other files</translation>
+      <translation>他のファイルからこのオブジェクトを参照するときに使用されるソリッド インデックスとマテリアル名を関連付ける、MaterialName:SolidIndexesList マップ</translation>
     </message>
     <message>
-      <location filename="../../ArchSectionPlane.py" line="1221"/>
       <location filename="../../ArchBuildingPart.py" line="548"/>
+      <location filename="../../ArchSectionPlane.py" line="1221"/>
       <source>The line width of this object</source>
-      <translation type="unfinished">The line width of this object</translation>
+      <translation>このオブジェクトの線幅</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="557"/>
       <source>An optional unit to express levels</source>
-      <translation type="unfinished">An optional unit to express levels</translation>
+      <translation>レベルを表現するためのオプションユニット</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="565"/>
       <source>A transformation to apply to the level mark</source>
-      <translation type="unfinished">A transformation to apply to the level mark</translation>
+      <translation>レベルマークに適用する変換</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="576"/>
       <source>If true, show the level</source>
-      <translation type="unfinished">If true, show the level</translation>
+      <translation>有効にすると、レベルを表示します</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="585"/>
       <source>If true, show the unit on the level tag</source>
-      <translation type="unfinished">If true, show the unit on the level tag</translation>
+      <translation>有効にすると、レベル タグにユニットを表示します</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="595"/>
       <source>If true, display offset will affect the origin mark too</source>
-      <translation type="unfinished">If true, display offset will affect the origin mark too</translation>
+      <translation>有効にすると、表示オフセットは原点マークにも影響します</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="603"/>
       <source>If true, the object's label is displayed</source>
-      <translation type="unfinished">If true, the object's label is displayed</translation>
+      <translation>有効にすると、オブジェクトのラベルが表示されます</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="612"/>
@@ -7678,42 +7678,42 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchBuildingPart.py" line="632"/>
       <source>The individual face colors</source>
-      <translation type="unfinished">The individual face colors</translation>
+      <translation>個々の顔の色</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="645"/>
       <source>If true, when activated, the working plane will automatically adapt to this level</source>
-      <translation type="unfinished">If true, when activated, the working plane will automatically adapt to this level</translation>
+      <translation>有効にすると、アクティブ化すると、作業平面が自動的にこのレベルに適応します</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="656"/>
       <source>If set to True, the working plane will be kept on Auto mode</source>
-      <translation type="unfinished">If set to True, the working plane will be kept on Auto mode</translation>
+      <translation>True に設定すると、作業平面は自動モードに維持されます</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="666"/>
       <source>Camera position data associated with this object</source>
-      <translation type="unfinished">Camera position data associated with this object</translation>
+      <translation>このオブジェクトに関連付けられたカメラ位置データ</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="678"/>
       <source>If set, the view stored in this object will be restored on double-click</source>
-      <translation type="unfinished">If set, the view stored in this object will be restored on double-click</translation>
+      <translation>設定すると、このオブジェクトに保存されているビューがダブルクリック時に復元されます</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="688"/>
       <source>If True, double-clicking this object in the tree activates it</source>
-      <translation type="unfinished">If True, double-clicking this object in the tree activates it</translation>
+      <translation>True の場合、ツリー内のこのオブジェクトをダブルクリックするとアクティブになります</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="702"/>
       <source>If this is enabled, the OpenInventor representation of this object will be saved in the FreeCAD file, allowing to reference it in other files in lightweight mode.</source>
-      <translation type="unfinished">If this is enabled, the OpenInventor representation of this object will be saved in the FreeCAD file, allowing to reference it in other files in lightweight mode.</translation>
+      <translation>これを有効にすると、このオブジェクトの OpenInventor 表現が FreeCAD ファイルに保存され、軽量モードで他のファイルで参照できるようになります。</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="713"/>
       <source>A slot to save the OpenInventor representation of this object, if enabled</source>
-      <translation type="unfinished">A slot to save the OpenInventor representation of this object, if enabled</translation>
+      <translation>このオブジェクトの OpenInventor 表現を保存するスロット：有効な場合</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="727"/>
@@ -7723,7 +7723,7 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchBuildingPart.py" line="735"/>
       <source>The line width of child objects</source>
-      <translation type="unfinished">The line width of child objects</translation>
+      <translation>子オブジェクトの線幅</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="744"/>
@@ -7733,47 +7733,47 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchBuildingPart.py" line="753"/>
       <source>The shape appearance of child objects</source>
-      <translation type="unfinished">The shape appearance of child objects</translation>
+      <translation>子オブジェクトの形状の外観</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="763"/>
       <source>The transparency of child objects</source>
-      <translation type="unfinished">The transparency of child objects</translation>
+      <translation>子オブジェクトの透明度</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="774"/>
       <source>Cut the view above this level</source>
-      <translation type="unfinished">Cut the view above this level</translation>
+      <translation>このレベルより上のビューをカットします</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="784"/>
       <source>The distance between the level plane and the cut line</source>
-      <translation type="unfinished">The distance between the level plane and the cut line</translation>
+      <translation>水平面とカットラインの間の距離</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="793"/>
       <source>Turn cutting on when activating this level</source>
-      <translation type="unfinished">Turn cutting on when activating this level</translation>
+      <translation>このレベルをアクティブにするときに切断をオンにします</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="806"/>
       <source>The capture box for newly created objects expressed as [XMin,YMin,ZMin,XMax,YMax,ZMax]</source>
-      <translation type="unfinished">The capture box for newly created objects expressed as [XMin,YMin,ZMin,XMax,YMax,ZMax]</translation>
+      <translation>[XMin,YMin,ZMin,XMax,YMax,ZMax] で表される、新しく作成されたオブジェクトのキャプチャ ボックス</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="814"/>
       <source>Turns auto group box on/off</source>
-      <translation type="unfinished">Turns auto group box on/off</translation>
+      <translation>自動グループボックスのオン/オフを切り替えます</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="822"/>
       <source>Automatically set size from contents</source>
-      <translation type="unfinished">Automatically set size from contents</translation>
+      <translation>内容からサイズを自動設定</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="830"/>
       <source>A margin to use when autosize is turned on</source>
-      <translation type="unfinished">A margin to use when autosize is turned on</translation>
+      <translation>自動サイズがオンになっているときに使用するマージン</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="166"/>
@@ -7788,7 +7788,7 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <location filename="../../ArchProfile.py" line="418"/>
       <location filename="../../ArchProfile.py" line="465"/>
       <source>Width of the beam</source>
-      <translation type="unfinished">Width of the beam</translation>
+      <translation>ビームの幅</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="197"/>
@@ -7798,204 +7798,204 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <location filename="../../ArchProfile.py" line="425"/>
       <location filename="../../ArchProfile.py" line="472"/>
       <source>Height of the beam</source>
-      <translation type="unfinished">Height of the beam</translation>
+      <translation>梁の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="204"/>
       <location filename="../../ArchProfile.py" line="479"/>
       <source>Thickness of the web</source>
-      <translation type="unfinished">Thickness of the web</translation>
+      <translation>ウェブの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="211"/>
       <location filename="../../ArchProfile.py" line="486"/>
       <source>Thickness of the flanges</source>
-      <translation type="unfinished">Thickness of the flanges</translation>
+      <translation>フランジの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="310"/>
       <source>Thickness of the sides</source>
-      <translation type="unfinished">Thickness of the sides</translation>
+      <translation>側面の厚み</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="372"/>
       <source>Thickness of the webs</source>
-      <translation type="unfinished">Thickness of the webs</translation>
+      <translation>ウェブの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="379"/>
       <source>Thickness of the flange</source>
-      <translation type="unfinished">Thickness of the flange</translation>
+      <translation>フランジの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="432"/>
       <source>Thickness of the legs</source>
-      <translation type="unfinished">Thickness of the legs</translation>
+      <translation>脚の太さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="525"/>
       <source>Overall size</source>
-      <translation type="unfinished">Overall size</translation>
+      <translation>全体のサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="546"/>
       <source>T-nut slot width</source>
-      <translation type="unfinished">T-nut slot width</translation>
+      <translation>Tナット溝幅</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="553"/>
       <source>T-nut slot depth</source>
-      <translation type="unfinished">T-nut slot depth</translation>
+      <translation>Tナット溝深さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="567"/>
       <source>Internal hole diameter</source>
-      <translation type="unfinished">Internal hole diameter</translation>
+      <translation>内径穴径</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="574"/>
       <source>Corner fillet radius</source>
-      <translation type="unfinished">Corner fillet radius</translation>
+      <translation>コーナーフィレット半径</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="532"/>
       <source>Slot size</source>
-      <translation type="unfinished">Slot size</translation>
+      <translation>スロットサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="159"/>
       <source>Outside diameter</source>
-      <translation type="unfinished">Outside diameter</translation>
+      <translation>外径</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="539"/>
       <source>Thickness of the wall</source>
-      <translation type="unfinished">Thickness of the wall</translation>
+      <translation>壁の厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchProfile.py" line="560"/>
       <source>Internal core size</source>
-      <translation type="unfinished">Internal core size</translation>
+      <translation>内部コアサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="557"/>
       <source>The base terrain of this site</source>
-      <translation type="unfinished">The base terrain of this site</translation>
+      <translation>このサイトの基礎地形</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="568"/>
       <source>The street and house number of this site, with postal box or apartment number if needed</source>
-      <translation type="unfinished">The street and house number of this site, with postal box or apartment number if needed</translation>
+      <translation>このサイトの番地と家の番号、必要に応じて郵便ポストまたはアパートの番号</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="576"/>
       <source>The postal or zip code of this site</source>
-      <translation type="unfinished">The postal or zip code of this site</translation>
+      <translation>このサイトの郵便番号</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="584"/>
       <source>The city of this site</source>
-      <translation type="unfinished">The city of this site</translation>
+      <translation>このサイトの都市</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="592"/>
       <source>The region, province or county of this site</source>
-      <translation type="unfinished">The region, province or county of this site</translation>
+      <translation>このサイトの地域、県、または郡</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="600"/>
       <source>The country of this site</source>
-      <translation type="unfinished">The country of this site</translation>
+      <translation>このサイトの国</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="608"/>
       <location filename="../../ArchSite.py" line="616"/>
       <source>The latitude of this site</source>
-      <translation type="unfinished">The latitude of this site</translation>
+      <translation>このサイトの緯度</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="627"/>
       <source>Angle between the true North and the North direction in this document</source>
-      <translation type="unfinished">Angle between the true North and the North direction in this document</translation>
+      <translation>真北と本書の北方向との間の角度</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="638"/>
       <source>The elevation of level 0 of this site</source>
-      <translation type="unfinished">The elevation of level 0 of this site</translation>
+      <translation>このサイトのレベル0の標高</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="648"/>
       <source>A URL that shows this site in a mapping website</source>
-      <translation type="unfinished">A URL that shows this site in a mapping website</translation>
+      <translation>地図サイト内でこのサイトを示すURL</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="656"/>
       <location filename="../../ArchComponent.py" line="232"/>
       <source>Other shapes that are appended to this object</source>
-      <translation type="unfinished">Other shapes that are appended to this object</translation>
+      <translation>このオブジェクトに追加される他のシェイプ</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="666"/>
       <location filename="../../ArchComponent.py" line="242"/>
       <source>Other shapes that are subtracted from this object</source>
-      <translation type="unfinished">Other shapes that are subtracted from this object</translation>
+      <translation>このオブジェクトから減算される他のシェイプ</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="676"/>
       <location filename="../../ArchComponent.py" line="337"/>
       <source>The area of the projection of this object onto the XY plane</source>
-      <translation type="unfinished">The area of the projection of this object onto the XY plane</translation>
+      <translation>このオブジェクトの XY 平面への投影面積</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="684"/>
       <source>The perimeter length of the projected area</source>
-      <translation type="unfinished">The perimeter length of the projected area</translation>
+      <translation>投影面積の周囲長</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="694"/>
       <source>The volume of earth to be added to this terrain</source>
-      <translation type="unfinished">The volume of earth to be added to this terrain</translation>
+      <translation>この地形に追加される土の量</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="704"/>
       <source>The volume of earth to be removed from this terrain</source>
-      <translation type="unfinished">The volume of earth to be removed from this terrain</translation>
+      <translation>この地形から除去する土の量</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="714"/>
       <source>An extrusion vector to use when performing boolean operations</source>
-      <translation type="unfinished">An extrusion vector to use when performing boolean operations</translation>
+      <translation>ブール演算を実行するときに使用する押し出しベクトル</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="723"/>
       <source>Remove splitters from the resulting shape</source>
-      <translation type="unfinished">Remove splitters from the resulting shape</translation>
+      <translation>結果のシェイプからスプリッターを削除します</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="734"/>
       <source>An optional offset between the model (0,0,0) origin and the point indicated by the geocoordinates</source>
-      <translation type="unfinished">An optional offset between the model (0,0,0) origin and the point indicated by the geocoordinates</translation>
+      <translation>モデルの原点 (0,0,0) と地理座標で示される点の間のオプションのオフセット</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="744"/>
       <location filename="../../ArchIFC.py" line="88"/>
+      <location filename="../../ArchSite.py" line="744"/>
       <source>The type of this object</source>
-      <translation type="unfinished">The type of this object</translation>
+      <translation>このオブジェクトのタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="754"/>
       <source>The time zone where this site is located</source>
-      <translation type="unfinished">The time zone where this site is located</translation>
+      <translation>このサイトが存在するタイムゾーン</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="765"/>
       <source>An optional EPW File for the location of this site. Refer to the Site documentation to know how to obtain one</source>
-      <translation type="unfinished">An optional EPW File for the location of this site. Refer to the Site documentation to know how to obtain one</translation>
+      <translation>このサイトの場所のオプションの EPW ファイル。入手方法については、サイトのドキュメントを参照してください</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="773"/>
       <source>The generated sun ray object</source>
-      <translation type="unfinished">The generated sun ray object</translation>
+      <translation>生成された太陽光線オブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1362"/>
@@ -8025,97 +8025,97 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchSite.py" line="1407"/>
       <source>When set to 'True North' the whole geometry will be rotated to match the true north of this site</source>
-      <translation type="unfinished">When set to 'True North' the whole geometry will be rotated to match the true north of this site</translation>
+      <translation>「真北」に設定すると、ジオメトリ全体がこのサイトの真北に一致するように回転されます</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1417"/>
       <source>Show compass or not</source>
-      <translation type="unfinished">Show compass or not</translation>
+      <translation>コンパスを表示するかどうか</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1427"/>
       <source>The rotation of the Compass relative to the Site</source>
-      <translation type="unfinished">The rotation of the Compass relative to the Site</translation>
+      <translation>サイトに対するコンパスの回転</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1437"/>
       <source>The position of the Compass relative to the Site placement</source>
-      <translation type="unfinished">The position of the Compass relative to the Site placement</translation>
+      <translation>サイトの配置に対するコンパスの位置</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1447"/>
       <source>Update the Declination value based on the compass rotation</source>
-      <translation type="unfinished">Update the Declination value based on the compass rotation</translation>
+      <translation>コンパスの回転に基づいて赤緯値を更新します</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1457"/>
       <source>Show the sun position for a specific date and time</source>
-      <translation type="unfinished">Show the sun position for a specific date and time</translation>
+      <translation>特定の日時の太陽の位置を表示する</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1467"/>
       <source>The month of the year to show the sun position</source>
-      <translation type="unfinished">The month of the year to show the sun position</translation>
+      <translation>太陽の位置を示す月</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1475"/>
       <source>The day of the month to show the sun position</source>
-      <translation type="unfinished">The day of the month to show the sun position</translation>
+      <translation>太陽の位置を示す日付</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1483"/>
       <source>The hour of the day to show the sun position</source>
-      <translation type="unfinished">The hour of the day to show the sun position</translation>
+      <translation>太陽の位置を示す時刻</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1493"/>
       <source>Show text labels for key hours on the sun path</source>
-      <translation type="unfinished">Show text labels for key hours on the sun path</translation>
+      <translation>太陽経路上の主要な時間帯のテキスト ラベルを表示します</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="2359"/>
       <source>The altitude of the sun above the horizon</source>
-      <translation type="unfinished">The altitude of the sun above the horizon</translation>
+      <translation>地平線上の太陽の高度</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="2369"/>
       <source>The compass direction of the sun (0° is North)</source>
-      <translation type="unfinished">The compass direction of the sun (0° is North)</translation>
+      <translation>太陽の方位磁針の方向（0°が北）</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="2377"/>
       <source>The date and time for this sun position</source>
-      <translation type="unfinished">The date and time for this sun position</translation>
+      <translation>この太陽の位置の日時</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="176"/>
       <source>The list of angles of the roof segments</source>
-      <translation type="unfinished">The list of angles of the roof segments</translation>
+      <translation>屋根セグメントの角度のリスト</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="187"/>
       <source>The list of horizontal length projections of the roof segments</source>
-      <translation type="unfinished">The list of horizontal length projections of the roof segments</translation>
+      <translation>屋根セグメントの水平方向の長さの投影のリスト</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="197"/>
       <source>The list of IDs of the relative profiles of the roof segments</source>
-      <translation type="unfinished">The list of IDs of the relative profiles of the roof segments</translation>
+      <translation>屋根セグメントの相対プロファイルの ID のリスト</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="205"/>
       <source>The list of thicknesses of the roof segments</source>
-      <translation type="unfinished">The list of thicknesses of the roof segments</translation>
+      <translation>屋根セグメントの厚さのリスト</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="213"/>
       <source>The list of overhangs of the roof segments</source>
-      <translation type="unfinished">The list of overhangs of the roof segments</translation>
+      <translation>屋根セグメントのオーバーハングのリスト</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="223"/>
       <source>The list of calculated heights of the roof segments</source>
-      <translation type="unfinished">The list of calculated heights of the roof segments</translation>
+      <translation>計算された屋根セグメントの高さのリスト</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="233"/>
@@ -8125,162 +8125,162 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchRoof.py" line="243"/>
       <source>The total length of the ridges and hips of the roof</source>
-      <translation type="unfinished">The total length of the ridges and hips of the roof</translation>
+      <translation>屋根の棟と腰の合計の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="252"/>
       <source>The total length of the borders of the roof</source>
-      <translation type="unfinished">The total length of the borders of the roof</translation>
+      <translation>屋根の境界線の全長</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="263"/>
       <source>Specifies if the direction of the roof should be flipped</source>
-      <translation type="unfinished">Specifies if the direction of the roof should be flipped</translation>
+      <translation>屋根の方向を反転するかどうかを指定します</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="274"/>
       <source>An optional object that defines a volume to be subtracted from walls. If field is set - it has a priority over auto-generated subvolume</source>
-      <translation type="unfinished">An optional object that defines a volume to be subtracted from walls. If field is set - it has a priority over auto-generated subvolume</translation>
+      <translation>壁から差し引かれる体積を定義するオプションのオブジェクト。フィールドが設定されている場合 - 自動生成されたサブボリュームよりも優先されます</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="77"/>
       <source>The base file this component is built upon</source>
-      <translation type="unfinished">The base file this component is built upon</translation>
+      <translation>このコンポーネントが構築されるベース ファイル</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="80"/>
       <source>The part to use from the base file</source>
-      <translation type="unfinished">The part to use from the base file</translation>
+      <translation>ベースファイルから使用する部分</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="86"/>
       <source>The way the referenced objects are included in the current document. 'Normal' includes the shape, 'Transient' discards the shape when the object is switched off (smaller filesize), 'Lightweight' does not import the shape but only the OpenInventor representation</source>
-      <translation type="unfinished">The way the referenced objects are included in the current document. 'Normal' includes the shape, 'Transient' discards the shape when the object is switched off (smaller filesize), 'Lightweight' does not import the shape but only the OpenInventor representation</translation>
+      <translation>参照されたオブジェクトが現在のドキュメントに含まれる方法。 「標準」にはシェイプが含まれます。「一時的」にはオブジェクトのスイッチがオフになったときにシェイプが破棄されます (ファイルサイズが小さくなります)。「ライトウェイト」にはシェイプはインポートされず、OpenInventor 表現のみがインポートされます</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="100"/>
       <source>Fuse objects of same material</source>
-      <translation type="unfinished">Fuse objects of same material</translation>
+      <translation>同じ材質のオブジェクトを融合する</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="606"/>
       <source>The latest time stamp of the linked file</source>
-      <translation type="unfinished">The latest time stamp of the linked file</translation>
+      <translation>リンクされたファイルの最新のタイムスタンプ</translation>
     </message>
     <message>
       <location filename="../../ArchReference.py" line="612"/>
       <source>If true, the colors from the linked file will be kept updated</source>
-      <translation type="unfinished">If true, the colors from the linked file will be kept updated</translation>
+      <translation>有効にすると、リンクされたファイルの色は常に更新されます</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="74"/>
       <source>The profile used to build this frame</source>
-      <translation type="unfinished">The profile used to build this frame</translation>
+      <translation>このフレームの構築に使用されるプロファイル</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="85"/>
       <source>Specifies if the profile must be aligned with the extrusion wires</source>
-      <translation type="unfinished">Specifies if the profile must be aligned with the extrusion wires</translation>
+      <translation>プロファイルを押し出しワイヤと位置合わせする必要があるかどうかを指定します</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="96"/>
       <source>An offset vector between the base sketch and the frame</source>
-      <translation type="unfinished">An offset vector between the base sketch and the frame</translation>
+      <translation>ベーススケッチとフレーム間のオフセットベクトル</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="104"/>
       <source>Crossing point of the path on the profile.</source>
-      <translation type="unfinished">Crossing point of the path on the profile.</translation>
+      <translation>プロファイル上のパスの交点。</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="115"/>
       <source>An optional additional placement to add to the profile before extruding it</source>
-      <translation type="unfinished">An optional additional placement to add to the profile before extruding it</translation>
+      <translation>プロファイルを押し出す前にプロファイルに追加するオプションの追加配置</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="125"/>
       <source>The rotation of the profile around its extrusion axis</source>
-      <translation type="unfinished">The rotation of the profile around its extrusion axis</translation>
+      <translation>押し出し軸を中心としたプロファイルの回転</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="133"/>
       <source>The type of edges to consider</source>
-      <translation type="unfinished">The type of edges to consider</translation>
+      <translation>考慮すべきエッジのタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchFrame.py" line="150"/>
       <source>If true, geometry is fused, otherwise a compound</source>
-      <translation type="unfinished">If true, geometry is fused, otherwise a compound</translation>
+      <translation>有効にすると、ジオメトリは融合され、それ以外の場合は複合されます</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="146"/>
       <source>The objects that host this window</source>
-      <translation type="unfinished">The objects that host this window</translation>
+      <translation>このウィンドウをホストするオブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="154"/>
       <source>The components of this window</source>
-      <translation type="unfinished">The components of this window</translation>
+      <translation>このウィンドウのコンポーネント</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="166"/>
       <source>The depth of the hole that this window makes in its host object. If 0, the value will be calculated automatically.</source>
-      <translation type="unfinished">The depth of the hole that this window makes in its host object. If 0, the value will be calculated automatically.</translation>
+      <translation>このウィンドウがホスト オブジェクトに開ける穴の深さ。 0 の場合、値は自動的に計算されます。</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="177"/>
       <source>An optional object that defines a volume to be subtracted from hosts of this window</source>
-      <translation type="unfinished">An optional object that defines a volume to be subtracted from hosts of this window</translation>
+      <translation>このウィンドウのホストから減算されるボリュームを定義するオプションのオブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="185"/>
       <source>The width of this window</source>
-      <translation type="unfinished">The width of this window</translation>
+      <translation>このウィンドウの幅</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="193"/>
       <source>The height of this window</source>
-      <translation type="unfinished">The height of this window</translation>
+      <translation>この窓の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="201"/>
       <source>The normal direction of this window</source>
-      <translation type="unfinished">The normal direction of this window</translation>
+      <translation>このウィンドウの法線方向</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="213"/>
       <source>When normal direction is in auto mode (0,0,0), use reversed normal direction of the Base Sketch, i.e. -z.</source>
-      <translation type="unfinished">When normal direction is in auto mode (0,0,0), use reversed normal direction of the Base Sketch, i.e. -z.</translation>
+      <translation>法線方向が自動モード (0,0,0) の場合は、ベース スケッチの法線方向を逆にして、つまり -z を使用します。</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="225"/>
       <source>The preset number this window is based on</source>
-      <translation type="unfinished">The preset number this window is based on</translation>
+      <translation>このウィンドウが基づいているプリセット番号</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="237"/>
       <source>The frame depth of this window. Measured from front face to back face horizontally (i.e. perpendicular to the window elevation plane).</source>
-      <translation type="unfinished">The frame depth of this window. Measured from front face to back face horizontally (i.e. perpendicular to the window elevation plane).</translation>
+      <translation>このウィンドウのフレームの深さ。前面から背面まで水平方向 (つまり、窓の立面に対して垂直) で測定されます。</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="245"/>
       <source>The offset size of this window</source>
-      <translation type="unfinished">The offset size of this window</translation>
+      <translation>このウィンドウのオフセット サイズ</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="253"/>
       <source>The area of this window</source>
-      <translation type="unfinished">The area of this window</translation>
+      <translation>この窓の面積</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="261"/>
       <source>The width of louvre elements</source>
-      <translation type="unfinished">The width of louvre elements</translation>
+      <translation>ルーバー要素の幅</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="269"/>
       <source>The space between louvre elements</source>
-      <translation type="unfinished">The space between louvre elements</translation>
+      <translation>ルーブルの要素間のスペース</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="279"/>
@@ -8290,350 +8290,350 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchWindow.py" line="290"/>
       <source>The number of the wire that defines the hole. If 0, the value will be calculated automatically</source>
-      <translation type="unfinished">The number of the wire that defines the hole. If 0, the value will be calculated automatically</translation>
+      <translation>穴を定義するワイヤの番号。 0の場合、値は自動的に計算されます</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="298"/>
       <source>Shows plan opening symbols if available</source>
-      <translation type="unfinished">Shows plan opening symbols if available</translation>
+      <translation>利用可能な場合は、計画開始シンボルを表示します</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="306"/>
       <source>Show elevation opening symbols if available</source>
-      <translation type="unfinished">Show elevation opening symbols if available</translation>
+      <translation>利用可能な場合は立面開口部記号を表示します</translation>
     </message>
     <message>
       <location filename="../../ArchWindow.py" line="1439"/>
       <source>The number of the wire that defines the hole. A value of 0 means automatic</source>
-      <translation type="unfinished">The number of the wire that defines the hole. A value of 0 means automatic</translation>
+      <translation>穴を定義するワイヤの番号。値 0 は自動を意味します</translation>
     </message>
     <message>
       <location filename="../../ArchAxisSystem.py" line="74"/>
       <source>The axes this system is made of</source>
-      <translation type="unfinished">The axes this system is made of</translation>
+      <translation>このシステムを構成する軸</translation>
     </message>
     <message>
       <location filename="../../ArchAxisSystem.py" line="82"/>
       <source>The placement of this axis system</source>
-      <translation type="unfinished">The placement of this axis system</translation>
+      <translation>この座標系の配置</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="79"/>
       <source>The angle of the truss</source>
-      <translation type="unfinished">The angle of the truss</translation>
+      <translation>トラスの角度</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="88"/>
       <source>The slant type of this truss</source>
-      <translation type="unfinished">The slant type of this truss</translation>
+      <translation>このトラスの傾斜タイプ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="97"/>
       <source>The normal direction of this truss</source>
-      <translation type="unfinished">The normal direction of this truss</translation>
+      <translation>このトラスの法線方向</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="106"/>
       <source>The height of the truss at the start position</source>
-      <translation type="unfinished">The height of the truss at the start position</translation>
+      <translation>開始位置でのトラスの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="115"/>
       <source>The height of the truss at the end position</source>
-      <translation type="unfinished">The height of the truss at the end position</translation>
+      <translation>終了位置でのトラスの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="124"/>
       <source>An optional start offset for the top strut</source>
-      <translation type="unfinished">An optional start offset for the top strut</translation>
+      <translation>上部ストラットのオプションの開始オフセット</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="132"/>
       <source>An optional end offset for the top strut</source>
-      <translation type="unfinished">An optional end offset for the top strut</translation>
+      <translation>トップストラットのオプションのエンドオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="142"/>
       <source>The height of the main top and bottom elements of the truss</source>
-      <translation type="unfinished">The height of the main top and bottom elements of the truss</translation>
+      <translation>トラスの上部と下部の主要な要素の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="153"/>
       <source>The width of the main top and bottom elements of the truss</source>
-      <translation type="unfinished">The width of the main top and bottom elements of the truss</translation>
+      <translation>トラスの上部と下部の主要な要素の幅</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="162"/>
       <source>The type of the middle element of the truss</source>
-      <translation type="unfinished">The type of the middle element of the truss</translation>
+      <translation>トラスの中間要素のタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="171"/>
       <source>The direction of the rods</source>
-      <translation type="unfinished">The direction of the rods</translation>
+      <translation>ロッドの方向</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="180"/>
       <source>The diameter or side of the rods</source>
-      <translation type="unfinished">The diameter or side of the rods</translation>
+      <translation>ロッドの直径または側面</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="189"/>
       <source>The number of rod sections</source>
-      <translation type="unfinished">The number of rod sections</translation>
+      <translation>ロッドセクションの数</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="198"/>
       <source>If the truss has a rod at its endpoint or not</source>
-      <translation type="unfinished">If the truss has a rod at its endpoint or not</translation>
+      <translation>トラスの終点にロッドがあるかどうか</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="206"/>
       <source>How to draw the rods</source>
-      <translation type="unfinished">How to draw the rods</translation>
+      <translation>ロッドの描き方</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="85"/>
       <source>The length of these stairs, if no baseline is defined</source>
-      <translation type="unfinished">The length of these stairs, if no baseline is defined</translation>
+      <translation>ベースラインが定義されていない場合の階段の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="93"/>
       <source>The width of these stairs</source>
-      <translation type="unfinished">The width of these stairs</translation>
+      <translation>この階段の幅は</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="101"/>
       <source>The total height of these stairs</source>
-      <translation type="unfinished">The total height of these stairs</translation>
+      <translation>この階段の合計の高さは</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="112"/>
       <source>The alignment of these stairs on their baseline, if applicable</source>
-      <translation type="unfinished">The alignment of these stairs on their baseline, if applicable</translation>
+      <translation>該当する場合、これらの階段のベースライン上の位置合わせ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="126"/>
       <source>The width of a Landing (Second edge and after - First edge follows Width property)</source>
-      <translation type="unfinished">The width of a Landing (Second edge and after - First edge follows Width property)</translation>
+      <translation>踊り場の幅（二番目以降のエッジに適用し、最初のエッジにはWidthプロパティを使用）</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="137"/>
       <source>The number of risers in these stairs</source>
-      <translation type="unfinished">The number of risers in these stairs</translation>
+      <translation>この階段の蹴込み板の数</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="145"/>
       <source>The depth of the treads of these stairs</source>
-      <translation type="unfinished">The depth of the treads of these stairs</translation>
+      <translation>この階段の踏み板の深さは</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="154"/>
       <source>The height of the risers of these stairs</source>
-      <translation type="unfinished">The height of the risers of these stairs</translation>
+      <translation>この階段の蹴上げの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="163"/>
       <source>The size of the nosing</source>
-      <translation type="unfinished">The size of the nosing</translation>
+      <translation>鼻のサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="171"/>
       <source>The thickness of the treads</source>
-      <translation type="unfinished">The thickness of the treads</translation>
+      <translation>トレッドの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="190"/>
       <source>The Blondel ratio indicates comfortable stairs and should be between 62 and 64cm or 24.5 and 25.5in</source>
-      <translation type="unfinished">The Blondel ratio indicates comfortable stairs and should be between 62 and 64cm or 24.5 and 25.5in</translation>
+      <translation>ブロンデル比は快適な階段を示しており、62 ～ 64 cm または 24.5 ～ 25.5 インチである必要があります</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="200"/>
       <source>The thickness of the risers</source>
-      <translation type="unfinished">The thickness of the risers</translation>
+      <translation>ライザーの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="209"/>
       <source>The depth of the landing of these stairs</source>
-      <translation type="unfinished">The depth of the landing of these stairs</translation>
+      <translation>この階段の踊り場の深さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="221"/>
       <source>The depth of the treads of these stairs - Enforced regardless of Length or edge's Length</source>
-      <translation type="unfinished">The depth of the treads of these stairs - Enforced regardless of Length or edge's Length</translation>
+      <translation>これらの階段の踏み板の深さ - 長さまたはエッジの長さに関係なく適用されます</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="232"/>
       <source>The height of the risers of these stairs - Enforced regardless of Height or edge's Height</source>
-      <translation type="unfinished">The height of the risers of these stairs - Enforced regardless of Height or edge's Height</translation>
+      <translation>これらの階段の蹴込みの高さ - 高さまたはエッジの高さに関係なく適用されます</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="241"/>
       <source>The direction of flight after landing</source>
-      <translation type="unfinished">The direction of flight after landing</translation>
+      <translation>着陸後の飛行方向</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="255"/>
       <source>Last Segment (Flight or Landing) of Arch Stairs connecting to This Segment</source>
-      <translation type="unfinished">Last Segment (Flight or Landing) of Arch Stairs connecting to This Segment</translation>
+      <translation>このセグメントに接続するアーチ階段の最後のセグメント (飛行または着陸)</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="265"/>
       <source>The 'absolute' top level of a flight of stairs leads to</source>
-      <translation type="unfinished">The 'absolute' top level of a flight of stairs leads to</translation>
+      <translation>階段の「絶対的な」最上レベルは、</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="274"/>
       <location filename="../../ArchStairs.py" line="283"/>
       <source>The 'left outline' of stairs</source>
-      <translation type="unfinished">The 'left outline' of stairs</translation>
+      <translation>階段の「左側の輪郭」</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="305"/>
       <source>Name of Railing object (left) created</source>
-      <translation type="unfinished">Name of Railing object (left) created</translation>
+      <translation>作成された手すりオブジェクト (左) の名前</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="313"/>
       <source>Name of Railing object (right) created</source>
-      <translation type="unfinished">Name of Railing object (right) created</translation>
+      <translation>作成された手すりオブジェクト (右) の名前</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="322"/>
       <source>The 'left outline' of all segments of stairs</source>
-      <translation type="unfinished">The 'left outline' of all segments of stairs</translation>
+      <translation>階段のすべてのセグメントの「左側の輪郭」</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="331"/>
       <source>The 'right outline' of all segments of stairs</source>
-      <translation type="unfinished">The 'right outline' of all segments of stairs</translation>
+      <translation>階段のすべてのセグメントの「正しい輪郭」</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="355"/>
       <source>Height of Railing on Left hand side from Stairs or Landing</source>
-      <translation type="unfinished">Height of Railing on Left hand side from Stairs or Landing</translation>
+      <translation>階段または踊り場から左側の手すりの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="365"/>
       <source>Height of Railing on Right hand side from Stairs or Landing</source>
-      <translation type="unfinished">Height of Railing on Right hand side from Stairs or Landing</translation>
+      <translation>階段または踊り場から右側の手すりの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="376"/>
       <source>Offset of Railing on Left hand side from stairs or landing Edge</source>
-      <translation type="unfinished">Offset of Railing on Left hand side from stairs or landing Edge</translation>
+      <translation>階段または踊り場の端から左側の手すりのオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="387"/>
       <source>Offset of Railing on Right hand side from stairs or landing Edge</source>
-      <translation type="unfinished">Offset of Railing on Right hand side from stairs or landing Edge</translation>
+      <translation>階段または踊り場の端から右側の手すりのオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="397"/>
       <source>The type of landings of these stairs</source>
-      <translation type="unfinished">The type of landings of these stairs</translation>
+      <translation>この階段の踊り場の種類</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="416"/>
       <source>The type of structure of these stairs</source>
-      <translation type="unfinished">The type of structure of these stairs</translation>
+      <translation>この階段の構造の種類</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="427"/>
       <source>The thickness of the massive structure or of the stringers</source>
-      <translation type="unfinished">The thickness of the massive structure or of the stringers</translation>
+      <translation>巨大な構造物または縦材の厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="435"/>
       <source>The width of the stringers</source>
-      <translation type="unfinished">The width of the stringers</translation>
+      <translation>ストリンガーの幅</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="454"/>
       <source>The offset between the border of the stairs and the structure</source>
-      <translation type="unfinished">The offset between the border of the stairs and the structure</translation>
+      <translation>階段の境界と構造の間のオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="466"/>
       <location filename="../../ArchStairs.py" line="1757"/>
       <source>The overlap of the stringers above the bottom of the treads</source>
-      <translation type="unfinished">The overlap of the stringers above the bottom of the treads</translation>
+      <translation>トレッドの底部上のストリンガーの重なり</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="474"/>
       <source>The thickness of the lower floor slab</source>
-      <translation type="unfinished">The thickness of the lower floor slab</translation>
+      <translation>下層床スラブの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="482"/>
       <source>The thickness of the upper floor slab</source>
-      <translation type="unfinished">The thickness of the upper floor slab</translation>
+      <translation>上層床スラブの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="493"/>
       <source>The type of connection between the lower floor slab and the start of the stairs</source>
-      <translation type="unfinished">The type of connection between the lower floor slab and the start of the stairs</translation>
+      <translation>下の階のスラブと階段の始点の間の接続のタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="509"/>
       <source>The type of connection between the end of the stairs and the upper floor slab</source>
-      <translation type="unfinished">The type of connection between the end of the stairs and the upper floor slab</translation>
+      <translation>階段の終端と上階のスラブとの間の接続の種類</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="523"/>
       <source>Use Base ArchSketch (if used) data (e.g. selected edge, widths, aligns) instead of Stairs' properties</source>
-      <translation type="unfinished">Use Base ArchSketch (if used) data (e.g. selected edge, widths, aligns) instead of Stairs' properties</translation>
+      <translation>階段のプロパティの代わりにベース ArchSketch (使用する場合) データ (選択したエッジ、幅、位置合わせなど) を使用します</translation>
     </message>
     <message>
       <location filename="../../ArchStairs.py" line="536"/>
       <source>Selected edges of the base Sketch/ArchSketch, to use in creating the shape (flight) of this Arch Stairs (instead of using all the Base ArchSketch's edges by default).  Input are index numbers of edges.  Disabled and ignored if Base object (ArchSketch) provides selected edges (as Flight Axis) information, with getStairsBaseShapeEdgesInfo() method.  [ENHANCEMENT by ArchSketch] GUI 'Edit Stairs' Tool is provided in external SketchArch Add-on to let users to (de)select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</source>
-      <translation type="unfinished">Selected edges of the base Sketch/ArchSketch, to use in creating the shape (flight) of this Arch Stairs (instead of using all the Base ArchSketch's edges by default).  Input are index numbers of edges.  Disabled and ignored if Base object (ArchSketch) provides selected edges (as Flight Axis) information, with getStairsBaseShapeEdgesInfo() method.  [ENHANCEMENT by ArchSketch] GUI 'Edit Stairs' Tool is provided in external SketchArch Add-on to let users to (de)select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</translation>
+      <translation>ベース スケッチ/アーチスケッチの選択したエッジ。このアーチ階段の形状 (フライト) の作成に使用します (既定ですべてのベース アーチスケッチのエッジを使用する代わりに)。  入力はエッジのインデックス番号です。  Base オブジェクト (ArchSketch) が getStairsBaseShapeEdgesInfo() メソッドを使用して、選択されたエッジ (飛行軸として) 情報を提供する場合は無効になり、無視されます。  [ArchSketch による機能強化] 外部の SketchArch アドオンで GUI の「階段の編集」ツールが提供され、ユーザーが対話的にエッジを選択 (解除) できるようになります。  ArchSketch が Base で使用されている (および SketchArch アドオンがインストールされている) 場合は、「Toponaming-Tolerant」。  警告: Sketch のみを使用する場合は、「Toponaming-Tolerant」ではありません。</translation>
     </message>
     <message>
       <location filename="../../ArchFence.py" line="70"/>
       <source>A single section of the fence</source>
-      <translation type="unfinished">A single section of the fence</translation>
+      <translation>フェンスの 一つのセクション</translation>
     </message>
     <message>
       <location filename="../../ArchFence.py" line="79"/>
       <source>A single fence post</source>
-      <translation type="unfinished">A single fence post</translation>
+      <translation>一本のフェンスの支柱</translation>
     </message>
     <message>
       <location filename="../../ArchFence.py" line="88"/>
       <source>The Path the fence should follow</source>
-      <translation type="unfinished">The Path the fence should follow</translation>
+      <translation>フェンスがたどるべきパス</translation>
     </message>
     <message>
       <location filename="../../ArchFence.py" line="97"/>
       <source>The number of sections the fence is built of</source>
-      <translation type="unfinished">The number of sections the fence is built of</translation>
+      <translation>フェンスが構築されるセクションの数</translation>
     </message>
     <message>
       <location filename="../../ArchFence.py" line="107"/>
       <source>The number of posts used to build the fence</source>
-      <translation type="unfinished">The number of posts used to build the fence</translation>
+      <translation>フェンスを構築するために使用される支柱の数</translation>
     </message>
     <message>
       <location filename="../../ArchFence.py" line="302"/>
       <source>When true, the fence will be colored like the original post and section.</source>
-      <translation type="unfinished">When true, the fence will be colored like the original post and section.</translation>
+      <translation>有効にすると、フェンスは元の柱とセクションと同じ色になります。</translation>
     </message>
     <message>
       <location filename="../../ArchMaterial.py" line="200"/>
       <location filename="../../ArchMaterial.py" line="730"/>
       <source>A description for this material</source>
-      <translation type="unfinished">A description for this material</translation>
+      <translation>この資料の説明</translation>
     </message>
     <message>
       <location filename="../../ArchMaterial.py" line="218"/>
       <source>A URL where to find information about this material</source>
-      <translation type="unfinished">A URL where to find information about this material</translation>
+      <translation>この資料に関する情報を見つけるための URL</translation>
     </message>
     <message>
       <location filename="../../ArchMaterial.py" line="226"/>
       <source>The transparency value of this material</source>
-      <translation type="unfinished">The transparency value of this material</translation>
+      <translation>このマテリアルの透明度の値</translation>
     </message>
     <message>
       <location filename="../../ArchMaterial.py" line="234"/>
@@ -8643,7 +8643,7 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchMaterial.py" line="242"/>
       <source>The color of this material when cut</source>
-      <translation type="unfinished">The color of this material when cut</translation>
+      <translation>この素材をカットしたときの色</translation>
     </message>
     <message>
       <location filename="../../ArchMaterial.py" line="737"/>
@@ -8653,395 +8653,395 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchMaterial.py" line="744"/>
       <source>The list of layer materials</source>
-      <translation type="unfinished">The list of layer materials</translation>
+      <translation>レイヤーマテリアルの一覧</translation>
     </message>
     <message>
       <location filename="../../ArchMaterial.py" line="751"/>
       <source>The list of layer thicknesses</source>
-      <translation type="unfinished">The list of layer thicknesses</translation>
+      <translation>層厚一覧</translation>
     </message>
     <message>
       <location filename="../../ArchIFC.py" line="78"/>
       <source>IFC data</source>
-      <translation type="unfinished">IFC data</translation>
+      <translation>IFCデータ</translation>
     </message>
     <message>
       <location filename="../../ArchIFC.py" line="98"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="409"/>
       <source>IFC properties of this object</source>
-      <translation type="unfinished">IFC properties of this object</translation>
+      <translation>このオブジェクトの IFC プロパティ</translation>
     </message>
     <message>
       <location filename="../../ArchIFC.py" line="324"/>
       <location filename="../../ArchIFC.py" line="335"/>
       <source>Description of IFC attributes are not yet implemented</source>
-      <translation type="unfinished">Description of IFC attributes are not yet implemented</translation>
+      <translation>IFC 属性の説明はまだ実装されていません</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="77"/>
       <source>The length of this element</source>
-      <translation type="unfinished">The length of this element</translation>
+      <translation>この要素の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="85"/>
       <source>The width of this element</source>
-      <translation type="unfinished">The width of this element</translation>
+      <translation>この要素の幅</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="93"/>
       <source>The height of this element</source>
-      <translation type="unfinished">The height of this element</translation>
+      <translation>この要素の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="137"/>
       <location filename="../../ArchPrecast.py" line="369"/>
       <location filename="../../ArchPrecast.py" line="559"/>
       <source>The size of the chamfer of this element</source>
-      <translation type="unfinished">The size of the chamfer of this element</translation>
+      <translation>この要素の面取りのサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="145"/>
       <source>The dent length of this element</source>
-      <translation type="unfinished">The dent length of this element</translation>
+      <translation>この要素の凹みの長さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="153"/>
       <location filename="../../ArchPrecast.py" line="575"/>
       <source>The dent height of this element</source>
-      <translation type="unfinished">The dent height of this element</translation>
+      <translation>この要素のへこみの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="161"/>
       <location filename="../../ArchPrecast.py" line="411"/>
       <source>The dents of this element</source>
-      <translation type="unfinished">The dents of this element</translation>
+      <translation>この要素の凹み</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="287"/>
       <source>The chamfer length of this element</source>
-      <translation type="unfinished">The chamfer length of this element</translation>
+      <translation>この要素の面取り長さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="295"/>
       <source>The base length of this element</source>
-      <translation type="unfinished">The base length of this element</translation>
+      <translation>この要素の基本長</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="377"/>
       <source>The groove depth of this element</source>
-      <translation type="unfinished">The groove depth of this element</translation>
+      <translation>この要素の溝の深さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="385"/>
       <source>The groove height of this element</source>
-      <translation type="unfinished">The groove height of this element</translation>
+      <translation>この要素の溝の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="395"/>
       <source>The spacing between the grooves of this element</source>
-      <translation type="unfinished">The spacing between the grooves of this element</translation>
+      <translation>この要素の溝間の間隔</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="403"/>
       <source>The number of grooves of this element</source>
-      <translation type="unfinished">The number of grooves of this element</translation>
+      <translation>このエレメントの溝の数</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="567"/>
       <source>The dent width of this element</source>
-      <translation type="unfinished">The dent width of this element</translation>
+      <translation>この要素の凹みの幅</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="692"/>
       <source>The type of this slab</source>
-      <translation type="unfinished">The type of this slab</translation>
+      <translation>このスラブの種類</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="701"/>
       <source>The size of the base of this element</source>
-      <translation type="unfinished">The size of the base of this element</translation>
+      <translation>この要素のベースのサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="709"/>
       <source>The number of holes in this element</source>
-      <translation type="unfinished">The number of holes in this element</translation>
+      <translation>この要素の穴の数</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="717"/>
       <source>The major radius of the holes of this element</source>
-      <translation type="unfinished">The major radius of the holes of this element</translation>
+      <translation>この要素の穴の主半径</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="725"/>
       <source>The minor radius of the holes of this element</source>
-      <translation type="unfinished">The minor radius of the holes of this element</translation>
+      <translation>この要素の穴の短半径</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="733"/>
       <source>The spacing between the holes of this element</source>
-      <translation type="unfinished">The spacing between the holes of this element</translation>
+      <translation>この要素の穴間の間隔</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="845"/>
       <source>The length of the down floor of this element</source>
-      <translation type="unfinished">The length of the down floor of this element</translation>
+      <translation>この要素の下の床の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="853"/>
       <source>The number of risers in this element</source>
-      <translation type="unfinished">The number of risers in this element</translation>
+      <translation>この要素のライザーの数</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="861"/>
       <source>The riser height of this element</source>
-      <translation type="unfinished">The riser height of this element</translation>
+      <translation>この要素のライザーの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="869"/>
       <source>The tread depth of this element</source>
-      <translation type="unfinished">The tread depth of this element</translation>
+      <translation>この要素のトレッドの深さ</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="105"/>
       <source>The thickness or extrusion depth of this element</source>
-      <translation type="unfinished">The thickness or extrusion depth of this element</translation>
+      <translation>この要素の厚さまたは押し出しの深さ</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="113"/>
       <source>The number of sheets to use</source>
-      <translation type="unfinished">The number of sheets to use</translation>
+      <translation>使用枚数</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="124"/>
       <source>The offset between this panel and its baseline</source>
-      <translation type="unfinished">The offset between this panel and its baseline</translation>
+      <translation>このパネルとそのベースラインの間のオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="132"/>
       <source>The length of waves for corrugated elements</source>
-      <translation type="unfinished">The length of waves for corrugated elements</translation>
+      <translation>波形要素の波の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="140"/>
       <source>The height of waves for corrugated elements</source>
-      <translation type="unfinished">The height of waves for corrugated elements</translation>
+      <translation>波形要素の波の高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="150"/>
       <source>The horizontal offset of waves for corrugated elements</source>
-      <translation type="unfinished">The horizontal offset of waves for corrugated elements</translation>
+      <translation>波形要素の波の水平方向のオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="160"/>
       <source>The direction of waves for corrugated elements</source>
-      <translation type="unfinished">The direction of waves for corrugated elements</translation>
+      <translation>波形要素の波の方向</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="168"/>
       <source>The type of waves for corrugated elements</source>
-      <translation type="unfinished">The type of waves for corrugated elements</translation>
+      <translation>波形要素の波形の種類</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="179"/>
       <source>If the wave also affects the bottom side or not</source>
-      <translation type="unfinished">If the wave also affects the bottom side or not</translation>
+      <translation>波がボトム側にも影響を与えるかどうか</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="187"/>
       <source>The area of this panel</source>
-      <translation type="unfinished">The area of this panel</translation>
+      <translation>このパネルの面積</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="671"/>
       <source>The linked object</source>
-      <translation type="unfinished">The linked object</translation>
+      <translation>リンクされたオブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="691"/>
       <location filename="../../ArchPanel.py" line="1049"/>
       <source>The size of the tag text</source>
-      <translation type="unfinished">The size of the tag text</translation>
+      <translation>タグテキストのサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="719"/>
       <location filename="../../ArchPanel.py" line="1077"/>
       <source>The font of the tag text</source>
-      <translation type="unfinished">The font of the tag text</translation>
+      <translation>タグテキストのフォント</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="682"/>
       <source>The text to display. Can be %tag%, %label% or %description% to display the panel tag or label</source>
-      <translation type="unfinished">The text to display. Can be %tag%, %label% or %description% to display the panel tag or label</translation>
+      <translation>表示するテキスト。パネルのタグまたはラベルを表示するには、%tag%、%label%、または%description% を使用できます</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="703"/>
       <location filename="../../ArchPanel.py" line="1061"/>
       <source>The position of the tag text. Keep (0,0,0) for center position</source>
-      <translation type="unfinished">The position of the tag text. Keep (0,0,0) for center position</translation>
+      <translation>タグテキストの位置。中心位置は (0,0,0) のままにしてください</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="711"/>
       <location filename="../../ArchPanel.py" line="1069"/>
       <source>The rotation of the tag text</source>
-      <translation type="unfinished">The rotation of the tag text</translation>
+      <translation>タグテキストの回転</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="730"/>
       <location filename="../../ArchPanel.py" line="1115"/>
       <source>If True, the object is rendered as a face, if possible.</source>
-      <translation type="unfinished">If True, the object is rendered as a face, if possible.</translation>
+      <translation>True の場合、可能であればオブジェクトは面としてレンダリングされます。</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="741"/>
       <source>The allowed angles this object can be rotated to when placed on sheets</source>
-      <translation type="unfinished">The allowed angles this object can be rotated to when placed on sheets</translation>
+      <translation>このオブジェクトをシート上に配置するときに回転できる許容角度</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="752"/>
       <source>An offset value to move the cut plane from the center point</source>
-      <translation type="unfinished">An offset value to move the cut plane from the center point</translation>
+      <translation>中心点から切断面を移動するオフセット値</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="932"/>
       <location filename="../../ArchPanel.py" line="1292"/>
       <source>A margin inside the boundary</source>
-      <translation type="unfinished">A margin inside the boundary</translation>
+      <translation>境界内のマージン</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="940"/>
       <location filename="../../ArchPanel.py" line="1300"/>
       <source>Turns the display of the margin on/off</source>
-      <translation type="unfinished">Turns the display of the margin on/off</translation>
+      <translation>余白の表示を切り替えます</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1033"/>
       <source>The linked Panel cuts</source>
-      <translation type="unfinished">The linked Panel cuts</translation>
+      <translation>リンクされたパネルカット</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1041"/>
       <source>The tag text to display</source>
-      <translation type="unfinished">The tag text to display</translation>
+      <translation>表示するタグテキスト</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1086"/>
       <source>The width of the sheet</source>
-      <translation type="unfinished">The width of the sheet</translation>
+      <translation>シートの幅</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1095"/>
       <source>The height of the sheet</source>
-      <translation type="unfinished">The height of the sheet</translation>
+      <translation>シートの高さ</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1104"/>
       <source>The fill ratio of this sheet</source>
-      <translation type="unfinished">The fill ratio of this sheet</translation>
+      <translation>このシートの充填率</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1125"/>
       <source>Specifies an angle for the wood grain (Clockwise, 0 is North)</source>
-      <translation type="unfinished">Specifies an angle for the wood grain (Clockwise, 0 is North)</translation>
+      <translation>木目の角度を指定します (時計回り、0 が北)</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1135"/>
       <source>Specifies the scale applied to each panel view.</source>
-      <translation type="unfinished">Specifies the scale applied to each panel view.</translation>
+      <translation>各パネル ビューに適用されるスケールを指定します。</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1144"/>
       <source>A list of possible rotations for the nester</source>
-      <translation type="unfinished">A list of possible rotations for the nester</translation>
+      <translation>ネスターの可能なローテーションのリスト</translation>
     </message>
     <message>
       <location filename="../../ArchPanel.py" line="1310"/>
       <source>Turns the display of the wood grain texture on/off</source>
-      <translation type="unfinished">Turns the display of the wood grain texture on/off</translation>
+      <translation>木目テクスチャの表示を切り替えます</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="105"/>
       <source>An optional host object for this curtain wall</source>
-      <translation type="unfinished">An optional host object for this curtain wall</translation>
+      <translation>このカーテン ウォールのオプションのホスト オブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="115"/>
       <source>The height of the curtain wall, if based on an edge</source>
-      <translation type="unfinished">The height of the curtain wall, if based on an edge</translation>
+      <translation>カーテン ウォールの高さ：エッジに基づく場合</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="124"/>
       <source>The number of vertical mullions</source>
-      <translation type="unfinished">The number of vertical mullions</translation>
+      <translation>垂直マリオンの数</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="136"/>
       <source>If the profile of the vertical mullions get aligned with the surface or not</source>
-      <translation type="unfinished">If the profile of the vertical mullions get aligned with the surface or not</translation>
+      <translation>垂直マリオンのプロファイルがサーフェスと一致しているかどうか</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="146"/>
       <source>The number of vertical sections of this curtain wall</source>
-      <translation type="unfinished">The number of vertical sections of this curtain wall</translation>
+      <translation>このカーテン ウォールの垂直セクションの数</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="162"/>
       <source>The height of the vertical mullions profile, if no profile is used</source>
-      <translation type="unfinished">The height of the vertical mullions profile, if no profile is used</translation>
+      <translation>垂直マリオン プロファイルの高さ：プロファイルが使用されていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="174"/>
       <source>The width of the vertical mullions profile, if no profile is used</source>
-      <translation type="unfinished">The width of the vertical mullions profile, if no profile is used</translation>
+      <translation>垂直マリオン プロファイルの幅：プロファイルが使用されていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="186"/>
       <source>A profile for vertical mullions (disables vertical mullion size)</source>
-      <translation type="unfinished">A profile for vertical mullions (disables vertical mullion size)</translation>
+      <translation>垂直マリオンのプロファイル(垂直マリオン サイズを無効にします)</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="194"/>
       <source>The number of horizontal mullions</source>
-      <translation type="unfinished">The number of horizontal mullions</translation>
+      <translation>水平マリオンの数</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="206"/>
       <source>If the profile of the horizontal mullions gets aligned with the surface or not</source>
-      <translation type="unfinished">If the profile of the horizontal mullions gets aligned with the surface or not</translation>
+      <translation>水平マリオンのプロファイルがサーフェスと一致しているかどうか</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="216"/>
       <source>The number of horizontal sections of this curtain wall</source>
-      <translation type="unfinished">The number of horizontal sections of this curtain wall</translation>
+      <translation>このカーテン ウォールの水平セクションの数</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="232"/>
       <source>The height of the horizontal mullions profile, if no profile is used</source>
-      <translation type="unfinished">The height of the horizontal mullions profile, if no profile is used</translation>
+      <translation>水平マリオン プロファイルの高さ：プロファイルが使用されていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="244"/>
       <source>The width of the horizontal mullions profile, if no profile is used</source>
-      <translation type="unfinished">The width of the horizontal mullions profile, if no profile is used</translation>
+      <translation>水平マリオン プロファイルの幅：プロファイルが使用されていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="256"/>
       <source>A profile for horizontal mullions (disables horizontal mullion size)</source>
-      <translation type="unfinished">A profile for horizontal mullions (disables horizontal mullion size)</translation>
+      <translation>水平マリオンのプロファイル(水平マリオン サイズを無効にします)</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="264"/>
       <source>The number of diagonal mullions</source>
-      <translation type="unfinished">The number of diagonal mullions</translation>
+      <translation>斜めマリオンの数</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="276"/>
       <source>The size of the diagonal mullions, if any, if no profile is used</source>
-      <translation type="unfinished">The size of the diagonal mullions, if any, if no profile is used</translation>
+      <translation>プロファイルが使用されていない場合の、斜めマリオンのサイズ：存在する場合</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="288"/>
       <source>A profile for diagonal mullions, if any (disables horizontal mullion size)</source>
-      <translation type="unfinished">A profile for diagonal mullions, if any (disables horizontal mullion size)</translation>
+      <translation>斜めマリオンを使用する場合のプロファイル（指定すると水平マリオンのサイズ設定は無効になります）</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="296"/>
@@ -9061,133 +9061,133 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchCurtainWall.py" line="324"/>
       <source>Perform subtractions between components so none overlap</source>
-      <translation type="unfinished">Perform subtractions between components so none overlap</translation>
+      <translation>コンポーネント間で減算を実行し、重複しないようにします</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="332"/>
       <source>Centers the profile over the edges or not</source>
-      <translation type="unfinished">Centers the profile over the edges or not</translation>
+      <translation>プロファイルをエッジの中央に配置するかどうか</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="344"/>
       <source>The vertical direction reference to be used by this object to deduce vertical/horizontal directions. Keep it close to the actual vertical direction of your curtain wall</source>
-      <translation type="unfinished">The vertical direction reference to be used by this object to deduce vertical/horizontal directions. Keep it close to the actual vertical direction of your curtain wall</translation>
+      <translation>このオブジェクトが垂直/水平方向を推定するために使用する垂直方向の参照。カーテンウォールの実際の垂直方向に近づけてください</translation>
     </message>
     <message>
       <location filename="../../ArchCurtainWall.py" line="356"/>
       <source>Input are index numbers of edges of Base ArchSketch/Sketch geometries (in Edit mode).  Selected edges are used to create the shape of this Arch Curtain Wall (instead of using all edges by default).  [ENHANCED by ArchSketch] GUI 'Edit Curtain Wall' Tool is provided in external Add-on ('SketchArch') to let users to select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used. Property is ignored if Base ArchSketch provided the selected edges.</source>
-      <translation type="unfinished">Input are index numbers of edges of Base ArchSketch/Sketch geometries (in Edit mode).  Selected edges are used to create the shape of this Arch Curtain Wall (instead of using all edges by default).  [ENHANCED by ArchSketch] GUI 'Edit Curtain Wall' Tool is provided in external Add-on ('SketchArch') to let users to select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used. Property is ignored if Base ArchSketch provided the selected edges.</translation>
+      <translation>入力は、ベース ArchSketch/スケッチ ジオメトリ (編集モード) のエッジのインデックス番号です。  このアーチ カーテン ウォールの形状を作成するために、選択したエッジが使用されます (既定ですべてのエッジを使用するのではなく)。  [ArchSketchによる強化] GUI「カーテンウォール編集」ツールが外部アドオン(「SketchArch」)で提供され、ユーザーが対話的にエッジを選択できるようになります。  ArchSketch が Base で使用されている (および SketchArch アドオンがインストールされている) 場合は、「Toponaming-Tolerant」。  警告: Sketch のみを使用する場合は、「Toponaming-Tolerant」ではありません。 Base ArchSketch が選択されたエッジを提供した場合、プロパティは無視されます。</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="105"/>
       <source>The diameter of this pipe, if not based on a profile</source>
-      <translation type="unfinished">The diameter of this pipe, if not based on a profile</translation>
+      <translation>このパイプの直径：プロファイルに基づいていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="115"/>
       <source>The width of this pipe, if not based on a profile</source>
-      <translation type="unfinished">The width of this pipe, if not based on a profile</translation>
+      <translation>このパイプの幅：プロファイルに基づいていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="126"/>
       <source>The height of this pipe, if not based on a profile</source>
-      <translation type="unfinished">The height of this pipe, if not based on a profile</translation>
+      <translation>このパイプの高さ：プロファイルに基づいていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="137"/>
       <source>The length of this pipe, if not based on an edge</source>
-      <translation type="unfinished">The length of this pipe, if not based on an edge</translation>
+      <translation>このパイプの長さ：エッジに基づいていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="147"/>
       <source>An optional closed profile to base this pipe on</source>
-      <translation type="unfinished">An optional closed profile to base this pipe on</translation>
+      <translation>このパイプのベースとなるオプションの閉じたプロファイル</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="155"/>
       <source>Offset from the start point</source>
-      <translation type="unfinished">Offset from the start point</translation>
+      <translation>始点からのオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="163"/>
       <source>Offset from the end point</source>
-      <translation type="unfinished">Offset from the end point</translation>
+      <translation>終点からのオフセット</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="173"/>
       <source>The wall thickness of this pipe, if not based on a profile</source>
-      <translation type="unfinished">The wall thickness of this pipe, if not based on a profile</translation>
+      <translation>このパイプの壁の厚さ：プロファイルに基づいていない場合</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="184"/>
       <source>If not based on a profile, this controls the profile of this pipe</source>
-      <translation type="unfinished">If not based on a profile, this controls the profile of this pipe</translation>
+      <translation>プロファイルに基づいていない場合は、このパイプのプロファイルを制御します</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="444"/>
       <source>The curvature radius of this connector</source>
-      <translation type="unfinished">The curvature radius of this connector</translation>
+      <translation>このコネクタの曲率半径</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="452"/>
       <source>The pipes linked by this connector</source>
-      <translation type="unfinished">The pipes linked by this connector</translation>
+      <translation>このコネクタで接続されているパイプ</translation>
     </message>
     <message>
       <location filename="../../ArchPipe.py" line="460"/>
       <source>The type of this connector</source>
-      <translation type="unfinished">The type of this connector</translation>
+      <translation>このコネクタのタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="132"/>
       <source>The operation column</source>
-      <translation type="unfinished">The operation column</translation>
+      <translation>操作欄</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="140"/>
       <source>The values column</source>
-      <translation type="unfinished">The values column</translation>
+      <translation>値の列</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="148"/>
       <source>The units column</source>
-      <translation type="unfinished">The units column</translation>
+      <translation>単位列</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="156"/>
       <source>The objects column</source>
-      <translation type="unfinished">The objects column</translation>
+      <translation>オブジェクト列</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="164"/>
       <source>The filter column</source>
-      <translation type="unfinished">The filter column</translation>
+      <translation>フィルター列</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="175"/>
       <source>If True, a spreadsheet containing the results is recreated when needed</source>
-      <translation type="unfinished">If True, a spreadsheet containing the results is recreated when needed</translation>
+      <translation>True の場合、必要に応じて結果を含むスプレッドシートが再作成されます</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="197"/>
       <source>If True, the schedule and the associated spreadsheet are updated whenever the document is recomputed</source>
-      <translation type="unfinished">If True, the schedule and the associated spreadsheet are updated whenever the document is recomputed</translation>
+      <translation>True の場合、ドキュメントが再計算されるたびに、スケジュールと関連するスプレッドシートが更新されます</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="211"/>
       <source>The BIM Schedule that uses this spreadsheet</source>
-      <translation type="unfinished">The BIM Schedule that uses this spreadsheet</translation>
+      <translation>このスプレッドシートを使用する BIM スケジュール</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="186"/>
       <source>If True, additional lines with each individual object are added to the results</source>
-      <translation type="unfinished">If True, additional lines with each individual object are added to the results</translation>
+      <translation>True の場合、個々のオブジェクトを含む追加の行が結果に追加されます</translation>
     </message>
     <message>
-      <location filename="../../ArchSectionPlane.py" line="1041"/>
       <location filename="../../ArchFloor.py" line="253"/>
+      <location filename="../../ArchSectionPlane.py" line="1041"/>
       <source>The placement of this object</source>
-      <translation type="unfinished">The placement of this object</translation>
+      <translation>このオブジェクトの配置</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="257"/>
@@ -9207,7 +9207,7 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchAxis.py" line="281"/>
       <source>An optional custom bubble number</source>
-      <translation type="unfinished">An optional custom bubble number</translation>
+      <translation>オプションのカスタムバブル番号</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="289"/>
@@ -9217,47 +9217,47 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchAxis.py" line="305"/>
       <source>If not zero, the axes are not represented as one full line but as two lines of the given length</source>
-      <translation type="unfinished">If not zero, the axes are not represented as one full line but as two lines of the given length</translation>
+      <translation>ゼロでない場合、軸は 一本の完全な線ではなく、指定された長さの 二本の線として表されます</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="401"/>
       <source>The size of the axis bubbles</source>
-      <translation type="unfinished">The size of the axis bubbles</translation>
+      <translation>軸の泡の大きさ</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="410"/>
       <source>The numbering style</source>
-      <translation type="unfinished">The numbering style</translation>
+      <translation>番号付けスタイル</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="428"/>
       <source>The type of line to draw this axis</source>
-      <translation type="unfinished">The type of line to draw this axis</translation>
+      <translation>この軸を描画する線の種類</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="440"/>
       <source>Where to add bubbles to this axis: Start, end, both or none</source>
-      <translation type="unfinished">Where to add bubbles to this axis: Start, end, both or none</translation>
+      <translation>この軸にバブルを追加する場所: 開始、終了、両方、またはなし</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="458"/>
       <source>The line width to draw this axis</source>
-      <translation type="unfinished">The line width to draw this axis</translation>
+      <translation>この軸を描画する線の幅</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="467"/>
       <source>The color of this axis</source>
-      <translation type="unfinished">The color of this axis</translation>
+      <translation>この軸の色</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="476"/>
       <source>The number of the first axis</source>
-      <translation type="unfinished">The number of the first axis</translation>
+      <translation>最初の軸の番号</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="485"/>
       <source>The font to use for texts</source>
-      <translation type="unfinished">The font to use for texts</translation>
+      <translation>テキストに使用するフォント</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="494"/>
@@ -9267,193 +9267,193 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchAxis.py" line="503"/>
       <source>If true, show the labels</source>
-      <translation type="unfinished">If true, show the labels</translation>
+      <translation>有効にすると、ラベルを表示します</translation>
     </message>
     <message>
       <location filename="../../ArchAxis.py" line="510"/>
       <source>A transformation to apply to each label</source>
-      <translation type="unfinished">A transformation to apply to each label</translation>
+      <translation>各ラベルに適用する変換</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="216"/>
       <source>The base object this component is built upon</source>
-      <translation type="unfinished">The base object this component is built upon</translation>
+      <translation>このコンポーネントが構築される基本オブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="224"/>
       <source>The object this component is cloning</source>
-      <translation type="unfinished">The object this component is cloning</translation>
+      <translation>このコンポーネントが複製するオブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="269"/>
       <source>An optional standard (OmniClass, etc.) code for this component</source>
-      <translation type="unfinished">An optional standard (OmniClass, etc.) code for this component</translation>
+      <translation>このコンポーネントのオプションの標準 (OmniClass など) コード</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="277"/>
       <location filename="../../ArchComponent.py" line="288"/>
       <source>A material for this object</source>
-      <translation type="unfinished">A material for this object</translation>
+      <translation>このオブジェクトのマテリアル</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="305"/>
       <source>Specifies if moving this object moves its base instead</source>
-      <translation type="unfinished">Specifies if moving this object moves its base instead</translation>
+      <translation>このオブジェクトを移動すると、代わりにそのベースが移動するかどうかを指定します</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="317"/>
       <source>Specifies if this object must move together when its host is moved</source>
-      <translation type="unfinished">Specifies if this object must move together when its host is moved</translation>
+      <translation>ホストが移動されるときにこのオブジェクトも一緒に移動する必要があるかどうかを指定します</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="326"/>
       <source>The area of all vertical faces of this object</source>
-      <translation type="unfinished">The area of all vertical faces of this object</translation>
+      <translation>このオブジェクトのすべての垂直面の面積</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="346"/>
       <source>The perimeter length of the horizontal area</source>
-      <translation type="unfinished">The perimeter length of the horizontal area</translation>
+      <translation>水平領域の周囲の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="357"/>
       <source>An optional higher-resolution mesh or shape for this object</source>
-      <translation type="unfinished">An optional higher-resolution mesh or shape for this object</translation>
+      <translation>このオブジェクトのオプションの高解像度メッシュまたはシェイプ</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="368"/>
       <source>An optional axis or axis system on which this object should be duplicated</source>
-      <translation type="unfinished">An optional axis or axis system on which this object should be duplicated</translation>
+      <translation>このオブジェクトを複製するオプションの軸または座標系</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1635"/>
       <source>Use the material color as this object's shape color, if available</source>
-      <translation type="unfinished">Use the material color as this object's shape color, if available</translation>
+      <translation>可能な場合は、マテリアル カラーをこのオブジェクトのシェイプ カラーとして使用します</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="92"/>
       <source>The diameter of the bar</source>
-      <translation type="unfinished">The diameter of the bar</translation>
+      <translation>バーの直径</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="103"/>
       <source>The distance between the border of the beam and the first bar (concrete cover).</source>
-      <translation type="unfinished">The distance between the border of the beam and the first bar (concrete cover).</translation>
+      <translation>梁の境界と最初のバー (コンクリートかぶり) の間の距離。</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="114"/>
       <source>The distance between the border of the beam and the last bar (concrete cover).</source>
-      <translation type="unfinished">The distance between the border of the beam and the last bar (concrete cover).</translation>
+      <translation>梁の境界と最後の鉄筋(コンクリートかぶり)の間の距離。</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="122"/>
       <source>The amount of bars</source>
-      <translation type="unfinished">The amount of bars</translation>
+      <translation>バーの量</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="130"/>
       <source>The spacing between the bars</source>
-      <translation type="unfinished">The spacing between the bars</translation>
+      <translation>バー間の間隔</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="142"/>
       <source>The total distance to span the rebars over. Keep 0 to automatically use the host shape size.</source>
-      <translation type="unfinished">The total distance to span the rebars over. Keep 0 to automatically use the host shape size.</translation>
+      <translation>鉄筋をまたぐ合計距離。ホスト シェイプ サイズを自動的に使用するには、0 を維持します。</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="153"/>
       <source>The direction to use to spread the bars. Keep (0,0,0) for automatic direction.</source>
-      <translation type="unfinished">The direction to use to spread the bars. Keep (0,0,0) for automatic direction.</translation>
+      <translation>バーを広げるために使用する方向。自動方向の場合は (0,0,0) を維持します。</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="164"/>
       <source>The fillet to apply to the angle of the base profile. This value is multiplied by the bar diameter.</source>
-      <translation type="unfinished">The fillet to apply to the angle of the base profile. This value is multiplied by the bar diameter.</translation>
+      <translation>ベース プロファイルの角度に適用するフィレット。この値にバーの直径を掛けます。</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="172"/>
       <source>List of placement of all the bars</source>
-      <translation type="unfinished">List of placement of all the bars</translation>
+      <translation>全バーの配置リスト</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="180"/>
       <source>The structure object that hosts this rebar</source>
-      <translation type="unfinished">The structure object that hosts this rebar</translation>
+      <translation>この鉄筋をホストする構造体オブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="188"/>
       <source>The custom spacing of rebar</source>
-      <translation type="unfinished">The custom spacing of rebar</translation>
+      <translation>鉄筋のカスタム間隔</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="196"/>
       <source>Length of a single rebar</source>
-      <translation type="unfinished">Length of a single rebar</translation>
+      <translation>単一鉄筋の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="205"/>
       <source>Total length of all rebars</source>
-      <translation type="unfinished">Total length of all rebars</translation>
+      <translation>すべての鉄筋の全長</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="214"/>
       <source>The rebar mark</source>
-      <translation type="unfinished">The rebar mark</translation>
+      <translation>鉄筋マーク</translation>
     </message>
     <message>
       <location filename="../../ArchRebar.py" line="569"/>
       <source>Shape of rebar</source>
-      <translation type="unfinished">Shape of rebar</translation>
+      <translation>鉄筋の形状</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1060"/>
       <source>The objects that must be considered by this section plane. Empty means the whole document.</source>
-      <translation type="unfinished">The objects that must be considered by this section plane. Empty means the whole document.</translation>
+      <translation>この断面で考慮する必要があるオブジェクト。空とは文書全体を意味します。</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1071"/>
       <source>If false, non-solids will be cut too, with possible wrong results.</source>
-      <translation type="unfinished">If false, non-solids will be cut too, with possible wrong results.</translation>
+      <translation>無効にすると、非ソリッドもカットされ、誤った結果が生じる可能性があります。</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1083"/>
       <source>If True, resulting views will be clipped to the section plane area.</source>
-      <translation type="unfinished">If True, resulting views will be clipped to the section plane area.</translation>
+      <translation>True の場合、結果のビューは断面平面領域にクリップされます。</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1094"/>
       <source>If true, the color of the objects material will be used to fill cut areas.</source>
-      <translation type="unfinished">If true, the color of the objects material will be used to fill cut areas.</translation>
+      <translation>有効にすると、オブジェクトのマテリアルの色がカット領域を埋めるために使用されます。</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1106"/>
       <source>Geometry further than this value will be cut off. Keep zero for unlimited.</source>
-      <translation type="unfinished">Geometry further than this value will be cut off. Keep zero for unlimited.</translation>
+      <translation>この値を超えるジオメトリは切り取られます。無制限にゼロを維持します。</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1179"/>
       <source>The display length of this section plane</source>
-      <translation type="unfinished">The display length of this section plane</translation>
+      <translation>この断面の表示長さ</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1191"/>
       <source>The display height of this section plane</source>
-      <translation type="unfinished">The display height of this section plane</translation>
+      <translation>この断面の表示高さ</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1203"/>
       <source>The size of the arrows of this section plane</source>
-      <translation type="unfinished">The size of the arrows of this section plane</translation>
+      <translation>この断面の矢印のサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1212"/>
       <source>The transparency of this object</source>
-      <translation type="unfinished">The transparency of this object</translation>
+      <translation>このオブジェクトの透明度</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1239"/>
       <source>Show the cut in the 3D view</source>
-      <translation type="unfinished">Show the cut in the 3D view</translation>
+      <translation>3D ビューでカットを表示する</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1230"/>
@@ -9463,12 +9463,12 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchSectionPlane.py" line="1250"/>
       <source>The distance between the cut plane and the actual view cut (keep this a very small value but not zero)</source>
-      <translation type="unfinished">The distance between the cut plane and the actual view cut (keep this a very small value but not zero)</translation>
+      <translation>切断面と実際のビューの切断面の間の距離 (ゼロではなく、非常に小さな値に保ちます)</translation>
     </message>
     <message>
       <location filename="../../ArchSectionPlane.py" line="1259"/>
       <source>Show the label in the 3D view</source>
-      <translation type="unfinished">Show the label in the 3D view</translation>
+      <translation>3D ビューでラベルを表示する</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="579"/>
@@ -9485,121 +9485,121 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchSpace.py" line="206"/>
       <source>The objects that make the boundaries of this space object</source>
-      <translation type="unfinished">The objects that make the boundaries of this space object</translation>
+      <translation>この空間オブジェクトの境界を形成するオブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="214"/>
       <source>Identical to Horizontal Area</source>
-      <translation type="unfinished">Identical to Horizontal Area</translation>
+      <translation>水平領域と同一</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="222"/>
       <source>The finishing of the floor of this space</source>
-      <translation type="unfinished">The finishing of the floor of this space</translation>
+      <translation>このスペースの床の仕上げ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="230"/>
       <source>The finishing of the walls of this space</source>
-      <translation type="unfinished">The finishing of the walls of this space</translation>
+      <translation>このスペースの壁の仕上げ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="238"/>
       <source>The finishing of the ceiling of this space</source>
-      <translation type="unfinished">The finishing of the ceiling of this space</translation>
+      <translation>このスペースの天井の仕上げ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="249"/>
       <source>Objects that are included inside this space, such as furniture</source>
-      <translation type="unfinished">Objects that are included inside this space, such as furniture</translation>
+      <translation>この空間内に含まれる家具などのオブジェクト</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="257"/>
       <source>The type of this space</source>
-      <translation type="unfinished">The type of this space</translation>
+      <translation>このスペースのタイプ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="266"/>
       <source>The thickness of the floor finish</source>
-      <translation type="unfinished">The thickness of the floor finish</translation>
+      <translation>床仕上げの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="276"/>
       <source>The number of people who typically occupy this space</source>
-      <translation type="unfinished">The number of people who typically occupy this space</translation>
+      <translation>通常このスペースを占有する人の数</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="286"/>
       <source>The electric power needed to light this space in Watts</source>
-      <translation type="unfinished">The electric power needed to light this space in Watts</translation>
+      <translation>この空間を照らすのに必要な電力：ワット単位</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="297"/>
       <source>The electric power needed by the equipment of this space in Watts</source>
-      <translation type="unfinished">The electric power needed by the equipment of this space in Watts</translation>
+      <translation>この空間の機器に必要な電力：ワット単位</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="308"/>
       <source>If True, Equipment Power will be automatically filled by the equipment included in this space</source>
-      <translation type="unfinished">If True, Equipment Power will be automatically filled by the equipment included in this space</translation>
+      <translation>True の場合、機器の電力はこのスペースに含まれる機器によって自動的に満たされます</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="316"/>
       <source>The type of air conditioning of this space</source>
-      <translation type="unfinished">The type of air conditioning of this space</translation>
+      <translation>このスペースの空調の種類</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="327"/>
       <source>Specifies if this space is internal or external</source>
-      <translation type="unfinished">Specifies if this space is internal or external</translation>
+      <translation>このスペースが内部か外部かを指定します</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="339"/>
       <source>Defines the calculation type for the horizontal area and its perimeter length</source>
-      <translation type="unfinished">Defines the calculation type for the horizontal area and its perimeter length</translation>
+      <translation>水平領域とその周囲の長さの計算タイプを定義します</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="570"/>
       <source>Template for the space's label text.
 Use $area, $label, $longname, $description or any other property name preceded with $ (case insensitive),
 or $floor, $walls, $ceiling for finishes, to insert the respective data.</source>
-      <translation type="unfinished">Template for the space's label text.
-Use $area, $label, $longname, $description or any other property name preceded with $ (case insensitive),
-or $floor, $walls, $ceiling for finishes, to insert the respective data.</translation>
+      <translation>スペースのラベルに使うテンプレートです。
+$area、$label、$longname、$description、または先頭に$を付けた任意のプロパティ名（大文字・小文字の区別なし）や、
+仕上げを表す$floor、$walls、$ceilingを使うと、対応する値を挿入できます。</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="588"/>
       <source>The color of the area text</source>
-      <translation type="unfinished">The color of the area text</translation>
+      <translation>エリアテキストの色</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="608"/>
       <source>The size of the first line of text</source>
-      <translation type="unfinished">The size of the first line of text</translation>
+      <translation>テキストの最初の行のサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="619"/>
       <source>The space between the lines of text</source>
-      <translation type="unfinished">The space between the lines of text</translation>
+      <translation>テキストの行間のスペース</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="631"/>
       <source>The position of the text. Leave (0,0,0) for automatic position</source>
-      <translation type="unfinished">The position of the text. Leave (0,0,0) for automatic position</translation>
+      <translation>テキストの位置。自動位置の場合は (0,0,0) のままにしておきます</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="639"/>
       <source>The justification of the text</source>
-      <translation type="unfinished">The justification of the text</translation>
+      <translation>テキストの位置揃え</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="651"/>
       <source>The number of decimals to use for calculated texts</source>
-      <translation type="unfinished">The number of decimals to use for calculated texts</translation>
+      <translation>計算テキストに使用する小数点以下の桁数</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="660"/>
       <source>Show the unit suffix</source>
-      <translation type="unfinished">Show the unit suffix</translation>
+      <translation>単位のサフィックスを表示する</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="248"/>
@@ -9614,55 +9614,55 @@ or $floor, $walls, $ceiling for finishes, to insert the respective data.</transl
     <message>
       <location filename="../../ArchWall.py" line="205"/>
       <source>This overrides Width attribute to set width of each segment of wall.  Disabled and ignored if Base object (ArchSketch) provides Widths information, with getWidths() method  (If a value is zero, the value of 'Width' will be followed).  [ENHANCEMENT by ArchSketch] GUI 'Edit Wall Segment Width' Tool is provided in external SketchArch Add-on to let users to set the values interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</source>
-      <translation type="unfinished">This overrides Width attribute to set width of each segment of wall.  Disabled and ignored if Base object (ArchSketch) provides Widths information, with getWidths() method  (If a value is zero, the value of 'Width' will be followed).  [ENHANCEMENT by ArchSketch] GUI 'Edit Wall Segment Width' Tool is provided in external SketchArch Add-on to let users to set the values interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</translation>
+      <translation>これは、幅属性をオーバーライドして、壁の各セグメントの幅を設定します。  Base オブジェクト (ArchSketch) が getWidths() メソッドを使用して幅情報を提供する場合は無効化され、無視されます (値がゼロの場合は、「Width」の値に従います)。  [ArchSketch による機能強化] GUI「壁セグメント幅の編集」ツールが外部 SketchArch アドオンで提供され、ユーザーが対話的に値を設定できるようになります。  ArchSketch が Base で使用されている (および SketchArch アドオンがインストールされている) 場合は、「Toponaming-Tolerant」。  警告: Sketch のみを使用する場合は、「Toponaming-Tolerant」ではありません。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="216"/>
       <source>This overrides Align attribute to set align of each segment of wall.  Disabled and ignored if Base object (ArchSketch) provides Aligns information, with getAligns() method  (If a value is not 'Left, Right, Center', the value of 'Align' will be followed).  [ENHANCEMENT by ArchSketch] GUI 'Edit Wall Segment Align' Tool is provided in external SketchArch Add-on to let users to set the values interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</source>
-      <translation type="unfinished">This overrides Align attribute to set align of each segment of wall.  Disabled and ignored if Base object (ArchSketch) provides Aligns information, with getAligns() method  (If a value is not 'Left, Right, Center', the value of 'Align' will be followed).  [ENHANCEMENT by ArchSketch] GUI 'Edit Wall Segment Align' Tool is provided in external SketchArch Add-on to let users to set the values interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</translation>
+      <translation>これは、Align 属性をオーバーライドして、壁の各セグメントの位置合わせを設定します。  Base オブジェクト (ArchSketch) が getAligns() メソッドを使用して位置合わせ情報を提供する場合は無効になり、無視されます (値が「Left、Right、Center」でない場合は、「Align」の値に従います)。  [ArchSketch による機能強化] 外部 SketchArch アドオンには GUI「壁セグメントの位置合わせ編集」ツールが提供されており、ユーザーは対話的に値を設定できます。  ArchSketch が Base で使用されている (および SketchArch アドオンがインストールされている) 場合は、「Toponaming-Tolerant」。  警告: Sketch のみを使用する場合は、「Toponaming-Tolerant」ではありません。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="227"/>
       <source>This overrides Offset attribute to set offset of each segment of wall.  Disabled and ignored if Base object (ArchSketch) provides Offsets information, with getOffsets() method  (If a value is zero, the value of 'Offset' will be followed).  [ENHANCED by ArchSketch] GUI 'Edit Wall Segment Offset' Tool is provided in external Add-on ('SketchArch') to let users to select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used. Property is ignored if Base ArchSketch provided the selected edges. </source>
-      <translation type="unfinished">This overrides Offset attribute to set offset of each segment of wall.  Disabled and ignored if Base object (ArchSketch) provides Offsets information, with getOffsets() method  (If a value is zero, the value of 'Offset' will be followed).  [ENHANCED by ArchSketch] GUI 'Edit Wall Segment Offset' Tool is provided in external Add-on ('SketchArch') to let users to select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used. Property is ignored if Base ArchSketch provided the selected edges. </translation>
+      <translation>これは、壁の各セグメントのオフセットを設定するために Offset 属性をオーバーライドします。  Base オブジェクト (ArchSketch) が getOffsets() メソッドを使用してオフセット情報を提供する場合は無効化され、無視されます (値がゼロの場合は、「Offset」の値に従います)。  [ArchSketch による強化] GUI '壁セグメント オフセットの編集' ツールが外部アドオン ('SketchArch') で提供され、ユーザーが対話的にエッジを選択できるようになります。  ArchSketch が Base で使用されている (および SketchArch アドオンがインストールされている) 場合は、「Toponaming-Tolerant」。  警告: Sketch のみを使用する場合は、「Toponaming-Tolerant」ではありません。 Base ArchSketch が選択されたエッジを提供した場合、プロパティは無視されます。 </translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="181"/>
       <source>The length of this wall.
 Editable only if this wall's baseline is a Draft line, an unconstrained sketch with a single line, or none.</source>
-      <translation type="unfinished">The length of this wall.
-Editable only if this wall's baseline is a Draft line, an unconstrained sketch with a single line, or none.</translation>
+      <translation>この壁の長さです。
+基準線がDraftの直線、拘束のない単一直線のスケッチ、または未設定の場合のみ編集できます。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="192"/>
       <source>The width of this wall.
 Ignored if this wall is based on a solid or a face.</source>
-      <translation type="unfinished">The width of this wall.
-Ignored if this wall is based on a solid or a face.</translation>
+      <translation>この壁の幅です。
+ソリッドまたは面を元にした壁では、この値は無視されます。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="238"/>
       <source>The height of this wall.
 Keep 0 to automatically match the height of the enclosing Level or Building.
 Ignored if this wall is based on a solid.</source>
-      <translation type="unfinished">The height of this wall.
-Keep 0 to automatically match the height of the enclosing Level or Building.
-Ignored if this wall is based on a solid.</translation>
+      <translation>この壁の高さです。
+0にすると、この壁を含むレベルまたは建物の高さに自動で合わせます。
+ソリッドを元にした壁では、この値は無視されます。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="260"/>
       <source>The alignment of this wall on its base object, if applicable.</source>
-      <translation type="unfinished">The alignment of this wall on its base object, if applicable.</translation>
+      <translation>基準オブジェクトがある場合、そのオブジェクトに対する壁の配置位置です。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="293"/>
       <source>The offset between this wall and its baseline (only for left and right alignments). Disabled and ignored if Base object (ArchSketch) provides the information.</source>
-      <translation type="unfinished">The offset between this wall and its baseline (only for left and right alignments). Disabled and ignored if Base object (ArchSketch) provides the information.</translation>
+      <translation>この壁とそのベースラインの間のオフセット(左右の位置合わせの場合のみ)。 Base オブジェクト (ArchSketch) が情報を提供する場合は無効化され、無視されます。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="308"/>
       <source>Enable this to make the wall generate blocks</source>
-      <translation type="unfinished">Enable this to make the wall generate blocks</translation>
+      <translation>これを有効にすると、壁にブロックが生成されます</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="316"/>
@@ -9677,17 +9677,17 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchWall.py" line="334"/>
       <source>The horizontal offset of the first line of blocks</source>
-      <translation type="unfinished">The horizontal offset of the first line of blocks</translation>
+      <translation>ブロックの最初の行の水平オフセット</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="344"/>
       <source>The horizontal offset of the second line of blocks</source>
-      <translation type="unfinished">The horizontal offset of the second line of blocks</translation>
+      <translation>ブロックの 二行目の水平オフセット</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="352"/>
       <source>The size of the joints between each block</source>
-      <translation type="unfinished">The size of the joints between each block</translation>
+      <translation>各ブロック間の接合部のサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="360"/>
@@ -9702,28 +9702,28 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchWall.py" line="393"/>
       <source>Selected edges (or group of edges) of the base Sketch/ArchSketch, to use in creating the shape of this Arch Wall (instead of using all the Base Sketch/ArchSketch's edges by default).  Input are index numbers of edges or groups.  Disabled and ignored if Base object (ArchSketch) provides selected edges (as Wall Axis) information, with getWallBaseShapeEdgesInfo() method.  [ENHANCEMENT by ArchSketch] GUI 'Edit Wall Segment' Tool is provided in external SketchArch Add-on to let users to (de)select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</source>
-      <translation type="unfinished">Selected edges (or group of edges) of the base Sketch/ArchSketch, to use in creating the shape of this Arch Wall (instead of using all the Base Sketch/ArchSketch's edges by default).  Input are index numbers of edges or groups.  Disabled and ignored if Base object (ArchSketch) provides selected edges (as Wall Axis) information, with getWallBaseShapeEdgesInfo() method.  [ENHANCEMENT by ArchSketch] GUI 'Edit Wall Segment' Tool is provided in external SketchArch Add-on to let users to (de)select the edges interactively.  'Toponaming-Tolerant' if ArchSketch is used in Base (and SketchArch Add-on is installed).  Warning : Not 'Toponaming-Tolerant' if just Sketch is used.</translation>
+      <translation>このアーチ壁の形状を作成する際に使用する、ベース スケッチ/アーチスケッチの選択したエッジ (またはエッジのグループ) (既定ですべてのベース スケッチ/アーチスケッチのエッジを使用する代わりに)。  入力はエッジまたはグループのインデックス番号です。  Base オブジェクト (ArchSketch) が getWallBaseShapeEdgesInfo() メソッドを使用して、選択されたエッジ (壁軸として) 情報を提供する場合は無効になり、無視されます。  [ArchSketch による機能強化] GUI '壁セグメントの編集' ツールが外部 SketchArch アドオンで提供され、ユーザーが対話的にエッジを選択 (解除) できるようになります。  ArchSketch が Base で使用されている (および SketchArch アドオンがインストールされている) 場合は、「Toponaming-Tolerant」。  警告: Sketch のみを使用する場合は、「Toponaming-Tolerant」ではありません。</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="404"/>
       <source>Select User Defined PropertySet to use in creating variant shape, layers of the Arch Wall with same ArchSketch </source>
-      <translation type="unfinished">Select User Defined PropertySet to use in creating variant shape, layers of the Arch Wall with same ArchSketch </translation>
+      <translation>同じ ArchSketch を使用してバリアント形状、アーチ壁のレイヤーを作成する際に使用するユーザー定義の PropertySet を選択します </translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="863"/>
       <location filename="../../ArchWall.py" line="381"/>
       <source>Use Base ArchSketch (if used) data (e.g. widths, aligns, offsets) instead of Wall's properties</source>
-      <translation type="unfinished">Use Base ArchSketch (if used) data (e.g. widths, aligns, offsets) instead of Wall's properties</translation>
+      <translation>壁のプロパティの代わりにベース ArchSketch (使用する場合) データ (幅、位置合わせ、オフセットなど) を使用します</translation>
     </message>
     <message>
       <location filename="../../ArchCoveringGui.py" line="62"/>
       <source>Rotation step (degrees) applied per R / Shift+R keypress during interactive grid placement.</source>
-      <translation type="unfinished">Rotation step (degrees) applied per R / Shift+R keypress during interactive grid placement.</translation>
+      <translation>インタラクティブなグリッド配置中に R / Shift+R キーを押すごとに適用される回転ステップ (度)。</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="104"/>
       <source>The object or face this covering is applied to</source>
-      <translation type="unfinished">The object or face this covering is applied to</translation>
+      <translation>このカバーが適用されるオブジェクトまたは面</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="129"/>
@@ -9732,161 +9732,161 @@ Ignored if this wall is based on a solid.</translation>
 - Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
 - Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
 - Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</source>
-      <translation type="unfinished">How the finish is created and displayed:
-- Solid Tiles: Physical 3D tiles with real gaps. Best for accurate detail and counting.
-- Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
-- Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
-- Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</translation>
+      <translation>仕上げがどのように作成され、表示されるか:
+- ソリッド タイル: 実際のギャップのある物理的な 3D タイル。正確な詳細とカウントに最適です。
+- パラメトリック パターン: 単一のスラブ上の線のグリッド。実際のタイルよりも高速に表示されます。
+- モノリシック: 単一の滑らかな表面。ペイント、漆喰、継ぎ目のない床材に最適です。
+- ハッチング パターン: 単一のスラブ上の技術製図記号 (ハッチング)。</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="136"/>
       <source>The alignment of the tile grid</source>
-      <translation type="unfinished">The alignment of the tile grid</translation>
+      <translation>タイルグリッドの配置</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="143"/>
       <source>Rotation of the finish</source>
-      <translation type="unfinished">Rotation of the finish</translation>
+      <translation>フィニッシュの回転</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="150"/>
       <source>The length of the tiles</source>
-      <translation type="unfinished">The length of the tiles</translation>
+      <translation>タイルの長さ</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="157"/>
       <source>The width of the tiles</source>
-      <translation type="unfinished">The width of the tiles</translation>
+      <translation>タイルの幅</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="164"/>
       <source>The thickness of the tiles</source>
-      <translation type="unfinished">The thickness of the tiles</translation>
+      <translation>タイルの厚さ</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="171"/>
       <source>The width of the joints</source>
-      <translation type="unfinished">The width of the joints</translation>
+      <translation>ジョイントの幅</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="178"/>
       <source>The running bond logic</source>
-      <translation type="unfinished">The running bond logic</translation>
+      <translation>実行中の債券ロジック</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="191"/>
       <source>Custom offset for running bond rows</source>
-      <translation type="unfinished">Custom offset for running bond rows</translation>
+      <translation>実行中の債券行のカスタム オフセット</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="201"/>
       <source>A manual offset to shift the grid origin (X=U, Y=V). The Z component is ignored</source>
-      <translation type="unfinished">A manual offset to shift the grid origin (X=U, Y=V). The Z component is ignored</translation>
+      <translation>グリッド原点を移動するための手動オフセット (X=U、Y=V)。 Z コンポーネントは無視されます</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="211"/>
       <source>Distance to offset the covering inwards from the base boundary</source>
-      <translation type="unfinished">Distance to offset the covering inwards from the base boundary</translation>
+      <translation>カバーをベース境界から内側にオフセットする距離</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="218"/>
       <source>The surface area of the base face</source>
-      <translation type="unfinished">The surface area of the base face</translation>
+      <translation>ベース面の表面積</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="228"/>
       <source>The area enclosed by the outer boundary of the base face, ignoring any holes</source>
-      <translation type="unfinished">The area enclosed by the outer boundary of the base face, ignoring any holes</translation>
+      <translation>穴を無視した、ベース面の外側の境界によって囲まれた領域</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="238"/>
       <source>The individual area of each hole in the base face, in mm², sorted by size (largest first)</source>
-      <translation type="unfinished">The individual area of each hole in the base face, in mm², sorted by size (largest first)</translation>
+      <translation>基準面の各穴の面積をmm²で表し、面積順に並べたもの（大きい順）</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="247"/>
       <source>Total area of material units consumed (Full + Partial)</source>
-      <translation type="unfinished">Total area of material units consumed (Full + Partial)</translation>
+      <translation>消費された材料ユニットの総面積 (完全 + 部分)</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="254"/>
       <source>The area of discarded material (Gross - Net)</source>
-      <translation type="unfinished">The area of discarded material (Gross - Net)</translation>
+      <translation>廃棄物面積（グロス－ネット）</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="261"/>
       <source>The total linear length of all joints</source>
-      <translation type="unfinished">The total linear length of all joints</translation>
+      <translation>すべてのジョイントの直線長の合計</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="268"/>
       <source>The length of the substrate outer perimeter</source>
-      <translation type="unfinished">The length of the substrate outer perimeter</translation>
+      <translation>基板外周の長さ</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="275"/>
       <source>The number of full tiles</source>
-      <translation type="unfinished">The number of full tiles</translation>
+      <translation>満杯のタイルの数</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="282"/>
       <source>The number of cut/partial tiles</source>
-      <translation type="unfinished">The number of cut/partial tiles</translation>
+      <translation>カット/部分タイルの数</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="292"/>
       <source>An image file to map onto each tile. The file is embedded in the document.</source>
-      <translation type="unfinished">An image file to map onto each tile. The file is embedded in the document.</translation>
+      <translation>各タイルにマッピングする画像ファイル。ファイルはドキュメントに埋め込まれます。</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="302"/>
       <source>Scaling of the texture on each tile (X=U, Y=V). The Z component is ignored.</source>
-      <translation type="unfinished">Scaling of the texture on each tile (X=U, Y=V). The Z component is ignored.</translation>
+      <translation>各タイルのテクスチャのスケーリング (X=U、Y=V)。 Z コンポーネントは無視されます。</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="312"/>
       <source>The PAT file to use for hatching. The file is embedded in the document.</source>
-      <translation type="unfinished">The PAT file to use for hatching. The file is embedded in the document.</translation>
+      <translation>ハッチングに使用する PAT ファイル。ファイルはドキュメントに埋め込まれます。</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="319"/>
       <source>The name of the pattern in the PAT file</source>
-      <translation type="unfinished">The name of the pattern in the PAT file</translation>
+      <translation>PAT ファイル内のパターンの名前</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="326"/>
       <source>The scale of the hatch pattern</source>
-      <translation type="unfinished">The scale of the hatch pattern</translation>
+      <translation>ハッチングパターンのスケール</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="336"/>
       <source>Stored U-axis direction that keeps the tiling basis stable across recomputes</source>
-      <translation type="unfinished">Stored U-axis direction that keeps the tiling basis stable across recomputes</translation>
+      <translation>再計算全体にわたってタイリングの基礎を安定に保つ、保存された U 軸方向</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="346"/>
       <source>The specific IFC subtype of this covering. Exported as IfcCovering.PredefinedType.</source>
-      <translation type="unfinished">The specific IFC subtype of this covering. Exported as IfcCovering.PredefinedType.</translation>
+      <translation>このカバーリングの特定の IFC サブタイプ。 IfcCovering.PredefineType としてエクスポートされます。</translation>
     </message>
     <message>
       <location filename="../../ArchReport.py" line="483"/>
       <source>The list of SQL statements to execute (managed by the Task Panel)</source>
-      <translation type="unfinished">The list of SQL statements to execute (managed by the Task Panel)</translation>
+      <translation>実行する SQL ステートメントのリスト (タスク パネルによって管理)</translation>
     </message>
     <message>
       <location filename="../../ArchReport.py" line="493"/>
       <source>The spreadsheet for the results</source>
-      <translation type="unfinished">The spreadsheet for the results</translation>
+      <translation>結果のスプレッドシート</translation>
     </message>
     <message>
       <location filename="../../ArchReport.py" line="502"/>
       <source>If True, update report when document recomputes</source>
-      <translation type="unfinished">If True, update report when document recomputes</translation>
+      <translation>True の場合、ドキュメントの再計算時にレポートを更新します</translation>
     </message>
     <message>
       <location filename="../../ArchReport.py" line="530"/>
       <source>The name of the BIM Report that uses this spreadsheet</source>
-      <translation type="unfinished">The name of the BIM Report that uses this spreadsheet</translation>
+      <translation>このスプレッドシートを使用する BIM レポートの名前</translation>
     </message>
   </context>
   <context>
@@ -9894,12 +9894,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchStructure.py" line="2056"/>
       <source>Structure Tools</source>
-      <translation type="unfinished">Structure Tools</translation>
+      <translation>構造ツール</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="2057"/>
       <source>Structure tools</source>
-      <translation type="unfinished">Structure tools</translation>
+      <translation>構造ツール</translation>
     </message>
   </context>
   <context>
@@ -9912,7 +9912,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimEquipment.py" line="44"/>
       <source>Creates an equipment from a selected object (Part or Mesh)</source>
-      <translation type="unfinished">Creates an equipment from a selected object (Part or Mesh)</translation>
+      <translation>選択したオブジェクト(パーツまたはメッシュ)から機器を作成します</translation>
     </message>
   </context>
   <context>
@@ -9920,7 +9920,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchBuildingPart.py" line="1234"/>
       <source>Writing camera position</source>
-      <translation type="unfinished">Writing camera position</translation>
+      <translation>カメラ位置の書き込み</translation>
     </message>
   </context>
   <context>
@@ -9933,72 +9933,72 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../InitGui.py" line="549"/>
       <source>&amp;3D/BIM</source>
-      <translation type="unfinished">&amp;3D/BIM</translation>
+      <translation>&amp;3D/BIM</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="527"/>
       <source>Drafting Tools</source>
-      <translation type="unfinished">Drafting Tools</translation>
+      <translation>製図ツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="528"/>
       <source>Draft Snap</source>
-      <translation type="unfinished">Draft Snap</translation>
+      <translation>ドラフトスナップ</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="529"/>
       <source>3D/BIM Tools</source>
-      <translation type="unfinished">3D/BIM Tools</translation>
+      <translation>3D/BIMツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="530"/>
       <source>Annotation Tools</source>
-      <translation type="unfinished">Annotation Tools</translation>
+      <translation>注釈ツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="531"/>
       <source>2D Tools</source>
-      <translation type="unfinished">2D Tools</translation>
+      <translation>2D ツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="532"/>
       <source>Manage Tools</source>
-      <translation type="unfinished">Manage Tools</translation>
+      <translation>ツールの管理</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="533"/>
       <source>General Tools</source>
-      <translation type="unfinished">General Tools</translation>
+      <translation>一般的なツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="534"/>
       <source>Object Tools</source>
-      <translation type="unfinished">Object Tools</translation>
+      <translation>オブジェクトツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="535"/>
       <source>3D Tools</source>
-      <translation type="unfinished">3D Tools</translation>
+      <translation>3Dツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="550"/>
       <source>&amp;Reinforcement Tools</source>
-      <translation type="unfinished">&amp;Reinforcement Tools</translation>
+      <translation>補強ツール &amp;R</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="553"/>
       <source>M&amp;odify</source>
-      <translation type="unfinished">M&amp;odify</translation>
+      <translation>変更 &amp;O</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="555"/>
       <source>Ma&amp;nage</source>
-      <translation type="unfinished">Ma&amp;nage</translation>
+      <translation>管理 &amp;N</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="557"/>
       <source>Fas&amp;teners</source>
-      <translation type="unfinished">Fas&amp;teners</translation>
+      <translation>ファスナー &amp;T</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="551"/>
@@ -10008,17 +10008,17 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../InitGui.py" line="552"/>
       <source>&amp;Snapping</source>
-      <translation type="unfinished">&amp;Snapping</translation>
+      <translation>スナップ &amp;S</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="556"/>
       <source>&amp;Flamingo</source>
-      <translation type="unfinished">&amp;Flamingo</translation>
+      <translation>&amp;フラミンゴ</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="558"/>
       <source>&amp;Utils</source>
-      <translation type="unfinished">&amp;Utils</translation>
+      <translation>ユーティリティ &amp;U</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="563"/>
@@ -10049,7 +10049,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimSite.py" line="45"/>
       <source>Creates a site including selected objects</source>
-      <translation type="unfinished">Creates a site including selected objects</translation>
+      <translation>選択したオブジェクトを含むサイトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10057,12 +10057,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimRoof.py" line="39"/>
       <source>Roof</source>
-      <translation type="unfinished">Roof</translation>
+      <translation>屋根</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimRoof.py" line="43"/>
       <source>Creates a roof object from the selected wire.</source>
-      <translation type="unfinished">Creates a roof object from the selected wire.</translation>
+      <translation>選択したワイヤから屋根オブジェクトを作成します。</translation>
     </message>
   </context>
   <context>
@@ -10070,12 +10070,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="41"/>
       <source>Cut With Plane</source>
-      <translation type="unfinished">Cut With Plane</translation>
+      <translation>平面でカット</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCutPlane.py" line="42"/>
       <source>Cuts an object with a plane</source>
-      <translation type="unfinished">Cuts an object with a plane</translation>
+      <translation>オブジェクトを平面で切断します</translation>
     </message>
   </context>
   <context>
@@ -10083,12 +10083,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimReference.py" line="40"/>
       <source>External Reference</source>
-      <translation type="unfinished">External Reference</translation>
+      <translation>外部リファレンス</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimReference.py" line="42"/>
       <source>Creates an external reference object</source>
-      <translation type="unfinished">Creates an external reference object</translation>
+      <translation>外部参照オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10096,12 +10096,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimFrame.py" line="40"/>
       <source>Frame</source>
-      <translation type="unfinished">Frame</translation>
+      <translation>フレーム</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimFrame.py" line="45"/>
       <source>Creates a frame object from a planar 2D object (the extrusion path(s)) and a profile. Make sure objects are selected in that order.</source>
-      <translation type="unfinished">Creates a frame object from a planar 2D object (the extrusion path(s)) and a profile. Make sure objects are selected in that order.</translation>
+      <translation>平面上の2Dオブジェクト（押し出し経路（一つまたは複数））とプロファイルからフレームオブジェクトを作成します。この順に選択してください。</translation>
     </message>
   </context>
   <context>
@@ -10114,7 +10114,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimWindow.py" line="52"/>
       <source>Creates a window object from a selected object (wire, rectangle or sketch)</source>
-      <translation type="unfinished">Creates a window object from a selected object (wire, rectangle or sketch)</translation>
+      <translation>選択したオブジェクト(ワイヤ、長方形、またはスケッチ)から窓オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10127,7 +10127,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="70"/>
       <source>Creates an axis system from a set of axes</source>
-      <translation type="unfinished">Creates an axis system from a set of axes</translation>
+      <translation>一連の軸から座標系を作成します</translation>
     </message>
   </context>
   <context>
@@ -10135,12 +10135,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimTruss.py" line="40"/>
       <source>Truss</source>
-      <translation type="unfinished">Truss</translation>
+      <translation>トラス</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTruss.py" line="44"/>
       <source>Creates a truss object from the selected line or from scratch</source>
-      <translation type="unfinished">Creates a truss object from the selected line or from scratch</translation>
+      <translation>選択したラインから、または最初からトラス オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10153,7 +10153,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimStairs.py" line="42"/>
       <source>Creates a flight of stairs</source>
-      <translation type="unfinished">Creates a flight of stairs</translation>
+      <translation>階段を作成します</translation>
     </message>
   </context>
   <context>
@@ -10166,7 +10166,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimSpace.py" line="44"/>
       <source>Creates a space object from selected boundary objects</source>
-      <translation type="unfinished">Creates a space object from selected boundary objects</translation>
+      <translation>選択した境界オブジェクトからスペース オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10179,7 +10179,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimFence.py" line="42"/>
       <source>Creates a fence object from a selected section, post and path</source>
-      <translation type="unfinished">Creates a fence object from a selected section, post and path</translation>
+      <translation>選択したセクション、柱、パスからフェンス オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10192,7 +10192,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="534"/>
       <source>Creates or edits the material definition of a selected object.</source>
-      <translation type="unfinished">Creates or edits the material definition of a selected object.</translation>
+      <translation>選択したオブジェクトのマテリアル定義を作成または編集します。</translation>
     </message>
   </context>
   <context>
@@ -10213,12 +10213,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="597"/>
       <source>Material Tools</source>
-      <translation type="unfinished">Material Tools</translation>
+      <translation>マテリアルツール</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="598"/>
       <source>Material tools</source>
-      <translation type="unfinished">Material tools</translation>
+      <translation>素材ツール</translation>
     </message>
   </context>
   <context>
@@ -10246,7 +10246,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchGrid.py" line="89"/>
       <source>The sizes of rows</source>
-      <translation type="unfinished">The sizes of rows</translation>
+      <translation>行のサイズ</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="97"/>
@@ -10256,7 +10256,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchGrid.py" line="105"/>
       <source>The span ranges of cells that are merged together</source>
-      <translation type="unfinished">The span ranges of cells that are merged together</translation>
+      <translation>結合されるセルの範囲</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="115"/>
@@ -10276,12 +10276,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchGrid.py" line="142"/>
       <source>Creates automatic column divisions (set to 0 to disable)</source>
-      <translation type="unfinished">Creates automatic column divisions (set to 0 to disable)</translation>
+      <translation>自動列分割を作成します (無効にするには 0 に設定します)</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="152"/>
       <source>Creates automatic row divisions (set to 0 to disable)</source>
-      <translation type="unfinished">Creates automatic row divisions (set to 0 to disable)</translation>
+      <translation>自動行分割を作成します (無効にするには 0 に設定します)</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="163"/>
@@ -10291,7 +10291,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchGrid.py" line="171"/>
       <source>The indices of faces to hide</source>
-      <translation type="unfinished">The indices of faces to hide</translation>
+      <translation>非表示にする顔のインデックス</translation>
     </message>
   </context>
   <context>
@@ -10299,12 +10299,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="52"/>
       <source>Panel</source>
-      <translation type="unfinished">Panel</translation>
+      <translation>パネル</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="57"/>
       <source>Creates a panel object from scratch or from a selected object (sketch, wire, face or solid)</source>
-      <translation type="unfinished">Creates a panel object from scratch or from a selected object (sketch, wire, face or solid)</translation>
+      <translation>パネル オブジェクトを最初から作成するか、選択したオブジェクト(スケッチ、ワイヤ、面、ソリッド)から作成します</translation>
     </message>
   </context>
   <context>
@@ -10330,7 +10330,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="341"/>
       <source>Creates a 2D sheet which can contain panel cuts</source>
-      <translation type="unfinished">Creates a 2D sheet which can contain panel cuts</translation>
+      <translation>パネルカットを含めることができる 2D シートを作成します</translation>
     </message>
   </context>
   <context>
@@ -10338,12 +10338,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="376"/>
       <source>Nest</source>
-      <translation type="unfinished">Nest</translation>
+      <translation>巣</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="380"/>
       <source>Nests a series of selected shapes in a container</source>
-      <translation type="unfinished">Nests a series of selected shapes in a container</translation>
+      <translation>選択した一連のシェイプをコンテナ内にネストします</translation>
     </message>
   </context>
   <context>
@@ -10351,12 +10351,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="552"/>
       <source>Panel Tools</source>
-      <translation type="unfinished">Panel Tools</translation>
+      <translation>パネルツール</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="553"/>
       <source>Panel tools</source>
-      <translation type="unfinished">Panel tools</translation>
+      <translation>パネルツール</translation>
     </message>
   </context>
   <context>
@@ -10382,7 +10382,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="44"/>
       <source>Creates a pipe object from a given wire or line</source>
-      <translation type="unfinished">Creates a pipe object from a given wire or line</translation>
+      <translation>指定されたワイヤまたはラインからパイプ オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10390,12 +10390,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="84"/>
       <source>Connector</source>
-      <translation type="unfinished">Connector</translation>
+      <translation>コネクタ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="88"/>
       <source>Creates a connector between 2 or 3 selected pipes</source>
-      <translation type="unfinished">Creates a connector between 2 or 3 selected pipes</translation>
+      <translation>選択した 2 つまたは 3 つのパイプ間にコネクタを作成します</translation>
     </message>
   </context>
   <context>
@@ -10403,12 +10403,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="129"/>
       <source>Pipe Tools</source>
-      <translation type="unfinished">Pipe Tools</translation>
+      <translation>パイプツール</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPipe.py" line="130"/>
       <source>Pipe tools</source>
-      <translation type="unfinished">Pipe tools</translation>
+      <translation>パイプツール</translation>
     </message>
   </context>
   <context>
@@ -10416,12 +10416,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimSchedule.py" line="39"/>
       <source>Schedule</source>
-      <translation type="unfinished">Schedule</translation>
+      <translation>スケジュール</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSchedule.py" line="42"/>
       <source>Creates a schedule to collect data from the model</source>
-      <translation type="unfinished">Creates a schedule to collect data from the model</translation>
+      <translation>モデルからデータを収集するスケジュールを作成します</translation>
     </message>
   </context>
   <context>
@@ -10429,12 +10429,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchFloor.py" line="123"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>レベル</translation>
     </message>
     <message>
       <location filename="../../ArchFloor.py" line="128"/>
       <source>Creates a Building Part object that represents a level, including selected objects</source>
-      <translation type="unfinished">Creates a Building Part object that represents a level, including selected objects</translation>
+      <translation>選択したオブジェクトを含む、レベルを表す Building Part オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10447,7 +10447,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="42"/>
       <source>Creates a set of axes</source>
-      <translation type="unfinished">Creates a set of axes</translation>
+      <translation>一連の軸を作成します</translation>
     </message>
   </context>
   <context>
@@ -10455,12 +10455,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="134"/>
       <source>Axis Tools</source>
-      <translation type="unfinished">Axis Tools</translation>
+      <translation>軸ツール</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimAxis.py" line="135"/>
       <source>Axis tools</source>
-      <translation type="unfinished">Axis tools</translation>
+      <translation>軸ツール</translation>
     </message>
   </context>
   <context>
@@ -10468,12 +10468,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimRebar.py" line="40"/>
       <source>Custom Rebar</source>
-      <translation type="unfinished">Custom Rebar</translation>
+      <translation>カスタム鉄筋</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimRebar.py" line="45"/>
       <source>Creates a reinforcement bar from the selected face of solid object and/or a sketch</source>
-      <translation type="unfinished">Creates a reinforcement bar from the selected face of solid object and/or a sketch</translation>
+      <translation>ソリッド オブジェクトやスケッチの選択した面から鉄筋を作成します</translation>
     </message>
   </context>
   <context>
@@ -10486,7 +10486,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimSectionPlane.py" line="45"/>
       <source>Creates a section plane object, including the selected objects</source>
-      <translation type="unfinished">Creates a section plane object, including the selected objects</translation>
+      <translation>選択したオブジェクトを含む断面オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10500,12 +10500,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchBuilding.py" line="233"/>
       <source>Creates a building object including selected objects.</source>
-      <translation type="unfinished">Creates a building object including selected objects.</translation>
+      <translation>選択したオブジェクトを含む建物オブジェクトを作成します。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="77"/>
       <source>Creates a building object</source>
-      <translation type="unfinished">Creates a building object</translation>
+      <translation>建物オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -10539,12 +10539,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="39"/>
       <source>Add Component</source>
-      <translation type="unfinished">Add Component</translation>
+      <translation>コンポーネントの追加</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="42"/>
       <source>Adds the selected components to the active object</source>
-      <translation type="unfinished">Adds the selected components to the active object</translation>
+      <translation>選択したコンポーネントをアクティブなオブジェクトに追加します</translation>
     </message>
   </context>
   <context>
@@ -10552,12 +10552,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="158"/>
       <source>Split Mesh</source>
-      <translation type="unfinished">Split Mesh</translation>
+      <translation>メッシュの分割</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="161"/>
       <source>Splits selected meshes into independent components</source>
-      <translation type="unfinished">Splits selected meshes into independent components</translation>
+      <translation>選択したメッシュを独立したコンポーネントに分割します</translation>
     </message>
   </context>
   <context>
@@ -10565,12 +10565,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="191"/>
       <source>Mesh to Shape</source>
-      <translation type="unfinished">Mesh to Shape</translation>
+      <translation>メッシュからシェイプへ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="194"/>
       <source>Turns selected meshes into Part shape objects</source>
-      <translation type="unfinished">Turns selected meshes into Part shape objects</translation>
+      <translation>選択したメッシュをパーツ シェイプ オブジェクトに変換します</translation>
     </message>
   </context>
   <context>
@@ -10578,12 +10578,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="237"/>
       <source>Select Non-Manifold Meshes</source>
-      <translation type="unfinished">Select Non-Manifold Meshes</translation>
+      <translation>非多様体メッシュの選択</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="241"/>
       <source>Selects all non-manifold meshes from the document or from the selected groups</source>
-      <translation type="unfinished">Selects all non-manifold meshes from the document or from the selected groups</translation>
+      <translation>ドキュメントまたは選択したグループからすべての非多様体メッシュを選択します</translation>
     </message>
   </context>
   <context>
@@ -10591,12 +10591,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="302"/>
       <source>Close Holes</source>
-      <translation type="unfinished">Close Holes</translation>
+      <translation>穴を閉じる</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="305"/>
       <source>Closes holes in open shapes, turning them into solids</source>
-      <translation type="unfinished">Closes holes in open shapes, turning them into solids</translation>
+      <translation>開いた形状の穴を閉じてソリッドに変換します</translation>
     </message>
   </context>
   <context>
@@ -10604,12 +10604,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="327"/>
       <source>Check</source>
-      <translation type="unfinished">Check</translation>
+      <translation>チェックする</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="328"/>
       <source>Checks the selected objects for problems</source>
-      <translation type="unfinished">Checks the selected objects for problems</translation>
+      <translation>選択したオブジェクトに問題がないかチェックします</translation>
     </message>
   </context>
   <context>
@@ -10622,7 +10622,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="357"/>
       <source>Starts survey</source>
-      <translation type="unfinished">Starts survey</translation>
+      <translation>調査を開始します</translation>
     </message>
   </context>
   <context>
@@ -10630,12 +10630,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="398"/>
       <source>Component</source>
-      <translation type="unfinished">Component</translation>
+      <translation>コンポーネント</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="402"/>
       <source>Creates an undefined architectural component</source>
-      <translation type="unfinished">Creates an undefined architectural component</translation>
+      <translation>未定義のアーキテクチャコンポーネントを作成します</translation>
     </message>
   </context>
   <context>
@@ -10643,12 +10643,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="431"/>
       <source>Clone Component</source>
-      <translation type="unfinished">Clone Component</translation>
+      <translation>コンポーネントのクローンを作成する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="435"/>
       <source>Clones an object as an undefined architectural component</source>
-      <translation type="unfinished">Clones an object as an undefined architectural component</translation>
+      <translation>オブジェクトを未定義のアーキテクチャコンポーネントとして複製します</translation>
     </message>
   </context>
   <context>
@@ -10656,12 +10656,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="500"/>
       <source>Toggle Subcomponents</source>
-      <translation type="unfinished">Toggle Subcomponents</translation>
+      <translation>サブコンポーネントの切り替え</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="503"/>
       <source>Shows or hides the subcomponents of this object</source>
-      <translation type="unfinished">Shows or hides the subcomponents of this object</translation>
+      <translation>このオブジェクトのサブコンポーネントを表示または非表示にします</translation>
     </message>
   </context>
   <context>
@@ -10688,7 +10688,7 @@ Ignored if this wall is based on a solid.</translation>
       <location filename="../../BimStatus.py" line="46"/>
       <location filename="../../BimStatus.py" line="56"/>
       <source>Custom…</source>
-      <translation type="unfinished">Custom…</translation>
+      <translation>カスタム…</translation>
     </message>
     <message>
       <location filename="../../BimStatus.py" line="53"/>
@@ -10701,26 +10701,26 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../BimStatus.py" line="123"/>
       <source>Toggles the BIM Views Manager on/off</source>
-      <translation type="unfinished">Toggles the BIM Views Manager on/off</translation>
+      <translation>BIM ビュー マネージャーのオン/オフを切り替えます</translation>
     </message>
     <message>
       <location filename="../../BimStatus.py" line="139"/>
       <source>Toggles the 3D View background between simple and gradient</source>
-      <translation type="unfinished">Toggles the 3D View background between simple and gradient</translation>
+      <translation>3D ビューの背景をシンプルとグラデーションの間で切り替えます</translation>
     </message>
     <message>
       <location filename="../../BimStatus.py" line="165"/>
       <source>The value of the nudge movement (rotation is always 45°).Alt+arrows to move
 Alt+, to rotate leftAlt+. to rotate right
 Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch between auto and manual mode</source>
-      <translation type="unfinished">The value of the nudge movement (rotation is always 45°).Alt+arrows to move
-Alt+, to rotate leftAlt+. to rotate right
-Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch between auto and manual mode</translation>
+      <translation>ナッジ移動の値 (回転は常に 45°)。移動するには Alt+矢印
+Alt+、左回転するにはAlt+。右に回転する
+Alt+PgUp で押し出しを延長 Alt+PgDown で押し出しを縮小 Alt+/ で自動モードと手動モードを切り替える</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="43"/>
       <source>The BIM workbench is used to model buildings</source>
-      <translation type="unfinished">The BIM workbench is used to model buildings</translation>
+      <translation>BIM ワークベンチは建物のモデル化に使用されます</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="44"/>
@@ -10730,12 +10730,12 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../InitGui.py" line="697"/>
       <source>2D Drafting</source>
-      <translation type="unfinished">2D Drafting</translation>
+      <translation>2D作図</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="698"/>
       <source>3D/BIM Geometry</source>
-      <translation type="unfinished">3D/BIM Geometry</translation>
+      <translation>3D/BIMジオメトリ</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="699"/>
@@ -10745,106 +10745,116 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../InitGui.py" line="802"/>
       <source>Snapping</source>
-      <translation type="unfinished">Snapping</translation>
+      <translation>スナップ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcQuantities.py" line="45"/>
+      <location filename="../../bimcommands/BimBox.py" line="79"/>
+      <source>%1 pick next point</source>
+      <translation>%1 次の点を選択</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimBox.py" line="167"/>
+      <source>Box Dimensions</source>
+      <translation>ボックスの寸法</translation>
+    </message>
+    <message>
       <location filename="../../bimcommands/BimBox.py" line="170"/>
+      <location filename="../../bimcommands/BimIfcQuantities.py" line="45"/>
       <source>Length</source>
       <translation>長さ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcQuantities.py" line="46"/>
       <location filename="../../bimcommands/BimBox.py" line="179"/>
+      <location filename="../../bimcommands/BimIfcQuantities.py" line="46"/>
       <source>Width</source>
       <translation>幅</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcQuantities.py" line="47"/>
       <location filename="../../bimcommands/BimBox.py" line="188"/>
+      <location filename="../../bimcommands/BimIfcQuantities.py" line="47"/>
       <source>Height</source>
       <translation>高さ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimClassification.py" line="87"/>
       <source>Search…</source>
-      <translation type="unfinished">Search…</translation>
+      <translation>検索…</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimClassification.py" line="88"/>
       <source>Searches classes</source>
-      <translation type="unfinished">Searches classes</translation>
+      <translation>クラスを検索します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimClassification.py" line="107"/>
       <source>Editing</source>
-      <translation type="unfinished">Editing</translation>
+      <translation>編集</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="66"/>
       <source>The current document must be the main one. The other contains newer objects to merge into it. Ensure that only the objects intended for comparison are visible in both documents. Proceed?</source>
-      <translation type="unfinished">The current document must be the main one. The other contains newer objects to merge into it. Ensure that only the objects intended for comparison are visible in both documents. Proceed?</translation>
+      <translation>現在のドキュメントがメインのドキュメントである必要があります。もう一方には、マージする新しいオブジェクトが含まれています。比較対象のオブジェクトのみが両方のドキュメントに表示されるようにしてください。進む？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="325"/>
       <source>objects still have the same shape but have a different material. Update them in the main document?</source>
-      <translation type="unfinished">objects still have the same shape but have a different material. Update them in the main document?</translation>
+      <translation>オブジェクトの形状は同じですが、材質が異なります。メインドキュメントでそれらを更新しますか？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="380"/>
       <source>objects have no IFC ID in the main document, but an identical object with an ID exists in the new document. Transfer these IDs to the original objects?</source>
-      <translation type="unfinished">objects have no IFC ID in the main document, but an identical object with an ID exists in the new document. Transfer these IDs to the original objects?</translation>
+      <translation>オブジェクトにはメインドキュメントには IFC ID がありませんが、ID を持つ同一のオブジェクトが新しいドキュメントに存在します。これらの ID を元のオブジェクトに転送しますか？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="397"/>
       <source>objects had their name changed. Rename them?</source>
-      <translation type="unfinished">objects had their name changed. Rename them?</translation>
+      <translation>オブジェクトの名前が変更されました。名前を変更しますか？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="414"/>
       <source>objects had their properties changed. Update?</source>
-      <translation type="unfinished">objects had their properties changed. Update?</translation>
+      <translation>オブジェクトのプロパティが変更されました。アップデート？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="433"/>
       <source>objects have their location changed. Move them to their new position?</source>
-      <translation type="unfinished">objects have their location changed. Move them to their new position?</translation>
+      <translation>オブジェクトの位置が変更されました。彼らを新しい位置に移動しますか？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="452"/>
       <source>Colorize the objects that have moved in yellow in the other file (to serve as a diff)?</source>
-      <translation type="unfinished">Colorize the objects that have moved in yellow in the other file (to serve as a diff)?</translation>
+      <translation>他のファイルで移動したオブジェクトを黄色に色付けしますか (差分として機能します)？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="473"/>
       <source>Colorize the objects that have been modified in orange in the other file (to serve as a diff)?</source>
-      <translation type="unfinished">Colorize the objects that have been modified in orange in the other file (to serve as a diff)?</translation>
+      <translation>他のファイルで変更されたオブジェクトをオレンジ色に色付けしますか (差分として機能します)？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="496"/>
       <source>objects do not exist anymore in the new document. Move them to a 'To Delete' group?</source>
-      <translation type="unfinished">objects do not exist anymore in the new document. Move them to a 'To Delete' group?</translation>
+      <translation>オブジェクトは新しいドキュメントにはもう存在しません。それらを「削除対象」グループに移動しますか？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="511"/>
       <source>Colorize the objects that have been removed in red in the other file (to serve as a diff)?</source>
-      <translation type="unfinished">Colorize the objects that have been removed in red in the other file (to serve as a diff)?</translation>
+      <translation>他のファイルで削除されたオブジェクトを赤で色付けしますか (差分として機能します)？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="531"/>
       <source>Colorize the objects that have been added in green in the other file (to serve as a diff)?</source>
-      <translation type="unfinished">Colorize the objects that have been added in green in the other file (to serve as a diff)?</translation>
+      <translation>他のファイルに追加されたオブジェクトを緑色で色付けしますか (差分として機能します)？</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="552"/>
       <source>Two documents are required to be open to run this tool. One which is the main document, and one that contains new objects to compare against the existing one. Make sure only the objects to compare in both documents are visible.</source>
-      <translation type="unfinished">Two documents are required to be open to run this tool. One which is the main document, and one that contains new objects to compare against the existing one. Make sure only the objects to compare in both documents are visible.</translation>
+      <translation>このツールを実行するには、二つのドキュメントを開く必要があります。 一つはメインのドキュメントで、もう 一つは既存のドキュメントと比較するための新しいオブジェクトを含みます。両方のドキュメントで比較するオブジェクトのみが表示されていることを確認してください。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcElements.py" line="88"/>
       <location filename="../../bimcommands/BimIfcElements.py" line="457"/>
       <source>Create new material</source>
-      <translation type="unfinished">Create new material</translation>
+      <translation>新しいマテリアルを作成する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcElements.py" line="89"/>
@@ -10853,9 +10863,9 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <translation>新しい複合マテリアルを作成</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcQuantities.py" line="244"/>
       <location filename="../../bimcommands/BimIfcElements.py" line="136"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="203"/>
+      <location filename="../../bimcommands/BimIfcQuantities.py" line="244"/>
       <source>Label</source>
       <translation>ラベル</translation>
     </message>
@@ -10874,17 +10884,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <location filename="../../nativeifc/__init__.py" line="45"/>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="57"/>
       <source>IfcOpenShell was not found on this system. IFC support is disabled</source>
-      <translation type="unfinished">IfcOpenShell was not found on this system. IFC support is disabled</translation>
+      <translation>IfcOpenShell がこのシステム上に見つかりませんでした。 IFC サポートが無効になっています</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="79"/>
       <source>Objects structure</source>
-      <translation type="unfinished">Objects structure</translation>
+      <translation>オブジェクトの構造</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="89"/>
       <source>Attribute</source>
-      <translation type="unfinished">Attribute</translation>
+      <translation>属性</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="90"/>
@@ -10905,12 +10915,12 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="128"/>
       <source>Back</source>
-      <translation type="unfinished">Back</translation>
+      <translation>戻る</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="129"/>
       <source>Go back to last item selected</source>
-      <translation type="unfinished">Go back to last item selected</translation>
+      <translation>最後に選択した項目に戻る</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="134"/>
@@ -10920,17 +10930,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="140"/>
       <source>Inserts the selected object and its children in the active document</source>
-      <translation type="unfinished">Inserts the selected object and its children in the active document</translation>
+      <translation>選択したオブジェクトとその子をアクティブなドキュメントに挿入します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="146"/>
       <source>Mesh</source>
-      <translation type="unfinished">Mesh</translation>
+      <translation>メッシュ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="147"/>
       <source>Turn mesh display on/off</source>
-      <translation type="unfinished">Turn mesh display on/off</translation>
+      <translation>メッシュ表示のオン/オフを切り替えます</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="185"/>
@@ -10946,32 +10956,32 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <location filename="../../bimcommands/BimIfcExplorer.py" line="106"/>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="200"/>
       <source>IFC Explorer</source>
-      <translation type="unfinished">IFC Explorer</translation>
+      <translation>IFC エクスプローラー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="123"/>
       <source>Open another IFC file</source>
-      <translation type="unfinished">Open another IFC file</translation>
+      <translation>別の IFC ファイルを開く</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="183"/>
       <source>Select an IFC File</source>
-      <translation type="unfinished">Select an IFC File</translation>
+      <translation>IFC ファイルを選択します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="225"/>
       <source>IfcSite element was not found in %s. Unable to explore.</source>
-      <translation type="unfinished">IfcSite element was not found in %s. Unable to explore.</translation>
+      <translation>IfcSite 要素が%sに見つかりませんでした。探索できません。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="482"/>
       <source>Error in entity</source>
-      <translation type="unfinished">Error in entity</translation>
+      <translation>エンティティのエラー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="124"/>
       <source>Custom property sets can be defined in</source>
-      <translation type="unfinished">Custom property sets can be defined in</translation>
+      <translation>カスタム プロパティ セットは次の場所で定義できます</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="129"/>
@@ -10981,7 +10991,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="131"/>
       <source>Add property set</source>
-      <translation type="unfinished">Add property set</translation>
+      <translation>プロパティセットを追加</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="131"/>
@@ -10996,17 +11006,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="377"/>
       <source>Warning: object %1 has old-styled IfcProperties and cannot be updated</source>
-      <translation type="unfinished">Warning: object %1 has old-styled IfcProperties and cannot be updated</translation>
+      <translation>警告: オブジェクト%1には古いスタイルの IfcProperties があるため、更新できません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="668"/>
       <source>Please select or create a property set first in which the new property should be placed.</source>
-      <translation type="unfinished">Please select or create a property set first in which the new property should be placed.</translation>
+      <translation>最初に、新しいプロパティを配置するプロパティ セットを選択または作成してください。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="683"/>
       <source>New Property Set</source>
-      <translation type="unfinished">New Property Set</translation>
+      <translation>新しいプロパティ セット</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="684"/>
@@ -11021,12 +11031,12 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="49"/>
       <source>Horizontal Area</source>
-      <translation type="unfinished">Horizontal Area</translation>
+      <translation>水平領域</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="50"/>
       <source>Vertical Area</source>
-      <translation type="unfinished">Vertical Area</translation>
+      <translation>垂直領域</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="51"/>
@@ -11036,22 +11046,22 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="183"/>
       <source>Add quantity set…</source>
-      <translation type="unfinished">Add quantity set…</translation>
+      <translation>数量セットを追加…</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="200"/>
       <source>Adding quantity set</source>
-      <translation type="unfinished">Adding quantity set</translation>
+      <translation>数量セットを追加する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="435"/>
       <source>Cannot save quantities settings for object %1</source>
-      <translation type="unfinished">Cannot save quantities settings for object %1</translation>
+      <translation>オブジェクト%1の数量設定を保存できません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimImagePlane.py" line="51"/>
       <source>Select Image</source>
-      <translation type="unfinished">Select Image</translation>
+      <translation>画像の選択</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimImagePlane.py" line="53"/>
@@ -11077,7 +11087,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimLayers.py" line="206"/>
       <source>There is no IFC project in this document</source>
-      <translation type="unfinished">There is no IFC project in this document</translation>
+      <translation>このドキュメントには IFC プロジェクトはありません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLayers.py" line="309"/>
@@ -11152,22 +11162,22 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="344"/>
       <source>It is not possible to link because the main document is closed.</source>
-      <translation type="unfinished">It is not possible to link because the main document is closed.</translation>
+      <translation>メインドキュメントが閉じているためリンクできません。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="304"/>
       <source>Save the working file before linking.</source>
-      <translation type="unfinished">Save the working file before linking.</translation>
+      <translation>リンクする前に作業ファイルを保存します。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="497"/>
       <source>No structure in cache. Refresh required.</source>
-      <translation type="unfinished">No structure in cache. Refresh required.</translation>
+      <translation>キャッシュに構造体がありません。リフレッシュが必要です。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="559"/>
       <source>It is not possible to insert this object because the document has been closed.</source>
-      <translation type="unfinished">It is not possible to insert this object because the document has been closed.</translation>
+      <translation>ドキュメントが閉じられているため、このオブジェクトを挿入できません。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="605"/>
@@ -11177,17 +11187,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="631"/>
       <source>Error: Unable to download</source>
-      <translation type="unfinished">Error: Unable to download</translation>
+      <translation>エラー: ダウンロードできません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="675"/>
       <source>%1 pick insertion point</source>
-      <translation type="unfinished">%1 pick insertion point</translation>
+      <translation>%1挿入点を選択します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="688"/>
       <source>Insertion Point</source>
-      <translation type="unfinished">Insertion Point</translation>
+      <translation>挿入ポイント</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="699"/>
@@ -11202,7 +11212,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="701"/>
       <source>Top center</source>
-      <translation type="unfinished">Top center</translation>
+      <translation>中央上部</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="702"/>
@@ -11212,17 +11222,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="703"/>
       <source>Middle left</source>
-      <translation type="unfinished">Middle left</translation>
+      <translation>中段左</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="704"/>
       <source>Middle center</source>
-      <translation type="unfinished">Middle center</translation>
+      <translation>中央中央</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="705"/>
       <source>Middle right</source>
-      <translation type="unfinished">Middle right</translation>
+      <translation>中右</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="706"/>
@@ -11232,7 +11242,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="707"/>
       <source>Bottom center</source>
-      <translation type="unfinished">Bottom center</translation>
+      <translation>中央下</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="708"/>
@@ -11242,17 +11252,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="814"/>
       <source>Could not fetch library contents</source>
-      <translation type="unfinished">Could not fetch library contents</translation>
+      <translation>ライブラリのコンテンツを取得できませんでした</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="818"/>
       <source>No results fetched from online library</source>
-      <translation type="unfinished">No results fetched from online library</translation>
+      <translation>オンライン ライブラリから結果が取得されませんでした</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="876"/>
       <source>Warning, this can take several minutes!</source>
-      <translation type="unfinished">Warning, this can take several minutes!</translation>
+      <translation>警告、これには数分かかる場合があります！</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="119"/>
@@ -11262,42 +11272,42 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="126"/>
       <source> Material Operations</source>
-      <translation type="unfinished"> Material Operations</translation>
+      <translation> マテリアルオペレーション</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="132"/>
       <source>New Material</source>
-      <translation type="unfinished">New Material</translation>
+      <translation>新しい素材</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="85"/>
       <source>Select Material</source>
-      <translation type="unfinished">Select Material</translation>
+      <translation>素材の選択</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="104"/>
       <source>Search materials</source>
-      <translation type="unfinished">Search materials</translation>
+      <translation>資料を探す</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="105"/>
       <source>Searches for materials in the list</source>
-      <translation type="unfinished">Searches for materials in the list</translation>
+      <translation>リスト内の素材を検索します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="138"/>
       <source>New Multi-Material</source>
-      <translation type="unfinished">New Multi-Material</translation>
+      <translation>新しいマルチマテリアル</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="145"/>
       <source>Merge Duplicates</source>
-      <translation type="unfinished">Merge Duplicates</translation>
+      <translation>重複をマージする</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="154"/>
       <source>Delete Unused</source>
-      <translation type="unfinished">Delete Unused</translation>
+      <translation>未使用の削除</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="172"/>
@@ -11313,7 +11323,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="176"/>
       <source>Merge To…</source>
-      <translation type="unfinished">Merge To…</translation>
+      <translation>マージ先…</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="178"/>
@@ -11325,27 +11335,27 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <location filename="../../bimcommands/BimMaterial.py" line="234"/>
       <location filename="../../bimcommands/BimMaterial.py" line="244"/>
       <source>Merging duplicate material</source>
-      <translation type="unfinished">Merging duplicate material</translation>
+      <translation>重複したマテリアルを結合する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="253"/>
       <source>Unable to delete material</source>
-      <translation type="unfinished">Unable to delete material</translation>
+      <translation>素材を削除できません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="257"/>
       <source>InList not empty</source>
-      <translation type="unfinished">InList not empty</translation>
+      <translation>InList が空ではありません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="284"/>
       <source>Deleting unused material</source>
-      <translation type="unfinished">Deleting unused material</translation>
+      <translation>使用されていない素材を削除する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="334"/>
       <source>Select Material to Merge To</source>
-      <translation type="unfinished">Select Material to Merge To</translation>
+      <translation>マージ先のマテリアルを選択してください</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="379"/>
@@ -11355,17 +11365,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="161"/>
       <source>Passed</source>
-      <translation type="unfinished">Passed</translation>
+      <translation>合格</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="162"/>
       <source>This test has succeeded.</source>
-      <translation type="unfinished">This test has succeeded.</translation>
+      <translation>このテストは成功しました。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="173"/>
       <source>This test has failed. Press the button to know more</source>
-      <translation type="unfinished">This test has failed. Press the button to know more</translation>
+      <translation>このテストは失敗しました。ボタンを押して詳細を確認してください</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="181"/>
@@ -11375,153 +11385,153 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="294"/>
       <source>ifcopenshell is not installed on the system or not available to FreeCAD. This library is responsible for IFC support in FreeCAD, and therefore IFC support is currently disabled. Check %1 to obtain more information.</source>
-      <translation type="unfinished">ifcopenshell is not installed on the system or not available to FreeCAD. This library is responsible for IFC support in FreeCAD, and therefore IFC support is currently disabled. Check %1 to obtain more information.</translation>
+      <translation>ifcopenshell がシステムにインストールされていないか、FreeCAD で利用できません。このライブラリは FreeCAD の IFC サポートを担当しているため、IFC サポートは現在無効になっています。詳細については、%1を確認してください。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="325"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
-      <translation type="unfinished">The version of Ifcopenshell installed on the system could not be parsed</translation>
+      <translation>システムにインストールされている Ifcopenshell のバージョンを解析できませんでした</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="337"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
-      <translation type="unfinished">The version of Ifcopenshell installed on the system will produce files with this schema version:</translation>
+      <translation>システムにインストールされている Ifcopenshell のバージョンにより、次のスキーマ バージョンのファイルが生成されます：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="438"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
-      <translation type="unfinished">The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</translation>
+      <translation>以下の建物オブジェクトはどのサイトにも含まれていないことが判明しました。この状況を解決するには、モデルに Site オブジェクトが存在しない場合は作成し、ツリー ビューで建物オブジェクトをそこにドラッグ アンド ドロップします：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="484"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
-      <translation type="unfinished">The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</translation>
+      <translation>次の建物の階 (IFC ロールが「建物の階」として設定されている建物の部分) オブジェクトは、どの建物にも含まれていないことが判明しました。この状況を解決するには、モデルに建物オブジェクトが存在しない場合は建物オブジェクトを作成し、ツリー ビューで建物の階層オブジェクトをそこにドラッグ アンド ドロップします：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="545"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
-      <translation type="unfinished">The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</translation>
+      <translation>次の BIM オブジェクトは、どの建物階にも含まれていないことが判明しました (IFC 役割が「建物階」として設定されている建築部品)。この状況を解決するには、モデルに建物の階のオブジェクトが存在しない場合は作成し、ツリー ビューでこれらのオブジェクトをそこにドラッグ アンド ドロップします：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="682"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
-      <translation type="unfinished">The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</translation>
+      <translation>以下のオブジェクトには長さ、幅、または高さのプロパティがありますが、これらのプロパティは IFC に明示的にエクスポートされません。以下の量をエクスポートする必要がない限り、これは必ずしも問題になるわけではありません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="690"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
-      <translation type="unfinished">To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</translation>
+      <translation>これらの数量のエクスポートを有効にするには、メニュー「管理」 -&gt; 「IFC 数量の管理」の下にある IFC 数量管理ツールを使用します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="762"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
-      <translation type="unfinished">To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</translation>
+      <translation>これらのオブジェクトに共通のプロパティ セットを追加するには、メニュー [管理] -&gt; [IFC プロパティの管理] にある IFC プロパティ マネージャー ツールを使用します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="855"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
-      <translation type="unfinished">To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</translation>
+      <translation>これらのオブジェクトのプロパティ セットを修正するには、メニュー [管理] -&gt; [IFC プロパティの管理] にある IFC プロパティ マネージャー ツールを使用します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
-      <translation type="unfinished">An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</translation>
+      <translation>「TinyLinesResult」という追加オブジェクトがこのモデルに追加され、選択されています。検査のために、見つかったすべての小さな線が含まれています。完了したら、必ず TinyLinesResult オブジェクトを削除してください！</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="383"/>
       <source>The following types were not found in the project:</source>
-      <translation type="unfinished">The following types were not found in the project:</translation>
+      <translation>次のタイプがプロジェクト内に見つかりませんでした:</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="89"/>
       <location filename="../../bimcommands/BimPreflight.py" line="182"/>
       <source>Performs the test</source>
-      <translation type="unfinished">Performs the test</translation>
+      <translation>テストを実行します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="592"/>
       <source>The following BIM objects have the "Undefined" type:</source>
-      <translation type="unfinished">The following BIM objects have the "Undefined" type:</translation>
+      <translation>次の BIM オブジェクトのタイプは「未定義」です：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="597"/>
       <source>The following objects are not BIM objects:</source>
-      <translation type="unfinished">The following objects are not BIM objects:</translation>
+      <translation>次のオブジェクトは BIM オブジェクトではありません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="604"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
-      <translation type="unfinished">You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</translation>
+      <translation>[修正] -&gt; [コンポーネントの追加] ツールを使用して、これらのオブジェクトを BIM オブジェクトに変換できます。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="639"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
-      <translation type="unfinished">The following BIM objects have an invalid or non-solid geometry:</translation>
+      <translation>次の BIM オブジェクトには無効なジオメトリまたは非ソリッド ジオメトリがあります:</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="754"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
-      <translation type="unfinished">The objects below have a defined IFC type but do not have the associated common property set:</translation>
+      <translation>以下のオブジェクトには IFC タイプが定義されていますが、関連する共通プロパティ セットがありません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="836"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
-      <translation type="unfinished">The objects below have a common property set but that property set doesn't contain all the needed properties:</translation>
+      <translation>以下のオブジェクトには共通のプロパティ セットがありますが、そのプロパティ セットには必要なプロパティがすべて含まれているわけではありません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="845"/>
       <source>Verify which properties a certain property set must contain on %1</source>
-      <translation type="unfinished">Verify which properties a certain property set must contain on %1</translation>
+      <translation>%1で特定のプロパティ セットにどのプロパティを含める必要があるかを確認します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="884"/>
       <source>The following BIM objects have no material attributed:</source>
-      <translation type="unfinished">The following BIM objects have no material attributed:</translation>
+      <translation>次の BIM オブジェクトにはマテリアル属性がありません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="925"/>
       <source>The following BIM objects have no defined standard code:</source>
-      <translation type="unfinished">The following BIM objects have no defined standard code:</translation>
+      <translation>次の BIM オブジェクトには、標準コードが定義されていません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="975"/>
       <source>The following BIM objects are not extrusions:</source>
-      <translation type="unfinished">The following BIM objects are not extrusions:</translation>
+      <translation>次の BIM オブジェクトは押し出しではありません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
       <source>The following BIM objects are not standard cases:</source>
-      <translation type="unfinished">The following BIM objects are not standard cases:</translation>
+      <translation>次の BIM オブジェクトは標準的なケースではありません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
-      <translation type="unfinished">The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</translation>
+      <translation>以下のオブジェクトの線は、Revit が受け入れる最小の線サイズである 1/32 インチまたは 0.79 mm より小さいです。これらのオブジェクトは、Revit にインポートされるときに破棄されます：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
-      <translation type="unfinished">Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</translation>
+      <translation>ヒント: 結果はワイヤーフレーム モードで最もよく表示されます (メニューの [ビュー] -&gt; [描画スタイル] -&gt; [ワイヤーフレーム])</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="299"/>
       <source>Building Layout</source>
-      <translation type="unfinished">Building Layout</translation>
+      <translation>建物のレイアウト</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="312"/>
       <source>Building Outline</source>
-      <translation type="unfinished">Building Outline</translation>
+      <translation>建物概要</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="331"/>
       <source>Building Label</source>
-      <translation type="unfinished">Building Label</translation>
+      <translation>建物ラベル</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="341"/>
       <source>Vertical Axes</source>
-      <translation type="unfinished">Vertical Axes</translation>
+      <translation>縦軸</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="352"/>
@@ -11536,22 +11546,22 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="373"/>
       <source>Zero Level Height</source>
-      <translation type="unfinished">Zero Level Height</translation>
+      <translation>ゼロレベルの高さ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="374"/>
       <source>Level height is zero. No levels will be created.</source>
-      <translation type="unfinished">Level height is zero. No levels will be created.</translation>
+      <translation>レベルの高さはゼロです。レベルは作成されません。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="377"/>
       <source>Set the level height to a non-zero value.</source>
-      <translation type="unfinished">Set the level height to a non-zero value.</translation>
+      <translation>レベルの高さをゼロ以外の値に設定します。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="387"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>レベル</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="448"/>
@@ -11566,22 +11576,22 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="504"/>
       <source>User preset</source>
-      <translation type="unfinished">User preset</translation>
+      <translation>ユーザープリセット</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="658"/>
       <source>Save Template File</source>
-      <translation type="unfinished">Save Template File</translation>
+      <translation>テンプレートファイルの保存</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="679"/>
       <source>Open Template File</source>
-      <translation type="unfinished">Open Template File</translation>
+      <translation>テンプレートファイルを開く</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="793"/>
       <source>Template successfully loaded into the current document</source>
-      <translation type="unfinished">Template successfully loaded into the current document</translation>
+      <translation>テンプレートが現在のドキュメントに正常にロードされました</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="153"/>
@@ -11597,57 +11607,57 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimReorder.py" line="49"/>
       <source>You must choose a group object before using this command</source>
-      <translation type="unfinished">You must choose a group object before using this command</translation>
+      <translation>このコマンドを使用する前にグループ オブジェクトを選択する必要があります</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="135"/>
       <source>Some additional workbenches are not installed, that extend BIM functionality:</source>
-      <translation type="unfinished">Some additional workbenches are not installed, that extend BIM functionality:</translation>
+      <translation>BIMの機能を拡張する次のワークベンチがインストールされていません：</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="139"/>
       <source>Install them from menu Tools -&gt; Addon Manager.</source>
-      <translation type="unfinished">Install them from menu Tools -&gt; Addon Manager.</translation>
+      <translation>メニューの [ツール] -&gt; [アドオン マネージャー] からインストールします。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="178"/>
       <source>Unit system updated for active document</source>
-      <translation type="unfinished">Unit system updated for active document</translation>
+      <translation>アクティブなドキュメントの単位系が更新されました</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="182"/>
       <source>Unit system updated for all opened documents</source>
-      <translation type="unfinished">Unit system updated for all opened documents</translation>
+      <translation>開いているすべてのドキュメントの単位系が更新されました</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="628"/>
       <source>IfcOpenShell Not Found</source>
-      <translation type="unfinished">IfcOpenShell Not Found</translation>
+      <translation>IfcOpenShell が見つかりません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="632"/>
       <source>IfcOpenShell is needed to import and export IFC files. It appears to be missing on the system. Download and install it now? It will be installed in FreeCAD's macros directory.</source>
-      <translation type="unfinished">IfcOpenShell is needed to import and export IFC files. It appears to be missing on the system. Download and install it now? It will be installed in FreeCAD's macros directory.</translation>
+      <translation>IFC ファイルのインポートとエクスポートには IfcOpenShell が必要です。システム上に存在しないようです。今すぐダウンロードしてインストールしますか? FreeCAD のマクロ ディレクトリにインストールされます。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="56"/>
       <source>Select a planar object</source>
-      <translation type="unfinished">Select a planar object</translation>
+      <translation>平面オブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="59"/>
       <source>%1 select a planar object</source>
-      <translation type="unfinished">%1 select a planar object</translation>
+      <translation>%1平面オブジェクトを選択してください</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="82"/>
       <source>Slab</source>
-      <translation type="unfinished">Slab</translation>
+      <translation>スラブ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTDPage.py" line="58"/>
       <source>Select Page Template</source>
-      <translation type="unfinished">Select Page Template</translation>
+      <translation>ページテンプレートの選択</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTDPage.py" line="70"/>
@@ -11657,37 +11667,37 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimTrash.py" line="49"/>
       <source>Trash</source>
-      <translation type="unfinished">Trash</translation>
+      <translation>ゴミ箱</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTutorial.py" line="127"/>
       <source>Unable to access the tutorial. Verify the internet connection (This is needed only once).</source>
-      <translation type="unfinished">Unable to access the tutorial. Verify the internet connection (This is needed only once).</translation>
+      <translation>チュートリアルにアクセスできません。インターネット接続を確認します (これは 一回だけ必要です)。</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTutorial.py" line="157"/>
       <source>Downloading images…</source>
-      <translation type="unfinished">Downloading images…</translation>
+      <translation>画像をダウンロード中…</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTutorial.py" line="241"/>
       <source>BIM Tutorial - Step</source>
-      <translation type="unfinished">BIM Tutorial - Step</translation>
+      <translation>BIM チュートリアル - ステップ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimUnclone.py" line="135"/>
       <source>Draft clones are not supported yet!</source>
-      <translation type="unfinished">Draft clones are not supported yet!</translation>
+      <translation>ドラフト クローンはまだサポートされていません！</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimUnclone.py" line="139"/>
       <source>The selected object is not a clone</source>
-      <translation type="unfinished">The selected object is not a clone</translation>
+      <translation>選択したオブジェクトはクローンではありません</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimUnclone.py" line="142"/>
       <source>Select exactly one object</source>
-      <translation type="unfinished">Select exactly one object</translation>
+      <translation>オブジェクトを 一つだけ選択してください</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="102"/>
@@ -11697,23 +11707,23 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimViews.py" line="134"/>
       <source>Creates a new working plane proxy</source>
-      <translation type="unfinished">Creates a new working plane proxy</translation>
+      <translation>新しい作業平面プロキシを作成します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="135"/>
       <source>Deletes the selected item</source>
-      <translation type="unfinished">Deletes the selected item</translation>
+      <translation>選択した項目を削除します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="97"/>
       <location filename="../../bimcommands/BimViews.py" line="698"/>
       <source>Active</source>
-      <translation type="unfinished">Active</translation>
+      <translation>アクティブ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="99"/>
       <source>New Working Plane Proxy</source>
-      <translation type="unfinished">New Working Plane Proxy</translation>
+      <translation>新しい作業面プロキシ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="101"/>
@@ -11723,17 +11733,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimViews.py" line="138"/>
       <source>Toggles the visibility of selected items</source>
-      <translation type="unfinished">Toggles the visibility of selected items</translation>
+      <translation>選択した項目の表示/非表示を切り替えます</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="141"/>
       <source>Turns all items off except the selected ones</source>
-      <translation type="unfinished">Turns all items off except the selected ones</translation>
+      <translation>選択した項目を除くすべての項目をオフにします</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="98"/>
       <source>New Level Above</source>
-      <translation type="unfinished">New Level Above</translation>
+      <translation>上の新しいレベル</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="103"/>
@@ -11743,33 +11753,33 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimViews.py" line="104"/>
       <source>Save Visibility of Objects</source>
-      <translation type="unfinished">Save Visibility of Objects</translation>
+      <translation>オブジェクトの可視性を保存</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="131"/>
       <source>Creates a new level above the highest existing one</source>
-      <translation type="unfinished">Creates a new level above the highest existing one</translation>
+      <translation>既存の最上位レベルの上に新しいレベルを作成します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="144"/>
       <source>Saves the current camera view to the selected items</source>
-      <translation type="unfinished">Saves the current camera view to the selected items</translation>
+      <translation>現在のカメラ ビューを選択したアイテムに保存します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="145"/>
       <source>Renames the selected item</source>
-      <translation type="unfinished">Renames the selected item</translation>
+      <translation>選択した項目の名前を変更します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="146"/>
       <location filename="../../bimcommands/BimViews.py" line="701"/>
       <source>Activates the selected item</source>
-      <translation type="unfinished">Activates the selected item</translation>
+      <translation>選択した項目をアクティブにします</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="173"/>
       <source>BIM Views Manager</source>
-      <translation type="unfinished">BIM Views Manager</translation>
+      <translation>BIM ビュー マネージャー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="324"/>
@@ -11779,7 +11789,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimViews.py" line="337"/>
       <source>Sheets</source>
-      <translation type="unfinished">Sheets</translation>
+      <translation>シート</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="709"/>
@@ -11789,7 +11799,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimViews.py" line="713"/>
       <source>Sets the selected item as the current working plane</source>
-      <translation type="unfinished">Sets the selected item as the current working plane</translation>
+      <translation>選択した項目を現在の作業面として設定します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindows.py" line="222"/>
@@ -11799,27 +11809,27 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="124"/>
       <source>The active document is already an IFC document</source>
-      <translation type="unfinished">The active document is already an IFC document</translation>
+      <translation>アクティブなドキュメントはすでに IFC ドキュメントです</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_diff.py" line="73"/>
       <source>The IFC file is not saved. Save once to have an existing IFC file to compare with. Then, run this command again.</source>
-      <translation type="unfinished">The IFC file is not saved. Save once to have an existing IFC file to compare with. Then, run this command again.</translation>
+      <translation>IFC ファイルは保存されません。一度保存すると、既存の IFC ファイルと比較できます。次に、このコマンドを再度実行します。</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_diff.py" line="85"/>
       <source>No changes to display.</source>
-      <translation type="unfinished">No changes to display.</translation>
+      <translation>表示に変更はありません。</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="72"/>
       <source>IfcOpenShell Update</source>
-      <translation type="unfinished">IfcOpenShell Update</translation>
+      <translation>IfcOpenShell アップデート</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="76"/>
       <source>The update is installed in your FreeCAD's user directory and will not affect the rest of your system.</source>
-      <translation type="unfinished">The update is installed in your FreeCAD's user directory and will not affect the rest of your system.</translation>
+      <translation>アップデートは FreeCAD のユーザー ディレクトリにインストールされ、システムの残りの部分には影響しません。</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="78"/>
@@ -11829,27 +11839,27 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="80"/>
       <source>Would you like to install that update?</source>
-      <translation type="unfinished">Would you like to install that update?</translation>
+      <translation>そのアップデートをインストールしますか？</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="84"/>
       <source>Your version of IfcOpenShell is already up to date</source>
-      <translation type="unfinished">Your version of IfcOpenShell is already up to date</translation>
+      <translation>IfcOpenShell のバージョンはすでに最新です</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="87"/>
       <source>No existing IfcOpenShell installation found on this system.</source>
-      <translation type="unfinished">No existing IfcOpenShell installation found on this system.</translation>
+      <translation>このシステムには既存の IfcOpenShell インストールが見つかりません。</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="89"/>
       <source>Would you like to install the most recent version?</source>
-      <translation type="unfinished">Would you like to install the most recent version?</translation>
+      <translation>最新バージョンをインストールしますか？</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="96"/>
       <source>IfcOpenShell is not installed, and FreeCAD failed to find a suitable version to install. You can still install IfcOpenShell manually, visit https://wiki.freecad.org/IfcOpenShell for further instructions.</source>
-      <translation type="unfinished">IfcOpenShell is not installed, and FreeCAD failed to find a suitable version to install. You can still install IfcOpenShell manually, visit https://wiki.freecad.org/IfcOpenShell for further instructions.</translation>
+      <translation>IfcOpenShellがインストールされておらず、FreeCADはインストールに適したバージョンを見つけられませんでした。IfcOpenShellは手動でインストールできます。手順は https://wiki.freecad.org/IfcOpenShell をご覧ください。</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="104"/>
@@ -11859,221 +11869,211 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="152"/>
       <source>Unable to run pip. Ensure pip is installed on your system.</source>
-      <translation type="unfinished">Unable to run pip. Ensure pip is installed on your system.</translation>
+      <translation>システムでpipを実行できません。pipがインストールされていることを確認してください。</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="33"/>
       <source>Strict IFC mode is ON (all objects are IFC)</source>
-      <translation type="unfinished">Strict IFC mode is ON (all objects are IFC)</translation>
+      <translation>厳密な IFC モードがオンです (すべてのオブジェクトが IFC)</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="36"/>
       <source>Strict IFC mode is OFF (IFC and non-IFC objects allowed)</source>
-      <translation type="unfinished">Strict IFC mode is OFF (IFC and non-IFC objects allowed)</translation>
+      <translation>厳密な IFC モードはオフです (IFC オブジェクトと非 IFC オブジェクトは許可されます)</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="75"/>
       <source>Add IFC property…</source>
-      <translation type="unfinished">Add IFC property…</translation>
+      <translation>IFC プロパティを追加…</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="80"/>
       <source>Add standard IFC Property Set…</source>
-      <translation type="unfinished">Add standard IFC Property Set…</translation>
+      <translation>標準 IFC プロパティ セットを追加…</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="137"/>
       <source>No Property set provided</source>
-      <translation type="unfinished">No Property set provided</translation>
+      <translation>プロパティセットが提供されていません</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="148"/>
       <source>add property</source>
-      <translation type="unfinished">add property</translation>
+      <translation>プロパティを追加する</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="211"/>
       <source>Property set already exists</source>
-      <translation type="unfinished">Property set already exists</translation>
+      <translation>プロパティセットはすでに存在します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="215"/>
       <source>add property set</source>
-      <translation type="unfinished">add property set</translation>
+      <translation>プロパティセットを追加</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_status.py" line="223"/>
       <source>Property already exists</source>
-      <translation type="unfinished">Property already exists</translation>
+      <translation>プロパティはすでに存在します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDrawingView.py" line="78"/>
       <source>Viewed lines</source>
-      <translation type="unfinished">Viewed lines</translation>
+      <translation>表示された行</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDrawingView.py" line="82"/>
       <source>Cut lines</source>
-      <translation type="unfinished">Cut lines</translation>
+      <translation>カットライン</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_psets.py" line="374"/>
       <source>Removing property</source>
-      <translation type="unfinished">Removing property</translation>
+      <translation>プロパティの削除</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_psets.py" line="379"/>
       <source>Removing property set</source>
-      <translation type="unfinished">Removing property set</translation>
+      <translation>プロパティセットの削除</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_types.py" line="164"/>
       <source>Error: Incompatible type</source>
-      <translation type="unfinished">Error: Incompatible type</translation>
+      <translation>エラー: 互換性のないタイプです</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimReextrude.py" line="157"/>
       <source>Error: Select exactly one base face</source>
-      <translation type="unfinished">Error: Select exactly one base face</translation>
+      <translation>エラー: ベース面を 一つだけ選択してください</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTDView.py" line="78"/>
       <source>No section view, Draft object, or page found or selected in the document</source>
-      <translation type="unfinished">No section view, Draft object, or page found or selected in the document</translation>
+      <translation>ドキュメント内で断面ビュー、ドラフト オブジェクト、ページが見つからないか、選択されていません</translation>
     </message>
     <message>
       <location filename="../../importers/importSH3DHelper.py" line="524"/>
       <source>Merging imported element '{id}' with existing element of type '{type(fc_object)}'</source>
-      <translation type="unfinished">Merging imported element '{id}' with existing element of type '{type(fc_object)}'</translation>
+      <translation>インポートされた要素 '{id}' をタイプ '{type(fc_object)}' の既存の要素とマージします</translation>
     </message>
     <message>
       <location filename="../../importers/importSH3DHelper.py" line="527"/>
       <source>No element found with id '{id}' and type '{sh_type}'</source>
-      <translation type="unfinished">No element found with id '{id}' and type '{sh_type}'</translation>
+      <translation>識別子が'{id}'、タイプが'{sh_type}'の要素は見つかりませんでした</translation>
     </message>
     <message>
       <location filename="../../importers/importSH3DHelper.py" line="3255"/>
       <source>Type of &lt;{elm.tag}&gt; #{i} is not supported: '{attribute}'. Skipping!</source>
-      <translation type="unfinished">Type of &lt;{elm.tag}&gt; #{i} is not supported: '{attribute}'. Skipping!</translation>
+      <translation>&lt;{elm.tag}&gt;のタイプ #{i}はサポートされていません: '{attribute}'。スキップ！</translation>
     </message>
     <message>
       <location filename="../../importers/importWebGL.py" line="130"/>
       <source>Custom WebGL template file '{}' could not be read.
 
 Do you want to proceed using the default template?</source>
-      <translation type="unfinished">Custom WebGL template file '{}' could not be read.
+      <translation>カスタム WebGL テンプレート ファイル「{}」を読み取れませんでした。
 
-Do you want to proceed using the default template?</translation>
+既定のテンプレートを使用して続行しますか？</translation>
     </message>
     <message>
       <location filename="../../importers/importWebGL.py" line="134"/>
       <source>WebGL Template Not Found</source>
-      <translation type="unfinished">WebGL Template Not Found</translation>
+      <translation>WebGL テンプレートが見つかりません</translation>
     </message>
     <message>
       <location filename="../../importers/importWebGL.py" line="169"/>
       <source>The default WebGL export template is not available at path: {}
 
 Please check your FreeCAD installation or provide a custom template under menu Preferences → Import-Export → WebGL.</source>
-      <translation type="unfinished">The default WebGL export template is not available at path: {}
+      <translation>既定の WebGL エクスポート テンプレートはパス{}では使用できません。 
 
-Please check your FreeCAD installation or provide a custom template under menu Preferences → Import-Export → WebGL.</translation>
+FreeCAD のインストールを確認するか、メニューの [設定] → [インポート/エクスポート] → [WebGL] でカスタム テンプレートを提供してください。</translation>
     </message>
     <message>
       <location filename="../../importers/importWebGL.py" line="175"/>
       <source>WebGL Export Template Error</source>
-      <translation type="unfinished">WebGL Export Template Error</translation>
+      <translation>WebGL エクスポート テンプレート エラー</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="102"/>
       <source>Deactivate Container</source>
-      <translation type="unfinished">Deactivate Container</translation>
+      <translation>コンテナの非アクティブ化</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="104"/>
       <source>Make Active Container</source>
-      <translation type="unfinished">Make Active Container</translation>
+      <translation>アクティブなコンテナの作成</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="108"/>
       <source>Expand Children</source>
-      <translation type="unfinished">Expand Children</translation>
+      <translation>子を展開する</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="112"/>
       <source>Collapse Children</source>
-      <translation type="unfinished">Collapse Children</translation>
+      <translation>コラプス・チルドレン</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="117"/>
       <source>Remove Shape</source>
-      <translation type="unfinished">Remove Shape</translation>
+      <translation>形状の削除</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="119"/>
       <source>Load Shape</source>
-      <translation type="unfinished">Load Shape</translation>
+      <translation>負荷形状</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="123"/>
       <source>Load Representation</source>
-      <translation type="unfinished">Load Representation</translation>
+      <translation>負荷表現</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="127"/>
       <source>Add Geometry Properties</source>
-      <translation type="unfinished">Add Geometry Properties</translation>
+      <translation>ジオメトリプロパティの追加</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="130"/>
       <source>Show Geometry Tree</source>
-      <translation type="unfinished">Show Geometry Tree</translation>
+      <translation>ジオメトリツリーを表示</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="134"/>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="607"/>
       <source>Expand Property Sets</source>
-      <translation type="unfinished">Expand Property Sets</translation>
+      <translation>プロパティ セットを展開する</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="138"/>
       <source>Load Material</source>
-      <translation type="unfinished">Load Material</translation>
+      <translation>材料をロードする</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="142"/>
       <source>Convert to Type</source>
-      <translation type="unfinished">Convert to Type</translation>
+      <translation>型に変換</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="426"/>
       <source>View Diff</source>
-      <translation type="unfinished">View Diff</translation>
+      <translation>差分を表示</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="430"/>
       <source>Save IFC File</source>
-      <translation type="unfinished">Save IFC File</translation>
+      <translation>IFCファイルの保存</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="433"/>
       <source>Save IFC File As…</source>
-      <translation type="unfinished">Save IFC File As…</translation>
+      <translation>IFC ファイルに名前を付けて保存…</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLink.py" line="31"/>
       <source>Select an object to link</source>
-      <translation type="unfinished">Select an object to link</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimBox.py" line="79"/>
-      <source>%1 pick next point</source>
-      <translation>%1 次の点を選択</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimBox.py" line="167"/>
-      <source>Box Dimensions</source>
-      <translation type="unfinished">Box Dimensions</translation>
+      <translation>リンクするオブジェクトを選択してください</translation>
     </message>
   </context>
   <context>
@@ -12081,12 +12081,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../InitGui.py" line="433"/>
       <source>Reinforcement Tools</source>
-      <translation type="unfinished">Reinforcement Tools</translation>
+      <translation>補強ツール</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="434"/>
       <source>Reinforcement tools</source>
-      <translation type="unfinished">Reinforcement tools</translation>
+      <translation>補強ツール</translation>
     </message>
   </context>
   <context>
@@ -12094,12 +12094,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimBackground.py" line="35"/>
       <source>Toggle Background</source>
-      <translation type="unfinished">Toggle Background</translation>
+      <translation>背景の切り替え</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimBackground.py" line="39"/>
       <source>Toggles the 3D View background between simple and gradient</source>
-      <translation type="unfinished">Toggles the 3D View background between simple and gradient</translation>
+      <translation>3D ビューの背景をシンプルとグラデーションの間で切り替えます</translation>
     </message>
   </context>
   <context>
@@ -12112,7 +12112,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimBeam.py" line="47"/>
       <source>Creates a beam between two points</source>
-      <translation type="unfinished">Creates a beam between two points</translation>
+      <translation>二点間にビームを作成します</translation>
     </message>
   </context>
   <context>
@@ -12125,7 +12125,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimBox.py" line="38"/>
       <source>Graphically creates a generic box in the current document</source>
-      <translation type="unfinished">Graphically creates a generic box in the current document</translation>
+      <translation>現在のドキュメントに汎用ボックスをグラフィカルに作成します</translation>
     </message>
   </context>
   <context>
@@ -12133,12 +12133,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="43"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>レベル</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="47"/>
       <source>Creates a building part object that represents a level</source>
-      <translation type="unfinished">Creates a building part object that represents a level</translation>
+      <translation>レベルを表す建物パーツ オブジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -12151,7 +12151,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimClone.py" line="46"/>
       <source>Clones selected objects to another location</source>
-      <translation type="unfinished">Clones selected objects to another location</translation>
+      <translation>選択したオブジェクトのクローンを別の場所に作成します</translation>
     </message>
   </context>
   <context>
@@ -12159,12 +12159,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimColumn.py" line="46"/>
       <source>Column</source>
-      <translation type="unfinished">Column</translation>
+      <translation>柱</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimColumn.py" line="47"/>
       <source>Creates a column at a specified location</source>
-      <translation type="unfinished">Creates a column at a specified location</translation>
+      <translation>指定された位置に列を作成します</translation>
     </message>
   </context>
   <context>
@@ -12172,12 +12172,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimConvert.py" line="35"/>
       <source>Convert to BIM</source>
-      <translation type="unfinished">Convert to BIM</translation>
+      <translation>BIMへの変換</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimConvert.py" line="36"/>
       <source>Converts any object to a BIM component</source>
-      <translation type="unfinished">Converts any object to a BIM component</translation>
+      <translation>あらゆるオブジェクトを BIM コンポーネントに変換します</translation>
     </message>
   </context>
   <context>
@@ -12190,7 +12190,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimCopy.py" line="41"/>
       <source>Copies selected objects to another location</source>
-      <translation type="unfinished">Copies selected objects to another location</translation>
+      <translation>選択したオブジェクトを別の場所にコピーします</translation>
     </message>
   </context>
   <context>
@@ -12203,7 +12203,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimCut.py" line="35"/>
       <source>Creates a difference between two shapes</source>
-      <translation type="unfinished">Creates a difference between two shapes</translation>
+      <translation>二つの形状の間に違いを生み出します</translation>
     </message>
   </context>
   <context>
@@ -12211,12 +12211,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="35"/>
       <source>IFC Shape Diff</source>
-      <translation type="unfinished">IFC Shape Diff</translation>
+      <translation>IFC 形状差分</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDiff.py" line="38"/>
       <source>Shows the difference between two IFC-based documents</source>
-      <translation type="unfinished">Shows the difference between two IFC-based documents</translation>
+      <translation>二つの IFC ベースのドキュメントの違いを示します</translation>
     </message>
   </context>
   <context>
@@ -12224,12 +12224,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimDoor.py" line="40"/>
       <source>Door</source>
-      <translation type="unfinished">Door</translation>
+      <translation>ドア</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDoor.py" line="41"/>
       <source>Places a door at a given location</source>
-      <translation type="unfinished">Places a door at a given location</translation>
+      <translation>指定された場所にドアを配置します</translation>
     </message>
   </context>
   <context>
@@ -12237,18 +12237,18 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimTrash.py" line="79"/>
       <source>Deletes from the trash bin all objects that are not used by any other</source>
-      <translation type="unfinished">Deletes from the trash bin all objects that are not used by any other</translation>
+      <translation>他のオブジェクトで使用されていないすべてのオブジェクトをゴミ箱から削除します</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimEmptyTrash.py" line="35"/>
       <location filename="../../bimcommands/BimTrash.py" line="75"/>
       <source>Empty Trash</source>
-      <translation type="unfinished">Empty Trash</translation>
+      <translation>ゴミ箱を空にする</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimEmptyTrash.py" line="39"/>
       <source>Deletes all objects from the trash bin that are not used by any other</source>
-      <translation type="unfinished">Deletes all objects from the trash bin that are not used by any other</translation>
+      <translation>他のオブジェクトで使用されていないすべてのオブジェクトをゴミ箱から削除します</translation>
     </message>
   </context>
   <context>
@@ -12256,12 +12256,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimExamples.py" line="35"/>
       <source>BIM Examples</source>
-      <translation type="unfinished">BIM Examples</translation>
+      <translation>BIMの例</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimExamples.py" line="39"/>
       <source>Download examples of BIM files made with FreeCAD</source>
-      <translation type="unfinished">Download examples of BIM files made with FreeCAD</translation>
+      <translation>FreeCAD で作成された BIM ファイルのサンプルをダウンロード</translation>
     </message>
   </context>
   <context>
@@ -12274,7 +12274,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimExtrude.py" line="36"/>
       <source>Extrudes a selected 2D shape</source>
-      <translation type="unfinished">Extrudes a selected 2D shape</translation>
+      <translation>選択した 2D 形状を押し出します</translation>
     </message>
   </context>
   <context>
@@ -12282,7 +12282,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimFence.py" line="56"/>
       <source>Select a section, post and path in exactly this order to build a fence.</source>
-      <translation type="unfinished">Select a section, post and path in exactly this order to build a fence.</translation>
+      <translation>セクション、柱、経路をこの順序で選択してフェンスを構築します。</translation>
     </message>
   </context>
   <context>
@@ -12290,12 +12290,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimGlue.py" line="35"/>
       <source>Glue</source>
-      <translation type="unfinished">Glue</translation>
+      <translation>接着剤</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimGlue.py" line="38"/>
       <source>Joins selected shapes into one non-parametric shape</source>
-      <translation type="unfinished">Joins selected shapes into one non-parametric shape</translation>
+      <translation>選択した形状を 一つのノンパラメトリック形状に結合します</translation>
     </message>
   </context>
   <context>
@@ -12303,12 +12303,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimHelp.py" line="35"/>
       <source>BIM Help</source>
-      <translation type="unfinished">BIM Help</translation>
+      <translation>BIM ヘルプ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimHelp.py" line="39"/>
       <source>Opens the BIM help page on the FreeCAD documentation website</source>
-      <translation type="unfinished">Opens the BIM help page on the FreeCAD documentation website</translation>
+      <translation>FreeCAD ドキュメント Web サイトの BIM ヘルプ ページを開きます</translation>
     </message>
   </context>
   <context>
@@ -12316,12 +12316,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimImagePlane.py" line="35"/>
       <source>Image Plane</source>
-      <translation type="unfinished">Image Plane</translation>
+      <translation>イメージプレーン</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimImagePlane.py" line="36"/>
       <source>Creates a plane from an image</source>
-      <translation type="unfinished">Creates a plane from an image</translation>
+      <translation>画像から平面を作成します</translation>
     </message>
   </context>
   <context>
@@ -12334,7 +12334,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimLeader.py" line="45"/>
       <source>Creates a polyline with an arrow at its endpoint</source>
-      <translation type="unfinished">Creates a polyline with an arrow at its endpoint</translation>
+      <translation>終点に矢印のあるポリラインを作成します</translation>
     </message>
   </context>
   <context>
@@ -12342,12 +12342,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="83"/>
       <source>Objects Library</source>
-      <translation type="unfinished">Objects Library</translation>
+      <translation>オブジェクトライブラリ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLibrary.py" line="84"/>
       <source>Opens the objects library</source>
-      <translation type="unfinished">Opens the objects library</translation>
+      <translation>オブジェクトライブラリを開きます</translation>
     </message>
   </context>
   <context>
@@ -12360,7 +12360,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="62"/>
       <source>Sets or creates a material for selected objects</source>
-      <translation type="unfinished">Sets or creates a material for selected objects</translation>
+      <translation>選択したオブジェクトのマテリアルを設定または作成します</translation>
     </message>
   </context>
   <context>
@@ -12373,7 +12373,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimMoveView.py" line="36"/>
       <source>Moves this view to an existing page</source>
-      <translation type="unfinished">Moves this view to an existing page</translation>
+      <translation>このビューを既存のページに移動します</translation>
     </message>
   </context>
   <context>
@@ -12453,12 +12453,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="61"/>
       <source>Preflight Checks</source>
-      <translation type="unfinished">Preflight Checks</translation>
+      <translation>プリフライトチェック</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPreflight.py" line="65"/>
       <source>Checks several characteristics of this model before exporting to IFC</source>
-      <translation type="unfinished">Checks several characteristics of this model before exporting to IFC</translation>
+      <translation>IFC にエクスポートする前に、このモデルのいくつかの特性をチェックします</translation>
     </message>
   </context>
   <context>
@@ -12466,12 +12466,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimProject.py" line="35"/>
       <source>IFC Project</source>
-      <translation type="unfinished">IFC Project</translation>
+      <translation>IFCプロジェクト</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProject.py" line="36"/>
       <source>Creates an empty NativeIFC project</source>
-      <translation type="unfinished">Creates an empty NativeIFC project</translation>
+      <translation>空の NativeIFC プロジェクトを作成します</translation>
     </message>
   </context>
   <context>
@@ -12479,12 +12479,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimResetCloneColors.py" line="35"/>
       <source>Reset Colors</source>
-      <translation type="unfinished">Reset Colors</translation>
+      <translation>カラーをリセット</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimResetCloneColors.py" line="39"/>
       <source>Resets the colors of this object from its cloned original</source>
-      <translation type="unfinished">Resets the colors of this object from its cloned original</translation>
+      <translation>このオブジェクトの色をクローンされたオリジナルからリセットします</translation>
     </message>
   </context>
   <context>
@@ -12492,12 +12492,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimRewire.py" line="35"/>
       <source>Rewire</source>
-      <translation type="unfinished">Rewire</translation>
+      <translation>再配線</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimRewire.py" line="36"/>
       <source>Recreates wires from selected objects</source>
-      <translation type="unfinished">Recreates wires from selected objects</translation>
+      <translation>選択したオブジェクトからワイヤを再作成します</translation>
     </message>
   </context>
   <context>
@@ -12510,7 +12510,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimShape2DView.py" line="140"/>
       <source>Create 2D Cut</source>
-      <translation type="unfinished">Create 2D Cut</translation>
+      <translation>2D カットの作成</translation>
     </message>
   </context>
   <context>
@@ -12523,7 +12523,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimSketch.py" line="38"/>
       <source>Creates a new sketch in the current working plane</source>
-      <translation type="unfinished">Creates a new sketch in the current working plane</translation>
+      <translation>現在の作業平面に新しいスケッチを作成します</translation>
     </message>
   </context>
   <context>
@@ -12531,12 +12531,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="39"/>
       <source>Slab</source>
-      <translation type="unfinished">Slab</translation>
+      <translation>スラブ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="40"/>
       <source>Creates a slab from a planar shape</source>
-      <translation type="unfinished">Creates a slab from a planar shape</translation>
+      <translation>平面形状からスラブを作成します</translation>
     </message>
   </context>
   <context>
@@ -12570,12 +12570,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimTrash.py" line="36"/>
       <source>Move to Trash</source>
-      <translation type="unfinished">Move to Trash</translation>
+      <translation>ゴミ箱に移動</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTrash.py" line="39"/>
       <source>Moves the selected objects to the trash folder</source>
-      <translation type="unfinished">Moves the selected objects to the trash folder</translation>
+      <translation>選択したオブジェクトをゴミ箱フォルダーに移動します</translation>
     </message>
   </context>
   <context>
@@ -12583,12 +12583,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimTutorial.py" line="48"/>
       <source>BIM Tutorial</source>
-      <translation type="unfinished">BIM Tutorial</translation>
+      <translation>BIMチュートリアル</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTutorial.py" line="51"/>
       <source>Starts or continues the BIM in-game tutorial</source>
-      <translation type="unfinished">Starts or continues the BIM in-game tutorial</translation>
+      <translation>BIM ゲーム内チュートリアルを開始または継続します</translation>
     </message>
   </context>
   <context>
@@ -12596,12 +12596,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimUnclone.py" line="36"/>
       <source>Unclone</source>
-      <translation type="unfinished">Unclone</translation>
+      <translation>クローンを解除する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimUnclone.py" line="40"/>
       <source>Creates a selected clone object independent from its original</source>
-      <translation type="unfinished">Creates a selected clone object independent from its original</translation>
+      <translation>選択したクローン オブジェクトを元のオブジェクトから独立して作成します</translation>
     </message>
   </context>
   <context>
@@ -12609,12 +12609,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimViews.py" line="52"/>
       <source>Views Manager</source>
-      <translation type="unfinished">Views Manager</translation>
+      <translation>ビューマネージャー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="53"/>
       <source>Shows or hides the views manager</source>
-      <translation type="unfinished">Shows or hides the views manager</translation>
+      <translation>ビューマネージャーを表示または非表示にします</translation>
     </message>
   </context>
   <context>
@@ -12622,12 +12622,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="35"/>
       <source>Working Plane Front</source>
-      <translation type="unfinished">Working Plane Front</translation>
+      <translation>作業面の前面</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="36"/>
       <source>Sets the working plane to Front</source>
-      <translation type="unfinished">Sets the working plane to Front</translation>
+      <translation>作業面を正面に設定します</translation>
     </message>
   </context>
   <context>
@@ -12635,12 +12635,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="50"/>
       <source>Working Plane Side</source>
-      <translation type="unfinished">Working Plane Side</translation>
+      <translation>作業面側</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="51"/>
       <source>Sets the working plane to Side</source>
-      <translation type="unfinished">Sets the working plane to Side</translation>
+      <translation>作業平面を側面に設定します</translation>
     </message>
   </context>
   <context>
@@ -12648,12 +12648,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="65"/>
       <source>Working Plane Top</source>
-      <translation type="unfinished">Working Plane Top</translation>
+      <translation>作業面の上部</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="66"/>
       <source>Sets the working plane to Top</source>
-      <translation type="unfinished">Sets the working plane to Top</translation>
+      <translation>作業平面を上に設定します</translation>
     </message>
   </context>
   <context>
@@ -12661,12 +12661,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="80"/>
       <source>Working Plane View</source>
-      <translation type="unfinished">Working Plane View</translation>
+      <translation>作業面ビュー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWPCommands.py" line="84"/>
       <source>Aligns the view to the current item in BIM Views Manager or to the current working plane</source>
-      <translation type="unfinished">Aligns the view to the current item in BIM Views Manager or to the current working plane</translation>
+      <translation>BIM ビュー マネージャーの現在のアイテムまたは現在の作業面にビューを位置合わせします</translation>
     </message>
   </context>
   <context>
@@ -12674,12 +12674,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="49"/>
       <source>Shows the current unsaved changes in the IFC file</source>
-      <translation type="unfinished">Shows the current unsaved changes in the IFC file</translation>
+      <translation>IFC ファイル内の現在の保存されていない変更を表示します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="51"/>
       <source>IFC File Diff</source>
-      <translation type="unfinished">IFC File Diff</translation>
+      <translation>IFC ファイルの差分</translation>
     </message>
   </context>
   <context>
@@ -12687,12 +12687,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="72"/>
       <source>Expands the children of the selected objects or document</source>
-      <translation type="unfinished">Expands the children of the selected objects or document</translation>
+      <translation>選択したオブジェクトまたはドキュメントの子を展開します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="74"/>
       <source>IFC Expand</source>
-      <translation type="unfinished">IFC Expand</translation>
+      <translation>IFC 拡張</translation>
     </message>
   </context>
   <context>
@@ -12700,12 +12700,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="112"/>
       <source>Converts the active document to an IFC document</source>
-      <translation type="unfinished">Converts the active document to an IFC document</translation>
+      <translation>アクティブなドキュメントを IFC ドキュメントに変換します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="114"/>
       <source>Convert Document</source>
-      <translation type="unfinished">Convert Document</translation>
+      <translation>ドキュメントの変換</translation>
     </message>
   </context>
   <context>
@@ -12713,12 +12713,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="138"/>
       <source>Converts the current selection to an IFC project</source>
-      <translation type="unfinished">Converts the current selection to an IFC project</translation>
+      <translation>現在の選択内容を IFC プロジェクトに変換します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="140"/>
       <source>Convert to IFC Project</source>
-      <translation type="unfinished">Convert to IFC Project</translation>
+      <translation>IFC プロジェクトに変換</translation>
     </message>
   </context>
   <context>
@@ -12726,12 +12726,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="176"/>
       <source>Saves the current IFC document</source>
-      <translation type="unfinished">Saves the current IFC document</translation>
+      <translation>現在の IFC ドキュメントを保存します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="178"/>
       <source>Save IFC File</source>
-      <translation type="unfinished">Save IFC File</translation>
+      <translation>IFCファイルの保存</translation>
     </message>
   </context>
   <context>
@@ -12739,12 +12739,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="209"/>
       <source>Saves the current IFC document as another file</source>
-      <translation type="unfinished">Saves the current IFC document as another file</translation>
+      <translation>現在の IFC ドキュメントを別のファイルとして保存します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_commands.py" line="211"/>
       <source>Save IFC File As…</source>
-      <translation type="unfinished">Save IFC File As…</translation>
+      <translation>IFC ファイルに名前を付けて保存…</translation>
     </message>
   </context>
   <context>
@@ -12752,12 +12752,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="41"/>
       <source>Shows a dialog to update IfcOpenShell</source>
-      <translation type="unfinished">Shows a dialog to update IfcOpenShell</translation>
+      <translation>IfcOpenShell を更新するためのダイアログを表示します</translation>
     </message>
     <message>
       <location filename="../../nativeifc/ifc_openshell.py" line="43"/>
       <source>IfcOpenShell Update</source>
-      <translation type="unfinished">IfcOpenShell Update</translation>
+      <translation>IfcOpenShell アップデート</translation>
     </message>
   </context>
   <context>
@@ -12765,12 +12765,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="17"/>
       <source>BIM Setup</source>
-      <translation type="unfinished">BIM Setup</translation>
+      <translation>BIM セットアップ</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="230"/>
       <source>Preferred working units</source>
-      <translation type="unfinished">Preferred working units</translation>
+      <translation>優先作業単位</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="313"/>
@@ -12780,12 +12780,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="152"/>
       <source>Default text size</source>
-      <translation type="unfinished">Default text size</translation>
+      <translation>既定のテキストサイズ</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="57"/>
       <source>Default dimension style</source>
-      <translation type="unfinished">Default dimension style</translation>
+      <translation>既定の寸法スタイル</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="64"/>
@@ -12795,17 +12795,17 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="237"/>
       <source>Open a new document at startup</source>
-      <translation type="unfinished">Open a new document at startup</translation>
+      <translation>起動時に新しいドキュメントを開く</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="327"/>
       <source>Default line width</source>
-      <translation type="unfinished">Default line width</translation>
+      <translation>既定の線幅</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="159"/>
       <source>Number of backup files</source>
-      <translation type="unfinished">Number of backup files</translation>
+      <translation>バックアップファイルの数</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="293"/>
@@ -12815,57 +12815,57 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="283"/>
       <source>Default font</source>
-      <translation type="unfinished">Default font</translation>
+      <translation>既定のフォント</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="71"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to make FreeCAD start with a new blank document. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Create new document at start up&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Check this to make FreeCAD start with a new blank document. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Create new document at start up&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;これをチェックすると、FreeCAD が新しい空白のドキュメントから起動します。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;一般&amp;gt;ドキュメント&amp;gt;起動時に新しいドキュメントを作成&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="108"/>
       <source>Major grid line every</source>
-      <translation type="unfinished">Major grid line every</translation>
+      <translation>主グリッド線ごと</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="115"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The preferred unit that will be used everywhere: in dialogs, measurements and dimensions. However, any other unit can be entered anytime. Changing the default unit system anytime will not cause any modification to the model. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; General &amp;gt; Default unit system&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The preferred unit that will be used everywhere: in dialogs, measurements and dimensions. However, any other unit can be entered anytime. Changing the default unit system anytime will not cause any modification to the model. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; General &amp;gt; Default unit system&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ダイアログ、測定、寸法などあらゆる場所で使用される推奨単位。ただし、他の単位はいつでも入力できます。既定の単位系をいつ変更しても、モデルは変更されません。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;一般&amp;gt;一般&amp;gt;既定の単位系&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="166"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The number of decimals preferred in the interface controls and measurements. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; General &amp;gt; Number of decimals&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The number of decimals preferred in the interface controls and measurements. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; General &amp;gt; Number of decimals&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;インターフェース制御および測定で優先される小数点以下の桁数。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;一般&amp;gt;一般&amp;gt;小数点以下の桁数&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="176"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many small squares between each major line of the grid. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Grid and Snapping &amp;gt; Major lines every&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;How many small squares between each major line of the grid. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Grid and Snapping &amp;gt; Major lines every&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;グリッドの各主線の間にある小さな正方形の数。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;グリッドとスナップ&amp;gt;主な行ごと&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="189"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default dimension style. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Start/End arrow type, TechDraw &amp;gt; Dimensions &amp;gt; Arrow style&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default dimension style. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Start/End arrow type, TechDraw &amp;gt; Dimensions &amp;gt; Arrow style&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;既定の寸法スタイル。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;テキストと寸法&amp;gt;開始/終了矢印タイプ、TechDraw&amp;gt;寸法&amp;gt;矢印スタイル&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="253"/>
       <source>3D View background</source>
-      <translation type="unfinished">3D View background</translation>
+      <translation>3D ビューの背景</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="290"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default line width. Location in preferences: &lt;span style=" font-weight:600;"&gt;Part/Part Design &amp;gt; Shape Appearance &amp;gt; Line width &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default line width. Location in preferences: &lt;span style=" font-weight:600;"&gt;Part/Part Design &amp;gt; Shape Appearance &amp;gt; Line width &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;既定の線幅。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;パーツ/パーツ デザイン&amp;gt;形状の外観&amp;gt;線の幅&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="303"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The number of backup files to keep when saving a file. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Maximum number of backup files to keep when resaving document&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The number of backup files to keep when saving a file. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Maximum number of backup files to keep when resaving document&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ファイルを保存するときに保持するバックアップ ファイルの数。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;一般&amp;gt;ドキュメント&amp;gt;ドキュメントを再保存するときに保持するバックアップ ファイルの最大数&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="334"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The size of the smallest square of the grid. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Grid and Snapping &amp;gt; Grid spacing&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The size of the smallest square of the grid. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Grid and Snapping &amp;gt; Grid spacing&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;グリッドの最小の正方形のサイズ。環境設定の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;グリッドとスナップ&amp;gt;グリッド間隔&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="337"/>
@@ -12877,69 +12877,69 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="349"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for construction geometry. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; General &amp;gt; Construction geometry color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for construction geometry. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; General &amp;gt; Construction geometry color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;下書きジオメトリの既定の色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;一般&amp;gt;作図ジオメトリの色&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="356"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for faces in the 3D View. Location in preferences: &lt;span style=" font-weight:600;"&gt;Part/Part Design &amp;gt; Shape Appearance &amp;gt; Shape color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for faces in the 3D View. Location in preferences: &lt;span style=" font-weight:600;"&gt;Part/Part Design &amp;gt; Shape Appearance &amp;gt; Shape color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3D ビューの面の既定の色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;パーツ/パーツ デザイン&amp;gt;形状の外観&amp;gt;形状の色&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="384"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for helper objects such as axes. Location in preferences: &lt;span style=" font-weight:600;"&gt;BIM &amp;gt; Defaults &amp;gt; Helper color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for helper objects such as axes. Location in preferences: &lt;span style=" font-weight:600;"&gt;BIM &amp;gt; Defaults &amp;gt; Helper color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;軸などのヘルパー オブジェクトの既定の色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;BIM&amp;gt;既定&amp;gt;ヘルパー カラー&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="398"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for lines in the 3D View. Location in preferences: &lt;span style=" font-weight:600;"&gt;Part/Part Design &amp;gt; Shape Appearance &amp;gt; Line color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for lines in the 3D View. Location in preferences: &lt;span style=" font-weight:600;"&gt;Part/Part Design &amp;gt; Shape Appearance &amp;gt; Line color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3D ビューの線の既定の色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;パーツ/パーツ デザイン&amp;gt;形状の外観&amp;gt;線の色&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="405"/>
       <source>Gradient top</source>
-      <translation type="unfinished">Gradient top</translation>
+      <translation>グラデーショントップ</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="412"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The top color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The top color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3D ビューの背景グラデーションの上部の色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;表示&amp;gt;カラー&amp;gt;線形グラデーション&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="426"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The bottom color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The bottom color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;3D ビューの背景グラデーションの下部の色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;表示&amp;gt;カラー&amp;gt;線形グラデーション&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="447"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The 3D View background color when simple color is enabled. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Simple color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The 3D View background color when simple color is enabled. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Simple color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;シンプルカラーが有効な場合の 3D ビューの背景色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;表示&amp;gt;カラー&amp;gt;シンプルカラー&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="454"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for texts. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Text color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default color for texts. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Text color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;テキストの既定の色。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;テキストと寸法&amp;gt;テキストの色&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="486"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default size of texts. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Font size, TechDraw &amp;gt; Dimensions &amp;gt; Font size&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The default size of texts. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Font size, TechDraw &amp;gt; Dimensions &amp;gt; Font size&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;テキストの既定のサイズ。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;テキストと寸法&amp;gt;フォント サイズ、TechDraw&amp;gt;寸法&amp;gt;フォント サイズ&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="543"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default dimension arrow size. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Start/End arrow size, TechDraw &amp;gt; Dimensions &amp;gt; Arrow size
             &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default dimension arrow size. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Start/End arrow size, TechDraw &amp;gt; Dimensions &amp;gt; Arrow size
-            &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;既定の寸法矢印のサイズ。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;テキストと寸法&amp;gt;開始/終了矢印のサイズ、TechDraw&amp;gt;寸法&amp;gt;矢印のサイズ
+&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="557"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default font. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Font name, TechDraw &amp;gt; General &amp;gt; Label font&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default font. Location in preferences: &lt;span style=" font-weight:600;"&gt;Draft &amp;gt; Texts and Dimensions &amp;gt; Font name, TechDraw &amp;gt; General &amp;gt; Label font&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;既定のフォント。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;ドラフト&amp;gt;テキストと寸法&amp;gt;フォント名、TechDraw&amp;gt;一般&amp;gt;ラベル フォント&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="575"/>
       <source>Auto (continuously adapts to the current view)</source>
-      <translation type="unfinished">Auto (continuously adapts to the current view)</translation>
+      <translation>自動 (現在のビューに継続的に適応します)</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="580"/>
@@ -12959,7 +12959,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
       <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
+      <translation>システムに&lt;b&gt;IfcOpenShell&lt;/b&gt;がありません。FreeCADでIFCファイルをインポート・エクスポートするには、IfcOpenShellが必要です。詳しくは&lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;Wikiの該当ページ&lt;/a&gt;を参照するか、&lt;a href="#install"&gt;そのままダウンロードしてインストール&lt;/a&gt;してください。&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>
@@ -12969,32 +12969,32 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="23"/>
       <source>This dialog will help set FreeCAD up for efficient BIM workflow by setting a couple FreeCAD options. This dialog can be accessed again anytime from menu Manage -&gt; Setup, and more options are available under the edit -&gt; preferences menu.</source>
-      <translation type="unfinished">This dialog will help set FreeCAD up for efficient BIM workflow by setting a couple FreeCAD options. This dialog can be accessed again anytime from menu Manage -&gt; Setup, and more options are available under the edit -&gt; preferences menu.</translation>
+      <translation>このダイアログは、いくつかの FreeCAD オプションを設定することにより、FreeCAD を効率的な BIM ワークフローに設定するのに役立ちます。このダイアログには、[管理] -&gt; [セットアップ] メニューからいつでも再度アクセスできます。また、[編集] -&gt; [設定] メニューでさらに多くのオプションを利用できます。</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="33"/>
       <source>Hover the mouse on each setting for additional info</source>
-      <translation type="unfinished">Hover the mouse on each setting for additional info</translation>
+      <translation>各設定にマウスを置くと追加情報が表示されます</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="81"/>
       <source>Choose one of the presets in this list to fill all the settings below with predetermined values</source>
-      <translation type="unfinished">Choose one of the presets in this list to fill all the settings below with predetermined values</translation>
+      <translation>このリストからプリセットの 一つを選択して、以下のすべての設定を事前に決定した値で満たします</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="85"/>
       <source>Choose the preferred working unit</source>
-      <translation type="unfinished">Choose the preferred working unit</translation>
+      <translation>優先する作業単位を選択してください</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="100"/>
       <source>US/Imperial</source>
-      <translation type="unfinished">US/Imperial</translation>
+      <translation>米国/帝国</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="119"/>
       <source>Millimeters</source>
-      <translation type="unfinished">Millimeters</translation>
+      <translation>ミリメートル</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="134"/>
@@ -13004,12 +13004,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="139"/>
       <source>Feet</source>
-      <translation type="unfinished">Feet</translation>
+      <translation>足</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="144"/>
       <source>Architectural</source>
-      <translation type="unfinished">Architectural</translation>
+      <translation>建築</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="193"/>
@@ -13024,12 +13024,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="203"/>
       <source>slash</source>
-      <translation type="unfinished">slash</translation>
+      <translation>スラッシュ</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="208"/>
       <source>thick slash</source>
-      <translation type="unfinished">thick slash</translation>
+      <translation>太いスラッシュ</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="363"/>
@@ -13039,7 +13039,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="370"/>
       <source>Helpers</source>
-      <translation type="unfinished">Helpers</translation>
+      <translation>ヘルパー</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="377"/>
@@ -13054,12 +13054,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="419"/>
       <source>Gradient bottom</source>
-      <translation type="unfinished">Gradient bottom</translation>
+      <translation>グラデーションボトム</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="433"/>
       <source>Plain background</source>
-      <translation type="unfinished">Plain background</translation>
+      <translation>無地の背景</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="440"/>
@@ -13069,32 +13069,32 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="463"/>
       <source>The altitude of the camera when a blank file is created. Recommended values are between 5 (view a few centimeters wide) and 5000 (view a few meters wide)</source>
-      <translation type="unfinished">The altitude of the camera when a blank file is created. Recommended values are between 5 (view a few centimeters wide) and 5000 (view a few meters wide)</translation>
+      <translation>空のファイルが作成されたときのカメラの高度。推奨値は 5 (数センチメートルの幅で表示) ～ 5000 (数メートル幅で表示) です</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="476"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Name (optional). You can also add an email address like this: John Doe &amp;lt;john@doe.com&amp;gt;. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Author name&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Name (optional). You can also add an email address like this: John Doe &amp;lt;john@doe.com&amp;gt;. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Author name&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;名前 (オプション)。次のような電子メール アドレスを追加することもできます: John Doe&amp;lt;john@doe.com&amp;gt;。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;一般&amp;gt;ドキュメント&amp;gt;著者名&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="506"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Optional license to use for new files. Keep &amp;quot;All rights reserved&amp;quot; if no license is preferred. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Default license&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Optional license to use for new files. Keep &amp;quot;All rights reserved&amp;quot; if no license is preferred. Location in preferences: &lt;span style=" font-weight:600;"&gt;General &amp;gt; Document &amp;gt; Default license&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;新しいファイルに使用するオプションのライセンス。ライセンスを希望しない場合は、&amp;quot;の全著作権所有&amp;quot;を保持してください。環境設定内の場所:&lt;span style=" font-weight:600;"&gt;一般&amp;gt;ドキュメント&amp;gt;既定のライセンス&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="564"/>
       <source>Default author for new files</source>
-      <translation type="unfinished">Default author for new files</translation>
+      <translation>新しいファイルの既定の作成者</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="179"/>
       <source> square(s)</source>
-      <translation type="unfinished"> square(s)</translation>
+      <translation> マス（グリッド）</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="510"/>
       <source>All rights reserved (no specific license)</source>
-      <translation type="unfinished">All rights reserved (no specific license)</translation>
+      <translation>すべての著作権は留保されています (特定のライセンスはありません)</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="320"/>
@@ -13104,44 +13104,44 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="499"/>
       <source>Default dimension arrow size</source>
-      <translation type="unfinished">Default dimension arrow size</translation>
+      <translation>既定の寸法矢印のサイズ</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="604"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Tip&lt;/span&gt;: The appropriate snapping modes on the Snapping toolbar can be set. Enabling only the snap positions needed will make drawing in FreeCAD considerably faster.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Tip&lt;/span&gt;: The appropriate snapping modes on the Snapping toolbar can be set. Enabling only the snap positions needed will make drawing in FreeCAD considerably faster.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;ヒント&lt;/span&gt;: スナップ ツールバーで適切なスナップ モードを設定できます。必要なスナップ位置のみを有効にすると、FreeCAD での描画が大幅に高速化されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="614"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Tip&lt;/b&gt;: The currently installed FreeCAD version is %1. Consider using the &lt;a href="https://github.com/FreeCAD/FreeCAD/releases"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;latest development version %2&lt;/span&gt;&lt;/a&gt;, which brings all the latest improvements to FreeCAD.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Tip&lt;/b&gt;: The currently installed FreeCAD version is %1. Consider using the &lt;a href="https://github.com/FreeCAD/FreeCAD/releases"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;latest development version %2&lt;/span&gt;&lt;/a&gt;, which brings all the latest improvements to FreeCAD.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;ヒント&lt;/b&gt;: 現在インストールされている FreeCAD のバージョンは%1です。 FreeCAD に最新の改良点をすべてもたらした&lt;a href="https://github.com/FreeCAD/FreeCAD/releases"&gt;&lt;span style=" text-decoration: underline; color:#0000ff;"&gt;最新開発バージョン%2&lt;/span&gt;&lt;/a&gt;の使用を検討してください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="627"/>
       <source>Missing Workbenches</source>
-      <translation type="unfinished">Missing Workbenches</translation>
+      <translation>不足しているワークベンチ</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="244"/>
       <source>Fill with default values</source>
-      <translation type="unfinished">Fill with default values</translation>
+      <translation>既定値を入力します</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="90"/>
       <location filename="../ui/dialogSetup.ui" line="124"/>
       <source>Centimeters</source>
-      <translation type="unfinished">Centimeters</translation>
+      <translation>センチメートル</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="95"/>
       <location filename="../ui/dialogSetup.ui" line="129"/>
       <source>Meters</source>
-      <translation type="unfinished">Meters</translation>
+      <translation>メートル</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="216"/>
       <source>Default camera altitude</source>
-      <translation type="unfinished">Default camera altitude</translation>
+      <translation>既定のカメラ高度</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="571"/>
@@ -13151,7 +13151,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="267"/>
       <source>Geometry color</source>
-      <translation type="unfinished">Geometry color</translation>
+      <translation>ジオメトリの色</translation>
     </message>
   </context>
   <context>
@@ -13159,12 +13159,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="273"/>
       <source>Remove Shape From BIM</source>
-      <translation type="unfinished">Remove Shape From BIM</translation>
+      <translation>BIM から形状を削除</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="276"/>
       <source>Removes cubic shapes from BIM components</source>
-      <translation type="unfinished">Removes cubic shapes from BIM components</translation>
+      <translation>BIM コンポーネントから立方体形状を削除します</translation>
     </message>
   </context>
   <context>
@@ -13172,12 +13172,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimDrawingView.py" line="42"/>
       <source>2D Drawing</source>
-      <translation type="unfinished">2D Drawing</translation>
+      <translation>2D 図面</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDrawingView.py" line="46"/>
       <source>Creates a drawing container to contain elements of a 2D view</source>
-      <translation type="unfinished">Creates a drawing container to contain elements of a 2D view</translation>
+      <translation>2D ビューの要素を含む描画コンテナを作成します</translation>
     </message>
   </context>
   <context>
@@ -13185,7 +13185,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../InitGui.py" line="382"/>
       <source>Generic 3D Tools</source>
-      <translation type="unfinished">Generic 3D Tools</translation>
+      <translation>汎用 3D ツール</translation>
     </message>
   </context>
   <context>
@@ -13193,7 +13193,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../InitGui.py" line="400"/>
       <source>Create 2D Views</source>
-      <translation type="unfinished">Create 2D Views</translation>
+      <translation>2D ビューの作成</translation>
     </message>
   </context>
   <context>
@@ -13201,12 +13201,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="96"/>
       <source>Remove Component</source>
-      <translation type="unfinished">Remove Component</translation>
+      <translation>コンポーネントの削除</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="100"/>
       <source>Removes the selected components from their parents, or creates a hole in a component</source>
-      <translation type="unfinished">Removes the selected components from their parents, or creates a hole in a component</translation>
+      <translation>選択したコンポーネントを親から削除するか、コンポーネントに穴を作成します</translation>
     </message>
   </context>
   <context>
@@ -13214,12 +13214,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="375"/>
       <source>Toggle IFC B-Rep Flag</source>
-      <translation type="unfinished">Toggle IFC B-Rep Flag</translation>
+      <translation>IFC B-Rep フラグの切り替え</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="378"/>
       <source>Forces an object to be exported as B-rep or not</source>
-      <translation type="unfinished">Forces an object to be exported as B-rep or not</translation>
+      <translation>オブジェクトを B-rep としてエクスポートするかどうかを強制します</translation>
     </message>
   </context>
   <context>
@@ -13227,12 +13227,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="464"/>
       <source>New IFC Spreadsheet</source>
-      <translation type="unfinished">New IFC Spreadsheet</translation>
+      <translation>新しい IFC スプレッドシート</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="468"/>
       <source>Creates a spreadsheet to store IFC properties of an object</source>
-      <translation type="unfinished">Creates a spreadsheet to store IFC properties of an object</translation>
+      <translation>オブジェクトの IFC プロパティを保存するスプレッドシートを作成します</translation>
     </message>
   </context>
   <context>
@@ -13240,12 +13240,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimClassification.py" line="40"/>
       <source>Manage Classification</source>
-      <translation type="unfinished">Manage Classification</translation>
+      <translation>分類の管理</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimClassification.py" line="44"/>
       <source>Manages classification systems and apply classification to objects</source>
-      <translation type="unfinished">Manages classification systems and apply classification to objects</translation>
+      <translation>分類システムを管理し、オブジェクトに分類を適用します</translation>
     </message>
   </context>
   <context>
@@ -13253,12 +13253,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimDimensions.py" line="40"/>
       <source>Aligned Dimension</source>
-      <translation type="unfinished">Aligned Dimension</translation>
+      <translation>整列寸法</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimDimensions.py" line="41"/>
       <source>Creates an aligned dimension</source>
-      <translation type="unfinished">Creates an aligned dimension</translation>
+      <translation>位置合わせされた寸法を作成します</translation>
     </message>
   </context>
   <context>
@@ -13271,7 +13271,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimDimensions.py" line="57"/>
       <source>Creates an horizontal dimension</source>
-      <translation type="unfinished">Creates an horizontal dimension</translation>
+      <translation>水平寸法を作成します</translation>
     </message>
   </context>
   <context>
@@ -13284,7 +13284,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimDimensions.py" line="77"/>
       <source>Creates a vertical dimension</source>
-      <translation type="unfinished">Creates a vertical dimension</translation>
+      <translation>垂直寸法を作成します</translation>
     </message>
   </context>
   <context>
@@ -13292,12 +13292,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimIfcElements.py" line="36"/>
       <source>Manage IFC Elements</source>
-      <translation type="unfinished">Manage IFC Elements</translation>
+      <translation>IFC要素の管理</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcElements.py" line="40"/>
       <source>Manages how the different elements of the BIM project will be exported to IFC</source>
-      <translation type="unfinished">Manages how the different elements of the BIM project will be exported to IFC</translation>
+      <translation>BIM プロジェクトのさまざまな要素を IFC にエクスポートする方法を管理します</translation>
     </message>
   </context>
   <context>
@@ -13305,12 +13305,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="41"/>
       <source>IFC Explorer</source>
-      <translation type="unfinished">IFC Explorer</translation>
+      <translation>IFC エクスプローラー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcExplorer.py" line="42"/>
       <source>Opens the IFC explorer utility</source>
-      <translation type="unfinished">Opens the IFC explorer utility</translation>
+      <translation>IFCエクスプローラーユーティリティを開きます</translation>
     </message>
   </context>
   <context>
@@ -13318,12 +13318,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="41"/>
       <source>Manage IFC Properties</source>
-      <translation type="unfinished">Manage IFC Properties</translation>
+      <translation>IFCプロパティの管理</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="45"/>
       <source>Manages the different IFC properties of the BIM objects</source>
-      <translation type="unfinished">Manages the different IFC properties of the BIM objects</translation>
+      <translation>BIM オブジェクトのさまざまな IFC プロパティを管理します</translation>
     </message>
   </context>
   <context>
@@ -13331,12 +13331,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="69"/>
       <source>Manage IFC Quantities</source>
-      <translation type="unfinished">Manage IFC Quantities</translation>
+      <translation>IFC数量の管理</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="73"/>
       <source>Manages how the quantities of different elements of the BIM project will be exported to IFC</source>
-      <translation type="unfinished">Manages how the quantities of different elements of the BIM project will be exported to IFC</translation>
+      <translation>BIM プロジェクトのさまざまな要素の数量を IFC にエクスポートする方法を管理します</translation>
     </message>
   </context>
   <context>
@@ -13344,12 +13344,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimLayers.py" line="54"/>
       <source>Manage Layers</source>
-      <translation type="unfinished">Manage Layers</translation>
+      <translation>レイヤーの管理</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimLayers.py" line="57"/>
       <source>Sets/modifies the different layers of your BIM project</source>
-      <translation type="unfinished">Sets/modifies the different layers of your BIM project</translation>
+      <translation>BIM プロジェクトのさまざまなレイヤーを設定/変更します</translation>
     </message>
   </context>
   <context>
@@ -13357,12 +13357,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="50"/>
       <source>Setup Project</source>
-      <translation type="unfinished">Setup Project</translation>
+      <translation>プロジェクトのセットアップ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="51"/>
       <source>Creates or manages a BIM project</source>
-      <translation type="unfinished">Creates or manages a BIM project</translation>
+      <translation>BIM プロジェクトを作成または管理します</translation>
     </message>
   </context>
   <context>
@@ -13370,12 +13370,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimReextrude.py" line="35"/>
       <source>Re-Extrude</source>
-      <translation type="unfinished">Re-Extrude</translation>
+      <translation>再押し出し</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimReextrude.py" line="38"/>
       <source>Recreates an extruded structure from a selected face</source>
-      <translation type="unfinished">Recreates an extruded structure from a selected face</translation>
+      <translation>選択した面から押し出し構造を再作成します</translation>
     </message>
   </context>
   <context>
@@ -13383,12 +13383,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimReorder.py" line="36"/>
       <source>Reorder Children</source>
-      <translation type="unfinished">Reorder Children</translation>
+      <translation>子を並べ替える</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimReorder.py" line="38"/>
       <source>Reorders children of the selected object</source>
-      <translation type="unfinished">Reorders children of the selected object</translation>
+      <translation>選択したオブジェクトの子の順序を変更します</translation>
     </message>
   </context>
   <context>
@@ -13396,12 +13396,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="39"/>
       <source>BIM Setup</source>
-      <translation type="unfinished">BIM Setup</translation>
+      <translation>BIM セットアップ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="42"/>
       <source>Sets common FreeCAD preferences for a BIM workflow</source>
-      <translation type="unfinished">Sets common FreeCAD preferences for a BIM workflow</translation>
+      <translation>BIM ワークフローの一般的な FreeCAD 設定を設定します</translation>
     </message>
   </context>
   <context>
@@ -13429,7 +13429,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../bimcommands/BimSimpleCopy.py" line="36"/>
       <source>Creates a simple non-parametric copy</source>
-      <translation type="unfinished">Creates a simple non-parametric copy</translation>
+      <translation>単純なノンパラメトリックコピーを作成します</translation>
     </message>
   </context>
   <context>
@@ -13437,16 +13437,16 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../bimcommands/BimTDView.py" line="35"/>
       <source>New View</source>
-      <translation type="unfinished">New View</translation>
+      <translation>新しいビュー</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTDView.py" line="41"/>
       <source>Inserts a drawing view on a page.
 To choose where to insert the view when multiple pages are available,
 select both the view and the page before executing the command.</source>
-      <translation type="unfinished">Inserts a drawing view on a page.
-To choose where to insert the view when multiple pages are available,
-select both the view and the page before executing the command.</translation>
+      <translation>ページに図面ビューを挿入します。
+複数のページが使用可能な場合にビューを挿入する場所を選択するには、
+コマンドを実行する前に、ビューとページの両方を選択してください。</translation>
     </message>
   </context>
   <context>
@@ -13454,12 +13454,12 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../../bimcommands/BimWelcome.py" line="36"/>
       <source>BIM Welcome Screen</source>
-      <translation type="unfinished">BIM Welcome Screen</translation>
+      <translation>BIM のようこそ画面</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWelcome.py" line="37"/>
       <source>Shows the BIM workbench welcome screen</source>
-      <translation type="unfinished">Shows the BIM workbench welcome screen</translation>
+      <translation>BIM ワークベンチのようこそ画面を表示します</translation>
     </message>
   </context>
   <context>
@@ -13467,12 +13467,12 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../../bimcommands/BimWindows.py" line="35"/>
       <source>Manage Doors and Windows</source>
-      <translation type="unfinished">Manage Doors and Windows</translation>
+      <translation>ドアと窓を管理する</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWindows.py" line="39"/>
       <source>Manages the different doors and windows of the BIM project</source>
-      <translation type="unfinished">Manages the different doors and windows of the BIM project</translation>
+      <translation>BIM プロジェクトのさまざまなドアと窓を管理します</translation>
     </message>
   </context>
   <context>
@@ -13480,22 +13480,22 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../ui/dialogClassification.ui" line="14"/>
       <source>Classification Manager</source>
-      <translation type="unfinished">Classification Manager</translation>
+      <translation>分類マネージャー</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="42"/>
       <source>Objects &amp;&amp; Materials</source>
-      <translation type="unfinished">Objects &amp;&amp; Materials</translation>
+      <translation>オブジェクトとマテリアル</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="48"/>
       <source>Only visible objects</source>
-      <translation type="unfinished">Only visible objects</translation>
+      <translation>目に見えるオブジェクトのみ</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="60"/>
       <source>Sort by</source>
-      <translation type="unfinished">Sort by</translation>
+      <translation>並べ替え順</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="68"/>
@@ -13520,7 +13520,7 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../ui/dialogClassification.ui" line="120"/>
       <source>Object/Material</source>
-      <translation type="unfinished">Object/Material</translation>
+      <translation>オブジェクト/マテリアル</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="125"/>
@@ -13530,42 +13530,42 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../ui/dialogClassification.ui" line="134"/>
       <source>Available classification systems</source>
-      <translation type="unfinished">Available classification systems</translation>
+      <translation>利用可能な分類システム</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="140"/>
       <source>Classification systems found on this computer</source>
-      <translation type="unfinished">Classification systems found on this computer</translation>
+      <translation>このコンピュータで見つかった分類システム</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="176"/>
       <source>Apply the selected class to selected objects</source>
-      <translation type="unfinished">Apply the selected class to selected objects</translation>
+      <translation>選択したクラスを選択したオブジェクトに適用します</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="179"/>
       <source>&lt;&lt; Apply to Selected</source>
-      <translation type="unfinished">&lt;&lt; Apply to Selected</translation>
+      <translation>&lt;&lt; 選択したものに適用</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="186"/>
       <source>Use this class as object name</source>
-      <translation type="unfinished">Use this class as object name</translation>
+      <translation>このクラスをオブジェクト名として使用します</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="189"/>
       <source>&lt;&lt; Set as Name</source>
-      <translation type="unfinished">&lt;&lt; Set as Name</translation>
+      <translation>&lt;&lt; 名前として設定</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="198"/>
       <source>Prefix with classification system name</source>
-      <translation type="unfinished">Prefix with classification system name</translation>
+      <translation>分類システム名の接頭辞</translation>
     </message>
     <message>
       <location filename="../ui/dialogClassification.ui" line="212"/>
       <source>XML or IFC files of several classification systems can be downloaded from &lt;a href="https://github.com/IfcOpenShell/IfcOpenShell/tree/v0.8.0/src/bonsai/bonsai/bim/data/classifications"&gt;https://github.com/IfcOpenShell/IfcOpenShell/tree/v0.8.0/src/bonsai/bonsai/bim/data/classifications&lt;/a&gt; and placed in %s</source>
-      <translation type="unfinished">XML or IFC files of several classification systems can be downloaded from &lt;a href="https://github.com/IfcOpenShell/IfcOpenShell/tree/v0.8.0/src/bonsai/bonsai/bim/data/classifications"&gt;https://github.com/IfcOpenShell/IfcOpenShell/tree/v0.8.0/src/bonsai/bonsai/bim/data/classifications&lt;/a&gt; and placed in %s</translation>
+      <translation>いくつかの分類システムの XML または IFC ファイルを&lt;a href="https://github.com/IfcOpenShell/IfcOpenShell/tree/v0.8.0/src/bonsai/bonsai/bim/data/classifications"&gt;https://github.com/IfcOpenShell/IfcOpenShell/tree/v0.8.0/src/bonsai/bonsai/bim/data/classifications&lt;/a&gt;からダウンロードし、%sに配置できます</translation>
     </message>
   </context>
   <context>
@@ -13573,7 +13573,21 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../ui/dialogDiff.ui" line="14"/>
       <source>IFC Difference</source>
-      <translation type="unfinished">IFC Difference</translation>
+      <translation>IFCの違い</translation>
+    </message>
+  </context>
+  <context>
+    <name>Command</name>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="128"/>
+      <source>Edit Covering</source>
+      <translation>カバーの編集</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1758"/>
+      <location filename="../../bimcommands/BimCovering.py" line="97"/>
+      <source>Create Covering</source>
+      <translation>カバーリングの作成</translation>
     </message>
   </context>
   <context>
@@ -13582,134 +13596,7 @@ select both the view and the page before executing the command.</translation>
       <location filename="../../BimStatus.py" line="105"/>
       <source>BIM Status Widget</source>
       <comment>A context menu action used to show or hide this toolbar widget</comment>
-      <translation type="unfinished">BIM Status Widget</translation>
-    </message>
-  </context>
-  <context>
-    <name>Command</name>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="128"/>
-      <source>Edit Covering</source>
-      <translation type="unfinished">Edit Covering</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1758"/>
-      <location filename="../../bimcommands/BimCovering.py" line="97"/>
-      <source>Create Covering</source>
-      <translation type="unfinished">Create Covering</translation>
-    </message>
-  </context>
-  <context>
-    <name>ArchSql</name>
-    <message>
-      <location filename="../../ArchSql.py" line="578"/>
-      <location filename="../../ArchSql.py" line="591"/>
-      <location filename="../../ArchSql.py" line="604"/>
-      <location filename="../../ArchSql.py" line="617"/>
-      <source>Aggregate</source>
-      <translation type="unfinished">Aggregate</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="580"/>
-      <source>Counts rows that match criteria.</source>
-      <translation type="unfinished">Counts rows that match criteria.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="593"/>
-      <source>Calculates the sum of a numerical property.</source>
-      <translation type="unfinished">Calculates the sum of a numerical property.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="606"/>
-      <source>Finds the minimum value of a property.</source>
-      <translation type="unfinished">Finds the minimum value of a property.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="619"/>
-      <source>Finds the maximum value of a property.</source>
-      <translation type="unfinished">Finds the maximum value of a property.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="663"/>
-      <location filename="../../ArchSql.py" line="746"/>
-      <source>Utility</source>
-      <translation type="unfinished">Utility</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="665"/>
-      <source>Returns the object's BIM type (e.g., 'Wall').</source>
-      <translation type="unfinished">Returns the object's BIM type (e.g., 'Wall').</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="683"/>
-      <location filename="../../ArchSql.py" line="703"/>
-      <location filename="../../ArchSql.py" line="723"/>
-      <source>String</source>
-      <translation>文字列</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="685"/>
-      <source>Converts text to lowercase.</source>
-      <translation type="unfinished">Converts text to lowercase.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="705"/>
-      <source>Converts text to uppercase.</source>
-      <translation type="unfinished">Converts text to uppercase.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="725"/>
-      <source>Joins multiple strings and properties together.</source>
-      <translation type="unfinished">Joins multiple strings and properties together.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="750"/>
-      <source>Converts a Quantity to a different unit (e.g., CONVERT(Length, 'm')).</source>
-      <translation type="unfinished">Converts a Quantity to a different unit (e.g., CONVERT(Length, 'm')).</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="843"/>
-      <location filename="../../ArchSql.py" line="873"/>
-      <location filename="../../ArchSql.py" line="922"/>
-      <source>Hierarchical</source>
-      <translation type="unfinished">Hierarchical</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="845"/>
-      <source>Selects direct child objects of a given parent set.</source>
-      <translation type="unfinished">Selects direct child objects of a given parent set.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="877"/>
-      <source>Selects all descendant objects of a given set, traversing the full hierarchy.</source>
-      <translation type="unfinished">Selects all descendant objects of a given set, traversing the full hierarchy.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSql.py" line="926"/>
-      <source>Returns the immediate, architecturally significant parent of an object.</source>
-      <translation type="unfinished">Returns the immediate, architecturally significant parent of an object.</translation>
-    </message>
-  </context>
-  <context>
-    <name>ArchComponent</name>
-    <message>
-      <location filename="../../ArchWall.py" line="1497"/>
-      <source>Unsupported Base</source>
-      <translation type="unfinished">Unsupported Base</translation>
-    </message>
-    <message>
-      <location filename="../../ArchWall.py" line="1502"/>
-      <source>The base of this wall is not a single straight line.</source>
-      <translation type="unfinished">The base of this wall is not a single straight line.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchWall.py" line="1509"/>
-      <source>Removing the base of this complex wall will alter its shape and reset its position.
-
-Do you want to proceed?</source>
-      <translation type="unfinished">Removing the base of this complex wall will alter its shape and reset its position.
-
-Do you want to proceed?</translation>
+      <translation>BIM ステータス ウィジェット</translation>
     </message>
   </context>
   <context>
@@ -13725,7 +13612,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../InitGui.py" line="251"/>
       <source>Spline Tools</source>
-      <translation type="unfinished">Spline Tools</translation>
+      <translation>スプラインツール</translation>
     </message>
   </context>
   <context>
@@ -13733,7 +13620,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../InitGui.py" line="263"/>
       <source>Axis Tools</source>
-      <translation type="unfinished">Axis Tools</translation>
+      <translation>軸ツール</translation>
     </message>
   </context>
   <context>
@@ -13741,7 +13628,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../InitGui.py" line="276"/>
       <source>Offset Tools</source>
-      <translation type="unfinished">Offset Tools</translation>
+      <translation>オフセットツール</translation>
     </message>
   </context>
   <context>
@@ -13765,7 +13652,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../InitGui.py" line="320"/>
       <source>Extrude Tools</source>
-      <translation type="unfinished">Extrude Tools</translation>
+      <translation>押し出しツール</translation>
     </message>
   </context>
   <context>
@@ -13773,7 +13660,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../InitGui.py" line="337"/>
       <source>IFC Management</source>
-      <translation type="unfinished">IFC Management</translation>
+      <translation>IFC管理</translation>
     </message>
   </context>
   <context>
@@ -13781,7 +13668,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../InitGui.py" line="349"/>
       <source>Report Tools</source>
-      <translation type="unfinished">Report Tools</translation>
+      <translation>レポートツール</translation>
     </message>
   </context>
   <context>
@@ -13789,7 +13676,120 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../InitGui.py" line="361"/>
       <source>Cloning Tools</source>
-      <translation type="unfinished">Cloning Tools</translation>
+      <translation>クローン作成ツール</translation>
+    </message>
+  </context>
+  <context>
+    <name>ArchSql</name>
+    <message>
+      <location filename="../../ArchSql.py" line="578"/>
+      <location filename="../../ArchSql.py" line="591"/>
+      <location filename="../../ArchSql.py" line="604"/>
+      <location filename="../../ArchSql.py" line="617"/>
+      <source>Aggregate</source>
+      <translation>集合体</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="580"/>
+      <source>Counts rows that match criteria.</source>
+      <translation>条件に一致する行をカウントします。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="593"/>
+      <source>Calculates the sum of a numerical property.</source>
+      <translation>数値プロパティの合計を計算します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="606"/>
+      <source>Finds the minimum value of a property.</source>
+      <translation>プロパティの最小値を見つけます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="619"/>
+      <source>Finds the maximum value of a property.</source>
+      <translation>プロパティの最大値を見つけます。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="663"/>
+      <location filename="../../ArchSql.py" line="746"/>
+      <source>Utility</source>
+      <translation>ユーティリティ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="665"/>
+      <source>Returns the object's BIM type (e.g., 'Wall').</source>
+      <translation>オブジェクトの BIM タイプ (「壁」など) を返します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="683"/>
+      <location filename="../../ArchSql.py" line="703"/>
+      <location filename="../../ArchSql.py" line="723"/>
+      <source>String</source>
+      <translation>文字列</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="685"/>
+      <source>Converts text to lowercase.</source>
+      <translation>テキストを小文字に変換します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="705"/>
+      <source>Converts text to uppercase.</source>
+      <translation>テキストを大文字に変換します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="725"/>
+      <source>Joins multiple strings and properties together.</source>
+      <translation>複数の文字列とプロパティを結合します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="750"/>
+      <source>Converts a Quantity to a different unit (e.g., CONVERT(Length, 'm')).</source>
+      <translation>数量を別の単位に変換します (例: CONVERT(Length, 'm'))。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="843"/>
+      <location filename="../../ArchSql.py" line="873"/>
+      <location filename="../../ArchSql.py" line="922"/>
+      <source>Hierarchical</source>
+      <translation>階層的</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="845"/>
+      <source>Selects direct child objects of a given parent set.</source>
+      <translation>指定された親セットの直接の子オブジェクトを選択します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="877"/>
+      <source>Selects all descendant objects of a given set, traversing the full hierarchy.</source>
+      <translation>階層全体を横断して、指定されたセットのすべての子孫オブジェクトを選択します。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSql.py" line="926"/>
+      <source>Returns the immediate, architecturally significant parent of an object.</source>
+      <translation>オブジェクトの直接の、アーキテクチャ上重要な親を返します。</translation>
+    </message>
+  </context>
+  <context>
+    <name>ArchComponent</name>
+    <message>
+      <location filename="../../ArchWall.py" line="1497"/>
+      <source>Unsupported Base</source>
+      <translation>サポートされていないベース</translation>
+    </message>
+    <message>
+      <location filename="../../ArchWall.py" line="1502"/>
+      <source>The base of this wall is not a single straight line.</source>
+      <translation>この壁の底面は一本の直線ではありません。</translation>
+    </message>
+    <message>
+      <location filename="../../ArchWall.py" line="1509"/>
+      <source>Removing the base of this complex wall will alter its shape and reset its position.
+
+Do you want to proceed?</source>
+      <translation>この複雑な壁の基部を取り除くと、その形状が変化し、その位置がリセットされます。
+
+続行しますか？</translation>
     </message>
   </context>
   <context>
@@ -13797,25 +13797,12 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../bimcommands/BimShape2DView.py" line="115"/>
       <source>Section Cut</source>
-      <translation type="unfinished">Section Cut</translation>
+      <translation>セクションカット</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimShape2DView.py" line="120"/>
       <source>Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.</source>
-      <translation type="unfinished">Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Ungroup</name>
-    <message>
-      <location filename="../../bimcommands/BimUngroup.py" line="35"/>
-      <source>Remove From Group</source>
-      <translation type="unfinished">Remove From Group</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimUngroup.py" line="38"/>
-      <source>Removes this object from its parent group</source>
-      <translation type="unfinished">Removes this object from its parent group</translation>
+      <translation>選択したオブジェクトのうち、交差する面だけをXY平面に2D投影します。</translation>
     </message>
   </context>
   <context>
@@ -13823,25 +13810,12 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../bimcommands/BimOffset.py" line="35"/>
       <source>2D Offset</source>
-      <translation type="unfinished">2D Offset</translation>
+      <translation>2D オフセット</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimOffset.py" line="36"/>
       <source>Utility to offset planar shapes</source>
-      <translation type="unfinished">Utility to offset planar shapes</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Fuse</name>
-    <message>
-      <location filename="../../bimcommands/BimFuse.py" line="34"/>
-      <source>Union</source>
-      <translation>結合</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimFuse.py" line="35"/>
-      <source>Creates a union of several shapes</source>
-      <translation type="unfinished">Creates a union of several shapes</translation>
+      <translation>平面形状をオフセットするユーティリティ</translation>
     </message>
   </context>
   <context>
@@ -13854,7 +13828,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../bimcommands/BimCompound.py" line="36"/>
       <source>Creates a compound of several shapes</source>
-      <translation type="unfinished">Creates a compound of several shapes</translation>
+      <translation>複数の形状の複合体を作成します</translation>
     </message>
   </context>
   <context>
@@ -13862,33 +13836,7 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="307"/>
       <source>Wall Trace</source>
-      <translation type="unfinished">Wall Trace</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Builder</name>
-    <message>
-      <location filename="../../bimcommands/BimBuilder.py" line="35"/>
-      <source>Shape Builder</source>
-      <translation type="unfinished">Shape Builder</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimBuilder.py" line="36"/>
-      <source>Advanced utility to create shapes</source>
-      <translation>高度な図形作成ユーティリティ</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Common</name>
-    <message>
-      <location filename="../../bimcommands/BimCommon.py" line="35"/>
-      <source>Intersection</source>
-      <translation>共通集合</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimCommon.py" line="36"/>
-      <source>Creates an intersection of two shapes</source>
-      <translation type="unfinished">Creates an intersection of two shapes</translation>
+      <translation>壁跡</translation>
     </message>
   </context>
   <context>
@@ -13896,25 +13844,12 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../bimcommands/BimCovering.py" line="58"/>
       <source>Covering</source>
-      <translation type="unfinished">Covering</translation>
+      <translation>カバーリング</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCovering.py" line="61"/>
       <source>Creates a covering (floor finish, cladding) on a selected face</source>
-      <translation type="unfinished">Creates a covering (floor finish, cladding) on a selected face</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_ExtrudeFace</name>
-    <message>
-      <location filename="../../bimcommands/BimExtrudeFace.py" line="18"/>
-      <source>Extrude Face</source>
-      <translation type="unfinished">Extrude Face</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimExtrudeFace.py" line="21"/>
-      <source>Extrudes a selected face into a solid</source>
-      <translation type="unfinished">Extrudes a selected face into a solid</translation>
+      <translation>選択した面に被覆(床仕上げ、クラッディング)を作成します</translation>
     </message>
   </context>
   <context>
@@ -13927,7 +13862,72 @@ Do you want to proceed?</translation>
     <message>
       <location filename="../../bimcommands/BimLink.py" line="19"/>
       <source>Creates a Link to the selected object and immediately enables moving it</source>
-      <translation type="unfinished">Creates a Link to the selected object and immediately enables moving it</translation>
+      <translation>選択したオブジェクトへのリンクを作成し、すぐに移動できるようにします</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Ungroup</name>
+    <message>
+      <location filename="../../bimcommands/BimUngroup.py" line="35"/>
+      <source>Remove From Group</source>
+      <translation>グループから削除</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimUngroup.py" line="38"/>
+      <source>Removes this object from its parent group</source>
+      <translation>このオブジェクトを親グループから削除します</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Builder</name>
+    <message>
+      <location filename="../../bimcommands/BimBuilder.py" line="35"/>
+      <source>Shape Builder</source>
+      <translation>シェイプビルダー</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimBuilder.py" line="36"/>
+      <source>Advanced utility to create shapes</source>
+      <translation>高度な図形作成ユーティリティ</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Fuse</name>
+    <message>
+      <location filename="../../bimcommands/BimFuse.py" line="34"/>
+      <source>Union</source>
+      <translation>結合</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimFuse.py" line="35"/>
+      <source>Creates a union of several shapes</source>
+      <translation>複数の形状の結合を作成します</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Common</name>
+    <message>
+      <location filename="../../bimcommands/BimCommon.py" line="35"/>
+      <source>Intersection</source>
+      <translation>共通集合</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimCommon.py" line="36"/>
+      <source>Creates an intersection of two shapes</source>
+      <translation>二つの図形の交差部分を作成します</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_ExtrudeFace</name>
+    <message>
+      <location filename="../../bimcommands/BimExtrudeFace.py" line="18"/>
+      <source>Extrude Face</source>
+      <translation>面を押し出す</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimExtrudeFace.py" line="21"/>
+      <source>Extrudes a selected face into a solid</source>
+      <translation>選択した面をソリッドに押し出します</translation>
     </message>
   </context>
 </TS>

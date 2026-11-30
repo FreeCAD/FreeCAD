@@ -90,7 +90,7 @@ L'usuari hauria de fer clic al botó Actualitza a la barra d'eines principal.
       <location filename="../../Link.cpp" line="131"/>
       <source>Stores the last user choice of whether to apply CopyOnChange setup to all link
 that links to the same configurable object</source>
-      <translation>Emmagatzema l'última tria de l'usuari sobre si aplicar la configuració de CopyOnChange a tots els enllaços que apunten al mateix objecte configurable</translation>
+      <translation>Emmagatzema l'última tria de l'usuari sobre si aplicar la configuració de CopyOnChange (Copia en canviar) a tots els enllaços que fan referència al mateix objecte configurable</translation>
     </message>
   </context>
 </TS>

@@ -2,263 +2,310 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="bg" sourcelanguage="en">
   <context>
-    <name>PartDesign_InvoluteGear</name>
+    <name>App::Property</name>
     <message>
-      <location filename="InvoluteGearFeature.py" line="57"/>
-      <source>Involute gear...</source>
-      <translation type="unfinished">Involute gear...</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="84"/>
+      <source>The center point of the helix' start; derived from the reference axis.</source>
+      <translation>Централната точка на началото на спиралата; получена от референтната ос.</translation>
     </message>
     <message>
-      <location filename="InvoluteGearFeature.py" line="61"/>
-      <source>Creates or edit the involute gear definition.</source>
-      <translation type="unfinished">Creates or edit the involute gear definition.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesign_Sprocket</name>
-    <message>
-      <location filename="SprocketFeature.py" line="62"/>
-      <source>Sprocket...</source>
-      <translation type="unfinished">Sprocket...</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="94"/>
+      <source>The helix' direction; derived from the reference axis.</source>
+      <translation>Посоката на спиралата; получена от референтната ос.</translation>
     </message>
     <message>
-      <location filename="SprocketFeature.py" line="66"/>
-      <source>Creates or edit the sprocket definition.</source>
-      <translation type="unfinished">Creates or edit the sprocket definition.</translation>
-    </message>
-  </context>
-  <context>
-    <name>WizardShaft</name>
-    <message>
-      <location filename="WizardShaft.py" line="211"/>
-      <source>Shaft design wizard...</source>
-      <translation>Помощник за проектиране на валове...</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="101"/>
+      <source>The reference axis of the helix.</source>
+      <translation>Референтната ос на спиралата.</translation>
     </message>
     <message>
-      <location filename="WizardShaft.py" line="212"/>
-      <source>Start the shaft design wizard</source>
-      <translation>Стартира помощника за проектиране на валове</translation>
-    </message>
-  </context>
-  <context>
-    <name>WizardShaftTable</name>
-    <message>
-      <location filename="WizardShaftTable.py" line="43"/>
-      <source>Length [mm]</source>
-      <translation type="unfinished">Length [mm]</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="108"/>
+      <source>The helix input mode specifies which properties are set by the user.
+Dependent properties are then calculated.</source>
+      <translation>Режимът на въвеждане „спирала“ определя кои свойства се задават от потребителя.
+След това се изчисляват зависими свойства.</translation>
     </message>
     <message>
-      <location filename="WizardShaftTable.py" line="44"/>
-      <source>Diameter [mm]</source>
-      <translation type="unfinished">Diameter [mm]</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="120"/>
+      <source>The axial distance between two turns.</source>
+      <translation>Осево разстояние между две навивки.</translation>
     </message>
     <message>
-      <location filename="WizardShaftTable.py" line="45"/>
-      <source>Inner diameter [mm]</source>
-      <translation type="unfinished">Inner diameter [mm]</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="127"/>
+      <source>The height of the helix' path, not accounting for the extent of the profile.</source>
+      <translation>Височината на спираловидния път, без да се отчита обхватът на профила.</translation>
     </message>
     <message>
-      <location filename="WizardShaftTable.py" line="46"/>
-      <source>Constraint type</source>
-      <translation type="unfinished">Constraint type</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="137"/>
+      <source>The number of turns in the helix.</source>
+      <translation>Броят на завъртанията в спиралата.</translation>
     </message>
     <message>
-      <location filename="WizardShaftTable.py" line="47"/>
-      <source>Start edge type</source>
-      <translation type="unfinished">Start edge type</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="145"/>
+      <source>The angle of the cone that forms a hull around the helix.
+Non-zero values turn the helix into a conical spiral.
+Positive values make the radius grow, negative shrinks.</source>
+      <translation>Ъгълът на конуса, който образува обвивка около спиралата.
+Ненулеви стойности превръщат спиралата в конична спирала.
+Положителните стойности увеличават радиуса, отрицателните го свиват.</translation>
     </message>
     <message>
-      <location filename="WizardShaftTable.py" line="48"/>
-      <source>Start edge size</source>
-      <translation type="unfinished">Start edge size</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="158"/>
+      <source>The growth of the helix' radius per turn.
+Non-zero values turn the helix into a conical spiral.</source>
+      <translation>Увеличение на радиуса на спиралата на оборот.
+Ненулеви стойности превръщат спиралата в конична спирала.</translation>
     </message>
     <message>
-      <location filename="WizardShaftTable.py" line="49"/>
-      <source>End edge type</source>
-      <translation type="unfinished">End edge type</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="169"/>
+      <source>Sets the turning direction to left handed,
+i.e. counter-clockwise when moving along its axis.</source>
+      <translation>Задава посоката на завъртане на ляво, т.е. обратно на часовниковата стрелка при движение по оста си.</translation>
     </message>
     <message>
-      <location filename="WizardShaftTable.py" line="53"/>
-      <source>End edge size</source>
-      <translation type="unfinished">End edge size</translation>
+      <location filename="../../../App/FeatureHelix.cpp" line="180"/>
+      <source>Determines whether the helix points in the opposite direction of the axis.</source>
+      <translation type="unfinished">Determines whether the helix points in the opposite direction of the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="210"/>
+      <source>deprecated, do not use</source>
+      <translation type="unfinished">deprecated, do not use</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="190"/>
+      <source>If false, the tool will propose an initial value for the pitch based on the profile bounding box,
+so that self intersection is avoided.</source>
+      <translation type="unfinished">If false, the tool will propose an initial value for the pitch based on the profile bounding box,
+so that self intersection is avoided.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="202"/>
+      <source>Fusion Tolerance for the Helix, increase if helical shape does not merge nicely with part.</source>
+      <translation type="unfinished">Fusion Tolerance for the Helix, increase if helical shape does not merge nicely with part.</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="108"/>
+      <source>Number of gear teeth</source>
+      <translation>Брой зъби</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="120"/>
+      <source>Pressure angle of gear teeth</source>
+      <translation type="unfinished">Pressure angle of gear teeth</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="114"/>
+      <source>Module of the gear</source>
+      <translation>Модул на зъбното колело</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="129"/>
+      <source>True=2 curves with each 3 control points, False=1 curve with 4 control points.</source>
+      <translation type="unfinished">True=2 curves with each 3 control points, False=1 curve with 4 control points.</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="137"/>
+      <source>True=external Gear, False=internal Gear</source>
+      <translation type="unfinished">True=external Gear, False=internal Gear</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="146"/>
+      <source>The height of the tooth from the pitch circle up to its tip, normalized by the module.</source>
+      <translation type="unfinished">The height of the tooth from the pitch circle up to its tip, normalized by the module.</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="155"/>
+      <source>The height of the tooth from the pitch circle down to its root, normalized by the module.</source>
+      <translation type="unfinished">The height of the tooth from the pitch circle down to its root, normalized by the module.</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="164"/>
+      <source>The radius of the fillet at the root of the tooth, normalized by the module.</source>
+      <translation type="unfinished">The radius of the fillet at the root of the tooth, normalized by the module.</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="173"/>
+      <source>The distance by which the reference profile is shifted outwards, normalized by the module.</source>
+      <translation type="unfinished">The distance by which the reference profile is shifted outwards, normalized by the module.</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignAdditiveHelix</name>
     <message>
-      <location filename="../../Command.cpp" line="1692"/>
+      <location filename="../../Command.cpp" line="1715"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1693"/>
-      <source>Additive helix</source>
-      <translation>Добавъчна спирала</translation>
+      <location filename="../../Command.cpp" line="1716"/>
+      <source>Additive Helix</source>
+      <translation>Пружина</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1694"/>
-      <source>Sweep a selected sketch along a helix</source>
-      <translation>Издърпва избраната скица по спирала</translation>
+      <location filename="../../Command.cpp" line="1717"/>
+      <source>Sweeps the selected sketch or profile along a helix and adds it to the body</source>
+      <translation>Изтегля избраната скица или профил по спирала и я добавя към тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignAdditiveLoft</name>
     <message>
-      <location filename="../../Command.cpp" line="1593"/>
+      <location filename="../../Command.cpp" line="1617"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1594"/>
-      <source>Additive loft</source>
-      <translation>Добавяне на свързване</translation>
+      <location filename="../../Command.cpp" line="1618"/>
+      <source>Additive Loft</source>
+      <translation>Преливане</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1595"/>
-      <source>Loft a selected profile through other profile sections</source>
-      <translation>Свързване на избрания профил,към другият избран профил</translation>
+      <location filename="../../Command.cpp" line="1619"/>
+      <source>Lofts the selected sketch or profile through one or more sections and adds it to the body</source>
+      <translation>Прелива избраната скица или профил през една или повече секции и добавя резултата към тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignAdditivePipe</name>
     <message>
-      <location filename="../../Command.cpp" line="1493"/>
+      <location filename="../../Command.cpp" line="1517"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1494"/>
-      <source>Additive pipe</source>
-      <translation>Добавъчна тръба</translation>
+      <location filename="../../Command.cpp" line="1518"/>
+      <source>Additive Pipe</source>
+      <translation>Изтегляне по път</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1495"/>
-      <source>Sweep a selected sketch along a path or to other profiles</source>
-      <translation>Извиване на избраният чертеж около пътека или друг профил</translation>
+      <location filename="../../Command.cpp" line="1519"/>
+      <source>Sweeps the selected sketch or profile along a path and adds it to the body</source>
+      <translation>Извършва изтегляне Sweep на избраната скица или профил по зададен път и го добавя към тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignBody</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="89"/>
+      <location filename="../../CommandBody.cpp" line="109"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="90"/>
-      <source>Create body</source>
-      <translation>Създай тяло</translation>
+      <location filename="../../CommandBody.cpp" line="110"/>
+      <source>New Body</source>
+      <translation>Ново Тяло</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="91"/>
-      <source>Create a new body and make it active</source>
-      <translation>Създаване на ново тяло и фокусът да е върху него</translation>
+      <location filename="../../CommandBody.cpp" line="111"/>
+      <source>Creates a new body and activates it</source>
+      <translation>Създава ново тяло и го активира</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignBoolean</name>
     <message>
-      <location filename="../../Command.cpp" line="2551"/>
+      <location filename="../../Command.cpp" line="2872"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2552"/>
-      <source>Boolean operation</source>
+      <location filename="../../Command.cpp" line="2873"/>
+      <source>Boolean Operation</source>
       <translation>Булева операция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2553"/>
-      <source>Boolean operation with two or more bodies</source>
-      <translation>Булева операция с две или повече тела</translation>
+      <location filename="../../Command.cpp" line="2874"/>
+      <source>Applies boolean operations with the selected objects and the active body</source>
+      <translation>Прилага булеви операции с избраните обекти и активното тяло</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignCS</name>
     <message>
-      <location filename="../../Command.cpp" line="249"/>
+      <location filename="../../Command.cpp" line="306"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="250"/>
-      <source>Create a local coordinate system</source>
-      <translation>Създаване на локална координатна система</translation>
+      <location filename="../../Command.cpp" line="307"/>
+      <source>Local Coordinate System</source>
+      <translation>Локална координатна система</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="251"/>
-      <source>Create a new local coordinate system</source>
-      <translation>Създаване на нова локална координатна система</translation>
+      <location filename="../../Command.cpp" line="308"/>
+      <source>Creates a new local coordinate system</source>
+      <translation type="unfinished">Creates a new local coordinate system</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignChamfer</name>
     <message>
-      <location filename="../../Command.cpp" line="1954"/>
+      <location filename="../../Command.cpp" line="2043"/>
       <source>PartDesign</source>
-      <translation>ЧастКонструкция</translation>
+      <translation>Дизайн на части</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1955"/>
+      <location filename="../../Command.cpp" line="2044"/>
       <source>Chamfer</source>
       <translation>Скосяване</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1956"/>
-      <source>Chamfer the selected edges of a shape</source>
-      <translation>Скосяване на избраните ръбове на фигура</translation>
+      <location filename="../../Command.cpp" line="2045"/>
+      <source>Applies a chamfer to the selected edges or faces</source>
+      <translation>Прилага се скосяване към избраните ръбове или лица</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignClone</name>
     <message>
-      <location filename="../../Command.cpp" line="429"/>
+      <location filename="../../Command.cpp" line="522"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="430"/>
-      <source>Create a clone</source>
-      <translation>Създаване на копие</translation>
+      <location filename="../../Command.cpp" line="523"/>
+      <source>Clone</source>
+      <translation>Клониране</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="431"/>
-      <source>Create a new clone</source>
-      <translation>Създай нов клонинг</translation>
+      <location filename="../../Command.cpp" line="524"/>
+      <source>Copies a solid object parametrically as the base feature of a new body</source>
+      <translation>Копира параметрите на твърдо тяло като основна функция на ново тяло</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignDraft</name>
     <message>
-      <location filename="../../Command.cpp" line="1983"/>
+      <location filename="../../Command.cpp" line="2160"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1984"/>
+      <location filename="../../Command.cpp" line="2161"/>
       <source>Draft</source>
-      <translation>Чернова</translation>
+      <translation>Чертеж</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1985"/>
-      <source>Make a draft on a face</source>
-      <translation>Направи скица на лицето</translation>
+      <location filename="../../Command.cpp" line="2162"/>
+      <source>Applies a draft to the selected faces</source>
+      <translation>Прилага чертеж към избраните лица</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignDuplicateSelection</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="606"/>
+      <location filename="../../CommandBody.cpp" line="756"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="607"/>
-      <source>Duplicate selected object</source>
-      <translation>Дублиране на избрания обект</translation>
+      <location filename="../../CommandBody.cpp" line="757"/>
+      <source>Duplicate &amp;Object</source>
+      <translation>Дубликат на &amp;обект</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="608"/>
+      <location filename="../../CommandBody.cpp" line="758"/>
       <source>Duplicates the selected object and adds it to the active body</source>
       <translation>Дублирай избрания обект и го добави към активното тяло</translation>
     </message>
@@ -266,149 +313,131 @@
   <context>
     <name>CmdPartDesignFillet</name>
     <message>
-      <location filename="../../Command.cpp" line="1926"/>
+      <location filename="../../Command.cpp" line="2015"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1927"/>
+      <location filename="../../Command.cpp" line="2016"/>
       <source>Fillet</source>
       <translation>Закрьгляване</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1928"/>
-      <source>Make a fillet on an edge, face or body</source>
-      <translation>Направи закрьгляване на ръба, лицето или тялото</translation>
+      <location filename="../../Command.cpp" line="2017"/>
+      <source>Applies a fillet to the selected edges or faces</source>
+      <translation>Прилага заобляне към избраните ръбове или повърхности</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignGroove</name>
     <message>
-      <location filename="../../Command.cpp" line="1427"/>
+      <location filename="../../Command.cpp" line="1447"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1428"/>
+      <location filename="../../Command.cpp" line="1448"/>
       <source>Groove</source>
       <translation>Прорез</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1429"/>
-      <source>Groove a selected sketch</source>
-      <translation>Прорез на избрана скица</translation>
+      <location filename="../../Command.cpp" line="1449"/>
+      <source>Revolves the sketch or profile around a line or axis and removes it from the body</source>
+      <translation>Завърта скицата или профила около линия или ос и премахва резултата от обема на тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignHole</name>
     <message>
-      <location filename="../../Command.cpp" line="1323"/>
+      <location filename="../../Command.cpp" line="1340"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1324"/>
+      <location filename="../../Command.cpp" line="1341"/>
       <source>Hole</source>
       <translation>Отвор</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1325"/>
-      <source>Create a hole with the selected sketch</source>
-      <translation>Създай отвор с избраната скица</translation>
+      <location filename="../../Command.cpp" line="1343"/>
+      <source>Creates holes in the active body at the center points of circles or arcs of the selected sketch or profile</source>
+      <translation>Създава дупки в активното тяло през централните точки на кръгове или дъги на избраната скица или профил</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignLine</name>
     <message>
-      <location filename="../../Command.cpp" line="193"/>
+      <location filename="../../Command.cpp" line="246"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="194"/>
-      <source>Create a datum line</source>
-      <translation>Създай отправна линия</translation>
+      <location filename="../../Command.cpp" line="247"/>
+      <source>Datum Line</source>
+      <translation>Референтна линия Datum Line</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="195"/>
-      <source>Create a new datum line</source>
-      <translation>Създай нова отправна линия</translation>
+      <location filename="../../Command.cpp" line="248"/>
+      <source>Creates a new datum line</source>
+      <translation>Създава нова референтна линия</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignLinearPattern</name>
     <message>
-      <location filename="../../Command.cpp" line="2250"/>
+      <location filename="../../Command.cpp" line="2415"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2251"/>
-      <source>LinearPattern</source>
-      <translation>ЛинеенШаблон</translation>
+      <location filename="../../Command.cpp" line="2416"/>
+      <source>Linear Pattern</source>
+      <translation>Линеен масив</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2252"/>
-      <source>Create a linear pattern feature</source>
-      <translation>Създай линейно повтаряем елемент</translation>
+      <location filename="../../Command.cpp" line="2417"/>
+      <source>Duplicates the selected features or the active body in a linear pattern</source>
+      <translation type="unfinished">Duplicates the selected features or the active body in a linear pattern</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignMigrate</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="312"/>
+      <location filename="../../CommandBody.cpp" line="391"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="313"/>
+      <location filename="../../CommandBody.cpp" line="392"/>
       <source>Migrate</source>
       <translation>Мигрирай</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="314"/>
-      <source>Migrate document to the modern PartDesign workflow</source>
-      <translation>Мигрирай документа към съвременния PartDesign работен процес</translation>
+      <location filename="../../CommandBody.cpp" line="393"/>
+      <source>Migrates the document to the modern Part Design workflow</source>
+      <translation>Мигрира документа към съвременния работен процес на Part Design</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignMirrored</name>
     <message>
-      <location filename="../../Command.cpp" line="2188"/>
+      <location filename="../../Command.cpp" line="2358"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2189"/>
-      <source>Mirrored</source>
-      <translation>Огледално</translation>
+      <location filename="../../Command.cpp" line="2359"/>
+      <source>Mirror</source>
+      <translation>Огледало</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2190"/>
-      <source>Create a mirrored feature</source>
-      <translation>Създай огледален елемент</translation>
+      <location filename="../../Command.cpp" line="2360"/>
+      <source>Mirrors the selected features or active body</source>
+      <translation type="unfinished">Mirrors the selected features or active body</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignMoveFeature</name>
-    <message>
-      <location filename="../../CommandBody.cpp" line="662"/>
-      <source>PartDesign</source>
-      <translation>ЧастКонструкция</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="663"/>
-      <source>Move object to other body</source>
-      <translation>Премести обект в друго тяло</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="664"/>
-      <source>Moves the selected object to another body</source>
-      <translation>Премести избрания обект в друго тяло</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignMoveFeatureInTree</name>
     <message>
       <location filename="../../CommandBody.cpp" line="824"/>
       <source>PartDesign</source>
@@ -416,588 +445,622 @@
     </message>
     <message>
       <location filename="../../CommandBody.cpp" line="825"/>
-      <source>Move object after other object</source>
-      <translation>Премести обект след друг обект</translation>
+      <source>Move Object To…</source>
+      <translation>Премести обекта в…</translation>
     </message>
     <message>
       <location filename="../../CommandBody.cpp" line="826"/>
-      <source>Moves the selected object and insert it after another object</source>
-      <translation>Премести избрания обект и го вмъкни след друг обект</translation>
+      <source>Moves the selected object to another body</source>
+      <translation>Премести избрания обект в друго тяло</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignMoveFeatureInTree</name>
+    <message>
+      <location filename="../../CommandBody.cpp" line="1021"/>
+      <source>PartDesign</source>
+      <translation>ЧастКонструкция</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="1022"/>
+      <source>Move Feature After…</source>
+      <translation type="unfinished">Move Feature After…</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="1023"/>
+      <source>Moves the selected feature after another feature in the same body</source>
+      <translation>Прехвърля избраната операция след друга в рамките на същото тяло</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignMoveTip</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="527"/>
+      <location filename="../../CommandBody.cpp" line="657"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="528"/>
-      <source>Set tip</source>
-      <translation>Задай връх</translation>
+      <location filename="../../CommandBody.cpp" line="658"/>
+      <source>Set Tip</source>
+      <translation>Задаване на активна функция
+маркер за последната активна операция</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="529"/>
-      <source>Move the tip of the body</source>
-      <translation>Премести върха на тялото</translation>
+      <location filename="../../CommandBody.cpp" line="659"/>
+      <source>Moves the tip of the body to the selected feature</source>
+      <translation>Задава избраната функция като Tip крайна активна функция на тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignMultiTransform</name>
     <message>
-      <location filename="../../Command.cpp" line="2428"/>
+      <location filename="../../Command.cpp" line="2741"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2429"/>
-      <source>Create MultiTransform</source>
-      <translation>Създай MultiTransform</translation>
+      <location filename="../../Command.cpp" line="2742"/>
+      <source>Multi-Transform</source>
+      <translation type="unfinished">Multi-Transform</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2430"/>
-      <source>Create a multitransform feature</source>
-      <translation>Създай MultiTransform елемент</translation>
+      <location filename="../../Command.cpp" line="2743"/>
+      <source>Applies multiple transformations to the selected features or active body</source>
+      <translation>Прилага множество трансформации към избраните функции или активно тяло</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignNewSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="487"/>
+      <location filename="../../Command.cpp" line="612"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="488"/>
-      <source>Create sketch</source>
-      <translation>Създаване скица</translation>
+      <location filename="../../Command.cpp" line="613"/>
+      <source>New Sketch</source>
+      <translation>Нова скица</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="489"/>
-      <source>Create a new sketch</source>
-      <translation>Създаване на нов чертеж</translation>
+      <location filename="../../Command.cpp" line="614"/>
+      <source>Creates a new sketch</source>
+      <translation>Създава нова скица</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignPad</name>
     <message>
-      <location filename="../../Command.cpp" line="1225"/>
+      <location filename="../../Command.cpp" line="1282"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1226"/>
+      <location filename="../../Command.cpp" line="1283"/>
       <source>Pad</source>
       <translation>Протрузия</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1227"/>
-      <source>Pad a selected sketch</source>
-      <translation>Протрузия от избрана скица</translation>
+      <location filename="../../Command.cpp" line="1284"/>
+      <source>Extrudes the selected sketch or profile and adds it to the body</source>
+      <translation>Екструдира избраната скица или профил и я добавя към тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignPlane</name>
     <message>
-      <location filename="../../Command.cpp" line="165"/>
+      <location filename="../../Command.cpp" line="216"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="166"/>
-      <source>Create a datum plane</source>
-      <translation>Създай отправна равнина</translation>
+      <location filename="../../Command.cpp" line="217"/>
+      <source>Datum Plane</source>
+      <translation type="unfinished">Datum Plane</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="167"/>
-      <source>Create a new datum plane</source>
-      <translation>Създай нова отправна равнина</translation>
+      <location filename="../../Command.cpp" line="218"/>
+      <source>Creates a new datum plane</source>
+      <translation type="unfinished">Creates a new datum plane</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignPocket</name>
     <message>
-      <location filename="../../Command.cpp" line="1276"/>
+      <location filename="../../Command.cpp" line="1311"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1277"/>
+      <location filename="../../Command.cpp" line="1312"/>
       <source>Pocket</source>
       <translation>Джоб</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1278"/>
-      <source>Create a pocket with the selected sketch</source>
-      <translation>Създай джоб с избраната скица</translation>
+      <location filename="../../Command.cpp" line="1313"/>
+      <source>Extrudes the selected sketch or profile and removes it from the body</source>
+      <translation>Екструдира избраната скица или профил и премахва резултата от обема на тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignPoint</name>
     <message>
-      <location filename="../../Command.cpp" line="221"/>
+      <location filename="../../Command.cpp" line="276"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="222"/>
-      <source>Create a datum point</source>
-      <translation>Създай отправна точка</translation>
+      <location filename="../../Command.cpp" line="277"/>
+      <source>Datum Point</source>
+      <translation type="unfinished">Datum Point</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="223"/>
-      <source>Create a new datum point</source>
-      <translation>Създай нова отправна точка</translation>
+      <location filename="../../Command.cpp" line="278"/>
+      <source>Creates a new datum point</source>
+      <translation type="unfinished">Creates a new datum point</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignPolarPattern</name>
     <message>
-      <location filename="../../Command.cpp" line="2314"/>
+      <location filename="../../Command.cpp" line="2636"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2315"/>
-      <source>PolarPattern</source>
-      <translation>ПоляренШаблон</translation>
+      <location filename="../../Command.cpp" line="2637"/>
+      <source>Polar Pattern</source>
+      <translation type="unfinished">Polar Pattern</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2316"/>
-      <source>Create a polar pattern feature</source>
-      <translation>Създай линейно повтаряем елемент</translation>
+      <location filename="../../Command.cpp" line="2638"/>
+      <source>Duplicates the selected features or the active body in a circular pattern</source>
+      <translation type="unfinished">Duplicates the selected features or the active body in a circular pattern</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignRevolution</name>
     <message>
-      <location filename="../../Command.cpp" line="1369"/>
+      <location filename="../../Command.cpp" line="1385"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1370"/>
-      <source>Revolution</source>
-      <translation>Завьртане</translation>
+      <location filename="../../Command.cpp" line="1386"/>
+      <source>Revolve</source>
+      <translation>Ротационно тяло</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1371"/>
-      <source>Revolve a selected sketch</source>
-      <translation>Завьрти избрана скица</translation>
+      <location filename="../../Command.cpp" line="1387"/>
+      <source>Revolves the selected sketch or profile around a line or axis and adds it to the body</source>
+      <translation>Върти избраната скица или профил около линия или ос и я добавя към тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignScaled</name>
     <message>
-      <location filename="../../Command.cpp" line="2379"/>
+      <location filename="../../Command.cpp" line="2698"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2380"/>
-      <source>Scaled</source>
-      <translation>Мащабиран</translation>
+      <location filename="../../Command.cpp" line="2699"/>
+      <source>Scale</source>
+      <translation>Мащаб</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2381"/>
-      <source>Create a scaled feature</source>
-      <translation>Създай мащабиран елемент</translation>
+      <location filename="../../Command.cpp" line="2700"/>
+      <source>Scales the selected features or the active body</source>
+      <translation type="unfinished">Scales the selected features or the active body</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignShapeBinder</name>
     <message>
-      <location filename="../../Command.cpp" line="281"/>
+      <location filename="../../Command.cpp" line="340"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="282"/>
-      <source>Create a shape binder</source>
-      <translation>Създаване на свързваща форма</translation>
+      <location filename="../../Command.cpp" line="341"/>
+      <source>Shape Binder</source>
+      <translation>Референтна Форма</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="283"/>
-      <source>Create a new shape binder</source>
-      <translation>Създаване на нова свързваща форма</translation>
+      <location filename="../../Command.cpp" line="342"/>
+      <source>Creates a new shape binder</source>
+      <translation>Създава нова реферетна форма</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignSubShapeBinder</name>
     <message>
-      <location filename="../../Command.cpp" line="346"/>
+      <location filename="../../Command.cpp" line="410"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="347"/>
-      <location filename="../../Command.cpp" line="348"/>
-      <source>Create a sub-object(s) shape binder</source>
-      <translation type="unfinished">Create a sub-object(s) shape binder</translation>
+      <location filename="../../Command.cpp" line="411"/>
+      <source>Sub-Shape Binder</source>
+      <translation>Избор на референтни форми</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="412"/>
+      <source>Creates a reference to geometry from one or more objects, allowing it to be used inside or outside a body. It tracks relative placements, supports multiple geometry types (solids, faces, edges, vertices), and can work with objects in the same or external documents.</source>
+      <translation type="unfinished">Creates a reference to geometry from one or more objects, allowing it to be used inside or outside a body. It tracks relative placements, supports multiple geometry types (solids, faces, edges, vertices), and can work with objects in the same or external documents.</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignSubtractiveHelix</name>
     <message>
-      <location filename="../../Command.cpp" line="1762"/>
+      <location filename="../../Command.cpp" line="1799"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1763"/>
-      <source>Subtractive helix</source>
-      <translation type="unfinished">Subtractive helix</translation>
+      <location filename="../../Command.cpp" line="1800"/>
+      <source>Subtractive Helix</source>
+      <translation>Отнемаща спирала</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1764"/>
-      <source>Sweep a selected sketch along a helix and remove it from the body</source>
-      <translation type="unfinished">Sweep a selected sketch along a helix and remove it from the body</translation>
+      <location filename="../../Command.cpp" line="1801"/>
+      <source>Sweeps the selected sketch or profile along a helix and removes it from the body</source>
+      <translation>Изтегля избраната скица или профил по спирала и отнема резултата от обема на тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignSubtractiveLoft</name>
     <message>
-      <location filename="../../Command.cpp" line="1643"/>
+      <location filename="../../Command.cpp" line="1667"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1644"/>
-      <source>Subtractive loft</source>
-      <translation>Изваждащо съединяване</translation>
+      <location filename="../../Command.cpp" line="1668"/>
+      <source>Subtractive Loft</source>
+      <translation>Отнемащо преливане</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1645"/>
-      <source>Loft a selected profile through other profile sections and remove it from the body</source>
-      <translation>Свързване между избраните профили и изрязване на получената фигура от тялото</translation>
+      <location filename="../../Command.cpp" line="1670"/>
+      <source>Lofts the selected sketch or profile through one or more sections and removes it from the body</source>
+      <translation>Прелива избраната скица или профил през една или повече секции и премахва резулата от обема на тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignSubtractivePipe</name>
     <message>
-      <location filename="../../Command.cpp" line="1543"/>
+      <location filename="../../Command.cpp" line="1567"/>
       <source>PartDesign</source>
-      <translation>ЧастКонструкция</translation>
+      <translation>Дизайн на части</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1544"/>
-      <source>Subtractive pipe</source>
-      <translation>Изрязване на канал с профил на тръба</translation>
+      <location filename="../../Command.cpp" line="1568"/>
+      <source>Subtractive Pipe</source>
+      <translation>Отнемащо изтегляне</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1545"/>
-      <source>Sweep a selected sketch along a path or to other profiles and remove it from the body</source>
-      <translation>Свързване на избран чертеж следвайки пътека или друг профил с последващо изрязване на получената фигура от тялото</translation>
+      <location filename="../../Command.cpp" line="1569"/>
+      <source>Sweeps the selected sketch or profile along a path and removes it from the body</source>
+      <translation>Изтегля избраната скица или профил по път и резултата премахва от обема на тялото</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignThickness</name>
     <message>
-      <location filename="../../Command.cpp" line="2040"/>
+      <location filename="../../Command.cpp" line="2230"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2041"/>
+      <location filename="../../Command.cpp" line="2231"/>
       <source>Thickness</source>
       <translation>Дебелина</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2042"/>
-      <source>Make a thick solid</source>
-      <translation>Създаване на тяло от равнинен чертеж</translation>
+      <location filename="../../Command.cpp" line="2232"/>
+      <source>Applies thickness and removes the selected faces</source>
+      <translation>Нанася дебелина и премахва избраните лица</translation>
     </message>
   </context>
   <context>
     <name>CmdPrimtiveCompAdditive</name>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="68"/>
+      <location filename="../../CommandPrimitive.cpp" line="76"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="69"/>
-      <location filename="../../CommandPrimitive.cpp" line="70"/>
-      <source>Create an additive primitive</source>
-      <translation>Създаване на просто тяло</translation>
+      <location filename="../../CommandPrimitive.cpp" line="77"/>
+      <source>Additive Primitive</source>
+      <translation>Добавящи примитиви</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="195"/>
-      <source>Additive Box</source>
-      <translation>Добавяне на кутия/куб,паралелепипед/</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="199"/>
-      <source>Additive Cylinder</source>
-      <translation>Добавяне на цилиндър</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="203"/>
-      <source>Additive Sphere</source>
-      <translation>Добавяне на сфера</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="207"/>
-      <source>Additive Cone</source>
-      <translation>Добавяне на конус</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="211"/>
-      <source>Additive Ellipsoid</source>
-      <translation>Добавяне на елопсоид</translation>
+      <location filename="../../CommandPrimitive.cpp" line="78"/>
+      <source>Creates an additive primitive</source>
+      <translation>Създава добавящ примитив</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="215"/>
+      <source>Additive Box</source>
+      <translation>Добавящ Паралелепипед</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="224"/>
+      <source>Additive Cylinder</source>
+      <translation>Добавящ Цилиндър</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="233"/>
+      <source>Additive Sphere</source>
+      <translation>Добавяща Сфера</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="242"/>
+      <source>Additive Cone</source>
+      <translation>Добавящ Конус</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="248"/>
+      <source>Additive Ellipsoid</source>
+      <translation>Добавящ Елипсоид</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="254"/>
       <source>Additive Torus</source>
-      <translation>Добавяне на Тор</translation>
+      <translation>Добавящ Тор</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="219"/>
+      <location filename="../../CommandPrimitive.cpp" line="260"/>
       <source>Additive Prism</source>
-      <translation>Добавяне на Призма</translation>
+      <translation>Добавяща Призма</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="223"/>
+      <location filename="../../CommandPrimitive.cpp" line="266"/>
       <source>Additive Wedge</source>
-      <translation>Добавяне на клин</translation>
+      <translation>Добавящ Клин</translation>
     </message>
   </context>
   <context>
     <name>CmdPrimtiveCompSubtractive</name>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="239"/>
+      <location filename="../../CommandPrimitive.cpp" line="284"/>
       <source>PartDesign</source>
       <translation>ЧастКонструкция</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="240"/>
-      <location filename="../../CommandPrimitive.cpp" line="241"/>
-      <source>Create a subtractive primitive</source>
-      <translation>Създаване на изрез на прости тела</translation>
+      <location filename="../../CommandPrimitive.cpp" line="285"/>
+      <source>Subtractive Primitive</source>
+      <translation>Отнемащи примитиви</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="351"/>
+      <location filename="../../CommandPrimitive.cpp" line="286"/>
+      <source>Creates a subtractive primitive</source>
+      <translation>Създава отнемащ примитив</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="400"/>
       <source>Subtractive Box</source>
-      <translation>Изрязване на кутия</translation>
+      <translation>Отнемащ Паралелепипед</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="355"/>
+      <location filename="../../CommandPrimitive.cpp" line="409"/>
       <source>Subtractive Cylinder</source>
-      <translation>Изрязване на цилиндър</translation>
+      <translation>Отнемащ Цилиндър</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="359"/>
+      <location filename="../../CommandPrimitive.cpp" line="418"/>
       <source>Subtractive Sphere</source>
-      <translation>Изрязване на сфера</translation>
+      <translation>Отнемаща Сфера</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="363"/>
+      <location filename="../../CommandPrimitive.cpp" line="427"/>
       <source>Subtractive Cone</source>
-      <translation>Изрязване на конус</translation>
+      <translation>Отнемащ Конус</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="367"/>
+      <location filename="../../CommandPrimitive.cpp" line="433"/>
       <source>Subtractive Ellipsoid</source>
-      <translation>Изрязване на елипсоид</translation>
+      <translation>Отнемащ Елипсоид</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="371"/>
+      <location filename="../../CommandPrimitive.cpp" line="439"/>
       <source>Subtractive Torus</source>
-      <translation>Изрязване на Тор</translation>
+      <translation>Отнемащ Тор</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="375"/>
+      <location filename="../../CommandPrimitive.cpp" line="445"/>
       <source>Subtractive Prism</source>
-      <translation>Изрязване на призма</translation>
+      <translation>Отнемаща Призма</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="379"/>
+      <location filename="../../CommandPrimitive.cpp" line="451"/>
       <source>Subtractive Wedge</source>
-      <translation>Изрязване на клин</translation>
+      <translation>Отнемащ Клин</translation>
     </message>
   </context>
   <context>
     <name>Command</name>
     <message>
-      <location filename="../../Command.cpp" line="302"/>
-      <source>Edit ShapeBinder</source>
-      <translation type="unfinished">Edit ShapeBinder</translation>
+      <location filename="../../Command.cpp" line="362"/>
+      <source>Edit Shape Binder</source>
+      <translation type="unfinished">Edit Shape Binder</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="311"/>
-      <source>Create ShapeBinder</source>
-      <translation type="unfinished">Create ShapeBinder</translation>
+      <location filename="../../Command.cpp" line="373"/>
+      <source>Create Shape Binder</source>
+      <translation type="unfinished">Create Shape Binder</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="393"/>
-      <source>Create SubShapeBinder</source>
-      <translation type="unfinished">Create SubShapeBinder</translation>
+      <location filename="../../Command.cpp" line="472"/>
+      <source>Create Sub-Shape Binder</source>
+      <translation type="unfinished">Create Sub-Shape Binder</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="447"/>
+      <location filename="../../Command.cpp" line="542"/>
       <source>Create Clone</source>
-      <translation type="unfinished">Create Clone</translation>
+      <translation>Клонирай</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="641"/>
-      <location filename="../../Command.cpp" line="1155"/>
+      <location filename="../../Command.cpp" line="1166"/>
+      <source>Make Copy</source>
+      <translation type="unfinished">Make Copy</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2796"/>
+      <source>Convert to Multi-Transform feature</source>
+      <translation type="unfinished">Convert to Multi-Transform feature</translation>
+    </message>
+    <message>
+      <location filename="../../SketchWorkflow.cpp" line="289"/>
+      <source>Sketch on Face</source>
+      <translation type="unfinished">Sketch on Face</translation>
+    </message>
+    <message>
+      <location filename="../../SketchWorkflow.cpp" line="351"/>
       <source>Make copy</source>
       <translation type="unfinished">Make copy</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="665"/>
-      <source>Create a Sketch on Face</source>
-      <translation type="unfinished">Create a Sketch on Face</translation>
+      <location filename="../../SketchWorkflow.cpp" line="553"/>
+      <location filename="../../SketchWorkflow.cpp" line="813"/>
+      <source>New Sketch</source>
+      <translation>Нова скица</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="686"/>
-      <source>Create a new Sketch</source>
-      <translation type="unfinished">Create a new Sketch</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2477"/>
-      <source>Convert to MultiTransform feature</source>
-      <translation type="unfinished">Convert to MultiTransform feature</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2568"/>
+      <location filename="../../Command.cpp" line="2893"/>
       <source>Create Boolean</source>
       <translation type="unfinished">Create Boolean</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="193"/>
+      <location filename="../../DlgActiveBody.cpp" line="102"/>
+      <location filename="../../CommandBody.cpp" line="225"/>
       <source>Add a Body</source>
-      <translation type="unfinished">Add a Body</translation>
+      <translation>Добави тяло</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="430"/>
-      <source>Migrate legacy part design features to Bodies</source>
-      <translation type="unfinished">Migrate legacy part design features to Bodies</translation>
+      <location filename="../../CommandBody.cpp" line="528"/>
+      <source>Migrate legacy Part Design features to bodies</source>
+      <translation type="unfinished">Migrate legacy Part Design features to bodies</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="575"/>
+      <location filename="../../CommandBody.cpp" line="770"/>
+      <source>Duplicate a Part Design object</source>
+      <translation type="unfinished">Duplicate a Part Design object</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="1115"/>
+      <source>Move a feature inside body</source>
+      <translation type="unfinished">Move a feature inside body</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="724"/>
       <source>Move tip to selected feature</source>
       <translation type="unfinished">Move tip to selected feature</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="620"/>
-      <source>Duplicate a PartDesign object</source>
-      <translation type="unfinished">Duplicate a PartDesign object</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="738"/>
+      <location filename="../../CommandBody.cpp" line="929"/>
       <source>Move an object</source>
-      <translation type="unfinished">Move an object</translation>
+      <translation>Премести обект</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="887"/>
-      <source>Move an object inside tree</source>
-      <translation type="unfinished">Move an object inside tree</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="308"/>
+      <source>Mirror</source>
+      <translation>Отразяване</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="296"/>
-      <source>Mirrored</source>
-      <translation>Огледално</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="348"/>
+      <source>Linear Pattern</source>
+      <translation>Линеен масив</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="322"/>
-      <source>Make LinearPattern</source>
-      <translation type="unfinished">Make LinearPattern</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="397"/>
+      <source>Polar Pattern</source>
+      <translation type="unfinished">Polar Pattern</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="358"/>
-      <source>PolarPattern</source>
-      <translation>ПоляренШаблон</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="438"/>
+      <source>Circular Pattern</source>
+      <translation type="unfinished">Circular Pattern</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="384"/>
-      <source>Scaled</source>
-      <translation>Мащабиран</translation>
-    </message>
-  </context>
-  <context>
-    <name>FeaturePickDialog</name>
-    <message>
-      <location filename="../../FeaturePickDialog.cpp" line="45"/>
-      <source>Valid</source>
-      <translation>Правилен,правилна</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="477"/>
+      <source>Path Pattern</source>
+      <translation type="unfinished">Path Pattern</translation>
     </message>
     <message>
-      <location filename="../../FeaturePickDialog.cpp" line="46"/>
-      <source>Invalid shape</source>
-      <translation>Неправилна форма</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="501"/>
+      <source>Point Pattern</source>
+      <translation type="unfinished">Point Pattern</translation>
     </message>
     <message>
-      <location filename="../../FeaturePickDialog.cpp" line="47"/>
-      <source>No wire in sketch</source>
-      <translation>Липсва свързване във чертежа</translation>
-    </message>
-    <message>
-      <location filename="../../FeaturePickDialog.cpp" line="48"/>
-      <source>Sketch already used by other feature</source>
-      <translation>Чертежът вече се ползва от друга функция</translation>
-    </message>
-    <message>
-      <location filename="../../FeaturePickDialog.cpp" line="49"/>
-      <source>Sketch belongs to another Body feature</source>
-      <translation>Чертежът принадлежи на друга функция на тялото</translation>
-    </message>
-    <message>
-      <location filename="../../FeaturePickDialog.cpp" line="50"/>
-      <source>Base plane</source>
-      <translation>Основна равнина</translation>
-    </message>
-    <message>
-      <location filename="../../FeaturePickDialog.cpp" line="51"/>
-      <source>Feature is located after the Tip feature</source>
-      <translation>Функцията ще намерите в съвен на функциите</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="523"/>
+      <source>Scale</source>
+      <translation>Мащаб</translation>
     </message>
   </context>
   <context>
     <name>Gui::TaskView::TaskWatcherCommands</name>
     <message>
-      <location filename="../../Workbench.cpp" line="63"/>
-      <source>Face tools</source>
-      <translation>Лице инструменти</translation>
+      <location filename="../../Workbench.cpp" line="55"/>
+      <source>Face Tools</source>
+      <translation type="unfinished">Face Tools</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="64"/>
-      <source>Sketch tools</source>
-      <translation>Скица инструменти</translation>
+      <location filename="../../Workbench.cpp" line="56"/>
+      <source>Edge Tools</source>
+      <translation type="unfinished">Edge Tools</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="65"/>
+      <location filename="../../Workbench.cpp" line="57"/>
+      <source>Boolean Tools</source>
+      <translation>Булеви инструменти</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="58"/>
+      <source>Helper Tools</source>
+      <translation>Помощни инструменти</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="59"/>
+      <source>Modeling Tools</source>
+      <translation>Инструменти за моделиране</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="60"/>
       <source>Create Geometry</source>
       <translation>Създай геометрия</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="61"/>
+      <source>Start Part</source>
+      <translation>Започване на част</translation>
     </message>
   </context>
   <context>
     <name>InvoluteGearParameter</name>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="14"/>
-      <source>Involute parameter</source>
-      <translation>Параметьр на вьтрешна извивка</translation>
+      <source>Involute Parameter</source>
+      <translation type="unfinished">Involute Parameter</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="20"/>
-      <source>Number of teeth:</source>
-      <translation>Брой зъби:</translation>
+      <source>Number of teeth</source>
+      <translation type="unfinished">Number of teeth</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="40"/>
-      <source>Module:</source>
-      <translation type="unfinished">Module:</translation>
+      <source>Module</source>
+      <translation type="unfinished">Module</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="84"/>
-      <source>Pressure angle:</source>
-      <translation>Ъгъл на налягане:</translation>
+      <source>Pressure angle</source>
+      <translation type="unfinished">Pressure angle</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="125"/>
-      <source>High precision:</source>
-      <translation>Висока точност:</translation>
+      <source>High precision</source>
+      <translation type="unfinished">High precision</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="139"/>
@@ -1013,50 +1076,53 @@
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="152"/>
-      <source>External gear:</source>
-      <translation>Вьншна зъбна предавка:</translation>
+      <source>External gear</source>
+      <translation type="unfinished">External gear</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.ui" line="179"/>
+      <source>Addendum coefficient</source>
+      <translation type="unfinished">Addendum coefficient</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.ui" line="199"/>
+      <source>Dedendum coefficient</source>
+      <translation type="unfinished">Dedendum coefficient</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.ui" line="219"/>
+      <source>Root fillet coefficient</source>
+      <translation type="unfinished">Root fillet coefficient</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.ui" line="239"/>
+      <source>Profile shift coefficient</source>
+      <translation type="unfinished">Profile shift coefficient</translation>
     </message>
   </context>
   <context>
-    <name>PartDesign::Groove</name>
+    <name>PartDesignGui::DlgActiveBody</name>
     <message>
-      <location filename="../../../App/FeatureGroove.cpp" line="110"/>
-      <source>The requested feature cannot be created. The reason may be that:
-  - the active Body does not contain a base shape, so there is no
-  material to be removed;
-  - the selected sketch does not belong to the active Body.</source>
-      <translation type="unfinished">The requested feature cannot be created. The reason may be that:
-  - the active Body does not contain a base shape, so there is no
-  material to be removed;
-  - the selected sketch does not belong to the active Body.</translation>
+      <location filename="../../DlgActiveBody.ui" line="14"/>
+      <source>Active Body Required</source>
+      <translation>Изисква се активно тяло</translation>
     </message>
-  </context>
-  <context>
-    <name>PartDesign::Hole</name>
     <message>
-      <location filename="../../../App/FeatureHole.cpp" line="1607"/>
-      <source>The requested feature cannot be created. The reason may be that:
-  - the active Body does not contain a base shape, so there is no
-  material to be removed;
-  - the selected sketch does not belong to the active Body.</source>
-      <translation type="unfinished">The requested feature cannot be created. The reason may be that:
-  - the active Body does not contain a base shape, so there is no
-  material to be removed;
-  - the selected sketch does not belong to the active Body.</translation>
+      <location filename="../../DlgActiveBody.ui" line="20"/>
+      <source>To create a new Part Design object, there must be an active body in the document.
+Select a body from below, or create a new body.</source>
+      <translation type="unfinished">To create a new Part Design object, there must be an active body in the document.
+Select a body from below, or create a new body.</translation>
     </message>
-  </context>
-  <context>
-    <name>PartDesign::Pocket</name>
     <message>
-      <location filename="../../../App/FeaturePocket.cpp" line="124"/>
-      <source>The requested feature cannot be created. The reason may be that:
-  - the active Body does not contain a base shape, so there is no
-  material to be removed;
-  - the selected sketch does not belong to the active Body.</source>
-      <translation type="unfinished">The requested feature cannot be created. The reason may be that:
-  - the active Body does not contain a base shape, so there is no
-  material to be removed;
-  - the selected sketch does not belong to the active Body.</translation>
+      <location filename="../../DlgActiveBody.ui" line="35"/>
+      <source>Create New Body</source>
+      <translation>Саздаване на ново тяло</translation>
+    </message>
+    <message>
+      <location filename="../../DlgActiveBody.cpp" line="53"/>
+      <source>Select an active body</source>
+      <translation>Изберете активно тяло</translation>
     </message>
   </context>
   <context>
@@ -1067,16 +1133,32 @@
       <translation>Геометрични примитиви</translation>
     </message>
     <message>
+      <location filename="../../TaskPrimitiveParameters.ui" line="307"/>
+      <location filename="../../TaskPrimitiveParameters.ui" line="314"/>
+      <location filename="../../TaskPrimitiveParameters.ui" line="1274"/>
+      <location filename="../../TaskPrimitiveParameters.ui" line="1281"/>
+      <source>Angle in first direction</source>
+      <translation>Ъгъл в първа посока</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.ui" line="333"/>
+      <location filename="../../TaskPrimitiveParameters.ui" line="340"/>
+      <location filename="../../TaskPrimitiveParameters.ui" line="1300"/>
+      <location filename="../../TaskPrimitiveParameters.ui" line="1307"/>
+      <source>Angle in second direction</source>
+      <translation>Ъгъл във втора посока</translation>
+    </message>
+    <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="62"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="153"/>
-      <source>Length:</source>
-      <translation>Дължина:</translation>
+      <source>Length</source>
+      <translation>Дължина</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="82"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="173"/>
-      <source>Width:</source>
-      <translation>Ширина:</translation>
+      <source>Width</source>
+      <translation>Ширина</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="193"/>
@@ -1084,8 +1166,8 @@
       <location filename="../../TaskPrimitiveParameters.ui" line="505"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1254"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1580"/>
-      <source>Height:</source>
-      <translation>Височина:</translation>
+      <source>Height</source>
+      <translation>Височина</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="267"/>
@@ -1093,231 +1175,218 @@
       <location filename="../../TaskPrimitiveParameters.ui" line="1600"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1749"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1805"/>
-      <source>Radius:</source>
-      <translation>Радиус:</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.ui" line="307"/>
-      <location filename="../../TaskPrimitiveParameters.ui" line="1274"/>
-      <source>Angle in first direction:</source>
-      <translation type="unfinished">Angle in first direction:</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.ui" line="314"/>
-      <location filename="../../TaskPrimitiveParameters.ui" line="1281"/>
-      <source>Angle in first direction</source>
-      <translation type="unfinished">Angle in first direction</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.ui" line="333"/>
-      <location filename="../../TaskPrimitiveParameters.ui" line="1300"/>
-      <source>Angle in second direction:</source>
-      <translation type="unfinished">Angle in second direction:</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.ui" line="340"/>
-      <location filename="../../TaskPrimitiveParameters.ui" line="1307"/>
-      <source>Angle in second direction</source>
-      <translation type="unfinished">Angle in second direction</translation>
+      <source>Radius</source>
+      <translation>Радиус</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="391"/>
-      <source>Rotation angle:</source>
-      <translation type="unfinished">Rotation angle:</translation>
+      <source>Rotation angle</source>
+      <translation>Ъгъл на ротация</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="465"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="797"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1016"/>
-      <source>Radius 1:</source>
-      <translation>Радиус 1:</translation>
+      <source>Radius 1</source>
+      <translation>Радиус 1</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="485"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="820"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1039"/>
-      <source>Radius 2:</source>
-      <translation>Радиус 2:</translation>
+      <source>Radius 2</source>
+      <translation>Радиус 2</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="551"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1620"/>
-      <source>Angle:</source>
-      <translation>Ъгъл:</translation>
+      <source>Angle</source>
+      <translation>Ъгъл</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="674"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="896"/>
-      <source>U parameter:</source>
-      <translation>Параметър U:</translation>
+      <location filename="../../TaskPrimitiveParameters.ui" line="1091"/>
+      <source>U parameter</source>
+      <translation>Параметър U</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="694"/>
-      <source>V parameters:</source>
-      <translation>Параметри V:</translation>
+      <source>V parameters</source>
+      <translation>Параметър V</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="804"/>
       <source>Radius in local z-direction</source>
-      <translation type="unfinished">Radius in local z-direction</translation>
+      <translation>Радиус в местна z-посока</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="827"/>
-      <source>Radius in local x-direction</source>
-      <translation type="unfinished">Radius in local x-direction</translation>
+      <source>Radius in local X-direction</source>
+      <translation>Радиус в местна x-посока</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="843"/>
-      <source>Radius 3:</source>
-      <translation>Радиус 3:</translation>
+      <source>Radius 3</source>
+      <translation>Радиус 3</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="850"/>
-      <source>Radius in local y-direction
+      <source>Radius in local Y-direction
 If zero, it is equal to Radius2</source>
-      <translation type="unfinished">Radius in local y-direction
-If zero, it is equal to Radius2</translation>
+      <translation>Радиус в местна Y-посока
+Ако e нула, тя е равна на Радиус2</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="916"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1111"/>
-      <source>V parameter:</source>
-      <translation>Параметър V:</translation>
+      <source>V parameter</source>
+      <translation>Параметър V</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1023"/>
-      <source>Radius in local xy-plane</source>
-      <translation type="unfinished">Radius in local xy-plane</translation>
+      <source>Radius in local XY-plane</source>
+      <translation>Радиус в местната XY-равнина</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1046"/>
-      <source>Radius in local xz-plane</source>
-      <translation type="unfinished">Radius in local xz-plane</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.ui" line="1091"/>
-      <source>U Parameter:</source>
-      <translation>Параметър U:</translation>
+      <source>Radius in local XZ-plane</source>
+      <translation>Радиус в местната XZ-равнина</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1214"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2290"/>
-      <source>Polygon:</source>
-      <translation>Многоъгълник:</translation>
+      <source>Polygon</source>
+      <translation>Многоъгълник</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1234"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2313"/>
-      <source>Circumradius:</source>
-      <translation>Радиус описващ кръг:</translation>
+      <source>Circumradius</source>
+      <translation>Опасващ радиус</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1353"/>
-      <source>X min/max:</source>
-      <translation>X мин./макс.:</translation>
+      <source>X min/max</source>
+      <translation>X min/max</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1383"/>
-      <source>Y min/max:</source>
-      <translation>Y мин./макс.:</translation>
+      <source>Y min/max</source>
+      <translation>Y min/max</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1413"/>
-      <source>Z min/max:</source>
-      <translation>Z мин./макс.:</translation>
+      <source>Z min/max</source>
+      <translation>Z min/max</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1443"/>
-      <source>X2 min/max:</source>
-      <translation>X2 мин./макс.:</translation>
+      <source>X2 min/max</source>
+      <translation>X2 min/max</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1476"/>
-      <source>Z2 min/max:</source>
-      <translation>Z2 мин./макс.:</translation>
+      <source>Z2 min/max</source>
+      <translation>Z2 min/max</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1560"/>
-      <source>Pitch:</source>
-      <translation type="unfinished">Pitch:</translation>
+      <source>Pitch</source>
+      <translation>Стъпка</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1637"/>
-      <source>Coordinate system:</source>
-      <translation>Координатна система:</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.ui" line="1645"/>
-      <source>Right-handed</source>
-      <translation>Деснорък</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.ui" line="1650"/>
-      <source>Left-handed</source>
-      <translation>Леворък</translation>
+      <source>Coordinate system</source>
+      <translation>Координатна система</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1709"/>
-      <source>Growth:</source>
-      <translation>Ръст:</translation>
+      <source>Growth</source>
+      <translation type="unfinished">Growth</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1729"/>
-      <source>Number of rotations:</source>
-      <translation>Брой завъртания:</translation>
+      <source>Number of rotations</source>
+      <translation type="unfinished">Number of rotations</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1825"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1947"/>
-      <source>Angle 1:</source>
-      <translation>Ъгъл 1:</translation>
+      <source>Angle 1</source>
+      <translation>Ъгъл 1</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1842"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="1964"/>
-      <source>Angle 2:</source>
-      <translation>Ъгъл 2:</translation>
+      <source>Angle 2</source>
+      <translation>Ъгъл 2</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1879"/>
-      <source>From three points</source>
-      <translation>От три точки</translation>
+      <source>From 3 Points</source>
+      <translation>От 3 точки</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1907"/>
-      <source>Major radius:</source>
-      <translation>Основен радиус:</translation>
+      <source>Major radius</source>
+      <translation type="unfinished">Major radius</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1927"/>
-      <source>Minor radius:</source>
-      <translation>Второстепенен радиус:</translation>
+      <source>Minor radius</source>
+      <translation type="unfinished">Minor radius</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="2005"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2093"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2170"/>
-      <source>X:</source>
-      <translation>Х:</translation>
+      <source>X</source>
+      <translation>X</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="2025"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2113"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2193"/>
-      <source>Y:</source>
-      <translation>Y:</translation>
+      <source>Y</source>
+      <translation>Y</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="2045"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2133"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2216"/>
-      <source>Z:</source>
-      <translation>Z:</translation>
+      <source>Z</source>
+      <translation>Z</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.ui" line="2354"/>
+      <source>Operation</source>
+      <translation>Операция</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.ui" line="2365"/>
+      <source>Subtraction</source>
+      <translation>Изваждане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.ui" line="2370"/>
+      <source>Common</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.ui" line="1645"/>
+      <source>Right-handed</source>
+      <translation>Дясноориентирана</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.ui" line="1650"/>
+      <source>Left-handed</source>
+      <translation>Лявоориентирана</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="2086"/>
       <source>Start point</source>
-      <translation type="unfinished">Start point</translation>
+      <translation>Начална точка</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="2160"/>
@@ -1330,33 +1399,33 @@ If zero, it is equal to Radius2</translation>
     <message>
       <location filename="../../DlgReference.ui" line="14"/>
       <source>Reference</source>
-      <translation>Референция</translation>
+      <translation>Препратка</translation>
     </message>
     <message>
       <location filename="../../DlgReference.ui" line="20"/>
       <source>You selected geometries which are not part of the active body. Please define how to handle those selections. If you do not want those references, cancel the command.</source>
-      <translation type="unfinished">You selected geometries which are not part of the active body. Please define how to handle those selections. If you do not want those references, cancel the command.</translation>
+      <translation>Вие сте избрали геометрии, които не са част от активното тяло. Моля, определете как да се справите с тези селекции. Ако не искате тези препратки, отменете командата.</translation>
     </message>
     <message>
       <location filename="../../DlgReference.ui" line="42"/>
       <source>Make independent copy (recommended)</source>
-      <translation>Направете независимо копие(препоръчително)</translation>
+      <translation>Да се направи независимо копие (препоръчително)</translation>
     </message>
     <message>
       <location filename="../../DlgReference.ui" line="52"/>
       <source>Make dependent copy</source>
-      <translation>Направете зависимо копие</translation>
+      <translation>Да се направи зависимо копие</translation>
     </message>
     <message>
       <location filename="../../DlgReference.ui" line="59"/>
       <source>Create cross-reference</source>
-      <translation>Препратка</translation>
+      <translation>Да се създаде кръстосана препратка</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::NoDependentsSelection</name>
     <message>
-      <location filename="../../ReferenceSelection.cpp" line="193"/>
+      <location filename="../../ReferenceSelection.cpp" line="336"/>
       <source>Selecting this will cause circular dependency.</source>
       <translation>Избирането на това ще доведе до кръгова зависимост</translation>
     </message>
@@ -1364,205 +1433,257 @@ If zero, it is equal to Radius2</translation>
   <context>
     <name>PartDesignGui::TaskBooleanParameters</name>
     <message>
-      <location filename="../../TaskBooleanParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation>Форма</translation>
-    </message>
-    <message>
       <location filename="../../TaskBooleanParameters.ui" line="22"/>
-      <source>Add body</source>
-      <translation>Добави тяло</translation>
+      <source>Add Body</source>
+      <translation>Добавяне на тяло</translation>
     </message>
     <message>
       <location filename="../../TaskBooleanParameters.ui" line="32"/>
-      <source>Remove body</source>
-      <translation>Премахни тяло</translation>
+      <source>Remove Body</source>
+      <translation>Премахване на тяло</translation>
     </message>
     <message>
       <location filename="../../TaskBooleanParameters.ui" line="48"/>
       <source>Fuse</source>
-      <translation>Слей</translation>
+      <translation>Обединение</translation>
     </message>
     <message>
       <location filename="../../TaskBooleanParameters.ui" line="53"/>
       <source>Cut</source>
-      <translation>Изрязване</translation>
+      <translation>Изваждане</translation>
     </message>
     <message>
       <location filename="../../TaskBooleanParameters.ui" line="58"/>
       <source>Common</source>
-      <translation>Общ</translation>
+      <translation>Сечение</translation>
     </message>
     <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="56"/>
-      <source>Boolean parameters</source>
+      <location filename="../../TaskBooleanParameters.cpp" line="97"/>
+      <source>Boolean Parameters</source>
       <translation>Булеви параметри</translation>
     </message>
     <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="85"/>
+      <location filename="../../TaskBooleanParameters.cpp" line="128"/>
       <source>Remove</source>
-      <translation>Премахване на </translation>
+      <translation>Премахни</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskBoxPrimitives</name>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="56"/>
-      <source>Primitive parameters</source>
-      <translation>Непроизводни параметри</translation>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="100"/>
+      <source>Subtractive Box Parameters</source>
+      <translation>Параметри на отнемащ Паралелепипед</translation>
     </message>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="725"/>
-      <source>Cone radii are equal</source>
-      <translation type="unfinished">Cone radii are equal</translation>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="101"/>
+      <source>Additive Box Parameters</source>
+      <translation>Параметри на добавящ Паралелепипед</translation>
     </message>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="726"/>
-      <source>The radii for cones must not be equal!</source>
-      <translation type="unfinished">The radii for cones must not be equal!</translation>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="103"/>
+      <source>Subtractive Cylinder Parameters</source>
+      <translation>Параметри на отнемащ Цилиндър</translation>
     </message>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="801"/>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="806"/>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="811"/>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="104"/>
+      <source>Additive Cylinder Parameters</source>
+      <translation>Параметри на добавящ Цилиндър</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="106"/>
+      <source>Subtractive Sphere Parameters</source>
+      <translation>Параметри на отнемаща Сфера</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="107"/>
+      <source>Additive Sphere Parameters</source>
+      <translation>Параметри на добавяща Сфера</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="109"/>
+      <source>Subtractive Cone Parameters</source>
+      <translation>Параметри на отнемащ Конус</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="110"/>
+      <source>Additive Cone Parameters</source>
+      <translation>Параметри на добавящ Конус</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="112"/>
+      <source>Subtractive Ellipsoid Parameters</source>
+      <translation>Параметри на отнемащ Елипсоид</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="113"/>
+      <source>Additive Ellipsoid Parameters</source>
+      <translation>Параметри на добавящ Елипсоид</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="115"/>
+      <source>Subtractive Torus Parameters</source>
+      <translation>Параметри на отнемащ Тор</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="116"/>
+      <source>Additive Torus Parameters</source>
+      <translation>Параметри на добавящ Тор</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="118"/>
+      <source>Subtractive Prism Parameters</source>
+      <translation>Параметри на отнемаща Призма</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="119"/>
+      <source>Additive Prism Parameters</source>
+      <translation>Параметри на добавяща Призма</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="121"/>
+      <source>Subtractive Wedge Parameters</source>
+      <translation>Параметри на отнемащ Клин</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="122"/>
+      <source>Additive Wedge Parameters</source>
+      <translation>Параметри на добавящ Клин</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="125"/>
+      <source>Subtractive Primitive Parameters</source>
+      <translation>Параметри на отнемащ Примитив</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="126"/>
+      <source>Additive Primitive Parameters</source>
+      <translation>Параметри на добавящ примитив</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1045"/>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1053"/>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1061"/>
       <source>Invalid wedge parameters</source>
       <translation type="unfinished">Invalid wedge parameters</translation>
     </message>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="802"/>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1046"/>
       <source>X min must not be equal to X max!</source>
       <translation type="unfinished">X min must not be equal to X max!</translation>
     </message>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="807"/>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1054"/>
       <source>Y min must not be equal to Y max!</source>
       <translation type="unfinished">Y min must not be equal to Y max!</translation>
     </message>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="812"/>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1062"/>
       <source>Z min must not be equal to Z max!</source>
       <translation type="unfinished">Z min must not be equal to Z max!</translation>
     </message>
     <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="850"/>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1105"/>
       <source>Create primitive</source>
       <translation>Създай примитив</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1150"/>
+      <source>%1 fine dragging</source>
+      <translation type="unfinished">%1 fine dragging</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1153"/>
+      <source>%1 coarse dragging</source>
+      <translation type="unfinished">%1 coarse dragging</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskChamferParameters</name>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskChamferParameters.ui" line="20"/>
+      <source>Toggles between selection and preview mode</source>
+      <translation>Превключва между режим на избор и предварителен преглед</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="22"/>
-      <location filename="../../TaskChamferParameters.ui" line="36"/>
-      <location filename="../../TaskChamferParameters.cpp" line="166"/>
-      <source>Click button to enter selection mode,
-click again to end selection</source>
-      <translation type="unfinished">Click button to enter selection mode,
-click again to end selection</translation>
+      <location filename="../../TaskChamferParameters.ui" line="23"/>
+      <source>Select</source>
+      <translation>Избиране</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="26"/>
-      <source>Add</source>
-      <translation>Добавяне на </translation>
-    </message>
-    <message>
-      <location filename="../../TaskChamferParameters.ui" line="40"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
-    </message>
-    <message>
-      <location filename="../../TaskChamferParameters.ui" line="52"/>
+      <location filename="../../TaskChamferParameters.ui" line="33"/>
       <source>- select an item to highlight it
 - double-click on an item to see the chamfers</source>
       <translation type="unfinished">- select an item to highlight it
 - double-click on an item to see the chamfers</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="67"/>
+      <location filename="../../TaskChamferParameters.ui" line="48"/>
       <source>Type</source>
       <translation>Тип</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="75"/>
+      <location filename="../../TaskChamferParameters.ui" line="56"/>
       <source>Equal distance</source>
-      <translation type="unfinished">Equal distance</translation>
+      <translation>Равни размери</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="80"/>
+      <location filename="../../TaskChamferParameters.ui" line="61"/>
       <source>Two distances</source>
-      <translation type="unfinished">Two distances</translation>
+      <translation>Два размера</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="85"/>
+      <location filename="../../TaskChamferParameters.ui" line="66"/>
       <source>Distance and angle</source>
-      <translation type="unfinished">Distance and angle</translation>
+      <translation>Размер и ъгъл</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="98"/>
-      <source>Flip direction</source>
-      <translation type="unfinished">Flip direction</translation>
+      <location filename="../../TaskChamferParameters.ui" line="79"/>
+      <source>Flips the direction</source>
+      <translation type="unfinished">Flips the direction</translation>
     </message>
     <message>
       <location filename="../../TaskChamferParameters.ui" line="119"/>
+      <source>Use all edges</source>
+      <translation>Използване на всички ръбове</translation>
+    </message>
+    <message>
+      <location filename="../../TaskChamferParameters.ui" line="100"/>
       <source>Size</source>
       <translation>Големина</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="158"/>
+      <location filename="../../TaskChamferParameters.ui" line="146"/>
       <source>Size 2</source>
-      <translation type="unfinished">Size 2</translation>
+      <translation>Размер 2</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.ui" line="191"/>
+      <location filename="../../TaskChamferParameters.ui" line="179"/>
       <source>Angle</source>
       <translation>Ъгъл</translation>
     </message>
     <message>
-      <location filename="../../TaskChamferParameters.cpp" line="176"/>
-      <location filename="../../TaskChamferParameters.cpp" line="178"/>
-      <location filename="../../TaskChamferParameters.cpp" line="243"/>
-      <location filename="../../TaskChamferParameters.cpp" line="245"/>
-      <source>There must be at least one item</source>
-      <translation type="unfinished">There must be at least one item</translation>
-    </message>
-    <message>
-      <location filename="../../TaskChamferParameters.cpp" line="211"/>
-      <source>Selection error</source>
-      <translation type="unfinished">Selection error</translation>
-    </message>
-    <message>
-      <location filename="../../TaskChamferParameters.cpp" line="211"/>
-      <source>At least one item must be kept.</source>
-      <translation type="unfinished">At least one item must be kept.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDatumParameters</name>
-    <message>
-      <location filename="../../TaskDatumParameters.cpp" line="73"/>
-      <source> parameters</source>
-      <translation> параметри</translation>
+      <location filename="../../TaskChamferParameters.cpp" line="346"/>
+      <source>Empty chamfer created!
+</source>
+      <translation type="unfinished">Empty chamfer created!
+</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskDlgBooleanParameters</name>
     <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="356"/>
-      <source>Empty body list</source>
-      <translation>Списък с празно тяло</translation>
-    </message>
-    <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="357"/>
+      <location filename="../../TaskBooleanParameters.cpp" line="437"/>
       <source>The body list cannot be empty</source>
-      <translation>Списъкът на тялото не може да бъде празен</translation>
+      <translation>Списъкът от тела не може да бъде празен</translation>
     </message>
     <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="368"/>
+      <location filename="../../TaskBooleanParameters.cpp" line="437"/>
+      <source>Empty Body List</source>
+      <translation type="unfinished">Empty Body List</translation>
+    </message>
+    <message>
+      <location filename="../../TaskBooleanParameters.cpp" line="458"/>
       <source>Boolean: Accept: Input error</source>
       <translation>Булева функция:Приемам:Входна грешка</translation>
     </message>
@@ -1570,534 +1691,652 @@ click again to end selection</translation>
   <context>
     <name>PartDesignGui::TaskDlgDatumParameters</name>
     <message>
-      <location filename="../../TaskDatumParameters.cpp" line="121"/>
-      <source>Incompatible reference set</source>
-      <translation>Несъвместим референтен избор </translation>
+      <location filename="../../TaskDatumParameters.cpp" line="110"/>
+      <source>Incompatible Reference Set</source>
+      <translation type="unfinished">Incompatible Reference Set</translation>
     </message>
     <message>
-      <location filename="../../TaskDatumParameters.cpp" line="122"/>
+      <location filename="../../TaskDatumParameters.cpp" line="112"/>
       <source>There is no attachment mode that fits the current set of references. If you choose to continue, the feature will remain where it is now, and will not be moved as the references change. Continue?</source>
-      <translation>Няма режим отговарящ на избраната препратка.Ако из берете да продължите,функцията ше се запази където  е до момента,и няма да се промени както изискате.
+      <translation>Няма режим отговарящ на избраната препратка. Ако изберете да продължите, функцията ше се запази където е до момента, и няма да се промени както изискате.
 Да продължим ли?</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgFeatureParameters</name>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="137"/>
-      <source>Input error</source>
-      <translation>Входна грешка</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgShapeBinder</name>
-    <message>
-      <location filename="../../TaskShapeBinder.cpp" line="331"/>
-      <source>Input error</source>
-      <translation>Входна грешка</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskDraftParameters</name>
     <message>
-      <location filename="../../TaskDraftParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskDraftParameters.ui" line="20"/>
+      <source>Toggles between selection and preview mode</source>
+      <translation>Превключва между режим на избор и предварителен преглед</translation>
     </message>
     <message>
-      <location filename="../../TaskDraftParameters.ui" line="22"/>
-      <location filename="../../TaskDraftParameters.ui" line="36"/>
-      <location filename="../../TaskDraftParameters.cpp" line="143"/>
-      <source>Click button to enter selection mode,
-click again to end selection</source>
-      <translation type="unfinished">Click button to enter selection mode,
-click again to end selection</translation>
+      <location filename="../../TaskDraftParameters.ui" line="23"/>
+      <source>Select</source>
+      <translation>Избиране</translation>
     </message>
     <message>
-      <location filename="../../TaskDraftParameters.ui" line="26"/>
-      <source>Add face</source>
-      <translation>Добави лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskDraftParameters.ui" line="40"/>
-      <source>Remove face</source>
-      <translation>Премахни лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskDraftParameters.ui" line="52"/>
+      <location filename="../../TaskDraftParameters.ui" line="33"/>
       <source>- select an item to highlight it
 - double-click on an item to see the drafts</source>
       <translation type="unfinished">- select an item to highlight it
 - double-click on an item to see the drafts</translation>
     </message>
     <message>
-      <location filename="../../TaskDraftParameters.ui" line="65"/>
+      <location filename="../../TaskDraftParameters.ui" line="46"/>
       <source>Draft angle</source>
       <translation>Ъгъл  на изваждане</translation>
     </message>
     <message>
-      <location filename="../../TaskDraftParameters.ui" line="98"/>
-      <source>Neutral plane</source>
-      <translation>Основна равнина</translation>
+      <location filename="../../TaskDraftParameters.ui" line="79"/>
+      <source>Neutral Plane</source>
+      <translation type="unfinished">Neutral Plane</translation>
     </message>
     <message>
-      <location filename="../../TaskDraftParameters.ui" line="115"/>
-      <source>Pull direction</source>
-      <translation>Посока на изтегляне</translation>
+      <location filename="../../TaskDraftParameters.ui" line="96"/>
+      <source>Pull Direction</source>
+      <translation type="unfinished">Pull Direction</translation>
     </message>
     <message>
-      <location filename="../../TaskDraftParameters.ui" line="130"/>
+      <location filename="../../TaskDraftParameters.ui" line="111"/>
       <source>Reverse pull direction</source>
       <translation>Обратна посока</translation>
     </message>
     <message>
-      <location filename="../../TaskDraftParameters.cpp" line="153"/>
-      <location filename="../../TaskDraftParameters.cpp" line="155"/>
-      <location filename="../../TaskDraftParameters.cpp" line="276"/>
-      <location filename="../../TaskDraftParameters.cpp" line="278"/>
-      <source>There must be at least one item</source>
-      <translation type="unfinished">There must be at least one item</translation>
-    </message>
-    <message>
-      <location filename="../../TaskDraftParameters.cpp" line="244"/>
-      <source>Selection error</source>
-      <translation type="unfinished">Selection error</translation>
-    </message>
-    <message>
-      <location filename="../../TaskDraftParameters.cpp" line="244"/>
-      <source>At least one item must be kept.</source>
-      <translation type="unfinished">At least one item must be kept.</translation>
+      <location filename="../../TaskDraftParameters.cpp" line="304"/>
+      <source>Empty draft created!
+</source>
+      <translation type="unfinished">Empty draft created!
+</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskDressUpParameters</name>
     <message>
-      <location filename="../../TaskDressUpParameters.cpp" line="233"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
+      <location filename="../../TaskDressUpParameters.cpp" line="591"/>
+      <source>Select</source>
+      <translation>Избиране</translation>
     </message>
     <message>
-      <location filename="../../TaskDressUpParameters.cpp" line="243"/>
-      <location filename="../../TaskDressUpParameters.cpp" line="245"/>
-      <source>There must be at least one item</source>
-      <translation type="unfinished">There must be at least one item</translation>
+      <location filename="../../TaskDressUpParameters.cpp" line="596"/>
+      <source>Confirm Selection</source>
+      <translation>Потвърждаване на избора</translation>
+    </message>
+    <message>
+      <location filename="../../TaskDressUpParameters.cpp" line="609"/>
+      <source>Add All Edges</source>
+      <translation>Добавяне на всички ръбове</translation>
+    </message>
+    <message>
+      <location filename="../../TaskDressUpParameters.cpp" line="615"/>
+      <source>Adds all edges to the list box (only when in add selection mode)</source>
+      <translation type="unfinished">Adds all edges to the list box (only when in add selection mode)</translation>
+    </message>
+    <message>
+      <location filename="../../TaskDressUpParameters.cpp" line="624"/>
+      <source>Remove</source>
+      <translation>Премахни</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskExtrudeParameters</name>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1480"/>
+      <source>No face selected</source>
+      <translation>Избиране на лице</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="184"/>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1243"/>
+      <source>Face</source>
+      <translation>Лице</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="81"/>
+      <source>Remove</source>
+      <translation>Премахни</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="401"/>
+      <source>Preview</source>
+      <translation>Предварителен преглед</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="405"/>
+      <source>Select Faces</source>
+      <translation>Избиране на лица</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="780"/>
+      <source>Select reference…</source>
+      <translation>Избор на препратка...</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="667"/>
+      <source>No shape selected</source>
+      <translation>Няма избрана геометрия</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="68"/>
+      <location filename="../../TaskExtrudeParameters.cpp" line="226"/>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1180"/>
+      <source>No start reference selected</source>
+      <translation>Не е избрана препратка за начало</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="69"/>
+      <source>Offset from the profile or selected start reference</source>
+      <translation>Отместване от профила или избраната начална препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="773"/>
+      <source>Sketch normal</source>
+      <translation>Нормала на скицата</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="776"/>
+      <source>Face normal</source>
+      <translation type="unfinished">Face normal</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="784"/>
+      <location filename="../../TaskExtrudeParameters.cpp" line="787"/>
+      <source>Custom direction</source>
+      <translation>Потребителска посока</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1174"/>
+      <source>Cancel</source>
+      <translation>Отказ</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1175"/>
+      <source>Select face, plane...</source>
+      <translation type="unfinished">Select face, plane...</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1179"/>
+      <source>Pick Reference</source>
+      <translation>Избиране на препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1190"/>
+      <source>Click on a shape in the model</source>
+      <translation type="unfinished">Click on a shape in the model</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1467"/>
+      <source>One sided</source>
+      <translation>Едностранна</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1468"/>
+      <source>Two sided</source>
+      <translation>Двустранна</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1469"/>
+      <source>Symmetric</source>
+      <translation>Симетрична</translation>
+    </message>
+    <message>
+      <location filename="../../TaskExtrudeParameters.cpp" line="1475"/>
+      <source>Face selection active</source>
+      <translation>Активирано е збиране на лице</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskFeaturePick</name>
     <message>
-      <location filename="../../TaskFeaturePick.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
       <location filename="../../TaskFeaturePick.ui" line="23"/>
       <source>Allow used features</source>
-      <translation type="unfinished">Allow used features</translation>
+      <translation>Разрешаване на употребени</translation>
     </message>
     <message>
       <location filename="../../TaskFeaturePick.ui" line="30"/>
-      <source>Allow external features</source>
-      <translation type="unfinished">Allow external features</translation>
+      <source>Allow External Features</source>
+      <translation>Разрешаване на външни функции</translation>
     </message>
     <message>
       <location filename="../../TaskFeaturePick.ui" line="42"/>
       <source>From other bodies of the same part</source>
-      <translation type="unfinished">From other bodies of the same part</translation>
+      <translation>От други тела от същата част</translation>
     </message>
     <message>
       <location filename="../../TaskFeaturePick.ui" line="49"/>
       <source>From different parts or free features</source>
-      <translation type="unfinished">From different parts or free features</translation>
+      <translation>От различни части или свободни функции</translation>
     </message>
     <message>
       <location filename="../../TaskFeaturePick.ui" line="66"/>
       <source>Make independent copy (recommended)</source>
-      <translation>Направете независимо копие(препоръчително)</translation>
+      <translation>Да се направи независимо копие (препоръчително)</translation>
     </message>
     <message>
       <location filename="../../TaskFeaturePick.ui" line="79"/>
       <source>Make dependent copy</source>
-      <translation>Направете зависимо копие</translation>
+      <translation>Да се направи зависимо копие</translation>
     </message>
     <message>
       <location filename="../../TaskFeaturePick.ui" line="89"/>
       <source>Create cross-reference</source>
-      <translation>Препратка</translation>
+      <translation>Да се създаде кръстосана препратка</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="67"/>
+      <location filename="../../TaskFeaturePick.cpp" line="79"/>
       <source>Valid</source>
       <translation>Правилен,правилна</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="68"/>
+      <location filename="../../TaskFeaturePick.cpp" line="81"/>
       <source>Invalid shape</source>
       <translation>Неправилна форма</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="69"/>
+      <location filename="../../TaskFeaturePick.cpp" line="83"/>
       <source>No wire in sketch</source>
       <translation>Липсва свързване във чертежа</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="70"/>
+      <location filename="../../TaskFeaturePick.cpp" line="85"/>
       <source>Sketch already used by other feature</source>
       <translation>Чертежът вече се ползва от друга функция</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="71"/>
+      <location filename="../../TaskFeaturePick.cpp" line="87"/>
       <source>Belongs to another body</source>
       <translation>Принадлежи на друго тяло</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="72"/>
+      <location filename="../../TaskFeaturePick.cpp" line="89"/>
       <source>Belongs to another part</source>
       <translation>Принадлежи на друг компонент</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="73"/>
+      <location filename="../../TaskFeaturePick.cpp" line="91"/>
       <source>Doesn't belong to any body</source>
       <translation>Не принадлежи към никое тяло</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="74"/>
+      <location filename="../../TaskFeaturePick.cpp" line="93"/>
       <source>Base plane</source>
       <translation>Основна равнина</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="75"/>
-      <source>Feature is located after the tip feature</source>
-      <translation type="unfinished">Feature is located after the tip feature</translation>
+      <location filename="../../TaskFeaturePick.cpp" line="95"/>
+      <source>Feature is located after the tip of the body</source>
+      <translation type="unfinished">Feature is located after the tip of the body</translation>
     </message>
     <message>
-      <location filename="../../TaskFeaturePick.cpp" line="86"/>
-      <source>Select feature</source>
-      <translation type="unfinished">Select feature</translation>
+      <location filename="../../TaskFeaturePick.cpp" line="107"/>
+      <source>Select Attachment</source>
+      <translation>Избор на прикачване</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskFilletParameters</name>
     <message>
-      <location filename="../../TaskFilletParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskFilletParameters.ui" line="20"/>
+      <source>Toggles between selection and preview mode</source>
+      <translation>Превключва между режим на избор и предварителен преглед</translation>
     </message>
     <message>
-      <location filename="../../TaskFilletParameters.ui" line="22"/>
-      <location filename="../../TaskFilletParameters.ui" line="36"/>
-      <location filename="../../TaskFilletParameters.cpp" line="121"/>
-      <source>Click button to enter selection mode,
-click again to end selection</source>
-      <translation type="unfinished">Click button to enter selection mode,
-click again to end selection</translation>
+      <location filename="../../TaskFilletParameters.ui" line="23"/>
+      <source>Select</source>
+      <translation>Избиране</translation>
     </message>
     <message>
-      <location filename="../../TaskFilletParameters.ui" line="26"/>
-      <source>Add</source>
-      <translation>Добавяне на </translation>
-    </message>
-    <message>
-      <location filename="../../TaskFilletParameters.ui" line="40"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
-    </message>
-    <message>
-      <location filename="../../TaskFilletParameters.ui" line="52"/>
+      <location filename="../../TaskFilletParameters.ui" line="33"/>
       <source>- select an item to highlight it
 - double-click on an item to see the fillets</source>
       <translation type="unfinished">- select an item to highlight it
 - double-click on an item to see the fillets</translation>
     </message>
     <message>
-      <location filename="../../TaskFilletParameters.ui" line="65"/>
-      <source>Radius:</source>
-      <translation>Радиус:</translation>
+      <location filename="../../TaskFilletParameters.ui" line="46"/>
+      <source>Radius</source>
+      <translation>Радиус</translation>
     </message>
     <message>
-      <location filename="../../TaskFilletParameters.cpp" line="131"/>
-      <location filename="../../TaskFilletParameters.cpp" line="133"/>
-      <location filename="../../TaskFilletParameters.cpp" line="198"/>
-      <location filename="../../TaskFilletParameters.cpp" line="200"/>
-      <source>There must be at least one item</source>
-      <translation type="unfinished">There must be at least one item</translation>
+      <location filename="../../TaskFilletParameters.ui" line="62"/>
+      <source>Use all edges</source>
+      <translation>Използване на всички ръбове</translation>
     </message>
     <message>
-      <location filename="../../TaskFilletParameters.cpp" line="166"/>
-      <source>Selection error</source>
-      <translation type="unfinished">Selection error</translation>
-    </message>
-    <message>
-      <location filename="../../TaskFilletParameters.cpp" line="166"/>
-      <source>At least one item must be kept.</source>
-      <translation type="unfinished">At least one item must be kept.</translation>
+      <location filename="../../TaskFilletParameters.cpp" line="204"/>
+      <source>Empty fillet created!</source>
+      <translation type="unfinished">Empty fillet created!</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskHelixParameters</name>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHelixParameters.ui" line="23"/>
-      <source>Status:</source>
-      <translation type="unfinished">Status:</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHelixParameters.ui" line="30"/>
+      <location filename="../../TaskHelixParameters.ui" line="29"/>
       <source>Valid</source>
       <translation>Правилен,правилна</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="42"/>
-      <source>Axis:</source>
-      <translation>Ос:</translation>
+      <location filename="../../TaskHelixParameters.ui" line="48"/>
+      <location filename="../../TaskHelixParameters.cpp" line="259"/>
+      <source>Base X-axis</source>
+      <translation>Базова ос X</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="50"/>
-      <location filename="../../TaskHelixParameters.cpp" line="220"/>
-      <source>Base X axis</source>
-      <translation>Основна ос X</translation>
+      <location filename="../../TaskHelixParameters.ui" line="53"/>
+      <location filename="../../TaskHelixParameters.cpp" line="260"/>
+      <source>Base Y-axis</source>
+      <translation>Базова ос Y</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="55"/>
-      <location filename="../../TaskHelixParameters.cpp" line="221"/>
-      <source>Base Y axis</source>
-      <translation>Основна ос Y</translation>
+      <location filename="../../TaskHelixParameters.ui" line="58"/>
+      <location filename="../../TaskHelixParameters.cpp" line="261"/>
+      <source>Base Z-axis</source>
+      <translation>Базова ос Z</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="60"/>
-      <location filename="../../TaskHelixParameters.cpp" line="222"/>
-      <source>Base Z axis</source>
-      <translation>Основна ос Z</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHelixParameters.ui" line="65"/>
+      <location filename="../../TaskHelixParameters.ui" line="63"/>
+      <location filename="../../TaskHelixParameters.cpp" line="243"/>
       <source>Horizontal sketch axis</source>
       <translation>ХоризонталнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="70"/>
+      <location filename="../../TaskHelixParameters.ui" line="68"/>
+      <location filename="../../TaskHelixParameters.cpp" line="242"/>
       <source>Vertical sketch axis</source>
       <translation>ВертикалнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="75"/>
-      <location filename="../../TaskHelixParameters.cpp" line="229"/>
-      <source>Select reference...</source>
-      <translation>Изберете ос...</translation>
+      <location filename="../../TaskHelixParameters.ui" line="73"/>
+      <location filename="../../TaskHelixParameters.cpp" line="241"/>
+      <source>Normal sketch axis</source>
+      <translation>Ос на скицата</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="88"/>
-      <source>Mode:</source>
-      <translation type="unfinished">Mode:</translation>
+      <location filename="../../TaskHelixParameters.ui" line="22"/>
+      <source>Status</source>
+      <translation>Статус</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="96"/>
+      <location filename="../../TaskHelixParameters.ui" line="40"/>
+      <source>Axis</source>
+      <translation>Ос</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.ui" line="78"/>
+      <location filename="../../TaskHelixParameters.cpp" line="226"/>
+      <source>Select reference…</source>
+      <translation>Избор на препратка...</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.ui" line="90"/>
+      <source>Mode</source>
+      <translation>Режим</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.ui" line="98"/>
       <source>Pitch-Height-Angle</source>
       <translation type="unfinished">Pitch-Height-Angle</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="101"/>
+      <location filename="../../TaskHelixParameters.ui" line="103"/>
       <source>Pitch-Turns-Angle</source>
       <translation type="unfinished">Pitch-Turns-Angle</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="106"/>
+      <location filename="../../TaskHelixParameters.ui" line="108"/>
       <source>Height-Turns-Angle</source>
       <translation type="unfinished">Height-Turns-Angle</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="111"/>
+      <location filename="../../TaskHelixParameters.ui" line="113"/>
       <source>Height-Turns-Growth</source>
       <translation type="unfinished">Height-Turns-Growth</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="124"/>
-      <source>Pitch:</source>
-      <translation type="unfinished">Pitch:</translation>
+      <location filename="../../TaskHelixParameters.ui" line="125"/>
+      <source>Pitch</source>
+      <translation type="unfinished">Pitch</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="155"/>
-      <source>Height:</source>
-      <translation>Височина:</translation>
+      <location filename="../../TaskHelixParameters.ui" line="152"/>
+      <source>Height</source>
+      <translation>Височина</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="186"/>
-      <source>Turns:</source>
-      <translation type="unfinished">Turns:</translation>
+      <location filename="../../TaskHelixParameters.ui" line="179"/>
+      <source>Turns</source>
+      <translation type="unfinished">Turns</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="214"/>
-      <source>Cone angle:</source>
-      <translation type="unfinished">Cone angle:</translation>
+      <location filename="../../TaskHelixParameters.ui" line="203"/>
+      <source>Cone angle</source>
+      <translation>Коничен ъгъл</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="248"/>
-      <source>Growth:</source>
-      <translation>Ръст:</translation>
+      <location filename="../../TaskHelixParameters.ui" line="233"/>
+      <source>Radial growth</source>
+      <translation type="unfinished">Radial growth</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="277"/>
+      <location filename="../../TaskHelixParameters.ui" line="274"/>
+      <source>Operation</source>
+      <translation>Операция</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.ui" line="285"/>
+      <source>Subtraction</source>
+      <translation>Изваждане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.ui" line="290"/>
+      <source>Common</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.ui" line="307"/>
+      <source>Recompute on change</source>
+      <translation>Преизчисляване при промяна</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.ui" line="255"/>
       <source>Left handed</source>
-      <translation type="unfinished">Left handed</translation>
+      <translation>Лявоориентирана</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="288"/>
+      <location filename="../../TaskHelixParameters.ui" line="265"/>
       <source>Reversed</source>
-      <translation>Обратно</translation>
+      <translation>Обърната</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="296"/>
-      <source>Remove outside of profile</source>
-      <translation type="unfinished">Remove outside of profile</translation>
+      <location filename="../../TaskHelixParameters.cpp" line="71"/>
+      <source>Subtractive Helix Parameters</source>
+      <translation>Параметри на отнемаща Спирала</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.ui" line="315"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
+      <location filename="../../TaskHelixParameters.cpp" line="72"/>
+      <source>Additive Helix Parameters</source>
+      <translation>Параметри на добавяща пружина</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.cpp" line="65"/>
-      <source>Helix parameters</source>
-      <translation type="unfinished">Helix parameters</translation>
+      <location filename="../../TaskHelixParameters.cpp" line="245"/>
+      <source>Construction line %1</source>
+      <translation>Конструкционна линия %1</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.cpp" line="313"/>
+      <source>Warning: helix might be self intersecting</source>
+      <translation type="unfinished">Warning: helix might be self intersecting</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.cpp" line="318"/>
+      <source>Error: helix touches itself</source>
+      <translation type="unfinished">Error: helix touches itself</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHelixParameters.cpp" line="364"/>
+      <source>Error: unsupported mode</source>
+      <translation type="unfinished">Error: unsupported mode</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskHoleParameters</name>
     <message>
-      <location filename="../../TaskHoleParameters.cpp" line="52"/>
+      <location filename="../../TaskHoleParameters.cpp" line="59"/>
       <source>Counterbore</source>
-      <translation type="unfinished">Counterbore</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.cpp" line="53"/>
-      <source>Countersink</source>
-      <translation type="unfinished">Countersink</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.cpp" line="54"/>
-      <source>Cheesehead (deprecated)</source>
-      <translation type="unfinished">Cheesehead (deprecated)</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.cpp" line="55"/>
-      <source>Countersink socket screw (deprecated)</source>
-      <translation type="unfinished">Countersink socket screw (deprecated)</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.cpp" line="56"/>
-      <source>Cap screw (deprecated)</source>
-      <translation type="unfinished">Cap screw (deprecated)</translation>
+      <translation>С уширение</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="60"/>
-      <source>Hole parameters</source>
+      <source>Countersink</source>
+      <translation>С фаска</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="61"/>
+      <source>Counterdrill</source>
+      <translation>С фаска и уширение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="65"/>
+      <source>Hole Parameters</source>
       <translation>Параметри на отвор</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.cpp" line="70"/>
+      <location filename="../../TaskHoleParameters.cpp" line="75"/>
       <source>None</source>
       <translation>Няма</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.cpp" line="71"/>
-      <source>ISO metric regular profile</source>
-      <translation type="unfinished">ISO metric regular profile</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="76"/>
+      <source>ISO metric regular</source>
+      <translation type="unfinished">ISO metric regular</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.cpp" line="72"/>
-      <source>ISO metric fine profile</source>
-      <translation type="unfinished">ISO metric fine profile</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="77"/>
+      <source>ISO metric fine</source>
+      <translation type="unfinished">ISO metric fine</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.cpp" line="73"/>
-      <source>UTS coarse profile</source>
-      <translation type="unfinished">UTS coarse profile</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="78"/>
+      <source>UTS coarse</source>
+      <translation type="unfinished">UTS coarse</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.cpp" line="74"/>
-      <source>UTS fine profile</source>
-      <translation type="unfinished">UTS fine profile</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="79"/>
+      <source>UTS fine</source>
+      <translation type="unfinished">UTS fine</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.cpp" line="75"/>
-      <source>UTS extra fine profile</source>
-      <translation type="unfinished">UTS extra fine profile</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskLinearPatternParameters</name>
-    <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="80"/>
+      <source>UTS extra fine</source>
+      <translation type="unfinished">UTS extra fine</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="22"/>
-      <source>Add feature</source>
-      <translation type="unfinished">Add feature</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="81"/>
+      <source>ANSI pipes</source>
+      <translation type="unfinished">ANSI pipes</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="32"/>
-      <source>Remove feature</source>
-      <translation type="unfinished">Remove feature</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="82"/>
+      <source>ISO/BSP pipes</source>
+      <translation type="unfinished">ISO/BSP pipes</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="44"/>
-      <source>List can be reordered by dragging</source>
-      <translation type="unfinished">List can be reordered by dragging</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="83"/>
+      <source>BSW whitworth</source>
+      <translation type="unfinished">BSW whitworth</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="56"/>
-      <source>Direction</source>
-      <translation>Посока</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="84"/>
+      <source>BSF whitworth fine</source>
+      <translation type="unfinished">BSF whitworth fine</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="68"/>
-      <source>Reverse direction</source>
-      <translation type="unfinished">Reverse direction</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="85"/>
+      <source>ISO tyre valves</source>
+      <translation type="unfinished">ISO tyre valves</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="77"/>
-      <source>Length</source>
-      <translation>Дължина</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="203"/>
+      <source>Offset from the profile or selected start reference</source>
+      <translation>Отместване от профила или избраната начална препратка</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="101"/>
-      <source>Occurrences</source>
-      <translation>Събития</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="711"/>
+      <source>Cancel</source>
+      <translation>Отказ</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="115"/>
-      <source>OK</source>
-      <translation>добре</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="712"/>
+      <source>Select face, plane...</source>
+      <translation type="unfinished">Select face, plane...</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.ui" line="124"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="717"/>
+      <source>Pick Reference</source>
+      <translation>Избиране на препратка</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.cpp" line="114"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
+      <location filename="../../TaskHoleParameters.cpp" line="718"/>
+      <location filename="../../TaskHoleParameters.cpp" line="1139"/>
+      <source>No start reference selected</source>
+      <translation>Не е избрана препратка за начало</translation>
     </message>
     <message>
-      <location filename="../../TaskLinearPatternParameters.cpp" line="342"/>
-      <source>Error</source>
-      <translation>Грешка</translation>
+      <location filename="../../TaskHoleParameters.cpp" line="781"/>
+      <source>Medium</source>
+      <comment>Distance between thread crest and hole wall, use ISO-273 nomenclature or equivalent if possible</comment>
+      <translation type="unfinished">Medium</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="785"/>
+      <source>Fine</source>
+      <comment>Distance between thread crest and hole wall, use ISO-273 nomenclature or equivalent if possible</comment>
+      <translation type="unfinished">Fine</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="789"/>
+      <source>Coarse</source>
+      <comment>Distance between thread crest and hole wall, use ISO-273 nomenclature or equivalent if possible</comment>
+      <translation type="unfinished">Coarse</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="795"/>
+      <source>Normal</source>
+      <comment>Distance between thread crest and hole wall, use ASME B18.2.8 nomenclature or equivalent if possible</comment>
+      <translation type="unfinished">Normal</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="799"/>
+      <source>Close</source>
+      <comment>Distance between thread crest and hole wall, use ASME B18.2.8 nomenclature or equivalent if possible</comment>
+      <translation>Затваряне</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="803"/>
+      <source>Loose</source>
+      <comment>Distance between thread crest and hole wall, use ASME B18.2.8 nomenclature or equivalent if possible</comment>
+      <translation type="unfinished">Loose</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="807"/>
+      <source>Normal</source>
+      <comment>Distance between thread crest and hole wall</comment>
+      <translation type="unfinished">Normal</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="808"/>
+      <source>Close</source>
+      <comment>Distance between thread crest and hole wall</comment>
+      <translation>Затваряне</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.cpp" line="809"/>
+      <source>Wide</source>
+      <comment>Distance between thread crest and hole wall</comment>
+      <translation>Широк</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskLoftParameters</name>
-    <message>
-      <location filename="../../TaskLoftParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
     <message>
       <location filename="../../TaskLoftParameters.ui" line="20"/>
       <source>Ruled surface</source>
@@ -2121,78 +2360,63 @@ click again to end selection</translation>
     <message>
       <location filename="../../TaskLoftParameters.ui" line="65"/>
       <source>Add Section</source>
-      <translation>Добавяне на секция</translation>
+      <translation>Добавяне на сечение</translation>
     </message>
     <message>
       <location filename="../../TaskLoftParameters.ui" line="78"/>
       <source>Remove Section</source>
-      <translation>Премахване на секция</translation>
+      <translation>Премахване на сечение</translation>
     </message>
     <message>
       <location filename="../../TaskLoftParameters.ui" line="103"/>
       <source>List can be reordered by dragging</source>
-      <translation type="unfinished">List can be reordered by dragging</translation>
+      <translation>Списъкът може да бъде пренареден чрез плъзгане</translation>
     </message>
     <message>
-      <location filename="../../TaskLoftParameters.ui" line="120"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
+      <location filename="../../TaskLoftParameters.ui" line="115"/>
+      <source>Operation</source>
+      <translation>Операция</translation>
     </message>
     <message>
-      <location filename="../../TaskLoftParameters.cpp" line="59"/>
-      <source>Loft parameters</source>
-      <translation type="unfinished">Loft parameters</translation>
+      <location filename="../../TaskLoftParameters.ui" line="126"/>
+      <source>Subtraction</source>
+      <translation>Изваждане</translation>
     </message>
     <message>
-      <location filename="../../TaskLoftParameters.cpp" line="81"/>
+      <location filename="../../TaskLoftParameters.ui" line="131"/>
+      <source>Common</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLoftParameters.ui" line="148"/>
+      <source>Recompute on change</source>
+      <translation>Преизчисляване при промяна</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLoftParameters.cpp" line="65"/>
+      <source>Subtractive Loft Parameters</source>
+      <translation>Параметри на отнемащо Преливане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLoftParameters.cpp" line="66"/>
+      <source>Additive Loft Parameters</source>
+      <translation>Параметри на добавящо преливане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLoftParameters.cpp" line="96"/>
       <source>Remove</source>
-      <translation>Премахване на </translation>
+      <translation>Премахни</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskMirroredParameters</name>
     <message>
-      <location filename="../../TaskMirroredParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMirroredParameters.ui" line="22"/>
-      <source>Add feature</source>
-      <translation type="unfinished">Add feature</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMirroredParameters.ui" line="32"/>
-      <source>Remove feature</source>
-      <translation type="unfinished">Remove feature</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMirroredParameters.ui" line="44"/>
-      <source>List can be reordered by dragging</source>
-      <translation type="unfinished">List can be reordered by dragging</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMirroredParameters.ui" line="56"/>
+      <location filename="../../TaskMirroredParameters.ui" line="34"/>
       <source>Plane</source>
       <translation>Равнина</translation>
     </message>
     <message>
-      <location filename="../../TaskMirroredParameters.ui" line="70"/>
-      <source>OK</source>
-      <translation>добре</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMirroredParameters.ui" line="79"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMirroredParameters.cpp" line="111"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
-    </message>
-    <message>
-      <location filename="../../TaskMirroredParameters.cpp" line="255"/>
+      <location filename="../../TaskMirroredParameters.cpp" line="186"/>
       <source>Error</source>
       <translation>Грешка</translation>
     </message>
@@ -2200,258 +2424,348 @@ click again to end selection</translation>
   <context>
     <name>PartDesignGui::TaskMultiTransformParameters</name>
     <message>
-      <location filename="../../TaskMultiTransformParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMultiTransformParameters.ui" line="22"/>
-      <source>Add feature</source>
-      <translation type="unfinished">Add feature</translation>
-    </message>
-    <message>
       <location filename="../../TaskMultiTransformParameters.ui" line="32"/>
-      <source>Remove feature</source>
-      <translation type="unfinished">Remove feature</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMultiTransformParameters.ui" line="44"/>
-      <source>List can be reordered by dragging</source>
-      <translation type="unfinished">List can be reordered by dragging</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMultiTransformParameters.ui" line="54"/>
       <source>Transformations</source>
       <translation>Преобразявания</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.ui" line="71"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
+      <location filename="../../TaskMultiTransformParameters.ui" line="52"/>
+      <source>OK</source>
+      <translation>Окей</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="79"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
-    </message>
-    <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="92"/>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="74"/>
       <source>Edit</source>
       <translation>Редактиране</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="96"/>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="77"/>
       <source>Delete</source>
       <translation>Изтриване</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="100"/>
-      <source>Add mirrored transformation</source>
-      <translation>Добави огледален израз</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="80"/>
+      <source>Add Mirror Transformation</source>
+      <translation type="unfinished">Add Mirror Transformation</translation>
+    </message>
+    <message>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="88"/>
+      <source>Add Linear Pattern</source>
+      <translation type="unfinished">Add Linear Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="96"/>
+      <source>Add Circular Pattern</source>
+      <translation type="unfinished">Add Circular Pattern</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="104"/>
-      <source>Add linear pattern</source>
-      <translation>ДобавиЛинеенШаблон</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="108"/>
-      <source>Add polar pattern</source>
-      <translation>ДобавиКръговШаблон</translation>
+      <source>Add Path Pattern</source>
+      <translation type="unfinished">Add Path Pattern</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="112"/>
-      <source>Add scaled transformation</source>
-      <translation>Оразмери преобразуването</translation>
-    </message>
-    <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="116"/>
-      <source>Move up</source>
-      <translation>Преместване нагоре</translation>
+      <source>Add Point Pattern</source>
+      <translation type="unfinished">Add Point Pattern</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="120"/>
-      <source>Move down</source>
-      <translation>Преместване надолу </translation>
+      <source>Add Polar Pattern</source>
+      <translation type="unfinished">Add Polar Pattern</translation>
     </message>
     <message>
-      <location filename="../../TaskMultiTransformParameters.cpp" line="147"/>
-      <source>Right-click to add</source>
-      <translation>Десен бутон добави</translation>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="128"/>
+      <source>Add Scale Transformation</source>
+      <translation type="unfinished">Add Scale Transformation</translation>
+    </message>
+    <message>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="131"/>
+      <source>Move Up</source>
+      <translation type="unfinished">Move Up</translation>
+    </message>
+    <message>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="134"/>
+      <source>Move Down</source>
+      <translation type="unfinished">Move Down</translation>
+    </message>
+    <message>
+      <location filename="../../TaskMultiTransformParameters.cpp" line="166"/>
+      <source>Right-click to add a transformation</source>
+      <translation type="unfinished">Right-click to add a transformation</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskPadParameters</name>
     <message>
-      <location filename="../../TaskPadParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskPadParameters.cpp" line="40"/>
+      <source>Pad Parameters</source>
+      <translation>Параметри за протрузия</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.ui" line="22"/>
-      <source>Type</source>
-      <translation>Тип</translation>
+      <location filename="../../TaskPadParameters.cpp" line="42"/>
+      <source>Offset the pad from the face at which the pad will end on side 1</source>
+      <translation>Отместване от от лицето, при което подложката ще завърши от страна 1</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.ui" line="30"/>
-      <location filename="../../TaskPadParameters.cpp" line="146"/>
-      <location filename="../../TaskPadParameters.cpp" line="546"/>
-      <source>Dimension</source>
-      <translation>Размерност</translation>
+      <location filename="../../TaskPadParameters.cpp" line="43"/>
+      <source>Offset the pad from the face at which the pad will end on side 2</source>
+      <translation>Отместване от от лицето, при което подложката ще завърши от страна 2</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.ui" line="38"/>
-      <source>Length</source>
-      <translation>Дължина</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="60"/>
-      <source>Use custom vector for pad direction otherwise
-the sketch plane's normal vector will be used</source>
-      <translation type="unfinished">Use custom vector for pad direction otherwise
-the sketch plane's normal vector will be used</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="64"/>
-      <source>Use custom direction</source>
-      <translation type="unfinished">Use custom direction</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="73"/>
-      <source>x</source>
-      <translation>x</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="80"/>
-      <source>x-component of direction vector</source>
-      <translation type="unfinished">x-component of direction vector</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="102"/>
-      <source>y</source>
-      <translation>y</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="109"/>
-      <source>y-component of direction vector</source>
-      <translation type="unfinished">y-component of direction vector</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="131"/>
-      <source>z</source>
-      <translation>z</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="138"/>
-      <source>z-component of direction vector</source>
-      <translation type="unfinished">z-component of direction vector</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="166"/>
-      <source>If unchecked, the length will be
-measured along the specified direction</source>
-      <translation type="unfinished">If unchecked, the length will be
-measured along the specified direction</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="170"/>
-      <source>Length along sketch normal</source>
-      <translation type="unfinished">Length along sketch normal</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="185"/>
-      <source>Offset to face</source>
-      <translation type="unfinished">Offset to face</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="192"/>
-      <source>Offset from face in which pad will end</source>
-      <translation type="unfinished">Offset from face in which pad will end</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="207"/>
-      <source>Applies length symmetrically to sketch plane</source>
-      <translation type="unfinished">Applies length symmetrically to sketch plane</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="210"/>
-      <source>Symmetric to plane</source>
-      <translation>Симетрично</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="217"/>
+      <location filename="../../TaskPadParameters.cpp" line="44"/>
       <source>Reverses pad direction</source>
       <translation type="unfinished">Reverses pad direction</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.ui" line="220"/>
-      <source>Reversed</source>
-      <translation>Обратно</translation>
+      <location filename="../../TaskPadParameters.cpp" line="73"/>
+      <source>Dimension</source>
+      <translation>Според дължината</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.ui" line="229"/>
-      <source>2nd length</source>
-      <translation>Втора дължина</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="247"/>
-      <location filename="../../TaskPadParameters.cpp" line="135"/>
-      <location filename="../../TaskPadParameters.cpp" line="569"/>
-      <source>Face</source>
-      <translation>Лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.ui" line="266"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.cpp" line="57"/>
-      <source>Pad parameters</source>
-      <translation>Изтегляне</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.cpp" line="64"/>
-      <location filename="../../TaskPadParameters.cpp" line="554"/>
-      <source>No face selected</source>
-      <translation>Изберете лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPadParameters.cpp" line="147"/>
-      <location filename="../../TaskPadParameters.cpp" line="547"/>
+      <location filename="../../TaskPadParameters.cpp" line="74"/>
       <source>To last</source>
-      <translation type="unfinished">To last</translation>
+      <translation>До последно</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.cpp" line="148"/>
-      <location filename="../../TaskPadParameters.cpp" line="548"/>
+      <location filename="../../TaskPadParameters.cpp" line="75"/>
       <source>To first</source>
-      <translation>До началото</translation>
+      <translation>До първо</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.cpp" line="149"/>
-      <location filename="../../TaskPadParameters.cpp" line="549"/>
+      <location filename="../../TaskPadParameters.cpp" line="76"/>
       <source>Up to face</source>
       <translation>До лице</translation>
     </message>
     <message>
-      <location filename="../../TaskPadParameters.cpp" line="150"/>
-      <location filename="../../TaskPadParameters.cpp" line="550"/>
-      <source>Two dimensions</source>
-      <translation>Две измерения</translation>
+      <location filename="../../TaskPadParameters.cpp" line="77"/>
+      <source>Up to shape</source>
+      <translation>До форма</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskPadPocketParameters</name>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="150"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="385"/>
+      <source>Type</source>
+      <translation>Тип</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="158"/>
+      <source>Dimension</source>
+      <translation>Размери</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="166"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="395"/>
+      <source>Length</source>
+      <translation>Дължина</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="183"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="412"/>
+      <source>Offset to face</source>
+      <translation>Отместване от лицето</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="274"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="503"/>
+      <source>Select all faces</source>
+      <translation>Избиране на всички лица</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="299"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="528"/>
+      <source>Select</source>
+      <translation>Избиране</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="337"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="566"/>
+      <source>Select Face</source>
+      <translation>Избиране на лице</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="363"/>
+      <source>Side 2</source>
+      <translation>Страна 2</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="104"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="594"/>
+      <source>Direction</source>
+      <translation>Посока</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="623"/>
+      <source>Set a direction or select an edge
+from the model as reference</source>
+      <translation>Задайте посока или изберете ръб
+от модела като препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="628"/>
+      <source>Sketch normal</source>
+      <translation>Нормала на скицата</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="638"/>
+      <source>Custom direction</source>
+      <translation>Потребителска посока</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="651"/>
+      <source>Use custom vector for pad direction, otherwise
+the sketch plane's normal vector will be used</source>
+      <translation>Използвайте персонализиран вектор за посока на протрузията, в противен случай
+Ще се използва нормалният вектор на равнината на скицата</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="603"/>
+      <source>If unchecked, the length will be
+measured along the specified direction</source>
+      <translation>Ако не е отметнато, дължината ще бъде
+измерени по зададената посока</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="607"/>
+      <source>Length along sketch normal</source>
+      <translation>Дължина по нормалата на скицата</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="296"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="525"/>
+      <source>Toggles between selection and preview mode</source>
+      <translation>Превключва между режим на избор и предварителен преглед</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="22"/>
+      <source>Start</source>
+      <translation>Начало</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="30"/>
+      <source>Profile plane</source>
+      <translation>Равнина на профила</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="35"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="87"/>
+      <source>Offset</source>
+      <translation>Отместване</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="40"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="48"/>
+      <source>Reference</source>
+      <translation>Препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="77"/>
+      <source>Pick Reference</source>
+      <translation>Избиране на препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="587"/>
+      <source>Reversed</source>
+      <translation>Обърната</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="616"/>
+      <source>Direction/edge</source>
+      <translation>Посока/ръб</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="633"/>
+      <source>Select reference…</source>
+      <translation>Избор на препратка...</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="664"/>
+      <source>X</source>
+      <translation>X</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="671"/>
+      <source>X-component of direction vector</source>
+      <translation>Компонента X на вектора на посоката</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="693"/>
+      <source>Y</source>
+      <translation>Y</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="700"/>
+      <source>Y-component of direction vector</source>
+      <translation>Компонента Y на вектора на посоката</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="722"/>
+      <source>Z</source>
+      <translation>Z</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="729"/>
+      <source>Z-component of direction vector</source>
+      <translation>Компонента Z на вектора на посоката</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="200"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="429"/>
+      <source>Angle to taper the extrusion</source>
+      <translation>Ъгъл за разширяване</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="128"/>
+      <source>Side 1</source>
+      <translation>Страна 1</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="203"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="432"/>
+      <source>Taper angle</source>
+      <translation>Ъгъл на конус</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="256"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="485"/>
+      <source>Select Shape</source>
+      <translation>Избиране на форма</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="271"/>
+      <location filename="../../TaskPadPocketParameters.ui" line="500"/>
+      <source>Selects all faces of the shape</source>
+      <translation>Избира всички лица на формата</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="762"/>
+      <source>Operation</source>
+      <translation>Операция</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="773"/>
+      <source>Subtraction</source>
+      <translation>Изваждане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="778"/>
+      <source>Common</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPadPocketParameters.ui" line="788"/>
+      <source>Recompute on change</source>
+      <translation>Преизчисляване при промяна</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskPipeOrientation</name>
     <message>
-      <location filename="../../TaskPipeOrientation.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
       <location filename="../../TaskPipeOrientation.ui" line="22"/>
       <source>Orientation mode</source>
-      <translation type="unfinished">Orientation mode</translation>
+      <translation>Режим на ориентиране</translation>
     </message>
     <message>
       <location filename="../../TaskPipeOrientation.ui" line="36"/>
@@ -2480,8 +2794,8 @@ measured along the specified direction</translation>
     </message>
     <message>
       <location filename="../../TaskPipeOrientation.ui" line="76"/>
-      <source>Curvelinear equivalence</source>
-      <translation type="unfinished">Curvelinear equivalence</translation>
+      <source>Curvilinear equivalence</source>
+      <translation type="unfinished">Curvilinear equivalence</translation>
     </message>
     <message>
       <location filename="../../TaskPipeOrientation.ui" line="83"/>
@@ -2524,23 +2838,23 @@ measured along the specified direction</translation>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="558"/>
-      <source>Section orientation</source>
-      <translation>Ориентация на секция</translation>
+      <location filename="../../TaskPipeParameters.cpp" line="83"/>
+      <source>Subtractive Pipe Section Orientation</source>
+      <translation>Ориентация на сечението на отнемащо изтегляне по път</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="588"/>
+      <location filename="../../TaskPipeParameters.cpp" line="84"/>
+      <source>Additive Pipe Section Orientation</source>
+      <translation>Ориентация на сечението на добавяща тръба</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.cpp" line="666"/>
       <source>Remove</source>
-      <translation>Премахване на </translation>
+      <translation>Премахни</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskPipeParameters</name>
-    <message>
-      <location filename="../../TaskPipeParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="20"/>
       <source>Profile</source>
@@ -2554,68 +2868,88 @@ measured along the specified direction</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="51"/>
-      <source>Corner Transition</source>
-      <translation type="unfinished">Corner Transition</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPipeParameters.ui" line="65"/>
-      <source>Transformed</source>
-      <translation type="unfinished">Transformed</translation>
+      <source>Corner transition</source>
+      <translation>Ъглов преход</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="70"/>
-      <source>Right Corner</source>
-      <translation>Десен ъгъл</translation>
+      <source>Right corner</source>
+      <translation>Прав ъгъл</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="75"/>
-      <source>Round Corner</source>
+      <source>Round corner</source>
       <translation>Заоблен ъгъл</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="85"/>
-      <source>Path to sweep along</source>
-      <translation type="unfinished">Path to sweep along</translation>
+      <source>Path to Sweep Along</source>
+      <translation>Път, по който се изтегля</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="119"/>
-      <source>Add Edge</source>
-      <translation>Добави ръб</translation>
+      <source>Add edge</source>
+      <translation>Добавяне на ръб</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="138"/>
-      <source>Remove Edge</source>
-      <translation>Премахни ръб</translation>
+      <source>Remove edge</source>
+      <translation>Премахване на ръб</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="75"/>
-      <source>Pipe parameters</source>
-      <translation type="unfinished">Pipe parameters</translation>
+      <location filename="../../TaskPipeParameters.ui" line="158"/>
+      <source>Operation</source>
+      <translation>Операция</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="95"/>
+      <location filename="../../TaskPipeParameters.ui" line="169"/>
+      <source>Subtraction</source>
+      <translation>Изваждане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.ui" line="174"/>
+      <source>Common</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.ui" line="65"/>
+      <source>Transformed</source>
+      <translation>Трансформиран</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.cpp" line="77"/>
+      <source>Subtractive Pipe Parameters</source>
+      <translation>Параметри на отнемащо Изтегляне по път</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.cpp" line="78"/>
+      <source>Additive Pipe Parameters</source>
+      <translation>Параметри на Добавяща тръба</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.cpp" line="113"/>
+      <source>Select All</source>
+      <translation>Избиране на всичко</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.cpp" line="131"/>
       <source>Remove</source>
-      <translation>Премахване на </translation>
+      <translation>Премахни</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="447"/>
-      <location filename="../../TaskPipeParameters.cpp" line="544"/>
-      <source>Input error</source>
-      <translation>Входна грешка</translation>
+      <location filename="../../TaskPipeParameters.cpp" line="502"/>
+      <location filename="../../TaskPipeParameters.cpp" line="624"/>
+      <source>Input Error</source>
+      <translation type="unfinished">Input Error</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="447"/>
+      <location filename="../../TaskPipeParameters.cpp" line="502"/>
       <source>No active body</source>
       <translation type="unfinished">No active body</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskPipeScaling</name>
-    <message>
-      <location filename="../../TaskPipeScaling.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
     <message>
       <location filename="../../TaskPipeScaling.ui" line="22"/>
       <source>Transform mode</source>
@@ -2634,309 +2968,315 @@ measured along the specified direction</translation>
     <message>
       <location filename="../../TaskPipeScaling.ui" line="64"/>
       <source>Add Section</source>
-      <translation>Добавяне на секция</translation>
+      <translation>Добавяне на сечение</translation>
     </message>
     <message>
       <location filename="../../TaskPipeScaling.ui" line="77"/>
       <source>Remove Section</source>
-      <translation>Премахване на секция</translation>
+      <translation>Премахване на сечение</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="885"/>
-      <source>Section transformation</source>
-      <translation>Преобразуване на секция</translation>
+      <location filename="../../TaskPipeScaling.ui" line="102"/>
+      <source>List can be reordered by dragging</source>
+      <translation>Списъкът може да бъде пренареден чрез плъзгане</translation>
     </message>
     <message>
-      <location filename="../../TaskPipeParameters.cpp" line="903"/>
+      <location filename="../../TaskPipeParameters.cpp" line="89"/>
+      <source>Subtractive Pipe Section Transformation</source>
+      <translation>Трансформация на сечението на отнемащо изтегляне по път</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.cpp" line="90"/>
+      <source>Additive Pipe Section Transformation</source>
+      <translation>Трансформация на сечението на добаняща тръба</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPipeParameters.cpp" line="956"/>
       <source>Remove</source>
-      <translation>Премахване на </translation>
+      <translation>Премахни</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskPocketParameters</name>
     <message>
-      <location filename="../../TaskPocketParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskPocketParameters.cpp" line="40"/>
+      <source>Pocket Parameters</source>
+      <translation type="unfinished">Pocket Parameters</translation>
     </message>
     <message>
-      <location filename="../../TaskPocketParameters.ui" line="22"/>
-      <source>Type</source>
-      <translation>Тип</translation>
+      <location filename="../../TaskPocketParameters.cpp" line="43"/>
+      <source>Offset from the selected face at which the pocket will end on side 1</source>
+      <translation type="unfinished">Offset from the selected face at which the pocket will end on side 1</translation>
     </message>
     <message>
-      <location filename="../../TaskPocketParameters.ui" line="30"/>
-      <location filename="../../TaskPocketParameters.cpp" line="119"/>
-      <location filename="../../TaskPocketParameters.cpp" line="439"/>
+      <location filename="../../TaskPocketParameters.cpp" line="46"/>
+      <source>Offset from the selected face at which the pocket will end on side 2</source>
+      <translation type="unfinished">Offset from the selected face at which the pocket will end on side 2</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPocketParameters.cpp" line="48"/>
+      <source>Reverses pocket direction</source>
+      <translation type="unfinished">Reverses pocket direction</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPocketParameters.cpp" line="77"/>
       <source>Dimension</source>
-      <translation>Размерност</translation>
+      <translation>Размери</translation>
     </message>
     <message>
-      <location filename="../../TaskPocketParameters.ui" line="38"/>
-      <source>Length</source>
-      <translation>Дължина</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.ui" line="55"/>
-      <source>Offset</source>
-      <translation type="unfinished">Offset</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.ui" line="74"/>
-      <source>Symmetric to plane</source>
-      <translation>Симетрично</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.ui" line="81"/>
-      <source>Reversed</source>
-      <translation>Обратно</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.ui" line="90"/>
-      <source>2nd length</source>
-      <translation>Втора дължина</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.ui" line="108"/>
-      <location filename="../../TaskPocketParameters.cpp" line="107"/>
-      <location filename="../../TaskPocketParameters.cpp" line="462"/>
-      <source>Face</source>
-      <translation>Лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.ui" line="127"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.cpp" line="56"/>
-      <source>Pocket parameters</source>
-      <translation>Джоб параметри</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.cpp" line="64"/>
-      <location filename="../../TaskPocketParameters.cpp" line="447"/>
-      <source>No face selected</source>
-      <translation>Изберете лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPocketParameters.cpp" line="120"/>
-      <location filename="../../TaskPocketParameters.cpp" line="440"/>
+      <location filename="../../TaskPocketParameters.cpp" line="78"/>
       <source>Through all</source>
       <translation>През цяло</translation>
     </message>
     <message>
-      <location filename="../../TaskPocketParameters.cpp" line="121"/>
-      <location filename="../../TaskPocketParameters.cpp" line="441"/>
+      <location filename="../../TaskPocketParameters.cpp" line="79"/>
       <source>To first</source>
-      <translation>До началото</translation>
+      <translation>До първо</translation>
     </message>
     <message>
-      <location filename="../../TaskPocketParameters.cpp" line="122"/>
-      <location filename="../../TaskPocketParameters.cpp" line="442"/>
+      <location filename="../../TaskPocketParameters.cpp" line="80"/>
       <source>Up to face</source>
       <translation>До лице</translation>
     </message>
     <message>
-      <location filename="../../TaskPocketParameters.cpp" line="123"/>
-      <location filename="../../TaskPocketParameters.cpp" line="443"/>
-      <source>Two dimensions</source>
-      <translation>Две измерения</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskPolarPatternParameters</name>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="22"/>
-      <source>Add feature</source>
-      <translation type="unfinished">Add feature</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="32"/>
-      <source>Remove feature</source>
-      <translation type="unfinished">Remove feature</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="44"/>
-      <source>List can be reordered by dragging</source>
-      <translation type="unfinished">List can be reordered by dragging</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="56"/>
-      <source>Axis</source>
-      <translation>Ос</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="68"/>
-      <source>Reverse direction</source>
-      <translation type="unfinished">Reverse direction</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="77"/>
-      <source>Angle</source>
-      <translation>Ъгъл</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="107"/>
-      <source>Occurrences</source>
-      <translation>Събития</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="121"/>
-      <source>OK</source>
-      <translation>добре</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.ui" line="130"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.cpp" line="112"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
-    </message>
-    <message>
-      <location filename="../../TaskPolarPatternParameters.cpp" line="333"/>
-      <source>Error</source>
-      <translation>Грешка</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskPrimitiveParameters</name>
-    <message>
-      <location filename="../../TaskPrimitiveParameters.cpp" line="900"/>
-      <source>Attachment</source>
-      <translation>Прикачване</translation>
+      <location filename="../../TaskPocketParameters.cpp" line="81"/>
+      <source>Up to shape</source>
+      <translation>До форма</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskRevolutionParameters</name>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskRevolutionParameters.ui" line="194"/>
+      <location filename="../../TaskRevolutionParameters.ui" line="296"/>
+      <source>Type</source>
+      <translation>Тип</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="131"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="313"/>
+      <source>Base X-axis</source>
+      <translation>Базова ос X</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="22"/>
-      <source>Axis:</source>
-      <translation>Ос:</translation>
+      <source>Start</source>
+      <translation>Начало</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="30"/>
-      <location filename="../../TaskRevolutionParameters.cpp" line="151"/>
-      <source>Base X axis</source>
-      <translation>Основна ос X</translation>
+      <source>Profile plane</source>
+      <translation>Равнина на профила</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="35"/>
-      <location filename="../../TaskRevolutionParameters.cpp" line="152"/>
-      <source>Base Y axis</source>
-      <translation>Основна ос Y</translation>
+      <location filename="../../TaskRevolutionParameters.ui" line="87"/>
+      <source>Offset</source>
+      <translation>Отместване</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="40"/>
-      <location filename="../../TaskRevolutionParameters.cpp" line="153"/>
-      <source>Base Z axis</source>
-      <translation>Основна ос Z</translation>
+      <location filename="../../TaskRevolutionParameters.ui" line="48"/>
+      <source>Reference</source>
+      <translation>Препратка</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="45"/>
+      <location filename="../../TaskRevolutionParameters.ui" line="77"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="497"/>
+      <source>Pick Reference</source>
+      <translation>Избиране на препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="113"/>
+      <source>Direction</source>
+      <translation>Посока</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="136"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="314"/>
+      <source>Base Y-axis</source>
+      <translation>Базова ос Y</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="141"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="315"/>
+      <source>Base Z-axis</source>
+      <translation>Базова ос Z</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="146"/>
       <source>Horizontal sketch axis</source>
       <translation>ХоризонталнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="50"/>
+      <location filename="../../TaskRevolutionParameters.ui" line="151"/>
       <source>Vertical sketch axis</source>
       <translation>ВертикалнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="55"/>
-      <location filename="../../TaskRevolutionParameters.cpp" line="160"/>
-      <source>Select reference...</source>
-      <translation>Изберете ос...</translation>
+      <location filename="../../TaskRevolutionParameters.ui" line="178"/>
+      <source>Side 1</source>
+      <translation>Страна 1</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="67"/>
-      <source>Angle:</source>
-      <translation>Ъгъл:</translation>
+      <location filename="../../TaskRevolutionParameters.ui" line="247"/>
+      <location filename="../../TaskRevolutionParameters.ui" line="343"/>
+      <source>Select Face</source>
+      <translation>Избиране на лице</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="101"/>
+      <location filename="../../TaskRevolutionParameters.ui" line="280"/>
+      <source>Side 2</source>
+      <translation>Страна 2</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="367"/>
       <source>Symmetric to plane</source>
       <translation>Симетрично</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="108"/>
+      <location filename="../../TaskRevolutionParameters.ui" line="374"/>
+      <source>Projects the selected axis onto the profile plane if the profile is planar. When unchecked, uses the axis in its original position and direction.</source>
+      <translation type="unfinished">Projects the selected axis onto the profile plane if the profile is planar. When unchecked, uses the axis in its original position and direction.</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="377"/>
+      <source>Project selected axis to profile plane</source>
+      <translation>Проекция на избраната ос върху профилната равнина</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="384"/>
       <source>Reversed</source>
-      <translation>Обратно</translation>
+      <translation>Обърната</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.ui" line="122"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
+      <location filename="../../TaskRevolutionParameters.ui" line="393"/>
+      <source>Operation</source>
+      <translation>Операция</translation>
     </message>
     <message>
-      <location filename="../../TaskRevolutionParameters.cpp" line="61"/>
-      <source>Revolution parameters</source>
-      <translation>Завъртане</translation>
+      <location filename="../../TaskRevolutionParameters.ui" line="404"/>
+      <source>Subtraction</source>
+      <translation>Изваждане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="409"/>
+      <source>Common</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="123"/>
+      <source>Axis</source>
+      <translation>Ос</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="156"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="323"/>
+      <source>Select reference…</source>
+      <translation>Избор на препратка...</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="210"/>
+      <location filename="../../TaskRevolutionParameters.ui" line="306"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="258"/>
+      <source>Angle</source>
+      <translation>Ъгъл</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="235"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="630"/>
+      <source>Face</source>
+      <translation>Лице</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.ui" line="426"/>
+      <source>Recompute on change</source>
+      <translation>Преизчисляване при промяна</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="146"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="182"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="498"/>
+      <source>No start reference selected</source>
+      <translation>Не е избрана препратка за начало</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="147"/>
+      <source>Angular offset from the profile or selected start reference</source>
+      <translation type="unfinished">Angular offset from the profile or selected start reference</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="260"/>
+      <source>To last</source>
+      <translation>До последно</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="263"/>
+      <source>Through all</source>
+      <translation>През цяло</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="265"/>
+      <source>To first</source>
+      <translation>До първо</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="266"/>
+      <source>Up to face</source>
+      <translation>До лице</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="273"/>
+      <source>One sided</source>
+      <translation>Едностранна</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="274"/>
+      <source>Two sided</source>
+      <translation>Двустранна</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="275"/>
+      <source>Symmetric</source>
+      <translation>Симетрична</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="506"/>
+      <source>Cancel</source>
+      <translation>Отказ</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="507"/>
+      <source>Select face, plane...</source>
+      <translation type="unfinished">Select face, plane...</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="651"/>
+      <source>Face selection active</source>
+      <translation>Активирано е збиране на лице</translation>
+    </message>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="246"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="656"/>
+      <source>No face selected</source>
+      <translation>Избор на лице</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskScaledParameters</name>
     <message>
-      <location filename="../../TaskScaledParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
-      <location filename="../../TaskScaledParameters.ui" line="22"/>
-      <source>Add feature</source>
-      <translation type="unfinished">Add feature</translation>
-    </message>
-    <message>
-      <location filename="../../TaskScaledParameters.ui" line="32"/>
-      <source>Remove feature</source>
-      <translation type="unfinished">Remove feature</translation>
-    </message>
-    <message>
-      <location filename="../../TaskScaledParameters.ui" line="53"/>
+      <location filename="../../TaskScaledParameters.ui" line="34"/>
       <source>Factor</source>
       <translation>Причина</translation>
     </message>
     <message>
-      <location filename="../../TaskScaledParameters.ui" line="67"/>
+      <location filename="../../TaskScaledParameters.ui" line="48"/>
       <source>Occurrences</source>
       <translation>Събития</translation>
-    </message>
-    <message>
-      <location filename="../../TaskScaledParameters.ui" line="81"/>
-      <source>OK</source>
-      <translation>добре</translation>
-    </message>
-    <message>
-      <location filename="../../TaskScaledParameters.ui" line="90"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
-    </message>
-    <message>
-      <location filename="../../TaskScaledParameters.cpp" line="98"/>
-      <source>Remove</source>
-      <translation>Премахване на </translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskShapeBinder</name>
-    <message>
-      <location filename="../../TaskShapeBinder.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
     <message>
       <location filename="../../TaskShapeBinder.ui" line="22"/>
       <source>Object</source>
@@ -2954,14 +3294,20 @@ measured along the specified direction</translation>
     </message>
     <message>
       <location filename="../../TaskShapeBinder.cpp" line="61"/>
-      <source>Datum shape parameters</source>
-      <translation type="unfinished">Datum shape parameters</translation>
+      <source>Shape Binder Parameters</source>
+      <translation type="unfinished">Shape Binder Parameters</translation>
+    </message>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="139"/>
+      <source>Remove</source>
+      <translation>Премахни</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskSketchBasedParameters</name>
     <message>
-      <location filename="../../TaskSketchBasedParameters.cpp" line="167"/>
+      <location filename="../../TaskSketchBasedParameters.cpp" line="127"/>
+      <location filename="../../TaskSketchBasedParameters.cpp" line="242"/>
       <source>Face</source>
       <translation>Лице</translation>
     </message>
@@ -2969,272 +3315,191 @@ measured along the specified direction</translation>
   <context>
     <name>PartDesignGui::TaskThicknessParameters</name>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
+      <location filename="../../TaskThicknessParameters.ui" line="20"/>
+      <source>Toggles between selection and preview mode</source>
+      <translation>Превключва между режим на избор и предварителен преглед</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="22"/>
-      <location filename="../../TaskThicknessParameters.ui" line="36"/>
-      <location filename="../../TaskThicknessParameters.cpp" line="143"/>
-      <source>Click button to enter selection mode,
-click again to end selection</source>
-      <translation type="unfinished">Click button to enter selection mode,
-click again to end selection</translation>
+      <location filename="../../TaskThicknessParameters.ui" line="23"/>
+      <source>Select</source>
+      <translation>Избиране</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="26"/>
-      <source>Add face</source>
-      <translation>Добави лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskThicknessParameters.ui" line="40"/>
-      <source>Remove face</source>
-      <translation>Премахни лице</translation>
-    </message>
-    <message>
-      <location filename="../../TaskThicknessParameters.ui" line="52"/>
+      <location filename="../../TaskThicknessParameters.ui" line="33"/>
       <source>- select an item to highlight it
 - double-click on an item to see the features</source>
       <translation type="unfinished">- select an item to highlight it
 - double-click on an item to see the features</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="65"/>
+      <location filename="../../TaskThicknessParameters.ui" line="46"/>
       <source>Thickness</source>
       <translation>Дебелина</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="94"/>
+      <location filename="../../TaskThicknessParameters.ui" line="75"/>
       <source>Mode</source>
       <translation>Режим</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="101"/>
-      <source>Join Type</source>
-      <translation>Тип на съединение</translation>
-    </message>
-    <message>
-      <location filename="../../TaskThicknessParameters.ui" line="109"/>
+      <location filename="../../TaskThicknessParameters.ui" line="83"/>
       <source>Skin</source>
-      <translation>Облик</translation>
+      <translation>Кожа</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="114"/>
+      <location filename="../../TaskThicknessParameters.ui" line="88"/>
       <source>Pipe</source>
       <translation>Тръба</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="119"/>
-      <source>Recto Verso</source>
-      <translation type="unfinished">Recto Verso</translation>
+      <location filename="../../TaskThicknessParameters.ui" line="93"/>
+      <source>Recto verso</source>
+      <translation type="unfinished">Recto verso</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="128"/>
+      <location filename="../../TaskThicknessParameters.ui" line="101"/>
+      <source>Join type</source>
+      <translation>Тип съединение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskThicknessParameters.ui" line="109"/>
       <source>Arc</source>
       <translation>Дъга</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="133"/>
-      <location filename="../../TaskThicknessParameters.ui" line="143"/>
+      <location filename="../../TaskThicknessParameters.ui" line="114"/>
+      <location filename="../../TaskThicknessParameters.ui" line="124"/>
       <source>Intersection</source>
-      <translation>Пресичане</translation>
+      <translation>Сечение</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.ui" line="150"/>
+      <location filename="../../TaskThicknessParameters.ui" line="131"/>
       <source>Make thickness inwards</source>
       <translation type="unfinished">Make thickness inwards</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.cpp" line="153"/>
-      <location filename="../../TaskThicknessParameters.cpp" line="155"/>
-      <location filename="../../TaskThicknessParameters.cpp" line="220"/>
-      <location filename="../../TaskThicknessParameters.cpp" line="222"/>
-      <source>There must be at least one item</source>
-      <translation type="unfinished">There must be at least one item</translation>
+      <location filename="../../TaskThicknessParameters.cpp" line="216"/>
+      <source>Recto verso applies the thickness equally to both sides</source>
+      <translation type="unfinished">Recto verso applies the thickness equally to both sides</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.cpp" line="188"/>
-      <source>Selection error</source>
-      <translation type="unfinished">Selection error</translation>
+      <location filename="../../TaskThicknessParameters.cpp" line="219"/>
+      <source>Total wall thickness; half is applied to each side</source>
+      <translation type="unfinished">Total wall thickness; half is applied to each side</translation>
     </message>
     <message>
-      <location filename="../../TaskThicknessParameters.cpp" line="188"/>
-      <source>At least one item must be kept.</source>
-      <translation type="unfinished">At least one item must be kept.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskTransformedMessages</name>
-    <message>
-      <location filename="../../TaskTransformedMessages.cpp" line="43"/>
-      <source>Transformed feature messages</source>
-      <translation type="unfinished">Transformed feature messages</translation>
+      <location filename="../../TaskThicknessParameters.cpp" line="293"/>
+      <source>Empty thickness created!
+</source>
+      <translation type="unfinished">Empty thickness created!
+</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskTransformedParameters</name>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="247"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="112"/>
+      <source>Remove</source>
+      <translation>Премахни</translation>
+    </message>
+    <message>
+      <location filename="../../TaskTransformedParameters.cpp" line="445"/>
       <source>Normal sketch axis</source>
       <translation>Ос на скицата</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="248"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="439"/>
       <source>Vertical sketch axis</source>
       <translation>ВертикалнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="249"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="423"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="509"/>
+      <source>No reference</source>
+      <translation type="unfinished">No reference</translation>
+    </message>
+    <message>
+      <location filename="../../TaskTransformedParameters.cpp" line="433"/>
       <source>Horizontal sketch axis</source>
       <translation>ХоризонталнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="251"/>
-      <location filename="../../TaskTransformedParameters.cpp" line="287"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="449"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="529"/>
       <source>Construction line %1</source>
       <translation>Конструкционна линия %1</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="265"/>
-      <source>Base X axis</source>
-      <translation>Основна ос X</translation>
+      <location filename="../../TaskTransformedParameters.cpp" line="466"/>
+      <source>Base X-axis</source>
+      <translation>Базова ос X</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="266"/>
-      <source>Base Y axis</source>
-      <translation>Основна ос Y</translation>
+      <location filename="../../TaskTransformedParameters.cpp" line="472"/>
+      <source>Base Y-axis</source>
+      <translation>Базова ос Y</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="267"/>
-      <source>Base Z axis</source>
-      <translation>Основна ос Z</translation>
+      <location filename="../../TaskTransformedParameters.cpp" line="478"/>
+      <source>Base Z-axis</source>
+      <translation>Базова ос Z</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="274"/>
-      <location filename="../../TaskTransformedParameters.cpp" line="310"/>
-      <source>Select reference...</source>
-      <translation>Изберете ос...</translation>
+      <location filename="../../TaskTransformedParameters.cpp" line="551"/>
+      <source>Base XY-plane</source>
+      <translation type="unfinished">Base XY-plane</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="301"/>
-      <source>Base XY plane</source>
-      <translation>Базовата равнина XY</translation>
+      <location filename="../../TaskTransformedParameters.cpp" line="557"/>
+      <source>Base YZ-plane</source>
+      <translation type="unfinished">Base YZ-plane</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="302"/>
-      <source>Base YZ plane</source>
-      <translation>База YZ равнина</translation>
+      <location filename="../../TaskTransformedParameters.cpp" line="563"/>
+      <source>Base XZ-plane</source>
+      <translation type="unfinished">Base XZ-plane</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="303"/>
-      <source>Base XZ plane</source>
-      <translation>База XZ равнина</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderBody</name>
-    <message>
-      <location filename="../../ViewProviderBody.cpp" line="138"/>
-      <source>Toggle active body</source>
-      <translation>Превключване към активното тяло</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesign_CompPrimitiveAdditive</name>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="196"/>
-      <source>Create an additive box by its width, height, and length</source>
-      <translation type="unfinished">Create an additive box by its width, height, and length</translation>
+      <location filename="../../TaskTransformedParameters.cpp" line="491"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="576"/>
+      <source>Select reference…</source>
+      <translation>Избор на препратка...</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="200"/>
-      <source>Create an additive cylinder by its radius, height, and angle</source>
-      <translation type="unfinished">Create an additive cylinder by its radius, height, and angle</translation>
+      <location filename="../../TaskTransformedParameters.ui" line="35"/>
+      <source>Transform body</source>
+      <translation type="unfinished">Transform body</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="204"/>
-      <source>Create an additive sphere by its radius and various angles</source>
-      <translation type="unfinished">Create an additive sphere by its radius and various angles</translation>
+      <location filename="../../TaskTransformedParameters.ui" line="48"/>
+      <source>Transform tool shapes</source>
+      <translation type="unfinished">Transform tool shapes</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="208"/>
-      <source>Create an additive cone</source>
-      <translation type="unfinished">Create an additive cone</translation>
+      <location filename="../../TaskTransformedParameters.ui" line="78"/>
+      <source>Add Feature</source>
+      <translation type="unfinished">Add Feature</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="212"/>
-      <source>Create an additive ellipsoid</source>
-      <translation type="unfinished">Create an additive ellipsoid</translation>
+      <location filename="../../TaskTransformedParameters.ui" line="88"/>
+      <source>Remove Feature</source>
+      <translation type="unfinished">Remove Feature</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="216"/>
-      <source>Create an additive torus</source>
-      <translation type="unfinished">Create an additive torus</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="220"/>
-      <source>Create an additive prism</source>
-      <translation type="unfinished">Create an additive prism</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="224"/>
-      <source>Create an additive wedge</source>
-      <translation type="unfinished">Create an additive wedge</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesign_CompPrimitiveSubtractive</name>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="352"/>
-      <source>Create a subtractive box by its width, height and length</source>
-      <translation type="unfinished">Create a subtractive box by its width, height and length</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="356"/>
-      <source>Create a subtractive cylinder by its radius, height and angle</source>
-      <translation type="unfinished">Create a subtractive cylinder by its radius, height and angle</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="360"/>
-      <source>Create a subtractive sphere by its radius and various angles</source>
-      <translation type="unfinished">Create a subtractive sphere by its radius and various angles</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="364"/>
-      <source>Create a subtractive cone</source>
-      <translation type="unfinished">Create a subtractive cone</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="368"/>
-      <source>Create a subtractive ellipsoid</source>
-      <translation type="unfinished">Create a subtractive ellipsoid</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="372"/>
-      <source>Create a subtractive torus</source>
-      <translation type="unfinished">Create a subtractive torus</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="376"/>
-      <source>Create a subtractive prism</source>
-      <translation type="unfinished">Create a subtractive prism</translation>
-    </message>
-    <message>
-      <location filename="../../CommandPrimitive.cpp" line="380"/>
-      <source>Create a subtractive wedge</source>
-      <translation type="unfinished">Create a subtractive wedge</translation>
+      <location filename="../../TaskTransformedParameters.ui" line="116"/>
+      <source>Recompute on change</source>
+      <translation>Преизчисляване при промяна</translation>
     </message>
   </context>
   <context>
     <name>PartDesign_MoveFeature</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="729"/>
-      <source>Select body</source>
-      <translation>Изберете тяло</translation>
+      <location filename="../../CommandBody.cpp" line="911"/>
+      <source>Select Body</source>
+      <translation type="unfinished">Select Body</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="730"/>
+      <location filename="../../CommandBody.cpp" line="912"/>
       <source>Select a body from the list</source>
       <translation>Изберете тяло от списъка</translation>
     </message>
@@ -3242,379 +3507,386 @@ click again to end selection</translation>
   <context>
     <name>PartDesign_MoveFeatureInTree</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="879"/>
-      <source>Select feature</source>
-      <translation type="unfinished">Select feature</translation>
+      <location filename="../../CommandBody.cpp" line="1100"/>
+      <source>Move Feature After…</source>
+      <translation type="unfinished">Move Feature After…</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="880"/>
+      <location filename="../../CommandBody.cpp" line="1101"/>
       <source>Select a feature from the list</source>
       <translation type="unfinished">Select a feature from the list</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="950"/>
-      <source>Move tip</source>
-      <translation type="unfinished">Move tip</translation>
+      <location filename="../../CommandBody.cpp" line="1188"/>
+      <source>Move Tip</source>
+      <translation type="unfinished">Move Tip</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="951"/>
+      <location filename="../../CommandBody.cpp" line="1194"/>
+      <source>Set tip to last feature?</source>
+      <translation type="unfinished">Set tip to last feature?</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="1189"/>
       <source>The moved feature appears after the currently set tip.</source>
       <translation type="unfinished">The moved feature appears after the currently set tip.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="952"/>
-      <source>Do you want the last feature to be the new tip?</source>
-      <translation type="unfinished">Do you want the last feature to be the new tip?</translation>
     </message>
   </context>
   <context>
     <name>QObject</name>
     <message>
-      <location filename="../../Command.cpp" line="142"/>
-      <source>Invalid selection</source>
-      <translation>Невалиден избор</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="142"/>
+      <location filename="../../Command.cpp" line="174"/>
       <source>There are no attachment modes that fit selected objects. Select something else.</source>
-      <translation type="unfinished">There are no attachment modes that fit selected objects. Select something else.</translation>
+      <translation>Няма режими на прекячяну, които да отговарят на избрани обекти. Изберете нещо друго.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="148"/>
-      <location filename="../../Command.cpp" line="151"/>
-      <location filename="../../Command.cpp" line="153"/>
+      <location filename="../../Command.cpp" line="187"/>
+      <location filename="../../Command.cpp" line="195"/>
+      <location filename="../../Command.cpp" line="202"/>
       <source>Error</source>
       <translation>Грешка</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="148"/>
-      <source>There is no active body. Please make a body active before inserting a datum entity.</source>
-      <translation type="unfinished">There is no active body. Please make a body active before inserting a datum entity.</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="410"/>
-      <source>Sub-Shape Binder</source>
-      <translation type="unfinished">Sub-Shape Binder</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="589"/>
+      <location filename="../../SketchWorkflow.cpp" line="851"/>
       <source>Several sub-elements selected</source>
       <translation type="unfinished">Several sub-elements selected</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="590"/>
-      <source>You have to select a single face as support for a sketch!</source>
-      <translation>Трябва да изберете лице за основа на скица!</translation>
+      <location filename="../../SketchWorkflow.cpp" line="852"/>
+      <source>Select a single face as support for a sketch!</source>
+      <translation type="unfinished">Select a single face as support for a sketch!</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="600"/>
+      <location filename="../../SketchWorkflow.cpp" line="859"/>
+      <source>Select a face as support for a sketch!</source>
+      <translation type="unfinished">Select a face as support for a sketch!</translation>
+    </message>
+    <message>
+      <location filename="../../SketchWorkflow.cpp" line="866"/>
+      <source>Need a planar face as support for a sketch!</source>
+      <translation type="unfinished">Need a planar face as support for a sketch!</translation>
+    </message>
+    <message>
+      <location filename="../../SketchWorkflow.cpp" line="873"/>
+      <source>Create a plane first or select a face to sketch on</source>
+      <translation type="unfinished">Create a plane first or select a face to sketch on</translation>
+    </message>
+    <message>
+      <location filename="../../SketchWorkflow.cpp" line="858"/>
       <source>No support face selected</source>
       <translation type="unfinished">No support face selected</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="601"/>
-      <source>You have to select a face as support for a sketch!</source>
-      <translation>Трябва да изберете лице за основа на скица!</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="610"/>
+      <location filename="../../SketchWorkflow.cpp" line="865"/>
       <source>No planar support</source>
       <translation type="unfinished">No planar support</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="611"/>
-      <source>You need a planar face as support for a sketch!</source>
-      <translation type="unfinished">You need a planar face as support for a sketch!</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="796"/>
+      <location filename="../../SketchWorkflow.cpp" line="872"/>
       <source>No valid planes in this document</source>
       <translation type="unfinished">No valid planes in this document</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="797"/>
-      <source>Please create a plane first or select a face to sketch on</source>
-      <translation type="unfinished">Please create a plane first or select a face to sketch on</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="810"/>
-      <location filename="../../Command.cpp" line="1176"/>
-      <location filename="../../Command.cpp" line="2139"/>
-      <location filename="../../ViewProvider.cpp" line="117"/>
-      <location filename="../../ViewProviderBoolean.cpp" line="86"/>
-      <location filename="../../ViewProviderDatum.cpp" line="256"/>
-      <location filename="../../ViewProviderHole.cpp" line="81"/>
-      <location filename="../../ViewProviderPrimitive.cpp" line="91"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="96"/>
+      <location filename="../../SketchWorkflow.cpp" line="778"/>
+      <location filename="../../ViewProvider.cpp" line="164"/>
+      <location filename="../../ViewProviderDatum.cpp" line="259"/>
+      <location filename="../../Command.cpp" line="1194"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <source>A dialog is already open in the task panel</source>
-      <translation type="unfinished">A dialog is already open in the task panel</translation>
+      <translation>В панела на задачите вече е отворен диалогов прозорец</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="811"/>
-      <location filename="../../Command.cpp" line="1177"/>
-      <location filename="../../Command.cpp" line="2140"/>
-      <location filename="../../ViewProvider.cpp" line="118"/>
-      <location filename="../../ViewProviderBoolean.cpp" line="87"/>
-      <location filename="../../ViewProviderDatum.cpp" line="257"/>
-      <location filename="../../ViewProviderHole.cpp" line="82"/>
-      <location filename="../../ViewProviderPrimitive.cpp" line="92"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="97"/>
-      <source>Do you want to close this dialog?</source>
-      <translation type="unfinished">Do you want to close this dialog?</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1056"/>
+      <location filename="../../Command.cpp" line="1048"/>
       <source>Cannot use this command as there is no solid to subtract from.</source>
       <translation type="unfinished">Cannot use this command as there is no solid to subtract from.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1057"/>
+      <location filename="../../Command.cpp" line="1051"/>
       <source>Ensure that the body contains a feature before attempting a subtractive command.</source>
       <translation>Уверете се, че тялото съдържа функция, преди да опитате изваждаща команда.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1078"/>
+      <location filename="../../Command.cpp" line="1075"/>
       <source>Cannot use selected object. Selected object must belong to the active body</source>
-      <translation type="unfinished">Cannot use selected object. Selected object must belong to the active body</translation>
+      <translation>Не може да се използва избраният обект. Избраният обект трябва да принадлежи на активното тяло</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1079"/>
-      <source>Consider using a ShapeBinder or a BaseFeature to reference external geometry in a body.</source>
-      <translation type="unfinished">Consider using a ShapeBinder or a BaseFeature to reference external geometry in a body.</translation>
+      <location filename="../../Command.cpp" line="188"/>
+      <source>There is no active body. Please activate a body before inserting a datum entity.</source>
+      <translation type="unfinished">There is no active body. Please activate a body before inserting a datum entity.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1101"/>
+      <location filename="../../Command.cpp" line="173"/>
+      <source>Invalid Selection</source>
+      <translation>Невалиден избор</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="500"/>
+      <source>Sub-shape binder</source>
+      <translation type="unfinished">Sub-shape binder</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1107"/>
       <source>No sketch to work on</source>
       <translation type="unfinished">No sketch to work on</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1102"/>
+      <location filename="../../Command.cpp" line="1108"/>
       <source>No sketch is available in the document</source>
       <translation>В документа няма достъпна скица</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1829"/>
-      <location filename="../../Command.cpp" line="1833"/>
-      <location filename="../../Command.cpp" line="1859"/>
-      <location filename="../../Command.cpp" line="1871"/>
+      <location filename="../../Command.cpp" line="2085"/>
+      <location filename="../../Command.cpp" line="2113"/>
+      <source>Wrong Selection</source>
+      <translation type="unfinished">Wrong Selection</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2086"/>
+      <source>Select faces from a single body</source>
+      <translation type="unfinished">Select faces from a single body</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2093"/>
+      <source>Selection Outside Active Body</source>
+      <translation type="unfinished">Selection Outside Active Body</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2094"/>
+      <source>Select faces from the active body</source>
+      <translation type="unfinished">Select faces from the active body</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2102"/>
+      <source>Wrong Object Type</source>
+      <translation type="unfinished">Wrong Object Type</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2103"/>
+      <location filename="../../Command.cpp" line="2114"/>
+      <source>Defeaturing works only on faces</source>
+      <translation type="unfinished">Defeaturing works only on faces</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2336"/>
+      <source>Select only one feature in an active body.</source>
+      <translation type="unfinished">Select only one feature in an active body.</translation>
+    </message>
+    <message>
+      <location filename="../../SketchWorkflow.cpp" line="779"/>
+      <location filename="../../ViewProvider.cpp" line="165"/>
+      <location filename="../../ViewProviderDatum.cpp" line="260"/>
+      <location filename="../../Command.cpp" line="1195"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
+      <source>Close this dialog?</source>
+      <translation>Да се затвори ли този диалогов прозорец?</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1876"/>
+      <location filename="../../Command.cpp" line="1911"/>
       <source>Wrong selection</source>
       <translation>Грешен избор</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1830"/>
-      <source>Select an edge, face, or body.</source>
-      <translation type="unfinished">Select an edge, face, or body.</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1834"/>
+      <location filename="../../Command.cpp" line="1877"/>
       <source>Select an edge, face, or body from a single body.</source>
-      <translation type="unfinished">Select an edge, face, or body from a single body.</translation>
+      <translation>Изберете ръб, лице или тяло от едно тяло.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1838"/>
-      <location filename="../../Command.cpp" line="2166"/>
-      <source>Selection is not in Active Body</source>
-      <translation>Изборът не е в активното тяло</translation>
+      <location filename="../../Command.cpp" line="1884"/>
+      <location filename="../../Command.cpp" line="2335"/>
+      <source>Selection is not in the active body</source>
+      <translation type="unfinished">Selection is not in the active body</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1839"/>
+      <location filename="../../Command.cpp" line="1912"/>
+      <source>Shape of the selected part is empty</source>
+      <translation type="unfinished">Shape of the selected part is empty</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1885"/>
       <source>Select an edge, face, or body from an active body.</source>
-      <translation type="unfinished">Select an edge, face, or body from an active body.</translation>
+      <translation>Изберете ръб, лице или тяло от активното тяло.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1849"/>
+      <location filename="../../Command.cpp" line="1078"/>
+      <source>Consider using a shape binder or a base feature to reference external geometry in a body</source>
+      <translation>Помислете за използване на shape binder за форма или основна характеристика за позоваване на външна геометрия в тялото</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="1898"/>
       <source>Wrong object type</source>
       <translation>Грешен вид на обекта</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1850"/>
+      <location filename="../../Command.cpp" line="1899"/>
       <source>%1 works only on parts.</source>
       <translation type="unfinished">%1 works only on parts.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1860"/>
-      <source>Shape of the selected Part is empty</source>
-      <translation type="unfinished">Shape of the selected Part is empty</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="1872"/>
-      <source> not possible on selected faces/edges.</source>
-      <translation type="unfinished"> not possible on selected faces/edges.</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2157"/>
-      <source>No valid features in this document</source>
-      <translation type="unfinished">No valid features in this document</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2158"/>
-      <source>Please create a feature first.</source>
-      <translation type="unfinished">Please create a feature first.</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2167"/>
-      <source>Please select only one feature in an active body.</source>
-      <translation type="unfinished">Please select only one feature in an active body.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="71"/>
+      <location filename="../../CommandBody.cpp" line="90"/>
       <source>Part creation failed</source>
       <translation type="unfinished">Part creation failed</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="72"/>
+      <location filename="../../CommandBody.cpp" line="91"/>
       <source>Failed to create a part object.</source>
       <translation type="unfinished">Failed to create a part object.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="119"/>
-      <location filename="../../CommandBody.cpp" line="124"/>
-      <location filename="../../CommandBody.cpp" line="137"/>
-      <location filename="../../CommandBody.cpp" line="186"/>
+      <location filename="../../CommandBody.cpp" line="139"/>
+      <location filename="../../CommandBody.cpp" line="147"/>
+      <location filename="../../CommandBody.cpp" line="166"/>
+      <location filename="../../CommandBody.cpp" line="218"/>
       <source>Bad base feature</source>
       <translation type="unfinished">Bad base feature</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="120"/>
-      <source>Body can't be based on a PartDesign feature.</source>
-      <translation type="unfinished">Body can't be based on a PartDesign feature.</translation>
+      <location filename="../../CommandBody.cpp" line="140"/>
+      <source>A body cannot be based on a Part Design feature.</source>
+      <translation>Тяло не може да се основава на функция за дизайн на части.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="125"/>
-      <source>%1 already belongs to a body, can't use it as base feature for another body.</source>
-      <translation>%1 принадлежи на тяло и не може да бъде използвано за основа на друго.</translation>
+      <location filename="../../CommandBody.cpp" line="148"/>
+      <source>%1 already belongs to a body and cannot be used as a base feature for another body.</source>
+      <translation type="unfinished">%1 already belongs to a body and cannot be used as a base feature for another body.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="138"/>
-      <source>Base feature (%1) belongs to other part.</source>
-      <translation type="unfinished">Base feature (%1) belongs to other part.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="162"/>
+      <location filename="../../CommandBody.cpp" line="185"/>
       <source>The selected shape consists of multiple solids.
 This may lead to unexpected results.</source>
       <translation type="unfinished">The selected shape consists of multiple solids.
 This may lead to unexpected results.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="166"/>
+      <location filename="../../CommandBody.cpp" line="191"/>
       <source>The selected shape consists of multiple shells.
 This may lead to unexpected results.</source>
       <translation type="unfinished">The selected shape consists of multiple shells.
 This may lead to unexpected results.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="170"/>
+      <location filename="../../CommandBody.cpp" line="197"/>
       <source>The selected shape consists of only a shell.
 This may lead to unexpected results.</source>
       <translation type="unfinished">The selected shape consists of only a shell.
 This may lead to unexpected results.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="174"/>
+      <location filename="../../CommandBody.cpp" line="203"/>
       <source>The selected shape consists of multiple solids or shells.
 This may lead to unexpected results.</source>
       <translation type="unfinished">The selected shape consists of multiple solids or shells.
 This may lead to unexpected results.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="179"/>
+      <location filename="../../CommandBody.cpp" line="210"/>
       <source>Base feature</source>
       <translation type="unfinished">Base feature</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="187"/>
+      <location filename="../../CommandBody.cpp" line="219"/>
       <source>Body may be based on no more than one feature.</source>
-      <translation type="unfinished">Body may be based on no more than one feature.</translation>
+      <translation>Тялото може да се основава на не повече от една функция.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="343"/>
+      <location filename="../../CommandBody.cpp" line="234"/>
+      <source>Body</source>
+      <translation>Тяло</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="427"/>
       <source>Nothing to migrate</source>
       <translation type="unfinished">Nothing to migrate</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="344"/>
-      <source>No PartDesign features found that don't belong to a body. Nothing to migrate.</source>
-      <translation type="unfinished">No PartDesign features found that don't belong to a body. Nothing to migrate.</translation>
+      <location filename="../../CommandBody.cpp" line="616"/>
+      <source>Edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</source>
+      <translation type="unfinished">Edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="492"/>
+      <location filename="../../CommandBody.cpp" line="691"/>
+      <source>Select exactly one Part Design feature or a body.</source>
+      <translation type="unfinished">Select exactly one Part Design feature or a body.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="699"/>
+      <source>Could not determine a body for the selected feature '%s'.</source>
+      <translation type="unfinished">Could not determine a body for the selected feature '%s'.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="880"/>
+      <source>Only features of a single source body can be moved</source>
+      <translation type="unfinished">Only features of a single source body can be moved</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="615"/>
       <source>Sketch plane cannot be migrated</source>
       <translation type="unfinished">Sketch plane cannot be migrated</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="493"/>
-      <source>Please edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</source>
-      <translation type="unfinished">Please edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</translation>
+      <location filename="../../CommandBody.cpp" line="167"/>
+      <source>Base feature (%1) has an empty shape.</source>
+      <translation type="unfinished">Base feature (%1) has an empty shape.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="555"/>
-      <location filename="../../CommandBody.cpp" line="559"/>
-      <location filename="../../CommandBody.cpp" line="564"/>
-      <location filename="../../CommandBody.cpp" line="851"/>
-      <location filename="../../CommandBody.cpp" line="858"/>
+      <location filename="../../CommandBody.cpp" line="428"/>
+      <source>No Part Design features without body found Nothing to migrate.</source>
+      <translation type="unfinished">No Part Design features without body found Nothing to migrate.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandBody.cpp" line="690"/>
+      <location filename="../../CommandBody.cpp" line="698"/>
+      <location filename="../../CommandBody.cpp" line="712"/>
+      <location filename="../../CommandBody.cpp" line="1066"/>
+      <location filename="../../CommandBody.cpp" line="1076"/>
       <source>Selection error</source>
       <translation type="unfinished">Selection error</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="556"/>
-      <source>Select exactly one PartDesign feature or a body.</source>
-      <translation type="unfinished">Select exactly one PartDesign feature or a body.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="560"/>
-      <source>Couldn't determine a body for the selected feature '%s'.</source>
-      <translation type="unfinished">Couldn't determine a body for the selected feature '%s'.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="565"/>
+      <location filename="../../CommandBody.cpp" line="713"/>
       <source>Only a solid feature can be the tip of a body.</source>
       <translation type="unfinished">Only a solid feature can be the tip of a body.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="680"/>
-      <location filename="../../CommandBody.cpp" line="702"/>
-      <location filename="../../CommandBody.cpp" line="717"/>
+      <location filename="../../CommandBody.cpp" line="849"/>
+      <location filename="../../CommandBody.cpp" line="879"/>
+      <location filename="../../CommandBody.cpp" line="897"/>
       <source>Features cannot be moved</source>
       <translation type="unfinished">Features cannot be moved</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="681"/>
+      <location filename="../../CommandBody.cpp" line="850"/>
       <source>Some of the selected features have dependencies in the source body</source>
       <translation type="unfinished">Some of the selected features have dependencies in the source body</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="703"/>
-      <source>Only features of a single source Body can be moved</source>
-      <translation type="unfinished">Only features of a single source Body can be moved</translation>
-    </message>
-    <message>
-      <location filename="../../CommandBody.cpp" line="718"/>
+      <location filename="../../CommandBody.cpp" line="898"/>
       <source>There are no other bodies to move to</source>
       <translation type="unfinished">There are no other bodies to move to</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="852"/>
+      <location filename="../../CommandBody.cpp" line="1067"/>
       <source>Impossible to move the base feature of a body.</source>
       <translation type="unfinished">Impossible to move the base feature of a body.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="859"/>
+      <location filename="../../CommandBody.cpp" line="1077"/>
       <source>Select one or more features from the same body.</source>
       <translation type="unfinished">Select one or more features from the same body.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="872"/>
+      <location filename="../../CommandBody.cpp" line="1092"/>
       <source>Beginning of the body</source>
       <translation type="unfinished">Beginning of the body</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="936"/>
+      <location filename="../../CommandBody.cpp" line="1173"/>
       <source>Dependency violation</source>
       <translation type="unfinished">Dependency violation</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="937"/>
+      <location filename="../../CommandBody.cpp" line="1174"/>
       <source>Early feature must not depend on later feature.
 
 </source>
@@ -3623,232 +3895,166 @@ This may lead to unexpected results.</translation>
 </translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="265"/>
+      <location filename="../../CommandPrimitive.cpp" line="309"/>
       <source>No previous feature found</source>
       <translation type="unfinished">No previous feature found</translation>
     </message>
     <message>
-      <location filename="../../CommandPrimitive.cpp" line="266"/>
+      <location filename="../../CommandPrimitive.cpp" line="310"/>
       <source>It is not possible to create a subtractive feature without a base feature available</source>
-      <translation type="unfinished">It is not possible to create a subtractive feature without a base feature available</translation>
+      <translation>Не е възможно да се създаде отнемаща функция без налична основна функция</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.cpp" line="205"/>
-      <location filename="../../TaskRevolutionParameters.cpp" line="136"/>
-      <location filename="../../TaskTransformedParameters.cpp" line="284"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="519"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="299"/>
       <source>Vertical sketch axis</source>
       <translation>ВертикалнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.cpp" line="206"/>
-      <location filename="../../TaskRevolutionParameters.cpp" line="137"/>
-      <location filename="../../TaskTransformedParameters.cpp" line="285"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="525"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="300"/>
       <source>Horizontal sketch axis</source>
       <translation>ХоризонталнаОсНаСкица</translation>
     </message>
     <message>
-      <location filename="../../TaskHelixParameters.cpp" line="208"/>
-      <location filename="../../TaskRevolutionParameters.cpp" line="139"/>
+      <location filename="../../TaskRevolutionParameters.cpp" line="302"/>
       <source>Construction line %1</source>
       <translation>Конструкционна линия %1</translation>
     </message>
     <message>
-      <location filename="../../TaskSketchBasedParameters.cpp" line="85"/>
+      <location filename="../../TaskSketchBasedParameters.cpp" line="97"/>
       <source>Face</source>
       <translation>Лице</translation>
     </message>
     <message>
-      <location filename="../../Utils.cpp" line="143"/>
-      <source>No active Body</source>
-      <translation type="unfinished">No active Body</translation>
-    </message>
-    <message>
-      <location filename="../../Utils.cpp" line="144"/>
-      <source>In order to use PartDesign you need an active Body object in the document. Please make one active (double click) or create one.
-
-If you have a legacy document with PartDesign objects without Body, use the migrate function in PartDesign to put them into a Body.</source>
-      <translation type="unfinished">In order to use PartDesign you need an active Body object in the document. Please make one active (double click) or create one.
-
-If you have a legacy document with PartDesign objects without Body, use the migrate function in PartDesign to put them into a Body.</translation>
-    </message>
-    <message>
-      <location filename="../../Utils.cpp" line="159"/>
+      <location filename="../../Utils.cpp" line="203"/>
       <source>Active Body Required</source>
-      <translation type="unfinished">Active Body Required</translation>
+      <translation>Изисква се активно тяло</translation>
     </message>
     <message>
-      <location filename="../../Utils.cpp" line="160"/>
-      <source>To create a new PartDesign object, there must be an active Body object in the document. Please make one active (double click) or create a new Body.</source>
-      <translation type="unfinished">To create a new PartDesign object, there must be an active Body object in the document. Please make one active (double click) or create a new Body.</translation>
+      <location filename="../../Utils.cpp" line="145"/>
+      <source>To use Part Design, an active body is required in the document. Activate a body (double-click) or create a new one.
+
+For legacy documents with Part Design objects lacking a body, use the migrate function in Part Design to place them into a body.</source>
+      <translation>За да използвате Дизайн на част, в документа се изисква активно тяло. Активиране на тяло (двойно щракване) или създаване на ново.
+
+За стари документи с предмети от работна маса Дизайн на части, в които липсват тела, използвайте функцията за мигриране, за да ги поставите в тела.</translation>
     </message>
     <message>
-      <location filename="../../Utils.cpp" line="200"/>
+      <location filename="../../Utils.cpp" line="204"/>
+      <source>To create a new Part Design object, an active body is required in the document. Activate an existing body (double-click) or create a new one.</source>
+      <translation type="unfinished">To create a new Part Design object, an active body is required in the document. Activate an existing body (double-click) or create a new one.</translation>
+    </message>
+    <message>
+      <location filename="../../Utils.cpp" line="266"/>
       <source>Feature is not in a body</source>
       <translation type="unfinished">Feature is not in a body</translation>
     </message>
     <message>
-      <location filename="../../Utils.cpp" line="201"/>
+      <location filename="../../Utils.cpp" line="267"/>
       <source>In order to use this feature it needs to belong to a body object in the document.</source>
       <translation type="unfinished">In order to use this feature it needs to belong to a body object in the document.</translation>
     </message>
     <message>
-      <location filename="../../Utils.cpp" line="233"/>
+      <location filename="../../Utils.cpp" line="313"/>
       <source>Feature is not in a part</source>
       <translation type="unfinished">Feature is not in a part</translation>
     </message>
     <message>
-      <location filename="../../Utils.cpp" line="234"/>
+      <location filename="../../Utils.cpp" line="314"/>
       <source>In order to use this feature it needs to belong to a part object in the document.</source>
       <translation type="unfinished">In order to use this feature it needs to belong to a part object in the document.</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="97"/>
-      <source>Set colors...</source>
-      <translation>Задаване на цветове...</translation>
+      <location filename="../../ViewProvider.cpp" line="121"/>
+      <location filename="../../ViewProviderTransformed.cpp" line="68"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
+      <location filename="../../ViewProviderDressUp.cpp" line="71"/>
+      <source>Edit %1</source>
+      <translation>Редактиране на %1</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderBoolean.cpp" line="69"/>
-      <source>Edit boolean</source>
-      <translation type="unfinished">Edit boolean</translation>
+      <location filename="../../ViewProvider.cpp" line="134"/>
+      <source>Set Face Colors</source>
+      <translation type="unfinished">Set Face Colors</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderDatum.cpp" line="126"/>
-      <location filename="../../ViewProviderDatum.cpp" line="216"/>
+      <location filename="../../ViewProviderDatum.cpp" line="114"/>
+      <location filename="../../ViewProviderDatum.cpp" line="214"/>
       <source>Plane</source>
       <translation>Равнина</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderDatum.cpp" line="130"/>
-      <location filename="../../ViewProviderDatum.cpp" line="212"/>
+      <location filename="../../ViewProviderDatum.cpp" line="119"/>
+      <location filename="../../ViewProviderDatum.cpp" line="209"/>
       <source>Line</source>
       <translation>Линия</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderDatum.cpp" line="134"/>
-      <location filename="../../ViewProviderDatum.cpp" line="220"/>
+      <location filename="../../ViewProviderDatum.cpp" line="124"/>
+      <location filename="../../ViewProviderDatum.cpp" line="219"/>
       <source>Point</source>
       <translation>Точка</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderDatum.cpp" line="138"/>
+      <location filename="../../ViewProviderDatum.cpp" line="129"/>
       <source>Coordinate System</source>
-      <translation type="unfinished">Coordinate System</translation>
+      <translation>Координатна система</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderDatum.cpp" line="237"/>
-      <source>Edit datum</source>
-      <translation type="unfinished">Edit datum</translation>
+      <location filename="../../ViewProviderDatum.cpp" line="236"/>
+      <source>Edit Datum</source>
+      <translation type="unfinished">Edit Datum</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderDressUp.cpp" line="50"/>
-      <location filename="../../ViewProviderTransformed.cpp" line="69"/>
-      <source>Edit %1</source>
-      <translation type="unfinished">Edit %1</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderDressUp.cpp" line="71"/>
+      <location filename="../../ViewProviderDressUp.cpp" line="100"/>
       <source>Feature error</source>
       <translation type="unfinished">Feature error</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderDressUp.cpp" line="72"/>
+      <location filename="../../ViewProviderDressUp.cpp" line="101"/>
       <source>%1 misses a base feature.
-This feature is broken and can't be edited.</source>
+This feature is broken and cannot be edited.</source>
       <translation type="unfinished">%1 misses a base feature.
-This feature is broken and can't be edited.</translation>
+This feature is broken and cannot be edited.</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderGroove.cpp" line="51"/>
-      <source>Edit groove</source>
-      <translation type="unfinished">Edit groove</translation>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="223"/>
+      <source>Edit Shape Binder</source>
+      <translation type="unfinished">Edit Shape Binder</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderHole.cpp" line="64"/>
-      <source>Edit hole</source>
-      <translation type="unfinished">Edit hole</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderLoft.cpp" line="79"/>
-      <source>Edit loft</source>
-      <translation type="unfinished">Edit loft</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPad.cpp" line="54"/>
-      <source>Edit pad</source>
-      <translation type="unfinished">Edit pad</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPipe.cpp" line="87"/>
-      <source>Edit pipe</source>
-      <translation type="unfinished">Edit pipe</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPocket.cpp" line="53"/>
-      <source>Edit pocket</source>
-      <translation>РедактирайДжоб</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPrimitive.cpp" line="76"/>
-      <source>Edit primitive</source>
-      <translation type="unfinished">Edit primitive</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderRevolution.cpp" line="51"/>
-      <source>Edit revolution</source>
-      <translation type="unfinished">Edit revolution</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="192"/>
-      <source>Edit shape binder</source>
-      <translation type="unfinished">Edit shape binder</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="259"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="352"/>
       <source>Synchronize</source>
-      <translation type="unfinished">Synchronize</translation>
+      <translation>Синхронизиране</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="261"/>
-      <source>Select bound object</source>
-      <translation type="unfinished">Select bound object</translation>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="354"/>
+      <source>Select Bound Object</source>
+      <translation type="unfinished">Select Bound Object</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderTransformed.cpp" line="173"/>
-      <source>One transformed shape does not intersect support</source>
-      <translation type="unfinished">One transformed shape does not intersect support</translation>
+      <location filename="../../WorkflowManager.cpp" line="156"/>
+      <source>The document "%1" you are editing was designed with an old version of Part Design workbench.</source>
+      <translation type="unfinished">The document "%1" you are editing was designed with an old version of Part Design workbench.</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderTransformed.cpp" line="175"/>
-      <source>%1 transformed shapes do not intersect support</source>
-      <translation type="unfinished">%1 transformed shapes do not intersect support</translation>
+      <location filename="../../WorkflowManager.cpp" line="163"/>
+      <source>Migrate in order to use modern Part Design features?</source>
+      <translation type="unfinished">Migrate in order to use modern Part Design features?</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderTransformed.cpp" line="185"/>
-      <source>Transformation succeeded</source>
-      <translation type="unfinished">Transformation succeeded</translation>
+      <location filename="../../WorkflowManager.cpp" line="168"/>
+      <source>The document "%1" seems to be either in the middle of the migration process from legacy Part Design or have a slightly broken structure.</source>
+      <translation type="unfinished">The document "%1" seems to be either in the middle of the migration process from legacy Part Design or have a slightly broken structure.</translation>
     </message>
     <message>
-      <location filename="../../WorkflowManager.cpp" line="145"/>
-      <source>The document "%1" you are editing was designed with an old version of PartDesign workbench.</source>
-      <translation type="unfinished">The document "%1" you are editing was designed with an old version of PartDesign workbench.</translation>
+      <location filename="../../WorkflowManager.cpp" line="175"/>
+      <source>Make the migration automatically?</source>
+      <translation type="unfinished">Make the migration automatically?</translation>
     </message>
     <message>
-      <location filename="../../WorkflowManager.cpp" line="148"/>
-      <source>Do you want to migrate in order to use modern PartDesign features?</source>
-      <translation type="unfinished">Do you want to migrate in order to use modern PartDesign features?</translation>
-    </message>
-    <message>
-      <location filename="../../WorkflowManager.cpp" line="151"/>
-      <source>The document "%1" seems to be either in the middle of the migration process from legacy PartDesign or have a slightly broken structure.</source>
-      <translation type="unfinished">The document "%1" seems to be either in the middle of the migration process from legacy PartDesign or have a slightly broken structure.</translation>
-    </message>
-    <message>
-      <location filename="../../WorkflowManager.cpp" line="155"/>
-      <source>Do you want to make the migration automatically?</source>
-      <translation type="unfinished">Do you want to make the migration automatically?</translation>
-    </message>
-    <message>
-      <location filename="../../WorkflowManager.cpp" line="157"/>
+      <location filename="../../WorkflowManager.cpp" line="178"/>
       <source>Note: If you choose to migrate you won't be able to edit the file with an older FreeCAD version.
 If you refuse to migrate you won't be able to use new PartDesign features like Bodies and Parts. As a result you also won't be able to use your parts in the assembly workbench.
 Although you will be able to migrate any moment later with 'Part Design -&gt; Migrate'.</source>
@@ -3857,609 +4063,639 @@ If you refuse to migrate you won't be able to use new PartDesign features like B
 Although you will be able to migrate any moment later with 'Part Design -&gt; Migrate'.</translation>
     </message>
     <message>
-      <location filename="../../WorkflowManager.cpp" line="166"/>
-      <source>Migrate manually</source>
-      <translation type="unfinished">Migrate manually</translation>
+      <location filename="../../WorkflowManager.cpp" line="191"/>
+      <source>Migrate Manually</source>
+      <translation type="unfinished">Migrate Manually</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderHelix.cpp" line="57"/>
-      <source>Edit helix</source>
-      <translation type="unfinished">Edit helix</translation>
+      <location filename="../../ViewProviderBoolean.cpp" line="351"/>
+      <source>Edit Boolean</source>
+      <translation type="unfinished">Edit Boolean</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderChamfer.cpp" line="42"/>
+      <source>Edit Chamfer</source>
+      <translation type="unfinished">Edit Chamfer</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderDraft.cpp" line="43"/>
+      <source>Edit Draft</source>
+      <translation type="unfinished">Edit Draft</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderFillet.cpp" line="42"/>
+      <source>Edit Fillet</source>
+      <translation type="unfinished">Edit Fillet</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderGroove.cpp" line="45"/>
+      <source>Edit Groove</source>
+      <translation type="unfinished">Edit Groove</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderHelix.cpp" line="50"/>
+      <source>Edit Helix</source>
+      <translation type="unfinished">Edit Helix</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderHole.cpp" line="130"/>
+      <source>Edit Hole</source>
+      <translation type="unfinished">Edit Hole</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderLinearPattern.cpp" line="40"/>
+      <source>Edit Linear Pattern</source>
+      <translation type="unfinished">Edit Linear Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderLoft.cpp" line="71"/>
+      <source>Edit Loft</source>
+      <translation type="unfinished">Edit Loft</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderMirrored.cpp" line="40"/>
+      <source>Edit Mirror</source>
+      <translation type="unfinished">Edit Mirror</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderMultiTransform.cpp" line="49"/>
+      <source>Edit Multi-Transform</source>
+      <translation type="unfinished">Edit Multi-Transform</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPad.cpp" line="45"/>
+      <source>Edit Pad</source>
+      <translation>Редактиране на протрузия</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPipe.cpp" line="77"/>
+      <source>Edit Pipe</source>
+      <translation type="unfinished">Edit Pipe</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPocket.cpp" line="47"/>
+      <source>Edit Pocket</source>
+      <translation type="unfinished">Edit Pocket</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPolarPattern.cpp" line="40"/>
+      <source>Edit Polar Pattern</source>
+      <translation type="unfinished">Edit Polar Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPrimitive.cpp" line="52"/>
+      <source>Edit Primitive</source>
+      <translation type="unfinished">Edit Primitive</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderRevolution.cpp" line="45"/>
+      <source>Edit Revolution</source>
+      <translation type="unfinished">Edit Revolution</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderScaled.cpp" line="40"/>
+      <source>Edit Scale</source>
+      <translation type="unfinished">Edit Scale</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderThickness.cpp" line="42"/>
+      <source>Edit Thickness</source>
+      <translation type="unfinished">Edit Thickness</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderDefeaturing.cpp" line="39"/>
+      <source>Edit Defeaturing</source>
+      <translation type="unfinished">Edit Defeaturing</translation>
     </message>
   </context>
   <context>
     <name>SprocketParameter</name>
     <message>
       <location filename="../../../SprocketFeature.ui" line="14"/>
-      <source>Sprocket parameter</source>
-      <translation type="unfinished">Sprocket parameter</translation>
+      <source>Sprocket Parameters</source>
+      <translation type="unfinished">Sprocket Parameters</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="20"/>
-      <source>Number of teeth:</source>
-      <translation>Брой зъби:</translation>
+      <location filename="../../../SprocketFeature.ui" line="26"/>
+      <source>Number of teeth</source>
+      <translation type="unfinished">Number of teeth</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="40"/>
-      <source>Sprocket Reference</source>
-      <translation type="unfinished">Sprocket Reference</translation>
+      <location filename="../../../SprocketFeature.ui" line="52"/>
+      <source>Sprocket reference</source>
+      <translation type="unfinished">Sprocket reference</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="48"/>
+      <location filename="../../../SprocketFeature.ui" line="66"/>
       <source>ANSI 25</source>
-      <translation type="unfinished">ANSI 25</translation>
+      <translation>ANSI 25</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="53"/>
+      <location filename="../../../SprocketFeature.ui" line="71"/>
       <source>ANSI 35</source>
-      <translation type="unfinished">ANSI 35</translation>
+      <translation>ANSI 35</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="58"/>
+      <location filename="../../../SprocketFeature.ui" line="76"/>
       <source>ANSI 41</source>
-      <translation type="unfinished">ANSI 41</translation>
+      <translation>ANSI 41</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="63"/>
+      <location filename="../../../SprocketFeature.ui" line="81"/>
       <source>ANSI 40</source>
-      <translation type="unfinished">ANSI 40</translation>
+      <translation>ANSI 40</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="68"/>
+      <location filename="../../../SprocketFeature.ui" line="86"/>
       <source>ANSI 50</source>
-      <translation type="unfinished">ANSI 50</translation>
+      <translation>ANSI 50</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="73"/>
+      <location filename="../../../SprocketFeature.ui" line="91"/>
       <source>ANSI 60</source>
-      <translation type="unfinished">ANSI 60</translation>
+      <translation>ANSI 60</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="78"/>
+      <location filename="../../../SprocketFeature.ui" line="96"/>
       <source>ANSI 80</source>
-      <translation type="unfinished">ANSI 80</translation>
+      <translation>ANSI 80</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="83"/>
+      <location filename="../../../SprocketFeature.ui" line="101"/>
       <source>ANSI 100</source>
       <translation type="unfinished">ANSI 100</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="88"/>
+      <location filename="../../../SprocketFeature.ui" line="106"/>
       <source>ANSI 120</source>
       <translation type="unfinished">ANSI 120</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="93"/>
+      <location filename="../../../SprocketFeature.ui" line="111"/>
       <source>ANSI 140</source>
       <translation type="unfinished">ANSI 140</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="98"/>
+      <location filename="../../../SprocketFeature.ui" line="116"/>
       <source>ANSI 160</source>
       <translation type="unfinished">ANSI 160</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="103"/>
+      <location filename="../../../SprocketFeature.ui" line="121"/>
       <source>ANSI 180</source>
       <translation type="unfinished">ANSI 180</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="108"/>
+      <location filename="../../../SprocketFeature.ui" line="126"/>
       <source>ANSI 200</source>
       <translation type="unfinished">ANSI 200</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="113"/>
+      <location filename="../../../SprocketFeature.ui" line="131"/>
       <source>ANSI 240</source>
       <translation type="unfinished">ANSI 240</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="118"/>
-      <source>Bicycle with Derailleur</source>
-      <translation type="unfinished">Bicycle with Derailleur</translation>
+      <location filename="../../../SprocketFeature.ui" line="136"/>
+      <source>Bicycle with derailleur</source>
+      <translation type="unfinished">Bicycle with derailleur</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="123"/>
-      <source>Bicycle without Derailleur</source>
-      <translation type="unfinished">Bicycle without Derailleur</translation>
+      <location filename="../../../SprocketFeature.ui" line="141"/>
+      <source>Bicycle without derailleur</source>
+      <translation type="unfinished">Bicycle without derailleur</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="128"/>
+      <location filename="../../../SprocketFeature.ui" line="219"/>
+      <source>Chain pitch</source>
+      <translation type="unfinished">Chain pitch</translation>
+    </message>
+    <message>
+      <location filename="../../../SprocketFeature.ui" line="266"/>
+      <source>Chain roller diameter</source>
+      <translation type="unfinished">Chain roller diameter</translation>
+    </message>
+    <message>
+      <location filename="../../../SprocketFeature.ui" line="310"/>
+      <source>Tooth width</source>
+      <translation type="unfinished">Tooth width</translation>
+    </message>
+    <message>
+      <location filename="../../../SprocketFeature.ui" line="146"/>
       <source>ISO 606 06B</source>
-      <translation type="unfinished">ISO 606 06B</translation>
+      <translation>ISO 606 06B</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="133"/>
+      <location filename="../../../SprocketFeature.ui" line="151"/>
       <source>ISO 606 08B</source>
-      <translation type="unfinished">ISO 606 08B</translation>
+      <translation>ISO 606 08B</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="138"/>
+      <location filename="../../../SprocketFeature.ui" line="156"/>
       <source>ISO 606 10B</source>
-      <translation type="unfinished">ISO 606 10B</translation>
+      <translation>ISO 606 10B</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="143"/>
+      <location filename="../../../SprocketFeature.ui" line="161"/>
       <source>ISO 606 12B</source>
-      <translation type="unfinished">ISO 606 12B</translation>
+      <translation>ISO 606 12B</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="148"/>
+      <location filename="../../../SprocketFeature.ui" line="166"/>
       <source>ISO 606 16B</source>
-      <translation type="unfinished">ISO 606 16B</translation>
+      <translation>ISO 606 16B</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="153"/>
+      <location filename="../../../SprocketFeature.ui" line="171"/>
       <source>ISO 606 20B</source>
-      <translation type="unfinished">ISO 606 20B</translation>
+      <translation>ISO 606 20B</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="158"/>
+      <location filename="../../../SprocketFeature.ui" line="176"/>
       <source>ISO 606 24B</source>
-      <translation type="unfinished">ISO 606 24B</translation>
+      <translation>ISO 606 24B</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="163"/>
+      <location filename="../../../SprocketFeature.ui" line="181"/>
       <source>Motorcycle 420</source>
-      <translation type="unfinished">Motorcycle 420</translation>
+      <translation>Motorcycle 420</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="168"/>
+      <location filename="../../../SprocketFeature.ui" line="186"/>
       <source>Motorcycle 425</source>
-      <translation type="unfinished">Motorcycle 425</translation>
+      <translation>Motorcycle 425</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="173"/>
+      <location filename="../../../SprocketFeature.ui" line="191"/>
       <source>Motorcycle 428</source>
-      <translation type="unfinished">Motorcycle 428</translation>
+      <translation>Motorcycle 428</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="178"/>
+      <location filename="../../../SprocketFeature.ui" line="196"/>
       <source>Motorcycle 520</source>
-      <translation type="unfinished">Motorcycle 520</translation>
-    </message>
-    <message>
-      <location filename="../../../SprocketFeature.ui" line="183"/>
-      <source>Motorcycle 525</source>
-      <translation type="unfinished">Motorcycle 525</translation>
-    </message>
-    <message>
-      <location filename="../../../SprocketFeature.ui" line="188"/>
-      <source>Motorcycle 530</source>
-      <translation type="unfinished">Motorcycle 530</translation>
-    </message>
-    <message>
-      <location filename="../../../SprocketFeature.ui" line="193"/>
-      <source>Motorcycle 630</source>
-      <translation type="unfinished">Motorcycle 630</translation>
+      <translation>Motorcycle 520</translation>
     </message>
     <message>
       <location filename="../../../SprocketFeature.ui" line="201"/>
-      <source>Chain Pitch:</source>
-      <translation type="unfinished">Chain Pitch:</translation>
+      <source>Motorcycle 525</source>
+      <translation>Motorcycle 525</translation>
     </message>
     <message>
-      <location filename="../../../SprocketFeature.ui" line="220"/>
+      <location filename="../../../SprocketFeature.ui" line="206"/>
+      <source>Motorcycle 530</source>
+      <translation>Motorcycle 530</translation>
+    </message>
+    <message>
+      <location filename="../../../SprocketFeature.ui" line="211"/>
+      <source>Motorcycle 630</source>
+      <translation>Motorcycle 630</translation>
+    </message>
+    <message>
+      <location filename="../../../SprocketFeature.ui" line="238"/>
       <source>0 in</source>
       <translation type="unfinished">0 in</translation>
-    </message>
-    <message>
-      <location filename="../../../SprocketFeature.ui" line="248"/>
-      <source>Roller Diameter:</source>
-      <translation type="unfinished">Roller Diameter:</translation>
-    </message>
-    <message>
-      <location filename="../../../SprocketFeature.ui" line="292"/>
-      <source>Thickness:</source>
-      <translation>Дебелина:</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskHole</name>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="24"/>
-      <source>Position</source>
-      <translation type="unfinished">Position</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="35"/>
-      <source>Face</source>
-      <translation>Лице</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="49"/>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="87"/>
-      <source>Edge</source>
-      <translation>Ръб</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="63"/>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="101"/>
-      <source>Distance</source>
-      <translation type="unfinished">Distance</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="137"/>
-      <source>Type</source>
-      <translation>Тип</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="145"/>
-      <source>Through</source>
-      <translation type="unfinished">Through</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="152"/>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="492"/>
-      <source>Depth</source>
-      <translation type="unfinished">Depth</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="161"/>
-      <source>Threaded</source>
-      <translation type="unfinished">Threaded</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="168"/>
-      <source>Countersink</source>
-      <translation type="unfinished">Countersink</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="175"/>
-      <source>Counterbore</source>
-      <translation type="unfinished">Counterbore</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="196"/>
-      <source>Hole norm</source>
-      <translation type="unfinished">Hole norm</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="202"/>
-      <source>Custom dimensions</source>
-      <translation type="unfinished">Custom dimensions</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="218"/>
-      <source>Tolerance</source>
-      <translation>Допуск</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="249"/>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="368"/>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="474"/>
-      <source>Diameter</source>
-      <translation>Диаметър</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="280"/>
-      <source>Bolt/Washer</source>
-      <translation type="unfinished">Bolt/Washer</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="329"/>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="337"/>
-      <source>Thread norm</source>
-      <translation type="unfinished">Thread norm</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="399"/>
-      <source> Custom thread length</source>
-      <translation type="unfinished"> Custom thread length</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="423"/>
-      <source>Finish depth</source>
-      <translation type="unfinished">Finish depth</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="466"/>
-      <source>Data</source>
-      <translation>Данни</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="510"/>
-      <source>Counterbore/sink dia</source>
-      <translation type="unfinished">Counterbore/sink dia</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="528"/>
-      <source>Counterbore depth</source>
-      <translation type="unfinished">Counterbore depth</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="546"/>
-      <source>Countersink angle</source>
-      <translation type="unfinished">Countersink angle</translation>
-    </message>
-    <message>
-      <location filename="../../../FeatureHole/TaskHole.ui" line="564"/>
-      <source>Thread length</source>
-      <translation type="unfinished">Thread length</translation>
     </message>
   </context>
   <context>
     <name>TaskHoleParameters</name>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="20"/>
-      <source>Task Hole Parameters</source>
-      <translation type="unfinished">Task Hole Parameters</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="26"/>
-      <source>&lt;b&gt;Threading and size&lt;/b&gt;</source>
-      <translation type="unfinished">&lt;b&gt;Threading and size&lt;/b&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="39"/>
-      <source>Profile</source>
-      <translation>Профил</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="68"/>
-      <source>Whether the hole gets a thread</source>
-      <translation type="unfinished">Whether the hole gets a thread</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="71"/>
-      <source>Threaded</source>
-      <translation type="unfinished">Threaded</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="84"/>
-      <source>Whether the hole gets a modelled thread</source>
-      <translation type="unfinished">Whether the hole gets a modelled thread</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="87"/>
-      <source>Model Thread</source>
-      <translation type="unfinished">Model Thread</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="97"/>
+      <location filename="../../TaskHoleParameters.ui" line="919"/>
       <source>Live update of changes to the thread
 Note that the calculation can take some time</source>
       <translation type="unfinished">Live update of changes to the thread
 Note that the calculation can take some time</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="101"/>
-      <source>Update view</source>
-      <translation>Актуализиране на изгледа</translation>
+      <location filename="../../TaskHoleParameters.ui" line="1114"/>
+      <source>Thread Depth</source>
+      <translation type="unfinished">Thread Depth</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="114"/>
+      <location filename="../../TaskHoleParameters.ui" line="1167"/>
       <source>Customize thread clearance</source>
       <translation type="unfinished">Customize thread clearance</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="117"/>
-      <source>Custom Thread Clearance</source>
-      <translation type="unfinished">Custom Thread Clearance</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="130"/>
-      <location filename="../../TaskHoleParameters.ui" line="251"/>
+      <location filename="../../TaskHoleParameters.ui" line="794"/>
       <source>Clearance</source>
       <translation type="unfinished">Clearance</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="149"/>
+      <location filename="../../TaskHoleParameters.ui" line="219"/>
+      <source>Head type</source>
+      <translation>Тип глава</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="248"/>
+      <source>Depth type</source>
+      <translation>Тип дълбочина</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="340"/>
+      <source>Head diameter</source>
+      <translation>Диаметър на уширението</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="388"/>
+      <source>Head depth</source>
+      <translation>Дълбочина на уширението</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="763"/>
+      <source>Clearance / Passthrough</source>
+      <translation type="unfinished">Clearance / Passthrough</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="781"/>
+      <source>Hole type</source>
+      <translation type="unfinished">Hole type</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="923"/>
+      <source>Update thread view</source>
+      <translation type="unfinished">Update thread view</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1173"/>
+      <source>Custom Clearance</source>
+      <translation type="unfinished">Custom Clearance</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1186"/>
       <source>Custom Thread clearance value</source>
       <translation type="unfinished">Custom Thread clearance value</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="171"/>
+      <location filename="../../TaskHoleParameters.ui" line="976"/>
       <source>Direction</source>
       <translation>Посока</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="190"/>
-      <source>Right hand</source>
-      <translation type="unfinished">Right hand</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="206"/>
-      <source>Left hand</source>
-      <translation type="unfinished">Left hand</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="222"/>
+      <location filename="../../TaskHoleParameters.ui" line="193"/>
       <source>Size</source>
       <translation>Големина</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="270"/>
+      <location filename="../../TaskHoleParameters.ui" line="807"/>
       <source>Hole clearance
 Only available for holes without thread</source>
       <translation type="unfinished">Hole clearance
 Only available for holes without thread</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="275"/>
-      <location filename="../../TaskHoleParameters.cpp" line="580"/>
+      <location filename="../../TaskHoleParameters.ui" line="170"/>
+      <location filename="../../TaskHoleParameters.ui" line="812"/>
       <source>Standard</source>
-      <translation>Стандартен</translation>
+      <translation>Стандарт</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="280"/>
-      <location filename="../../TaskHoleParameters.cpp" line="581"/>
-      <location filename="../../TaskHoleParameters.cpp" line="592"/>
+      <location filename="../../TaskHoleParameters.ui" line="768"/>
+      <source>Tap drill</source>
+      <translation type="unfinished">Tap drill</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="773"/>
+      <source>Threaded</source>
+      <translation type="unfinished">Threaded</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="817"/>
       <source>Close</source>
       <translation>Затваряне</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="285"/>
-      <location filename="../../TaskHoleParameters.cpp" line="582"/>
+      <location filename="../../TaskHoleParameters.ui" line="822"/>
       <source>Wide</source>
-      <translation type="unfinished">Wide</translation>
+      <translation>Широк</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="299"/>
+      <location filename="../../TaskHoleParameters.ui" line="900"/>
+      <source>Whether the hole gets a modelled thread</source>
+      <translation type="unfinished">Whether the hole gets a modelled thread</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="903"/>
+      <source>Model Thread</source>
+      <translation type="unfinished">Model Thread</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="956"/>
       <source>Class</source>
       <translation type="unfinished">Class</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="318"/>
+      <location filename="../../TaskHoleParameters.ui" line="943"/>
       <source>Tolerance class for threaded holes according to hole profile</source>
       <translation type="unfinished">Tolerance class for threaded holes according to hole profile</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="331"/>
-      <location filename="../../TaskHoleParameters.ui" line="536"/>
+      <location filename="../../TaskHoleParameters.ui" line="647"/>
       <source>Diameter</source>
       <translation>Диаметър</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="350"/>
+      <location filename="../../TaskHoleParameters.ui" line="669"/>
       <source>Hole diameter</source>
-      <translation type="unfinished">Hole diameter</translation>
+      <translation>Диаметър на отвора</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="369"/>
-      <location filename="../../TaskHoleParameters.ui" line="577"/>
+      <location filename="../../TaskHoleParameters.ui" line="602"/>
       <source>Depth</source>
-      <translation type="unfinished">Depth</translation>
+      <translation>Дълбочина</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="389"/>
-      <location filename="../../TaskHoleParameters.ui" line="446"/>
+      <location filename="../../TaskHoleParameters.ui" line="20"/>
+      <source>Hole Parameters</source>
+      <translation>Параметри на отвор</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="38"/>
+      <source>Profile and Placement</source>
+      <translation>Профил и разположение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="52"/>
+      <source>Base profile types</source>
+      <translation>Типове базови профили</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="60"/>
+      <source>Circles and arcs</source>
+      <translation>Кръгове и дъги</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="65"/>
+      <source>Points, circles and arcs</source>
+      <translation>Точки, кръгове и дъги</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="70"/>
+      <source>Points</source>
+      <translation>Точки</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="78"/>
+      <source>Start</source>
+      <translation>Начало</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="86"/>
+      <source>Profile plane</source>
+      <translation>Равнина на профила</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="91"/>
+      <location filename="../../TaskHoleParameters.ui" line="131"/>
+      <source>Offset</source>
+      <translation>Отместване</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="96"/>
+      <location filename="../../TaskHoleParameters.ui" line="104"/>
+      <source>Reference</source>
+      <translation>Препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="121"/>
+      <source>Pick Reference</source>
+      <translation>Избиране на препратка</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="153"/>
+      <source>Hole</source>
+      <translation>Отвор</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="265"/>
+      <location filename="../../TaskHoleParameters.ui" line="1084"/>
       <source>Dimension</source>
-      <translation>Размерност</translation>
+      <translation>До дълбочина</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="394"/>
+      <location filename="../../TaskHoleParameters.ui" line="270"/>
       <source>Through all</source>
       <translation>През цяло</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="421"/>
-      <source>Thread Depth</source>
-      <translation type="unfinished">Thread Depth</translation>
+      <location filename="../../TaskHoleParameters.ui" line="292"/>
+      <source>Custom head values</source>
+      <translation type="unfinished">Custom head values</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="441"/>
+      <location filename="../../TaskHoleParameters.ui" line="462"/>
+      <source>Drill angle</source>
+      <extracomment>Translate it as short as possible</extracomment>
+      <translation>Ъгъл на свредлото</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="498"/>
+      <source>Include in depth</source>
+      <extracomment>Translate it as short as possible</extracomment>
+      <translation>Включване в дълбочината</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="705"/>
+      <source>Switch direction</source>
+      <translation>Обратна посока</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1210"/>
+      <source>Operation</source>
+      <translation>Операция</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1221"/>
+      <source>Subtraction</source>
+      <translation>Изваждане</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1226"/>
+      <source>Common</source>
+      <translation>Сечение</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="868"/>
+      <source>Thread</source>
+      <translation type="unfinished">Thread</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1000"/>
+      <source>&amp;Right hand</source>
+      <translation type="unfinished">&amp;Right hand</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1016"/>
+      <source>&amp;Left hand</source>
+      <translation type="unfinished">&amp;Left hand</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1065"/>
+      <source>Thread Depth Type</source>
+      <translation type="unfinished">Thread Depth Type</translation>
+    </message>
+    <message>
+      <location filename="../../TaskHoleParameters.ui" line="1079"/>
       <source>Hole depth</source>
-      <translation type="unfinished">Hole depth</translation>
+      <translation>Дълбочина на отвора</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="451"/>
+      <location filename="../../TaskHoleParameters.ui" line="1089"/>
       <source>Tapped (DIN76)</source>
       <translation type="unfinished">Tapped (DIN76)</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="475"/>
-      <source>&lt;b&gt;Hole cut&lt;/b&gt;</source>
-      <translation type="unfinished">&lt;b&gt;Hole cut&lt;/b&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="488"/>
-      <location filename="../../TaskHoleParameters.ui" line="666"/>
-      <source>Type</source>
-      <translation>Тип</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="507"/>
+      <location filename="../../TaskHoleParameters.ui" line="232"/>
       <source>Cut type for screw heads</source>
-      <translation type="unfinished">Cut type for screw heads</translation>
+      <translation>Тип изрязване за винтова глава</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="520"/>
+      <location filename="../../TaskHoleParameters.ui" line="286"/>
       <source>Check to override the values predefined by the 'Type'</source>
       <translation type="unfinished">Check to override the values predefined by the 'Type'</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="523"/>
-      <source>Custom values</source>
-      <translation type="unfinished">Custom values</translation>
+      <location filename="../../TaskHoleParameters.ui" line="401"/>
+      <source>For countersinks this is the depth of
+the screw's top below the surface</source>
+      <translation>За отвор с фаска това е дълбочината на
+главата на винта под повърхността</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="615"/>
+      <location filename="../../TaskHoleParameters.ui" line="557"/>
       <source>Countersink angle</source>
-      <translation type="unfinished">Countersink angle</translation>
+      <translation>Ъгъл на фаската</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="650"/>
-      <source>&lt;b&gt;Drill point&lt;/b&gt;</source>
-      <translation type="unfinished">&lt;b&gt;Drill point&lt;/b&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="682"/>
-      <source>Flat</source>
-      <translation type="unfinished">Flat</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="698"/>
-      <source>Angled</source>
-      <translation type="unfinished">Angled</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="730"/>
+      <location filename="../../TaskHoleParameters.ui" line="494"/>
       <source>The size of the drill point will be taken into
 account for the depth of blind holes</source>
       <translation type="unfinished">The size of the drill point will be taken into
 account for the depth of blind holes</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="734"/>
-      <source>Take into account for depth</source>
-      <translation type="unfinished">Take into account for depth</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="741"/>
-      <source>&lt;b&gt;Misc&lt;/b&gt;</source>
-      <translation type="unfinished">&lt;b&gt;Misc&lt;/b&gt;</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="754"/>
+      <location filename="../../TaskHoleParameters.ui" line="721"/>
       <source>Tapered</source>
-      <translation type="unfinished">Tapered</translation>
+      <translation>Стесняване</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="767"/>
+      <location filename="../../TaskHoleParameters.ui" line="734"/>
       <source>Taper angle for the hole
 90 degree: straight hole
 under 90: smaller hole radius at the bottom
 over 90: larger hole radius at the bottom</source>
-      <translation type="unfinished">Taper angle for the hole
-90 degree: straight hole
-under 90: smaller hole radius at the bottom
-over 90: larger hole radius at the bottom</translation>
+      <translation>Ъгъл на конуса за отвора
+90 градуса: цилиндричен отвор
+под 90: по-малък радиус на отвора в долната част
+над 90: по-голям радиус на отвора в долната част</translation>
     </message>
     <message>
-      <location filename="../../TaskHoleParameters.ui" line="789"/>
+      <location filename="../../TaskHoleParameters.ui" line="702"/>
       <source>Reverses the hole direction</source>
-      <translation type="unfinished">Reverses the hole direction</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.ui" line="792"/>
-      <source>Reversed</source>
-      <translation>Обратно</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.cpp" line="591"/>
-      <source>Normal</source>
-      <translation type="unfinished">Normal</translation>
-    </message>
-    <message>
-      <location filename="../../TaskHoleParameters.cpp" line="593"/>
-      <source>Loose</source>
-      <translation type="unfinished">Loose</translation>
+      <translation>Обръща посоката на отвора</translation>
     </message>
   </context>
   <context>
     <name>TaskTransformedMessages</name>
-    <message>
-      <location filename="../../TaskTransformedMessages.ui" line="14"/>
-      <source>Form</source>
-      <translation type="unfinished">Form</translation>
-    </message>
     <message>
       <location filename="../../TaskTransformedMessages.ui" line="25"/>
       <source>No message</source>
@@ -4469,69 +4705,1420 @@ over 90: larger hole radius at the bottom</translation>
   <context>
     <name>Workbench</name>
     <message>
-      <location filename="../../Workbench.cpp" line="52"/>
+      <location filename="../../Workbench.cpp" line="43"/>
       <source>&amp;Sketch</source>
       <translation type="unfinished">&amp;Sketch</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="54"/>
+      <location filename="../../Workbench.cpp" line="45"/>
       <source>&amp;Part Design</source>
       <translation type="unfinished">&amp;Part Design</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="55"/>
-      <source>Create a datum</source>
-      <translation type="unfinished">Create a datum</translation>
+      <location filename="../../Workbench.cpp" line="46"/>
+      <source>Datums</source>
+      <translation type="unfinished">Datums</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="56"/>
-      <source>Create an additive feature</source>
-      <translation type="unfinished">Create an additive feature</translation>
+      <location filename="../../Workbench.cpp" line="47"/>
+      <source>Additive Features</source>
+      <translation>Добавящи функции</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="57"/>
-      <source>Create a subtractive feature</source>
-      <translation type="unfinished">Create a subtractive feature</translation>
+      <location filename="../../Workbench.cpp" line="48"/>
+      <source>Subtractive Features</source>
+      <translation>Отнемащи функции</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="58"/>
-      <source>Apply a pattern</source>
-      <translation type="unfinished">Apply a pattern</translation>
+      <location filename="../../Workbench.cpp" line="49"/>
+      <source>Dress-Up Features</source>
+      <translation type="unfinished">Dress-Up Features</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="59"/>
-      <source>Apply a dress-up feature</source>
-      <translation type="unfinished">Apply a dress-up feature</translation>
+      <location filename="../../Workbench.cpp" line="50"/>
+      <source>Transformation Features</source>
+      <translation type="unfinished">Transformation Features</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="60"/>
-      <source>Sprocket...</source>
-      <translation type="unfinished">Sprocket...</translation>
+      <location filename="../../Workbench.cpp" line="51"/>
+      <source>Sprocket…</source>
+      <translation type="unfinished">Sprocket…</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="61"/>
-      <source>Involute gear...</source>
-      <translation type="unfinished">Involute gear...</translation>
+      <location filename="../../Workbench.cpp" line="52"/>
+      <source>Involute Gear</source>
+      <translation type="unfinished">Involute Gear</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="62"/>
-      <source>Shaft design wizard</source>
-      <translation>Помощник за проектиране на валове</translation>
+      <location filename="../../Workbench.cpp" line="54"/>
+      <source>Shaft Design Wizard</source>
+      <translation type="unfinished">Shaft Design Wizard</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="67"/>
+      <location filename="../../Workbench.cpp" line="63"/>
       <source>Measure</source>
       <translation>Измерване</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="68"/>
-      <source>Part Design Helper</source>
-      <translation type="unfinished">Part Design Helper</translation>
+      <location filename="../../Workbench.cpp" line="64"/>
+      <source>Refresh</source>
+      <translation>Опресняване</translation>
     </message>
     <message>
-      <location filename="../../Workbench.cpp" line="69"/>
+      <location filename="../../Workbench.cpp" line="65"/>
+      <source>Toggle 3D</source>
+      <translation type="unfinished">Toggle 3D</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="66"/>
+      <source>Part Design Helper</source>
+      <translation>Помощник за дизайн на части</translation>
+    </message>
+    <message>
+      <location filename="../../Workbench.cpp" line="67"/>
       <source>Part Design Modeling</source>
-      <translation type="unfinished">Part Design Modeling</translation>
+      <translation>Моделиране за дизайн за части</translation>
+    </message>
+  </context>
+  <context>
+    <name>WizardShaftTable</name>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="48"/>
+      <source>Length [mm]</source>
+      <translation type="unfinished">Length [mm]</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="49"/>
+      <source>Diameter [mm]</source>
+      <translation type="unfinished">Diameter [mm]</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="50"/>
+      <source>Inner diameter [mm]</source>
+      <translation type="unfinished">Inner diameter [mm]</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="51"/>
+      <source>Constraint type</source>
+      <translation type="unfinished">Constraint type</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="52"/>
+      <source>Start edge type</source>
+      <translation type="unfinished">Start edge type</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="53"/>
+      <source>Start edge size</source>
+      <translation type="unfinished">Start edge size</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="54"/>
+      <source>End edge type</source>
+      <translation type="unfinished">End edge type</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="55"/>
+      <source>End edge size</source>
+      <translation type="unfinished">End edge size</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="69"/>
+      <source>Shaft Wizard</source>
+      <translation type="unfinished">Shaft Wizard</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="77"/>
+      <source>Section 1</source>
+      <translation type="unfinished">Section 1</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="78"/>
+      <source>Section 2</source>
+      <translation type="unfinished">Section 2</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="82"/>
+      <source>Add column</source>
+      <translation type="unfinished">Add column</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="130"/>
+      <source>Section %s</source>
+      <translation type="unfinished">Section %s</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="159"/>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="178"/>
+      <source>None</source>
+      <translation>Няма</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="160"/>
+      <source>Fixed</source>
+      <translation>Фиксирано</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="161"/>
+      <source>Force</source>
+      <translation>Сила</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="162"/>
+      <source>Bearing</source>
+      <translation>Лагер</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="163"/>
+      <source>Gear</source>
+      <translation>Зъбно колело</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="164"/>
+      <source>Pulley</source>
+      <translation>Макара</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="181"/>
+      <source>Chamfer</source>
+      <translation>Скосяване</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaftTable.py" line="182"/>
+      <source>Fillet</source>
+      <translation>Закрьгляване</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskWizardShaft</name>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaft.py" line="60"/>
+      <source>All</source>
+      <translation>Всички</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaft.py" line="120"/>
+      <source>Missing Module</source>
+      <translation type="unfinished">Missing Module</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaft.py" line="126"/>
+      <source>The Plot add-on is not installed. Install it to enable this feature.</source>
+      <translation type="unfinished">The Plot add-on is not installed. Install it to enable this feature.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesign_WizardShaftCallBack</name>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaft.py" line="253"/>
+      <source>Shaft design wizard...</source>
+      <translation type="unfinished">Shaft design wizard...</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaft.py" line="256"/>
+      <source>Start the shaft design wizard</source>
+      <translation type="unfinished">Start the shaft design wizard</translation>
+    </message>
+  </context>
+  <context>
+    <name>Exception</name>
+    <message>
+      <location filename="../../../App/Body.cpp" line="426"/>
+      <source>Linked object is not a PartDesign feature</source>
+      <translation type="unfinished">Linked object is not a PartDesign feature</translation>
+    </message>
+    <message>
+      <location filename="../../../App/Body.cpp" line="435"/>
+      <source>Tip shape is empty</source>
+      <translation type="unfinished">Tip shape is empty</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBase.cpp" line="80"/>
+      <source>BaseFeature link is not set</source>
+      <translation type="unfinished">BaseFeature link is not set</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBase.cpp" line="100"/>
+      <location filename="../../../App/FeatureBase.cpp" line="125"/>
+      <source>BaseFeature has an empty shape</source>
+      <translation type="unfinished">BaseFeature has an empty shape</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBoolean.cpp" line="220"/>
+      <source>Cannot do boolean cut without BaseFeature</source>
+      <translation type="unfinished">Cannot do boolean cut without BaseFeature</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBoolean.cpp" line="242"/>
+      <source>Cannot do boolean with anything but Part::Feature and its derivatives</source>
+      <translation type="unfinished">Cannot do boolean with anything but Part::Feature and its derivatives</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBoolean.cpp" line="259"/>
+      <source>Cannot do boolean operation with invalid base shape</source>
+      <translation type="unfinished">Cannot do boolean operation with invalid base shape</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
+      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="529"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="554"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="572"/>
+      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="419"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="435"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="453"/>
+      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
+      <source>Result has multiple solids: enable 'Allow Compound' in the active body.</source>
+      <translation>Резултатът има няколко твърди тела: активирайте свойство "Allow Vompound" в активното тяло.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBoolean.cpp" line="269"/>
+      <source>Tool shape is null</source>
+      <translation type="unfinished">Tool shape is null</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBoolean.cpp" line="296"/>
+      <source>Unsupported boolean operation</source>
+      <translation type="unfinished">Unsupported boolean operation</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="402"/>
+      <source>Cannot create a pad with a total length of zero.</source>
+      <translation type="unfinished">Cannot create a pad with a total length of zero.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="407"/>
+      <source>Cannot create a pocket with a total length of zero.</source>
+      <translation type="unfinished">Cannot create a pocket with a total length of zero.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="770"/>
+      <source>No extrusion geometry was generated.</source>
+      <translation type="unfinished">No extrusion geometry was generated.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="794"/>
+      <source>Resulting fused extrusion is null.</source>
+      <translation type="unfinished">Resulting fused extrusion is null.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="564"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="445"/>
+      <source>Resulting shape is not a solid</source>
+      <translation type="unfinished">Resulting shape is not a solid</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="176"/>
+      <source>Failed to create chamfer</source>
+      <translation type="unfinished">Failed to create chamfer</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureFillet.cpp" line="122"/>
+      <location filename="../../../App/FeatureDraft.cpp" line="330"/>
+      <source>Resulting shape is null</source>
+      <translation type="unfinished">Resulting shape is null</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="144"/>
+      <source>No edges specified</source>
+      <translation type="unfinished">No edges specified</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="211"/>
+      <source>Chamfer failed: OCC kernel error in chamfer computation</source>
+      <translation type="unfinished">Chamfer failed: OCC kernel error in chamfer computation</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="302"/>
+      <source>Size must be greater than zero</source>
+      <translation type="unfinished">Size must be greater than zero</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="313"/>
+      <source>Size2 must be greater than zero</source>
+      <translation type="unfinished">Size2 must be greater than zero</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="320"/>
+      <source>Angle must be greater than 0 and less than 180</source>
+      <translation type="unfinished">Angle must be greater than 0 and less than 180</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureFillet.cpp" line="97"/>
+      <source>Fillet not possible on selected shapes</source>
+      <translation type="unfinished">Fillet not possible on selected shapes</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureFillet.cpp" line="105"/>
+      <source>Fillet radius must be greater than zero</source>
+      <translation type="unfinished">Fillet radius must be greater than zero</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureFillet.cpp" line="159"/>
+      <source>Fillet operation failed. The selected edges may contain geometry that cannot be filleted together. Try filleting edges individually or with a smaller radius.</source>
+      <translation type="unfinished">Fillet operation failed. The selected edges may contain geometry that cannot be filleted together. Try filleting edges individually or with a smaller radius.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1785"/>
+      <source>The requested feature cannot be created. The reason may be that:
+  - the active Body does not contain a base shape, so there is no
+  material to be removed;
+  - the selected sketch does not belong to the active Body.</source>
+      <translation type="unfinished">The requested feature cannot be created. The reason may be that:
+  - the active Body does not contain a base shape, so there is no
+  material to be removed;
+  - the selected sketch does not belong to the active Body.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="451"/>
+      <source>Failed to obtain profile shape</source>
+      <translation type="unfinished">Failed to obtain profile shape</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="505"/>
+      <source>Creation failed because direction is orthogonal to sketch's normal vector</source>
+      <translation type="unfinished">Creation failed because direction is orthogonal to sketch's normal vector</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="528"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="298"/>
+      <source>Creating a face from sketch failed</source>
+      <translation type="unfinished">Creating a face from sketch failed</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="333"/>
+      <source>Revolve axis intersects the sketch</source>
+      <translation type="unfinished">Revolve axis intersects the sketch</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="494"/>
+      <source>No revolution geometry was generated</source>
+      <translation type="unfinished">No revolution geometry was generated</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="520"/>
+      <source>Could not revolve the sketch!</source>
+      <translation type="unfinished">Could not revolve the sketch!</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="849"/>
+      <source>Cannot project the axis because the profile is not planar</source>
+      <translation type="unfinished">Cannot project the axis because the profile is not planar</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="860"/>
+      <source>Cannot project an axis perpendicular to the profile plane</source>
+      <translation type="unfinished">Cannot project an axis perpendicular to the profile plane</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="208"/>
+      <source>Could not create face from sketch.
+Intersecting sketch entities in a sketch are not allowed.</source>
+      <translation type="unfinished">Could not create face from sketch.
+Intersecting sketch entities in a sketch are not allowed.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="236"/>
+      <source>Error: Pitch too small!</source>
+      <translation type="unfinished">Error: Pitch too small!</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="241"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="264"/>
+      <source>Error: height too small!</source>
+      <translation type="unfinished">Error: height too small!</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="250"/>
+      <source>Error: pitch too small!</source>
+      <translation type="unfinished">Error: pitch too small!</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="255"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="269"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="278"/>
+      <source>Error: turns too small!</source>
+      <translation type="unfinished">Error: turns too small!</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="284"/>
+      <source>Error: either height or growth must not be zero!</source>
+      <translation type="unfinished">Error: either height or growth must not be zero!</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="302"/>
+      <source>Error: unsupported mode</source>
+      <translation type="unfinished">Error: unsupported mode</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="316"/>
+      <source>Error: No valid sketch or face</source>
+      <translation type="unfinished">Error: No valid sketch or face</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="329"/>
+      <source>Error: Face must be planar</source>
+      <translation type="unfinished">Error: Face must be planar</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2505"/>
+      <source>Error: Result is not a solid</source>
+      <translation type="unfinished">Error: Result is not a solid</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="414"/>
+      <source>Error: There is nothing to subtract</source>
+      <translation type="unfinished">Error: There is nothing to subtract</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHelix.cpp" line="466"/>
+      <source>Error: Could not create face from sketch</source>
+      <translation type="unfinished">Error: Could not create face from sketch</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1270"/>
+      <source>Thread type is invalid</source>
+      <translation type="unfinished">Thread type is invalid</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1798"/>
+      <source>Hole error: Diameter too small</source>
+      <translation type="unfinished">Hole error: Diameter too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1849"/>
+      <source>Hole error: Unsupported length specification</source>
+      <translation type="unfinished">Hole error: Unsupported length specification</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1855"/>
+      <source>Hole error: Invalid hole depth</source>
+      <translation type="unfinished">Hole error: Invalid hole depth</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1881"/>
+      <source>Hole error: Invalid taper angle</source>
+      <translation type="unfinished">Hole error: Invalid taper angle</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1905"/>
+      <source>Hole error: Hole cut diameter too small</source>
+      <translation type="unfinished">Hole error: Hole cut diameter too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1910"/>
+      <source>Hole error: Hole cut depth must be less than hole depth</source>
+      <translation type="unfinished">Hole error: Hole cut depth must be less than hole depth</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1917"/>
+      <source>Hole error: Hole cut depth must be greater or equal to zero</source>
+      <translation type="unfinished">Hole error: Hole cut depth must be greater or equal to zero</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1947"/>
+      <source>Hole error: Invalid countersink</source>
+      <translation>Грешка в отвора: Невалидна фаска</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="1983"/>
+      <source>Hole error: Invalid drill point angle</source>
+      <translation type="unfinished">Hole error: Invalid drill point angle</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2000"/>
+      <source>Hole error: Invalid drill point</source>
+      <translation type="unfinished">Hole error: Invalid drill point</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2037"/>
+      <source>Hole error: Could not revolve sketch</source>
+      <translation type="unfinished">Hole error: Could not revolve sketch</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2044"/>
+      <source>Hole error: Resulting shape is empty</source>
+      <translation type="unfinished">Hole error: Resulting shape is empty</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2065"/>
+      <source>Hole error: Finding axis failed</source>
+      <translation type="unfinished">Hole error: Finding axis failed</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2114"/>
+      <location filename="../../../App/FeatureHole.cpp" line="2122"/>
+      <source>Boolean operation failed on profile Edge</source>
+      <translation type="unfinished">Boolean operation failed on profile Edge</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2129"/>
+      <source>Boolean operation produced non-solid on profile Edge</source>
+      <translation type="unfinished">Boolean operation produced non-solid on profile Edge</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureBoolean.cpp" line="306"/>
+      <source>Boolean operation failed</source>
+      <translation type="unfinished">Boolean operation failed</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2155"/>
+      <source>Could not create face from sketch.
+Intersecting sketch entities or multiple faces in a sketch are not allowed for making a pocket up to a face.</source>
+      <translation type="unfinished">Could not create face from sketch.
+Intersecting sketch entities or multiple faces in a sketch are not allowed for making a pocket up to a face.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2328"/>
+      <source>Thread type out of range</source>
+      <translation type="unfinished">Thread type out of range</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2331"/>
+      <source>Thread size out of range</source>
+      <translation type="unfinished">Thread size out of range</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureHole.cpp" line="2479"/>
+      <source>Error: Thread could not be built</source>
+      <translation type="unfinished">Error: Thread could not be built</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="246"/>
+      <source>Loft: At least one section is needed</source>
+      <translation type="unfinished">Loft: At least one section is needed</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="439"/>
+      <source>Loft: A fatal error occurred when making the loft</source>
+      <translation type="unfinished">Loft: A fatal error occurred when making the loft</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="293"/>
+      <source>Loft: Creating a face from sketch failed</source>
+      <translation type="unfinished">Loft: Creating a face from sketch failed</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="357"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="492"/>
+      <source>Loft: Failed to create shell</source>
+      <translation type="unfinished">Loft: Failed to create shell</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="880"/>
+      <source>Could not create face from sketch.
+Intersecting sketch entities or multiple faces in a sketch are not allowed.</source>
+      <translation type="unfinished">Could not create face from sketch.
+Intersecting sketch entities or multiple faces in a sketch are not allowed.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="203"/>
+      <source>Pipe: Could not obtain profile shape</source>
+      <translation type="unfinished">Pipe: Could not obtain profile shape</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="210"/>
+      <source>No spine linked</source>
+      <translation type="unfinished">No spine linked</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="225"/>
+      <source>No auxiliary spine linked.</source>
+      <translation type="unfinished">No auxiliary spine linked.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="247"/>
+      <source>Pipe: Only one isolated point is needed if using a sketch with isolated points for section</source>
+      <translation type="unfinished">Pipe: Only one isolated point is needed if using a sketch with isolated points for section</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="256"/>
+      <source>Pipe: At least one section is needed when using a single point for profile</source>
+      <translation type="unfinished">Pipe: At least one section is needed when using a single point for profile</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="274"/>
+      <source>Pipe: All sections need to be Part features</source>
+      <translation type="unfinished">Pipe: All sections need to be Part features</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="282"/>
+      <source>Pipe: Could not obtain section shape</source>
+      <translation type="unfinished">Pipe: Could not obtain section shape</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="290"/>
+      <source>Pipe: Only the profile and last section can be vertices</source>
+      <translation type="unfinished">Pipe: Only the profile and last section can be vertices</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="303"/>
+      <source>Multisections need to have the same amount of inner wires as the base section</source>
+      <translation type="unfinished">Multisections need to have the same amount of inner wires as the base section</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="336"/>
+      <source>Path must not be a null shape</source>
+      <translation type="unfinished">Path must not be a null shape</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="376"/>
+      <source>Pipe could not be built</source>
+      <translation type="unfinished">Pipe could not be built</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="524"/>
+      <source>Pipe: There is nothing to subtract from</source>
+      <translation type="unfinished">Pipe: There is nothing to subtract from</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="586"/>
+      <source>A fatal error occurred when making the pipe</source>
+      <translation type="unfinished">A fatal error occurred when making the pipe</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="713"/>
+      <source>Invalid element in spine.</source>
+      <translation type="unfinished">Invalid element in spine.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="718"/>
+      <source>Element in spine is neither an edge nor a wire.</source>
+      <translation type="unfinished">Element in spine is neither an edge nor a wire.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="731"/>
+      <source>Spine is neither an edge nor a wire.</source>
+      <translation type="unfinished">Spine is neither an edge nor a wire.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePipe.cpp" line="736"/>
+      <source>Invalid spine.</source>
+      <translation type="unfinished">Invalid spine.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="103"/>
+      <source>Cannot subtract primitive feature without base feature</source>
+      <translation type="unfinished">Cannot subtract primitive feature without base feature</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="408"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
+      <source>Failed to perform boolean operation</source>
+      <translation type="unfinished">Failed to perform boolean operation</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="208"/>
+      <source>Length of box too small</source>
+      <translation type="unfinished">Length of box too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="213"/>
+      <source>Width of box too small</source>
+      <translation type="unfinished">Width of box too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="218"/>
+      <source>Height of box too small</source>
+      <translation type="unfinished">Height of box too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="266"/>
+      <source>Radius of cylinder too small</source>
+      <translation type="unfinished">Radius of cylinder too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="271"/>
+      <source>Height of cylinder too small</source>
+      <translation type="unfinished">Height of cylinder too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="276"/>
+      <source>Rotation angle of cylinder too small</source>
+      <translation>Ъгълът на ротация на цилиндъра е твърде малък</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="333"/>
+      <source>Radius of sphere too small</source>
+      <translation type="unfinished">Radius of sphere too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="385"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="390"/>
+      <source>Radius of cone cannot be negative</source>
+      <translation type="unfinished">Radius of cone cannot be negative</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="395"/>
+      <source>Height of cone too small</source>
+      <translation type="unfinished">Height of cone too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="475"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="480"/>
+      <source>Radius of ellipsoid too small</source>
+      <translation type="unfinished">Radius of ellipsoid too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="574"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="579"/>
+      <source>Radius of torus too small</source>
+      <translation type="unfinished">Radius of torus too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="664"/>
+      <source>Polygon of prism is invalid, must have 3 or more sides</source>
+      <translation type="unfinished">Polygon of prism is invalid, must have 3 or more sides</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="669"/>
+      <source>Circumradius of the polygon, of the prism, is too small</source>
+      <translation>Опасващия радиус на многоъгълника, на призмата, е твърде малък</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="674"/>
+      <source>Height of prism is too small</source>
+      <translation type="unfinished">Height of prism is too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="761"/>
+      <source>delta x of wedge too small</source>
+      <translation type="unfinished">delta x of wedge too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="767"/>
+      <source>delta y of wedge too small</source>
+      <translation type="unfinished">delta y of wedge too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="773"/>
+      <source>delta z of wedge too small</source>
+      <translation type="unfinished">delta z of wedge too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="779"/>
+      <source>delta z2 of wedge is negative</source>
+      <translation type="unfinished">delta z2 of wedge is negative</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="785"/>
+      <source>delta x2 of wedge is negative</source>
+      <translation type="unfinished">delta x2 of wedge is negative</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="246"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="261"/>
+      <source>Angle of revolution too large</source>
+      <translation type="unfinished">Angle of revolution too large</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="254"/>
+      <source>Angle of revolution too small</source>
+      <translation type="unfinished">Angle of revolution too small</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureRevolved.cpp" line="292"/>
+      <source>Reference axis is invalid</source>
+      <translation type="unfinished">Reference axis is invalid</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureExtrude.cpp" line="819"/>
+      <source>Fusion with base feature failed</source>
+      <translation type="unfinished">Fusion with base feature failed</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureTransformed.cpp" line="112"/>
+      <source>Transformation feature Linked object is not a Part object</source>
+      <translation type="unfinished">Transformation feature Linked object is not a Part object</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureTransformed.cpp" line="120"/>
+      <source>No features selected to be mirrored.</source>
+      <translation type="unfinished">No features selected to be mirrored.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureTransformed.cpp" line="127"/>
+      <source>No features selected to be patterned.</source>
+      <translation type="unfinished">No features selected to be patterned.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureTransformed.cpp" line="130"/>
+      <source>No features selected to be transformed.</source>
+      <translation type="unfinished">No features selected to be transformed.</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureTransformed.cpp" line="447"/>
+      <source>Cannot transform invalid support shape</source>
+      <translation type="unfinished">Cannot transform invalid support shape</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureTransformed.cpp" line="561"/>
+      <source>Shape of additive/subtractive feature is empty</source>
+      <translation>Формата на добавящата/отнемащата функция е празна</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureTransformed.cpp" line="552"/>
+      <source>Only additive and subtractive features can be transformed</source>
+      <translation>Могат да се трансформират само добавящи и отнемащи функции</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureThickness.cpp" line="181"/>
+      <source>Invalid face reference</source>
+      <translation type="unfinished">Invalid face reference</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureDefeaturing.cpp" line="75"/>
+      <source>Defeaturing failed: result is null</source>
+      <translation type="unfinished">Defeaturing failed: result is null</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureDefeaturing.cpp" line="84"/>
+      <source>Defeaturing did not produce a single solid</source>
+      <translation type="unfinished">Defeaturing did not produce a single solid</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesign_InvoluteGear</name>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="62"/>
+      <source>Involute Gear</source>
+      <translation type="unfinished">Involute Gear</translation>
+    </message>
+    <message>
+      <location filename="../../../InvoluteGearFeature.py" line="66"/>
+      <source>Creates or edits the involute gear definition</source>
+      <translation type="unfinished">Creates or edits the involute gear definition</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesign_Sprocket</name>
+    <message>
+      <location filename="../../../SprocketFeature.py" line="65"/>
+      <source>Sprocket</source>
+      <translation type="unfinished">Sprocket</translation>
+    </message>
+    <message>
+      <location filename="../../../SprocketFeature.py" line="69"/>
+      <source>Creates or edits the sprocket definition.</source>
+      <translation type="unfinished">Creates or edits the sprocket definition.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskPreviewParameters</name>
+    <message>
+      <location filename="../../TaskPreviewParameters.ui" line="20"/>
+      <source>Show final result</source>
+      <translation>Показване на крайния резултат</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPreviewParameters.ui" line="27"/>
+      <source>Show preview overlay</source>
+      <translation>Показване на наслагване</translation>
+    </message>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="52"/>
+      <source>Preview</source>
+      <translation>Предварителен преглед</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesign_WizardShaft</name>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaft.py" line="225"/>
+      <source>Shaft Design Wizard</source>
+      <translation type="unfinished">Shaft Design Wizard</translation>
+    </message>
+    <message>
+      <location filename="../../../WizardShaft/WizardShaft.py" line="228"/>
+      <source>Starts the shaft design wizard</source>
+      <translation type="unfinished">Starts the shaft design wizard</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesign::FeatureAddSub</name>
+    <message>
+      <location filename="../../../App/FeatureAddSub.cpp" line="141"/>
+      <source>Failure while computing removed volume preview: %1</source>
+      <translation type="unfinished">Failure while computing removed volume preview: %1</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FeatureAddSub.cpp" line="174"/>
+      <source>Resulting shape is empty. That may indicate that no material will be removed or a problem with the model.</source>
+      <translation type="unfinished">Resulting shape is empty. That may indicate that no material will be removed or a problem with the model.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignCompDatums</name>
+    <message>
+      <location filename="../../Command.cpp" line="2940"/>
+      <source>Create Datum</source>
+      <translation type="unfinished">Create Datum</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2941"/>
+      <source>Creates a datum object or local coordinate system</source>
+      <translation type="unfinished">Creates a datum object or local coordinate system</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignCompSketches</name>
+    <message>
+      <location filename="../../Command.cpp" line="2975"/>
+      <source>Create Datum</source>
+      <translation type="unfinished">Create Datum</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2976"/>
+      <source>Creates a datum object or local coordinate system</source>
+      <translation type="unfinished">Creates a datum object or local coordinate system</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesign_CompPrimitiveAdditive</name>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="217"/>
+      <source>Creates an additive box by its width, height, and length</source>
+      <translation>Създава добавящ паралелепипед със зададена ширина, височина и дължина</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="226"/>
+      <source>Creates an additive cylinder by its radius, height, and angle</source>
+      <translation>Създава добавящ цилиндър по радиус, височина и ъгъл</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="235"/>
+      <source>Creates an additive sphere by its radius and various angles</source>
+      <translation>Създава добавяща сфера по радиус и ъгли</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="244"/>
+      <source>Creates an additive cone</source>
+      <translation>Създава добавящ конус</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="250"/>
+      <source>Creates an additive ellipsoid</source>
+      <translation>Създава добавящ елипсоид</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="256"/>
+      <source>Creates an additive torus</source>
+      <translation>Създава добавящ тор</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="262"/>
+      <source>Creates an additive prism</source>
+      <translation>Създава добавяща призма</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="268"/>
+      <source>Creates an additive wedge</source>
+      <translation>Създава добавящ клин</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesign_CompPrimitiveSubtractive</name>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="402"/>
+      <source>Creates a subtractive box by its width, height and length</source>
+      <translation>Създава отнемащ паралелепипед по неговата ширина, височина и дължина</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="411"/>
+      <source>Creates a subtractive cylinder by its radius, height and angle</source>
+      <translation>Създава отнемащ цилиндър по неговия радиус, височина и ъгъл</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="420"/>
+      <source>Creates a subtractive sphere by its radius and various angles</source>
+      <translation>Създава отнемаща сфера по нейния радиус и различни ъгли</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="429"/>
+      <source>Creates a subtractive cone</source>
+      <translation>Създава отнемащ конус</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="435"/>
+      <source>Creates a subtractive ellipsoid</source>
+      <translation>Създава отнемащ елипсоид</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="441"/>
+      <source>Creates a subtractive torus</source>
+      <translation>Създава отнемащ тор</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="447"/>
+      <source>Creates a subtractive prism</source>
+      <translation>Създава отнемаща призма</translation>
+    </message>
+    <message>
+      <location filename="../../CommandPrimitive.cpp" line="453"/>
+      <source>Creates a subtractive wedge</source>
+      <translation>Създава отнемащ клин</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgPrimitiveParameters</name>
+    <message>
+      <location filename="../../TaskPrimitiveParameters.cpp" line="1202"/>
+      <source>Attachment</source>
+      <translation>Прикачване</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgRevolutionParameters</name>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="1116"/>
+      <source>Revolution Parameters</source>
+      <translation>Параметри на ротация</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgGrooveParameters</name>
+    <message>
+      <location filename="../../TaskRevolutionParameters.cpp" line="1126"/>
+      <source>Groove Parameters</source>
+      <translation type="unfinished">Groove Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskTransformedMessages</name>
+    <message>
+      <location filename="../../TaskTransformedMessages.cpp" line="39"/>
+      <source>Transformed Feature Messages</source>
+      <translation type="unfinished">Transformed Feature Messages</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderBody</name>
+    <message>
+      <location filename="../../ViewProviderBody.cpp" line="220"/>
+      <source>Active Body</source>
+      <translation>Активно тяло</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderChamfer</name>
+    <message>
+      <location filename="../../ViewProviderChamfer.h" line="44"/>
+      <source>Chamfer Parameters</source>
+      <translation>Параетри за скосяване</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderDatum</name>
+    <message>
+      <location filename="../../ViewProviderDatum.cpp" line="115"/>
+      <source>Datum Plane Parameters</source>
+      <translation type="unfinished">Datum Plane Parameters</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderDatum.cpp" line="120"/>
+      <source>Datum Line Parameters</source>
+      <translation type="unfinished">Datum Line Parameters</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderDatum.cpp" line="125"/>
+      <source>Datum Point Parameters</source>
+      <translation type="unfinished">Datum Point Parameters</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderDatum.cpp" line="130"/>
+      <source>Local Coordinate System Parameters</source>
+      <translation type="unfinished">Local Coordinate System Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderDraft</name>
+    <message>
+      <location filename="../../ViewProviderDraft.h" line="45"/>
+      <source>Draft Parameters</source>
+      <translation type="unfinished">Draft Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderFillet</name>
+    <message>
+      <location filename="../../ViewProviderFillet.h" line="44"/>
+      <source>Fillet Parameters</source>
+      <translation>Параметри на Закръгляване</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderLinearPattern</name>
+    <message>
+      <location filename="../../ViewProviderLinearPattern.h" line="41"/>
+      <source>Linear Pattern Parameters</source>
+      <translation type="unfinished">Linear Pattern Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGuii::ViewProviderMirrored</name>
+    <message>
+      <location filename="../../ViewProviderMirrored.h" line="41"/>
+      <source>Mirror Parameters</source>
+      <translation type="unfinished">Mirror Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderMultiTransform</name>
+    <message>
+      <location filename="../../ViewProviderMultiTransform.h" line="41"/>
+      <source>Multi-Transform Parameters</source>
+      <translation type="unfinished">Multi-Transform Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderPolarPattern</name>
+    <message>
+      <location filename="../../ViewProviderPolarPattern.h" line="41"/>
+      <source>Polar Pattern Parameters</source>
+      <translation type="unfinished">Polar Pattern Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderScaled</name>
+    <message>
+      <location filename="../../ViewProviderScaled.h" line="41"/>
+      <source>Scale Parameters</source>
+      <translation type="unfinished">Scale Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderThickness</name>
+    <message>
+      <location filename="../../ViewProviderThickness.h" line="44"/>
+      <source>Thickness Parameters</source>
+      <translation type="unfinished">Thickness Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskPatternParameters</name>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="474"/>
+      <source>Select a sketch or shape containing the pattern points</source>
+      <translation type="unfinished">Select a sketch or shape containing the pattern points</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="480"/>
+      <source>Select a sketch, Sub-Shape Binder, or path edge</source>
+      <translation type="unfinished">Select a sketch, Sub-Shape Binder, or path edge</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="489"/>
+      <source>Select a direction reference (edge, face, datum line)</source>
+      <translation type="unfinished">Select a direction reference (edge, face, datum line)</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="553"/>
+      <source>Invalid selection. Select a sketch or shape containing points.</source>
+      <translation type="unfinished">Invalid selection. Select a sketch or shape containing points.</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="556"/>
+      <source>Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</source>
+      <translation type="unfinished">Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</translation>
+    </message>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="558"/>
+      <source>Invalid selection. Select an edge, planar face, or datum line.</source>
+      <translation>Невалиден избор. Изберете ръб, равнинно лице или отправна линия.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDefeaturingParameters</name>
+    <message>
+      <location filename="../../TaskDefeaturingParameters.ui" line="20"/>
+      <source>Toggles selection mode</source>
+      <translation>Превключване режима на избор</translation>
+    </message>
+    <message>
+      <location filename="../../TaskDefeaturingParameters.ui" line="23"/>
+      <source>Select</source>
+      <translation>Избиране</translation>
+    </message>
+    <message>
+      <location filename="../../TaskDefeaturingParameters.ui" line="33"/>
+      <source>Select an item in the 3D view to highlight it</source>
+      <translation type="unfinished">Select an item in the 3D view to highlight it</translation>
+    </message>
+    <message>
+      <location filename="../../TaskDefeaturingParameters.cpp" line="118"/>
+      <source>Empty defeaturing created</source>
+      <translation type="unfinished">Empty defeaturing created</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderDefeaturing</name>
+    <message>
+      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
+      <source>Defeaturing Parameters</source>
+      <translation type="unfinished">Defeaturing Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderPathPattern</name>
+    <message>
+      <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
+      <source>Edit Path Pattern</source>
+      <translation type="unfinished">Edit Path Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPathPattern.h" line="18"/>
+      <source>Path Pattern Parameters</source>
+      <translation type="unfinished">Path Pattern Parameters</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderCircularPattern</name>
+    <message>
+      <location filename="../../ViewProviderCircularPattern.h" line="18"/>
+      <source>Circular Pattern Parameters</source>
+      <translation type="unfinished">Circular Pattern Parameters</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
+      <source>Edit Circular Pattern</source>
+      <translation type="unfinished">Edit Circular Pattern</translation>
+    </message>
+  </context>
+  <context>
+    <name>BooleanToolSelection</name>
+    <message>
+      <location filename="../../TaskBooleanParameters.cpp" line="83"/>
+      <source>The result Body cannot be used as a Boolean tool.</source>
+      <translation type="unfinished">The result Body cannot be used as a Boolean tool.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
+      <source>%1 fine dragging</source>
+      <translation type="unfinished">%1 fine dragging</translation>
+    </message>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
+      <source>%1 coarse dragging</source>
+      <translation type="unfinished">%1 coarse dragging</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
+      <source>The feature could not be created with the given parameters.
+The geometry may be invalid or the parameters may be incompatible.
+Adjust the parameters and try again.</source>
+      <translation type="unfinished">The feature could not be created with the given parameters.
+The geometry may be invalid or the parameters may be incompatible.
+Adjust the parameters and try again.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="443"/>
+      <source>Input Error</source>
+      <translation type="unfinished">Input Error</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignDefeaturing</name>
+    <message>
+      <location filename="../../Command.cpp" line="2132"/>
+      <source>PartDesign</source>
+      <translation>ЧастКонструкция</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2133"/>
+      <source>Defeaturing</source>
+      <translation type="unfinished">Defeaturing</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2134"/>
+      <source>Removes selected faces from a solid</source>
+      <translation type="unfinished">Removes selected faces from a solid</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignCircularPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2489"/>
+      <source>PartDesign</source>
+      <translation>ЧастКонструкция</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2490"/>
+      <source>Circular Pattern</source>
+      <translation type="unfinished">Circular Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2491"/>
+      <source>Duplicates the selected features or the active body in concentric circular patterns</source>
+      <translation type="unfinished">Duplicates the selected features or the active body in concentric circular patterns</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignPathPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2556"/>
+      <source>PartDesign</source>
+      <translation>ЧастКонструкция</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2557"/>
+      <source>Path Pattern</source>
+      <translation type="unfinished">Path Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2558"/>
+      <source>Duplicates the selected features or the active body along a path</source>
+      <translation type="unfinished">Duplicates the selected features or the active body along a path</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignPointPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2596"/>
+      <source>PartDesign</source>
+      <translation>ЧастКонструкция</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2597"/>
+      <source>Point Pattern</source>
+      <translation type="unfinished">Point Pattern</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2598"/>
+      <source>Duplicates the selected features or the active body at points from a shape</source>
+      <translation type="unfinished">Duplicates the selected features or the active body at points from a shape</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderPointPattern</name>
+    <message>
+      <location filename="../../ViewProviderPointPattern.h" line="18"/>
+      <source>Point Pattern Parameters</source>
+      <translation type="unfinished">Point Pattern Parameters</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
+      <source>Edit Point Pattern</source>
+      <translation type="unfinished">Edit Point Pattern</translation>
     </message>
   </context>
 </TS>

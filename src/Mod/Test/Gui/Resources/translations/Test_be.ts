@@ -6,17 +6,17 @@
     <message>
       <location filename="../../UnitTest.ui" line="32"/>
       <source>Test</source>
-      <translation>Тэст</translation>
+      <translation>Праверыць</translation>
     </message>
     <message>
       <location filename="../../UnitTest.ui" line="17"/>
       <source>FreeCAD Unit Test</source>
-      <translation>Модульны тэст FreeCAD</translation>
+      <translation>Модульная паверка FreeCAD</translation>
     </message>
     <message>
       <location filename="../../UnitTest.ui" line="44"/>
       <source>Select test name</source>
-      <translation>Абраць назву тэста</translation>
+      <translation>Абраць назву праверкі</translation>
     </message>
     <message>
       <location filename="../../UnitTest.ui" line="96"/>
@@ -123,7 +123,7 @@ Click 'start', and the test thus produced will be run.
 
 Double click on an error in the tree view to see more information about it, including the stack trace.</source>
       <translation>Увядзіце імя аб'екта, які пры выкліку верне TestCase.
-Націсніце "Запуск", і тэст пачне сваю працу.
+Націсніце "Запуск", і праверка пачне сваю працу.
 
 Двойчы пстрыкніце на памылку ў дрэвы прагляду, каб паглядзець дадатковую інфармацыю, якае ўключае і трасіроўку стэка.</translation>
     </message>
