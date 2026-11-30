@@ -2264,8 +2264,8 @@ Visit https://openscad.org/ to install it.</translation>
       <translation>ფერების ჩვენება</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderCurvature.cpp" line="475"/>
       <location filename="../../ViewProvider.cpp" line="1701"/>
+      <location filename="../../ViewProviderCurvature.cpp" line="475"/>
       <source>Leave Info Mode</source>
       <translation>ინფორმაციის რეჟიმიდან გასვლა</translation>
     </message>
