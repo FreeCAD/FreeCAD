@@ -24,23 +24,30 @@
  ***************************************************************************/
 
 
+#include <BOPTools_AlgoTools.hxx>
 #include <QAction>
 #include <QApplication>
+#include <QKeyEvent>
 #include <QMessageBox>
+#include <QSignalBlocker>
+#include <algorithm>
 
 
 #include <App/Document.h>
 #include <App/DocumentObject.h>
+#include <App/Link.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
 #include <Gui/Command.h>
 #include <Gui/Selection/Selection.h>
 #include <Gui/Tools.h>
 #include <Gui/ViewProvider.h>
+#include <Mod/Part/App/PartFeature.h>
 #include <Mod/PartDesign/App/Body.h>
 #include <Mod/PartDesign/App/FeatureBoolean.h>
 
 #include "ui_TaskBooleanParameters.h"
+#include "ReferenceSelection.h"
 #include "TaskBooleanParameters.h"
 
 
@@ -49,22 +56,57 @@ using namespace Gui;
 
 /* TRANSLATOR PartDesignGui::TaskBooleanParameters */
 
-namespace
-{
-
-PartDesign::Body* getBodyOfSelection(App::DocumentObject* object)
+App::DocumentObject* PartDesignGui::getBooleanSelectionObject(
+    App::DocumentObject* object,
+    const char* subname
+)
 {
     if (!object) {
         return nullptr;
     }
-
-    if (object->isDerivedFrom<PartDesign::Body>()) {
-        return static_cast<PartDesign::Body*>(object);
+    const auto path = object->getSubObjectList(subname);
+    const auto link = std::ranges::find_if(path, [](const App::DocumentObject* item) {
+        return item->isDerivedFrom<App::Link>();
+    });
+    // Keep the placement of the first link instance, including whole arrays.
+    if (link != path.end()) {
+        return *link;
     }
-
-    return PartDesign::Body::findBodyOf(object);
+    if (auto* element = freecad_cast<App::LinkElement*>(path.back())) {
+        return freecad_cast<App::Link*>(
+            element->getDocument()->getObjectByID(element->_LinkOwner.getValue())
+        );
+    }
+    return path.back();
 }
 
+App::DocumentObject* PartDesignGui::getBooleanTool(
+    App::DocumentObject* object,
+    const PartDesign::Body* body
+)
+{
+    if (!object || !body || object->getDocument() != body->getDocument()) {
+        return nullptr;
+    }
+    if (!object->isDerivedFrom<App::Link>()) {
+        if (auto* owner = PartDesign::Body::findBodyOf(object)) {
+            object = owner;
+        }
+    }
+    return object == body ? nullptr : object;
+}
+
+bool PartDesignGui::isSolidBooleanTool(const App::DocumentObject* object)
+{
+    if (!object) {
+        return false;
+    }
+    const auto shape = Part::Feature::getShape(object, Part::ShapeOption::ResolveLink);
+    return !shape.IsNull() && BOPTools_AlgoTools::Dimension(shape) == 3;
+}
+
+namespace
+{
 class BooleanToolSelection: public Gui::SelectionGate
 {
 public:
@@ -72,15 +114,16 @@ public:
         : boolean(boolean)
     {}
 
-    bool allow(App::Document* document, App::DocumentObject* object, const char*) override
+    bool allow(App::Document*, App::DocumentObject* object, const char* subname) override
     {
         if (!boolean) {
             return false;
         }
 
-        auto* body = getBodyOfSelection(object);
-        if (document == boolean->getDocument() && body == boolean->getFeatureBody()) {
-            notAllowedReason = QT_TR_NOOP("The result Body cannot be used as a Boolean tool.");
+        auto* tool
+            = getBooleanTool(getBooleanSelectionObject(object, subname), boolean->getFeatureBody());
+        if (!isSolidBooleanTool(tool) || !boolean->testIfLinkDAGCompatible(tool)) {
+            notAllowedReason = QT_TR_NOOP("Select a solid tool that does not depend on the Boolean.");
             return false;
         }
 
@@ -95,6 +138,7 @@ private:
 
 TaskBooleanParameters::TaskBooleanParameters(ViewProviderBoolean* BooleanView, QWidget* parent)
     : TaskBox(Gui::BitmapFactory().pixmap("PartDesign_Boolean"), tr("Boolean Parameters"), true, parent)
+    , Gui::SelectionObserver(true, Gui::ResolveMode::NoResolve)
     , ui(new Ui_TaskBooleanParameters)
     , BooleanView(BooleanView)
 {
@@ -117,23 +161,24 @@ TaskBooleanParameters::TaskBooleanParameters(ViewProviderBoolean* BooleanView, Q
     this->groupLayout()->addWidget(proxy);
 
     PartDesign::Boolean* pcBoolean = BooleanView->getObject<PartDesign::Boolean>();
-    std::vector<App::DocumentObject*> bodies = pcBoolean->Group.getValues();
-    for (auto body : bodies) {
-        QListWidgetItem* item = new QListWidgetItem(ui->listWidgetBodies);
-        item->setText(QString::fromUtf8(body->Label.getValue()));
-        item->setData(Qt::UserRole, QString::fromUtf8(body->getNameInDocument()));
+    for (const auto* tool : pcBoolean->Group.getValues()) {
+        addToolItem(*tool);
     }
 
     // Create context menu
     QAction* action = new QAction(tr("Remove"), this);
     action->setShortcut(Gui::QtTools::deleteKeySequence());
+    action->setShortcutContext(Qt::WidgetWithChildrenShortcut);
 
     // display shortcut behind the context menu entry
     action->setShortcutVisibleInContextMenu(true);
 
     ui->listWidgetBodies->addAction(action);
-    connect(action, &QAction::triggered, this, &TaskBooleanParameters::onBodyDeleted);
+    connect(action, &QAction::triggered, this, [this] {
+        removeTools(ui->listWidgetBodies->selectedItems());
+    });
     ui->listWidgetBodies->setContextMenuPolicy(Qt::ActionsContextMenu);
+    ui->listWidgetBodies->installEventFilter(this);
 
     int index = pcBoolean->Type.getValue();
     ui->comboType->setCurrentIndex(index);
@@ -161,93 +206,42 @@ void TaskBooleanParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
             return;
         }
 
-        // if the selected object is not a body then get the body it is part of
-        pcBody = getBodyOfSelection(pcBody);
-        if (!pcBody || pcBody == pcBoolean->getFeatureBody()) {
+        pcBody = getBooleanSelectionObject(pcBody, msg.pSubName);
+        // The selection gate validates new tools. Removal only needs to match a listed operand.
+        const auto& currentTools = pcBoolean->Group.getValues();
+        if (selectionMode == bodyAdd
+            || std::ranges::find(currentTools, pcBody) == currentTools.end()) {
+            pcBody = getBooleanTool(pcBody, pcBoolean->getFeatureBody());
+        }
+        if (!pcBody) {
             return;
         }
-        body = pcBody->getNameInDocument();
-
-        std::vector<App::DocumentObject*> bodies = pcBoolean->Group.getValues();
-
         if (selectionMode == bodyAdd) {
-            if (std::ranges::find(bodies, pcBody) == bodies.end()) {
-                bodies.push_back(pcBody);
-                pcBoolean->Group.setValues(std::vector<App::DocumentObject*>());
-                pcBoolean->addObjects(bodies);
+            if (std::ranges::find(currentTools, pcBody) == currentTools.end()) {
+                const bool firstTool = currentTools.empty();
+                pcBoolean->addObjects({pcBody});
 
-                QListWidgetItem* item = new QListWidgetItem(ui->listWidgetBodies);
-                item->setText(QString::fromUtf8(pcBody->Label.getValue()));
-                item->setData(Qt::UserRole, QString::fromUtf8(pcBody->getNameInDocument()));
+                addToolItem(*pcBody);
 
                 pcBoolean->getDocument()->recomputeFeature(pcBoolean);
                 ui->buttonBodyAdd->setChecked(false);
-                exitSelectionMode();
-
-                // Hide the bodies
-                if (bodies.size() == 1) {
-                    // Hide base body and added body
-                    Gui::ViewProviderDocumentObject* vp = dynamic_cast<Gui::ViewProviderDocumentObject*>(
-                        Gui::Application::Instance->getViewProvider(pcBoolean->BaseFeature.getValue())
-                    );
-                    if (vp) {
-                        vp->hide();
-                    }
-                    vp = dynamic_cast<Gui::ViewProviderDocumentObject*>(
-                        Gui::Application::Instance->getViewProvider(bodies.front())
-                    );
-                    if (vp) {
-                        vp->hide();
-                    }
-                    BooleanView->show();
-                }
-                else {
-                    // Hide newly added body
-                    Gui::ViewProviderDocumentObject* vp
-                        = dynamic_cast<Gui::ViewProviderDocumentObject*>(
-                            Gui::Application::Instance->getViewProvider(bodies.back())
-                        );
-                    if (vp) {
-                        vp->hide();
+                auto* guiDocument = BooleanView->getDocument();
+                guiDocument->setHide(pcBody->getNameInDocument());
+                if (firstTool) {
+                    if (auto* base = pcBoolean->BaseFeature.getValue()) {
+                        guiDocument->setHide(base->getNameInDocument());
                     }
                 }
             }
         }
         else if (selectionMode == bodyRemove) {
-            if (const auto b = std::ranges::find(bodies, pcBody); b != bodies.end()) {
-                bodies.erase(b);
-                pcBoolean->setObjects(bodies);
-
-                const QString internalName = QString::fromStdString(body);
-                for (int row = 0; row < ui->listWidgetBodies->count(); row++) {
-                    QListWidgetItem* item = ui->listWidgetBodies->item(row);
-                    QString name = item->data(Qt::UserRole).toString();
-                    if (name == internalName) {
-                        ui->listWidgetBodies->takeItem(row);
-                        delete item;
-                        break;
-                    }
-                }
-
-                pcBoolean->getDocument()->recomputeFeature(pcBoolean);
-                ui->buttonBodyRemove->setChecked(false);
-                exitSelectionMode();
-
-                // Make bodies visible again
-                Gui::ViewProviderDocumentObject* vp = dynamic_cast<Gui::ViewProviderDocumentObject*>(
-                    Gui::Application::Instance->getViewProvider(pcBody)
-                );
-                if (vp) {
-                    vp->show();
-                }
-                if (bodies.empty()) {
-                    Gui::ViewProviderDocumentObject* vp = dynamic_cast<Gui::ViewProviderDocumentObject*>(
-                        Gui::Application::Instance->getViewProvider(pcBoolean->BaseFeature.getValue())
-                    );
-                    if (vp) {
-                        vp->show();
-                    }
-                    BooleanView->hide();
+            const auto name = QString::fromUtf8(pcBody->getNameInDocument());
+            for (int row = 0; row < ui->listWidgetBodies->count(); ++row) {
+                auto* item = ui->listWidgetBodies->item(row);
+                if (item->data(Qt::UserRole).toString() == name) {
+                    ui->buttonBodyRemove->setChecked(false);
+                    removeTools({item});
+                    break;
                 }
             }
         }
@@ -257,6 +251,7 @@ void TaskBooleanParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
 void TaskBooleanParameters::onButtonBodyAdd(bool checked)
 {
     if (checked) {
+        ui->buttonBodyRemove->setChecked(false);
         PartDesign::Boolean* pcBoolean = BooleanView->getObject<PartDesign::Boolean>();
         Gui::Document* doc = BooleanView->getDocument();
         BooleanView->hide();
@@ -265,7 +260,10 @@ void TaskBooleanParameters::onButtonBodyAdd(bool checked)
         }
         selectionMode = bodyAdd;
         Gui::Selection().clearSelection();
-        Gui::Selection().addSelectionGate(new BooleanToolSelection(pcBoolean));
+        Gui::Selection().addSelectionGate(
+            new BooleanToolSelection(pcBoolean),
+            Gui::ResolveMode::NoResolve
+        );
     }
     else {
         exitSelectionMode();
@@ -275,10 +273,8 @@ void TaskBooleanParameters::onButtonBodyAdd(bool checked)
 void TaskBooleanParameters::onButtonBodyRemove(bool checked)
 {
     if (checked) {
-        Gui::Document* doc = Gui::Application::Instance->activeDocument();
-        if (doc) {
-            BooleanView->show();
-        }
+        ui->buttonBodyAdd->setChecked(false);
+        BooleanView->show();
         selectionMode = bodyRemove;
         Gui::Selection().clearSelection();
     }
@@ -291,19 +287,7 @@ void TaskBooleanParameters::onTypeChanged(int index)
 {
     PartDesign::Boolean* pcBoolean = BooleanView->getObject<PartDesign::Boolean>();
 
-    switch (index) {
-        case 0:
-            pcBoolean->Type.setValue("Fuse");
-            break;
-        case 1:
-            pcBoolean->Type.setValue("Cut");
-            break;
-        case 2:
-            pcBoolean->Type.setValue("Common");
-            break;
-        default:
-            pcBoolean->Type.setValue("Fuse");
-    }
+    pcBoolean->Type.setValue(index < 0 ? 0L : index);
 
     // Force UI update before starting heavy computation to show user's selection immediately
     QApplication::processEvents();
@@ -311,56 +295,37 @@ void TaskBooleanParameters::onTypeChanged(int index)
     pcBoolean->getDocument()->recomputeFeature(pcBoolean);
 }
 
-const std::vector<std::string> TaskBooleanParameters::getBodies() const
+void TaskBooleanParameters::addToolItem(const App::DocumentObject& tool)
 {
-    std::vector<std::string> result;
-    for (int i = 0; i < ui->listWidgetBodies->count(); i++) {
-        result.push_back(ui->listWidgetBodies->item(i)->data(Qt::UserRole).toString().toStdString());
-    }
-    return result;
+    auto* item = new QListWidgetItem(QString::fromUtf8(tool.Label.getValue()), ui->listWidgetBodies);
+    item->setData(Qt::UserRole, QString::fromUtf8(tool.getNameInDocument()));
 }
 
-int TaskBooleanParameters::getType() const
+void TaskBooleanParameters::removeTools(const QList<QListWidgetItem*>& items)
 {
-    return ui->comboType->currentIndex();
-}
-
-void TaskBooleanParameters::onBodyDeleted()
-{
-    PartDesign::Boolean* pcBoolean = BooleanView->getObject<PartDesign::Boolean>();
-    std::vector<App::DocumentObject*> bodies = pcBoolean->Group.getValues();
-    int index = ui->listWidgetBodies->currentRow();
-    if (index < 0 && (size_t)index > bodies.size()) {
+    if (items.empty()) {
         return;
     }
 
-    App::DocumentObject* body = bodies[index];
-    QString internalName = ui->listWidgetBodies->item(index)->data(Qt::UserRole).toString();
-    for (auto it = bodies.begin(); it != bodies.end(); ++it) {
-        if (internalName == QString::fromUtf8((*it)->getNameInDocument())) {
-            body = *it;
-            bodies.erase(it);
-            break;
+    auto* boolean = BooleanView->getObject<PartDesign::Boolean>();
+    auto* document = boolean->getDocument();
+    auto* guiDocument = BooleanView->getDocument();
+    std::vector<App::DocumentObject*> tools;
+    for (auto* item : items) {
+        const auto name = item->data(Qt::UserRole).toString().toUtf8();
+        if (auto* tool = document->getObject(name.constData())) {
+            tools.push_back(tool);
         }
+        delete ui->listWidgetBodies->takeItem(ui->listWidgetBodies->row(item));
     }
 
-    ui->listWidgetBodies->model()->removeRow(index);
-    pcBoolean->setObjects(bodies);
-    pcBoolean->getDocument()->recomputeFeature(pcBoolean);
-
-    // Make bodies visible again
-    Gui::ViewProviderDocumentObject* vp = dynamic_cast<Gui::ViewProviderDocumentObject*>(
-        Gui::Application::Instance->getViewProvider(body)
-    );
-    if (vp) {
-        vp->show();
+    for (auto* tool : boolean->removeObjects(tools)) {
+        guiDocument->setShow(tool->getNameInDocument());
     }
-    if (bodies.empty()) {
-        Gui::ViewProviderDocumentObject* vp = dynamic_cast<Gui::ViewProviderDocumentObject*>(
-            Gui::Application::Instance->getViewProvider(pcBoolean->BaseFeature.getValue())
-        );
-        if (vp) {
-            vp->show();
+    document->recomputeFeature(boolean);
+    if (boolean->Group.getValues().empty()) {
+        if (auto* base = boolean->BaseFeature.getValue()) {
+            guiDocument->setShow(base->getNameInDocument());
         }
         BooleanView->hide();
     }
@@ -377,11 +342,27 @@ void TaskBooleanParameters::changeEvent(QEvent* e)
 {
     TaskBox::changeEvent(e);
     if (e->type() == QEvent::LanguageChange) {
-        ui->comboType->blockSignals(true);
+        const QSignalBlocker blocker(ui->comboType);
         int index = ui->comboType->currentIndex();
         ui->retranslateUi(proxy);
         ui->comboType->setCurrentIndex(index);
     }
+}
+
+bool TaskBooleanParameters::eventFilter(QObject* watched, QEvent* event)
+{
+    if (watched == ui->listWidgetBodies
+        && (event->type() == QEvent::ShortcutOverride || event->type() == QEvent::KeyPress)) {
+        auto* keyEvent = static_cast<QKeyEvent*>(event);
+        if (keyEvent->matches(Gui::QtTools::deleteKeySequence())) {
+            event->accept();
+            if (event->type() == QEvent::KeyPress) {
+                removeTools(ui->listWidgetBodies->selectedItems());
+            }
+            return true;
+        }
+    }
+    return TaskBox::eventFilter(watched, event);
 }
 
 void TaskBooleanParameters::exitSelectionMode()
@@ -390,10 +371,7 @@ void TaskBooleanParameters::exitSelectionMode()
         Gui::Selection().rmvSelectionGate();
     }
     selectionMode = none;
-    Gui::Document* doc = Gui::Application::Instance->activeDocument();
-    if (doc) {
-        doc->setShow(BooleanView->getObject()->getNameInDocument());
-    }
+    BooleanView->show();
 }
 
 //**************************************************************************
@@ -425,27 +403,20 @@ void TaskDlgBooleanParameters::clicked(int)
 
 bool TaskDlgBooleanParameters::accept()
 {
-    auto obj = BooleanView->getObject();
+    auto* obj = BooleanView->getObject<PartDesign::Boolean>();
     if (!obj || !obj->isAttachedToDocument()) {
         return false;
     }
     BooleanView->Visibility.setValue(true);
 
     try {
-        std::vector<std::string> bodies = parameter->getBodies();
-        if (bodies.empty()) {
-            QMessageBox::warning(parameter, tr("Empty Body List"), tr("The body list cannot be empty"));
+        const auto& tools = obj->Group.getValues();
+        if (tools.empty()) {
+            QMessageBox::warning(parameter, tr("Empty Tool List"), tr("The tool list cannot be empty"));
             return false;
         }
-        std::stringstream str;
-        str << Gui::Command::getObjectCmd(obj) << ".setObjects( [";
-        for (const auto& body : bodies) {
-            str << "App.getDocument('" << obj->getDocument()->getName() << "').getObject('" << body
-                << "'),";
-        }
-        str << "])";
-        Gui::Command::runCommand(Gui::Command::Doc, str.str().c_str());
-        FCMD_OBJ_CMD(obj, "Type = " << parameter->getType());
+        FCMD_OBJ_CMD(obj, "setObjects(" << buildLinkListPythonStr(tools) << ")");
+        FCMD_OBJ_CMD(obj, "Type = " << obj->Type.getValue());
 
         Gui::Command::doCommand(Gui::Command::Doc, "App.ActiveDocument.recompute()");
         Gui::Command::doCommand(Gui::Command::Gui, "Gui.activeDocument().resetEdit()");
