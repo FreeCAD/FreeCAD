@@ -21,6 +21,10 @@
 
 """DXF import tests."""
 
+import os
+import pathlib
+import tempfile
+
 import FreeCAD
 import Import
 from importtests.TestImportBase import TestImportBase
@@ -47,6 +51,40 @@ class TestImportDXF(TestImportBase):
         # Layers are imported as Draft objects; disabled to keep these tests independent of Draft.
         options.SetBool("dxfUseDraftVisGroups", False)
         self.option_source = f"{OPTIONS_PARENT}/{OPTIONS_GROUP}"
+
+    def test_prescan_counts_the_geometric_entities(self):
+        """Count a file's entities without importing it, ignoring its structure."""
+        counts = Import.preScanDxf(fixture_path("rectangle_lines.dxf"))
+
+        # SECTION, LAYER, ENDSEC and the rest are structure, not drawn geometry.
+        self.assertEqual(counts, {"LINE": 4})
+
+    def test_prescan_reads_group_codes_written_flush_left(self):
+        """Count the same entities when the group codes are not padded.
+
+        Writers differ on padding and the importer parses the code as a number,
+        so a count that only recognised the padded form reported nothing.
+        """
+        # Derived from the padded fixture rather than kept beside it, the
+        # difference being nothing but the leading spaces.
+        source = pathlib.Path(fixture_path("rectangle_lines.dxf")).read_text()
+        unpadded = "".join(line.lstrip() + "\n" for line in source.splitlines())
+        with tempfile.NamedTemporaryFile("w", suffix=".dxf", delete=False) as handle:
+            handle.write(unpadded)
+        self.addCleanup(os.unlink, handle.name)
+
+        counts = Import.preScanDxf(handle.name)
+
+        self.assertEqual(counts, {"LINE": 4})
+
+    def test_prescan_agrees_with_the_import(self):
+        """The count offered before the import matches what the import reads."""
+        path = fixture_path("rectangle_lines.dxf")
+
+        counts = Import.preScanDxf(path)
+        stats = Import.readDXF(path, self.document.Name, True, self.option_source)
+
+        self.assertEqual(counts, stats["entityCounts"])
 
     def test_read_lines(self):
         """Import four DXF lines forming a 10 x 5 rectangle as four edge shapes."""

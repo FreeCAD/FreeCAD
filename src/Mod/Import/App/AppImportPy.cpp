@@ -100,6 +100,12 @@ public:
             "DXF file into the given document. ignore_errors is True by default."
         );
         add_varargs_method(
+            "preScanDxf",
+            &Module::preScanDxf,
+            "preScanDxf(filepath) -> dict: Counts the geometric entities in a DXF "
+            "file without importing it."
+        );
+        add_varargs_method(
             "writeDXFShape",
             &Module::writeDXFShape,
             "writeDXFShape([shape],filename [version,usePolyline,optionSource]): "
@@ -368,6 +374,24 @@ private:
         }
 
         return Py::None();
+    }
+
+    // Counting what a file holds needs no GUI, so it is offered here as well as
+    // in ImportGui, for the sake of callers and tests that run headless.
+    Py::Object preScanDxf(const Py::Tuple& args)
+    {
+        char* filepath = nullptr;
+        if (!PyArg_ParseTuple(args.ptr(), "et", "utf-8", &filepath)) {
+            throw Py::Exception();
+        }
+        std::string path(filepath);
+        PyMem_Free(filepath);
+
+        Py::Dict result;
+        for (const auto& entity : Import::ImpExpDxfRead::PreScan(path)) {
+            result.setItem(Py::String(entity.first), Py::Long(entity.second));
+        }
+        return result;
     }
 
     // This readDXF method is an almost exact duplicate of the one in ImportGui::Module.
