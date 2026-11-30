@@ -404,8 +404,14 @@ class PostProcessor:
     # tilted work plane, by RotationStrategy value. The machine selects one;
     # a post that cannot write it refuses. "dwo" commands the rotaries and
     # emits the path in the frame the machine reaches, "twp" declares the
-    # plane and emits the path in plane coordinates.
+    # plane and emits the path in plane coordinates. "post_transform" emits
+    # what "dwo" does with nothing on the control to follow the table, which
+    # is right only when the work offset's zero lies on the rotary axes; a post
+    # lists it where its controls are run that way.
     ROTATION_STRATEGIES = ("dwo", "twp")
+    # Whether this post writes the control's dynamic work offset word itself
+    # (Haas G254). Otherwise under DWO the machine's Post-Rotary Move has to.
+    WRITES_DWO_COMMAND = False
     # The tilted-work-plane command family this post writes for "twp": the
     # control family is what selecting a post means. See
     # Path.Post.TiltedWorkPlane for the dialects.
@@ -2148,16 +2154,6 @@ class PostProcessor:
                 job=self._job,
                 operation=item.source,
             )
-        if strategy == RotationStrategy.POST_TRANSFORM:
-            raise CAMValueError(
-                translate(
-                    "CAM",
-                    "{op} is on a tilted work plane, and machine '{machine}' declares the "
-                    "post-transform strategy, which is not available yet.",
-                ).format(op=item.label, machine=name),
-                job=self._job,
-                operation=item.source,
-            )
         if strategy.value not in self.ROTATION_STRATEGIES:
             raise CAMValueError(
                 translate(
@@ -3491,25 +3487,85 @@ class PostProcessor:
     def _rotation_sanity_checks(self, job):
         """Warn when this program will move the rotary axes between operations
         and the machine's Pre-Rotary Move block is empty: nothing then brings
-        the tool clear of the part before the table turns."""
+        the tool clear of the part before the table turns. Under DWO, warn when
+        nothing tells the control to follow the table; under post transform,
+        say where the work offset's zero has to be."""
+        from Machine.models.machine import RotationStrategy
+
         machine = getattr(self, "_machine", None)
         if machine is None or not getattr(machine, "has_rotary_axes", False):
             return []
-        if (getattr(self, "values", {}).get("PRE_ROTARY_MOVE") or "").strip():
-            return []
-        if not self._rotaries_move_between_operations(job):
-            return []
-        return [
-            self._create_squawk(
-                "WARNING",
-                translate(
-                    "CAM",
-                    "The rotary axes move between operations and the Pre-Rotary Move property "
-                    "of machine '{machine}' is empty. Put the moves that bring the tool clear "
-                    "of the part there, in machine coordinates (for example G53 G0 Z0).",
-                ).format(machine=machine.name),
+        values = getattr(self, "values", {})
+        squawks = []
+        if not (values.get("PRE_ROTARY_MOVE") or "").strip():
+            if self._rotaries_move_between_operations(job):
+                squawks.append(
+                    self._create_squawk(
+                        "WARNING",
+                        translate(
+                            "CAM",
+                            "The rotary axes move between operations and the Pre-Rotary Move "
+                            "property of machine '{machine}' is empty. Put the moves that bring "
+                            "the tool clear of the part there, in machine coordinates (for "
+                            "example G53 G0 Z0).",
+                        ).format(machine=machine.name),
+                    )
+                )
+
+        strategy = machine.kinematics.rotation_strategy
+        if (
+            strategy == RotationStrategy.DWO
+            and not self.WRITES_DWO_COMMAND
+            and not (values.get("POST_ROTARY_MOVE") or "").strip()
+            and self._tilted_operation_fixtures(job)
+        ):
+            squawks.append(
+                self._create_squawk(
+                    "WARNING",
+                    translate(
+                        "CAM",
+                        "Machine '{machine}' uses the DWO rotation strategy and its Post-Rotary "
+                        "Move property is empty. The control has to be told to recompute the "
+                        "work offset after the rotary axes move: put that command there (G54.2 "
+                        "P1 on a Fanuc, or the call to a macro that does it).",
+                    ).format(machine=machine.name),
+                )
             )
-        ]
+        elif strategy == RotationStrategy.POST_TRANSFORM:
+            fixtures = self._tilted_operation_fixtures(job)
+            if fixtures:
+                squawks.append(
+                    self._create_squawk(
+                        "NOTE",
+                        translate(
+                            "CAM",
+                            "Machine '{machine}' uses the post transform rotation strategy: the "
+                            "path is rotated about the work offset's zero and the control applies "
+                            "no pivot offset. Set that zero ({fixtures}) on the rotary axis "
+                            "centerline: anywhere else the cuts land off by its distance from "
+                            "the axis.",
+                        ).format(machine=machine.name, fixtures=", ".join(fixtures)),
+                    )
+                )
+        return squawks
+
+    def _tilted_operation_fixtures(self, job):
+        """The work offsets the tilted operations run in: each one's work plane
+        Fixture, else the Job's Fixtures."""
+        import Path.Dressup.Utils as PathDressup
+        import Path.Main.Workplane as PathWorkplane
+
+        fixtures = []
+        for op in self._operations_to_post():
+            base = PathDressup.baseOp(op)
+            placement = getattr(base, "Placement", None)
+            if placement is None or not _tool_axis_tilted(placement):
+                continue
+            plane_fixture = PathWorkplane.fixtureOf(getattr(base, "Workplane", None))
+            for fixture in [plane_fixture] if plane_fixture else job.Fixtures:
+                if fixture.upper() not in fixtures:
+                    fixtures.append(fixture.upper())
+        return fixtures
 
     def _tool_change_sanity_checks(self, job):
         """Warns:
