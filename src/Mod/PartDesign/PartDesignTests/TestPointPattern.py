@@ -33,7 +33,6 @@ class TestPointPattern(unittest.TestCase):
         pattern = body.newObject("PartDesign::PointPattern", "PointPattern")
         pattern.Originals = [box]
         pattern.PointObject = points
-        pattern.RelativeToFirst = True
         self.doc.recompute()
 
         self.assertEqual(pattern.getStatusString(), "Valid")
@@ -63,7 +62,6 @@ class TestPointPattern(unittest.TestCase):
         pattern = body.newObject("PartDesign::PointPattern", "PointPattern")
         pattern.Originals = [box]
         pattern.PointObject = points
-        pattern.RelativeToFirst = True
         self.doc.recompute()
 
         self.assertEqual(pattern.getStatusString(), "Valid")
@@ -98,7 +96,6 @@ class TestPointPattern(unittest.TestCase):
 
         point_pattern = body.newObject("PartDesign::PointPattern", "PointPattern")
         point_pattern.PointObject = points
-        point_pattern.RelativeToFirst = True
         multi.Transformations = [point_pattern]
         self.doc.recompute()
 
@@ -130,7 +127,6 @@ class TestPointPattern(unittest.TestCase):
         pattern.Shape = box.Shape
         helper = body.newObject("PartDesign::PointPattern", "PointPattern")
         helper.PointObject = points
-        helper.RelativeToFirst = True
         pattern.Transformations = [helper]
         self.doc.recompute()
 
