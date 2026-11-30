@@ -8,12 +8,15 @@
 #include <Precision.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_Vertex.hxx>
+#include <gp_Trsf.hxx>
 
 #include <Base/Exception.h>
+#include <algorithm>
+#include <App/GeoFeature.h>
+#include <Mod/Part/App/Converter.h>
 
 #include "PartFeature.h"
 #include "TopoShape.h"
-#include <algorithm>
 
 using namespace Part;
 
@@ -74,9 +77,21 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         throw Base::ValueError("Point object shape is empty");
     }
 
+    // Vertex positions already include the point object's local Placement so only the object's
+    // parent transform needs to be applied
+    const Base::Placement pointParentGlobal = feature->globalPlacement()
+        * feature->Placement.getValue().inverse();
+
+    // parent space -> feature space
+    const Base::Placement targetGlobal = App::GeoFeature::getGlobalPlacement(getExtendedObject());
+
+    const gp_Trsf pointToTarget = Base::convertTo<gp_Trsf>(targetGlobal.inverse() * pointParentGlobal);
+
     std::vector<gp_Pnt> points;
     for (const auto& vertexShape : shape.getSubShapes(TopAbs_VERTEX)) {
-        const gp_Pnt point = BRep_Tool::Pnt(TopoDS::Vertex(vertexShape));
+        gp_Pnt point = BRep_Tool::Pnt(TopoDS::Vertex(vertexShape));
+
+        point.Transform(pointToTarget);
 
         bool duplicate = false;
         for (const auto& existing : points) {
@@ -108,9 +123,10 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
     }
 
     const bool relative = RelativeToFirst.getValue();
-    const auto count = static_cast<long>(points.size());
 
-    const auto originIndex = relative ? ((OriginPointIndex.getValue() % count) + count) % count : 0L;
+    const auto originIndex = relative
+        ? ((OriginPointIndex.getValue() % points.size()) + points.size()) % points.size()
+        : 0;
 
     const gp_Pnt origin = relative ? points[static_cast<std::size_t>(originIndex)] : coordinateOrigin;
 
