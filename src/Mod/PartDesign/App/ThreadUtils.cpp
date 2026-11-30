@@ -106,7 +106,8 @@ constexpr bool useExtendedWhitworthRoot = true;
 
 bool isWhitworthThread(const std::string& threadType)
 {
-    return threadType == "BSP" || threadType == "BSW" || threadType == "BSF";
+    return threadType == "BSP" || threadType == "BSW" || threadType == "BSF"
+        || threadType == "WhitS";
 }
 
 const std::vector<std::string>& ansiPipeThreadIds()
@@ -146,7 +147,7 @@ const ThreadTypeGroup* findThreadTypeGroup(const std::string& id, ThreadTypeSele
         {ansiPipeThreadIds(), ThreadTypeSelector::Style},
         {{"ISOMetricProfile", "ISOMetricFineProfile"}, ThreadTypeSelector::PitchSeries},
         {{"UNC", "UNF", "UNEF"}, ThreadTypeSelector::PitchSeries},
-        {{"BSW", "BSF"}, ThreadTypeSelector::PitchSeries},
+        {{"BSW", "BSF", "WhitS"}, ThreadTypeSelector::PitchSeries},
     };
     for (const auto& group : groups) {
         if (group.selector == selector
@@ -490,6 +491,7 @@ const char* ThreadUtils::ThreadTypeEnums[] = {
     "UNRC",
     "UNRF",
     "UNREF",
+    "WhitS",
     nullptr
 };
 
@@ -634,7 +636,7 @@ std::optional<double> ThreadUtils::estimateKnownMinorDiameter(
     const double majorRadius = majorDiameter / 2.0;
     double rootRadius;
 
-    if (threadDefinitionId == "BSP" || threadDefinitionId == "BSW" || threadDefinitionId == "BSF") {
+    if (isWhitworthThread(threadDefinitionId)) {
         const double triangleHeight = 0.960491 * pitch;
         rootRadius = majorRadius - (2.0 * triangleHeight / 3.0);
     }
@@ -1367,8 +1369,9 @@ std::string ThreadUtils::getThreadDesignations(
             return result + handSuffix;
         }
 
-        if (id == "BSW" || id == "BSF") {
-            std::string result = size + " in - " + threadsPerInch() + " " + seriesCode
+        if (id == "BSW" || id == "BSF" || id == "WhitS") {
+            const std::string whitworthCode = id == "WhitS" && !isCustom ? "Whit S" : seriesCode;
+            std::string result = size + " in - " + threadsPerInch() + " " + whitworthCode
                 + (leftHanded ? ", LH" : "");
             if (hasClass) {
                 std::string lowerClass = threadClass;
@@ -1502,7 +1505,7 @@ Part::TopoShape ThreadUtils::makeLegacyThreadProfile(
     constexpr double marginZ = 0.001;
     BRepBuilderAPI_MakeWire wireBuilder;
 
-    if (threadType == "BSP" || threadType == "BSW" || threadType == "BSF") {
+    if (isWhitworthThread(threadType)) {
         const double height = 0.960491 * pitch;
         const double radius = 0.137329 * pitch;
         const double marginX = std::tan(Base::toRadians(62.5)) * marginZ;
