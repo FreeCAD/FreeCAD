@@ -25,7 +25,6 @@ from VisualTestSupport import (
     SNAPSHOT_HEIGHT,
     changed_pixels,
     compare_images,
-    write_baseline,
 )
 
 _STYLES = ("as-is", "hidden-line", "wireframe")

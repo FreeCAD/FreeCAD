@@ -186,32 +186,11 @@ def require_gui():
     if os.environ.get("CI", "").strip() and not sys.platform.startswith("linux"):
         raise unittest.SkipTest("Coin node snapshot visual tests are only supported on Linux CI")
 
-    # `FreeCADCmd -t 0` runs the base test suite without X11/Wayland. Creating a Qt application
-    # in that environment can abort the whole process (instead of raising a Python exception).
-    # Skip early unless a display (or explicit headless Qt platform) is configured.
-    if sys.platform.startswith("linux"):
-        has_display = bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
-        qpa = os.environ.get("QT_QPA_PLATFORM", "").strip().lower()
-        headless_qpa = {"offscreen", "minimal", "eglfs", "linuxfb", "vnc"}
-        if not has_display and qpa not in headless_qpa:
-            message = "Coin node snapshot tests require a display or headless Qt platform"
-            _skip_headless(f"{message} (run under xvfb-run or set QT_QPA_PLATFORM=offscreen)")
-
     # Ensure the GUI subsystem is initialized enough for Coin + offscreen GL.
     # Older setups may not provide this; offscreen rendering can still work.
     setup_without_gui = getattr(FreeCADGui, "setupWithoutGUI", None)
     if callable(setup_without_gui):
         setup_without_gui()
-
-    # Ensure built-in modules (e.g. Part/PartGui) are importable even when the test runner
-    # didn't pick up the build's Mod/ paths.
-    home = Path(FreeCAD.getHomePath())
-    mod_dir = home / "Mod"
-    if mod_dir.is_dir():
-        for p in (mod_dir, mod_dir / "Part"):
-            ps = str(p)
-            if ps not in sys.path:
-                sys.path.insert(0, ps)
 
     # Ensure a QGuiApplication exists so an OpenGL context can be created.
     try:

@@ -16,6 +16,9 @@ python3 tools/rendering/visual_baselines.py compare \
   --suite VisualYourSuite --headless
 ```
 
+For example, you could replace `VisualYourSuite` with `VisualView3DRenderSnapshots`
+or `VisualCoinNodeSnapshots`. All under `src/Mod/Test/Visual*`.
+
 For pixi, use `pixi run python3 ...`.
 
 The report is written to a fresh temporary directory, not the source tree.
