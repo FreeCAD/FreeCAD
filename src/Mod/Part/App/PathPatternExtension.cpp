@@ -34,6 +34,7 @@
 #include "CircularPatternExtension.h"
 #include "TopExp_Explorer.hxx"
 #include "BaseGeometry.h"
+#include "LinkArray.h"
 
 using namespace Part;
 
@@ -509,7 +510,9 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
 
     const auto* target = getExtendedObject();
     const Base::Placement bodyGlobal = parentGlobalPlacement(target);
-    const Base::Placement targetPlacement = localPlacement(target);
+    const Base::Placement targetPlacement = freecad_cast<const Part::LinkArray*>(target)
+        ? Base::Placement {}
+        : localPlacement(target);
     const gp_Trsf targetToBody = Base::convertTo<gp_Trsf>(targetPlacement);
     const gp_Trsf bodyToTarget = targetToBody.Inverted();
 
@@ -581,9 +584,11 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
     gp_Vec fallbackVertical = BaseGeometry::Z_POS_VEC;
     if (auto* pathSketch = freecad_cast<Part::Part2DObject*>(pathFeature)) {
         auto normal = pathSketch->getAxis(Part::Part2DObject::N_Axis).getDirection();
-        const Base::Placement sketchToBody = bodyGlobal.inverse() * pathSketch->globalPlacement();
         fallbackVertical = gp_Vec(Base::convertTo<gp_XYZ>(normal));
-        fallbackVertical.Transform(Base::convertTo<gp_Trsf>(sketchToBody));
+    }
+    if (auto* pathPart = freecad_cast<Part::Feature*>(pathFeature)) {
+        const Base::Placement pathToBody = bodyGlobal.inverse() * pathPart->globalPlacement();
+        fallbackVertical.Transform(Base::convertTo<gp_Trsf>(pathToBody));
     }
 
     gp_Vec wantedVertical = getWantedDirection(VerticalAxis).value_or(fallbackVertical);
