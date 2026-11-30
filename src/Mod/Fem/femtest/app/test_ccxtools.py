@@ -366,6 +366,19 @@ class TestCcxTools(unittest.TestCase):
         self.assertAlmostEqual(rows[1][1][0].getValueAs("1/K").Value, 1.75e-05)
         rows = read(["300 K, 120 GPa, .34"], "ElasticTable", "Copper")
         self.assertAlmostEqual(rows[0][1][1].Value, 0.34)
+        expansions = (
+            "1.65e-05 1/K;1.65e-05 /K;16.5e-6/K;1.65e-05 K^-1;1.65e-05 K^(-1);16.5 µm/(m*K)"
+        )
+        # The Greek letter is the other mu of a keyboard
+        for cell in expansions.split(";") + ["16.5 \N{GREEK SMALL LETTER MU}m/m/K"]:
+            rows = read([f"300K, {cell}"], "ExpansionTable", "Copper")
+            self.assertAlmostEqual(rows[0][1][0].getValueAs("1/K").Value, 1.65e-05, places=12)
+        moduli = ["210 GPa", "2.1E5 N/mm^2", "210000000.0 kg/(mm*s^2)", "210e9 J/m^3"]
+        # A factor after the bracket, a / inside it
+        moduli += ["210e9 kg/(s^2)/m", "210e9 N/(m^3/m)"]
+        for cell in moduli:
+            rows = read([f"300 K, {cell}, 0.3"], "ElasticTable", "Steel")
+            self.assertAlmostEqual(rows[0][1][0].getValueAs("MPa").Value, 210000)
         # An empty item left by the list editor is no row, 0 K is a temperature
         rows = read(["0 K, 400 W/m/K", " "], "ConductivityTable", "Copper")
         self.assertEqual([temperature for temperature, _cells in rows], [0.0])
@@ -393,6 +406,89 @@ class TestCcxTools(unittest.TestCase):
             with self.assertRaises(ValueError) as caught:
                 read([good[table], row], table, "Copper")
             self.assertIn(f"Copper, {table}: can't read the row '{row}'", str(caught.exception))
+        # The message says which cell is wrong and why, a temperature typed in C is a charge
+        reasons = [
+            (
+                "ElasticTable",
+                "250.0 s*A, 0.05 kg/(mm*s^2), 0.0",
+                "'250.0 s*A' is an ElectricCharge, a Temperature is expected. C is the coulomb",
+            ),
+            (
+                "ConductivityTable",
+                "300 K, 5 V",
+                "'5 V' is an ElectricPotential, a ThermalConductivity",
+            ),
+            ("ElasticTable", "300 K, 119000 MPa, 0.34 MPa", "'0.34 MPa' is a Pressure, a ratio"),
+            ("ElasticTable", "300 K, 119000 MPa", "2 cells, 3 expected"),
+            ("ConductivityTable", "300 K, W/m/K", "'W/m/K' doesn't start with a number"),
+            ("ConductivityTable", "300 K, 1/0 W/m/K", "'1/0 W/m/K' isn't one number"),
+            ("ConductivityTable", "1e400 K, 401 W/m/K", "'1e400 K' isn't finite"),
+            ("ConductivityTable", "-5 K, 401 W/m/K", "below 0 K"),
+            # A unit FreeCAD has no name for, a typo away from W/m/K
+            ("ConductivityTable", "300 K, 401 W/mK", "'401 W/mK' isn't a ThermalConductivity"),
+            (
+                "ExpansionTable",
+                "300 K, 1.7e-5 1/C",
+                "'1.7e-5 1/C' isn't a ThermalExpansionCoefficient",
+            ),
+            ("ElasticTable", "300 K, 210000, 0.3", "'210000' has no unit, a Pressure is expected"),
+            ("ElasticTable", "300 K, 119000 MPa, ", "a cell is empty"),
+            # Units.Quantity adds up what stands side by side, or leaves Python on a unit mismatch
+            ("ConductivityTable", "300 K 400 K, 401 W/m/K", "'300 K 400 K' isn't one number"),
+            ("ConductivityTable", "300 K, 401 W/m/K 350 K", "'401 W/m/K 350 K' isn't one number"),
+            ("ConductivityTable", "300 Kelvin, 401 W/m/K", "'300 Kelvin' isn't one number"),
+            ("ConductivityTable", "20 Cel, 401 W/m/K", "'20 Cel' isn't one number"),
+            ("ConductivityTable", "300 e, 401 W/m/K", "'300 e' isn't one number"),
+            # e is a number for the parser, Units.Unit leaves Python on this one too
+            ("ConductivityTable", "300 eCeAK, 401 W/m/K", "'300 eCeAK' isn't one number"),
+            ("ConductivityTable", "\N{FULLWIDTH DIGIT THREE}00 K, 401 W/m/K", "isn't one number"),
+            ("ConductivityTable", "300 K, 401 /", "'401 /' isn't one number"),
+            ("ElasticTable", "300 K, 119 000 MPa, 0.34", "'119 000 MPa' isn't one number"),
+            ("ElasticTable", "300 + 5 K, 119000 MPa, 0.34", "'300 + 5 K' isn't one number"),
+            ("ElasticTable", "300 K, 210 m^9, 0.34", "'210 m^9' isn't one number"),
+            ("ExpansionTable", "300 K, 1/K", "'1/K' isn't one number"),
+            # 1/(K*mm/m) for the parser, (1/K)*mm/m for a reader
+            ("ExpansionTable", "300 K, 1.6e-05 /K*mm/m", "'1.6e-05 /K*mm/m' isn't one number"),
+            ("ExpansionTable", "300 K, 1.6e-05 1/K 1.7e-05 1/K", "1.7e-05 1/K' isn't one number"),
+            ("ExpansionTable", "300 K, 1.6e-05 1/K 300 K", "'1.6e-05 1/K 300 K' isn't one number"),
+            ("ElasticTable", "300 K, 210 m^7*m, 0.34", "'210 m^7*m' isn't one number"),
+            ("ElasticTable", "300 K, 210 m^(4+5), 0.34", "'210 m^(4+5)' isn't one number"),
+            # The parser drops a character it doesn't know
+            ("ConductivityTable", "300 K², 401 W/m/K", "'300 K²' isn't one number"),
+            ("ConductivityTable", "300 Kµ, 401 W/m/K", "'300 Kµ' isn't one number"),
+            ("ElasticTable", "300 K, 210 GPa, 0.3 µaa", "'0.3 µaa' isn't one number"),
+            ("ElasticTable", "300 K, 210 GPa, 30 [%]", "'30 [%]' isn't one number"),
+            ("ConductivityTable", "300 K\nfoo, 401 W/m/K", "isn't one number"),
+        ]
+        for table, row, reason in reasons:
+            with self.assertRaises(ValueError) as caught:
+                read([row], table, "Copper")
+            self.assertIn(reason, str(caught.exception))
+            self.assertIn(f"Edit it in the {table} property of Copper as", str(caught.exception))
+
+    # ********************************************************************************************
+    def test_temperature_table_editor_row(self):
+        import Materials
+        from FreeCAD import Units
+        from femtools import materialtables
+
+        # The array editor keeps the number typed and gives it the unit of the column
+        card = Materials.MaterialManager().getMaterial("1b714d0b-ed2b-4130-86cf-f2282658e2be")
+        column = card.PropertyObjects["ElasticProperties"].Columns[0]
+        self.assertEqual(column.Name, "Temperature")
+        typed = Units.Quantity(250, Units.Quantity("1 " + column.Units).Unit)
+        cells = (typed, Units.Quantity("210 GPa"), Units.Quantity("0.3"))
+        row = ", ".join(str(cell) for cell in cells)
+        if typed.Unit.Type == "Temperature":
+            rows = materialtables.sorted_rows([row], "ElasticTable", "Steel")
+            self.assertEqual(rows[0][0], 250.0)
+        else:
+            # FIXME the models declare this column in C, read as coulomb, it waits on Materials
+            self.assertEqual(column.Units, "C")
+            with self.assertRaises(ValueError) as caught:
+                materialtables.sorted_rows([row], "ElasticTable", "Steel")
+            self.assertIn("C is the coulomb", str(caught.exception))
+            self.assertIn("ElasticTable property of Steel", str(caught.exception))
 
     # ********************************************************************************************
     def input_file_writing_test(
