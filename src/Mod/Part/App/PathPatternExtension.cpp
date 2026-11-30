@@ -622,8 +622,7 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
     );
     const gp_Quaternion tangentCorrection(wantedVertical, angle);
 
-    const gp_Pnt targetOrigin(targetToBody.TranslationPart());
-    const gp_Pnt* anchor = relative ? &originPosition : &targetOrigin;
+    const gp_Pnt* anchor = relative ? &originPosition : nullptr;
 
     std::list<gp_Trsf> transformations;
     for (std::size_t i = 0; i < distances.size(); ++i) {
