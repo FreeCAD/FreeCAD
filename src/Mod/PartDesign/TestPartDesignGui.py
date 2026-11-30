@@ -339,6 +339,78 @@ class CreateSketch(unittest.TestCase):
         param.SetBool("NewSketchUseAttachmentDialog", useAttachmentSaved)
 
 
+class TestBooleanSelection(unittest.TestCase):
+
+    def testPreselectionUsesTipAndLinkTools(self):
+        doc = App.newDocument("BooleanSelection")
+        try:
+            body = doc.addObject("PartDesign::Body", "Result")
+            base = body.newObject("PartDesign::AdditiveBox", "EarlyFeature")
+            base.Length = base.Width = base.Height = 10
+            later = body.newObject("PartDesign::AdditiveBox", "LaterFeature")
+            later.Placement.Base = App.Vector(5, 0, 0)
+            source = doc.addObject("Part::Box", "ToolSource")
+            source.Length, source.Width, source.Height = 1, 2, 2
+            links = []
+            for offset in (2, 4, 6):
+                link = doc.addObject("App::Link", "ToolLink")
+                link.setLink(source)
+                link.LinkCopyOnChange = "Disabled"
+                link.LinkPlacement.Base = App.Vector(offset, 0, 0)
+                links.append(link)
+            doc.recompute()
+
+            Gui.activateView("Gui::View3DInventor", True)
+            Gui.activeView().setActiveObject("pdbody", body)
+            Gui.Selection.clearSelection()
+            Gui.Selection.addSelection(links[0])
+            Gui.Selection.addSelection(base)
+            Gui.Selection.addSelection(links[1])
+            Gui.runCommand("PartDesign_Boolean")
+
+            boolean = doc.getObject("Boolean")
+            self.assertIsNotNone(boolean)
+            self.assertEqual(boolean.BaseFeature, later)
+            self.assertEqual(later.BaseFeature, base)
+            self.assertEqual(body.Tip, boolean)
+            self.assertEqual(boolean.Group, links[:2])
+
+            window = Gui.getMainWindow()
+            operation = window.findChild(QtGui.QComboBox, "comboType")
+            operation.setCurrentIndex(1)
+            self.assertAlmostEqual(boolean.Shape.Volume, later.Shape.Volume - 8)
+            add = window.findChild(QtGui.QToolButton, "buttonBodyAdd")
+            remove = window.findChild(QtGui.QToolButton, "buttonBodyRemove")
+            add.click()
+            remove.click()
+            self.assertFalse(add.isChecked())
+            add.click()
+            self.assertFalse(remove.isChecked())
+            Gui.Selection.addSelection(doc.Name, links[2].Name, "Face1")
+            self.assertEqual(boolean.Group, links)
+
+            tools = window.findChild(QtGui.QListWidget, "listWidgetBodies")
+            tools.setCurrentRow(1)
+            tools.setFocus()
+            Gui.updateGui()
+            delete_key = QtCore.Qt.Key_Backspace if sys.platform == "darwin" else QtCore.Qt.Key_Delete
+            event = QtGui.QKeyEvent(QtCore.QEvent.KeyPress, delete_key, QtCore.Qt.NoModifier)
+            QApplication.sendEvent(tools, event)
+            self.assertEqual(boolean.Group, [links[0], links[2]])
+            self.assertAlmostEqual(boolean.Shape.Volume, later.Shape.Volume - 8)
+            self.assertFalse(later.Shape.isNull())
+            self.assertTrue(all(doc.getObject(link.Name) for link in links))
+
+            Gui.Control.activeTaskDialog().accept()
+            self.assertFalse(Gui.Control.activeDialog())
+            self.assertEqual(boolean.Group, [links[0], links[2]])
+        finally:
+            Gui.Selection.clearSelection()
+            if Gui.Control.activeDialog():
+                Gui.Control.closeDialog()
+            App.closeDocument(doc.Name)
+
+
 class CreateBody(unittest.TestCase):
     def runCreateBody(self):
         recorder = CallableRecordDialog()
