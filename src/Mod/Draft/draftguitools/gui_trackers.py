@@ -1344,8 +1344,8 @@ class gridTracker(Tracker):
 
     def getGridColors(self):
         """Returns grid colors stored in the preferences"""
-        # Older profiles may still contain the previous 100% maximum.
-        gtrans = min(params.get_param("gridTransparency"), 99) / 100.0
+        # Older profiles may contain values above the current maximum.
+        gtrans = min(params.get_param("gridTransparency"), 95) / 100.0
         col = utils.get_rgba_tuple(params.get_param("gridColor"))[:3]
         if params.get_param("coloredGridAxes"):
             vp = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View")

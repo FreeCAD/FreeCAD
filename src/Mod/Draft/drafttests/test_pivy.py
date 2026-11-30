@@ -87,15 +87,15 @@ class DraftPivy(test_base.DraftTestCaseDoc):
             for material in axis_and_label_materials:
                 self.assertAlmostEqual(material.transparency[0], 0.5)
 
-            for percent in (99, 100):
+            for percent in (95, 99, 100):
                 with self.subTest(percent=percent):
                     prefs.SetInt(key, percent)
                     grid.reset()
-                    self.assertAlmostEqual(grid.mat1.transparency[0], 0.998)
-                    self.assertAlmostEqual(grid.mat2.transparency[0], 0.992)
-                    self.assertAlmostEqual(grid._human_material.transparency[0], 0.993)
+                    self.assertAlmostEqual(grid.mat1.transparency[0], 0.99)
+                    self.assertAlmostEqual(grid.mat2.transparency[0], 0.96)
+                    self.assertAlmostEqual(grid._human_material.transparency[0], 0.965)
                     for material in axis_and_label_materials:
-                        self.assertAlmostEqual(material.transparency[0], 0.99)
+                        self.assertAlmostEqual(material.transparency[0], 0.95)
         finally:
             grid.finalize()
             Gui.updateGui()
