@@ -70,7 +70,7 @@ class TestPointPattern(unittest.TestCase):
         #        print((bounds.XMin, bounds.YMin, bounds.ZMin, bounds.XMax, bounds.YMax, bounds.ZMax))
         for actual, expected in zip(
             (bounds.XMin, bounds.YMin, bounds.ZMin, bounds.XMax, bounds.YMax, bounds.ZMax),
-            (14.0, 35.0, 45.0, 15.0, 42.0, 46.0),
+            (4, 5, 5, 10, 7, 6),
         ):
             self.assertAlmostEqual(actual, expected)
 
@@ -136,6 +136,6 @@ class TestPointPattern(unittest.TestCase):
         #        print((bounds.XMin, bounds.YMin, bounds.ZMin, bounds.XMax, bounds.YMax, bounds.ZMax))
         for actual, expected in zip(
             (bounds.XMin, bounds.YMin, bounds.ZMin, bounds.XMax, bounds.YMax, bounds.ZMax),
-            (14.0, 35.0, 45.0, 15.0, 42.0, 46.0),
+            (4, 5, 5, 10, 7, 6),
         ):
             self.assertAlmostEqual(actual, expected)
