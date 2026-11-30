@@ -61,7 +61,6 @@
 
 using namespace Base;
 namespace fs = std::filesystem;
-using namespace std::string_literals;
 
 namespace
 {
@@ -73,15 +72,20 @@ using PythonErrorText = std::array<char, pythonErrorTextSize>;
 fs::path getLibPythonDir()
 {
 #ifdef FC_OS_WIN32
-    HMODULE hModule = NULL;
-    GetModuleHandleExW(
-        GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-        reinterpret_cast<LPCWSTR>(&Py_Initialize),  // NOLINT
-        &hModule
-    );
-    wchar_t path[MAX_PATH];
-    GetModuleFileNameW(hModule, path, MAX_PATH);
-    return fs::path(path).parent_path();
+    HMODULE hModule = nullptr;
+    if (GetModuleHandleExW(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+            reinterpret_cast<LPCWSTR>(&Py_Initialize),  // NOLINT
+            &hModule
+        )) {
+        constexpr DWORD maxPathLength = 32768;  // MAX_PATH would truncate long paths
+        std::wstring path(maxPathLength, L'\0');
+        const DWORD length = GetModuleFileNameW(hModule, path.data(), maxPathLength);
+        if (length > 0 && length < maxPathLength) {
+            path.resize(length);
+            return fs::path(path).parent_path();
+        }
+    }
 #else
     // NOLINTNEXTLINE
     auto initAddr = reinterpret_cast<void*>(&Py_Initialize);
@@ -89,8 +93,8 @@ fs::path getLibPythonDir()
     if (dladdr(initAddr, &info)) {
         return fs::path(info.dli_fname).parent_path().lexically_normal();
     }
-    throw Base::RuntimeError("Failed to configure python environment");
 #endif
+    throw Base::RuntimeError("Failed to configure python environment");
 }
 
 /// An interpreter candidate is a regular, executable file (symlinks are followed).
@@ -293,8 +297,7 @@ void readTracebackData(const Py::Object& errorTraceback, PythonErrorState& state
             );
             // NOLINTEND
             if (file != nullptr) {
-                const auto pref = fs::path::preferred_separator + "src"s
-                    + fs::path::preferred_separator;
+                const auto pref = fs::path("/src/").make_preferred().string();
                 const char* src = strstr(file, pref.c_str());
                 const auto result = std::format_to_n(
                     state.stackTrace.data(),
