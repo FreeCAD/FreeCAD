@@ -6132,8 +6132,8 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>%1 편집</translation>
     </message>
@@ -6883,94 +6883,94 @@ for collision or distance filtering.</source>
       <translation>링크 구문 분석 실패(콜론이 두 개 이상 발견됨)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="251"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="253"/>
       <source>Object {} is neither movable nor attachable, can't edit attachment</source>
       <translation>객체 {}은(는) 이동도 부착도 할 수 없어 부착을 편집할 수 없습니다</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="264"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
       <source>{} is not attachable. The attachment editor can still be used to align the object, but the attachment will not be parametric.</source>
       <translation>{}은(는) 부착할 수 없습니다. 부착 편집기로 객체를 정렬할 수는 있지만 부착은 파라메트릭하지 않습니다.</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="283"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="268"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="285"/>
       <source>Attachment</source>
       <translation>부착</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="269"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="271"/>
       <source>Continue</source>
       <translation>계속</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="354"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="401"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="345"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="392"/>
       <source>Edit attachment of {}</source>
       <translation>{}의 부착 편집</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="471"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="462"/>
       <source>Ignored. Can't attach object to itself!</source>
       <translation>무시됨. 객체를 자기 자신에게 부착할 수 없습니다!</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="479"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="470"/>
       <source>{} depends on object being attached, can't use it for attachment</source>
       <translation>{}은(는) 부착되는 객체에 의존하므로 부착에 사용할 수 없습니다</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="631"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="641"/>
       <source>{} (add {})</source>
       <translation>{} ({} 추가)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="635"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="645"/>
       <source>{} (add more references)</source>
       <translation>{} (참조 더 추가)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="671"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="681"/>
       <source>Reference combinations:</source>
       <translation>참조 조합:</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="686"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="696"/>
       <source>Reference{}</source>
       <translation>참조{}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="693"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="703"/>
       <source>Selecting…</source>
       <translation>선택 중…</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="722"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="732"/>
       <source>Failed to resolve links. {}</source>
       <translation>링크 해석 실패. {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="733"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="743"/>
       <source>Not attached</source>
       <translation>부착되지 않음</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="736"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
       <source>Attached with mode {}</source>
       <translation>{} 모드로 부착됨</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="756"/>
       <source>Error: {}</source>
       <translation>오류: {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="752"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="762"/>
       <source>Attachment Offset (in local coordinates):</source>
       <translation>부착 편위(대상체의 지역 좌표계 내):</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="757"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="767"/>
       <source>Attachment Offset (inactive - not attached):</source>
       <translation>부착 편위(비활성 - 부착되지 않음):</translation>
     </message>
@@ -7834,6 +7834,19 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
   </context>
   <context>
+    <name>TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
+      <source>Linked object</source>
+      <translation type="unfinished">Linked object</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
+      <source>Select Object</source>
+      <translation type="unfinished">Select Object</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternCircularParametersWidget</name>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
@@ -7879,6 +7892,30 @@ Overlapping volumes of the shapes will be removed.</source>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
       <source>Flip binormal direction</source>
       <translation type="unfinished">Flip binormal direction</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternPointParametersWidget</name>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
+      <source>Point object</source>
+      <translation type="unfinished">Point object</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <source>Select Point Object</source>
+      <translation type="unfinished">Select Point Object</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <source>Relative to first</source>
+      <translation type="unfinished">Relative to first</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
+      <source>Origin point index</source>
+      <translation type="unfinished">Origin point index</translation>
     </message>
   </context>
   <context>
@@ -7986,43 +8023,6 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
   </context>
   <context>
-    <name>TaskLinkArrayParameters</name>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
-      <source>Linked object</source>
-      <translation type="unfinished">Linked object</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
-      <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternPointParametersWidget</name>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
-      <source>Point object</source>
-      <translation type="unfinished">Point object</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
-      <source>Select Point Object</source>
-      <translation type="unfinished">Select Point Object</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
-      <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
-    </message>
-  </context>
-  <context>
     <name>Part::FaceMakerBuildFace</name>
     <message>
       <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
@@ -8049,11 +8049,16 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>PartGui::PatternInstanceControls</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>방향 2</translation>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation type="unfinished">Restores this instance</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation type="unfinished">Suppresses this instance</translation>
     </message>
   </context>
   <context>
@@ -8165,19 +8170,6 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation type="unfinished">Restores this instance</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation type="unfinished">Suppresses this instance</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::TaskLinkArrayParameters</name>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
@@ -8280,6 +8272,14 @@ Overlapping volumes of the shapes will be removed.</source>
       <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
       <source>Select an object to link.</source>
       <translation type="unfinished">Select an object to link.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::TaskPatternParameters</name>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>방향 2</translation>
     </message>
   </context>
 </TS>

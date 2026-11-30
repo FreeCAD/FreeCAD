@@ -6149,8 +6149,8 @@ sreang sa radharc 3D don chonair scuabtha.</translation>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>Cuir %1 in Eagar</translation>
     </message>
@@ -6902,94 +6902,94 @@ imbhuailte nó achair.</translation>
       <translation>Theip ar an nasc a pharsáil (tháinig níos mó ná colon amháin)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="251"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="253"/>
       <source>Object {} is neither movable nor attachable, can't edit attachment</source>
       <translation>Níl réad {} inaistrithe ná incheangailte, ní féidir ceangaltán a chur in eagar</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="264"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
       <source>{} is not attachable. The attachment editor can still be used to align the object, but the attachment will not be parametric.</source>
       <translation>Ní féidir {} a cheangal. Is féidir an t-eagarthóir ceangaltán a úsáid fós chun an réad a ailíniú, ach ní bheidh an ceangaltán paraiméadrach.</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="283"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="268"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="285"/>
       <source>Attachment</source>
       <translation>Ceangaltán</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="269"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="271"/>
       <source>Continue</source>
       <translation>Lean ar aghaidh</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="354"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="401"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="345"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="392"/>
       <source>Edit attachment of {}</source>
       <translation>Cuir ceangaltán {} in eagar</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="471"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="462"/>
       <source>Ignored. Can't attach object to itself!</source>
       <translation>Neamhaird déanta air. Ní féidir réad a cheangal leis féin!</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="479"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="470"/>
       <source>{} depends on object being attached, can't use it for attachment</source>
       <translation>Braitheann {} ar an réad atá á cheangal, ní féidir é a úsáid le haghaidh ceangail</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="631"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="641"/>
       <source>{} (add {})</source>
       <translation>{} (cuir {} leis)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="635"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="645"/>
       <source>{} (add more references)</source>
       <translation>{} (cuir tuilleadh tagairtí leis)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="671"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="681"/>
       <source>Reference combinations:</source>
       <translation>Teaglaim tagartha:</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="686"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="696"/>
       <source>Reference{}</source>
       <translation>Tagairt{}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="693"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="703"/>
       <source>Selecting…</source>
       <translation>Ag roghnú…</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="722"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="732"/>
       <source>Failed to resolve links. {}</source>
       <translation>Theip ar naisc a réiteach. {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="733"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="743"/>
       <source>Not attached</source>
       <translation>Gan cheangal</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="736"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
       <source>Attached with mode {}</source>
       <translation>Ceangailte le mód {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="756"/>
       <source>Error: {}</source>
       <translation>Earráid: {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="752"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="762"/>
       <source>Attachment Offset (in local coordinates):</source>
       <translation>Fritháireamh Ceangaltáin (i gcomhordanáidí áitiúla):</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="757"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="767"/>
       <source>Attachment Offset (inactive - not attached):</source>
       <translation>Fritháireamh Ceangail (neamhghníomhach - gan a bheith ceangailte):</translation>
     </message>
@@ -7854,6 +7854,19 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
     </message>
   </context>
   <context>
+    <name>TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
+      <source>Linked object</source>
+      <translation>Réad nasctha</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
+      <source>Select Object</source>
+      <translation>Roghnaigh réad</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternCircularParametersWidget</name>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
@@ -7899,6 +7912,30 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
       <source>Flip binormal direction</source>
       <translation>Aisiompaigh an treo dé-normálta</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternPointParametersWidget</name>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
+      <source>Point object</source>
+      <translation>Réad pointe</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <source>Select Point Object</source>
+      <translation>Roghnaigh réad pointe</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <source>Relative to first</source>
+      <translation>I gcomparáid leis an gcéad cheann</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
+      <source>Origin point index</source>
+      <translation>Innéacs an phointe tionscnaimh</translation>
     </message>
   </context>
   <context>
@@ -8006,43 +8043,6 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
     </message>
   </context>
   <context>
-    <name>TaskLinkArrayParameters</name>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
-      <source>Linked object</source>
-      <translation>Réad nasctha</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
-      <source>Select Object</source>
-      <translation>Roghnaigh réad</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternPointParametersWidget</name>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
-      <source>Point object</source>
-      <translation>Réad pointe</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
-      <source>Select Point Object</source>
-      <translation>Roghnaigh réad pointe</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
-      <source>Relative to first</source>
-      <translation>I gcomparáid leis an gcéad cheann</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>Innéacs an phointe tionscnaimh</translation>
-    </message>
-  </context>
-  <context>
     <name>Part::FaceMakerBuildFace</name>
     <message>
       <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
@@ -8069,11 +8069,16 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>PartGui::PatternInstanceControls</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Treo 2</translation>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Athchóiríonn sé an t-eiseamláir seo</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Cuireann sé an t-eiseamláir seo faoi chois</translation>
     </message>
   </context>
   <context>
@@ -8185,19 +8190,6 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Athchóiríonn sé an t-eiseamláir seo</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Cuireann sé an t-eiseamláir seo faoi chois</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::TaskLinkArrayParameters</name>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
@@ -8300,6 +8292,14 @@ Bainfear imleabhair fhorluiteacha na gcruthanna.</translation>
       <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
       <source>Select an object to link.</source>
       <translation>Roghnaigh réad le nascadh.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::TaskPatternParameters</name>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Treo 2</translation>
     </message>
   </context>
 </TS>

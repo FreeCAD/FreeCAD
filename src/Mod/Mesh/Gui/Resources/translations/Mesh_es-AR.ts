@@ -2264,8 +2264,8 @@ Visite https://openscad.org/ para instalarlo.</translation>
       <translation>Mostrar colores</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderCurvature.cpp" line="475"/>
       <location filename="../../ViewProvider.cpp" line="1701"/>
+      <location filename="../../ViewProviderCurvature.cpp" line="475"/>
       <source>Leave Info Mode</source>
       <translation>Salir del modo de información</translation>
     </message>

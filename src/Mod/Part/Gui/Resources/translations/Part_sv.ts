@@ -6147,8 +6147,8 @@ i 3D-vyn för svepbanan.</translation>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>Redigera %1</translation>
     </message>
@@ -6900,94 +6900,94 @@ för kollisions- eller avståndsfiltrering.</translation>
       <translation>Misslyckades med att analysera länken (mer än ett kolon påträffades)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="251"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="253"/>
       <source>Object {} is neither movable nor attachable, can't edit attachment</source>
       <translation>Objektet {} är varken flyttbart eller bifogat, kan inte redigera bilaga</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="264"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
       <source>{} is not attachable. The attachment editor can still be used to align the object, but the attachment will not be parametric.</source>
       <translation>{} går inte att fästa. Fästredigeraren kan ändå användas för att rikta in objektet, men fästningen blir inte parametrisk.</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="283"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="268"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="285"/>
       <source>Attachment</source>
       <translation>Fästning</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="269"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="271"/>
       <source>Continue</source>
       <translation>Fortsätt</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="354"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="401"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="345"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="392"/>
       <source>Edit attachment of {}</source>
       <translation>Redigera bilaga för {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="471"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="462"/>
       <source>Ignored. Can't attach object to itself!</source>
       <translation>Ignorerat. Ett objekt kan inte fästas vid sig självt!</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="479"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="470"/>
       <source>{} depends on object being attached, can't use it for attachment</source>
       <translation>{} är beroende av objektet som ska fästas och kan därför inte användas som fäste</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="631"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="641"/>
       <source>{} (add {})</source>
       <translation>{} (lägg till {})</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="635"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="645"/>
       <source>{} (add more references)</source>
       <translation>{} (lägg till fler referenser)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="671"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="681"/>
       <source>Reference combinations:</source>
       <translation>Referenskombinationer:</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="686"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="696"/>
       <source>Reference{}</source>
       <translation>Referens{}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="693"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="703"/>
       <source>Selecting…</source>
       <translation>Väljer…</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="722"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="732"/>
       <source>Failed to resolve links. {}</source>
       <translation>Misslyckades med att lösa länkar. {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="733"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="743"/>
       <source>Not attached</source>
       <translation>Inte bifogad</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="736"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
       <source>Attached with mode {}</source>
       <translation>Fäst med läget {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="756"/>
       <source>Error: {}</source>
       <translation>Felmeddelande: {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="752"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="762"/>
       <source>Attachment Offset (in local coordinates):</source>
       <translation>Fästförskjutning (i lokala koordinater):</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="757"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="767"/>
       <source>Attachment Offset (inactive - not attached):</source>
       <translation>Fästförskjutning (inaktiv – inte fäst):</translation>
     </message>
@@ -7852,6 +7852,19 @@ Formernas överlappande volymer tas bort.</translation>
     </message>
   </context>
   <context>
+    <name>TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
+      <source>Linked object</source>
+      <translation>Länkat objekt</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
+      <source>Select Object</source>
+      <translation>Välj objekt</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternCircularParametersWidget</name>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
@@ -7897,6 +7910,30 @@ Formernas överlappande volymer tas bort.</translation>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
       <source>Flip binormal direction</source>
       <translation>Vänd binormalriktning</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternPointParametersWidget</name>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
+      <source>Point object</source>
+      <translation>Punktobjekt</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <source>Select Point Object</source>
+      <translation>Välj punktobjekt</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <source>Relative to first</source>
+      <translation>Relativt den första</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
+      <source>Origin point index</source>
+      <translation>Index för ursprungspunkt</translation>
     </message>
   </context>
   <context>
@@ -8004,43 +8041,6 @@ Formernas överlappande volymer tas bort.</translation>
     </message>
   </context>
   <context>
-    <name>TaskLinkArrayParameters</name>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
-      <source>Linked object</source>
-      <translation>Länkat objekt</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
-      <source>Select Object</source>
-      <translation>Välj objekt</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternPointParametersWidget</name>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
-      <source>Point object</source>
-      <translation>Punktobjekt</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
-      <source>Select Point Object</source>
-      <translation>Välj punktobjekt</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
-      <source>Relative to first</source>
-      <translation>Relativt den första</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>Index för ursprungspunkt</translation>
-    </message>
-  </context>
-  <context>
     <name>Part::FaceMakerBuildFace</name>
     <message>
       <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
@@ -8067,11 +8067,16 @@ Formernas överlappande volymer tas bort.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>PartGui::PatternInstanceControls</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Riktning 2</translation>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Återställer den här instansen</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Undertrycker den här instansen</translation>
     </message>
   </context>
   <context>
@@ -8183,19 +8188,6 @@ Formernas överlappande volymer tas bort.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Återställer den här instansen</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Undertrycker den här instansen</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::TaskLinkArrayParameters</name>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
@@ -8298,6 +8290,14 @@ Formernas överlappande volymer tas bort.</translation>
       <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
       <source>Select an object to link.</source>
       <translation>Välj ett objekt att länka.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::TaskPatternParameters</name>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Riktning 2</translation>
     </message>
   </context>
 </TS>

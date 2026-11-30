@@ -2001,7 +2001,7 @@ If zero, it is equal to Radius2</source>
       <translation>از تمام لبه ها استفاده کنید</translation>
     </message>
     <message>
-      <location filename="../../TaskFilletParameters.cpp" line="204"/>
+      <location filename="../../TaskFilletParameters.cpp" line="205"/>
       <source>Empty fillet created!</source>
       <translation>گردکردن لبه خالی ایجاد شد!</translation>
     </message>
@@ -3586,11 +3586,11 @@ measured along the specified direction</source>
       <translation>هیچ هواپیمای معتبری در این سند وجود ندارد</translation>
     </message>
     <message>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <location filename="../../SketchWorkflow.cpp" line="778"/>
       <location filename="../../ViewProvider.cpp" line="164"/>
-      <location filename="../../ViewProviderDatum.cpp" line="259"/>
       <location filename="../../Command.cpp" line="1194"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
+      <location filename="../../ViewProviderDatum.cpp" line="259"/>
       <source>A dialog is already open in the task panel</source>
       <translation>یک گفتگو از قبل در پانل وظیفه باز است</translation>
     </message>
@@ -3672,11 +3672,11 @@ measured along the specified direction</source>
       <translation>فقط یک ویژگی را در یک بدنه فعال انتخاب کنید.</translation>
     </message>
     <message>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <location filename="../../SketchWorkflow.cpp" line="779"/>
       <location filename="../../ViewProvider.cpp" line="165"/>
-      <location filename="../../ViewProviderDatum.cpp" line="260"/>
       <location filename="../../Command.cpp" line="1195"/>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
+      <location filename="../../ViewProviderDatum.cpp" line="260"/>
       <source>Close this dialog?</source>
       <translation>این گفتگو بسته شود؟</translation>
     </message>
@@ -3965,10 +3965,10 @@ For legacy documents with Part Design objects lacking a body, use the migrate fu
       <translation>برای استفاده از این ویژگی باید به یک شیء بخشی در سند تعلق داشته باشد.</translation>
     </message>
     <message>
-      <location filename="../../ViewProvider.cpp" line="121"/>
-      <location filename="../../ViewProviderTransformed.cpp" line="68"/>
       <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
       <location filename="../../ViewProviderDressUp.cpp" line="71"/>
+      <location filename="../../ViewProvider.cpp" line="121"/>
+      <location filename="../../ViewProviderTransformed.cpp" line="68"/>
       <source>Edit %1</source>
       <translation>%1 را ویرایش کنید</translation>
     </message>
@@ -4958,23 +4958,23 @@ over 90: larger hole radius at the bottom</source>
       <translation>نمی توان عملیات بولی را با شکل پایه نامعتبر انجام داد</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
-      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
-      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
-      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
       <location filename="../../../App/FeaturePipe.cpp" line="529"/>
       <location filename="../../../App/FeaturePipe.cpp" line="554"/>
       <location filename="../../../App/FeaturePipe.cpp" line="572"/>
-      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
+      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
+      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
       <location filename="../../../App/FeatureHelix.cpp" line="419"/>
       <location filename="../../../App/FeatureHelix.cpp" line="435"/>
       <location filename="../../../App/FeatureHelix.cpp" line="453"/>
-      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
+      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
+      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
       <source>Result has multiple solids: enable 'Allow Compound' in the active body.</source>
       <translation>نتیجه چندین جامد دارد: «Allow Compound» را در بدنه فعال فعال کنید.</translation>
     </message>
@@ -5009,11 +5009,11 @@ over 90: larger hole radius at the bottom</source>
       <translation>اکستروژن ذوب شده حاصل پوچ است.</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <location filename="../../../App/FeaturePipe.cpp" line="564"/>
-      <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
       <location filename="../../../App/FeatureHelix.cpp" line="445"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <source>Resulting shape is not a solid</source>
       <translation>شکل حاصل جسم توپر نیست</translation>
     </message>
@@ -5309,8 +5309,8 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed for m
       <translation>Loft: ایجاد وجه از ترسیم دوبعدی - اسکچ ناموفق بود</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureLoft.cpp" line="357"/>
       <location filename="../../../App/FeaturePipe.cpp" line="492"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="357"/>
       <source>Loft: Failed to create shell</source>
       <translation>Loft: ایجاد پوسته ناموفق بود</translation>
     </message>
@@ -5412,8 +5412,8 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <translation>نمی توان ویژگی اولیه را بدون ویژگی پایه کم کرد</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureLoft.cpp" line="408"/>
       <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="408"/>
       <source>Failed to perform boolean operation</source>
       <translation>عملیات بولی انجام نشد</translation>
     </message>
@@ -5961,27 +5961,6 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     </message>
   </context>
   <context>
-    <name>PartDesignGui::ViewProviderDefeaturing</name>
-    <message>
-      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
-      <source>Defeaturing Parameters</source>
-      <translation>پارامترهای مخدوش</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderPathPattern</name>
-    <message>
-      <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
-      <source>Edit Path Pattern</source>
-      <translation>ویرایش الگوی مسیر</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPathPattern.h" line="18"/>
-      <source>Path Pattern Parameters</source>
-      <translation>پارامترهای الگوی مسیر</translation>
-    </message>
-  </context>
-  <context>
     <name>PartDesignGui::ViewProviderCircularPattern</name>
     <message>
       <location filename="../../ViewProviderCircularPattern.h" line="18"/>
@@ -5995,44 +5974,24 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     </message>
   </context>
   <context>
-    <name>BooleanToolSelection</name>
+    <name>PartDesignGui::ViewProviderDefeaturing</name>
     <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="83"/>
-      <source>The result Body cannot be used as a Boolean tool.</source>
-      <translation>نتیجه بدنه نمی تواند به عنوان یک ابزار بولی استفاده شود.</translation>
+      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
+      <source>Defeaturing Parameters</source>
+      <translation>پارامترهای مخدوش</translation>
     </message>
   </context>
   <context>
-    <name>PartDesignGui::TaskFeatureParameters</name>
+    <name>PartDesignGui::ViewProviderPathPattern</name>
     <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
-      <source>%1 fine dragging</source>
-      <translation>کشیدن خوب %1</translation>
+      <location filename="../../ViewProviderPathPattern.h" line="18"/>
+      <source>Path Pattern Parameters</source>
+      <translation>پارامترهای الگوی مسیر</translation>
     </message>
     <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
-      <source>%1 coarse dragging</source>
-      <translation>کشیدن درشت %1</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgFeatureParameters</name>
-    <message>
-      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
-      <source>The feature could not be created with the given parameters.
-The geometry may be invalid or the parameters may be incompatible.
-Adjust the parameters and try again.</source>
-      <translation>ویژگی با پارامترهای داده شده ایجاد نشد.
-هندسه ممکن است نامعتبر باشد یا ممکن است پارامترها ناسازگار باشند.
-پارامترها را تنظیم کنید و دوباره امتحان کنید.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgShapeBinder</name>
-    <message>
-      <location filename="../../TaskShapeBinder.cpp" line="443"/>
-      <source>Input Error</source>
-      <translation>خطای ورودی</translation>
+      <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
+      <source>Edit Path Pattern</source>
+      <translation>ویرایش الگوی مسیر</translation>
     </message>
   </context>
   <context>
@@ -6118,6 +6077,47 @@ Adjust the parameters and try again.</source>
       <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
       <source>Edit Point Pattern</source>
       <translation>ویرایش الگوی نقطه</translation>
+    </message>
+  </context>
+  <context>
+    <name>BooleanToolSelection</name>
+    <message>
+      <location filename="../../TaskBooleanParameters.cpp" line="83"/>
+      <source>The result Body cannot be used as a Boolean tool.</source>
+      <translation>نتیجه بدنه نمی تواند به عنوان یک ابزار بولی استفاده شود.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="443"/>
+      <source>Input Error</source>
+      <translation>خطای ورودی</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="138"/>
+      <source>%1 fine dragging</source>
+      <translation>کشیدن خوب %1</translation>
+    </message>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="141"/>
+      <source>%1 coarse dragging</source>
+      <translation>کشیدن درشت %1</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgFeatureParameters</name>
+    <message>
+      <location filename="../../TaskFeatureParameters.cpp" line="264"/>
+      <source>The feature could not be created with the given parameters.
+The geometry may be invalid or the parameters may be incompatible.
+Adjust the parameters and try again.</source>
+      <translation>ویژگی با پارامترهای داده شده ایجاد نشد.
+هندسه ممکن است نامعتبر باشد یا ممکن است پارامترها ناسازگار باشند.
+پارامترها را تنظیم کنید و دوباره امتحان کنید.</translation>
     </message>
   </context>
 </TS>

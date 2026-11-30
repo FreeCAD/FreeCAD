@@ -6149,8 +6149,8 @@ a hranu alebo obrys pre dráhu ťahania.</translation>
     <message>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="51"/>
       <location filename="../../../BasicShapes/ViewProviderShapes.py" line="59"/>
-      <location filename="../../ViewProvider.cpp" line="53"/>
       <location filename="../../ViewProviderPrimitive.cpp" line="55"/>
+      <location filename="../../ViewProvider.cpp" line="53"/>
       <source>Edit %1</source>
       <translation>Upraviť %1</translation>
     </message>
@@ -6902,94 +6902,94 @@ pri filtrovaní podľa kolízie alebo vzdialenosti.</translation>
       <translation>Odkaz sa nepodarilo spracovať (obsahuje viac než jednu dvojbodku)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="251"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="253"/>
       <source>Object {} is neither movable nor attachable, can't edit attachment</source>
       <translation>Objekt {} nemožno premiestniť ani pripojiť, preto sa jeho pripojenie nedá upraviť</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="264"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
       <source>{} is not attachable. The attachment editor can still be used to align the object, but the attachment will not be parametric.</source>
       <translation>Objekt {} nemožno pripojiť. Editor pripojenia umožní objekt zarovnať, pripojenie však nebude parametrické.</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="283"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="268"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="285"/>
       <source>Attachment</source>
       <translation>Príloha</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="269"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="271"/>
       <source>Continue</source>
       <translation>Pokračovať</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="354"/>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="401"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="345"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="392"/>
       <source>Edit attachment of {}</source>
       <translation>Upraviť pripojenie objektu {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="471"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="462"/>
       <source>Ignored. Can't attach object to itself!</source>
       <translation>Preskočené. Objekt nemožno pripojiť k nemu samému!</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="479"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="470"/>
       <source>{} depends on object being attached, can't use it for attachment</source>
       <translation>Objekt {} závisí od pripájaného objektu, preto ho nemožno použiť na pripojenie</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="631"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="641"/>
       <source>{} (add {})</source>
       <translation>{} (pridať {})</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="635"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="645"/>
       <source>{} (add more references)</source>
       <translation>{} (pridať ďalšie referencie)</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="671"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="681"/>
       <source>Reference combinations:</source>
       <translation>Kombinácie referencií:</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="686"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="696"/>
       <source>Reference{}</source>
       <translation>Referencia{}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="693"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="703"/>
       <source>Selecting…</source>
       <translation>Prebieha výber…</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="722"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="732"/>
       <source>Failed to resolve links. {}</source>
       <translation>Odkazy sa nepodarilo nájsť. {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="733"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="743"/>
       <source>Not attached</source>
       <translation>Nepriložené</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="736"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
       <source>Attached with mode {}</source>
       <translation>Pripojené v režime {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="756"/>
       <source>Error: {}</source>
       <translation>Chyba: {}</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="752"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="762"/>
       <source>Attachment Offset (in local coordinates):</source>
       <translation>Posun prílohy (v miestnych súradniciach):</translation>
     </message>
     <message>
-      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="757"/>
+      <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="767"/>
       <source>Attachment Offset (inactive - not attached):</source>
       <translation>Posun prílohy (neaktívne - nepriložené):</translation>
     </message>
@@ -7854,6 +7854,19 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
+    <name>TaskLinkArrayParameters</name>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
+      <source>Linked object</source>
+      <translation>Prepojený objekt</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
+      <source>Select Object</source>
+      <translation>Vybrať objekt</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternCircularParametersWidget</name>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
@@ -7899,6 +7912,30 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
       <source>Flip binormal direction</source>
       <translation>Obrátiť smer binormály</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternPointParametersWidget</name>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
+      <source>Point object</source>
+      <translation>Bodový objekt</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <source>Select Point Object</source>
+      <translation>Vybrať bodový objekt</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
+      <source>Relative to first</source>
+      <translation>Relatívne k prvému</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
+      <source>Origin point index</source>
+      <translation>Index počiatočného bodu</translation>
     </message>
   </context>
   <context>
@@ -8006,43 +8043,6 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
-    <name>TaskLinkArrayParameters</name>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
-      <source>Linked object</source>
-      <translation>Prepojený objekt</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
-      <source>Select Object</source>
-      <translation>Vybrať objekt</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternPointParametersWidget</name>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="19"/>
-      <source>Point object</source>
-      <translation>Bodový objekt</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
-      <source>Select Point Object</source>
-      <translation>Vybrať bodový objekt</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
-      <source>Relative to first</source>
-      <translation>Relatívne k prvému</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation>Index počiatočného bodu</translation>
-    </message>
-  </context>
-  <context>
     <name>Part::FaceMakerBuildFace</name>
     <message>
       <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
@@ -8069,11 +8069,16 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>PartGui::PatternInstanceControls</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Smer 2</translation>
+      <location filename="../../PatternInstanceControls.cpp" line="226"/>
+      <source>Restores this instance</source>
+      <translation>Obnoví túto inštanciu</translation>
+    </message>
+    <message>
+      <location filename="../../PatternInstanceControls.cpp" line="231"/>
+      <source>Suppresses this instance</source>
+      <translation>Potlačí túto inštanciu</translation>
     </message>
   </context>
   <context>
@@ -8185,19 +8190,6 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::PatternInstanceControls</name>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="226"/>
-      <source>Restores this instance</source>
-      <translation>Obnoví túto inštanciu</translation>
-    </message>
-    <message>
-      <location filename="../../PatternInstanceControls.cpp" line="231"/>
-      <source>Suppresses this instance</source>
-      <translation>Potlačí túto inštanciu</translation>
-    </message>
-  </context>
-  <context>
     <name>PartGui::TaskLinkArrayParameters</name>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
@@ -8300,6 +8292,14 @@ Prekrývajúce sa objemy tvarov sa odstránia.</translation>
       <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
       <source>Select an object to link.</source>
       <translation>Vyberte objekt, na ktorý má odkaz smerovať.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::TaskPatternParameters</name>
+    <message>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Smer 2</translation>
     </message>
   </context>
 </TS>

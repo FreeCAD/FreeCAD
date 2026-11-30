@@ -1636,6 +1636,24 @@ Poznámka: Momentálne vyberá iba nepripojené súčiastky. Súčiastky, ktoré
     </message>
   </context>
   <context>
+    <name>Assembly_CreateJointRigidGroup</name>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="413"/>
+      <source>Select at least 2 components to create a rigid group</source>
+      <translation>Na vytvorenie tuhej skupiny vyberte aspoň 2 komponenty</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="536"/>
+      <source>Create Rigid Group</source>
+      <translation>Vytvoriť tuhú skupinu</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateJoint.py" line="542"/>
+      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
+      <translation>&lt;p&gt;Vytvorí tuhú skupinu.&lt;/p&gt;&lt;p&gt;Tuhá skupina natrvalo spojí vybrané komponenty do jedného pevného celku.&lt;/p&gt;</translation>
+    </message>
+  </context>
+  <context>
     <name>Assembly_CreateSnapshot</name>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="49"/>
@@ -1659,24 +1677,6 @@ Poznámka: Momentálne vyberá iba nepripojené súčiastky. Súčiastky, ktoré
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
       <translation>Obnoviť snímku stavu</translation>
-    </message>
-  </context>
-  <context>
-    <name>Assembly_CreateJointRigidGroup</name>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="413"/>
-      <source>Select at least 2 components to create a rigid group</source>
-      <translation>Na vytvorenie tuhej skupiny vyberte aspoň 2 komponenty</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="536"/>
-      <source>Create Rigid Group</source>
-      <translation>Vytvoriť tuhú skupinu</translation>
-    </message>
-    <message>
-      <location filename="../../../CommandCreateJoint.py" line="542"/>
-      <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Vytvorí tuhú skupinu.&lt;/p&gt;&lt;p&gt;Tuhá skupina natrvalo spojí vybrané komponenty do jedného pevného celku.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
