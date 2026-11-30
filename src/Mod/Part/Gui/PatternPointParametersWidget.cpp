@@ -32,6 +32,13 @@ PatternPointParametersWidget::PatternPointParametersWidget(QWidget* parent)
             Q_EMIT parametersChanged();
         }
     });
+    connect(ui->relativeToFirst, &QCheckBox::toggled, this, [this](bool newValue) {
+        if (!blockUpdate && distanceBasedIndexProperty) {
+            distanceBasedIndexProperty->setValue(newValue);
+            updateVisibility();
+            Q_EMIT parametersChanged();
+        }
+    });
 }
 
 PatternPointParametersWidget::~PatternPointParametersWidget() = default;
@@ -39,12 +46,14 @@ PatternPointParametersWidget::~PatternPointParametersWidget() = default;
 void PatternPointParametersWidget::bindProperty(
     App::PropertyLinkSub* pointObject,
     App::PropertyBool* relativeToFirst,
-    App::PropertyInteger* originPointIndex
+    App::PropertyInteger* originPointIndex,
+    App::PropertyBool* distanceBasedIndex
 )
 {
     pointObjectProperty = pointObject;
     relativeToFirstProperty = relativeToFirst;
     originPointIndexProperty = originPointIndex;
+    distanceBasedIndexProperty = distanceBasedIndex;
     updateUI();
 }
 
@@ -57,7 +66,8 @@ void PatternPointParametersWidget::updateUI()
     updatePointObjectButton();
     ui->originPointIndex->setValue(static_cast<int>(originPointIndexProperty->getValue()));
     ui->relativeToFirst->setChecked(relativeToFirstProperty->getValue());
-    ui->originPointIndex->setEnabled(!ui->relativeToFirst->isChecked());
+    ui->distanceBasedIndex->setChecked(distanceBasedIndexProperty->getValue());
+    updateVisibility();
 }
 
 void PatternPointParametersWidget::getPointObject(
@@ -72,6 +82,11 @@ void PatternPointParametersWidget::getPointObject(
 bool PatternPointParametersWidget::getRelativeToFirst() const
 {
     return ui->relativeToFirst->isChecked();
+}
+
+bool PatternPointParametersWidget::getDistanceBasedIndex() const
+{
+    return ui->distanceBasedIndex->isChecked();
 }
 
 int PatternPointParametersWidget::getOriginPointIndex() const
@@ -95,5 +110,8 @@ void PatternPointParametersWidget::updatePointObjectButton()
 
 void PatternPointParametersWidget::updateVisibility()
 {
-    ui->originPointIndex->setVisible(ui->relativeToFirst->isChecked());
+    const bool relativeToFirst = ui->relativeToFirst->isChecked();
+    ui->originPointIndex->setVisible(relativeToFirst);
+    ui->originPointLabel->setVisible(relativeToFirst);
+    ui->distanceBasedIndex->setVisible(relativeToFirst);
 }

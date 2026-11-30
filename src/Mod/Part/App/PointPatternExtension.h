@@ -27,6 +27,7 @@ public:
     App::PropertyLinkSub PointObject;
     App::PropertyInteger OriginPointIndex;
     App::PropertyBool RelativeToFirst;
+    App::PropertyBool DistanceBasedIndex;
 
     std::list<gp_Trsf> calculateTransformations() const;
     bool identityTransformSuppressed() const;

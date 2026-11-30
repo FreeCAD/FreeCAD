@@ -323,14 +323,16 @@ void TaskPatternParameters::setupPointPatternParameterUI(
     QObject* signalContext,
     App::PropertyLinkSub* pointObject,
     App::PropertyBool* relativeToFirst,
-    App::PropertyInteger* originPointIndex
+    App::PropertyInteger* originPointIndex,
+    App::PropertyBool* distanceBasedIndex
 )
 {
     pointParametersWidget = new PatternPointParametersWidget(parent);
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(pointParametersWidget);
-    pointParametersWidget->bindProperty(pointObject, relativeToFirst, originPointIndex);
+    pointParametersWidget
+        ->bindProperty(pointObject, relativeToFirst, originPointIndex, distanceBasedIndex);
 
     QObject::connect(
         pointParametersWidget,
