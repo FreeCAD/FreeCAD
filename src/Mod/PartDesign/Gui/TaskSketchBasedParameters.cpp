@@ -44,6 +44,7 @@
 
 #include "TaskSketchBasedParameters.h"
 #include "ReferenceSelection.h"
+#include "Utils.h"
 
 using namespace PartDesignGui;
 using namespace Gui;
@@ -350,11 +351,12 @@ bool TaskDlgSketchBasedParameters::accept()
         throw Base::TypeError("Bad object processed in the sketch based dialog.");
     }
 
-    // First verify that the feature can be built and then hide the profile as otherwise
-    // it will remain hidden if the feature's recompute fails
+    // Verify that the feature can be built before hiding the profile as otherwise
+    // it will remain hidden if the feature's recompute fails.
     if (TaskDlgFeatureParameters::accept()) {
-        App::DocumentObject* sketch = feature->Profile.getValue();
-        Gui::cmdAppObjectHide(sketch);
+        if (!keepProfileVisible(*feature)) {
+            Gui::cmdAppObjectHide(feature->Profile.getValue());
+        }
         return true;
     }
 

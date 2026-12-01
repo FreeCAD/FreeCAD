@@ -23,6 +23,7 @@
  ***************************************************************************/
 
 
+#include <App/Application.h>
 #include <App/Document.h>
 #include <Gui/Application.h>
 #include <Gui/Command.h>
@@ -146,6 +147,11 @@ void Workbench::setupContextMenu(const char* recipient, Gui::MenuItem* item) con
 void Workbench::activated()
 {
     Gui::Workbench::activated();
+    auto preferences = App::GetApplication().GetParameterGroupByPath(
+        "User parameter:BaseApp/Preferences/Mod/PartDesign"
+    );
+    bool keepVisible = preferences->GetBool("KeepSubElementProfileVisible", false);
+    preferences->SetBool("KeepSubElementProfileVisible", keepVisible);
 
     WorkflowManager::init();
 

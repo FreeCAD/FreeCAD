@@ -495,3 +495,82 @@ class TestDatumPlane(unittest.TestCase):
         )
 
         self.assertEqual(packed_color, color)
+
+
+class TestSubElementProfileVisibility(unittest.TestCase):
+    def setUp(self):
+        # Set ProfileVisibility=true and create a simple sketch
+        prefs = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/PartDesign")
+        self.key = "KeepSubElementProfileVisible"
+        self.prefs = prefs
+        if any(name == self.key and kind == "Boolean" for kind, name, _ in prefs.GetContents() or []):
+            self.addCleanup(prefs.SetBool, self.key, prefs.GetBool(self.key))
+        else:
+            self.addCleanup(prefs.RemBool, self.key)
+        prefs.SetBool(self.key, True)
+
+        self.addCleanup(FreeCADGui.activateWorkbench, FreeCADGui.activeWorkbench().name())
+        FreeCADGui.activateWorkbench("PartDesignWorkbench")
+        self.doc = FreeCAD.newDocument("ProfileVisibility")
+        self.addCleanup(FreeCAD.closeDocument, self.doc.Name)
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        FreeCADGui.activeView().setActiveObject("pdbody", body)
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length = box.Width = box.Height = 10
+        self.sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        self.sketch.Placement = FreeCAD.Placement(FreeCAD.Vector(0, 0, 10), FreeCAD.Rotation())
+        self.sketch.MakeInternals = True
+        for x in (3, 7):
+            circle = Part.Circle(FreeCAD.Vector(x, 5, 0), FreeCAD.Vector(0, 0, 1), 1)
+            self.sketch.addGeometry(circle, False)
+        self.doc.recompute()
+        self.sketch.Visibility = True
+
+    def startFeature(self, command, *regions):
+        FreeCADGui.Selection.clearSelection()
+        if regions:
+            for region in regions:
+                FreeCADGui.Selection.addSelection(self.sketch, region)
+        else:
+            FreeCADGui.Selection.addSelection(self.sketch)
+        FreeCADGui.runCommand("PartDesign_" + command)
+        dialog = FreeCADGui.Control.activeTaskDialog()
+        self.assertIsNotNone(dialog)
+        return dialog
+
+    def acceptFeature(self, command, *regions):
+        self.startFeature(command, *regions).accept()
+        self.assertIsNone(FreeCADGui.Control.activeTaskDialog())
+        feature = self.doc.getObject(command)
+        self.assertTrue(feature.isValid(), feature.State)
+        self.assertTrue(feature.Shape.isValid())
+        self.assertEqual(feature.Profile[0], self.sketch)
+        self.assertEqual([sub for sub in feature.Profile[1] if sub], list(regions))
+        return feature
+
+    def testPadRegion(self):
+        self.acceptFeature("Pad", "InternalFace1")
+        self.assertTrue(self.sketch.Visibility)
+
+    def testDefaultHidesRegion(self):
+        self.prefs.RemBool(self.key)
+        self.acceptFeature("Pad", "InternalFace1")
+        self.assertFalse(self.sketch.Visibility)
+
+    def testWholeSketch(self):
+        self.acceptFeature("Pad")
+        self.assertFalse(self.sketch.Visibility)
+
+    def testPocketRegionsAndEdit(self):
+        pocket = self.acceptFeature("Pocket", "InternalFace1", "InternalFace2")
+        self.assertTrue(self.sketch.Visibility)
+        self.assertLess(pocket.Shape.Volume, self.doc.Box.Shape.Volume)
+        self.sketch.Visibility = False
+        FreeCADGui.activeDocument().setEdit(pocket.Name)
+        FreeCADGui.Control.activeTaskDialog().accept()
+        self.assertFalse(self.sketch.Visibility)
+
+    def testCancelPad(self):
+        self.startFeature("Pad", "InternalFace1").reject()
+        self.assertTrue(self.sketch.Visibility)
+        self.assertIsNone(self.doc.getObject("Pad"))

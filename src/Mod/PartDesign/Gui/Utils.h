@@ -31,6 +31,7 @@ namespace PartDesign
 {
 class Body;
 class Feature;
+class ProfileBased;
 }  // namespace PartDesign
 
 namespace App
@@ -99,6 +100,9 @@ PartDesign::Body* getBodyFor(
 
 App::Part* getPartFor(const App::DocumentObject*, bool messageIfNot);
 App::Part* getActivePart();
+
+/// Retrieve setting for keeping profile visible when based on a partial sketch selection
+bool keepProfileVisible(const PartDesign::ProfileBased& feature);
 
 /// Fix sketch support after moving a free sketch into a body
 void fixSketchSupport(Sketcher::SketchObject* sketch);
