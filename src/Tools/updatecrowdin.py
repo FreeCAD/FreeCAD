@@ -455,7 +455,9 @@ def normalizeCatalog(root: ET.Element) -> None:
             parent,
             "message",
             lambda node: (
-                node.findtext("source", ""), node.findtext("comment", ""), node.get("id", "")
+                node.findtext("source", ""),
+                node.findtext("comment", ""),
+                node.get("id", ""),
             ),
         )
 
