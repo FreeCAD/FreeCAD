@@ -484,7 +484,9 @@ class NotificationsAction: public QWidgetAction
 public:
     NotificationsAction(QWidget* parent)
         : QWidgetAction(parent)
-    {}
+    {
+        setDefaultWidget(makeWidget());
+    }
 
     NotificationsAction(const NotificationsAction&) = delete;
     NotificationsAction(NotificationsAction&&) = delete;
@@ -667,17 +669,16 @@ public:
         return tableWidget->size();
     }
 
-protected:
-    /// creates the Notifications Widget
-    QWidget* createWidget(QWidget* parent) override
+private:
+    QWidget* makeWidget()
     {
         // NOLINTBEGIN
-        QWidget* notificationsWidget = new QWidget(parent);
+        QWidget* notificationsWidget = new QWidget();
 
         QHBoxLayout* layout = new QHBoxLayout(notificationsWidget);
         notificationsWidget->setLayout(layout);
 
-        tableWidget = new QTreeWidget(parent);
+        tableWidget = new QTreeWidget(notificationsWidget);
         tableWidget->setColumnCount(3);
 
         QStringList headers;
@@ -732,7 +733,6 @@ protected:
         return notificationsWidget;
     }
 
-private:
     /// utility function to return the number of Notification Items meeting the functor/lambda
     /// criteria
     int getCurrently(std::function<bool(const NotificationItem*)> F) const
