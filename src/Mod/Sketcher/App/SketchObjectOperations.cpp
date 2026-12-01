@@ -328,53 +328,26 @@ int SketchObject::fillet(int GeoId1, int GeoId2, const Base::Vector3d& refPnt1,
         // [GeoId1, GeoId2, ..., arc, newId1, newId2]
 
         if (createCorner) {
-            // If the lines don't intersect, there's no original corner to work with so
-            // don't try to transfer the constraints. But we should delete line length and equal
-            // constraints and constraints on the affected endpoints because they're about
-            // to move unpredictably.
-            if (!arePointsCoincident(GeoId1, PosId1, GeoId2, PosId2)) {
-                // Delete constraints on the endpoints
-                delConstraintOnPoint(GeoId1, PosId1, false);
-                delConstraintOnPoint(GeoId2, PosId2, false);
+            // Add construction geometry
+            auto splitCornerPiece = [&](int& geoId, PointPos pos, const Base::Vector3d& point) -> std::pair<int, bool>
+            {
+                int highest = getHighestCurveIndex();
 
-                // Delete line length and equal constraints
-                const std::vector<Constraint*>& constraints = this->Constraints.getValues();
-                std::vector<int> deleteme;
-                for (int i = 0; i < int(constraints.size()); i++) {
-                    const Constraint* c = constraints[i];
-                    if (c->Type == Sketcher::Distance || c->Type == Sketcher::Equal) {
-                        bool line1 = c->First == GeoId1 && c->FirstPos == PointPos::none;
-                        bool line2 = c->First == GeoId2 && c->FirstPos == PointPos::none;
-                        if (line1 || line2) {
-                            deleteme.push_back(i);
-                        }
-                    }
+                split(geoId, point);
+                int newId = highest + 1;
+
+                const bool needsSwap = pos == PointPos::start;
+                if(needsSwap) {
+                    std::swap(newId, geoId);
                 }
-                delConstraints(std::move(deleteme), DeleteOption::NoSolve);
-            }
-            else {
-                // Add construction geometry
 
-                auto splitCornerPiece = [&](int& geoId, PointPos pos, const Base::Vector3d& point) -> std::pair<int, bool>
-                {
-                    int highest = getHighestCurveIndex();
+                setConstruction(newId, true);
 
-                    split(geoId, point);
-                    int newId = highest + 1;
+                return {newId, needsSwap};
+            };
 
-                    const bool needsSwap = pos == PointPos::start;
-                    if(needsSwap) {
-                        std::swap(newId, geoId);
-                    }
-
-                    setConstruction(newId, true);
-
-                    return {newId, needsSwap};
-                };
-
-                std::tie(newId1, swapped1) = splitCornerPiece(GeoId1, PosId1, p1);
-                std::tie(newId2, swapped2) = splitCornerPiece(GeoId2, PosId2, p2);
-            }
+            std::tie(newId1, swapped1) = splitCornerPiece(GeoId1, PosId1, p1);
+            std::tie(newId2, swapped2) = splitCornerPiece(GeoId2, PosId2, p2);
         }
         else {
             delConstraintOnPoint(GeoId1, PosId1, false);
