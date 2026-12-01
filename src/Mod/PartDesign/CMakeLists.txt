@@ -208,6 +208,7 @@ set(PartDesignThreadDefines
     Resources/Thread/BSW.FCStd
     Resources/Thread/BSF.FCStd
     Resources/Thread/WhitS.FCStd
+    Resources/Thread/WhitSDecimal.FCStd
     Resources/Thread/ISOTyre.FCStd
 )
 

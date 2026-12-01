@@ -188,6 +188,10 @@ public:
     bool threadIsExternalOnly(const int threadType) const;
     int getRTypeVariant(const int threadType) const;
     int getRTypeBase(const int threadType) const;
+    int getDecimalVariant(const int threadType) const;
+    int getDecimalBase(const int threadType) const;
+    bool threadSeriesFirst(const int threadType) const;
+    double roundCustomThreadSize(const int threadType, const double size) const;
     std::vector<int> getThreadTypeGroupMembers(const int threadType) const;
     std::vector<int> getThreadSeriesGroupMembers(const int threadType) const;
     std::string getThreadDesignations(
@@ -273,6 +277,8 @@ public:
         bool pitchSelectable;
         bool allowsLeftHand;
         std::string rTypeOf;
+        std::string decimalOf;
+        bool seriesFirst {false};
         std::filesystem::path file;
         std::vector<std::string> sketches;
         std::vector<std::string> spreadsheets;

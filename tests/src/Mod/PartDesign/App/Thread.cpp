@@ -941,9 +941,9 @@ TEST_F(ThreadTest, ExternalThreadModeledM24Signature)
     EXPECT_NEAR(signature.zmin, -0.374583462836048, 1e-3);
     EXPECT_NEAR(signature.zmax, 24.3745345419815, 1e-3);
 
-    EXPECT_EQ(signature.faces, 36);
-    EXPECT_EQ(signature.edges, 142);
-    EXPECT_EQ(signature.vertices, 284);
+    EXPECT_EQ(signature.faces, 37);
+    EXPECT_EQ(signature.edges, 144);
+    EXPECT_EQ(signature.vertices, 288);
 
     EXPECT_NEAR(thread->Diameter.getValue(), 24.0, 1e-9);
     EXPECT_FALSE(thread->IsInternal.getValue());

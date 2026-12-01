@@ -49,7 +49,7 @@ namespace PartDesign
 namespace
 {
 constexpr double supportDiameterTolerance = 0.001;
-constexpr double threadTrimFuzzyValue = 1e-4;
+constexpr double threadTrimFuzzyValue = 1e-3;
 }
 
 PROPERTY_SOURCE(PartDesign::Thread, PartDesign::DressUp)
@@ -926,6 +926,29 @@ bool Thread::isThreadTruncated() const
     return ThreadTruncated.getValue() && allowsTruncation();
 }
 
+bool Thread::isSeriesFirst() const
+{
+    if (!ThreadType.isValid() || std::string(ThreadType.getValueAsString()) == "None") {
+        return false;
+    }
+    try {
+        return threadUtils.threadSeriesFirst(ThreadType.getValue());
+    }
+    catch (const Base::Exception&) {
+        return false;
+    }
+}
+
+std::vector<std::string> Thread::getThreadSeriesNames(int threadType) const
+{
+    try {
+        return threadUtils.getThreadSeries(threadType);
+    }
+    catch (const Base::Exception&) {
+        return {};
+    }
+}
+
 bool Thread::hasThreadClasses() const
 {
     if (!ThreadType.isValid() || std::string(ThreadType.getValueAsString()) == "None") {
@@ -1076,6 +1099,26 @@ int Thread::getRTypeBase(int threadType) const
     }
 }
 
+int Thread::getDecimalVariant(int threadType) const
+{
+    try {
+        return threadUtils.getDecimalVariant(threadType);
+    }
+    catch (const Base::Exception&) {
+        return -1;
+    }
+}
+
+int Thread::getDecimalBase(int threadType) const
+{
+    try {
+        return threadUtils.getDecimalBase(threadType);
+    }
+    catch (const Base::Exception&) {
+        return -1;
+    }
+}
+
 void Thread::updateThreadClasses()
 {
     std::vector<std::string> classes {"None"};
@@ -1100,11 +1143,13 @@ void Thread::updateThreadTypeEnums()
 
     const std::vector<std::string> ids = threadUtils.getThreadTypeEnums();
     if (ids == ThreadType.getEnumVector() || !ThreadType.isValid()) {
+        syncThreadTypeName();
         return;
     }
 
     const std::string savedId = ThreadType.getValueAsString();
     if (std::find(ids.begin(), ids.end(), savedId) == ids.end()) {
+        syncThreadTypeName();
         return;
     }
 
@@ -1113,6 +1158,19 @@ void Thread::updateThreadTypeEnums()
     ThreadType.setEnums(ids);
     if (!savedPitch.empty() && ThreadSizePitch.isPartOf(savedPitch.c_str())) {
         ThreadSizePitch.setValue(savedPitch.c_str());
+    }
+    syncThreadTypeName();
+}
+
+void Thread::syncThreadTypeName()
+{
+    if (!ThreadType.isValid()) {
+        return;
+    }
+    const long index = ThreadType.getValue();
+    if (index >= 0 && static_cast<size_t>(index) < ThreadTypeName.getEnumVector().size()
+        && (!ThreadTypeName.isValid() || ThreadTypeName.getValue() != index)) {
+        ThreadTypeName.setValue(index);
     }
 }
 
@@ -1231,6 +1289,23 @@ void Thread::updateTruncationStatus(bool applyDefault)
     truncationStandard = standard;
 }
 
+void Thread::roundCustomThreadSize()
+{
+    if (!UseCustomThreadSize.getValue() || !allowsCustomSize()) {
+        return;
+    }
+    try {
+        const double size = CustomThreadSize.getValue();
+        const double rounded = threadUtils.roundCustomThreadSize(ThreadType.getValue(), size);
+        if (std::abs(rounded - size) > Precision::Confusion()) {
+            CustomThreadSize.setValue(rounded);
+        }
+    }
+    catch (const Base::Exception& e) {
+        Base::Console().warning("Thread: %s\n", e.what());
+    }
+}
+
 void Thread::seedCustomThreadValues()
 {
     if (!ThreadType.isValid() || !ThreadSize.isValid()) {
@@ -1285,6 +1360,8 @@ try {
                 updateThreadSizePitches();
                 updateCustomPropertyStatus();
                 updateTruncationStatus(true);
+                roundCustomThreadSize();
+                syncThreadTypeName();
             }
         }
         else {
@@ -1318,13 +1395,26 @@ try {
         updateThreadSizePitches();
         updateThreadDesignation();
     }
+    else if (prop == &ThreadTypeName) {
+        if (!isRestoring() && ThreadTypeName.isValid()) {
+            const long index = ThreadTypeName.getValue();
+            if (static_cast<size_t>(index) < ThreadType.getEnumVector().size()
+                && (!ThreadType.isValid() || ThreadType.getValue() != index)) {
+                ThreadType.setValue(index);
+            }
+        }
+    }
     else if (prop == &UseCustomThreadPitch || prop == &UseCustomThreadSize) {
         if (!isRestoring()) {
             seedCustomThreadValues();
+            roundCustomThreadSize();
         }
         updateThreadDesignation();
     }
     else if (prop == &CustomThreadPitch || prop == &CustomThreadSize) {
+        if (prop == &CustomThreadSize && !isRestoring()) {
+            roundCustomThreadSize();
+        }
         updateThreadDesignation();
     }
     else if (prop == &ThreadSizePitch || prop == &ThreadDirection || prop == &ThreadClass

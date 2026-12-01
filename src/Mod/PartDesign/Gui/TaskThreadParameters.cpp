@@ -25,10 +25,12 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 #include <QWidget>
 #include <QAbstractItemView>
 #include <QEvent>
+#include <QFormLayout>
 #include <QLineEdit>
 #include <QVariant>
 
@@ -150,6 +152,13 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
         &QCheckBox::toggled,
         this,
         &TaskThreadParameters::threadTruncatedChanged
+    );
+
+    connect(
+        ui->sizeTypeCombo,
+        qOverload<int>(&QComboBox::currentIndexChanged),
+        this,
+        &TaskThreadParameters::threadSizeTypeChanged
     );
 
     connect(
@@ -520,6 +529,51 @@ void TaskThreadParameters::threadTruncatedChanged(bool checked)
     recomputeFeature();
 }
 
+void TaskThreadParameters::threadSizeTypeChanged(int index)
+{
+    if (index < 0) {
+        return;
+    }
+
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread) {
+        return;
+    }
+
+    const bool decimal = index == 1;
+    const int currentType = thread->ThreadType.getValue();
+    int threadType = -1;
+    if (decimal) {
+        threadType = thread->getDecimalVariant(currentType);
+        if (threadType < 0 && thread->getDecimalBase(currentType) < 0) {
+            for (const int member : thread->getThreadSeriesGroupMembers(currentType)) {
+                threadType = thread->getDecimalVariant(member);
+                if (threadType >= 0) {
+                    break;
+                }
+            }
+        }
+    }
+    else {
+        threadType = thread->getDecimalBase(currentType);
+    }
+    if (threadType < 0 || threadType == currentType) {
+        return;
+    }
+
+    const double diameter = getCurrentSizeDiameter();
+    setupTransaction();
+    thread->ThreadType.setValue(threadType);
+    const int sizeIndex = findNearestSizeIndex(threadType, diameter);
+    if (sizeIndex >= 0 && sizeIndex != thread->ThreadSize.getValue()) {
+        thread->ThreadSize.setValue(sizeIndex);
+    }
+
+    updateFieldVisibility();
+
+    recomputeFeature();
+}
+
 void TaskThreadParameters::threadSizeChanged(int index)
 {
     if (index < 0) {
@@ -576,9 +630,50 @@ void TaskThreadParameters::threadSeriesChanged(int index)
     }
 
     const QVariant typeData = ui->seriesCombo->itemData(index, Qt::UserRole);
+    const bool seriesFirst = thread->isSeriesFirst();
     setupTransaction();
     if (!typeData.isValid()) {
+        if (!seriesFirst) {
+            thread->UseCustomThreadPitch.setValue(true);
+            recomputeFeature();
+            return;
+        }
+
+        const int currentType = thread->ThreadType.getValue();
+        const double currentDiameter = getCurrentSizeDiameter();
+        double currentPitch = 0.0;
+        try {
+            currentPitch = thread->getThreadPitch();
+        }
+        catch (const Base::Exception&) {
+        }
+
+        int customType = currentType;
+        if (thread->getDecimalBase(currentType) < 0 && thread->getDecimalVariant(currentType) < 0) {
+            for (const int member : thread->getThreadSeriesGroupMembers(currentType)) {
+                if (thread->getDecimalVariant(member) >= 0) {
+                    customType = member;
+                    break;
+                }
+            }
+        }
+        if (customType != currentType) {
+            thread->ThreadType.setValue(customType);
+            const int sizeIndex = findNearestSizeIndex(customType, currentDiameter);
+            if (sizeIndex >= 0 && sizeIndex != thread->ThreadSize.getValue()) {
+                thread->ThreadSize.setValue(sizeIndex);
+            }
+        }
+        if (currentPitch > 0.0) {
+            thread->CustomThreadPitch.setValue(currentPitch);
+        }
+        if (currentDiameter > 0.0) {
+            thread->CustomThreadSize.setValue(currentDiameter);
+        }
         thread->UseCustomThreadPitch.setValue(true);
+        if (thread->allowsCustomSize()) {
+            thread->UseCustomThreadSize.setValue(true);
+        }
         recomputeFeature();
         return;
     }
@@ -586,15 +681,21 @@ void TaskThreadParameters::threadSeriesChanged(int index)
     const int threadType = typeData.toInt();
     const std::string series
         = ui->seriesCombo->itemData(index, Qt::UserRole + 1).toString().toStdString();
-    const double diameter = getCurrentSizeDiameter();
+    const bool leavingCustomSize = seriesFirst && thread->getCustomThreadValues().size.has_value();
+    const double diameter = leavingCustomSize ? thread->CustomThreadSize.getValue()
+                                              : getCurrentSizeDiameter();
 
     if (thread->UseCustomThreadPitch.getValue()) {
         thread->UseCustomThreadPitch.setValue(false);
     }
+    if (seriesFirst && thread->UseCustomThreadSize.getValue()) {
+        thread->UseCustomThreadSize.setValue(false);
+    }
     if (threadType != thread->ThreadType.getValue()) {
         thread->ThreadType.setValue(threadType);
     }
-    const int sizeIndex = findSizeIndex(threadType, diameter);
+    const int sizeIndex = seriesFirst ? findNearestSizeIndex(threadType, diameter)
+                                      : findSizeIndex(threadType, diameter);
     if (sizeIndex >= 0 && sizeIndex != thread->ThreadSize.getValue()) {
         thread->ThreadSize.setValue(sizeIndex);
     }
@@ -746,6 +847,7 @@ void TaskThreadParameters::populateStandardCombo()
     const std::vector<std::string> names = thread->ThreadTypeName.getEnumVector();
     const int currentType = thread->ThreadType.getValue();
     const int currentBase = thread->getRTypeBase(currentType);
+    const int currentDecimalBase = thread->getDecimalBase(currentType);
     int selected = -1;
     int sameGroupItem = -1;
     std::vector<int> groupedTypes;
@@ -761,6 +863,9 @@ void TaskThreadParameters::populateStandardCombo()
         if (rTypeBase >= 0 && thread->threadTypeMatchesFace(rTypeBase)) {
             continue;
         }
+        if (thread->getDecimalBase(i) >= 0) {
+            continue;
+        }
 
         std::vector<int> members = thread->getThreadTypeGroupMembers(i);
         if (members.empty()) {
@@ -774,7 +879,8 @@ void TaskThreadParameters::populateStandardCombo()
         const auto inMembers = [&members](int type) {
             return type >= 0 && std::find(members.begin(), members.end(), type) != members.end();
         };
-        const bool currentInGroup = inMembers(currentType) || inMembers(currentBase);
+        const bool currentInGroup = inMembers(currentType) || inMembers(currentBase)
+            || inMembers(currentDecimalBase);
         int itemType = i;
         if (currentInGroup && thread->threadTypeMatchesFace(currentType)) {
             itemType = currentType;
@@ -814,6 +920,7 @@ void TaskThreadParameters::populateStandardCombo()
 
     populateStyleCombo();
     populateRTypeCheck();
+    populateSizeTypeCombo();
     ui->standardCombo->setToolTip(ui->standardCombo->currentText());
     ui->standardCombo->view()->setMinimumWidth(ui->standardCombo->view()->sizeHintForColumn(0));
 }
@@ -844,6 +951,60 @@ void TaskThreadParameters::populateTruncatedCheck()
 
     QSignalBlocker blocker(ui->truncatedCheck);
     ui->truncatedCheck->setChecked(thread->ThreadTruncated.getValue());
+}
+
+void TaskThreadParameters::populateSizeTypeCombo()
+{
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread) {
+        return;
+    }
+
+    QSignalBlocker blocker(ui->sizeTypeCombo);
+    if (ui->sizeTypeCombo->count() == 0) {
+        ui->sizeTypeCombo->addItem(tr("Fractional"));
+        ui->sizeTypeCombo->addItem(tr("Decimal"));
+    }
+    const bool decimal = thread->getDecimalBase(thread->ThreadType.getValue()) >= 0;
+    ui->sizeTypeCombo->setCurrentIndex(decimal ? 1 : 0);
+}
+
+bool TaskThreadParameters::isSizeTypeAvailable() const
+{
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread) {
+        return false;
+    }
+    const int currentType = thread->ThreadType.getValue();
+    if (thread->getDecimalBase(currentType) >= 0 || thread->getDecimalVariant(currentType) >= 0) {
+        return true;
+    }
+    if (!thread->getCustomThreadValues().pitch) {
+        return false;
+    }
+    const std::vector<int> members = thread->getThreadSeriesGroupMembers(currentType);
+    return std::any_of(members.begin(), members.end(), [&thread](int member) {
+        return thread->getDecimalVariant(member) >= 0;
+    });
+}
+
+int TaskThreadParameters::findNearestSizeIndex(int threadType, double diameter) const
+{
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread) {
+        return -1;
+    }
+    const std::vector<double> values = thread->getThreadDiameterValues(threadType);
+    int nearest = -1;
+    double nearestDistance = std::numeric_limits<double>::max();
+    for (size_t index = 0; index < values.size(); ++index) {
+        const double distance = std::abs(values[index] - diameter);
+        if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = static_cast<int>(index);
+        }
+    }
+    return nearest;
 }
 
 void TaskThreadParameters::populateStyleCombo()
@@ -929,13 +1090,17 @@ void TaskThreadParameters::populateSizeCombo()
     QSignalBlocker blocker(ui->diameterCombo);
     ui->diameterCombo->clear();
 
-    const bool customAllowed = thread->allowsCustomSize();
+    const bool seriesFirst = thread->isSeriesFirst();
+    const bool customAllowed = !seriesFirst && thread->allowsCustomSize();
     if (customAllowed) {
         ui->diameterCombo->addItem(tr("Custom"));
     }
 
+    const std::vector<int> sizeMembers = seriesFirst
+        ? std::vector<int> {static_cast<int>(thread->ThreadType.getValue())}
+        : getSizeGroupMembers();
     std::vector<std::pair<double, std::string>> sizes;
-    for (const int member : getSizeGroupMembers()) {
+    for (const int member : sizeMembers) {
         const std::vector<double> values = thread->getThreadDiameterValues(member);
         const std::vector<std::string> labels = thread->getThreadDiameterLabels(member);
         for (size_t index = 0; index < values.size() && index < labels.size(); ++index) {
@@ -981,28 +1146,55 @@ void TaskThreadParameters::populateSeriesCombo()
         ? thread->ThreadSeries.getValueAsString()
         : "";
     const double diameter = getCurrentSizeDiameter();
+    const bool customPitch = thread->getCustomThreadValues().pitch.has_value();
     int selected = -1;
 
-    for (const int member : getSizeGroupMembers()) {
-        const int sizeIndex = findSizeIndex(member, diameter);
-        if (sizeIndex < 0) {
-            continue;
+    const auto addSeries = [&](int member, const std::string& series) {
+        const QString text = QString::fromStdString(series);
+        ui->seriesCombo->addItem(text);
+        const int item = ui->seriesCombo->count() - 1;
+        ui->seriesCombo->setItemData(item, QVariant(member), Qt::UserRole);
+        ui->seriesCombo->setItemData(item, QVariant(text), Qt::UserRole + 1);
+        if (!customPitch && member == currentType && series == currentSeries) {
+            selected = item;
         }
-        for (const auto& series : thread->getThreadSeriesForSize(member, sizeIndex)) {
-            const QString text = QString::fromStdString(series);
-            ui->seriesCombo->addItem(text);
-            const int item = ui->seriesCombo->count() - 1;
-            ui->seriesCombo->setItemData(item, QVariant(member), Qt::UserRole);
-            ui->seriesCombo->setItemData(item, QVariant(text), Qt::UserRole + 1);
-            if (member == currentType && series == currentSeries) {
-                selected = item;
+    };
+
+    if (thread->isSeriesFirst()) {
+        const int decimalBase = thread->getDecimalBase(currentType);
+        const int fractionalType = decimalBase >= 0 ? decimalBase : currentType;
+        std::vector<int> members = thread->getThreadSeriesGroupMembers(fractionalType);
+        if (members.empty()) {
+            members.push_back(fractionalType);
+        }
+        for (const int member : members) {
+            int itemType = member;
+            if (decimalBase >= 0) {
+                const int variant = thread->getDecimalVariant(member);
+                if (variant >= 0) {
+                    itemType = variant;
+                }
+            }
+            for (const auto& series : thread->getThreadSeriesNames(itemType)) {
+                addSeries(itemType, series);
+            }
+        }
+    }
+    else {
+        for (const int member : getSizeGroupMembers()) {
+            const int sizeIndex = findSizeIndex(member, diameter);
+            if (sizeIndex < 0) {
+                continue;
+            }
+            for (const auto& series : thread->getThreadSeriesForSize(member, sizeIndex)) {
+                addSeries(member, series);
             }
         }
     }
 
     if (thread->allowsCustomPitch()) {
         ui->seriesCombo->addItem(tr("Custom"));
-        if (thread->getCustomThreadValues().pitch) {
+        if (customPitch) {
             selected = ui->seriesCombo->count() - 1;
         }
     }
@@ -1036,6 +1228,35 @@ void TaskThreadParameters::updateCustomFields()
     }
 }
 
+void TaskThreadParameters::arrangeThreadTypeRows(bool seriesFirst)
+{
+    if (seriesFirst == seriesFirstRows) {
+        return;
+    }
+    seriesFirstRows = seriesFirst;
+
+    QFormLayout* layout = ui->threadTypeLayout;
+    const auto takeWidgets = [layout](QWidget* field) {
+        const QFormLayout::TakeRowResult taken = layout->takeRow(field);
+        QWidget* label = taken.labelItem ? taken.labelItem->widget() : nullptr;
+        QWidget* widget = taken.fieldItem ? taken.fieldItem->widget() : nullptr;
+        delete taken.labelItem;
+        delete taken.fieldItem;
+        return std::make_pair(label, widget);
+    };
+    const auto seriesRow = takeWidgets(ui->seriesCombo);
+    const auto sizeTypeRow = takeWidgets(ui->sizeTypeCombo);
+
+    int row = -1;
+    QFormLayout::ItemRole role = QFormLayout::LabelRole;
+    layout->getWidgetPosition(seriesFirst ? ui->labelDiameter : ui->labelCustomPitch, &row, &role);
+    if (row < 0) {
+        row = layout->rowCount();
+    }
+    layout->insertRow(row, seriesRow.first, seriesRow.second);
+    layout->insertRow(row + 1, sizeTypeRow.first, sizeTypeRow.second);
+}
+
 void TaskThreadParameters::updateFieldVisibility()
 {
     auto thread = getObject<PartDesign::Thread>();
@@ -1046,16 +1267,28 @@ void TaskThreadParameters::updateFieldVisibility()
     const auto custom = thread->getCustomThreadValues();
     const bool customSize = custom.size.has_value();
     const bool customPitch = custom.pitch.has_value();
-    const bool seriesVisible = ui->seriesCombo->count() > 0 && !customSize;
+    const bool seriesFirst = thread->isSeriesFirst();
+    arrangeThreadTypeRows(seriesFirst);
+    ui->labelSeries->setText(seriesFirst ? tr("Series") : tr("Pitch series"));
+
+    const bool seriesVisible = ui->seriesCombo->count() > 0 && (seriesFirst || !customSize);
     const bool pitchVisible = thread->isPitchSelectable() && !customPitch;
     const bool classVisible = thread->hasThreadClasses();
     const bool directionVisible = thread->allowsLeftHand();
     const bool truncatedVisible = thread->allowsTruncation();
+    const bool sizeTypeVisible = isSizeTypeAvailable() && (seriesFirst || !customSize);
+    const bool sizeListVisible = !(seriesFirst && customSize);
 
+    ui->labelDiameter->setVisible(sizeListVisible);
+    ui->diameterCombo->setVisible(sizeListVisible);
+    ui->labelCustomSize->setVisible(seriesFirst && customSize);
     ui->customSizeField->setVisible(customSize);
 
     ui->labelSeries->setVisible(seriesVisible);
     ui->seriesCombo->setVisible(seriesVisible);
+
+    ui->labelSizeType->setVisible(sizeTypeVisible);
+    ui->sizeTypeCombo->setVisible(sizeTypeVisible);
 
     ui->labelCustomPitch->setVisible(customPitch);
     ui->customPitchField->setVisible(customPitch);

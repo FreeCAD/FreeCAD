@@ -117,6 +117,8 @@ public:
     bool allowsCustomSize() const;
     bool allowsTruncation() const;
     bool isThreadTruncated() const;
+    bool isSeriesFirst() const;
+    std::vector<std::string> getThreadSeriesNames(int threadType) const;
     bool hasThreadClasses() const;
     std::vector<int> getThreadTypeGroupMembers(int threadType) const;
     std::vector<int> getThreadSeriesGroupMembers(int threadType) const;
@@ -129,6 +131,8 @@ public:
     ThreadUtils::CustomThreadValues getCustomThreadValues() const;
     int getRTypeVariant(int threadType) const;
     int getRTypeBase(int threadType) const;
+    int getDecimalVariant(int threadType) const;
+    int getDecimalBase(int threadType) const;
 
     enum class FaceKind
     {
@@ -152,6 +156,8 @@ private:
     void updateThreadSizePitches();
     void updateCustomPropertyStatus();
     void updateTruncationStatus(bool applyDefault);
+    void roundCustomThreadSize();
+    void syncThreadTypeName();
     void seedCustomThreadValues();
     std::string getThreadSeriesName() const;
     ThreadExtent resolveThreadExtent(const Part::TopoShape& base);

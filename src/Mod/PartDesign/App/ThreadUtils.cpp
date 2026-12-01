@@ -26,6 +26,7 @@
 #include <cctype>
 #include <iterator>
 #include <cmath>
+#include <numeric>
 #include <iomanip>
 #include <numbers>
 #include <limits>
@@ -107,7 +108,7 @@ constexpr bool useExtendedWhitworthRoot = true;
 bool isWhitworthThread(const std::string& threadType)
 {
     return threadType == "BSP" || threadType == "BSW" || threadType == "BSF"
-        || threadType == "WhitS";
+        || threadType == "WhitS" || threadType == "WhitSDecimal";
 }
 
 const std::vector<std::string>& ansiPipeThreadIds()
@@ -178,7 +179,8 @@ bool isTruncationOffered(const ThreadUtils::ThreadDefinition& definition)
 
 bool designatesTruncation(const std::string& threadType)
 {
-    return threadType == "BSW" || threadType == "BSF" || threadType == "WhitS";
+    return threadType == "BSW" || threadType == "BSF" || threadType == "WhitS"
+        || threadType == "WhitSDecimal";
 }
 
 double truncationDiameterOffset(const ThreadUtils::ThreadDefinition& definition, double pitch)
@@ -230,6 +232,35 @@ std::string formatTrimmedDecimal(double value, int maxDecimals)
         }
     }
     return text;
+}
+
+std::string formatMixedFraction(double inches)
+{
+    constexpr long denominator = 64;
+    const long total = std::lround(inches * denominator);
+    const long whole = total / denominator;
+    long numerator = total % denominator;
+    if (numerator == 0) {
+        return std::to_string(whole);
+    }
+    long reducedDenominator = denominator;
+    const long divisor = std::gcd(numerator, reducedDenominator);
+    numerator /= divisor;
+    reducedDenominator /= divisor;
+    const std::string fraction = std::to_string(numerator) + "/" + std::to_string(reducedDenominator);
+    return whole > 0 ? std::to_string(whole) + " " + fraction : fraction;
+}
+
+double fractionalSizeStep(double inches)
+{
+    constexpr double tolerance = 1e-9;
+    if (inches <= 1.5 + tolerance) {
+        return 1.0 / 32.0;
+    }
+    if (inches <= 6.0 + tolerance) {
+        return 1.0 / 16.0;
+    }
+    return 1.0 / 8.0;
 }
 
 double parseThreadValue(const std::string& value)
@@ -529,6 +560,7 @@ const char* ThreadUtils::ThreadTypeEnums[] = {
     "UNRF",
     "UNREF",
     "WhitS",
+    "WhitSDecimal",
     nullptr
 };
 
@@ -1275,6 +1307,53 @@ int ThreadUtils::getRTypeBase(const int threadType) const
     return -1;
 }
 
+int ThreadUtils::getDecimalVariant(const int threadType) const
+{
+    const auto& definitions = getThreadDefinitions();
+    const auto& definition = checkedThreadDefinition(definitions, threadType);
+    if (!definition.decimalOf.empty()) {
+        return -1;
+    }
+    for (size_t index = 0; index < definitions.size(); ++index) {
+        if (static_cast<int>(index) != threadType && definitions[index].decimalOf == definition.id) {
+            return static_cast<int>(index);
+        }
+    }
+    return -1;
+}
+
+int ThreadUtils::getDecimalBase(const int threadType) const
+{
+    const auto& definitions = getThreadDefinitions();
+    const auto& definition = checkedThreadDefinition(definitions, threadType);
+    if (definition.decimalOf.empty()) {
+        return -1;
+    }
+    for (size_t index = 0; index < definitions.size(); ++index) {
+        if (static_cast<int>(index) != threadType && definitions[index].id == definition.decimalOf
+            && definitions[index].decimalOf.empty()) {
+            return static_cast<int>(index);
+        }
+    }
+    return -1;
+}
+
+bool ThreadUtils::threadSeriesFirst(const int threadType) const
+{
+    return getSeriesGroupLeader(threadType).seriesFirst;
+}
+
+double ThreadUtils::roundCustomThreadSize(const int threadType, const double size) const
+{
+    if (!std::isfinite(size) || size <= 0.0 || getDecimalVariant(threadType) < 0) {
+        return size;
+    }
+    const double inches = size / 25.4;
+    const double step = fractionalSizeStep(inches);
+    const double rounded = std::round(inches / step) * step;
+    return rounded > 0.0 ? rounded * 25.4 : step * 25.4;
+}
+
 std::vector<int> ThreadUtils::getThreadTypeGroupMembers(const int threadType) const
 {
     const auto& definitions = getThreadDefinitions();
@@ -1302,7 +1381,8 @@ std::vector<int> ThreadUtils::getThreadSeriesGroupMembers(const int threadType) 
 {
     const auto& definitions = getThreadDefinitions();
     const int rTypeBase = getRTypeBase(threadType);
-    const int baseType = rTypeBase >= 0 ? rTypeBase : threadType;
+    const int decimalBase = getDecimalBase(threadType);
+    const int baseType = rTypeBase >= 0 ? rTypeBase : decimalBase >= 0 ? decimalBase : threadType;
     const ThreadTypeGroup* group
         = findThreadTypeGroup(definitions[baseType].id, ThreadTypeSelector::PitchSeries);
     if (!group) {
@@ -1322,6 +1402,12 @@ std::vector<int> ThreadUtils::getThreadSeriesGroupMembers(const int threadType) 
         int member = static_cast<int>(found - definitions.begin());
         if (rTypeBase >= 0) {
             member = getRTypeVariant(member);
+            if (member < 0) {
+                continue;
+            }
+        }
+        else if (decimalBase >= 0) {
+            member = getDecimalVariant(member);
             if (member < 0) {
                 continue;
             }
@@ -1445,9 +1531,15 @@ std::string ThreadUtils::buildThreadDesignation(
             return result + handSuffix;
         }
 
-        if (id == "BSW" || id == "BSF" || id == "WhitS") {
-            const std::string whitworthCode = id == "WhitS" && !isCustom ? "Whit S" : seriesCode;
-            std::string result = size + " in - " + threadsPerInch() + " " + whitworthCode
+        if (id == "BSW" || id == "BSF" || id == "WhitS" || id == "WhitSDecimal") {
+            const bool selectedSeries = id == "WhitS" || id == "WhitSDecimal";
+            const std::string whitworthCode = selectedSeries && !isCustom ? "Whit S" : seriesCode;
+            const std::string whitworthSize = custom.size
+                ? (getDecimalVariant(threadType) >= 0
+                       ? formatMixedFraction(selection.majorDiameter / 25.4)
+                       : formatTrimmedDecimal(selection.majorDiameter / 25.4, 4))
+                : size;
+            std::string result = whitworthSize + " in - " + threadsPerInch() + " " + whitworthCode
                 + (leftHanded ? ", LH" : "");
             if (hasClass) {
                 std::string lowerClass = threadClass;
@@ -3087,6 +3179,8 @@ std::optional<ThreadUtils::ThreadDefinition> ThreadUtils::findMetadata(App::Docu
     readBool("CustomSize", definition.customSize);
     readUnit("CustomSizeUnit", definition.customSizeUnit, {"mm", "in"});
     readString("CustomSeriesDesignation", definition.customSeriesDesignation);
+    readString("DecimalOf", definition.decimalOf);
+    readBool("SeriesFirst", definition.seriesFirst);
 
     if (auto* prop = varset->getPropertyByName("Truncated")) {
         if (auto* boolProp = dynamic_cast<App::PropertyBool*>(prop)) {

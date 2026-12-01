@@ -87,6 +87,10 @@ protected:
     void populateStyleCombo();
     void populateRTypeCheck();
     void populateTruncatedCheck();
+    void populateSizeTypeCombo();
+    bool isSizeTypeAvailable() const;
+    void arrangeThreadTypeRows(bool seriesFirst);
+    int findNearestSizeIndex(int threadType, double diameter) const;
     void populateSizeCombo();
     void populateSeriesCombo();
     void updateCustomFields();
@@ -99,6 +103,7 @@ private Q_SLOTS:
     void threadStyleChanged(int index);
     void threadRTypeChanged(bool checked);
     void threadTruncatedChanged(bool checked);
+    void threadSizeTypeChanged(int index);
     void threadSizeChanged(int index);
     void threadSeriesChanged(int index);
     void threadSizePitchChanged(int index);
@@ -125,6 +130,7 @@ private:
     };
 
     std::unique_ptr<Ui_TaskThreadParameters> ui;
+    bool seriesFirstRows {false};
 
     using Connection = fastsignals::scoped_connection;
     Connection connectPropChanged;
