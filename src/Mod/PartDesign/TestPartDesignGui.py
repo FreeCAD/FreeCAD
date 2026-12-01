@@ -503,7 +503,9 @@ class TestSubElementProfileVisibility(unittest.TestCase):
         prefs = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/PartDesign")
         self.key = "KeepSubElementProfileVisible"
         self.prefs = prefs
-        if any(name == self.key and kind == "Boolean" for kind, name, _ in prefs.GetContents() or []):
+        if any(
+            name == self.key and kind == "Boolean" for kind, name, _ in prefs.GetContents() or []
+        ):
             self.addCleanup(prefs.SetBool, self.key, prefs.GetBool(self.key))
         else:
             self.addCleanup(prefs.RemBool, self.key)

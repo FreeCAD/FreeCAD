@@ -1234,8 +1234,10 @@ void finishProfileBased(const Gui::Command* cmd, const Part::Feature* sketch, Ap
 
     // Hide the associated sketch unless only part it was used and the option to keep it visible is set
     if (sketch && sketch->isDerivedFrom<Part::Part2DObject>()
-        && !(feature && feature->Profile.getValue() == sketch
-             && PartDesignGui::keepProfileVisible(*feature))) {
+        && !(
+            feature && feature->Profile.getValue() == sketch
+            && PartDesignGui::keepProfileVisible(*feature)
+        )) {
         FCMD_OBJ_HIDE(sketch);
     }
     finishFeature(cmd, Feat);
