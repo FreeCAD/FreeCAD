@@ -52,6 +52,15 @@ class DrawHatchTest(unittest.TestCase):
 
         self.assertTrue("Up-to-date" in hatch.State)
 
+    def testRemoveViewRemovesHatch(self):
+        """Tests if the hatch is removed with its view"""
+        hatch = FreeCAD.ActiveDocument.addObject("TechDraw::DrawHatch", "Hatch")
+        hatch.Source = (self.view, ["Face0"])
+        FreeCAD.ActiveDocument.recompute()
+
+        FreeCAD.ActiveDocument.removeObject(self.view.Name)
+        self.assertIsNone(FreeCAD.ActiveDocument.getObject("Hatch"))
+
 
 if __name__ == "__main__":
     unittest.main()
