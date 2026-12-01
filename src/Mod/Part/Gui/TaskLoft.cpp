@@ -94,12 +94,13 @@ LoftWidget::~LoftWidget()
 
 #include <TopoDS_Edge.hxx>
 
-bool EdgeClosed(const TopoDS_Edge& edge) {
+bool EdgeClosed(const TopoDS_Edge& edge)
+{
     if (edge.IsNull()) {
         return false;
     }
     TopoDS_Vertex vFirst = TopExp::FirstVertex(edge);
-    TopoDS_Vertex vLast  = TopExp::LastVertex(edge);
+    TopoDS_Vertex vLast = TopExp::LastVertex(edge);
     return !vFirst.IsNull() && !vLast.IsNull() && vFirst.IsSame(vLast);
 }
 
@@ -151,12 +152,12 @@ void LoftWidget::findShapes()
             }
         }
 
-        if(!viable) {
+        if (!viable) {
             TopExp_Explorer xp2(shape, TopAbs_EDGE);
             allClosed = true;
             for (; xp2.More() && wireCount <= 1; xp2.Next(), wireCount++) {
-		if(!EdgeClosed(TopoDS::Edge(xp2.Current()))) {
-//                if (!BRep_Tool::IsClosed(TopoDS::Edge(xp2.Current()))) {
+                if (!EdgeClosed(TopoDS::Edge(xp2.Current()))) {
+                    //                if (!BRep_Tool::IsClosed(TopoDS::Edge(xp2.Current()))) {
                     allClosed = false;
                 }
             }
