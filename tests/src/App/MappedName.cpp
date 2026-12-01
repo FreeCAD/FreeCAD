@@ -7,6 +7,7 @@
 
 #include <string>
 #include <utility>
+#include <vector>
 
 // NOLINTBEGIN(readability-magic-numbers)
 
@@ -823,7 +824,7 @@ TEST(MappedName, find)
     EXPECT_EQ(mappedName.find(""), 0);
     EXPECT_EQ(mappedName.find(std::string("")), 0);
     EXPECT_EQ(mappedName.find("TEST"), 0);
-    EXPECT_EQ(mappedName.find("STPO"), -1);  // sentence must be fully contained in data or postfix
+    EXPECT_EQ(mappedName.find("STPO"), 2);  // found across data and postfix
     EXPECT_EQ(mappedName.find("POST"), 4);
     EXPECT_EQ(mappedName.find("POST", 4), 4);
     EXPECT_EQ(mappedName.find("POST", 5), -1);
@@ -869,7 +870,7 @@ TEST(MappedName, rfind)
     EXPECT_EQ(mappedName.rfind(""), mappedName.size());
     EXPECT_EQ(mappedName.rfind(std::string("")), mappedName.size());
     EXPECT_EQ(mappedName.rfind("TEST"), 11);
-    EXPECT_EQ(mappedName.rfind("STPO"), -1);  // sentence must be fully contained in data or postfix
+    EXPECT_EQ(mappedName.rfind("STPO"), 2);  // found across data and postfix
     EXPECT_EQ(mappedName.rfind("POST"), 4);
     EXPECT_EQ(mappedName.rfind("POST", 4), 4);
     EXPECT_EQ(mappedName.rfind("POST", 3), -1);
@@ -922,6 +923,8 @@ TEST(MappedName, endswith)
     // Act & Assert
     EXPECT_EQ(mappedName.endsWith("TEST"), false);
     EXPECT_EQ(mappedName.endsWith("FIX"), true);
+    EXPECT_EQ(mappedName.endsWith("STPOSTFIX"), true);  // across data and postfix
+    EXPECT_EQ(mappedName.endsWith("XTPOSTFIX"), false);
 }
 
 TEST(MappedName, endsWithPreservesEmbeddedNullBytes)
@@ -955,6 +958,48 @@ TEST(MappedName, startsWith)
     EXPECT_EQ(mappedName.startsWith("TEST"), true);
     EXPECT_EQ(mappedName.startsWith(std::string("TEST")), true);
     EXPECT_EQ(mappedName.startsWith("WASD"), false);
+}
+
+TEST(MappedName, searchMatchesJoinedText)
+{
+    // Searching must not depend on where the name is split into data and postfix:
+    // compare with the joined text for every name of up to 6 bytes over {a, b}.
+    const std::vector<std::string> texts {"a", "b", "ab", "ba", "aa", "bb", "aab", "abb", "bab"};
+    for (int length = 0; length <= 6; ++length) {
+        for (int bits = 0; bits < (1 << length); ++bits) {
+            std::string whole;
+            for (int i = 0; i < length; ++i) {
+                whole += (bits & (1 << i)) != 0 ? 'b' : 'a';
+            }
+            for (int split = 1; split <= length; ++split) {
+                const Data::MappedName mappedName(
+                    Data::MappedName(whole.substr(0, split)),
+                    whole.substr(split)
+                );
+                for (const auto& text : texts) {
+                    const auto expected = [](std::size_t pos) {
+                        return pos == std::string::npos ? -1 : static_cast<int>(pos);
+                    };
+                    const auto info = whole.substr(0, split) + '|' + whole.substr(split) + " " + text;
+                    EXPECT_EQ(mappedName.find(text), expected(whole.find(text))) << info;
+                    EXPECT_EQ(mappedName.rfind(text), expected(whole.rfind(text))) << info;
+                    EXPECT_EQ(mappedName.endsWith(text), whole.ends_with(text)) << info;
+                    EXPECT_EQ(mappedName.startsWith(text), whole.starts_with(text)) << info;
+                    for (int start = 0; start < length; ++start) {
+                        EXPECT_EQ(mappedName.find(text, start), expected(whole.find(text, start)))
+                            << info << " from " << start;
+                        EXPECT_EQ(mappedName.rfind(text, start), expected(whole.rfind(text, start)))
+                            << info << " from " << start;
+                        EXPECT_EQ(
+                            mappedName.startsWith(text, start),
+                            std::string_view(whole).substr(start).starts_with(text)
+                        ) << info
+                          << " at " << start;
+                    }
+                }
+            }
+        }
+    }
 }
 
 TEST(MappedName, findTagInElementNameHexPositiveIndexNonrecursive)
