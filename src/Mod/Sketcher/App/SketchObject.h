@@ -659,8 +659,7 @@ public:
     // the PosIds as values associated with the keys.
     const std::map<int, Sketcher::PointPos> getAllCoincidentPoints(int GeoId, PointPos PosId);
 
-    /// retrieves for a Vertex number a list with all coincident points (sharing a single
-    /// coincidence constraint)
+    /// Returns points linked to the given point by a single coincidence or endpoint tangency.
     void getDirectlyCoincidentPoints(
         int GeoId,
         PointPos PosId,
@@ -673,20 +672,20 @@ public:
         std::vector<PointPos>& PosIdList
     ) const;
 
-    /// Returns two synced lists of all the geometries connecting GeoId1 and GeoId2.
-    /// GeoIds3 will only contain the GeoId1, except using verticesOnly = true, in which case it
-    /// could be GeoId2 for some entries.
-    /// If includePointOnObject == false, it'll only include Coincident constraint, so the output
-    /// will automatically only be vertices.
-    /// If PointOnObject constraints are included, the output can contain edges, use verticesOnly =
-    /// true to return the vertex connected to the edge instead of the edge itself
-    /// ignoreMidPoints ignores constraints using PointPos::mid
-    int getDirectlyCoincidentPoints(
+    /// Appends the geometry IDs and positions of points connecting GeoId1 and GeoId2
+    /// to parallel lists and returns the resulting list size. Coincidence chains can
+    /// pass through intermediate points and, if includeTangencies is true, through
+    /// endpoint-to-endpoint tangencies.
+    /// With includePointOnObject, a connection on an edge of GeoId1 is reported as
+    /// (GeoId1, PointPos::none) unless verticesOnly requests the connected vertex.
+    /// Set ignoreMidPoints to skip constraints involving PointPos::mid.
+    int getCommonCoincidentPoints(
         int GeoId1,
         int GeoId2,
         std::vector<int>& GeoIds3,
         std::vector<PointPos>& PosIds3,
         bool includePointOnObject = false,
+        bool includeTangencies = true,
         bool verticesOnly = false,
         bool ignoreMidPoints = false
     ) const;
