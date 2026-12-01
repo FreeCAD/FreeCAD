@@ -3,11 +3,13 @@
 #include <gtest/gtest.h>
 
 #include <array>
+#include <sstream>
 #include <boost/core/ignore_unused.hpp>
 
 #include <App/Application.h>
 #include <App/ComplexGeoData.h>
 #include <Base/BoundBox.h>
+#include <Base/Reader.h>
 #include <Base/Writer.h>
 #include <src/App/InitApplication.h>
 
@@ -467,6 +469,23 @@ TEST_F(ComplexGeoDataTest, saveDocFileWithElementMap)
 
 TEST_F(ComplexGeoDataTest, restoreStream)
 {}
+
+TEST_F(ComplexGeoDataTest, restoreStreamCreatesElementMap)
+{
+    // Arrange
+    std::istringstream stream("1 EDGE1 KeyB 0");
+    Base::Reader reader(stream, "ElementMap", 0);
+
+    // Act
+    cgd().RestoreDocFile(reader);
+
+    // Assert
+    EXPECT_FALSE(cgd().isRestoreFailed());
+    auto elements = cgd().getElementMap();
+    ASSERT_EQ(elements.size(), 1);
+    EXPECT_EQ(elements.front().index, Data::IndexedName("EDGE", 1));
+    EXPECT_EQ(elements.front().name.toString(), "KeyB");
+}
 
 TEST_F(ComplexGeoDataTest, traceElement)
 {  // This test barely scratches the surface; see the ToposhapeExtension traceElement test for more

@@ -622,10 +622,10 @@ void ComplexGeoData::restoreStream(std::istream& stream, std::size_t count)
                     FC_ERR("missing hasher");  // NOLINT
                 }
             }
-            _elementMap->setElementName(IndexedName(value.c_str(), types),
-                                        MappedName(key),
-                                        Tag,
-                                        &sids);
+            ensureElementMap()->setElementName(IndexedName(value.c_str(), types),
+                                               MappedName(key),
+                                               Tag,
+                                               &sids);
         }
     }
     catch (Base::Exception& e) {
