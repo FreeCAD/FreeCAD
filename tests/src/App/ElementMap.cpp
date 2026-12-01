@@ -580,6 +580,44 @@ TEST_F(ElementMapTest, addAndGetChildElementsTest)
     }));
 }
 
+TEST_F(ElementMapTest, getElementHistorySkipsLeadingPrefix)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    const auto plain = Data::MappedName::fromRawData("Face1;:H1a,F");
+    const auto prefixed = Data::MappedName::fromRawData(";Face1;:H1a,F");
+    Data::MappedName plainOriginal;
+    Data::MappedName prefixedOriginal;
+
+    // Act
+    const long plainTag = elementMap.getElementHistory(plain, 0, &plainOriginal, nullptr);
+    const long prefixedTag = elementMap.getElementHistory(prefixed, 0, &prefixedOriginal, nullptr);
+
+    // Assert
+    EXPECT_EQ(plainTag, 0x1a);
+    EXPECT_EQ(plainOriginal.toString(), "Face1");
+    EXPECT_EQ(prefixedTag, plainTag);
+    EXPECT_EQ(prefixedOriginal.toString(), plainOriginal.toString());
+}
+
+TEST_F(ElementMapTest, traceElementSkipsLeadingPrefix)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    std::vector<std::string> traced;
+    auto collect = [&traced](const Data::MappedName& name, int, long, long) {
+        traced.push_back(name.toString());
+        return false;
+    };
+
+    // Act
+    elementMap.traceElement(Data::MappedName::fromRawData(";Face1;:H1a,F"), 0, collect);
+
+    // Assert
+    ASSERT_EQ(traced.size(), 2);
+    EXPECT_EQ(traced[1], "Face1");
+}
+
 // A name restored from a postfix with a zero index must not borrow the postfix list, which is
 // local to restore()
 TEST_F(ElementMapTest, restoreNameFromPostfixOwnsData)
