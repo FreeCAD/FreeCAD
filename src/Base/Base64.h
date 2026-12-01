@@ -119,8 +119,10 @@ BaseExport std::array<const signed char, base64DecodeTableSize> base64_decode_ta
  * @param out: output buffer with minimum size of base64_decode_size(len)
  * @param in: input Base64 string
  * @param len: input length
- * @return Return a pair of output size and input read size. Compare the
- * read size to input size to check for error.
+ * @return Return a pair of output size and input read size. Decoding stops
+ * before the first '=' and after the first character outside the Base64
+ * alphabet, so comparing the read size with @p len does not tell valid
+ * input from invalid.
  */
 BaseExport std::pair<std::size_t, std::size_t> base64_decode(void* out, char const*, std::size_t len);
 
@@ -150,8 +152,9 @@ BaseExport std::string base64_decode_lenient(std::string_view str);
  *             adding new content.
  * @param in: input base64 string
  * @param len: input length
- * @return Return the processed input length. Compare this with the
- * argument \c len to check for error.
+ * @return Return the processed input length. Decoding stops before the
+ * first '=' and after the first character outside the Base64 alphabet, so
+ * comparing this with the input size does not tell valid input from invalid.
  */
 template<typename T>
 inline std::size_t base64_decode(T& out, char const* in, std::size_t len)
@@ -167,8 +170,9 @@ inline std::size_t base64_decode(T& out, char const* in, std::size_t len)
  * @param out: output binary data. Note that the data is not cleared before
  *             adding new content.
  * @param str: input base64 string
- * @return Return the processed input length. Compare this with the
- * argument \c len to check for error.
+ * @return Return the processed input length. Decoding stops before the
+ * first '=' and after the first character outside the Base64 alphabet, so
+ * comparing this with the input size does not tell valid input from invalid.
  */
 template<typename T>
 inline std::size_t base64_decode(T& out, std::string const& str)
