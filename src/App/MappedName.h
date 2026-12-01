@@ -22,6 +22,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <concepts>
 #include <memory>
 #include <string>
@@ -885,9 +886,8 @@ public:
     /**
      * @brief Find a string of characters in this mapped name.
      *
-     * Find a string of characters in this mapped name. The bytes must occur
-     * either entirely in the data, or entirely in the postfix: a string that
-     * overlaps the two will not be found.
+     * Find a string of characters in this mapped name, searching data
+     * followed by postfix as one string.
      *
      * @param[in] text The bytes to search for.
      * @param[in] startPosition A byte offset to start the search at.
@@ -906,6 +906,15 @@ public:
             if (res >= 0) {
                 return res;
             }
+            // A match starting in data and ending in postfix comes before any in postfix.
+            const int dataSize = static_cast<int>(this->data.size());
+            for (int position = std::max(startPosition, dataSize - static_cast<int>(text.size()) + 1);
+                 position < dataSize;
+                 ++position) {
+                if (matchesAcrossPostfix(text, position)) {
+                    return position;
+                }
+            }
             startPosition = 0;
         }
         else {
@@ -923,9 +932,8 @@ public:
      * @brief Reverse find a string of characters in this mapped name.
      *
      * Find a string of characters in this mapped name, starting at the back of
-     * postfix and proceeding in reverse through the data. The bytes must occur
-     * either entirely in the data, or entirely in the postfix: a string that
-     * overlaps the two will not be found.
+     * postfix and proceeding in reverse through the data, searching them as
+     * one string.
      *
      * @param[in] text The bytes to search for.
      *
@@ -939,6 +947,8 @@ public:
     int rfind(std::string_view text, int startPosition = -1) const
     {
         const QByteArrayView searchTarget(text.data(), static_cast<qsizetype>(text.size()));
+        const int dataSize = static_cast<int>(this->data.size());
+        int lastAcross = dataSize - 1;
         if (startPosition < 0 || startPosition >= this->data.size()) {
             if (startPosition >= data.size()) {
                 startPosition -= data.size();
@@ -949,6 +959,17 @@ public:
             }
             startPosition = -1;
         }
+        else {
+            lastAcross = startPosition;
+        }
+        // A match starting in data and ending in postfix comes after any in data.
+        for (int position = lastAcross;
+             position > dataSize - static_cast<int>(text.size()) && position >= 0;
+             --position) {
+            if (matchesAcrossPostfix(text, position)) {
+                return position;
+            }
+        }
         return this->data.lastIndexOf(searchTarget, startPosition);
     }
 
@@ -956,9 +977,7 @@ public:
     /**
      * @brief Check if this mapped name ends with the search target.
      *
-     * If there is a postfix, only the postfix is considered. If not, then only
-     * the data is considered. A search string that overlaps the two will not
-     * be found.
+     * Data followed by postfix is matched as one string.
      *
      * @param[in] text The string to search for at the end of this mapped name.
      *
@@ -967,19 +986,23 @@ public:
     bool endsWith(std::string_view text) const
     {
         const QByteArrayView searchTarget(text.data(), static_cast<qsizetype>(text.size()));
-        if (this->postfix.size() != 0) {
+        if (this->postfix.size() >= searchTarget.size()) {
             return this->postfix.endsWith(searchTarget);
         }
-        return this->data.endsWith(searchTarget);
+        if (this->postfix.size() == 0) {
+            return this->data.endsWith(searchTarget);
+        }
+        if (searchTarget.size() > size()) {
+            return false;
+        }
+        return matchesAcrossPostfix(text, size() - static_cast<int>(text.size()));
     }
 
 
     /**
      * @brief Check if this mapped name starts with the search target.
      *
-     * If there is a postfix, only the postfix is considered. If not, then only
-     * the data is considered. A search string that overlaps the two will not
-     * be found.
+     * Data followed by postfix is matched as one string.
      *
      * @param[in] text The search target to match.
      * @param[in] offset An offset to perform the match at.
@@ -1037,6 +1060,17 @@ public:
     }
 
 private:
+    /// Whether @p text occurs at @p position, starting in data and ending in postfix.
+    bool matchesAcrossPostfix(std::string_view text, int position) const
+    {
+        const std::string_view dataView(this->data.constData(), this->data.size());
+        const std::string_view postfixView(this->postfix.constData(), this->postfix.size());
+        const auto inData = dataView.size() - static_cast<std::size_t>(position);
+        return inData < text.size() && text.size() - inData <= postfixView.size()
+            && dataView.substr(position) == text.substr(0, inData)
+            && postfixView.starts_with(text.substr(inData));
+    }
+
     QByteArray data;
     QByteArray postfix;
     bool raw;
