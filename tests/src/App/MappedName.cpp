@@ -534,6 +534,21 @@ TEST(MappedName, toStringKeepsEmbeddedNul)
     EXPECT_EQ(mappedName.toString(1, 4), std::string("\0BC\0", 4));
 }
 
+TEST(MappedName, constructorWithPostfixCopiesRawData)
+{
+    // Arrange
+    const std::string buffer("ABCDEF");
+    const auto borrowed = Data::MappedName::fromRawData(std::string_view(buffer));
+
+    // Act
+    const Data::MappedName mappedName(borrowed, "XY");
+
+    // Assert
+    EXPECT_FALSE(mappedName.isRaw());
+    EXPECT_NE(mappedName.dataBytes().constData(), buffer.data());
+    EXPECT_EQ(mappedName.toString(), "ABCDEFXY");
+}
+
 TEST(MappedName, fromRawDataClampsSize)
 {
     // Arrange
