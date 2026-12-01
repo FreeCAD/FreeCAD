@@ -424,7 +424,7 @@ PyObject* ComplexGeoDataPy::setElementName(PyObject* args, PyObject* kwds)
         Data::IndexedName index(element, getComplexGeoDataPtr()->getElementTypes());
         Data::MappedName mapped = name ? Data::MappedName::fromRawData(name) : Data::MappedName();
         std::ostringstream ss;
-        ElementMapPtr map = getComplexGeoDataPtr()->resetElementMap();
+        ElementMapPtr map = getComplexGeoDataPtr()->elementMap();
         if (!map) {
             throw Py::RuntimeError("no element map");
         }
