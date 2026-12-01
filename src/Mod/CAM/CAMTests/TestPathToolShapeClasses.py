@@ -400,6 +400,27 @@ class TestPathToolShapeClasses(PathTestWithAssets):
         self.assertEqual(height.Unit, FreeCAD.Units.Unit("mm"))
         self.assertEqual(shape.apply_derived_parameters(), {})
 
+    def test_toolbitshapefacemill_defaults(self):
+        """Test ToolBitShapeFaceMill default parameters and labels."""
+        shape = self._test_shape_common("facemill")
+        self.assertEqual(shape["Diameter"].Value, 50.0)
+        self.assertEqual(unit(shape["Diameter"]), "mm")
+        self.assertEqual(shape["TaperAngle"].Value, 45.0)
+        self.assertEqual(shape["CornerRadius"].Value, 0.8)
+        self.assertEqual(shape["CuttingEdgeHeight"].Value, 6.0)
+        self.assertEqual(shape["ShankDiameter"].Value, 60.0)
+        self.assertEqual(shape["Length"].Value, 40.0)
+        self.assertEqual(shape["Flutes"], 4)
+        self.assertNotIn("MaxDiameter", shape)
+        self.assertNotIn("ShoulderDiameter", shape)
+        self.assertNotIn("ShoulderLength", shape)
+        instance = self.assets.get(ToolBitShape.resolve_name("facemill"))
+        self.assertEqual(instance.get_parameter_label("ShankDiameter"), "Shank diameter")
+        self.assertEqual(set(instance.derived_parameters()), set())
+        for name in ("FaceMill", "facemill", "face-mill", "face_mill"):
+            with self.subTest(name=name):
+                self.assertIs(ToolBitShape.get_subclass_by_name(name), type(instance))
+
     def test_ball_end_shapes(self):
         """Ball end, tapered ball nose and lollipop cut with a ball; nothing else does."""
         for name in ("ballend", "Ballend", "taperedballnose", "conicalballnose", "lollipop"):

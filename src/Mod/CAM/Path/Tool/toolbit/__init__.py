@@ -12,6 +12,7 @@ from .models.custom import ToolBitCustom
 from .models.dovetail import ToolBitDovetail
 from .models.drill import ToolBitDrill
 from .models.endmill import ToolBitEndmill
+from .models.facemill import ToolBitFaceMill
 from .models.keyway import ToolBitKeyway
 from .models.lollipop import ToolBitLollipop
 from .models.radius import ToolBitRadius
@@ -33,6 +34,7 @@ __all__ = [
     "ToolBitDovetail",
     "ToolBitDrill",
     "ToolBitEndmill",
+    "ToolBitFaceMill",
     "ToolBitKeyway",
     "ToolBitLollipop",
     "ToolBitRadius",
