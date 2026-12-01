@@ -1355,15 +1355,18 @@ long ElementMap::getElementHistory(const MappedName& name,
     MappedName tmp;
     MappedName& ret = original ? *original : tmp;
     if (name.startsWith(ELEMENT_MAP_PREFIX)) {
-        unsigned offset = ELEMENT_MAP_PREFIX_SIZE;
-        ret = MappedName::fromRawData(name, static_cast<int>(offset));
+        const auto offset = static_cast<int>(ELEMENT_MAP_PREFIX_SIZE);
+        ret = MappedName::fromRawData(name, offset);
+        // pos and len were found in name, make them positions in ret.
+        pos -= offset;
+        len -= offset;
     }
     else {
         ret = name;
     }
 
     while (true) {
-        if ((len == 0) || len > pos) {
+        if (len <= 0 || len > pos) {
             FC_WARN("invalid name length " << name);  // NOLINT
             return 0;
         }
@@ -1442,7 +1445,8 @@ void ElementMap::traceElement(const MappedName& name, long masterTag, TraceCallb
             if (name.startsWith(ELEMENT_MAP_PREFIX)) {
                 offset = ELEMENT_MAP_PREFIX_SIZE;
             }
-            tmp = MappedName(name, offset, len);
+            // len is a position in name, slice only up to it.
+            tmp = MappedName(name, offset, len - static_cast<int>(offset));
         }
         else {
             tmp = MappedName(tmp, 0, len);
