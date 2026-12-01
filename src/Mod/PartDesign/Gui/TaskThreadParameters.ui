@@ -208,46 +208,147 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QComboBox" name="standardCombo"/>
+       <widget class="QComboBox" name="standardCombo">
+        <property name="sizeAdjustPolicy">
+         <enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum>
+        </property>
+        <property name="minimumContentsLength">
+         <number>30</number>
+        </property>
+       </widget>
       </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="labelDiameter">
+       <widget class="QLabel" name="labelStyle">
         <property name="text">
-         <string>Diameter</string>
+         <string>Style</string>
         </property>
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QComboBox" name="diameterCombo"/>
+       <widget class="QComboBox" name="styleCombo"/>
       </item>
       <item row="3" column="0">
+       <widget class="QLabel" name="labelDiameter">
+        <property name="text">
+         <string>Size</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QComboBox" name="diameterCombo"/>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="labelCustomSize">
+        <property name="text">
+         <string>Size</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="Gui::QuantitySpinBox" name="customSizeField">
+        <property name="toolTip">
+         <string>Custom thread size</string>
+        </property>
+        <property name="keyboardTracking">
+         <bool>false</bool>
+        </property>
+        <property name="unit" stdset="0">
+         <string notr="true">mm</string>
+        </property>
+        <property name="minimum" stdset="0">
+         <double>0.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QCheckBox" name="rTypeCheck">
+        <property name="text">
+         <string>R-type</string>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="0">
+       <widget class="QLabel" name="labelSeries">
+        <property name="text">
+         <string>Pitch series</string>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="1">
+       <widget class="QComboBox" name="seriesCombo"/>
+      </item>
+      <item row="7" column="0">
+       <widget class="QLabel" name="labelSizeType">
+        <property name="text">
+         <string>Size type</string>
+        </property>
+       </widget>
+      </item>
+      <item row="7" column="1">
+       <widget class="QComboBox" name="sizeTypeCombo"/>
+      </item>
+      <item row="8" column="0">
+       <widget class="QLabel" name="labelCustomPitch">
+        <property name="text">
+         <string>Pitch</string>
+        </property>
+       </widget>
+      </item>
+      <item row="8" column="1">
+       <widget class="QDoubleSpinBox" name="customPitchField">
+        <property name="toolTip">
+         <string>Custom thread pitch</string>
+        </property>
+        <property name="keyboardTracking">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="9" column="0">
        <widget class="QLabel" name="labelPitch">
         <property name="text">
          <string>Pitch</string>
         </property>
        </widget>
       </item>
-      <item row="3" column="1">
+      <item row="9" column="1">
        <widget class="QComboBox" name="pitchCombo"/>
       </item>
-      <item row="4" column="0">
+      <item row="10" column="1">
+       <widget class="QCheckBox" name="truncatedCheck">
+        <property name="text">
+         <string>Truncated</string>
+        </property>
+       </widget>
+      </item>
+      <item row="11" column="0">
+       <widget class="QLabel" name="labelDirection">
+        <property name="text">
+         <string>Direction</string>
+        </property>
+       </widget>
+      </item>
+      <item row="11" column="1">
+       <widget class="QComboBox" name="directionCombo"/>
+      </item>
+      <item row="12" column="0">
        <widget class="QLabel" name="labelClass">
         <property name="text">
          <string>Class</string>
         </property>
        </widget>
       </item>
-      <item row="4" column="1">
+      <item row="12" column="1">
        <widget class="QComboBox" name="classCombo"/>
       </item>
-      <item row="5" column="0">
+      <item row="13" column="1">
        <widget class="QCheckBox" name="customClearanceCheck">
         <property name="text">
          <string>Use custom clearance</string>
         </property>
        </widget>
       </item>
-      <item row="5" column="1">
+      <item row="14" column="1">
         <widget class="Gui::PrefQuantitySpinBox" name="customClearanceField">
             <property name="sizePolicy">
                 <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
@@ -275,16 +376,6 @@
             </property>
         </widget>
      </item>
-      <item row="6" column="0">
-       <widget class="QLabel" name="labelDirection">
-        <property name="text">
-         <string>Direction</string>
-        </property>
-       </widget>
-      </item>
-      <item row="6" column="1">
-       <widget class="QComboBox" name="directionCombo"/>
-      </item>
      </layout>
     </widget>
    </item>

@@ -196,10 +196,19 @@ set(PartDesignThreadDefines
     Resources/Thread/UNC.FCStd
     Resources/Thread/UNF.FCStd
     Resources/Thread/UNEF.FCStd
+    Resources/Thread/UNRC.FCStd
+    Resources/Thread/UNRF.FCStd
+    Resources/Thread/UNREF.FCStd
     Resources/Thread/NPT.FCStd
+    Resources/Thread/NPSM.FCStd
+    Resources/Thread/NPSL.FCStd
+    Resources/Thread/NPTR.FCStd
+    Resources/Thread/NPSC.FCStd
     Resources/Thread/BSP.FCStd
     Resources/Thread/BSW.FCStd
     Resources/Thread/BSF.FCStd
+    Resources/Thread/WhitS.FCStd
+    Resources/Thread/WhitSDecimal.FCStd
     Resources/Thread/ISOTyre.FCStd
 )
 

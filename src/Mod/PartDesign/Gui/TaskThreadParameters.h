@@ -25,6 +25,7 @@
 #pragma once
 
 #include <memory>
+#include <vector>
 
 
 #include "TaskDressUpParameters.h"
@@ -81,11 +82,33 @@ protected:
     void changedObject(const App::Document&, const App::Property& property);
     void setThreadSelectionGate();
     void setLinkSubText(QLineEdit* edit, const App::PropertyLinkSub& prop);
+    void updateFieldVisibility();
+    void populateStandardCombo();
+    void populateStyleCombo();
+    void populateRTypeCheck();
+    void populateTruncatedCheck();
+    void populateSizeTypeCombo();
+    bool isSizeTypeAvailable() const;
+    void arrangeThreadTypeRows(bool seriesFirst);
+    int findNearestSizeIndex(int threadType, double diameter) const;
+    void populateSizeCombo();
+    void populateSeriesCombo();
+    void updateCustomFields();
+    std::vector<int> getSizeGroupMembers() const;
+    double getCurrentSizeDiameter() const;
+    int findSizeIndex(int threadType, double diameter) const;
 
 private Q_SLOTS:
     void threadTypeChanged(int index);
+    void threadStyleChanged(int index);
+    void threadRTypeChanged(bool checked);
+    void threadTruncatedChanged(bool checked);
+    void threadSizeTypeChanged(int index);
     void threadSizeChanged(int index);
+    void threadSeriesChanged(int index);
     void threadSizePitchChanged(int index);
+    void customThreadSizeChanged(double value);
+    void customThreadPitchChanged(double value);
     void depthChanged(double value);
     void depthTypeChanged(int index);
     void threadClassChanged(int index);
@@ -107,6 +130,7 @@ private:
     };
 
     std::unique_ptr<Ui_TaskThreadParameters> ui;
+    bool seriesFirstRows {false};
 
     using Connection = fastsignals::scoped_connection;
     Connection connectPropChanged;

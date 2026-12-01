@@ -61,6 +61,7 @@ public:
     App::PropertyEnumeration ThreadType;
     App::PropertyEnumeration ThreadTypeName;
     App::PropertyEnumeration ThreadSize;
+    App::PropertyEnumeration ThreadSeries;
     App::PropertyEnumeration ThreadSizePitch;
     App::PropertyEnumeration ThreadClass;
     App::PropertyEnumeration ThreadFit;
@@ -70,6 +71,11 @@ public:
     App::PropertyString ThreadDesignation;
     App::PropertyBool UseCustomThreadClearance;
     App::PropertyLength CustomThreadClearance;
+    App::PropertyBool UseCustomThreadPitch;
+    App::PropertyLength CustomThreadPitch;
+    App::PropertyBool UseCustomThreadSize;
+    App::PropertyLength CustomThreadSize;
+    App::PropertyBool ThreadTruncated;
     App::PropertyBool ModelThread;
     App::PropertyBool CosmeticThread;
     App::PropertyBool IsInternal;
@@ -105,17 +111,59 @@ public:
     std::optional<gp_Dir> getThreadNormal() const;
     const Part::TopoShape& getReducedBasePreviewShape() const;
 
+    bool isPitchSelectable() const;
+    bool allowsLeftHand() const;
+    bool allowsCustomPitch() const;
+    bool allowsCustomSize() const;
+    bool allowsTruncation() const;
+    bool isThreadTruncated() const;
+    bool isSeriesFirst() const;
+    std::vector<std::string> getThreadSeriesNames(int threadType) const;
+    bool hasThreadClasses() const;
+    std::vector<int> getThreadTypeGroupMembers(int threadType) const;
+    std::vector<int> getThreadSeriesGroupMembers(int threadType) const;
+    std::string getThreadStandardName(int threadType) const;
+    std::vector<double> getThreadDiameterValues(int threadType) const;
+    std::vector<std::string> getThreadDiameterLabels(int threadType) const;
+    std::vector<std::string> getThreadSeriesForSize(int threadType, int sizeIndex) const;
+    std::string getPitchUnit() const;
+    std::string getCustomSizeUnit() const;
+    ThreadUtils::CustomThreadValues getCustomThreadValues() const;
+    int getRTypeVariant(int threadType) const;
+    int getRTypeBase(int threadType) const;
+    int getDecimalVariant(int threadType) const;
+    int getDecimalBase(int threadType) const;
+
+    enum class FaceKind
+    {
+        None,
+        Cylinder,
+        Cone
+    };
+    FaceKind getLateralFaceKind() const;
+    bool threadTypeMatchesFace(int threadType) const;
+
 protected:
     void onChanged(const App::Property* prop) override;
     void onDocumentRestored() override;
     void updatePreviewShape() override;
 
 private:
+    void updateThreadTypeEnums();
     void updateThreadDesignation();
     void updateThreadClasses();
+    void updateThreadSeries();
+    void updateThreadSizePitches();
+    void updateCustomPropertyStatus();
+    void updateTruncationStatus(bool applyDefault);
+    void roundCustomThreadSize();
+    void syncThreadTypeName();
+    void seedCustomThreadValues();
+    std::string getThreadSeriesName() const;
     ThreadExtent resolveThreadExtent(const Part::TopoShape& base);
     ThreadUtils threadUtils;
     Part::TopoShape reducedBasePreviewShape;
+    std::string truncationStandard;
 };
 
 }  // namespace PartDesign
