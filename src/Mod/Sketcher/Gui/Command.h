@@ -85,12 +85,9 @@ protected:
     QWidget* createWidget(QWidget* parent) override;
 
 private:
-    ParameterGrp::handle getParameterPath();
+    class Widget;
 
-private:
-    QCheckBox* snapToObjects;
-    QLabel* angleLabel;
-    Gui::QuantitySpinBox* snapAngle;
+    static ParameterGrp::handle getParameterPath();
 };
 
 

@@ -1700,92 +1700,104 @@ bool CmdSketcherGrid::isActive()
 
 /* Snap tool */
 SnapSpaceAction::SnapSpaceAction(QObject* parent)
-        : QWidgetAction(parent)
-    {
-        setEnabled(false);
+    : QWidgetAction(parent)
+{
+    setEnabled(false);
+}
+
+class SnapSpaceAction::Widget: public QWidget
+{
+public:
+    enum class State { Disabled, Enabled };
+
+    explicit Widget(QWidget* parent);
+    void updateState(State state);
+    void retranslate();
+
+private:
+    QCheckBox snapToObjects {this};
+    QLabel angleLabel {this};
+    Gui::QuantitySpinBox snapAngle {this};
+};
+
+void SnapSpaceAction::Widget::updateState(State state)
+{
+    auto prefs = getParameterPath();
+    const bool checked = prefs->GetBool("SnapToObjects", true);
+    const double angle = prefs->GetFloat("SnapAngle", 5.0);
+
+    if (snapToObjects.isChecked() != checked) {
+        const QSignalBlocker blocker(&snapToObjects);
+        snapToObjects.setChecked(checked);
     }
+    if (snapAngle.rawValue() != angle) {
+        const QSignalBlocker blocker(&snapAngle);
+        snapAngle.setValue(angle);
+    }
+
+    const bool enabled = state == State::Enabled;
+    snapToObjects.setEnabled(enabled);
+    angleLabel.setEnabled(enabled);
+    snapAngle.setEnabled(enabled);
+}
+
+void SnapSpaceAction::Widget::retranslate()
+{
+    snapToObjects.setText(SnapSpaceAction::tr("Snap to objects"));
+    snapToObjects.setToolTip(
+        SnapSpaceAction::tr("New points will snap to the currently preselected object. It "
+                            "will also snap to the middle of lines and arcs."));
+    snapToObjects.setStatusTip(snapToObjects.toolTip());
+
+    angleLabel.setText(SnapSpaceAction::tr("Snap angle"));
+    snapAngle.setToolTip(
+        SnapSpaceAction::tr("Angular step for tools that use 'Snap at angle'. Hold Ctrl to "
+                            "enable 'Snap at angle'. The angle starts from the positive X axis of the sketch."));
+}
+
+SnapSpaceAction::Widget::Widget(QWidget* parent)
+    : QWidget(parent)
+{
+    snapAngle.setProperty("unit", QVariant(QStringLiteral("deg")));
+    snapAngle.setObjectName(QStringLiteral("snapAngle"));
+    snapAngle.setMaximum(99999999.0);
+    snapAngle.setMinimum(0);
+
+    auto* layout = new QGridLayout(this);
+    layout->addWidget(&snapToObjects, 0, 0, 1, 2);
+    layout->addWidget(&angleLabel, 1, 0);
+    layout->addWidget(&snapAngle, 1, 1);
+
+    retranslate();
+    updateState(State::Enabled);
+
+    QObject::connect(&snapToObjects, &QCheckBox::toggled, this, [](bool checked) {
+        getParameterPath()->SetBool("SnapToObjects", checked);
+    });
+    QObject::connect(
+        &snapAngle, qOverload<double>(&Gui::QuantitySpinBox::valueChanged), this, [](double val) {
+            getParameterPath()->SetFloat("SnapAngle", val);
+        });
+}
 
 void SnapSpaceAction::updateWidget(bool snapenabled)
 {
-
-    auto updateCheckBox = [](QCheckBox* checkbox, bool value) {
-        auto checked = checkbox->checkState() == Qt::Checked;
-
-        if (value != checked) {
-            const QSignalBlocker blocker(checkbox);
-            checkbox->setChecked(value);
-        }
-    };
-
-    auto updateSpinBox = [](Gui::QuantitySpinBox* spinbox, double value) {
-        auto currentvalue = spinbox->rawValue();
-
-        if (currentvalue != value) {
-            const QSignalBlocker blocker(spinbox);
-            spinbox->setValue(value);
-        }
-    };
-
-    ParameterGrp::handle hGrp = getParameterPath();
-
-    updateCheckBox(snapToObjects, hGrp->GetBool("SnapToObjects", true));
-
-    updateSpinBox(snapAngle, hGrp->GetFloat("SnapAngle", 5.0));
-
-    snapToObjects->setEnabled(snapenabled);
-    angleLabel->setEnabled(snapenabled);
-    snapAngle->setEnabled(snapenabled);
+    const auto state = snapenabled ? Widget::State::Enabled : Widget::State::Disabled;
+    for (auto* widget : createdWidgets()) {
+        static_cast<Widget*>(widget)->updateState(state);
+    }
 }
 
 void SnapSpaceAction::languageChange()
 {
-    snapToObjects->setText(tr("Snap to objects"));
-    snapToObjects->setToolTip(tr("New points will snap to the currently preselected object. It "
-                                    "will also snap to the middle of lines and arcs."));
-    snapToObjects->setStatusTip(snapToObjects->toolTip());
-
-    angleLabel->setText(tr("Snap angle"));
-    snapAngle->setToolTip(
-        tr("Angular step for tools that use 'Snap at angle'. Hold Ctrl to "
-            "enable 'Snap at angle'. The angle starts from the positive X axis of the sketch."));
+    for (auto* widget : createdWidgets()) {
+        static_cast<Widget*>(widget)->retranslate();
+    }
 }
 
 QWidget* SnapSpaceAction::createWidget(QWidget* parent)
 {
-    snapToObjects = new QCheckBox();
-
-    angleLabel = new QLabel();
-
-    snapAngle = new Gui::QuantitySpinBox();
-    snapAngle->setProperty("unit", QVariant(QStringLiteral("deg")));
-    snapAngle->setObjectName(QStringLiteral("snapAngle"));
-    snapAngle->setMaximum(99999999.0);
-    snapAngle->setMinimum(0);
-
-    QWidget* snapW = new QWidget(parent);
-    auto* layout = new QGridLayout(snapW);
-    layout->addWidget(snapToObjects, 0, 0, 1, 2);
-    layout->addWidget(angleLabel, 1, 0);
-    layout->addWidget(snapAngle, 1, 1);
-
-    languageChange();
-
-#if QT_VERSION >= QT_VERSION_CHECK(6,7,0)
-    QObject::connect(snapToObjects, &QCheckBox::checkStateChanged, [this](int state) {
-#else
-    QObject::connect(snapToObjects, &QCheckBox::stateChanged, [this](int state) {
-#endif
-        ParameterGrp::handle hGrp = this->getParameterPath();
-        hGrp->SetBool("SnapToObjects", state == Qt::Checked);
-    });
-
-    QObject::connect(
-        snapAngle, qOverload<double>(&Gui::QuantitySpinBox::valueChanged), [this](double val) {
-            ParameterGrp::handle hGrp = this->getParameterPath();
-            hGrp->SetFloat("SnapAngle", val);
-        });
-
-    return snapW;
+    return new Widget(parent);
 }
 
 ParameterGrp::handle SnapSpaceAction::getParameterPath()
