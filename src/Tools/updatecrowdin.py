@@ -71,18 +71,20 @@ import glob
 import json
 import os
 import sys
-import shutil
 import subprocess
 import tempfile
 import zipfile
 import re
 from collections import namedtuple
+from collections.abc import Callable
 from functools import lru_cache
 from os.path import basename, splitext
+from pathlib import Path
 from urllib.parse import quote_plus
 from urllib.request import Request
 from urllib.request import urlopen
 from urllib.request import urlretrieve
+from xml.etree import ElementTree as ET
 
 from PySide6 import QtCore
 
@@ -351,62 +353,24 @@ def load_token():
     return os.environ.get("CROWDIN_TOKEN")
 
 
-def updateqrc(qrcpath, lncode):
-    "updates a qrc file with the given translation entry"
+def updateqrc(qrcpath: Path, qmpath: Path) -> None:
+    relative = Path(os.path.relpath(qmpath, qrcpath.parent)).as_posix()
+    entry = f"<file>{relative}</file>"
+    resources = qrcpath.read_text(encoding="utf-8").splitlines(keepends=True)
+    if any(line.strip() == entry for line in resources):
+        return
 
-    # Apply language code mapping for filenames
-    filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-
-    # print("opening " + qrcpath + "...")
-
-    # getting qrc file contents
-    if not os.path.exists(qrcpath):
-        print("ERROR: Resource file " + qrcpath + " doesn't exist")
-        sys.exit()
-    f = open(qrcpath, "r")
-    resources = []
-    for l in f.readlines():
-        resources.append(l)
-    f.close()
-
-    # checking for existing entry
-    name = "_" + filecode + ".qm"
-    for r in resources:
-        if name in r:
-            # print("language already exists in qrc file")
-            return
-
-    # find the latest qm line
-    pos = None
-    for i in range(len(resources)):
-        if ".qm" in resources[i]:
-            pos = i
+    pos = max(
+        (i + 1 for i, line in enumerate(resources) if line.rstrip().endswith(".qm</file>")),
+        default=None,
+    )
     if pos is None:
-        print("No existing .qm file in this resource. Appending to the end position")
-        for i in range(len(resources)):
-            if "</qresource>" in resources[i]:
-                pos = i - 1
+        pos = max((i for i, line in enumerate(resources) if "</qresource>" in line), default=None)
     if pos is None:
-        print("ERROR: couldn't add qm files to this resource: " + qrcpath)
-        sys.exit()
+        raise ValueError(f"Couldn't add QM entry to {qrcpath}: missing </qresource>")
 
-    # inserting new entry just after the last one
-    line = resources[pos]
-    if ".qm" in line:
-        line = re.sub(r"_.*\.qm", "_" + filecode + ".qm", line)
-    else:
-        modname = os.path.splitext(os.path.basename(qrcpath))[0]
-        line = "        <file>translations/" + modname + "_" + filecode + ".qm</file>\n"
-        # print "ERROR: no existing qm entry in this resource: Please add one manually " + qrcpath
-        # sys.exit()
-    # print("inserting line: ",line)
-    resources.insert(pos + 1, line)
-
-    # writing the file
-    f = open(qrcpath, "w")
-    for r in resources:
-        f.write(r)
-    f.close()
+    resources.insert(pos, f"        {entry}\n")
+    qrcpath.write_text("".join(resources), encoding="utf-8")
     print("successfully updated ", qrcpath)
 
 
@@ -454,84 +418,99 @@ def updateTranslatorCpp(lncode):
     f.close()
 
 
-def doFile(tsfilepath, targetpath, lncode, qrcpath):
-    "updates a single ts file, and creates a corresponding qm file"
+TranslationJob = tuple[Path, Path | None]
 
-    basename = os.path.basename(tsfilepath)[:-3]
-    # filename fixes
-    if basename + ".ts" in LEGACY_NAMING_MAP.values():
-        basename = list(LEGACY_NAMING_MAP)[
-            list(LEGACY_NAMING_MAP.values()).index(basename + ".ts")
-        ][:-3]
-    # Apply language code mapping (e.g. sv-SE -> sv)
-    filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-    newname = basename + "_" + filecode + ".ts"
-    newpath = targetpath + os.sep + newname
-    if not os.path.exists(tsfilepath):
-        # If this language code does not exist for the given TS file, bail out
-        return
-    shutil.copyfile(tsfilepath, newpath)
-    if basename in GENERATE_QM:
-        # print("generating qm files for",newpath,"...")
+
+def sortElements(
+    parent: ET.Element,
+    tag: str,
+    key: Callable[[ET.Element], str | tuple[str, ...]],
+) -> None:
+    """
+    Put XML elements in deterministic sorted order to avoid large git diffs due to
+    unstable ordering from Qt tools
+    """
+    slots = [i for i, node in enumerate(parent) if node.tag == tag]
+    nodes = [parent[i] for i in slots]
+    tails = [node.tail for node in nodes]
+    for i, node, tail in zip(slots, sorted(nodes, key=key), tails):
+        parent[i] = node
+        node.tail = tail
+
+
+def normalizeCatalog(root: ET.Element) -> None:
+    """
+    Source locations are useful in the original .ts files because `lupdate` uses them
+    to match translations when the original wording slightly changes.
+
+    In the output <lang>.ts files, `lrelease` doesn't need them, so they only inflate
+    the Git diff and make it harder to read. Remove them from those files only.
+    """
+    for message in root.iter("message"):
+        message[:] = [child for child in message if child.tag != "location"]
+
+    sortElements(root, "context", lambda node: node.findtext("name", ""))
+    for parent in [root, *root.findall("context")]:
+        sortElements(
+            parent,
+            "message",
+            lambda node: (
+                node.findtext("source", ""), node.findtext("comment", ""), node.get("id", "")
+            ),
+        )
+
+
+def writeTranslations(jobs: dict[Path, TranslationJob]) -> list[str]:
+    errors = []
+    for target, (source, qrc) in jobs.items():
         try:
-            subprocess.run(
-                [
-                    "lrelease",
-                    newpath,
-                ],
-                timeout=5,
-            )
-        except Exception as e:
-            print(e)
-        newqm = targetpath + os.sep + basename + "_" + filecode + ".qm"
-        if not os.path.exists(newqm):
-            print("ERROR: failed to create " + newqm + ", aborting")
-            sys.exit()
-        updateqrc(qrcpath, lncode)
+            parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
+            root = ET.parse(source, parser=parser).getroot()
+            normalizeCatalog(root)
+            prolog = b'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE TS>\n'
+            target.write_bytes(prolog + ET.tostring(root, encoding="utf-8") + b"\n")
+
+            if qrc is not None:
+                subprocess.run(["lrelease", target], check=True, stderr=subprocess.PIPE, text=True)
+                updateqrc(qrc, target.with_suffix(".qm"))
+
+        except subprocess.CalledProcessError as error:
+            errors.append(f"{target}: {error.stderr.strip() or error}")
+        except Exception as error:
+            errors.append(f"{target}: {type(error).__name__}: {error}")
+    return errors
 
 
-def doLanguage(lncode):
-    "treats a single language"
+def applyTranslations(languages: list[str]) -> None:
+    archive = Path("freecad.zip")
+    if not archive.exists():
+        raise SystemExit('freecad.zip not found. Run "download" first.')
 
-    if lncode == "en":
-        # never treat "english" translation... For now :)
-        return
-    prefix = ""
-    suffix = ""
-    if os.name == "posix":
-        prefix = "\033[;32m"
-        suffix = "\033[0m"
-    print("Updating files for " + prefix + lncode + suffix + "...", end="")
-    for target in locations:
-        basefilepath = os.path.join(tempfolder, lncode, target[0] + ".ts")
-        targetpath = os.path.abspath(target[1])
-        qrcpath = os.path.abspath(target[2])
-        doFile(basefilepath, targetpath, lncode, qrcpath)
-    print(" done")
+    with tempfile.TemporaryDirectory() as tempfolder:
+        print("extracting freecad.zip...")
+        with zipfile.ZipFile(archive) as zfile:
+            zfile.extractall(tempfolder)
 
+        legacy_names = {crowdin[:-3]: local[:-3] for local, crowdin in LEGACY_NAMING_MAP.items()}
+        jobs: dict[Path, TranslationJob] = {}
+        for lncode in languages:
+            if lncode == "en":
+                continue
 
-def applyTranslations(languages):
+            filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
+            for module, targetdir, qrc in locations:
+                source = Path(tempfolder) / lncode / f"{module}.ts"
+                if not source.exists():
+                    continue
 
-    global tempfolder
-    currentfolder = os.getcwd()
-    tempfolder = tempfile.mkdtemp()
-    print("creating temp folder " + tempfolder)
-    src = os.path.join(currentfolder, "freecad.zip")
-    dst = os.path.join(tempfolder, "freecad.zip")
-    if not os.path.exists(src):
-        print('freecad.zip file not found! Aborting. Run "download" command before this one.')
-        sys.exit()
-    shutil.copyfile(src, dst)
-    os.chdir(tempfolder)
-    zfile = zipfile.ZipFile("freecad.zip")
-    print("extracting freecad.zip...")
-    zfile.extractall()
-    os.chdir(currentfolder)
-    for ln in languages:
-        if not os.path.exists(os.path.join(tempfolder, ln)):
-            print("ERROR: language path for " + ln + " not found!")
-        else:
-            doLanguage(ln)
+                name = legacy_names.get(module, module)
+                target = Path(targetdir) / f"{name}_{filecode}.ts"
+                qrcpath = Path(qrc) if name in GENERATE_QM else None
+                jobs[target] = source, qrcpath
+
+        errors = writeTranslations(jobs)
+        if errors:
+            raise SystemExit("Translation updates failed:\n" + "\n".join(errors))
 
 
 if __name__ == "__main__":
