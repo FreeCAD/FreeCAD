@@ -171,6 +171,41 @@ class SketchObject(Part2DObject):
                 The number of degenerated geometries.
         """
 
+    def getCoincidenceGroups(self) -> List[List[Tuple[int, int]]]:
+        """
+        retrieves an array of maps, each map containing the points that are coincidence by virtue of
+        any number of direct or indirect coincidence or endpoint-to-endpoint tangency constraints
+        """
+
+    @constmethod
+    def getDirectlyCoincidentPoints(
+        self,
+        geo_id1: int,
+        geo_id2: int,
+        include_point_on_object: bool = False,
+        include_tangencies: bool = True,
+        vertices_only: bool = False,
+        ignore_mid_point: bool = False,
+        /,
+    ) -> Tuple[int, List[Tuple[int, int]]]:
+        """
+        Returns two synced lists of all the geometries connecting GeoId1 and GeoId2.
+
+        GeoIds3 will only contain the GeoId1, except using verticesOnly = true, in which case it
+        could be GeoId2 for some entries.
+
+        If includePointOnObject == true, it'll include PointOnObject constraint, if false, the output
+        will automatically only be vertices
+
+        If includeTangencies == true, it'll tread endpoint-to-endpoint tangencies as a coincident
+        constraint
+
+        If PointOnObject constraints are included, the output can contain edges, use
+        verticesOnly = true to return the vertex connected to the edge instead of the edge itself
+
+        ignoreMidPoints == true ignores constraints using PointPos::mid
+        """
+
     def deleteAllConstraints(self) -> None:
         """
         Delete all the constraints from the sketch.
