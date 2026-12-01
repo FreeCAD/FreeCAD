@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileCopyrightText: 2018 Gaël Écorchard
-# SPDX-FileCopyrightText: 2022 FreeCAD Project Association 
+# SPDX-FileCopyrightText: 2022 FreeCAD Project Association
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -43,3 +43,8 @@ def get_python_exe() -> str:
         python_exe = sys.executable
 
     return python_exe
+
+
+def get_freecad_exe() -> str:
+    from PySide import QtCore
+    return QtCore.QCoreApplication.applicationFilePath()

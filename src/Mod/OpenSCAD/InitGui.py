@@ -27,7 +27,7 @@
 
 import FreeCAD
 import sys
-
+from freecad import utils
 
 class OpenSCADWorkbench(Workbench):
     "OpenSCAD workbench object"
@@ -132,7 +132,7 @@ class OpenSCADWorkbench(Workbench):
                     )
                     + "\n"
                 )
-            elif sys.executable.startswith("/tmp/"):  # Heuristic for AppImages
+            elif utils.get_freecad_exe().startswith("/tmp/"):  # Heuristic for AppImages
                 FreeCAD.Console.PrintMessage(
                     translate(
                         "OpenSCAD",
