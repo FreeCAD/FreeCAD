@@ -66,8 +66,21 @@ jobs:
         run: |
           git config --global user.name "freecad-gh-actions-translation-bot"
           git config --global user.email "freecad-gh-actions-translation-bot@github.com"
-          git add src
-          git commit -m "Update translations from Crowdin" || echo "No changes to commit"
+          git add -- ':(glob)src/**/*.ts' ':(glob)src/**/*.qm' ':(glob)src/**/*.qrc'
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Crowdin translation catalogs"
+          fi
+
+          git add -- src/Gui/Language/Translator.cpp
+          if ! git diff --cached --quiet; then
+            git commit -m "Register Crowdin locales"
+          fi
+
+          if [[ -n $(git status --porcelain -- src) ]]; then
+            echo "::error::Crowdin importer changed unexpected files under src"
+            git status --short -- src
+            exit 1
+          fi
 
       - name: Push changes to a new branch
         run: |

@@ -410,48 +410,64 @@ def updateqrc(qrcpath, lncode):
     print("successfully updated ", qrcpath)
 
 
+def translatorLabel(code):
+    locale = QtCore.QLocale
+    name = locale.languageToString(locale(code).language())
+    qualifiers = []
+
+    # Qt's language name alone is identical for en and en-GB.
+    for part in code.split("-")[1:]:
+        script = locale.codeToScript(part)
+        territory = locale.codeToTerritory(part)
+        if script != locale.AnyScript:
+            qualifiers.append(locale.scriptToString(script))
+        elif territory != locale.AnyTerritory:
+            qualifiers.append(locale.territoryToString(territory))
+        else:
+            qualifiers.append(part)
+
+    return f"{name} ({', '.join(qualifiers)})" if qualifiers else name
+
+
 def updateTranslatorCpp(lncode):
     "updates the Translator.cpp file with the given translation entry"
 
     cppfile = os.path.join(os.path.dirname(__file__), "..", "Gui", "Language", "Translator.cpp")
-    l = QtCore.QLocale(lncode)
-    lnname = QtCore.QLocale.languageToString(l.language())
+    with open(cppfile, encoding="utf-8") as f:
+        cppcode = f.readlines()
 
-    # read file contents
-    f = open(cppfile, "r")
-    cppcode = []
-    for l in f.readlines():
-        cppcode.append(l)
-    f.close()
+    entry = re.compile(
+        r'^\s*d->mapLanguageTopLevelDomain\[QT_TR_NOOP\("([^"]+)"\s*\)\]'
+        r'\s*=\s*(?:"([^"]+)"|\w+);'
+    )
+    names = {}
+    pos = None
+    for i, line in enumerate(cppcode):
+        match = entry.match(line)
+        if not match:
+            continue
 
-    # checking for existing entry
-    lastentry = 0
-    for i, l in enumerate(cppcode):
-        if l.startswith("    d->mapLanguageTopLevelDomain[QT_TR_NOOP("):
-            lastentry = i
-            _filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-            if '"' + lncode + '"' in l or '"' + _filecode + '"' in l:
-                # print(lnname+" ("+lncode+") already exists in Translator.cpp")
-                return
+        name, code = match.groups()
+        if name in names:
+            raise ValueError(f"Duplicate language name {name!r} in Translator.cpp")
+        names[name] = code
+        pos = i + 1
 
-    # find the position to insert
-    pos = lastentry + 1
-    if pos == 1:
-        print("ERROR: couldn't update Translator.cpp")
-        sys.exit()
+    if pos is None:
+        raise ValueError("No language entries found in Translator.cpp")
 
-    # inserting new entry just before the above line
-    # Use mapped language code for the domain (e.g. sv-SE -> sv)
     filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-    line = '    d->mapLanguageTopLevelDomain[QT_TR_NOOP("' + lnname + '")] = "' + filecode + '";\n'
-    cppcode.insert(pos, line)
-    print(lnname + " (" + filecode + ") added Translator.cpp")
+    if filecode in names.values() or lncode in names.values():
+        return
 
-    # writing the file
-    f = open(cppfile, "w")
-    for r in cppcode:
-        f.write(r)
-    f.close()
+    name = translatorLabel(filecode)
+    if name in names:
+        raise ValueError(f"Cannot add {filecode}: {name!r} already maps to {names[name]}")
+
+    cppcode.insert(pos, f'    d->mapLanguageTopLevelDomain[QT_TR_NOOP("{name}")] = "{filecode}";\n')
+    with open(cppfile, "w", encoding="utf-8") as f:
+        f.writelines(cppcode)
+    print(f"{name} ({filecode}) added Translator.cpp")
 
 
 def doFile(tsfilepath, targetpath, lncode, qrcpath):
