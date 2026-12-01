@@ -27,12 +27,10 @@
 
 #pragma once
 
-#include <optional>
 #include <vector>
 
 #include <App/DocumentObserver.h>
 #include "ViewProvider.h"
-#include <Gui/ViewProviderGeoFeatureGroupExtension.h>
 #include <Gui/Inventor/SoToggleSwitch.h>
 #include <fastsignals/connection.h>
 
@@ -40,10 +38,9 @@
 namespace PartDesignGui
 {
 
-class PartDesignGuiExport ViewProviderBoolean: public ViewProvider,
-                                               public Gui::ViewProviderGeoFeatureGroupExtension
+class PartDesignGuiExport ViewProviderBoolean: public ViewProvider
 {
-    PROPERTY_HEADER_WITH_EXTENSIONS(PartDesignGui::ViewProviderBoolean);
+    PROPERTY_HEADER(PartDesignGui::ViewProviderBoolean);
 
 public:
     /// constructor
@@ -60,9 +57,7 @@ public:
     void beforeDelete() override;
     bool onDelete(const std::vector<std::string>&) override;
     const char* getDefaultDisplayMode() const override;
-    std::vector<App::DocumentObject*> claimChildren3D() const override;
     void onChanged(const App::Property* prop) override;
-    void update(const App::Property* prop) override;
 
 protected:
     void updateData(const App::Property* prop) override;
@@ -80,27 +75,13 @@ private:
         App::DocumentObjectWeakPtrT object;
         int mode;
         bool wasVisible;
-        bool topLevelExposed;
-    };
-
-    struct ActiveBodyExposure
-    {
-        App::DocumentObjectWeakPtrT body;
-        int booleanMode;
-        bool booleanWasVisible;
-        bool indirect;
-        std::vector<ViewProviderExposure> viewProviders;
+        bool visibilityProperty;
     };
 
     const char* getConfiguredDisplayMode();
     void updateBasePreviewVisibility();
     void updateToolsDisplay();
-    void exposeViewProvider(
-        ActiveBodyExposure& exposure,
-        App::DocumentObject* object,
-        bool groupMode,
-        bool topLevel
-    );
+    void exposeViewProvider(App::DocumentObject* object);
     void restoreActiveBodyExposure();
     void syncActiveBodyVisibility();
     void onBodyActivated(const Gui::ViewProviderDocumentObject* vp, const char* name);
@@ -109,7 +90,9 @@ private:
     Gui::CoinPtr<SoGroup> pcToolsPreview;
     Gui::CoinPtr<SoToggleSwitch> pcBasePreviewToggle;
     fastsignals::scoped_connection _bodyActivationConn;
-    std::optional<ActiveBodyExposure> _activeBodyExposure;
+    App::DocumentObjectWeakPtrT _activeBody {nullptr};
+    App::DocumentObjectWeakPtrT _activeMember {nullptr};
+    std::vector<ViewProviderExposure> _exposedProviders;
 };
 
 }  // namespace PartDesignGui
