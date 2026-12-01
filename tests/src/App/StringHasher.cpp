@@ -1307,6 +1307,21 @@ TEST_F(StringHasherTest, pyGetIDFromBase64StoresDecodedBytes)  // NOLINT
     }
 }
 
+TEST_F(StringHasherTest, pyGetIDReportsUnencodableText)  // NOLINT
+{
+    // A lone surrogate cannot be encoded as UTF-8; Python's error must be reported.
+    Base::PyGILStateLocker lock;
+    Py::Object hasher(Hasher()->getPyObject(), true);
+    Py::Object text(PyUnicode_FromOrdinal(0xDC80), true);
+
+    PyObject* result = PyObject_CallMethod(hasher.ptr(), "getID", "O", text.ptr());
+
+    EXPECT_EQ(result, nullptr);
+    EXPECT_TRUE(PyErr_ExceptionMatches(PyExc_UnicodeEncodeError));
+    Py_XDECREF(result);
+    PyErr_Clear();
+}
+
 TEST_F(StringHasherTest, SaveDocFileRoundTripsBinaryAndHashedData)  // NOLINT
 {
     // Hashed and binary data are restored with Base64 decoding, which older
