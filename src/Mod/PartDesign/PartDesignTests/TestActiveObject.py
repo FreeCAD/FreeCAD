@@ -125,7 +125,11 @@ class TestActiveObject(unittest.TestCase):
                     item.setExpanded(True)
         FreeCADGui.updateGui()
         self.assertEqual(
-            {item.parent().text(0) for tree in trees for item in tree.findItems(link.Label, flags, 0)},
+            {
+                item.parent().text(0)
+                for tree in trees
+                for item in tree.findItems(link.Label, flags, 0)
+            },
             {container.Label},
         )
 
