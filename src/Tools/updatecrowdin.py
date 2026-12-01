@@ -430,7 +430,11 @@ def updateTranslatorCpp(lncode):
         if l.startswith("    d->mapLanguageTopLevelDomain[QT_TR_NOOP("):
             lastentry = i
             _filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-            if '"' + lncode + '"' in l or '"' + _filecode + '"' in l:
+            if (
+                '"' + lncode + '"' in l
+                or '"' + _filecode + '"' in l
+                or 'QT_TR_NOOP("' + lnname + '"' in l
+            ):
                 # print(lnname+" ("+lncode+") already exists in Translator.cpp")
                 return
 
