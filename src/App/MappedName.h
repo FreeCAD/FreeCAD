@@ -133,7 +133,12 @@ public:
         : data(other.data + other.postfix)
         , postfix(postfix.data(), static_cast<int>(postfix.size()))
         , raw(false)
-    {}
+    {
+        // Appending an empty postfix keeps other's data, which may be borrowed.
+        if (other.raw && other.postfix.isEmpty()) {
+            data = QByteArray(data.constData(), data.size());
+        }
+    }
 
     MappedName(MappedName&& other) noexcept
         : data(std::move(other.data))
