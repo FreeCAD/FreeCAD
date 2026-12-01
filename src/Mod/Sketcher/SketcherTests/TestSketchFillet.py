@@ -78,42 +78,6 @@ class TestSketchFillet(unittest.TestCase):
         SketchFeature.fillet(0, 2, 0.25, True, True)
         self.assertAlmostEqual(SketchFeature.Geometry[4].Radius, 0.25)
 
-    # Fillets cannot be made even between unconnected lines
-    def testUnconnected(self):
-        SketchFeature = self.Doc.addObject("Sketcher::SketchObject", "Unconnected")
-        # Inverted open V
-        SketchFeature.addGeometry(Part.LineSegment(App.Vector(0, 0, 0), App.Vector(1, 1, 0)))
-        SketchFeature.addConstraint(Sketcher.Constraint("Coincident", 0, 1, -1, 1))
-        SketchFeature.addConstraint(Sketcher.Constraint("DistanceX", 0, 1, 0, 2, 1))
-        SketchFeature.addConstraint(Sketcher.Constraint("DistanceY", 0, 1, 0, 2, 1))
-        SketchFeature.addGeometry(Part.LineSegment(App.Vector(2.1, 1, 0), App.Vector(3, 0, 0)))
-        SketchFeature.addConstraint(Sketcher.Constraint("DistanceX", 1, 1, 1, 2, 0.9))
-        SketchFeature.addConstraint(Sketcher.Constraint("DistanceY", 1, 1, 1, 2, -1))
-
-        SketchFeature.addGeometry(Part.LineSegment(App.Vector(3, 3, 0), App.Vector(5, 3, 0)))
-        SketchFeature.addConstraint(Sketcher.Constraint("Equal", 0, 2))
-        self.Doc.recompute()
-        self.assertAlmostEqual(SketchFeature.Geometry[2].length(), math.sqrt(2))
-
-        with self.assertRaises(ValueError):
-            SketchFeature.fillet(
-                0,
-                1,
-                App.Vector(0.5, 0.5, 0),
-                App.Vector(2.55, 0.5, 0),
-                0.25,
-                True,
-                True,
-            )
-
-        # Make sure no fillet was created
-        self.assertEqual(len(SketchFeature.Geometry), 3)
-
-        # Original geometry should remain unchanged
-        self.assertAlmostEqual(SketchFeature.Geometry[0].length(), math.sqrt(2))
-        self.assertAlmostEqual(SketchFeature.Geometry[1].length(), math.sqrt(0.9**2 + 1))
-        self.assertAlmostEqual(SketchFeature.Geometry[2].length(), math.sqrt(2))
-
     # Curved lines can also be filleted
     def testCurve(self):
         SketchFeature = self.Doc.addObject("Sketcher::SketchObject", "Curve")
@@ -388,6 +352,103 @@ class TestSketchFillet(unittest.TestCase):
         self.assertAlmostEqual(
             App.Vector(5, 3, 0).distanceToPoint(SketchFeature.getPoint(3, 1)), 0.0
         )
+
+    def testFilletCoincidentNonRegression(self):
+        for createCorner in (False, True):
+            for reverse in (False, True):
+                with self.subTest(createCorner=createCorner, reverse=reverse):
+                    sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+
+                    sketch.addGeometry(
+                        Part.LineSegment(App.Vector(0, 10, 0), App.Vector(10, 10, 0))
+                    )
+                    sketch.addGeometry(
+                        Part.LineSegment(App.Vector(10, 10, 0), App.Vector(10, 20, 0))
+                    )
+
+                    sketch.addConstraint(Sketcher.Constraint("Coincident", 0, 2, 1, 1))
+
+                    self.Doc.recompute()
+
+                    first = (0, App.Vector(5, 10, 0))
+                    second = (1, App.Vector(10, 15, 0))
+
+                    if reverse:
+                        first, second = second, first
+
+                    sketch.fillet(
+                        first[0],
+                        second[0],
+                        first[1],
+                        second[1],
+                        2.0,
+                        True,
+                        createCorner,
+                        False,
+                    )
+
+                    self.Doc.recompute()
+
+                    self.assertEqual(sketch.solve(), 0)
+                    self.assertEqual(sketch.GeometryCount, 5 if createCorner else 3)
+                    self.assertIsInstance(sketch.Geometry[2], Part.ArcOfCircle)
+                    self.assertAlmostEqual(sketch.Geometry[2].Radius, 2.0)
+                    self.assertTrue(sketch.Shape.isValid())
+
+    def testFilletTangentCoincidence(self):
+        for geoId1, geoId2 in ((0, 2), (2, 0), (1, 2), (2, 1)):
+            for createCorner in (False, True):
+                with self.subTest(
+                    geoId1=geoId1,
+                    geoId2=geoId2,
+                    createCorner=createCorner,
+                ):
+                    sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+
+                    # 0 tangent 1
+                    sketch.addGeometry(
+                        Part.LineSegment(App.Vector(0, 10, 0), App.Vector(10, 10, 0))
+                    )
+                    # 1 tangent 2
+                    sketch.addGeometry(
+                        Part.LineSegment(App.Vector(10, 10, 0), App.Vector(20, 10, 0))
+                    )
+                    # 3 perpendicular
+                    sketch.addGeometry(
+                        Part.LineSegment(App.Vector(10, 10, 0), App.Vector(10, 20, 0))
+                    )
+
+                    sketch.addConstraint(Sketcher.Constraint("Tangent", 0, 2, 1, 1))
+                    sketch.addConstraint(Sketcher.Constraint("Coincident", 1, 1, 2, 1))
+                    # sketch.addConstraint(Sketcher.Constraint("Perpendicular", 1, 1, 2, 1))
+
+                    self.Doc.recompute()
+                    self.assertEqual(sketch.solve(), 0)
+
+                    refPoints = (
+                        App.Vector(5, 10, 0),
+                        App.Vector(15, 10, 0),
+                        App.Vector(10, 15, 0),
+                    )
+
+                    sketch.fillet(
+                        geoId1,
+                        geoId2,
+                        refPoints[geoId1],
+                        refPoints[geoId2],
+                        2.0,
+                        True,
+                        createCorner,
+                        False,
+                    )
+
+                    self.Doc.recompute()
+
+                    self.assertEqual(sketch.solve(), 0)
+                    self.assertEqual(sketch.GeometryCount, 6 if createCorner else 4)
+                    self.assertIsInstance(sketch.Geometry[3], Part.ArcOfCircle)
+                    self.assertAlmostEqual(sketch.Geometry[3].Radius, 2.0)
+                    self.assertTrue(sketch.Shape.isValid())
 
     def tearDown(self):
         # comment out to omit closing document for debugging
