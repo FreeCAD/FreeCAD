@@ -676,17 +676,20 @@ public:
     /// Returns two synced lists of all the geometries connecting GeoId1 and GeoId2.
     /// GeoIds3 will only contain the GeoId1, except using verticesOnly = true, in which case it
     /// could be GeoId2 for some entries.
-    /// If includePointOnObject == false, it'll only include Coincident constraint, so the output
-    /// will automatically only be vertices.
-    /// If PointOnObject constraints are included, the output can contain edges, use verticesOnly =
-    /// true to return the vertex connected to the edge instead of the edge itself
-    /// ignoreMidPoints ignores constraints using PointPos::mid
+    /// If includePointOnObject == true, it'll include PointOnObject constraint, if false, the output
+    /// will automatically only be vertices
+    /// If includeTangencies == true, it'll tread endpoint-to-endpoint tangencies as a coincident
+    /// constraint
+    /// If PointOnObject constraints are included, the output can contain edges, use
+    /// verticesOnly = true to return the vertex connected to the edge instead of the edge itself
+    /// ignoreMidPoints == true ignores constraints using PointPos::mid
     int getDirectlyCoincidentPoints(
         int GeoId1,
         int GeoId2,
         std::vector<int>& GeoIds3,
         std::vector<PointPos>& PosIds3,
         bool includePointOnObject = false,
+        bool includeTangencies = true,
         bool verticesOnly = false,
         bool ignoreMidPoints = false
     ) const;
