@@ -122,7 +122,8 @@ protected:
             static int argc = 1;
             static auto appName = std::to_array("Part_tests_run");
             static std::array<char*, 2> argv {appName.data(), nullptr};
-            new QCoreApplication(argc, argv.data());  // NOLINT: lives for the whole test run
+            new QCoreApplication(argc, argv.data());  // intentionally never deleted: must outlive
+                                                      // every test
         }
         tests::initApplication();
         // registers Part::Feature, the parent type init() below resolves
