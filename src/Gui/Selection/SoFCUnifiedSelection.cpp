@@ -2122,8 +2122,10 @@ bool SoFCSelectionRoot::doActionPrivate(Stack& stack, SoAction* action)
                 // action by clearing the selection context here, and save the
                 // time for traversing a potentially large amount of children
                 // nodes.
-                resetContext();
-                touch();
+                if (!contextMap.empty()) {
+                    resetContext();
+                    touch();
+                }
                 return false;
             }
 
