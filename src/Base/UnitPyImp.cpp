@@ -76,7 +76,7 @@ int UnitPy::PyInit(PyObject* args, PyObject* /*kwd*/)
             *self = Quantity::parse(str).getUnit();
             return 0;
         }
-        catch (const ParserError& e) {
+        catch (const Base::Exception& e) {
             PyErr_SetString(PyExc_ValueError, e.what());
             return -1;
         }
@@ -164,7 +164,11 @@ PyObject* UnitPy::number_multiply_handler(PyObject* self, PyObject* other)
         Unit* a = static_cast<UnitPy*>(self)->getUnitPtr();
         Unit* b = static_cast<UnitPy*>(other)->getUnitPtr();
 
-        return new UnitPy(new Unit((*a) * (*b)));
+        PY_TRY
+        {
+            return new UnitPy(new Unit((*a) * (*b)));
+        }
+        PY_CATCH
     }
     PyErr_SetString(PyExc_TypeError, "A Unit can only be multiplied by a Unit");
     return nullptr;

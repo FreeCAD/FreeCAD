@@ -218,3 +218,43 @@ class UnitBasicCases(unittest.TestCase):
 
     def testIssue6735(self):
         FreeCAD.Units.Quantity("1400.0 N/mm^2")
+
+    def testIssue34752(self):
+        """A text that isn't a quantity is a ValueError, 1 metre adds up units that don't match"""
+        units = FreeCAD.Units
+        for text in ("1 metre", "m^9", "m^-9"):
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    units.Quantity(text)
+                with self.assertRaises(ValueError):
+                    units.Quantity(1.0, text)
+                with self.assertRaises(ValueError):
+                    units.Unit(text)
+                with self.assertRaises(ValueError):
+                    units.parseQuantity(text)
+
+    def testExponentOutOfRange(self):
+        units = FreeCAD.Units
+        with self.assertRaises(OverflowError):
+            units.Quantity(1.0, 9)
+        with self.assertRaises(ArithmeticError):
+            units.Quantity(1.0, -9)
+        with self.assertRaises(OverflowError):
+            units.Unit("m^7") * units.Unit("m")
+        with self.assertRaises(ArithmeticError):
+            units.Unit("m^-8") * units.Unit("m^-1")
+
+    def testCompareDifferentUnits(self):
+        length = FreeCAD.Units.Quantity("1 m")
+        time = FreeCAD.Units.Quantity("1 s")
+        for compared in (
+            lambda: length < time,
+            lambda: length <= time,
+            lambda: length > time,
+            lambda: length >= time,
+        ):
+            with self.assertRaises(ArithmeticError):
+                compared()
+        self.assertFalse(length == time)
+        self.assertTrue(length != time)
+        self.assertTrue(length > FreeCAD.Units.Quantity("1 mm"))
