@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2009 Juergen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2009 Juergen Riegel <juergen.riegel@web.de>             *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <boost/bind/bind.hpp>
 #include <boost/core/ignore_unused.hpp>
@@ -1636,7 +1633,7 @@ void ViewProviderSketch::editDoubleClicked()
         }
 
         if (textConstrId != -1) {
-            EditTextDialog editTextDialog(this, textConstrId);
+            EditTextDialog editTextDialog(this, textConstrId, Gui::getMainWindow());
             editTextDialog.exec();
             setSketchMode(STATUS_NONE);
         }
@@ -1668,34 +1665,24 @@ void ViewProviderSketch::editDoubleClicked()
                 editDatumDialog.exec();
             }
             else if (Constr->Type == Sketcher::Text) {
-                EditTextDialog editTextDialog(this, id);
+                EditTextDialog editTextDialog(this, id, Gui::getMainWindow());
                 editTextDialog.exec();
             }
         }
     }
 }
 
-void ViewProviderSketch::toggleWireSelection(int clickedGeoId)
+std::vector<int> ViewProviderSketch::getConnectedEdges(int clickedGeoId, bool includeExternal) const
 {
-    Sketcher::SketchObject* obj = getSketchObject();
+    const Sketcher::SketchObject* obj = getSketchObject();
 
-    const Part::Geometry* geo1 = obj->getGeometry(clickedGeoId);
-    if (!geo1 || isPoint(*geo1) || isCircle(*geo1) || isEllipse(*geo1) || isPeriodicBSplineCurve(*geo1)) {
-        return;
-    }
-
-    auto getSelectionName = [](int id) {
-        std::stringstream ss;
-        if (id >= 0) {
-            ss << "Edge" << (id + 1);
-        }
-        else {
-            ss << "ExternalEdge" << (Sketcher::GeoEnum::RefExt - id + 1);
-        }
-        return ss.str();
+    auto isOpenCurve = [](const Part::Geometry* geo) {
+        return geo && !isPoint(*geo) && !isCircle(*geo) && !isEllipse(*geo)
+            && !isPeriodicBSplineCurve(*geo);
     };
-
-    bool selecting = isSelected(getSelectionName(clickedGeoId));
+    if (!isOpenCurve(obj->getGeometry(clickedGeoId))) {
+        return {};
+    }
 
     struct CandidateEdge {
         int geoId;
@@ -1703,10 +1690,11 @@ void ViewProviderSketch::toggleWireSelection(int clickedGeoId)
         Base::Vector3d pEnd;
     };
     std::vector<CandidateEdge> candidateEdges;
+    candidateEdges.reserve(obj->getHighestCurveIndex() + 1
+                           + (includeExternal ? obj->getExternalGeometryCount() : 0));
 
-    auto addCandidate = [&obj, &candidateEdges](int geoId) {
-        const Part::Geometry* geo = obj->getGeometry(geoId);
-        if (!geo || isPoint(*geo) || isCircle(*geo) || isEllipse(*geo) || isPeriodicBSplineCurve(*geo)) {
+    auto addCandidate = [&](int geoId) {
+        if (!isOpenCurve(obj->getGeometry(geoId))) {
             return;
         }
         Base::Vector3d p1 = obj->getPoint(geoId, PointPos::start);
@@ -1717,26 +1705,21 @@ void ViewProviderSketch::toggleWireSelection(int clickedGeoId)
     for (int geoId = 0; geoId <= obj->getHighestCurveIndex(); geoId++) {
         addCandidate(geoId);
     }
-    for (int extGeoId = 0; extGeoId < obj->getExternalGeometryCount(); extGeoId++) {
-        addCandidate(Sketcher::GeoEnum::RefExt - extGeoId);
-    }
-
-    std::vector<CandidateEdge> connectedEdges;
-    auto itClicked = candidateEdges.end();
-    for (auto it = candidateEdges.begin(); it != candidateEdges.end(); ++it) {
-        if (it->geoId == clickedGeoId) {
-            itClicked = it;
-            break;
+    if (includeExternal) {
+        for (int extGeoId = 0; extGeoId < obj->getExternalGeometryCount(); extGeoId++) {
+            addCandidate(Sketcher::GeoEnum::RefExt - extGeoId);
         }
     }
 
-    if (itClicked != candidateEdges.end()) {
-        connectedEdges.push_back(*itClicked);
-        candidateEdges.erase(itClicked);
+    auto itClicked = std::ranges::find_if(candidateEdges, [&](const auto& edge) {
+        return edge.geoId == clickedGeoId;
+    });
+    if (itClicked == candidateEdges.end()) {
+        return {};
     }
-    else {
-        return;
-    }
+    std::vector<CandidateEdge> connectedEdges;
+    connectedEdges.push_back(*itClicked);
+    candidateEdges.erase(itClicked);
 
     bool partHasBeenAdded = true;
     while (partHasBeenAdded) {
@@ -1763,8 +1746,32 @@ void ViewProviderSketch::toggleWireSelection(int clickedGeoId)
         }
     }
 
+    std::vector<int> result;
+    result.reserve(connectedEdges.size());
     for (const auto& edge : connectedEdges) {
-        std::string selName = getSelectionName(edge.geoId);
+        result.push_back(edge.geoId);
+    }
+    return result;
+}
+
+void ViewProviderSketch::toggleWireSelection(int clickedGeoId)
+{
+    auto getSelectionName = [](int id) {
+        if (id >= 0) {
+            return std::format("Edge{}", id + 1);
+        }
+        return std::format("ExternalEdge{}", Sketcher::GeoEnum::RefExt - id + 1);
+    };
+
+    const auto connectedEdges = getConnectedEdges(clickedGeoId);
+    if (connectedEdges.empty()) {
+        return;
+    }
+
+    bool selecting = isSelected(getSelectionName(clickedGeoId));
+
+    for (int geoId : connectedEdges) {
+        std::string selName = getSelectionName(geoId);
         if (!selecting && isSelected(selName)) {
             rmvSelection(selName);
         }
@@ -2853,7 +2860,7 @@ void ViewProviderSketch::onSelectionChanged(const Gui::SelectionChanges& msg)
             //        temp += ".";
             //        temp += it->SubName;
             //    }
-            //    new QListWidgetItem(QString::fromLatin1(temp.c_str()), selectionView);
+            //    new QListWidgetItem(QString::fromStdString(temp), selectionView);
             //}
         }
         else if (msg.Type == Gui::SelectionChanges::SetPreselect) {
@@ -4269,11 +4276,11 @@ bool ViewProviderSketch::setEdit(int ModNum)
                     "tv.hide(ActiveSketch)\n"
                     "del(tv)\n"
                     "del(ActiveSketch)\n")
-                    .arg(QString::fromLatin1(getDocument()->getDocument()->getName()),
-                         QString::fromLatin1(getSketchObject()->getNameInDocument()),
-                         QString::fromLatin1(Gui::Command::getObjectCmd(editObj).c_str()),
-                         QString::fromLatin1(editSubName.c_str()));
-            QByteArray cmdstr_bytearray = cmdstr.toLatin1();
+                    .arg(QString::fromUtf8(getDocument()->getDocument()->getName()),
+                         QString::fromUtf8(getSketchObject()->getNameInDocument()),
+                         QString::fromStdString(Gui::Command::getObjectCmd(editObj)),
+                         QString::fromStdString(editSubName));
+            QByteArray cmdstr_bytearray = cmdstr.toUtf8();
             Gui::Command::runCommand(Gui::Command::Gui, cmdstr_bytearray);
         }
         catch (Base::PyException& e) {
@@ -4350,12 +4357,13 @@ bool ViewProviderSketch::setEdit(int ModNum)
 }
 void ViewProviderSketch::setupActiveAndInEdit()
 {
-    if (!listener) {
-        // intercept del key press from main app
-        listener = std::make_unique<ShortcutListener>(this);
-
-        Gui::getMainWindow()->installEventFilter(listener.get());
+    if (listener) {
+        return;
     }
+
+    // intercept del key press from main app
+    listener = std::make_unique<ShortcutListener>(this);
+    Gui::getMainWindow()->installEventFilter(listener.get());
     attachSelection();
 
     Workbench::enterEditMode();
@@ -4366,10 +4374,12 @@ void ViewProviderSketch::setupActiveAndInEdit()
 }
 void ViewProviderSketch::unsetupActiveAndInEdit()
 {
-    if (listener) {
-        Gui::getMainWindow()->removeEventFilter(listener.get());
-        listener.reset();
+    if (!listener) {
+        return;
     }
+
+    Gui::getMainWindow()->removeEventFilter(listener.get());
+    listener.reset();
     detachSelection();
 
     Workbench::leaveEditMode();
@@ -4529,11 +4539,6 @@ void ViewProviderSketch::unsetEdit(int ModNum)
     auto gridnode = getGridNode();
     pcRoot->removeChild(gridnode);
 
-    if (listener) {
-        Gui::getMainWindow()->removeEventFilter(listener.get());
-        listener.reset();
-    }
-
     if (isInEditMode()) {
         if (sketchHandler) {
             deactivateHandler();
@@ -4583,9 +4588,9 @@ void ViewProviderSketch::unsetEdit(int ModNum)
                                 "ActiveSketch.ViewObject.TempoVis = None\n"
                                 "del(tv)\n"
                                 "del(ActiveSketch)\n")
-                .arg(QString::fromLatin1(getDocument()->getDocument()->getName()),
-                     QString::fromLatin1(getSketchObject()->getNameInDocument()));
-        QByteArray cmdstr_bytearray = cmdstr.toLatin1();
+                .arg(QString::fromUtf8(getDocument()->getDocument()->getName()),
+                     QString::fromUtf8(getSketchObject()->getNameInDocument()));
+        QByteArray cmdstr_bytearray = cmdstr.toUtf8();
         Gui::Command::runCommand(Gui::Command::Gui, cmdstr_bytearray);
     }
     catch (Base::PyException& e) {
@@ -4614,9 +4619,9 @@ void ViewProviderSketch::setEditViewer(Gui::View3DInventorViewer* viewer, int Mo
                     "  if ActiveSketch.ViewObject.ForceOrtho:\n"
                     "    "
                     "ActiveSketch.ViewObject.Document.ActiveView.setCameraType('Orthographic')\n")
-                    .arg(QString::fromLatin1(getDocument()->getDocument()->getName()),
-                         QString::fromLatin1(getSketchObject()->getNameInDocument()));
-            QByteArray cmdstr_bytearray = cmdstr.toLatin1();
+                    .arg(QString::fromUtf8(getDocument()->getDocument()->getName()),
+                         QString::fromUtf8(getSketchObject()->getNameInDocument()));
+            QByteArray cmdstr_bytearray = cmdstr.toUtf8();
             Gui::Command::runCommand(Gui::Command::Gui, cmdstr_bytearray);
         }
         catch (Base::PyException& e) {
@@ -4769,7 +4774,7 @@ void ViewProviderSketch::onCameraChanged(SoCamera* cam)
         QString cmdStr = QStringLiteral("ActiveSketch.ViewObject.TempoVis.sketchClipPlane("
                                         "ActiveSketch, Gui.ActiveDocument, ActiveSketch.ViewObject.SectionView, %1)\n")
                              .arg(tmpFactor < 0 ? QLatin1String("True") : QLatin1String("False"));
-        Base::Interpreter().runStringObject(cmdStr.toLatin1());
+        Base::Interpreter().runStringObject(cmdStr.toUtf8());
     }
 
     // Stretch the axes to cover the whole viewport.
