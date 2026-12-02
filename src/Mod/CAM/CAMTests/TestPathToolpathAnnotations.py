@@ -165,6 +165,41 @@ class TestPathToolpathAnnotations(PathTestBase):
 
         self._saveAndOpen(path, check)
 
+    def test20(self):
+        """An int annotation too large for a C long keeps its value; one too large for a
+        double is refused and leaves the annotations unchanged."""
+        path = self._path()
+        path.addAnnotations({"big": 2**70, "win": 2**31})
+        self.assertEqual(path.Annotations, {"big": float(2**70), "win": float(2**31)})
+        with self.assertRaises(OverflowError):
+            path.Annotations = {"a": 1, "huge": 10**400}
+        with self.assertRaises(OverflowError):
+            path.addAnnotations({"huge": 10**400})
+        self.assertEqual(path.Annotations, {"big": float(2**70), "win": float(2**31)})
+
+    def test21(self):
+        """A key or a value with no UTF-8 form is refused, not a crash."""
+        path = self._path()
+        path.Annotations = {"keep": "me"}
+        with self.assertRaises(UnicodeError):
+            path.Annotations = {"k": "\ud800"}
+        with self.assertRaises(UnicodeError):
+            path.addAnnotations({"\ud800": 1})
+        self.assertEqual(path.Annotations, {"keep": "me"})
+
+    def test22(self):
+        """A Placement applied to a Toolpath keeps its annotations."""
+        import Path.Base.Util as PathUtil
+
+        path = self._path()
+        path.Annotations = {"strategy": "waterline", "passes": 3}
+        placement = FreeCAD.Placement(
+            FreeCAD.Vector(10, 0, 0), FreeCAD.Rotation(FreeCAD.Vector(1, 0, 0), 90)
+        )
+        placed = PathUtil.applyPlacementToPath(placement, path)
+        self.assertEqual(placed.Annotations, {"strategy": "waterline", "passes": 3.0})
+        self.assertEqual(placed.Size, path.Size)
+
 
 class TestPathOperationAnnotations(PathTestBase):
     """An operation fills self.annotations in opExecute(); a post reads them."""

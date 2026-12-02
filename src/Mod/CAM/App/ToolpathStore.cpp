@@ -40,7 +40,11 @@ namespace
 {
 
 constexpr std::string_view Magic = "FCTP";
-constexpr double Scale = 1.0 / Resolution;
+// Units of Resolution in one unit of value. 1e6 is exact in binary and 1e-6 is not, so a
+// value is read back as q / Scale: q * Resolution can be one bit low, and the posted G-code
+// can then round to a different last digit.
+constexpr double Scale = 1e6;
+static_assert(Scale == 1.0 / Resolution);
 // A value below this limit, multiplied by Scale, fits a 64-bit integer with margin.
 constexpr double QuantLimit = 1e12;
 
@@ -266,7 +270,7 @@ public:
         std::uint64_t prev = 0;
         for (double& v : values) {
             prev += static_cast<std::uint64_t>(zigzag());
-            v = static_cast<double>(static_cast<std::int64_t>(prev)) * Resolution;
+            v = static_cast<double>(static_cast<std::int64_t>(prev)) / Scale;
         }
         return values;
     }
@@ -557,7 +561,13 @@ void decode(std::string_view data, std::vector<Command>& commands, AnnotationMap
             const double x = toolAxisColumns[0].next();
             const double y = toolAxisColumns[1].next();
             const double z = toolAxisColumns[2].next();
-            cmd.ToolAxis = Base::Vector3d(x, y, z);
+            // Each component is rounded on its own: make the axis a unit vector again.
+            Base::Vector3d axis(x, y, z);
+            const double length = axis.Length();
+            if (std::isfinite(length) && length > 0.0) {
+                axis /= length;
+            }
+            cmd.ToolAxis = axis;
         }
     }
 

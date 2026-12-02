@@ -21,6 +21,7 @@ generate_from_py(VoronoiEdge)
 generate_from_py(VoronoiVertex)
 
 SET(Python_SRCS
+    AnnotationPy.h
     Command.pyi
     CommandPyImp.cpp
     Path.pyi

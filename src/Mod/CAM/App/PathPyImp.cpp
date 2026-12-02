@@ -29,6 +29,7 @@
 #include "PathPy.cpp"
 
 #include "Area.h"
+#include "AnnotationPy.h"
 #include "AreaPy.h"
 #include "CommandPy.h"
 
@@ -129,28 +130,7 @@ namespace
 void addAnnotationsFromDict(Path::Toolpath& path, PyObject* dict)
 {
     // Convert all items first: a refused item must not leave the path half changed.
-    Path::AnnotationMap items;
-    PyObject* key = nullptr;
-    PyObject* value = nullptr;
-    Py_ssize_t pos = 0;
-    while (PyDict_Next(dict, &pos, &key, &value)) {
-        if (!PyUnicode_Check(key)) {
-            throw Py::TypeError("Annotation keys must be strings");
-        }
-        const std::string ckey = PyUnicode_AsUTF8(key);
-        if (PyUnicode_Check(value)) {
-            items[ckey] = std::string(PyUnicode_AsUTF8(value));
-        }
-        else if (PyFloat_Check(value)) {
-            items[ckey] = PyFloat_AsDouble(value);
-        }
-        else if (PyLong_Check(value)) {
-            items[ckey] = static_cast<double>(PyLong_AsLong(value));
-        }
-        else {
-            throw Py::TypeError("Annotation values must be strings or numbers");
-        }
-    }
+    const Path::AnnotationMap items = Path::AnnotationPy::fromDict(dict);
     for (const auto& [ckey, cvalue] : items) {
         if (const std::string* text = std::get_if<std::string>(&cvalue)) {
             path.setAnnotation(ckey, *text);

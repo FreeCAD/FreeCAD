@@ -181,3 +181,12 @@ class TestPathToolpathStore(PathTestBase):
             ["(first)", "(unreadable line: ta comment)", "G0", "G1"],
         )
         self.assertRoughly(commands[3].Parameters["X"], 5.0)
+
+    def test20(self):
+        """A value comes back as the same double as its G-code text: no last digit changes."""
+        values = [0.1, 28.5775, -28.5775, 0.000001] + [
+            float("%.6f" % (q * 1e-3 + 0.000123)) for q in range(-200000, 200000, 997)
+        ]
+        restored, _ = self._saveAndOpen(Path.Path([Path.Command("G1", {"X": v}) for v in values]))
+        back = [c.Parameters["X"] for c in restored.Commands]
+        self.assertEqual(back, values)

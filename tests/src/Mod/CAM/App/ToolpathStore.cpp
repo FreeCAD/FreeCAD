@@ -2,8 +2,12 @@
 // SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
 // SPDX-FileNotice: Part of the FreeCAD project.
 
+#include <array>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <limits>
+#include <numbers>
 #include <string>
 #include <vector>
 
@@ -158,6 +162,39 @@ TEST(ToolpathStoreTest, toolAxisComesBack)
     EXPECT_NEAR(result[3].ToolAxis->z, 0.8, Store::Resolution);
     // the parameters of a command with a Tool Axis are not affected
     EXPECT_NEAR(result[3].Parameters.at("X"), 3.0, Store::Resolution);
+}
+
+TEST(ToolpathStoreTest, valuesComeBackAsTheirDecimalText)
+{
+    // A value with six decimals reads back as the same double as its text: a different last
+    // bit can round the posted G-code to a different last digit.
+    std::vector<double> values {0.1, 28.5775, -28.5775, 0.000001, 123456.654321};
+    for (int q = -2000000; q <= 2000000; q += 997) {
+        std::array<char, 32> text {};
+        std::snprintf(text.data(), text.size(), "%.6f", q * 1e-3 + 0.000123);
+        values.push_back(std::strtod(text.data(), nullptr));
+    }
+    std::vector<Command> commands;
+    for (double v : values) {
+        commands.emplace_back("G1", std::map<std::string, double> {{"X", v}});
+    }
+    const auto result = roundTrip(commands);
+    ASSERT_EQ(result.size(), commands.size());
+    for (std::size_t i = 0; i < commands.size(); ++i) {
+        EXPECT_EQ(result[i].Parameters.at("X"), values[i]) << "value " << values[i];
+    }
+}
+
+TEST(ToolpathStoreTest, toolAxisIsAUnitVectorAgain)
+{
+    // the components are rounded one by one; the axis read back is a unit vector
+    const double c = std::numbers::inv_sqrt3;
+    std::vector<Command> commands {Command("G1", {{"X", 1.0}})};
+    commands[0].ToolAxis = Base::Vector3d(c, c, c);
+    const auto result = roundTrip(commands);
+    ASSERT_TRUE(result[0].ToolAxis.has_value());
+    EXPECT_NEAR(result[0].ToolAxis->Length(), 1.0, 1e-12);
+    EXPECT_NEAR(result[0].ToolAxis->x, c, Store::Resolution);
 }
 
 TEST(ToolpathStoreTest, noToolAxisAddsOneByte)

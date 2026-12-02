@@ -31,6 +31,8 @@
 #include <Base/VectorPy.h>
 #include <Base/PyWrapParseTupleAndKeywords.h>
 
+#include "AnnotationPy.h"
+
 // files generated out of CommandPy.xml
 #include "CommandPy.h"
 #include "CommandPy.cpp"
@@ -128,37 +130,13 @@ int CommandPy::PyInit(PyObject* args, PyObject* kwd)
         }
 
         // Parse annotations
-        pos = 0;
-        while (annotations && PyDict_Next(annotations, &pos, &key, &value)) {
-            std::string ckey;
-            if (PyUnicode_Check(key)) {
-                ckey = PyUnicode_AsUTF8(key);
+        if (annotations) {
+            try {
+                for (const auto& [ckey, cvalue] : Path::AnnotationPy::fromDict(annotations)) {
+                    getCommandPtr()->Annotations[ckey] = cvalue;
+                }
             }
-            else {
-                PyErr_SetString(
-                    PyExc_TypeError,
-                    "The annotations dictionary can only contain string keys"
-                );
-                return -1;
-            }
-
-            if (PyUnicode_Check(value)) {
-                std::string cvalue = PyUnicode_AsUTF8(value);
-                getCommandPtr()->setAnnotation(ckey, cvalue);
-            }
-            else if (PyObject_TypeCheck(value, &(PyLong_Type))) {
-                double cvalue = (double)PyLong_AsLong(value);
-                getCommandPtr()->setAnnotation(ckey, cvalue);
-            }
-            else if (PyObject_TypeCheck(value, &(PyFloat_Type))) {
-                double cvalue = PyFloat_AsDouble(value);
-                getCommandPtr()->setAnnotation(ckey, cvalue);
-            }
-            else {
-                PyErr_SetString(
-                    PyExc_TypeError,
-                    "The annotations dictionary can only contain string or number values"
-                );
+            catch (const Py::Exception&) {
                 return -1;
             }
         }
@@ -283,37 +261,8 @@ Py::Dict CommandPy::getAnnotations() const
 
 void CommandPy::setAnnotations(Py::Dict arg)
 {
-    getCommandPtr()->Annotations.clear();
-    PyObject *key, *value;
-    Py_ssize_t pos = 0;
-    while (PyDict_Next(arg.ptr(), &pos, &key, &value)) {
-        std::string ckey;
-        if (PyUnicode_Check(key)) {
-            ckey = PyUnicode_AsUTF8(key);
-
-            if (PyUnicode_Check(value)) {
-                // String value
-                std::string cvalue = PyUnicode_AsUTF8(value);
-                getCommandPtr()->Annotations[ckey] = cvalue;
-            }
-            else if (PyFloat_Check(value)) {
-                // Float value
-                double dvalue = PyFloat_AsDouble(value);
-                getCommandPtr()->Annotations[ckey] = dvalue;
-            }
-            else if (PyLong_Check(value)) {
-                // Integer value (convert to double)
-                double dvalue = static_cast<double>(PyLong_AsLong(value));
-                getCommandPtr()->Annotations[ckey] = dvalue;
-            }
-            else {
-                throw Py::TypeError("Annotation values must be strings or numbers");
-            }
-        }
-        else {
-            throw Py::TypeError("Annotation keys must be strings");
-        }
-    }
+    // Convert the whole dictionary first: a refused item leaves the annotations unchanged.
+    getCommandPtr()->Annotations = Path::AnnotationPy::fromDict(arg.ptr());
 }
 
 // ToolAxis attribute get/set
@@ -416,11 +365,11 @@ PyObject* CommandPy::addAnnotations(PyObject* args)
             PyObject *key, *value;
             Py_ssize_t pos = 0;
             while (PyDict_Next(annotationsObj, &pos, &key, &value)) {
-                std::string ckey, cvalue;
                 if (PyUnicode_Check(key) && PyUnicode_Check(value)) {
-                    ckey = PyUnicode_AsUTF8(key);
-                    cvalue = PyUnicode_AsUTF8(value);
-                    getCommandPtr()->setAnnotation(ckey, cvalue);
+                    getCommandPtr()->setAnnotation(
+                        Path::AnnotationPy::toString(key),
+                        Path::AnnotationPy::toString(value)
+                    );
                 }
                 else {
                     PyErr_SetString(PyExc_TypeError, "Dictionary keys and values must be strings");
@@ -430,7 +379,7 @@ PyObject* CommandPy::addAnnotations(PyObject* args)
         }
         else if (PyUnicode_Check(annotationsObj)) {
             // Handle string input like "xyz:abc test:1234"
-            std::string annotationString = PyUnicode_AsUTF8(annotationsObj);
+            const std::string annotationString = Path::AnnotationPy::toString(annotationsObj);
             getCommandPtr()->setAnnotations(annotationString);
         }
         else {

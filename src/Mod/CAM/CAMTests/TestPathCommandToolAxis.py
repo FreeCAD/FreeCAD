@@ -140,6 +140,8 @@ class TestPathCommandToolAxis(PathTestBase):
                     back[2].ToolAxis, FreeCAD.Vector(math.sin(tilt), 0, math.cos(tilt)), 1e-6
                 )
                 self.assertRoughly(back[2].Parameters["X"], 2.0, 1e-6)
+                # the components are rounded one by one; the axis is a unit vector again
+                self.assertRoughly(back[2].ToolAxis.Length, 1.0, 1e-12)
             finally:
                 FreeCAD.closeDocument(doc.Name)
         finally:
