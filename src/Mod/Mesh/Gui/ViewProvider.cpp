@@ -104,8 +104,9 @@ using MeshCore::MeshGeomFacet;
 using MeshCore::MeshKernel;
 using MeshCore::MeshPointIterator;
 
-namespace {
-class SoFCMeshWireCreaseHint final : public SoShapeHints
+namespace
+{
+class SoFCMeshWireCreaseHint final: public SoShapeHints
 {
     SO_NODE_HEADER(SoFCMeshWireCreaseHint);
 
