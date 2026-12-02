@@ -552,9 +552,8 @@ def export(exportList, filename, colors=None, preferences=None):
                     getIfcTypeFromObj(obj.Base),
                 )
 
-        elif (
-            ifctype in assemblyTypes
-            or (ifctype == "IfcGroup" and preferences["GROUPS_AS_ASSEMBLIES"])
+        elif ifctype in assemblyTypes or (
+            ifctype == "IfcGroup" and preferences["GROUPS_AS_ASSEMBLIES"]
         ):
             ifctype = "IfcElementAssembly"
             if hasattr(obj, "Group"):
