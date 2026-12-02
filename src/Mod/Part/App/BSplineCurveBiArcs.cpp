@@ -31,14 +31,11 @@
 
 #include <algorithm>
 #include <cmath>
+#include <deque>
 #include <initializer_list>
 #include <limits>
 #include <numbers>
 #include <vector>
-#include <cstdio>   // DEBUG-TEMP
-#include <cstdlib>  // DEBUG-TEMP
-#include <string>   // DEBUG-TEMP
-#include <deque>
 
 #include <ElCLib.hxx>
 #include <GC_MakeArcOfCircle.hxx>
@@ -47,13 +44,12 @@
 #include <Geom_Circle.hxx>
 #include <Geom_Line.hxx>
 #include <Geom_TrimmedCurve.hxx>
-#include <TColStd_Array1OfReal.hxx>
 #include <TColgp_Array1OfPnt.hxx>
-#include <gp_XY.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Lin.hxx>
 #include <gp_Pln.hxx>
+#include <gp_XY.hxx>
 
 
 #include "BSplineCurveBiArcs.h"
@@ -106,16 +102,6 @@ public:
         // calculate a tangential arc that goes through p0 and p1, with a direction of v0 at p0
         m_is_a_line = !Part::tangentialArc(m_p0, m_v0, m_p1, m_c, m_a);
     }
-    bool isRadiusEqual(const gp_Pnt& p, double tolerance) const
-    {
-        if (m_is_a_line) {
-            return true;
-        }
-
-        double point_radius = gp_Vec(m_c.XYZ() - p.XYZ()).Magnitude();
-        double diff = fabs(point_radius - radius());
-        return diff <= tolerance;
-    }
     double radius() const
     {
         double r0 = gp_Vec(m_p0.XYZ() - m_c.XYZ()).Magnitude();
@@ -146,10 +132,6 @@ public:
 
 namespace
 {
-
-// DEBUG-TEMP: counters for BIARCS_SAMPLE_LOG
-long debugSamples = 0;     // DEBUG-TEMP
-long debugCandidates = 0;  // DEBUG-TEMP
 
 // Distance from p to an arc or line segment produced by toBiArcs (a trimmed circle or line)
 double distanceToArcOrLine(const gp_Pnt& p, const Handle(Geom_TrimmedCurve) & segment)
@@ -257,8 +239,6 @@ bool isWithinTolerance(
     const double chordTolerance = chordFraction * tolerance;
     const double biarcTolerance = tolerance - chordTolerance;
 
-    ++debugCandidates;  // DEBUG-TEMP
-
     // Helper for fast elimination of poor approximations
     auto nearBiArc = [&](const gp_Pnt& p) {
         return std::ranges::any_of(biarc, [&](const Handle(Geom_TrimmedCurve) & segment) {
@@ -282,7 +262,6 @@ bool isWithinTolerance(
     while (!pieces.empty()) {
         const Handle(Geom_BSplineCurve) piece = pieces.front();
         pieces.pop_front();
-        ++debugSamples;  // DEBUG-TEMP
 
         // Try approximating the full piece as a single chord
         const TColgp_Array1OfPnt& poles = piece->Poles();
@@ -526,8 +505,6 @@ BSplineCurveBiArcs::BSplineCurveBiArcs(const Handle(Geom_Curve) & c)
 
 std::list<Geometry*> BSplineCurveBiArcs::toBiArcs(double tolerance) const
 {
-    debugSamples = 0;     // DEBUG-TEMP
-    debugCandidates = 0;  // DEBUG-TEMP
 
     gp_Pnt p_start;
     gp_Vec v_start;
@@ -579,11 +556,5 @@ std::list<Geometry*> BSplineCurveBiArcs::toBiArcs(double tolerance) const
         );
     }
 
-    if (const char* path = std::getenv("BIARCS_SAMPLE_LOG")) {            // DEBUG-TEMP
-        if (FILE* f = std::fopen(path, "a")) {                            // DEBUG-TEMP
-            std::fprintf(f, "%ld %ld\n", debugSamples, debugCandidates);  // DEBUG-TEMP
-            std::fclose(f);                                               // DEBUG-TEMP
-        }  // DEBUG-TEMP
-    }  // DEBUG-TEMP
     return list;
 }
