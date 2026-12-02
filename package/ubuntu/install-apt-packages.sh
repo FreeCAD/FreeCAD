@@ -68,6 +68,7 @@ packages=(
   libpyside6-dev
   libqt6opengl6-dev
   libqt6svg6-dev
+  libshiboken6-dev
   libspnav-dev
   libvtk9-dev
   libx11-dev
