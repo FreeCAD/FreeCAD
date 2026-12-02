@@ -122,7 +122,7 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
 
     def circularHoleFeatures(self, obj):
         """circularHoleFeatures(obj) ... enable features supported by Helix."""
-        return PathOp.FeatureStepDown
+        return PathOp.FeatureStepDown | PathOp.FeatureFinishDepth
 
     def initCircularHoleOperation(self, obj):
         """initCircularHoleOperation(obj) ... create helix specific properties."""
@@ -778,7 +778,7 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
                 safe_height=safeHeight,
                 start_depth=startDepth,
                 step_down=stepDown,
-                z_finish_step=0,
+                z_finish_step=obj.FinishDepth.Value,
                 final_depth=finalDepth,
             )
             depths = list(depthparams)
