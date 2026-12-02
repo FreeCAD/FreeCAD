@@ -32,6 +32,7 @@
 #include <Inventor/SbLine.h>
 #include <Inventor/SbPlane.h>
 #include <Inventor/SoPickedPoint.h>
+#include <Inventor/actions/SoRayPickAction.h>
 #include <Inventor/actions/SoToVRML2Action.h>
 #include <Inventor/details/SoFaceDetail.h>
 #include <Inventor/events/SoMouseButtonEvent.h>
@@ -102,6 +103,38 @@ using MeshCore::MeshFacetIterator;
 using MeshCore::MeshGeomFacet;
 using MeshCore::MeshKernel;
 using MeshCore::MeshPointIterator;
+
+namespace {
+class SoFCMeshWireCreaseHint final : public SoShapeHints
+{
+    SO_NODE_HEADER(SoFCMeshWireCreaseHint);
+
+public:
+    static void initClass();
+
+    SoFCMeshWireCreaseHint()
+    {
+        initClass();
+        SO_NODE_CONSTRUCTOR(SoFCMeshWireCreaseHint);
+    }
+
+    void rayPick(SoRayPickAction*) override
+    {}
+};
+
+SO_NODE_SOURCE(SoFCMeshWireCreaseHint);
+
+void SoFCMeshWireCreaseHint::initClass()
+{
+    static const bool initialized = [] {
+        SO_NODE_INIT_CLASS(SoFCMeshWireCreaseHint, SoShapeHints, "ShapeHints");
+        // Ray picking otherwise inherits the generic pick() dispatch.
+        SoRayPickAction::addMethod(getClassTypeId(), SoNode::rayPickS);
+        return true;
+    }();
+    (void)initialized;
+}
+}  // namespace
 
 // NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-pro-bounds*)
 void ViewProviderMeshBuilder::buildNodes(const App::Property* prop, std::vector<SoNode*>& nodes) const
@@ -468,7 +501,16 @@ void ViewProviderMesh::attach(App::DocumentObject* obj)
     offset->factor = 1.0F;
     offset->units = 1.0F;
 
+    // Flat Lines visits the same triangles twice. Match the filled pass's
+    // crease angle so both visits can use the same generated-normal cache.
+    auto wireCreaseHint = new SoFCMeshWireCreaseHint();
+    wireCreaseHint->vertexOrdering.setIgnored(TRUE);
+    wireCreaseHint->shapeType.setIgnored(TRUE);
+    wireCreaseHint->faceType.setIgnored(TRUE);
+    wireCreaseHint->creaseAngle.connectFrom(&pShapeHints->creaseAngle);
+
     auto pcWireSep = new SoSeparator();
+    pcWireSep->addChild(wireCreaseHint);
     pcWireSep->addChild(pcLineStyle);
     pcWireSep->addChild(pcLightModel);
     pcWireSep->addChild(binding);
