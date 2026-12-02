@@ -57,10 +57,11 @@ class ObjectOp(PathOp.ObjectOp):
             PathOp.FeatureTool
             | PathOp.FeatureDepths
             | PathOp.FeatureHeights
+            | PathOp.FeatureBaseEdges
             | PathOp.FeatureBaseFaces
-            | self.circularHoleFeatures(obj)
             | PathOp.FeatureCoolant
             | PathOp.FeatureLinking
+            | self.circularHoleFeatures(obj)
         )
 
     def circularHoleFeatures(self, obj):
