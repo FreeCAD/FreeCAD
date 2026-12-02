@@ -1,7 +1,33 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileNotice: Part of the FreeCAD project.
+
+/***************************************************************************
+ *   Copyright (c) 2026 Chris Jones github.com/ipatch                      *
+ *   Coauthor with claude code opus v5.5
+ *                                                                         *
+ *   This file is part of the FreeCAD CAx development system.              *
+ *                                                                         *
+ *   This program is free software; you can redistribute it and/or modify  *
+ *   it under the terms of the GNU Library General Public License (LGPL)   *
+ *   as published by the Free Software Foundation; either version 2 of     *
+ *   the License, or (at your option) any later version.                   *
+ *   for detail see the LICENCE text file.                                 *
+ *                                                                         *
+ *   FreeCAD is distributed in the hope that it will be useful,            *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
+ *   GNU Library General Public License for more details.                  *
+ *                                                                         *
+ *   You should have received a copy of the GNU Library General Public     *
+ *   License along with FreeCAD; if not, write to the Free Software        *
+ *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
+ *   USA                                                                   *
+ *                                                                         *
+ ***************************************************************************/
 
 #include <gtest/gtest.h>
 
+#include <array>
 #include <chrono>
 
 #include <QCoreApplication>
@@ -94,9 +120,9 @@ protected:
         // The scheduler defers its work through queued Qt calls, which need an application.
         if (!QCoreApplication::instance()) {
             static int argc = 1;
-            static char appName[] = "Part_tests_run";
-            static char* argv[] = {appName, nullptr};
-            new QCoreApplication(argc, argv);  // NOLINT: lives for the whole test run
+            static auto appName = std::to_array("Part_tests_run");
+            static std::array<char*, 2> argv {appName.data(), nullptr};
+            new QCoreApplication(argc, argv.data());  // NOLINT: lives for the whole test run
         }
         tests::initApplication();
         // registers Part::Feature, the parent type init() below resolves
