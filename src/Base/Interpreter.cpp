@@ -50,6 +50,7 @@
 #include "FCGlobal.h"
 #include "PyObjectBase.h"
 #include "Stream.h"
+#include "Tools.h"
 
 #ifdef FC_OS_WIN32
 # include <windows.h>
@@ -68,23 +69,65 @@ namespace
 constexpr std::size_t pythonErrorTextSize = 2024;
 using PythonErrorText = std::array<char, pythonErrorTextSize>;
 
+#ifdef FC_OS_WIN32
+/// Text of a Win32 error code, for diagnostics.
+std::string formatWin32Error(DWORD error)
+{
+    LPWSTR buffer = nullptr;
+    const DWORD length = FormatMessageW(
+        FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+        nullptr,
+        error,
+        0,                                  // Default language
+        reinterpret_cast<LPWSTR>(&buffer),  // NOLINT
+        0,
+        nullptr
+    );
+    std::string text;
+    if (buffer != nullptr) {
+        if (length > 0) {
+            text = Tools::wstringToString({buffer, length});
+            // System messages end with a line break.
+            const auto end = text.find_last_not_of(" \t\r\n");
+            text.erase(end == std::string::npos ? 0 : end + 1);
+        }
+        LocalFree(buffer);
+    }
+    return text.empty() ? std::format("error {}", error) : std::format("{} (error {})", text, error);
+}
+#endif
+
+/// Throw with the error left by the call that just failed (GetLastError() on Win32, dlerror()
+/// elsewhere).
+[[noreturn]] void throwPythonEnvironmentError()
+{
+    constexpr const char* messageFormat = "Failed to configure python environment: {}";
+#ifdef FC_OS_WIN32
+    throw Base::RuntimeError(std::format(messageFormat, formatWin32Error(GetLastError())));
+#else
+    throw Base::RuntimeError(
+        std::format(messageFormat, "dladdr found no shared object for Py_Initialize")
+    );
+#endif
+}
+
 /// Locate libpython.so/dll/dylib dynamic library path on disk based on dynamic linking.
 fs::path getLibPythonDir()
 {
 #ifdef FC_OS_WIN32
+    constexpr DWORD flags = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
+        | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT;
+    LPCWSTR moduleName = reinterpret_cast<LPCWSTR>(&Py_Initialize);  // NOLINT
     HMODULE hModule = nullptr;
-    if (GetModuleHandleExW(
-            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-            reinterpret_cast<LPCWSTR>(&Py_Initialize),  // NOLINT
-            &hModule
-        )) {
-        constexpr DWORD maxPathLength = 32768;  // MAX_PATH would truncate long paths
-        std::wstring path(maxPathLength, L'\0');
-        const DWORD length = GetModuleFileNameW(hModule, path.data(), maxPathLength);
-        if (length > 0 && length < maxPathLength) {
-            path.resize(length);
-            return fs::path(path).parent_path();
-        }
+    if (!GetModuleHandleExW(flags, moduleName, &hModule)) {
+        throwPythonEnvironmentError();
+    }
+    constexpr DWORD maxPathLength = 32768;  // MAX_PATH would truncate long paths
+    std::wstring path(maxPathLength, L'\0');
+    const DWORD length = GetModuleFileNameW(hModule, path.data(), maxPathLength);
+    if (length > 0 && length < maxPathLength) {
+        path.resize(length);
+        return fs::path(path).parent_path();
     }
 #else
     // NOLINTNEXTLINE
@@ -94,7 +137,7 @@ fs::path getLibPythonDir()
         return fs::path(info.dli_fname).parent_path().lexically_normal();
     }
 #endif
-    throw Base::RuntimeError("Failed to configure python environment");
+    throwPythonEnvironmentError();
 }
 
 /// An interpreter candidate is a regular, executable file (symlinks are followed).
