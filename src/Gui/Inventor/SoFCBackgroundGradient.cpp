@@ -27,6 +27,7 @@
 
 #include <Inventor/SbVec3f.h>
 #include <Inventor/nodes/SoFaceSet.h>
+#include <Inventor/nodes/SoPickStyle.h>
 #include <Inventor/nodes/SoSeparator.h>
 #include <Inventor/nodes/SoShapeHints.h>
 #include <Inventor/nodes/SoSwitch.h>
@@ -63,6 +64,11 @@ SoFCBackgroundGradient::SoFCBackgroundGradient()
     setTexturesEnabled(false);
     setMultiTexturesEnabled(false);
     setDepthBuffer(false, false, SoDepthBufferElement::ALWAYS);
+
+    // The gradient is a viewport decoration and must not enter retained picking.
+    auto* pickStyle = new SoPickStyle;
+    pickStyle->style = SoPickStyle::UNPICKABLE;
+    addChild(pickStyle);
 
     gradientSwitch = new SoSwitch;
     gradientSwitch->whichChild = 0;
