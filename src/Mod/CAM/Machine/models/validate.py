@@ -176,8 +176,9 @@ def _check_dropped_data(raw: Dict[str, Any], machine: Machine, report: _Report, 
         )
 
 
-# Post-processor properties that were removed. They never had an effect, because
-# output.precision always took priority, so a file that still has them is valid.
+# Post-processor properties that were removed. output.precision took priority
+# over them, so they had an effect only as a fallback for an invalid
+# output.precision value. A file that still has them is valid.
 REMOVED_PROPERTIES = frozenset({"axis_precision", "feed_precision", "spindle_decimals"})
 
 
