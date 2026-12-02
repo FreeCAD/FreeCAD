@@ -93,7 +93,7 @@ class ObjectDrilling(PathCircularHoleBase.ObjectOp):
 
     def circularHoleFeatures(self, obj):
         """circularHoleFeatures(obj) ... drilling works on anything, turn on all Base geometries and Locations."""
-        return PathOp.FeatureBaseGeometry | PathOp.FeatureLocations | PathOp.FeatureCoolant
+        return PathOp.FeatureBaseGeometry | PathOp.FeatureLocations
 
     def opOnDocumentRestored(self, obj):
         # Add Strategy property if missing (old drilling operations)
