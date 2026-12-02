@@ -3,7 +3,6 @@
 
 /***************************************************************************
  *   Copyright (c) 2026 Chris Jones github.com/ipatch                      *
- *   Coauthor with claude code opus v5.5
  *                                                                         *
  *   This file is part of the FreeCAD CAx development system.              *
  *                                                                         *
