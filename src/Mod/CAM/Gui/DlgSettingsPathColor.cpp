@@ -70,6 +70,10 @@ void DlgSettingsPathColor::saveSettings()
     ui->ToolBitDimensionColorDark->onSave();
     ui->ToolBitDimensionHighlightColor->onSave();
     ui->ToolBitArtworkBrightness->onSave();
+    ui->SimulatorStockColor->onSave();
+    ui->SimulatorCutColor->onSave();
+    ui->SimulatorToolColor->onSave();
+    ui->SimulatorModelColor->onSave();
 }
 
 void DlgSettingsPathColor::loadSettings()
@@ -92,6 +96,10 @@ void DlgSettingsPathColor::loadSettings()
     ui->ToolBitDimensionColorDark->onRestore();
     ui->ToolBitDimensionHighlightColor->onRestore();
     ui->ToolBitArtworkBrightness->onRestore();
+    ui->SimulatorStockColor->onRestore();
+    ui->SimulatorCutColor->onRestore();
+    ui->SimulatorToolColor->onRestore();
+    ui->SimulatorModelColor->onRestore();
 }
 
 /**

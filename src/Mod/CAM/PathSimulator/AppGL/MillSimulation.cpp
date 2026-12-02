@@ -924,5 +924,13 @@ void MillSimulation::SetPathColor(const vec3& normal, const vec3& rapid)
     simDisplay.SetPathColor(normal, rapid);
 }
 
+void MillSimulation::SetSolidColors(const vec3& stock, const vec3& cut, const vec3& tool, const vec3& base)
+{
+    std::copy(stock, stock + 3, stockColor);
+    std::copy(cut, cut + 3, cutColor);
+    std::copy(tool, tool + 3, toolColor);
+    std::copy(base, base + 3, baseShapeColor);
+}
+
 
 }  // namespace CAMSimulator

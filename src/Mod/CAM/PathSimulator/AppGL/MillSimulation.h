@@ -123,6 +123,7 @@ public:
 
     void SetBackgroundColor(const vec3& c);
     void SetPathColor(const vec3& normal, const vec3& rapid);
+    void SetSolidColors(const vec3& stock, const vec3& cut, const vec3& tool, const vec3& base);
 
 protected:
     void InitDisplay(float quality);

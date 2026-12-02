@@ -487,6 +487,21 @@ void DlgCAMSimulator::setPathColor(const QColor& normal, const QColor& rapid)
     mMillSimulator->SetPathColor(vnormal, vrapid);
 }
 
+void DlgCAMSimulator::setSolidColors(
+    const QColor& stock,
+    const QColor& cut,
+    const QColor& tool,
+    const QColor& base
+)
+{
+    const vec3 vstock = {stock.redF(), stock.greenF(), stock.blueF()};
+    const vec3 vcut = {cut.redF(), cut.greenF(), cut.blueF()};
+    const vec3 vtool = {tool.redF(), tool.greenF(), tool.blueF()};
+    const vec3 vbase = {base.redF(), base.greenF(), base.blueF()};
+    mMillSimulator->SetSolidColors(vstock, vcut, vtool, vbase);
+    update();
+}
+
 void DlgCAMSimulator::timerEvent(QTimerEvent* event)
 {
     (void)event;

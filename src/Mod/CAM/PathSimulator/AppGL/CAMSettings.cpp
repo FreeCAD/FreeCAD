@@ -43,10 +43,17 @@ CAMSettings::~CAMSettings()
     hGrp->Detach(this);
 }
 
+static QColor getColor(const ParameterGrp::handle& hGrp, const char* name, unsigned long def)
+{
+    const unsigned long col = hGrp->GetUnsigned(name, def);
+    return QColor((col >> 24) & 0xff, (col >> 16) & 0xff, (col >> 8) & 0xff);
+}
+
 void CAMSettings::applySettings()
 {
     OnChange(*hGrp, "DefaultNormalPathColor");
     OnChange(*hGrp, "DefaultRapidPathColor");
+    OnChange(*hGrp, "SimulatorStockColor");
 }
 
 void CAMSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::MessageType Reason)
@@ -70,6 +77,15 @@ void CAMSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::Mes
         rb = ((rcol >> 8) & 0xff) / 255.0;
 
         mDlg.setPathColor(QColor::fromRgbF(lr, lg, lb), QColor::fromRgbF(rr, rg, rb));
+    }
+    else if (Reason == "SimulatorStockColor"sv || Reason == "SimulatorCutColor"sv
+             || Reason == "SimulatorToolColor"sv || Reason == "SimulatorModelColor"sv) {
+        mDlg.setSolidColors(
+            getColor(hGrp, "SimulatorStockColor", 2156717823UL),  // (128,140,230)
+            getColor(hGrp, "SimulatorCutColor", 2161556223UL),    // (128,214,186)
+            getColor(hGrp, "SimulatorToolColor", 2154188031UL),   // (128,102,76)
+            getColor(hGrp, "SimulatorModelColor", 2996404479UL)   // (178,153,128)
+        );
     }
 }
 
