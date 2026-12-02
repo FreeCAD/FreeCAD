@@ -22,18 +22,11 @@
 
 from PySide.QtCore import QT_TRANSLATE_NOOP
 import FreeCAD
+import Part
 import Path
 import Path.Op.Base as PathOp
 from Path.Base import Drillable
 from PathScripts import PathUtils
-
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
-
-Draft = LazyLoader("Draft", globals(), "Draft")
-Part = LazyLoader("Part", globals(), "Part")
-DraftGeomUtils = LazyLoader("DraftGeomUtils", globals(), "DraftGeomUtils")
-
 
 __title__ = "CAM Circular Holes Base Operation"
 __author__ = "sliptonic (Brad Collette)"
@@ -137,7 +130,6 @@ class ObjectOp(PathOp.ObjectOp):
     def initCircularHoleOperation(self, obj):
         """initCircularHoleOperation(obj) ... overwrite if the subclass needs initialisation.
         Can safely be overwritten by subclasses."""
-        pass
 
     def holeDiameter(self, base, sub):
         """holeDiameter(base, sub) ... returns the diameter of the specified hole."""
@@ -204,7 +196,7 @@ class ObjectOp(PathOp.ObjectOp):
 
     def isHoleEnabled(self, obj, base, sub):
         """isHoleEnabled(obj, base, sub) ... return true if hole is enabled."""
-        name = "%s.%s" % (base.Name, sub)
+        name = f"{base.Name}.{sub}"
         return name not in obj.Disabled
 
     def opExecute(self, obj):
@@ -216,7 +208,7 @@ class ObjectOp(PathOp.ObjectOp):
         holes = []
         for base, subs in self.baseShapes(obj):
             for sub in subs:
-                Path.Log.debug("processing {} in {}".format(sub, base.Name))
+                Path.Log.debug(f"processing {sub} in {base.Name}")
                 if not self.isHoleEnabled(obj, base, sub):
                     continue
                 pos = self.holePosition(base, sub)
@@ -229,7 +221,7 @@ class ObjectOp(PathOp.ObjectOp):
                     if Path.Geom.pointsCoincide((pos.x, pos.y), (hole["x"], hole["y"])):
                         if diam > hole["d"] and not Path.Geom.isRoughly(diam, hole["d"]):
                             # use bigger hole and disable with less diameter
-                            name = "%s.%s" % (base.Name, hole["sub"])
+                            name = f"{base.Name}.{hole['sub']}"
                             disabled = obj.Disabled
                             disabled.append(name)
                             obj.Disabled = disabled
@@ -237,7 +229,7 @@ class ObjectOp(PathOp.ObjectOp):
                             hole["sub"] = sub
                         else:
                             # disable repeat with less diameter
-                            name = "%s.%s" % (base.Name, sub)
+                            name = f"{base.Name}.{sub}"
                             disabled = obj.Disabled
                             disabled.append(name)
                             obj.Disabled = disabled
@@ -270,12 +262,15 @@ class ObjectOp(PathOp.ObjectOp):
         holes is a list of dictionaries with 'x', 'y' and 'r' specified for each hole.
         Note that for Vertexes, non-circular Edges and Locations r=0.
         Must be overwritten by subclasses."""
-        pass
 
-    def findAllHoles(self, obj, selection=[]):
+    def findAllHoles(self, obj, selection=None):
         """findAllHoles(obj) ...
         find all holes of all base or selected models and assign as features."""
         Path.Log.track()
+
+        if selection is None:
+            selection = []
+
         job = self.getJob(obj)
         if not job:
             return

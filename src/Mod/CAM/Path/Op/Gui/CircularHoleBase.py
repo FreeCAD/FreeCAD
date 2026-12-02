@@ -24,7 +24,6 @@ import FreeCAD
 import FreeCADGui
 import Path
 import Path.Op.Gui.Base as PathOpGui
-import PathGui
 
 from Path.Base import Drillable
 from Path.Base.Gui.Util import NaturalSortTableWidgetItem
@@ -57,7 +56,7 @@ class RowMoveTableWidget(QtGui.QTableWidget):
     rowsReordered = QtCore.Signal()
 
     def __init__(self, parent=None, controller=None):
-        super(RowMoveTableWidget, self).__init__(parent)
+        super().__init__(parent)
         self.controller = controller
 
     def dropEvent(self, event):
@@ -66,7 +65,7 @@ class RowMoveTableWidget(QtGui.QTableWidget):
         except TypeError:
             pass  # Already disconnected
 
-        selected_rows = sorted(set(idx.row() for idx in self.selectedIndexes()))
+        selected_rows = sorted({idx.row() for idx in self.selectedIndexes()})
         drop_index = self.indexAt(event.pos())
         # If dropping below the last row, insert at the end
         if not drop_index.isValid() or self.rowCount() - 1 == drop_index.row():
@@ -228,7 +227,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
                 order_item.setFlags(order_item.flags() & ~QtCore.Qt.ItemIsDropEnabled)
                 self.form.baseList.setItem(self.form.baseList.rowCount() - 1, COL_ORDER, order_item)
 
-                item = NaturalSortTableWidgetItem("%s.%s" % (base.Label, sub))
+                item = NaturalSortTableWidgetItem(f"{base.Label}.{sub}")
                 item.setFlags(
                     (item.flags() | QtCore.Qt.ItemIsUserCheckable) & ~QtCore.Qt.ItemIsEditable
                 )
@@ -236,7 +235,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
                     item.setCheckState(QtCore.Qt.Checked)
                 else:
                     item.setCheckState(QtCore.Qt.Unchecked)
-                name = "%s.%s" % (base.Name, sub)
+                name = f"{base.Name}.{sub}"
                 item.setData(self.DataFeatureName, name)
                 item.setData(self.DataObjectName, base.Name)
                 item.setData(self.DataObjectSub, sub)
@@ -328,7 +327,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
     def itemActivated(self):
         """itemActivated() ... callback when item in table is selected"""
         Path.Log.track()
-        selected_rows = set(item.row() for item in self.form.baseList.selectedItems())
+        selected_rows = {item.row() for item in self.form.baseList.selectedItems()}
         if selected_rows:
             self.form.deleteBase.setEnabled(True)
             FreeCADGui.Selection.clearSelection()
@@ -339,7 +338,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
                 if obj_name is not None:
                     obj = FreeCAD.ActiveDocument.getObject(obj_name)
                     if obj is not None:
-                        Path.Log.debug("itemActivated() -> %s.%s" % (obj.Label, sub))
+                        Path.Log.debug(f"itemActivated() -> {obj.Label}.{sub}")
                         if sub:
                             FreeCADGui.Selection.addSelection(obj, sub)
                         else:
@@ -352,7 +351,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
         Path.Log.track()
         selected = [self.form.baseList.row(item) for item in self.form.baseList.selectedItems()]
         self.form.baseList.blockSignals(True)
-        for row in sorted(list(set(selected)), key=lambda row: -row):
+        for row in sorted(set(selected), key=lambda row: -row):
             self.form.baseList.removeRow(row)
         self.updateBase()
         self.form.baseList.resizeColumnToContents(0)
@@ -373,9 +372,9 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
                 obj = FreeCAD.ActiveDocument.getObject(obj_name)
                 if obj is not None:
                     base = (obj, sub)
-                    Path.Log.debug("keeping (%s.%s)" % (obj.Label, sub))
+                    Path.Log.debug(f"keeping ({obj.Label}.{sub})")
                     newlist.append(base)
-        Path.Log.debug("obj.Base=%s newlist=%s" % (self.obj.Base, newlist))
+        Path.Log.debug(f"obj.Base={self.obj.Base} newlist={newlist}")
         self.updating = True
         self.obj.Base = newlist
         self.updating = False
@@ -384,7 +383,7 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
         """checkeChanged() ... callback when checked status of a base feature changed"""
         Path.Log.track()
         disabled = []
-        for i in range(0, self.form.baseList.rowCount()):
+        for i in range(self.form.baseList.rowCount()):
             item = self.form.baseList.item(i, COL_FEATURE)
             if item.checkState() != QtCore.Qt.Checked:
                 disabled.append(item.data(self.DataFeatureName))
@@ -533,17 +532,17 @@ class TaskPanelHoleGeometryPage(PathOpGui.TaskPanelBaseGeometryPage):
 
             # Resort rows based on the new order numbers
             rows = []
-            for row in range(self.form.baseList.rowCount()):
-                order_item = self.form.baseList.item(row, COL_ORDER)
-                feature_item = self.form.baseList.item(row, COL_FEATURE)
-                diameter_item = self.form.baseList.item(row, COL_DIAMETER)
-                posX_item = self.form.baseList.item(row, COL_X)
-                posY_item = self.form.baseList.item(row, COL_Y)
-                blind_item = self.form.baseList.item(row, COL_BLIND)
+            for row_num in range(self.form.baseList.rowCount()):
+                order_item = self.form.baseList.item(row_num, COL_ORDER)
+                feature_item = self.form.baseList.item(row_num, COL_FEATURE)
+                diameter_item = self.form.baseList.item(row_num, COL_DIAMETER)
+                posX_item = self.form.baseList.item(row_num, COL_X)
+                posY_item = self.form.baseList.item(row_num, COL_Y)
+                blind_item = self.form.baseList.item(row_num, COL_BLIND)
                 try:
                     order = int(order_item.text())
                 except (ValueError, AttributeError):
-                    order = row + 1
+                    order = row_num + 1
                 rows.append(
                     (
                         order,
@@ -604,4 +603,4 @@ class LineEditEventFilter(QtCore.QObject):
         ):
             # Prevent Enter key from propagating to the main form
             return True
-        return super(LineEditEventFilter, self).eventFilter(obj, event)
+        return super().eventFilter(obj, event)
