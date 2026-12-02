@@ -122,7 +122,7 @@ class ObjectHelix(PathCircularHoleBase.ObjectOp):
 
     def circularHoleFeatures(self, obj):
         """circularHoleFeatures(obj) ... enable features supported by Helix."""
-        return PathOp.FeatureStepDown | PathOp.FeatureBaseEdges | PathOp.FeatureBaseFaces
+        return PathOp.FeatureStepDown
 
     def initCircularHoleOperation(self, obj):
         """initCircularHoleOperation(obj) ... create helix specific properties."""
