@@ -2,7 +2,11 @@
 
 #include <gtest/gtest.h>
 
+#include <chrono>
+
 #include <QCoreApplication>
+#include <QElapsedTimer>
+#include <QThread>
 
 #include <src/App/InitApplication.h>
 #include <App/Document.h>
@@ -66,6 +70,19 @@ protected:
         QCoreApplication::processEvents();
     }
 };
+
+/// Runs the event loop, timers included, until \a done returns true or \a timeout elapses.
+template<typename Predicate>
+bool processEventsUntil(Predicate done, std::chrono::milliseconds timeout = std::chrono::seconds(5))
+{
+    QElapsedTimer elapsed;
+    elapsed.start();
+    while (!done() && !elapsed.hasExpired(timeout.count())) {
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 10);
+        QThread::msleep(5);
+    }
+    return done();
+}
 
 }  // namespace
 
@@ -153,7 +170,8 @@ TEST_F(PreviewUpdateSchedulerTest, previewIsNotComputedWhileProgressOperationIsR
     }
 
     // Once the operation has finished the deferred preview must still be computed.
-    QCoreApplication::processEvents();
+    EXPECT_TRUE(processEventsUntil([feature] { return feature->recomputePreviewCalls > 0; }))
+        << "deferred preview was never computed";
 
     EXPECT_EQ(feature->recomputePreviewCalls, 1);
     EXPECT_TRUE(feature->isPreviewFresh());
