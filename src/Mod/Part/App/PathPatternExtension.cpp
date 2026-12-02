@@ -54,25 +54,6 @@ bool verticesCoincide(const TopoDS_Vertex& first, const TopoDS_Vertex& second)
     return BRep_Tool::Pnt(first).Distance(BRep_Tool::Pnt(second)) <= Precision::Confusion();
 }
 
-// local transform into the parent
-Base::Placement localPlacement(const App::DocumentObject* object)
-{
-    if (object) {
-        if (auto* property = object->getPropertyByName<App::PropertyPlacement>("Placement")) {
-            return property->getValue();
-        }
-    }
-    return {};
-}
-
-Base::Placement parentGlobalPlacement(const App::DocumentObject* object)
-{
-    if (!object) {
-        return {};
-    }
-    return App::GeoFeature::getGlobalPlacement(object) * localPlacement(object).inverse();
-}
-
 std::vector<TopoDS_Edge> getPathEdges(const App::PropertyLinkSub& pathProperty)
 {
     auto* feature = freecad_cast<Part::Feature*>(pathProperty.getValue());
@@ -565,8 +546,8 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
     }
 
     const auto getWantedDirection =
-        [&](const App::PropertyLinkSub& tangentAxisProperty) -> std::optional<gp_Vec> {
-        const auto tangentAxis = getAxis(tangentAxisProperty);
+        [&](const App::PropertyLinkSub& axisProperty) -> std::optional<gp_Vec> {
+        const auto tangentAxis = getAxis(axisProperty);
         if (!tangentAxis) {
             return std::nullopt;
         }
@@ -642,6 +623,24 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
     }
 
     return transformations;
+}
+
+Base::Placement PathPatternExtension::localPlacement(const App::DocumentObject* object) const
+{
+    if (object) {
+        if (auto* property = object->getPropertyByName<App::PropertyPlacement>("Placement")) {
+            return property->getValue();
+        }
+    }
+    return {};
+}
+
+Base::Placement PathPatternExtension::parentGlobalPlacement(const App::DocumentObject* object) const
+{
+    if (!object) {
+        return {};
+    }
+    return App::GeoFeature::getGlobalPlacement(object) * localPlacement(object).inverse();
 }
 
 short PathPatternExtension::extensionMustExecute()
