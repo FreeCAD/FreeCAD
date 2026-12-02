@@ -196,8 +196,9 @@ void PathSegmentWalker::walk(PathSegmentVisitor& cb, const Base::Vector3d& start
 
         Base::Vector3d rnext = compensateRotation(next, nrot, rotCenter);
 
-        if ((name == "G0") || (name == "G00") || (name == "G1") || (name == "G01")) {
-            // straight line
+        if ((name == "G0") || (name == "G00") || (name == "G1") || (name == "G01")
+            || (name == "G33")) {
+            // straight line; G33 (spindle-synchronized, K = lead) is drawn as a feed move
             if (nrot != lrot) {
                 // Use the unwrapped angular travel so multi-revolution moves
                 // (e.g. G0 A4618 -> G0 A0) get enough segments to render smoothly.
