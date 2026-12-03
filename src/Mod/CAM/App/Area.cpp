@@ -669,6 +669,22 @@ private:
         }
     }
 
+    // A move that starts where the previous one ended extends its curve: thickening one
+    // polyline is much cheaper than thickening every short move and merging the results.
+    CCurve& curveFrom(const Base::Vector3d& start)
+    {
+        if (!pathSegments.m_curves.empty()) {
+            CCurve& curve = pathSegments.m_curves.back();
+            const Point& end = curve.m_vertices.back().m_p;
+            if (end.x == start.x && end.y == start.y) {
+                return curve;
+            }
+        }
+        CCurve& curve = pathSegments.m_curves.emplace_back();
+        curve.append(CVertex {{start.x, start.y}});
+        return curve;
+    }
+
     void line(const Base::Vector3d& last, const Base::Vector3d& next)
     {
         if (last.x == next.x && last.y == next.y) {
@@ -681,10 +697,7 @@ private:
             segBox.Add({last.x, last.y});
             segBox.Add({next.x, next.y});
             if (bbox.Intersect(segBox)) {
-                CCurve curve;
-                curve.append(CVertex {{last.x, last.y}});
-                curve.append(CVertex {{next.x, next.y}});
-                pathSegments.append(curve);
+                curveFrom(last).append(CVertex {{next.x, next.y}});
             }
         }
     }
@@ -748,10 +761,7 @@ public:
             const bool ccw = vstep.x * vdirect.y - vstep.y * vdirect.x > 0;
 
             // Add an arc
-            CCurve curve;
-            curve.append(CVertex {{last.x, last.y}});
-            curve.append(CVertex {ccw ? 1 : -1, {next.x, next.y}, {center.x, center.y}});
-            pathSegments.append(curve);
+            curveFrom(last).append(CVertex {ccw ? 1 : -1, {next.x, next.y}, {center.x, center.y}});
         }
     }
 

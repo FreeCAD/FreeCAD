@@ -262,6 +262,40 @@ G0 Z0.500000
         check_ramp_cycle_time(v_feed)
         check_ramp_cycle_time((h_feed + v_feed) / 2)
 
+    def test_cleared_area_chained_moves(self):
+        """Moves that continue each other clear the same area as the same moves made apart."""
+        diameter = 2
+        bbox = FreeCAD.BoundBox(-20, -20, -10, 20, 20, 10)
+        # a polyline and arcs that cross themselves and double back
+        moves = [
+            "G1 X10 Y0",
+            "G1 X10 Y5",
+            "G1 X-2 Y-3",
+            "G2 X2 Y-3 I2 J0",
+            "G1 X2 Y8",
+            "G3 X-4 Y8 I-3 J0",
+            "G1 X12 Y8",
+            "G1 X12 Y2.5",
+            "G1 X-6 Y2.5",
+        ]
+
+        def cleared(commands):
+            path = Path.Path([Path.Command(c) for c in commands])
+            area = path.getClearedArea(diameter, 0, bbox)
+            area.setParams(Fill=1)  # return a Face, instead of wires
+            return area.getShape()
+
+        chained = cleared(["G0 X0 Y0 Z5", "G1 Z-1"] + moves).Area
+        pieces = []
+        x, y = 0, 0
+        for move in moves:
+            pieces.append(cleared([f"G0 X{x} Y{y} Z5", "G1 Z-1", move]))
+            params = Path.Command(move).Parameters
+            x, y = params["X"], params["Y"]
+        apart = pieces[0].multiFuse(pieces[1:]).Area
+
+        self.assertAlmostEqual(chained, apart, delta=apart * 1e-4)
+
     def test_cleared_area_plunge_retract(self):
         """A plunge followed by a retract at the same XY clears a circle the size of the tool."""
         diameter = 2
