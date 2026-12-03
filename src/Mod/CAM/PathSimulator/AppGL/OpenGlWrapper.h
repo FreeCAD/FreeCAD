@@ -60,6 +60,7 @@ extern QOpenGLExtraFunctions gOpenGLFunctions;
 #define glDepthFunc gOpenGLFunctions.glDepthFunc
 #define glStencilFunc gOpenGLFunctions.glStencilFunc
 #define glStencilOp gOpenGLFunctions.glStencilOp
+#define glStencilMask gOpenGLFunctions.glStencilMask
 #define glDepthMask gOpenGLFunctions.glDepthMask
 #define glDepthRangef gOpenGLFunctions.glDepthRangef
 #define glDisable gOpenGLFunctions.glDisable

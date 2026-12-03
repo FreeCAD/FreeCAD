@@ -54,6 +54,7 @@ void CAMSettings::applySettings()
     OnChange(*hGrp, "DefaultNormalPathColor");
     OnChange(*hGrp, "DefaultRapidPathColor");
     OnChange(*hGrp, "SimulatorStockColor");
+    OnChange(*hGrp, "SimulatorFinishedColor");
 }
 
 void CAMSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::MessageType Reason)
@@ -85,6 +86,16 @@ void CAMSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::Mes
             getColor(hGrp, "SimulatorCutColor", 2161556223UL),    // (128,214,186)
             getColor(hGrp, "SimulatorToolColor", 2154188031UL),   // (128,102,76)
             getColor(hGrp, "SimulatorModelColor", 2996404479UL)   // (178,153,128)
+        );
+    }
+    else if (
+        Reason == "SimulatorFinishedColor"sv || Reason == "SimulatorCollisionColor"sv
+        || Reason == "SimulatorFinishTolerance"sv
+    ) {
+        mDlg.setModelCheck(
+            getColor(hGrp, "SimulatorFinishedColor", 4039659775UL),   // (240,200,80)
+            getColor(hGrp, "SimulatorCollisionColor", 3861391615UL),  // (230,40,40)
+            hGrp->GetFloat("SimulatorFinishTolerance", 0.05)
         );
     }
 }

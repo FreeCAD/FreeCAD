@@ -52,9 +52,10 @@ EndMill::EndMill(const std::vector<float>& toolProfile, int toolid, float diamet
     profilePoints.resize(buffSize);
 
     // copy profile points
-    // Grow the profile slightly to reduce simulation artifacts, capped so a large tool does not
-    // cut past its path. Points on the axis stay on it, or the mesh opens at the tip.
-    constexpr float maxGrow = 0.05f;  // mm
+    // Grow the profile slightly to reduce simulation artifacts, capped so that surfaces cut to the
+    // model stay well within the finish tolerance of it. Points on the axis stay on it, or the
+    // mesh opens at the tip.
+    constexpr float maxGrow = 0.01f;  // mm
     const float grow = std::min(diameter * 0.01f, maxGrow);
     for (int i = 0; i < srcBuffSize; i += 2) {
         const bool onAxis = fabs(toolProfile[i]) <= 0.0001f;

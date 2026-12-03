@@ -502,6 +502,14 @@ void DlgCAMSimulator::setSolidColors(
     update();
 }
 
+void DlgCAMSimulator::setModelCheck(const QColor& finished, const QColor& collision, float tolerance)
+{
+    const vec3 vfinished = {finished.redF(), finished.greenF(), finished.blueF()};
+    const vec3 vcollision = {collision.redF(), collision.greenF(), collision.blueF()};
+    mMillSimulator->SetModelCheck(vfinished, vcollision, tolerance);
+    update();
+}
+
 void DlgCAMSimulator::timerEvent(QTimerEvent* event)
 {
     (void)event;

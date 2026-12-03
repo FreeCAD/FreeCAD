@@ -77,6 +77,9 @@ public:
     }
 
     void SetPathColor(const vec3& normal, const vec3& rapid);
+    void SetModelCheck(const vec3& finished, const vec3& collision, float tolerance);
+    void CheckStockAgainstModel(SolidObject& model);
+    void StartModelPass(const vec3& objColor);
 
 public:
     bool updateDisplay = false;
@@ -86,6 +89,7 @@ protected:
     void InitShaders();
     void CreateDisplayFbos();
     void CreateSsaoFbos();
+    void CreateModelFbo();
     void CreateFboQuad();
     void SetupVertexAttribs() const;
     void CreateGBufTex(GLenum texUnit, GLint intFormat, GLenum format, GLenum type, GLuint& texid);
@@ -106,12 +110,16 @@ protected:
     Shader shaderGeomCloser;
     Shader shaderLinePath;
     Shader shaderClear;
+    Shader shaderModelCheck;
 
     vec3 lightColor = {0.5f, 0.6f, 0.7f};
     vec3 lightPos = {20.0f, 20.0f, 10.0f};
     vec3 ambientCol = {0.2f, 0.2f, 0.25f};
     vec4 pathLineColor = {0.0f, 0.9f, 0.0f, 1.0};
     vec3 pathLineColorPassed = {0.9f, 0.3f, 0.3f};
+    vec3 finishedColor = {0.94f, 0.78f, 0.31f};
+    vec3 collisionColor = {0.9f, 0.16f, 0.16f};
+    float finishTolerance = 0.05f;  // mm
 
     mat4x4 mMatLookAt;
     mat4x4 mMatScene = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
@@ -157,6 +165,11 @@ protected:
     bool mCacheFailed = false;
     bool mDrawToCache = false;
     unsigned int mViewVersion = 0;  // incremented on each view, projection or size change
+    // nearest model surface at each pixel
+    unsigned int mModelFbo = 0;
+    unsigned int mModelPosTexture = 0;
+    unsigned int mModelNormTexture = 0;
+    unsigned int mModelRboDepth = 0;
 
     // ssao frame buffers
     bool mSsaoValid = false;

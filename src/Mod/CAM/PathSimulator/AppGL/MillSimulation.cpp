@@ -547,8 +547,11 @@ void MillSimulation::RenderBaseShape()
     simDisplay.StartDepthPass();
     glPolygonOffset(0, -2);
     glEnable(GL_POLYGON_OFFSET_FILL);
-    simDisplay.StartGeometryPass(baseShapeColor, false);
+    simDisplay.StartModelPass(baseShapeColor);
     mBaseShape.render();
+    // the simulation turns the stencil test on without setting its function
+    glDisable(GL_STENCIL_TEST);
+    glStencilFunc(GL_ALWAYS, 1, 0xFF);
     glDisable(GL_POLYGON_OFFSET_FILL);
 }
 
@@ -579,6 +582,10 @@ void MillSimulation::Render()
         }
         else {
             RenderSimulation();
+        }
+        // on the whole stock in the frame buffer, cached or not
+        if ((mViewItems & VIEWITEM_SIMULATION) != 0 && mBaseShape.isValid) {
+            simDisplay.CheckStockAgainstModel(mBaseShape);
         }
         RenderTool();
         RenderBaseShape();
@@ -930,6 +937,11 @@ void MillSimulation::SetSolidColors(const vec3& stock, const vec3& cut, const ve
     std::copy(cut, cut + 3, cutColor);
     std::copy(tool, tool + 3, toolColor);
     std::copy(base, base + 3, baseShapeColor);
+}
+
+void MillSimulation::SetModelCheck(const vec3& finished, const vec3& collision, float tolerance)
+{
+    simDisplay.SetModelCheck(finished, collision, tolerance);
 }
 
 

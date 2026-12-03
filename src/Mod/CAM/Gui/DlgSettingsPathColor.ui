@@ -155,6 +155,107 @@
         </property>
        </widget>
       </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="label_SimulatorFinishedColor">
+        <property name="minimumSize">
+         <size>
+          <width>182</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>Finished surface color</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="Gui::PrefColorButton" name="SimulatorFinishedColor">
+        <property name="toolTip">
+         <string>Color of the stock within the finish tolerance of the model in the CAM simulator</string>
+        </property>
+        <property name="color">
+         <color>
+          <red>240</red>
+          <green>200</green>
+          <blue>80</blue>
+         </color>
+        </property>
+        <property name="prefEntry" stdset="0">
+         <cstring>SimulatorFinishedColor</cstring>
+        </property>
+        <property name="prefPath" stdset="0">
+         <cstring>Mod/CAM</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="0">
+       <widget class="QLabel" name="label_SimulatorCollisionColor">
+        <property name="minimumSize">
+         <size>
+          <width>182</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>Collision color</string>
+        </property>
+       </widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="Gui::PrefColorButton" name="SimulatorCollisionColor">
+        <property name="toolTip">
+         <string>Color of the stock cut inside the model in the CAM simulator</string>
+        </property>
+        <property name="color">
+         <color>
+          <red>230</red>
+          <green>40</green>
+          <blue>40</blue>
+         </color>
+        </property>
+        <property name="prefEntry" stdset="0">
+         <cstring>SimulatorCollisionColor</cstring>
+        </property>
+        <property name="prefPath" stdset="0">
+         <cstring>Mod/CAM</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="0">
+       <widget class="QLabel" name="label_SimulatorFinishTolerance">
+        <property name="minimumSize">
+         <size>
+          <width>182</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>Finish tolerance</string>
+        </property>
+       </widget>
+      </item>
+      <item row="6" column="1">
+       <widget class="Gui::PrefUnitSpinBox" name="SimulatorFinishTolerance">
+        <property name="toolTip">
+         <string>Distance to the model within which the stock is shown as finished in the CAM simulator</string>
+        </property>
+        <property name="minimum">
+         <double>0.000000000000000</double>
+        </property>
+        <property name="singleStep">
+         <double>0.010000000000000</double>
+        </property>
+        <property name="rawValue" stdset="0">
+         <double>0.050000000000000</double>
+        </property>
+        <property name="prefEntry" stdset="0">
+         <cstring>SimulatorFinishTolerance</cstring>
+        </property>
+        <property name="prefPath" stdset="0">
+         <cstring>Mod/CAM</cstring>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
@@ -762,6 +863,16 @@ Set to zero to disable G-code highlighter.</string>
   <customwidget>
    <class>Gui::PrefSpinBox</class>
    <extends>QSpinBox</extends>
+   <header>Gui/PrefWidgets.h</header>
+  </customwidget>
+  <customwidget>
+   <class>Gui::QuantitySpinBox</class>
+   <extends>QWidget</extends>
+   <header>Gui/QuantitySpinBox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>Gui::PrefUnitSpinBox</class>
+   <extends>Gui::QuantitySpinBox</extends>
    <header>Gui/PrefWidgets.h</header>
   </customwidget>
   <customwidget>

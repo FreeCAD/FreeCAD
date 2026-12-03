@@ -89,6 +89,11 @@ void SimDisplay::InitShaders()
 
     // Stock cache shader - erases the cached stock where it has been cut through
     shaderClear.CompileShader("Clear", VertShader2DFbo, FragShaderClear);
+    // stock on the model surface or inside the model
+    shaderModelCheck.CompileShader("ModelCheck", VertShader2DFbo, FragShaderModelCheck);
+    shaderModelCheck.UpdatePositionTexSlot(0);
+    shaderModelCheck.UpdateNormalTexSlot(1);
+    shaderModelCheck.UpdateModelTexSlots(2, 3);
 }
 
 void SimDisplay::CreateFboQuad()
@@ -186,6 +191,28 @@ void SimDisplay::CreateDisplayFbos()
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     mViewVersion++;
+    CreateModelFbo();
+}
+
+void SimDisplay::CreateModelFbo()
+{
+    glGenFramebuffers(1, &mModelFbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, mModelFbo);
+
+    // the geometry shader writes color, position and normal: only the last two are kept
+    CreateGBufTex(GL_TEXTURE0, GL_RGB32F, GL_RGBA, GL_FLOAT, mModelPosTexture);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, mModelPosTexture, 0);
+    CreateGBufTex(GL_TEXTURE0, GL_RGB32F, GL_RGBA, GL_FLOAT, mModelNormTexture);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT2, GL_TEXTURE_2D, mModelNormTexture, 0);
+    unsigned int attachments[3] = {GL_NONE, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2};
+    glDrawBuffers(3, attachments);
+
+    glGenRenderbuffers(1, &mModelRboDepth);
+    glBindRenderbuffer(GL_RENDERBUFFER, mModelRboDepth);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, mWidth, mHeight);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, mModelRboDepth);
+
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 void SimDisplay::CreateSsaoFbos()
@@ -275,6 +302,7 @@ void SimDisplay::CleanFbos()
     GLDELETE_FRAMEBUFFER(mCacheFbo);
     GLDELETE_FRAMEBUFFER(mSsaoFbo);
     GLDELETE_FRAMEBUFFER(mSsaoBlurFbo);
+    GLDELETE_FRAMEBUFFER(mModelFbo);
 
     // cleanup fbo textures
     GLDELETE_TEXTURE(mFboColTexture);
@@ -288,6 +316,9 @@ void SimDisplay::CleanFbos()
     GLDELETE_TEXTURE(mCachePosTexture);
     GLDELETE_TEXTURE(mCacheNormTexture);
     GLDELETE_RENDERBUFFER(mCacheRboDepthStencil);
+    GLDELETE_TEXTURE(mModelPosTexture);
+    GLDELETE_TEXTURE(mModelNormTexture);
+    GLDELETE_RENDERBUFFER(mModelRboDepth);
 }
 
 void SimDisplay::CleanGL()
@@ -307,6 +338,7 @@ void SimDisplay::CleanGL()
     shaderSSAOLighting.Destroy();
     shaderSSAOBlur.Destroy();
     shaderClear.Destroy();
+    shaderModelCheck.Destroy();
 
     displayInitiated = false;
 }
@@ -611,6 +643,98 @@ void SimDisplay::SetPathColor(const vec3& normal, const vec3& rapid)
     // TODO: Different color for rapid moves is not supported for now.
 
     (void)rapid;
+}
+
+void SimDisplay::SetModelCheck(const vec3& finished, const vec3& collision, float tolerance)
+{
+    vec3_dup(finishedColor, finished);
+    vec3_dup(collisionColor, collision);
+    finishTolerance = tolerance;
+    updateDisplay = true;
+}
+
+// Recolor the stock drawn so far where it lies on the model surface or inside the model. The
+// stencil buffer keeps bit 2 set where the stock is inside the model, for StartModelPass.
+void SimDisplay::CheckStockAgainstModel(SolidObject& model)
+{
+    // the nearest model surface at each pixel
+    glBindFramebuffer(GL_FRAMEBUFFER, mModelFbo);
+    glClearColor(0, 0, 0, 0);
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LESS);
+    glDepthMask(GL_TRUE);
+    // the winding of the model triangles is not reliable: keep them all
+    glDisable(GL_CULL_FACE);
+    shaderGeom.Activate();
+    shaderGeom.UpdateNormalState(false);
+    shaderGeom.UpdateViewMat(mMatView);
+    model.render();
+
+    // bit 1: the stock is inside the model when an odd number of model surfaces lies in front
+    glBindFramebuffer(GL_FRAMEBUFFER, mFbo);
+    glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+    glDepthMask(GL_FALSE);
+    glEnable(GL_STENCIL_TEST);
+    glStencilMask(0xFF);
+    glClear(GL_STENCIL_BUFFER_BIT);
+    glStencilFunc(GL_ALWAYS, 0, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_INVERT);
+    glStencilMask(1);
+    shaderFlat.Activate();
+    shaderFlat.UpdateViewMat(mMatView);
+    model.render();
+
+    // recolor the stock: only the color attachment is written
+    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+    glDisable(GL_DEPTH_TEST);
+    unsigned int colorOnly[1] = {GL_COLOR_ATTACHMENT0};
+    glDrawBuffers(1, colorOnly);
+    shaderModelCheck.Activate();
+    shaderModelCheck.UpdateModelCheck(finishedColor, collisionColor, finishTolerance);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, mFboPosTexture);
+    glActiveTexture(GL_TEXTURE1);
+    glBindTexture(GL_TEXTURE_2D, mFboNormTexture);
+    glActiveTexture(GL_TEXTURE2);
+    glBindTexture(GL_TEXTURE_2D, mModelPosTexture);
+    glActiveTexture(GL_TEXTURE3);
+    glBindTexture(GL_TEXTURE_2D, mModelNormTexture);
+    SetupVertexAttribs();
+
+    // on the model surface, inside or not
+    glStencilFunc(GL_ALWAYS, 0, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    shaderModelCheck.UpdateCollisionPass(false);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    // inside the model, and marked with bit 2
+    glStencilFunc(GL_EQUAL, 3, 1);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+    glStencilMask(2);
+    shaderModelCheck.UpdateCollisionPass(true);
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+
+    unsigned int attachments[3] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2};
+    glDrawBuffers(3, attachments);
+    // as GlsimEnd leaves them: the simulation turns the stencil test on without setting these
+    glStencilMask(0xFF);
+    glStencilFunc(GL_ALWAYS, 1, 0xFF);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+    glDisable(GL_STENCIL_TEST);
+    glEnable(GL_DEPTH_TEST);
+    glDepthMask(GL_TRUE);
+    glEnable(GL_CULL_FACE);
+    glActiveTexture(GL_TEXTURE0);
+}
+
+// A geometry pass for the model, which leaves the stock found inside it visible.
+void SimDisplay::StartModelPass(const vec3& objColor)
+{
+    StartGeometryPass(objColor, false);
+    glEnable(GL_STENCIL_TEST);
+    glStencilFunc(GL_EQUAL, 0, 2);
+    glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
 }
 
 void SimDisplay::SetupLinePathPass(int curSegment, bool isHidden)

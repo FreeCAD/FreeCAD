@@ -40,6 +40,7 @@ DlgSettingsPathColor::DlgSettingsPathColor(QWidget* parent)
     , ui(new Ui_DlgSettingsPathColor)
 {
     ui->setupUi(this);
+    ui->SimulatorFinishTolerance->setUnit(Base::Unit::Length);
 }
 
 /**
@@ -74,6 +75,9 @@ void DlgSettingsPathColor::saveSettings()
     ui->SimulatorCutColor->onSave();
     ui->SimulatorToolColor->onSave();
     ui->SimulatorModelColor->onSave();
+    ui->SimulatorFinishedColor->onSave();
+    ui->SimulatorCollisionColor->onSave();
+    ui->SimulatorFinishTolerance->onSave();
 }
 
 void DlgSettingsPathColor::loadSettings()
@@ -100,6 +104,9 @@ void DlgSettingsPathColor::loadSettings()
     ui->SimulatorCutColor->onRestore();
     ui->SimulatorToolColor->onRestore();
     ui->SimulatorModelColor->onRestore();
+    ui->SimulatorFinishedColor->onRestore();
+    ui->SimulatorCollisionColor->onRestore();
+    ui->SimulatorFinishTolerance->onRestore();
 }
 
 /**

@@ -336,7 +336,8 @@ class CAMSimulation:
                 self.operations.append(op)
                 form.listOperations.addItem(listItem)
         if len(j.Model.OutList) > 0:
-            self.baseShape = Part.makeCompound([o.Shape for o in j.Model.OutList])
+            # copies, so that meshing the model does not replace the mesh the document displays
+            self.baseShape = Part.makeCompound([o.Shape.copy() for o in j.Model.OutList])
         else:
             self.baseShape = None
 
@@ -425,7 +426,11 @@ class CAMSimulation:
                 positions = dict(positions or {}, **ended)
         self.millSim.BeginSimulation(self.stock, self.quality)
         if self.baseShape is not None:
-            self.millSim.SetBaseShape(self.baseShape, 1)
+            # the model mesh must be well within the finish tolerance, or the stock cut exactly to
+            # the model shows as a collision on its concave faces
+            prefs = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/CAM")
+            tolerance = prefs.GetFloat("SimulatorFinishTolerance", 0.05)
+            self.millSim.SetBaseShape(self.baseShape, max(tolerance / 5, 0.001))
 
     def cancel(self):
         """Cancel the simulation"""

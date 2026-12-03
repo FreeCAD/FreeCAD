@@ -180,6 +180,35 @@ void Shader::UpdateCurSegment(int curSeg)
     }
 }
 
+void Shader::UpdateModelTexSlots(int positionSlot, int normalSlot)
+{
+    if (mModelPositionPos >= 0) {
+        glUniform1i(mModelPositionPos, positionSlot);
+    }
+    if (mModelNormalPos >= 0) {
+        glUniform1i(mModelNormalPos, normalSlot);
+    }
+}
+
+void Shader::UpdateModelCheck(const vec3& finishedColor, const vec3& collisionColor, float tolerance)
+{
+    if (mFinishedColorPos >= 0) {
+        glUniform3fv(mFinishedColorPos, 1, finishedColor);
+    }
+    if (mCollisionColorPos >= 0) {
+        glUniform3fv(mCollisionColorPos, 1, collisionColor);
+    }
+    if (mTolerancePos >= 0) {
+        glUniform1f(mTolerancePos, tolerance);
+    }
+}
+
+void Shader::UpdateCollisionPass(bool collision)
+{
+    if (mCollisionPassPos >= 0) {
+        glUniform1i(mCollisionPassPos, collision);
+    }
+}
 
 bool CheckCompileResult(int shaderId, const char* shaderName, bool isVertex)
 {
@@ -300,6 +329,12 @@ unsigned int Shader::CompileShader(const char* name, const char* _vertShader, co
     mRandTexPos = glGetUniformLocation(shaderId, "RandTex");
     mSamplesPos = glGetUniformLocation(shaderId, "SampleKernel");
     mCurSegmentPos = glGetUniformLocation(shaderId, "curSegment");
+    mModelPositionPos = glGetUniformLocation(shaderId, "ModelPositionTex");
+    mModelNormalPos = glGetUniformLocation(shaderId, "ModelNormalTex");
+    mFinishedColorPos = glGetUniformLocation(shaderId, "finishedColor");
+    mCollisionColorPos = glGetUniformLocation(shaderId, "collisionColor");
+    mTolerancePos = glGetUniformLocation(shaderId, "tolerance");
+    mCollisionPassPos = glGetUniformLocation(shaderId, "collisionPass");
     mScreenWidthPos = glGetUniformLocation(shaderId, "screenWidth");
     mScreenHeightPos = glGetUniformLocation(shaderId, "screenHeight");
 
@@ -692,6 +727,42 @@ const char* FragShader3DLine = R"(
     {
         if (Index > curSegment) gl_FragColor = objectColorAlpha;
         else gl_FragColor = vec4(objectColor, objectColorAlpha.a);
+    }
+)";
+
+// Colors the stock where it lies on the model surface or, in the collision pass, where it lies
+// inside the model. Positions and normals are in view space, in mm.
+const char* FragShaderModelCheck = R"(
+    #version 120
+
+    varying vec2 texCoord;
+
+    uniform sampler2D PositionTex;
+    uniform sampler2D NormalTex;
+    uniform sampler2D ModelPositionTex;
+    uniform sampler2D ModelNormalTex;
+
+    uniform vec3 finishedColor;
+    uniform vec3 collisionColor;
+    uniform float tolerance;
+    uniform bool collisionPass;
+
+    void main()
+    {
+        vec3 stockNormal = texture2D(NormalTex, texCoord).xyz;
+        if (dot(stockNormal, stockNormal) < 0.25) discard;  // no stock here
+
+        // distance to the nearest model surface along its normal; the distance along the view
+        // ray is bounded too, as it grows without limit when the ray grazes that surface
+        bool finished = false;
+        vec3 modelNormal = texture2D(ModelNormalTex, texCoord).xyz;
+        if (dot(modelNormal, modelNormal) > 0.25) {
+            vec3 d = texture2D(PositionTex, texCoord).xyz
+                - texture2D(ModelPositionTex, texCoord).xyz;
+            finished = abs(dot(d, modelNormal)) <= tolerance && length(d) <= 10.0 * tolerance;
+        }
+        if (finished == collisionPass) discard;
+        gl_FragColor = vec4(collisionPass ? collisionColor : finishedColor, 1.0);
     }
 )";
 

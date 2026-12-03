@@ -143,6 +143,7 @@ public:
     void setBackgroundColor(const QColor& c);
     void setPathColor(const QColor& normal, const QColor& rapid);
     void setSolidColors(const QColor& stock, const QColor& cut, const QColor& tool, const QColor& base);
+    void setModelCheck(const QColor& finished, const QColor& collision, float tolerance);
 
 Q_SIGNALS:
     void simulationStarted();
