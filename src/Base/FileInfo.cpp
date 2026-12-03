@@ -520,12 +520,14 @@ bool FileInfo::renameFile(const char* NewName)
         return true;
     }
     catch (const fs::filesystem_error& error) {
-        Base::Console().warning("rename failed from '{}' to '{}' ({} error {}): {}\n",
-                                FileName,
-                                NewName,
-                                error.code().category().name(),
-                                error.code().value(),
-                                error.code().message());
+        Base::Console().warning(
+            "rename failed from '{}' to '{}' ({} error {}): {}\n",
+            FileName,
+            NewName,
+            error.code().category().name(),
+            error.code().value(),
+            error.code().message()
+        );
         return false;
     }
 }
@@ -561,11 +563,13 @@ bool FileInfo::createDirectories() const
         return fs::create_directories(path) || fs::is_directory(path);
     }
     catch (const fs::filesystem_error& error) {
-        Base::Console().warning("create_directories failed for '{}' ({} error {}): {}\n",
-                                FileName,
-                                error.code().category().name(),
-                                error.code().value(),
-                                error.code().message());
+        Base::Console().warning(
+            "create_directories failed for '{}' ({} error {}): {}\n",
+            FileName,
+            error.code().category().name(),
+            error.code().value(),
+            error.code().message()
+        );
         return false;
     }
 }
