@@ -1180,7 +1180,7 @@ class MachineEditorDialog(QtGui.QDialog):
             (RotationStrategy.TWP, translate("CAM_MachineEditor", "Tilted work plane (TWP)")),
             (
                 RotationStrategy.POST_TRANSFORM,
-                translate("CAM_MachineEditor", "Post transform (not available yet)"),
+                translate("CAM_MachineEditor", "Post transform"),
             ),
         ):
             self.rotation_strategy_combo.addItem(label, member)
@@ -1190,6 +1190,8 @@ class MachineEditorDialog(QtGui.QDialog):
                 "How the control runs an operation on a tilted work plane. DWO: the post "
                 "commands the rotary axes and the control applies its pivot offsets. TWP: "
                 "the post declares the plane and the control positions the rotary axes. "
+                "Post transform: the post commands the rotary axes and rotates the path about "
+                "the work offset's zero, which has to lie on the rotary axes. "
                 "A machine with rotary axes and no strategy cannot post such an operation. "
                 "The command the plane is declared with comes from the post-processor.",
             )

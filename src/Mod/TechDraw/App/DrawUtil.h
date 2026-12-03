@@ -58,6 +58,7 @@ constexpr double DegreesHalfCircle{180.0};
 #define VECTORTOLERANCE (Precision::Confusion())
 
 #define SVG_NS_URI "http://www.w3.org/2000/svg"
+// This URI identifies FreeCAD attributes in existing SVG files.
 #define FREECAD_SVG_NS_URI "https://www.freecad.org/wiki/index.php?title=Svg_Namespace"
 
 #define FREECAD_ATTR_EDITABLE "freecad:editable"
