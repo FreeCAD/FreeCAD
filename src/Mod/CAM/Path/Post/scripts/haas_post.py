@@ -106,6 +106,7 @@ class HaasPost(GenericMultiAxisIndustrial):
     """Post processor for Haas mills with the Next Generation Control."""
 
     ROTATION_STRATEGIES = ("dwo", "twp")
+    WRITES_DWO_COMMAND = True
     if PlaneCommand is not None:
         PLANE_COMMAND = PlaneCommand.G268
 
