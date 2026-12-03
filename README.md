@@ -7,7 +7,7 @@
 [Forum](https://forum.freecad.org/) •
 [Bug tracker](https://github.com/FreeCAD/FreeCAD/issues) •
 [Git repository](https://github.com/FreeCAD/FreeCAD) •
-[Blog](https://blog.freecad.org)
+[Blog](https://www.freecad.org/news/)
 
 
 [![Release](https://img.shields.io/github/release/freecad/freecad.svg)](https://github.com/freecad/freecad/releases/latest) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg)](https://crowdin.com/project/freecad)
@@ -90,7 +90,7 @@ sections of the [Developers Handbook](https://www.freecad.org/dev) and FEPs.
 > [!NOTE]
 The [FPA](https://fpa.freecad.org) offers developers the opportunity
 to apply for a grant to work on projects of their choosing. Check
-[jobs and funding](https://blog.freecad.org/jobs/) to know more.
+[jobs and funding](https://fpa.freecad.org/programs/job-offers) to know more.
 
 
 Usage & Getting Help
