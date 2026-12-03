@@ -43,8 +43,3 @@ def get_python_exe() -> str:
         python_exe = sys.executable
 
     return python_exe
-
-
-def get_freecad_exe() -> str:
-    from PySide import QtCore
-    return QtCore.QCoreApplication.applicationFilePath()
