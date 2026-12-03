@@ -99,7 +99,7 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
         library_uri = Path.Preferences.getLastToolLibrary()
         if library_uri:
             try:
-                library = self._asset_manager.get(library_uri, store=self._store_name, depth=1)
+                library = self._asset_manager.get(library_uri, store=self._browse_stores(), depth=1)
                 self.set_current_library(library)
             except Exception as e:
                 Path.Log.warning(f"Failed to load last tool library: {e}")
@@ -148,7 +148,7 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
         if library_uri_str:
             try:
                 library_uri = AssetUri(library_uri_str)
-                library = self._asset_manager.get(library_uri, store=self._store_name, depth=1)
+                library = self._asset_manager.get(library_uri, store=self._browse_stores(), depth=1)
                 self.set_current_library(library)
             except FileNotFoundError:
                 Path.Log.error(f"Library {library_uri_str} not found.")
@@ -175,7 +175,8 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
             library_uri = self.current_library.get_uri()
             try:
                 self.current_library = cast(
-                    Library, self._asset_manager.get(library_uri, store=self._store_name, depth=1)
+                    Library,
+                    self._asset_manager.get(library_uri, store=self._browse_stores(), depth=1),
                 )
             except FileNotFoundError:
                 Path.Log.error(f"Library {library_uri} not found.")
@@ -458,9 +459,8 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
             toolbit_uri = toolbit.get_uri()
             existing_toolbit = None
             try:
-                existing_toolbit = self._asset_manager.get(
-                    toolbit_uri, store=self._store_name, depth=0
-                )
+                # The search order, with "builtin": a stock toolbit is referenced, not copied.
+                existing_toolbit = self._asset_manager.get(toolbit_uri, depth=0)
                 Path.Log.info(f"COPY PASTE: Found existing toolbit {original_id}, using reference")
             except FileNotFoundError:
                 # Toolbit doesn't exist, save it as new
@@ -493,7 +493,7 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
         try:
             source_library = cast(
                 Library,
-                self._asset_manager.get(source_library_uri, store=self._store_name, depth=1),
+                self._asset_manager.get(source_library_uri, store=self._browse_stores(), depth=1),
             )
         except FileNotFoundError:
             Path.Log.warning(f"Source library {source_library_uri_str} not found.\n")
@@ -513,9 +513,8 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
 
             toolbit_uri = toolbit.get_uri()
             try:
-                existing_toolbit = self._asset_manager.get(
-                    toolbit_uri, store=self._store_name, depth=0
-                )
+                # The search order, with "builtin": a stock toolbit is referenced, not copied.
+                existing_toolbit = self._asset_manager.get(toolbit_uri, depth=0)
                 Path.Log.info(f"CUT PASTE: Found existing toolbit {original_id}, using reference")
 
                 # Remove from source library, add to target library
@@ -627,7 +626,7 @@ class LibraryBrowserWithCombo(LibraryBrowserWidget):
 
         # Have to refetch the non-shallow library.
         uri = selected_library.get_uri()
-        library = self._asset_manager.get(uri, store=self._store_name, depth=1)
+        library = self._asset_manager.get(uri, store=self._browse_stores(), depth=1)
         self.set_current_library(library)
 
     def _on_current_library_changed(self):
