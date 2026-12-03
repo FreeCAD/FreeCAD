@@ -62,6 +62,7 @@ class ObjectOp(PathOp.ObjectOp):
             | PathOp.FeatureDepths
             | PathOp.FeatureFinishDepth
             | PathOp.FeatureStepDown
+            | PathOp.FeatureUserDepths
             | PathOp.FeatureHeights
             | PathOp.FeatureStartPoint
             | PathOp.FeatureCoolant
@@ -480,6 +481,9 @@ class ObjectOp(PathOp.ObjectOp):
             step_down=obj.StepDown.Value,
             z_finish_step=obj.FinishDepth.Value,
             final_depth=obj.FinalDepth.Value,
+            user_depths=obj.UserDepths,
+            equalstep=obj.StepDownMode == "Multi pass with equal steps",
+            single_pass=obj.StepDownMode == "Single pass",
         )
 
         shapes = self.areaOpShapes(obj)
