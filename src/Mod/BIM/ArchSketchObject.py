@@ -74,48 +74,50 @@ class ArchSketchObject:
 
 class ArchSketch(ArchSketchObject):
 
-    GeomSupported = (Part.LineSegment, Part.Circle, Part.ArcOfCircle,
-                     Part.Ellipse)
-
+    GeomSupported = (Part.LineSegment, Part.Circle, Part.ArcOfCircle, Part.Ellipse)
 
     def __init__(self, obj):
         pass
 
 
-def getSketchConstraintsInfo(sk,idList=None,type=None):  # 'PointOnObject'
+def getSketchConstraintsInfo(sk, idList=None, type=None):  # 'PointOnObject'
 
-      if idList:
-          id = idList
-      elif type:
-          id = getSketchConstraintsIDsByType(sk, type)
-      else:
-          return (None, None, None, None, None)
-      constraintsInfo = None
-      constraintsContent = []
-      constraintsFirstLst = []
-      constraintsFirstPosLst = []
-      constraintsSecondLst = []
-      constraintsSecondPosLst = []
-      for i in id:
-          ci = sk.Constraints[i]
-          ciFirst = ci.First
-          ciFirstPos = ci.FirstPos
-          ciSecond = ci.Second
-          ciSecondPos = ci.SecondPos
-          constraintsContentI = [(ciFirst,ciFirstPos),(ciSecond,ciSecondPos)]
-          constraintsContent.append(constraintsContentI)
-          constraintsFirstLst.append(ciFirst)
-          constraintsFirstPosLst.append(ciFirstPos)
-          constraintsSecondLst.append(ciSecond)
-          constraintsSecondPosLst.append(ciSecondPos)
-      return (constraintsContent, constraintsFirstLst, constraintsFirstPosLst,
-              constraintsSecondLst, constraintsSecondPosLst)
+    if idList:
+        id = idList
+    elif type:
+        id = getSketchConstraintsIDsByType(sk, type)
+    else:
+        return (None, None, None, None, None)
+    constraintsInfo = None
+    constraintsContent = []
+    constraintsFirstLst = []
+    constraintsFirstPosLst = []
+    constraintsSecondLst = []
+    constraintsSecondPosLst = []
+    for i in id:
+        ci = sk.Constraints[i]
+        ciFirst = ci.First
+        ciFirstPos = ci.FirstPos
+        ciSecond = ci.Second
+        ciSecondPos = ci.SecondPos
+        constraintsContentI = [(ciFirst, ciFirstPos), (ciSecond, ciSecondPos)]
+        constraintsContent.append(constraintsContentI)
+        constraintsFirstLst.append(ciFirst)
+        constraintsFirstPosLst.append(ciFirstPos)
+        constraintsSecondLst.append(ciSecond)
+        constraintsSecondPosLst.append(ciSecondPos)
+    return (
+        constraintsContent,
+        constraintsFirstLst,
+        constraintsFirstPosLst,
+        constraintsSecondLst,
+        constraintsSecondPosLst,
+    )
 
 
 def getSketchConstraintsIDsByType(sketch, type=None):
 
-    constraintsType = ["Block", "Coincident", "DistanceX", "DistanceY",
-                       "PointOnObject"]
+    constraintsType = ["Block", "Coincident", "DistanceX", "DistanceY", "PointOnObject"]
 
     if type not in constraintsType:
         return None
@@ -129,12 +131,11 @@ def getSketchConstraintsIDsByType(sketch, type=None):
     return constraintsIDsList
 
 
-def getSketchSortedClEdgesOrder(sketch, archSketchEdges=None,
-                                propSetUuid=None):
+def getSketchSortedClEdgesOrder(sketch, archSketchEdges=None, propSetUuid=None):
 
     skGeom = sketch.Geometry
     skGeomEdgesSet = []
-    if hasattr(sketch, 'ShapeList') and sketch.ShapeList:
+    if hasattr(sketch, "ShapeList") and sketch.ShapeList:
         skGeomEdgesFullSet = sketch.ShapeList
         archSketchShape = True
     else:
@@ -150,16 +151,15 @@ def getSketchSortedClEdgesOrder(sketch, archSketchEdges=None,
             wallAxisStatus = None
             if archSketchEdges:
                 wallAxisStatus = str(c) in archSketchEdges
-            elif hasattr(sketch, 'Proxy') and hasattr(sketch.Proxy,
-                                          'getEdgeTagDictSyncWallStatus'):
+            elif hasattr(sketch, "Proxy") and hasattr(sketch.Proxy, "getEdgeTagDictSyncWallStatus"):
                 skProxy = sketch.Proxy
-                wallAxisStatus = skProxy.getEdgeTagDictSyncWallStatus(sketch,
-                                         tag=i.Tag, role='wallAxis',
-                                         propSetUuid=propSetUuid)
+                wallAxisStatus = skProxy.getEdgeTagDictSyncWallStatus(
+                    sketch, tag=i.Tag, role="wallAxis", propSetUuid=propSetUuid
+                )
             else:
-                if hasattr(i, 'Construction'):
+                if hasattr(i, "Construction"):
                     construction = i.Construction
-                elif hasattr(sketch, 'getConstruction'):
+                elif hasattr(sketch, "getConstruction"):
                     construction = sketch.getConstruction(c)
                 if not construction:
                     wallAxisStatus = True
@@ -172,7 +172,7 @@ def getSortedClEdgesOrder(skGeomEdgesSet, skGeomEdgesFullSet=None):
 
     skGeomEdgesSorted = Part.getSortedClusters(skGeomEdgesSet)
     if skGeomEdgesFullSet is None:
-        skGeomEdgesFullSet = skGeomEdgesSet #  .copy()
+        skGeomEdgesFullSet = skGeomEdgesSet  #  .copy()
     clEdgePartnerIndex = []
     clEdgeSameIndex = []
     clEdgeEqualIndex = []
@@ -191,7 +191,7 @@ def getSortedClEdgesOrder(skGeomEdgesSet, skGeomEdgesFullSet=None):
 
         for i, skGeomEdgesSortedI in enumerate(c):
             for j, skGeomEdgesI in enumerate(skGeomEdgesFullSet):
-                if skGeomEdgesI: # is not None / i.e. Construction Geometry
+                if skGeomEdgesI:  # is not None / i.e. Construction Geometry
                     if j not in clEdgePartnerIndexFlat:
                         if skGeomEdgesSortedI.isPartner(skGeomEdgesI):
                             clEdgePartnerIndex[h][i] = j
@@ -214,14 +214,20 @@ def getSortedClEdgesOrder(skGeomEdgesSet, skGeomEdgesFullSet=None):
             if clEdgeEqualIndex[h][i] == None:
                 clEdgeEqualIndexFlat.append(None)
 
-    return (clEdgePartnerIndex, clEdgeSameIndex, clEdgeEqualIndex,
-            clEdgePartnerIndexFlat, clEdgeSameIndexFlat, clEdgeEqualIndexFlat)
+    return (
+        clEdgePartnerIndex,
+        clEdgeSameIndex,
+        clEdgeEqualIndex,
+        clEdgePartnerIndexFlat,
+        clEdgeSameIndexFlat,
+        clEdgeEqualIndexFlat,
+    )
 
 
-def sortSketchAlign(sketch,edgeAlignList,archSketchEdges=None,default=None):
+def sortSketchAlign(sketch, edgeAlignList, archSketchEdges=None, default=None):
 
     sortedIndexes = getSketchSortedClEdgesOrder(sketch, archSketchEdges)
-    alignsList = sortAlign(edgeAlignList, sortedIndexes,default=default)
+    alignsList = sortAlign(edgeAlignList, sortedIndexes, default=default)
     return alignsList
 
 
@@ -243,7 +249,7 @@ def sortAlign(edgeAlignList, sortedIndexes, default=None):
     return alignsList
 
 
-def sortSketchWidth(sketch,edgeWidthList,archSketchEdges=None,default=None):
+def sortSketchWidth(sketch, edgeWidthList, archSketchEdges=None, default=None):
 
     sortedIndexes = getSketchSortedClEdgesOrder(sketch, archSketchEdges)
     widthList = sortWidth(edgeWidthList, sortedIndexes, default=default)
@@ -265,7 +271,7 @@ def sortWidth(edgeWidthList, sortedIndexes, default=None):
     return widthList
 
 
-def sortSketchOffset(sketch,edgeOffsetList,archSketchEdges=None,default=None):
+def sortSketchOffset(sketch, edgeOffsetList, archSketchEdges=None, default=None):
 
     sortedIndexes = getSketchSortedClEdgesOrder(sketch, archSketchEdges)
     offsetList = sortOffset(edgeOffsetList, sortedIndexes, default=default)
@@ -279,7 +285,7 @@ def sortOffset(edgeOffsetList, sortedIndexes, default=None):
     for i in clEdgeSameIndexFlat:
         try:
             curOffset = edgeOffsetList[i]
-            if not curOffset and default:  #0
+            if not curOffset and default:  # 0
                 curOffset = default
         except:
             if default:
@@ -290,10 +296,10 @@ def sortOffset(edgeOffsetList, sortedIndexes, default=None):
     return offsetList
 
 
-def getSketchEdges(sketch,indexes):
+def getSketchEdges(sketch, indexes):
 
     edges = []
-    if hasattr(sketch,'ShapeList') and sketch.ShapeList:
+    if hasattr(sketch, "ShapeList") and sketch.ShapeList:
         useShapelist = True
     else:
         useShapelist = False
@@ -306,9 +312,17 @@ def getSketchEdges(sketch,indexes):
     return edges
 
 
-def getSketchWallEdges(sk, indexes, propSetUuid=None, overrideWidth=None,
-                       overrideAlign=None, overrideOffset=None, dWidth=None,
-                       dAlign=None, dOffset=None):
+def getSketchWallEdges(
+    sk,
+    indexes,
+    propSetUuid=None,
+    overrideWidth=None,
+    overrideAlign=None,
+    overrideOffset=None,
+    dWidth=None,
+    dAlign=None,
+    dOffset=None,
+):
 
     if indexes:
         axisEdges = getSketchEdges(sk, indexes)
@@ -327,14 +341,15 @@ def getSketchWallEdges(sk, indexes, propSetUuid=None, overrideWidth=None,
             dvec = DraftGeomUtils.vec(axisEdge).cross(normal)
         if not DraftVecUtils.isNull(dvec):
             dvec.normalize()
-        if (hasattr(sk, "Proxy") and
-                hasattr(sk.Proxy, "getWidth") and
-                hasattr(sk.Proxy, "getAlign") and
-                hasattr(sk.Proxy, "getOffset")
+        if (
+            hasattr(sk, "Proxy")
+            and hasattr(sk.Proxy, "getWidth")
+            and hasattr(sk.Proxy, "getAlign")
+            and hasattr(sk.Proxy, "getOffset")
         ):
-            w = [sk.Proxy.getWidth(sk,None,index=i,propSetUuid=propSetUuid)]
-            a = [sk.Proxy.getAlign(sk,None,index=i,propSetUuid=propSetUuid)]
-            o = [sk.Proxy.getOffset(sk,None,index=i,propSetUuid=propSetUuid)]
+            w = [sk.Proxy.getWidth(sk, None, index=i, propSetUuid=propSetUuid)]
+            a = [sk.Proxy.getAlign(sk, None, index=i, propSetUuid=propSetUuid)]
+            o = [sk.Proxy.getOffset(sk, None, index=i, propSetUuid=propSetUuid)]
         else:
             w = sortSketchWidth(sk, overrideWidth, [str(i)], dWidth)
             a = sortSketchAlign(sk, overrideAlign, [str(i)], dAlign)
@@ -342,25 +357,32 @@ def getSketchWallEdges(sk, indexes, propSetUuid=None, overrideWidth=None,
         curAligns = a[0]
         if curAligns == "Right":
             dvec = dvec.negative()
-        wNe2 = DraftGeomUtils.offsetWire(axisEdge, dvec, bind=False,
-                                         occ=False, widthList=w,
-                                         offsetMode=None, alignList=a,
-                                         normal=normal,
-                                         basewireOffset=o,
-                                         wireNedge=True,
+        wNe2 = DraftGeomUtils.offsetWire(
+            axisEdge,
+            dvec,
+            bind=False,
+            occ=False,
+            widthList=w,
+            offsetMode=None,
+            alignList=a,
+            normal=normal,
+            basewireOffset=o,
+            wireNedge=True,
         )
-        wNe1 = DraftGeomUtils.offsetWire(axisEdge, dvec, bind=False,
-                                         occ=False, widthList=w,
-                                         offsetMode="BasewireMode",
-                                         alignList=a,
-                                         normal=normal,
-                                         basewireOffset=o,
-                                         wireNedge=True,
+        wNe1 = DraftGeomUtils.offsetWire(
+            axisEdge,
+            dvec,
+            bind=False,
+            occ=False,
+            widthList=w,
+            offsetMode="BasewireMode",
+            alignList=a,
+            normal=normal,
+            basewireOffset=o,
+            wireNedge=True,
         )
         w2 = wNe2[0]
         w1 = wNe1[0]
-        wallEdgesI = (w2,w1)
+        wallEdgesI = (w2, w1)
         wallEdges.append(wallEdgesI)
     return wallEdges
-
-
