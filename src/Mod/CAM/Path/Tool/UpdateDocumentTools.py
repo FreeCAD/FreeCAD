@@ -89,9 +89,10 @@ def resolve_library_source(asset_manager, embedded_tool_id: str, depth: int = 0)
         return None
     from .assets.uri import AssetUri
 
-    stores = tuple(asset_manager.get_default_search_stores())
     if depth == 0:
-        stores = tuple(name for name in stores if name != "builtin") or stores
+        stores = tuple(asset_manager.get_default_browse_stores())
+    else:
+        stores = tuple(asset_manager.get_default_search_stores())
     return asset_manager.get_or_none(
         AssetUri.build(asset_type="toolbit", asset_id=embedded_tool_id),
         store=stores,

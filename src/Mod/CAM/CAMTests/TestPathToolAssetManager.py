@@ -6,6 +6,7 @@ AssetManager tests.
 
 import unittest
 import asyncio
+from unittest import mock
 from unittest.mock import Mock
 import pathlib
 import tempfile
@@ -623,6 +624,58 @@ class TestPathToolAssetManager(unittest.TestCase):
         with self.assertRaises(ValueError) as cm:
             manager.delete("test_type://test_id/1", store="non_existent_store")
         self.assertIn("No store registered for name:", str(cm.exception))
+
+    def test_browse_stores_leave_out_builtin(self):
+        manager = AssetManager()
+        with mock.patch(
+            "Path.Preferences.getAssetStoreSearchOrder",
+            return_value=("remote", "local", "builtin"),
+        ):
+            self.assertEqual(tuple(manager.get_default_browse_stores()), ("remote", "local"))
+            self.assertEqual(
+                tuple(manager.get_default_search_stores()), ("remote", "local", "builtin")
+            )
+
+    def test_failing_store_is_skipped_on_reads(self):
+        class FailingStore(MemoryStore):
+            async def list_assets(self, asset_type=None, limit=None, offset=None):
+                raise ConnectionError("offline")
+
+            async def is_empty(self, asset_type=None):
+                raise ConnectionError("offline")
+
+            async def list_versions(self, uri):
+                raise ConnectionError("offline")
+
+        manager = AssetManager()
+        manager.register_store(FailingStore("memory_failing"))
+        manager.register_store(MemoryStore("memory_working"))
+        manager.add_raw(MockAsset.asset_type, "good_id", b"data", "memory_working")
+        stores = ["memory_failing", "memory_working"]
+
+        listed = manager.list_assets(MockAsset.asset_type, store=stores)
+        self.assertEqual([uri.asset_id for uri in listed], ["good_id"])
+        self.assertEqual(manager.count_assets(MockAsset.asset_type, store=stores), 1)
+        versions = manager.list_versions("mock_asset://good_id", store=stores)
+        self.assertEqual(len(versions), 1)
+        # A store whose state is unknown must not count as empty: callers
+        # seed empty stores.
+        self.assertFalse(manager.is_empty(MockAsset.asset_type, store="memory_failing"))
+
+    def test_seed_goes_to_local_not_the_write_store(self):
+        from Path.Tool.camassets import ensure_library_assets_initialized
+
+        manager = AssetManager()
+        local_store = MemoryStore("local")
+        remote_store = MemoryStore("remote")
+        manager.register_store(local_store)
+        manager.register_store(remote_store)
+
+        with mock.patch("Path.Preferences.getAssetStoreWriteStore", return_value="remote"):
+            ensure_library_assets_initialized(manager)
+
+        self.assertFalse(manager.is_empty("toolbitlibrary", store="local"))
+        self.assertTrue(manager.is_empty("toolbitlibrary", store="remote"))
 
     def test_fetch(self):
         # Setup AssetManager with a real MemoryStore and MockAsset class

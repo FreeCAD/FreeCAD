@@ -302,7 +302,14 @@ class LibraryEditor(QWidget):
             # Fetch library assets themselves, not their deep dependencies (toolbits).
             # depth=0 means "fetch this asset, but not its dependencies"
             # The 'fetch' method returns actual Asset objects.
-            libraries = cast(List[Library], cam_assets.fetch(asset_type="toolbitlibrary", depth=0))
+            libraries = cast(
+                List[Library],
+                cam_assets.fetch(
+                    asset_type="toolbitlibrary",
+                    store=cam_assets.get_default_browse_stores(),
+                    depth=0,
+                ),
+            )
         except Exception as e:
             Path.Log.error(f"Failed to fetch toolbit libraries: {e}")
             return

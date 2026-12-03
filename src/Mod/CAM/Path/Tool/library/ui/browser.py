@@ -170,6 +170,7 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
     def refresh(self):
         """Refreshes the toolbits for the current library from disk."""
         Path.Log.debug("refresh(): Fetching and populating toolbits.")
+        self._cancel_pending_change_refresh()
         if self.current_library:
             library_uri = self.current_library.get_uri()
             try:
@@ -237,8 +238,11 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
             self._all_assets = [t for t in self.current_library]
         else:
             # Fetch all toolbits (when no library selected or "All Tools" selected)
-            all_toolbits = self._asset_manager.fetch(asset_type="toolbit", depth=0)
+            all_toolbits = self._asset_manager.fetch(
+                asset_type="toolbit", store=self._browse_stores(), depth=0
+            )
             self._all_assets = cast(List[ToolBit], all_toolbits)
+        self._refresh_store_attribution()
         self._sort_assets()
         # Update tool type combo after assets are loaded
         if hasattr(self, "_tool_type_combo"):
@@ -659,7 +663,9 @@ class LibraryBrowserWithCombo(LibraryBrowserWidget):
     def refresh(self):
         """Reads available libraries and refreshes the combo box and toolbits."""
         Path.Log.debug("refresh(): Fetching and populating libraries and toolbits.")
-        libraries = self._asset_manager.fetch("toolbitlibrary", store=self._store_name, depth=0)
+        libraries = self._asset_manager.fetch(
+            "toolbitlibrary", store=self._browse_stores(), depth=0
+        )
 
         self._in_refresh = True
         try:

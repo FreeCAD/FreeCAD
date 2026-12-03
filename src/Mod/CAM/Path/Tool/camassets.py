@@ -22,7 +22,6 @@
 import json
 import pathlib
 import shutil
-from typing import Optional
 import Path
 from Path import Preferences
 from Path.Preferences import addToolPreferenceObserver
@@ -39,9 +38,7 @@ else:
     Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
 
 
-def ensure_library_assets_initialized(
-    asset_manager: AssetManager, store_name: Optional[str] = None
-):
+def ensure_library_assets_initialized(asset_manager: AssetManager, store_name: str = "local"):
     """
     Ensures the given store is initialized with built-in library
     if it is currently empty.
@@ -53,7 +50,7 @@ def ensure_library_assets_initialized(
             asset_manager.add_file("toolbitlibrary", path, store=store_name)
 
 
-def ensure_toolbits_have_shape_type(asset_manager: AssetManager, store_name: Optional[str] = None):
+def ensure_toolbits_have_shape_type(asset_manager: AssetManager, store_name: str = "local"):
     from .shape import ToolBitShape
 
     toolbit_uris = asset_manager.list_assets(
@@ -100,9 +97,7 @@ def ensure_toolbits_have_shape_type(asset_manager: AssetManager, store_name: Opt
             asset_manager.add_raw("toolbit", uri.asset_id, data, store=store_name)
 
 
-def ensure_toolbit_assets_initialized(
-    asset_manager: AssetManager, store_name: Optional[str] = None
-):
+def ensure_toolbit_assets_initialized(asset_manager: AssetManager, store_name: str = "local"):
     """
     Ensures the given store is initialized with built-in bits
     if it is currently empty.
@@ -116,9 +111,7 @@ def ensure_toolbit_assets_initialized(
     ensure_toolbits_have_shape_type(asset_manager, store_name)
 
 
-def ensure_toolbitshape_assets_present(
-    asset_manager: AssetManager, store_name: Optional[str] = None
-):
+def ensure_toolbitshape_assets_present(asset_manager: AssetManager, store_name: str = "local"):
     """
     Ensures the given store is initialized with built-in shapes
     if it is currently empty. This copies all built-in shapes,
@@ -162,9 +155,7 @@ def ensure_toolbitshape_assets_present(
                 )
 
 
-def ensure_toolbitshape_assets_initialized(
-    asset_manager: AssetManager, store_name: Optional[str] = None
-):
+def ensure_toolbitshape_assets_initialized(asset_manager: AssetManager, store_name: str = "local"):
     """
     Ensures the toolbitshape directory structure exists without adding any files.
     """
@@ -191,15 +182,19 @@ def ensure_toolholder_assets_initialized(asset_manager: AssetManager, store_name
         shutil.copyfile(template, holder_path / TOOLHOLDER_TEMPLATE)
 
 
-def ensure_assets_initialized(asset_manager: AssetManager, store: Optional[str] = None):
+def ensure_assets_initialized(asset_manager: AssetManager, store: str = "local"):
     """
     Ensures the given store is initialized with built-in assets.
+
+    The seed target is the user's "local" store, not the configured write
+    store: an addon store (e.g. a team tool server) must never receive the
+    stock assets, and a write store that is not registered must not stop the
+    tool dialogs from opening.
     """
-    target_store = store or Preferences.getAssetStoreWriteStore()
-    ensure_library_assets_initialized(asset_manager, target_store)
-    ensure_toolbit_assets_initialized(asset_manager, target_store)
-    ensure_toolbitshape_assets_initialized(asset_manager, target_store)
-    ensure_toolholder_assets_initialized(asset_manager, target_store)
+    ensure_library_assets_initialized(asset_manager, store)
+    ensure_toolbit_assets_initialized(asset_manager, store)
+    ensure_toolbitshape_assets_initialized(asset_manager, store)
+    ensure_toolholder_assets_initialized(asset_manager, store)
 
 
 def _on_asset_path_changed(group, key, value):

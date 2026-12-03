@@ -71,6 +71,7 @@ class AssetManager:
         self._cacheable_stores: Set[str] = set()
         self._asset_observers: List[Callable[[str, AssetUri, str], None]] = []
         self._warned_unregistered_stores: Set[str] = set()
+        self._warned_write_store_hidden = False
         logger.debug(f"AssetManager initialized (Thread: {threading.current_thread().name})")
 
     def register_store(self, store: AssetStore, cacheable: bool = False):
@@ -174,10 +175,32 @@ class AssetManager:
                 f"registered store — install the addon providing it, pass store= "
                 f"explicitly, or reset the AssetStoreWriteStore preference to 'local'."
             )
+        if (
+            store is None
+            and not self._warned_write_store_hidden
+            and store_name not in self.get_default_search_stores()
+        ):
+            self._warned_write_store_hidden = True
+            logger.warning(
+                f"The write store '{store_name}' is not in the store search order; "
+                f"saved assets will not be visible. Check the AssetStoreWriteStore "
+                f"and AssetStoreSearchOrder preferences."
+            )
         return selected_store
 
     def get_default_search_stores(self) -> Sequence[str]:
         return self._normalize_store_names(None)
+
+    def get_default_browse_stores(self) -> Sequence[str]:
+        """The search order without the "builtin" store.
+
+        The "builtin" store holds the stock assets shipped with FreeCAD. They
+        are the seed copies for the user's own store, not a store to browse:
+        if browsers listed them, an asset the user deleted would show again
+        from its stock copy. Reads that resolve a dependency (get, fetch with
+        store=None) still search "builtin".
+        """
+        return tuple(name for name in self.get_default_search_stores() if name != "builtin")
 
     def get_default_write_store(self) -> str:
         return self._get_write_store_name(None)
@@ -912,7 +935,13 @@ class AssetManager:
             if not selected_store:
                 continue
 
-            store_uris = await selected_store.list_assets(asset_type)
+            try:
+                store_uris = await selected_store.list_assets(asset_type)
+            except Exception as e:
+                # A store that fails (e.g. a remote store that is offline)
+                # makes its assets invisible; it must not break the listing.
+                logger.warning(f"Asset store '{store_name}' failed to list assets: {e}")
+                continue
             for uri in store_uris:
                 key = (uri.asset_type, uri.asset_id)
                 if key in seen_ids:
@@ -929,7 +958,9 @@ class AssetManager:
         asset_type: Optional[str] = None,
         store: Optional[Union[str, Sequence[str]]] = None,
     ) -> int:
-        logger.debug(f"CountAssets(type='{asset_type}', stores='{store}')")
+        logger.debug(
+            f"CountAssets(type='{asset_type}', stores='{self._normalize_store_names(store)}')"
+        )
         return asyncio.run(self.count_assets_async(asset_type, store))
 
     async def count_assets_async(
@@ -1235,6 +1266,7 @@ class AssetManager:
 
         Returns True only if every registered store in the resolved list is
         empty (i.e. no asset of the type is visible via the search order).
+        A store that fails the check counts as not empty.
         """
         stores_list = self._normalize_store_names(store)
         logger.debug(f"IsEmptyAsync: type='{asset_type}', stores='{stores_list}'")
@@ -1242,7 +1274,14 @@ class AssetManager:
             selected_store = self._get_read_store(store_name)
             if not selected_store:
                 continue
-            if not await selected_store.is_empty(asset_type):
+            try:
+                if not await selected_store.is_empty(asset_type):
+                    return False
+            except Exception as e:
+                # Do not report a store as empty when its state is unknown:
+                # callers seed empty stores, and a seed must not overwrite
+                # assets that a failed listing did not show.
+                logger.warning(f"Asset store '{store_name}' failed the empty check: {e}")
                 return False
         return True
 
@@ -1282,7 +1321,11 @@ class AssetManager:
             selected_store = self._get_read_store(store_name)
             if not selected_store:
                 continue
-            versions = await selected_store.list_versions(asset_uri_obj)
+            try:
+                versions = await selected_store.list_versions(asset_uri_obj)
+            except Exception as e:
+                logger.warning(f"Asset store '{store_name}' failed to list versions: {e}")
+                continue
             if versions:
                 return versions
         return []

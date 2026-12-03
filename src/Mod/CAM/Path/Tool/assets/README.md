@@ -105,6 +105,14 @@ argument of the manager APIs is optional:
   raises a `ValueError` on writes. Writes never fall back to another store.
 - `list_assets_attributed()` returns `(uri, store_name)` pairs, so that a UI
   can show which store an asset resolves from.
+- A store that raises an error on a listing is skipped with a warning. For
+  `is_empty()`, such a store counts as not empty, because callers seed empty
+  stores.
+- `get_default_browse_stores()` returns the search order without `builtin`.
+  The `builtin` store holds the stock assets that seed the `local` store.
+  Browsers list the browse stores, so that an asset the user deleted does not
+  show again from its stock copy. Dependency reads still search `builtin`.
+- The stock assets always seed the `local` store, never the write store.
 
 `Path.Preferences` provides `getAssetStoreSearchOrder()`,
 `setAssetStoreSearchOrder()`, `getAssetStoreWriteStore()` and
