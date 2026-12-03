@@ -242,6 +242,7 @@ class ObjectOp(PathOp.ObjectOp):
         commands = []
         areaParamsDebug = []
         units = []  # pass options, section shape at one height
+        clearedAreaCache = {}
         for areaIndex, areaParams in enumerate(areaParamsList):
             """
             Notes:
@@ -300,9 +301,15 @@ class ObjectOp(PathOp.ObjectOp):
             # Rest machining
             if getattr(obj, "UseRestMachining", False):
                 restSections = []
+                # One XY extent for all sections lets levels that previous operations cleared
+                # the same way share their cleared areas
+                extent = FreeCAD.BoundBox()
                 for section in sections:
-                    bbox = section.getShape().BoundBox
-                    sectionClearedAreas = PathOpUtil.getClearedAreas(obj, bbox)
+                    extent.add(section.getShape().BoundBox)
+                for section in sections:
+                    bbox = FreeCAD.BoundBox(extent)
+                    bbox.ZMin = section.getShape().BoundBox.ZMin
+                    sectionClearedAreas = PathOpUtil.getClearedAreas(obj, bbox, clearedAreaCache)
                     restSection = section.getRestArea(
                         sectionClearedAreas, self.tool.Diameter.getValueAs("mm")
                     )

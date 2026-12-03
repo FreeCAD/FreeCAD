@@ -1074,6 +1074,30 @@ class TestGetClearedAreasWorkplane(PathTestUtils.PathTestBase):
         areas = PathOpUtil.getClearedAreas(current, self._bbox())
         self.assertEqual(len(areas), 1, "A previous op without Workplane should default to Z-up")
 
+    def test_cacheSharedBetweenDepthsKeepingSameMoves(self):
+        """A cached cleared area is reused only while the same moves lie below the depth."""
+        z_up = Vector(0, 0, 1)
+        twoLevels = Path.Path(
+            _makeRectanglePath(-20, -20, 20, 20, -1).Commands
+            + _makeRectanglePath(-20, -20, 20, 20, -5).Commands
+        )
+        prev = self._makeOp("Prev", z_up, twoLevels)
+        current = self._makeOp("Current", z_up, _makeRectanglePath(-10, -10, 10, 10, -1))
+        # making Current can recompute Prev, which then loses the path given above
+        prev.Path = twoLevels
+
+        def clearedAt(zmin, cache):
+            bbox = self._bbox()
+            bbox.ZMin = zmin
+            return PathOpUtil.getClearedAreas(current, bbox, cache)[0]
+
+        cache = {}
+        top = clearedAt(0, cache)
+        below = clearedAt(-2, cache)
+        self.assertIsNot(top, below, "Leaving the -1 level out must compute a new area")
+        self.assertIs(clearedAt(-3, cache), below, "Same moves kept: the area must be reused")
+        self.assertIs(clearedAt(0, cache), top)
+
 
 class TestWorkplaneRotationCommands(PathTestUtils.PathTestBase):
     """Verify ops always record their rotary pose on a rotary-capable machine.

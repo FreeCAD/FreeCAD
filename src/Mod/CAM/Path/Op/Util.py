@@ -24,6 +24,7 @@ import FreeCAD
 import Path
 import Path.Base.Util as PathUtil
 import Path.Dressup.Utils as PathDressup
+import bisect
 import math
 import time
 import area
@@ -550,13 +551,44 @@ def offsetWireCompat(wire, base, offset, Side=None, tolerance=0.01):
         area.set_accuracy(original_accuracy)
 
 
-def getClearedAreas(currentOp, bbox):
+def _pathDepths(path):
+    """
+    Returns the sorted depths the path reaches, or None if it has relative moves (G91).
+    """
+    depths = set()
+    for cmd in path.Commands:
+        if cmd.Name == "G91":
+            return None
+        params = cmd.Parameters
+        for axis in ("Z", "R"):
+            if axis in params:
+                depths.add(params[axis])
+    return sorted(depths)
+
+
+def _clearedDepthKey(depths, zmax):
+    """
+    Returns a key that is the same for every zmax giving the same cleared area.
+
+    getClearedArea keeps the moves that lie at or below zmax, so only the number
+    of depths the path reaches at or below zmax matters. Relative moves (G91) do
+    not give those depths, so zmax itself is the key then.
+    """
+    if depths is None:
+        return zmax
+    return bisect.bisect_right(depths, zmax)
+
+
+def getClearedAreas(currentOp, bbox, cache=None):
     """
     Returns the cleared area relevant to the operation
     - currentOp: the operation we are checking for. Only operations performed
       before this operation will be considered
     - bbox: the cleared region is only generated where it is close enough to
       impact the bbox region, given in currentOp's frame
+    - cache: optional dict, kept by the caller across calls for one execution of
+      currentOp, that reuses each operation's cleared area for every bbox with the
+      same XY extent whose depth keeps the same moves of that operation
 
     Every operation's path is stored in its own work plane's frame, with
     obj.Placement positioning it. Operations whose tool axis differs from the
@@ -596,7 +628,21 @@ def getClearedAreas(currentOp, bbox):
         diameter = tool.Diameter.getValueAs("mm")
         # for drills, dz translates to the full width part of the tool
         dz = 0 if not hasattr(tool, "TipAngle") else -drillTipLength(tool)
-        clearedAreas.append(path.getClearedArea(diameter, bbox.ZMin + tol + dz, bbox))
+        zmax = bbox.ZMin + tol + dz
+        key = None
+        if cache is not None:
+            depthsKey = ("depths", op.Name)
+            if depthsKey not in cache:
+                cache[depthsKey] = _pathDepths(path)
+            extent = (bbox.XMin, bbox.YMin, bbox.XMax, bbox.YMax)
+            key = (op.Name, extent, _clearedDepthKey(cache[depthsKey], zmax))
+            if key in cache:
+                clearedAreas.append(cache[key])
+                continue
+        clearedArea = path.getClearedArea(diameter, zmax, bbox)
+        if key is not None:
+            cache[key] = clearedArea
+        clearedAreas.append(clearedArea)
     return clearedAreas
 
 
