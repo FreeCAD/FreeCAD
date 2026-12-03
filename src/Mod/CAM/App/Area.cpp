@@ -708,7 +708,7 @@ public:
         , radius(radius)
         , bbox(bbox)
     {
-        bbox.Enlarge(radius);
+        this->bbox.Enlarge(radius);
     }
 
     CArea getClearedArea()

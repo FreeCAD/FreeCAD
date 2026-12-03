@@ -296,6 +296,13 @@ G0 Z0.500000
 
         self.assertAlmostEqual(chained, apart, delta=apart * 1e-4)
 
+    def test_cleared_area_move_beside_bbox(self):
+        """A move outside the bbox still clears the part of the bbox within the tool radius."""
+        path = Path.Path([Path.Command(c) for c in ("G0 X-1 Y-20 Z5", "G1 Z-1", "G1 Y40")])
+        area = path.getClearedArea(4, 0, FreeCAD.BoundBox(0, 0, -10, 20, 20, 10))
+        area.setParams(Fill=1)  # return a Face, instead of wires
+        self.assertLess(area.getShape().BoundBox.XMin, -2.9)
+
     def test_cleared_area_plunge_retract(self):
         """A plunge followed by a retract at the same XY clears a circle the size of the tool."""
         diameter = 2
