@@ -20,6 +20,7 @@
  *                                                                            *
  ******************************************************************************/
 
+#include <array>
 #include <format>
 #include <utility>
 #include <QDir>
@@ -695,13 +696,45 @@ fs::path ApplicationDirectories::findHomePath(const char* sCall)
     return Base::FileInfo::stringToPath(homePath);
 }
 
+fs::path ApplicationDirectories::findExecutablePath()
+{
+    throw Base::FileSystemError("Cannot determine the executable path on OpenBSD");
+}
+
 #elif defined (FC_OS_LINUX) || defined(FC_OS_CYGWIN) || defined(FC_OS_BSD)
 #include <cstdio>
 #include <cstdlib>
 #include <sys/param.h>
-#if defined(__FreeBSD__)
-#include <sys/sysctl.h>
-#endif
+#include <unistd.h>
+# if defined(FC_OS_BSD)
+#  include <sys/sysctl.h>
+# endif
+
+fs::path ApplicationDirectories::findExecutablePath()
+{
+    std::array<char, PATH_MAX> resolved {};
+# if defined(FC_OS_BSD)
+#  if defined(__FreeBSD__)
+    int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1};
+#  elif defined(__NetBSD__)
+    int mib[4] = {CTL_KERN, KERN_PROC_ARGS, getpid(), KERN_PROC_PATHNAME};
+#  else
+#   error "findExecutablePath() is not implemented for this BSD"
+#  endif
+    size_t length = resolved.size();
+    if (sysctl(mib, 4, resolved.data(), &length, nullptr, 0) != 0) {
+        throw Base::FileSystemError("Cannot determine the absolute path of the executable");
+    }
+    resolved.back() = '\0';  // sysctl strings are not guaranteed to be terminated in bounds
+# else
+    const ssize_t length = readlink("/proc/self/exe", resolved.data(), resolved.size() - 1);
+    if (length < 0 || length == static_cast<ssize_t>(resolved.size()) - 1) {
+        throw Base::FileSystemError("Cannot determine the absolute path of the executable");
+    }
+    resolved[static_cast<size_t>(length)] = '\0';
+# endif
+    return Base::FileInfo::stringToPath(resolved.data());
+}
 
 fs::path ApplicationDirectories::findHomePath(const char* sCall)
 {
@@ -721,28 +754,9 @@ fs::path ApplicationDirectories::findHomePath(const char* sCall)
             absPath = path;
     }
     else {
-        // Find the path of the executable. Theoretically, there could occur a
-        // race condition when using readlink, but we only use this method to
-        // get the absolute path of the executable to compute the actual home
-        // path. In the worst case we simply get q wrong path, and FreeCAD is not
-        // able to load its modules.
-        char resolved[PATH_MAX];
-#if defined(FC_OS_BSD)
-        int mib[4];
-        mib[0] = CTL_KERN;
-        mib[1] = KERN_PROC;
-        mib[2] = KERN_PROC_PATHNAME;
-        mib[3] = -1;
-        size_t cb = sizeof(resolved);
-        sysctl(mib, 4, resolved, &cb, NULL, 0);
-        int nchars = strlen(resolved);
-#else
-        int nchars = readlink("/proc/self/exe", resolved, PATH_MAX);
-#endif
-        if (nchars < 0 || nchars >= PATH_MAX)
-            throw Base::FileSystemError("Cannot determine the absolute path of the executable");
-        resolved[nchars] = '\0'; // enforce null termination
-        absPath = resolved;
+        // The executable path is only used to derive the home path: a wrong value would just
+        // make FreeCAD unable to load its modules.
+        absPath = Base::FileInfo::pathToString(findExecutablePath());
     }
 
     // should be an absolute path now
@@ -760,40 +774,56 @@ fs::path ApplicationDirectories::findHomePath(const char* sCall)
 #include <cstdlib>
 #include <sys/param.h>
 
+fs::path ApplicationDirectories::findExecutablePath()
+{
+    uint32_t sz = 0;
+
+    // function only returns "sz" if the first arg is too small to hold value
+    _NSGetExecutablePath(nullptr, &sz);
+
+    std::vector<char> buf(sz + 1);
+    if (_NSGetExecutablePath(buf.data(), &sz) != 0) {
+        throw Base::FileSystemError("Cannot determine the absolute path of the executable");
+    }
+
+    std::array<char, PATH_MAX> resolved {};
+    if (realpath(buf.data(), resolved.data()) == nullptr) {
+        throw Base::FileSystemError("Cannot determine the absolute path of the executable");
+    }
+    return Base::FileInfo::stringToPath(resolved.data());
+}
+
 fs::path ApplicationDirectories::findHomePath(const char* sCall)
 {
     // If Python is initialized at this point, then we're being run from
     // MainPy.cpp, which hopefully rewrote argv[0] to point at the
     // FreeCAD shared library.
     if (!Py_IsInitialized()) {
-        uint32_t sz = 0;
-
-        // function only returns "sz" if the first arg is too small to hold value
-        _NSGetExecutablePath(nullptr, &sz);
-
-        if (const auto buf = new char[++sz]; _NSGetExecutablePath(buf, &sz) == 0) {
-            std::array<char, PATH_MAX> resolved{};
-            const char* path = realpath(buf, resolved.data());
-            delete [] buf;
-
-            if (path) {
-                const std::string Call(resolved.data());
-                std::string TempHomePath;
-                std::string::size_type pos = Call.find_last_of(fs::path::preferred_separator);
-                TempHomePath.assign(Call,0,pos);
-                pos = TempHomePath.find_last_of(fs::path::preferred_separator);
-                TempHomePath.assign(TempHomePath,0,pos+1);
-                return Base::FileInfo::stringToPath(TempHomePath);
-            }
-        } else {
-            delete [] buf;
-        }
+        const std::string exe = Base::FileInfo::pathToString(findExecutablePath());
+        std::string homePath;
+        std::string::size_type pos = exe.find_last_of(fs::path::preferred_separator);
+        homePath.assign(exe, 0, pos);
+        pos = homePath.find_last_of(fs::path::preferred_separator);
+        homePath.assign(homePath, 0, pos + 1);
+        return Base::FileInfo::stringToPath(homePath);
     }
 
     return Base::FileInfo::stringToPath(sCall);
 }
 
 #elif defined (FC_OS_WIN32)
+fs::path ApplicationDirectories::findExecutablePath()
+{
+    constexpr DWORD maxPathLength = 32768;  // MAX_PATH would truncate long paths
+    std::wstring path(maxPathLength, L'\0');
+    const DWORD length = GetModuleFileNameW(nullptr, path.data(), maxPathLength);
+    if (length == 0 || length >= maxPathLength) {
+        throw Base::FileSystemError("Cannot determine the absolute path of the executable");
+    }
+    path.resize(length);
+    return fs::path(path);
+}
+
 fs::path ApplicationDirectories::findHomePath(const char* sCall)
 {
     // We have several ways to start this application:
@@ -803,16 +833,18 @@ fs::path ApplicationDirectories::findHomePath(const char* sCall)
     // * use a custom dll that links FreeCAD core dlls and that is loaded by its host application
     //   In this case the calling name should be set to FreeCADBase.dll or FreeCADApp.dll in order
     //   to locate the correct home directory
-    wchar_t szFileName [MAX_PATH];
+    std::wstring Call;
     QString dll(QString::fromUtf8(sCall));
     if (Py_IsInitialized() || dll.endsWith(QLatin1String(".dll"))) {
-        GetModuleFileNameW(GetModuleHandleA(sCall),szFileName, MAX_PATH-1);
+        wchar_t szFileName[MAX_PATH];
+        GetModuleFileNameW(GetModuleHandleA(sCall), szFileName, MAX_PATH - 1);
+        Call = szFileName;
     }
     else {
-        GetModuleFileNameW(0, szFileName, MAX_PATH-1);
+        Call = findExecutablePath().wstring();
     }
 
-    std::wstring Call(szFileName), homePath;
+    std::wstring homePath;
     std::wstring::size_type pos = Call.find_last_of(fs::path::preferred_separator);
     homePath.assign(Call,0,pos);
     pos = homePath.find_last_of(fs::path::preferred_separator);

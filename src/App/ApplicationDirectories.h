@@ -55,6 +55,12 @@ namespace App {
         /// the configuration map prior to instantiating this class.
         static std::filesystem::path findHomePath(const char* sCall);
 
+        /// Absolute path of the running executable, obtained from the operating system. Unlike
+        /// sys.executable or argv[0] it is never affected by how Python was initialized or how
+        /// the program was invoked. Throws Base::FileSystemError when it cannot be determined,
+        /// including on platforms where it is not implemented.
+        static std::filesystem::path findExecutablePath();
+
         /// "Home" here is the parent directory of the actual executable file being run. It is
         /// exposed here primarily for historical compatibility reasons, and new code should almost
         /// certainly NOT use this path for anything. See alternatives in the

@@ -57,6 +57,7 @@ public:
     static PyObject* sGetUserMacroDir        (PyObject *self, PyObject *args);
     static PyObject* sGetHelpDir             (PyObject *self, PyObject *args);
     static PyObject* sGetHomePath            (PyObject *self, PyObject *args);
+    static PyObject* sGetFreeCADExecutable   (PyObject *self, PyObject *args);
 
     static PyObject* sLoadFile               (PyObject *self,PyObject *args);
     static PyObject* sOpen                   (PyObject *self,PyObject *args, PyObject *kwd);

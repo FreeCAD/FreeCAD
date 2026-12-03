@@ -97,8 +97,7 @@ std::string formatWin32Error(DWORD error)
 }
 #endif
 
-/// Throw with the error left by the call that just failed (GetLastError() on Win32, dlerror()
-/// elsewhere).
+/// Throw with the reason the python library location could not be determined.
 [[noreturn]] void throwPythonEnvironmentError()
 {
     constexpr const char* messageFormat = "Failed to configure python environment: {}";
@@ -358,7 +357,7 @@ void readTracebackData(const Py::Object& errorTraceback, PythonErrorState& state
 bool readErrorData(const Py::Object& errorData, PythonErrorState& state)
 {
     bool hasErrorDict = false;
-    if (errorData.isDict()) {
+    if (!errorData.isNull() && errorData.isDict()) {
         // Prefer the 'swhat' entry of a FreeCAD exception dictionary
         const Py::Dict dict(errorData);
         bool hasWhat = false;
@@ -1027,8 +1026,10 @@ void initInterpreter(int argc, char* argv[])
         throw Base::RuntimeError("Failed to set config");
     }
 
-    if (const auto python_exe = getPythonExecutablePath()) {
-        // Only sys.executable is overridden, keep program_name.
+    const auto python_exe = getPythonExecutablePath();
+
+    // Only sys.executable is overridden, keep program_name.
+    if (python_exe) {
         const std::wstring python_exe_wide = python_exe->wstring();
         status = PyConfig_SetString(&config, &config.executable, python_exe_wide.c_str());
         if (PyStatus_Exception(status)) {
@@ -1039,6 +1040,19 @@ void initInterpreter(int argc, char* argv[])
     status = Py_InitializeFromConfig(&config);
     if (PyStatus_Exception(status)) {
         throw Base::RuntimeError("Failed to init from config");
+    }
+
+    // CPython resolves an empty config.executable to the program name during path
+    // configuration; restore "no interpreter found" for Python code.
+    if (!python_exe) {
+        Py::Object emptyExecutable = Py::asObject(PyUnicode_FromString(""));
+        if (!emptyExecutable.isNull()) {
+            for (const char* name : {"executable", "_base_executable"}) {
+                if (PySys_SetObject(name, emptyExecutable.ptr()) < 0) {
+                    PyErr_Clear();
+                }
+            }
+        }
     }
 
     // If FreeCAD was run from within a Python virtual environment, ensure that the site-packages
