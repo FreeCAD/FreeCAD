@@ -302,13 +302,14 @@ class ObjectOp(PathOp.ObjectOp):
             if getattr(obj, "UseRestMachining", False):
                 restSections = []
                 # One XY extent for all sections lets levels that previous operations cleared
-                # the same way share their cleared areas
+                # the same way share their cleared areas. It bounds the region to machine:
+                # getShape() would give the toolpath, a tool radius inside it.
                 extent = FreeCAD.BoundBox()
                 for section in sections:
-                    extent.add(section.getShape().BoundBox)
+                    extent.add(section.toTopoShape().BoundBox)
                 for section in sections:
                     bbox = FreeCAD.BoundBox(extent)
-                    bbox.ZMin = section.getShape().BoundBox.ZMin
+                    bbox.ZMin = section.toTopoShape().BoundBox.ZMin
                     sectionClearedAreas = PathOpUtil.getClearedAreas(obj, bbox, clearedAreaCache)
                     restSection = section.getRestArea(
                         sectionClearedAreas, self.tool.Diameter.getValueAs("mm")

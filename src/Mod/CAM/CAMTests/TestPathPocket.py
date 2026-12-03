@@ -770,6 +770,40 @@ class TestPathPocket(PathTestBase):
                 f"Rest machining never cut within {margin}mm of corner ({cx}, {cy})",
             )
 
+    def test_pocket_rest_machining_larger_tool(self):
+        """A larger tool after a smaller one that cleared the whole pocket has nothing to cut."""
+        pocket_bottom_z = 19.0
+        outer = Part.makeBox(60, 43, 20)
+        inner = Part.makeBox(50, 33, 1, FreeCAD.Vector(5, 5, pocket_bottom_z))
+        part_obj = FreeCAD.ActiveDocument.addObject("Part::Feature", "RestLargerToolPart")
+        part_obj.Shape = outer.cut(inner)
+
+        job = PathJob.Create("Job_pocket_rest_larger", [part_obj])
+        if FreeCAD.GuiUp:
+            job.ViewObject.Proxy = PathJobGui.ViewProvider(job.ViewObject)
+
+        # offset passes leave no cusps along the walls, unlike zigzag
+        self.createPocketOperation(
+            part_obj,
+            pocket_bottom_z,
+            "pocket_rest_small_first",
+            tool_diameter=2.0,
+            job=job,
+            StepOver=50,
+            ClearingPattern="Offset",
+        )
+        pocket_large = self.createPocketOperation(
+            part_obj,
+            pocket_bottom_z,
+            "pocket_rest_large_after",
+            tool_diameter=10.0,
+            job=job,
+            UseRestMachining=True,
+        )
+
+        cuts = [c for c in pocket_large.Path.Commands if c.Name in CAMConstants.GCODE_MOVE_MILL]
+        self.assertEqual(cuts, [])
+
     def test_regression_arka(self):
         """Regression test from #32769 arka_.FCStd"""
 
