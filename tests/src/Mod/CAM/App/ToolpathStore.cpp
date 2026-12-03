@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <limits>
@@ -256,6 +257,57 @@ TEST(ToolpathStoreTest, damagedDataIsRefused)
             << "length " << length;
         EXPECT_TRUE(result.empty()) << "length " << length;
     }
+}
+
+namespace
+{
+std::string varint(std::uint64_t v)
+{
+    std::string out;
+    while (v >= 0x80) {
+        out += static_cast<char>((v & 0x7F) | 0x80);
+        v >>= 7;
+    }
+    out += static_cast<char>(v);
+    return out;
+}
+
+// Commands "G0 X0" whose X column holds columnLength values.
+std::string commandsWithColumn(std::uint64_t commandCount, std::uint64_t columnLength)
+{
+    std::string d = "FCTP";
+    d += static_cast<char>(Store::FormatVersion);
+    d += varint(commandCount);
+    d += varint(2) + varint(2) + "G0" + varint(1) + "X";                    // strings
+    d += varint(1) + varint(0) + '\0' + varint(1) + varint(1) + varint(0);  // one shape: G0 X
+    for (std::uint64_t i = 0; i < commandCount; ++i) {
+        d += varint(0);  // shape of each command
+    }
+    d += varint(1) + varint(1) + varint(columnLength) + '\0';  // X column, quantized
+    for (std::uint64_t i = 0; i < columnLength; ++i) {
+        d += varint(0);
+    }
+    d += varint(0);              // no annotation columns
+    d += '\0';                   // no tool axis
+    d += varint(0) + varint(0);  // no string annotations, no toolpath annotations
+    return d;
+}
+}  // namespace
+
+TEST(ToolpathStoreTest, columnLengthMustAgreeWithTheCommands)
+{
+    std::vector<Command> result;
+    Store::decode(commandsWithColumn(3, 3), result);
+    ASSERT_EQ(result.size(), 3U);
+    EXPECT_EQ(result[2].Name, "G0");
+    EXPECT_TRUE(result[2].Parameters.contains("X"));
+
+    // The column lengths are checked before any command is made, so a damaged command count
+    // cannot take memory for commands the data does not hold.
+    result.clear();
+    EXPECT_THROW(Store::decode(commandsWithColumn(3, 2), result), Base::BadFormatError);
+    EXPECT_THROW(Store::decode(commandsWithColumn(3, 4), result), Base::BadFormatError);
+    EXPECT_TRUE(result.empty());
 }
 
 TEST(ToolpathStoreTest, changedBytesDoNotCrash)

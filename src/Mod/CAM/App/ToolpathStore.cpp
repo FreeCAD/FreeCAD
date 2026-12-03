@@ -546,6 +546,75 @@ void decode(std::string_view data, std::vector<Command>& commands, AnnotationMap
         }
     }
 
+    // Check all the data before the commands are made. One Command takes much more memory
+    // than its encoded bytes, so a damaged count must fail here, not after the memory for
+    // every command was taken.
+    std::vector<std::uint64_t> shapeUse(shapes.size(), 0);
+    for (std::uint32_t id : commandShape) {
+        ++shapeUse[id];
+    }
+    std::map<const Column*, std::uint64_t> columnUse;
+    std::uint64_t toolAxisUse = 0;
+    for (std::size_t i = 0; i < shapes.size(); ++i) {
+        for (const auto& entry : shapes[i].params) {
+            columnUse[entry.second] += shapeUse[i];
+        }
+        for (const auto& entry : shapes[i].annotations) {
+            columnUse[entry.second] += shapeUse[i];
+        }
+        if (shapes[i].hasToolAxis) {
+            toolAxisUse += shapeUse[i];
+        }
+    }
+    const auto checkLength = [](const Column& column, std::uint64_t use) {
+        if (column.values.size() != use) {
+            fail("column length does not agree with the commands");
+        }
+    };
+    for (const auto* columns : {&paramColumns, &annotationColumns}) {
+        for (const auto& [id, column] : *columns) {
+            const auto it = columnUse.find(&column);
+            checkLength(column, it == columnUse.end() ? 0 : it->second);
+        }
+    }
+    for (const Column& column : toolAxisColumns) {
+        checkLength(column, toolAxisUse);
+    }
+
+    struct StringAnnotation
+    {
+        std::size_t command;
+        const std::string* key;
+        const std::string* value;
+    };
+    std::vector<StringAnnotation> stringAnnotations(r.count(3));
+    std::uint64_t index = 0;
+    for (StringAnnotation& a : stringAnnotations) {
+        index += r.varint();
+        if (index >= commandCount) {
+            fail("annotation names a command that does not exist");
+        }
+        a.command = static_cast<std::size_t>(index);
+        a.key = stringAt(r.varint());
+        a.value = stringAt(r.varint());
+    }
+
+    AnnotationMap toolpathAnnotations;
+    const std::size_t annotationCount = r.count(3);
+    for (std::size_t i = 0; i < annotationCount; ++i) {
+        const std::string* key = stringAt(r.varint());
+        switch (r.byte()) {
+            case 0:
+                toolpathAnnotations[*key] = *stringAt(r.varint());
+                break;
+            case 1:
+                toolpathAnnotations[*key] = r.real();
+                break;
+            default:
+                fail("unknown annotation type");
+        }
+    }
+
     std::vector<Command> result(commandCount);
     for (std::size_t i = 0; i < commandCount; ++i) {
         Command& cmd = result[i];
@@ -571,32 +640,8 @@ void decode(std::string_view data, std::vector<Command>& commands, AnnotationMap
         }
     }
 
-    const std::size_t stringAnnotationCount = r.count(3);
-    std::uint64_t index = 0;
-    for (std::size_t i = 0; i < stringAnnotationCount; ++i) {
-        index += r.varint();
-        if (index >= commandCount) {
-            fail("annotation names a command that does not exist");
-        }
-        const std::string* key = stringAt(r.varint());
-        const std::string* value = stringAt(r.varint());
-        result[static_cast<std::size_t>(index)].Annotations[*key] = *value;
-    }
-
-    AnnotationMap toolpathAnnotations;
-    const std::size_t annotationCount = r.count(3);
-    for (std::size_t i = 0; i < annotationCount; ++i) {
-        const std::string* key = stringAt(r.varint());
-        switch (r.byte()) {
-            case 0:
-                toolpathAnnotations[*key] = *stringAt(r.varint());
-                break;
-            case 1:
-                toolpathAnnotations[*key] = r.real();
-                break;
-            default:
-                fail("unknown annotation type");
-        }
+    for (const StringAnnotation& a : stringAnnotations) {
+        result[a.command].Annotations[*a.key] = *a.value;
     }
 
     commands = std::move(result);
