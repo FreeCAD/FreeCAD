@@ -253,7 +253,7 @@ class Hatch(DraftObject):
             with open(filename) as patfile:
                 for line in patfile:
                     if line.startswith("*"):
-                        patterns.append(line.split(",")[0][1:])
+                        patterns.append(line.split(",")[0][1:].strip())
         return patterns
 
     def add_faces(self, obj, face_links):
