@@ -24,6 +24,7 @@
 
 import os
 import unittest
+from unittest import mock
 
 import FreeCAD
 from Path.Post.Processor import PostProcessorFactory
@@ -1293,50 +1294,482 @@ G1 X20.000 Y10.000 F6000.000
 
     # ===== 090-099: _expand_xy_before_z tests =====
 
-    def test090_xy_before_z_after_tool_change(self):
-        """
-        Test that _expand_xy_before_z decomposes first move after tool change.
-
-        When xy_before_z_after_tool_change=True, a combined XYZ move after an
-        M6 tool change is split into XY first, then Z, to prevent plunging
-        before positioning.
-
-        Expected:
-            BEFORE: M6 T1
-                    G0 X10 Y20 Z-5
-
-            AFTER:  M6 T1
-                    G0 X10 Y20
-                    G0 Z-5
-        """
+    def _xy_before_z_moves(self, commands, enabled=True, **processing):
+        """Post the commands as the operation path and return its moves, words without F."""
         config = self._get_full_machine_config()
-        config["processing"]["xy_before_z_after_tool_change"] = True
+        config["processing"]["xy_before_z_after_tool_change"] = enabled
+        config["processing"].update(processing)
         machine = Machine.from_dict(config)
 
-        with self._modify_operation_path(
+        with self._modify_operation_path([Path.Command("M6", {"T": 1})] + commands):
+            gcode = self._get_all_gcode(self._run_export2(machine))
+
+        lines = gcode.split("\n")
+        start = next(i for i, line in enumerate(lines) if line.startswith("M6"))
+        return [
+            " ".join(word for word in line.split() if not word.startswith("F"))
+            for line in lines[start:]
+            if line.startswith(("G0", "G1"))
+        ]
+
+    def test090_xy_before_z_after_tool_change(self):
+        """A rapid with XY and Z after a tool change is split into XY, then Z."""
+        moves = self._xy_before_z_moves(
             [
-                Path.Command("M6", {"T": 1}),
-                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": -5.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
                 Path.Command("G1", {"X": 20.0, "Y": 30.0, "Z": -5.0, "F": 100.0}),
             ]
-        ):
-            results = self._run_export2(machine)
-            gcode = self._get_all_gcode(results)
-            lines = [
-                line.strip()
-                for line in gcode.split("\n")
-                if line.strip() and not line.strip().startswith("(")
+        )
+        self.assertEqual(
+            moves,
+            ["G0 X10.000 Y20.000", "G0 Z5.000", "G1 X20.000 Y30.000 Z-5.000"],
+        )
+
+    def test091_xy_before_z_holds_z_rapids(self):
+        """Z rapids before the first XY rapid go after it; later moves keep their order.
+        A Z rapid going up from a held one keeps the order."""
+        moves = self._xy_before_z_moves(
+            [
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"Z": 10.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
+                Path.Command("G1", {"Z": -1.0, "F": 100.0}),
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 30.0, "Y": 40.0}),
             ]
+        )
+        self.assertEqual(
+            moves,
+            [
+                "G0 X10.000 Y20.000",
+                "G0 Z15.000",
+                "G0 Z10.000",
+                "G0 Z5.000",
+                "G1 Z-1.000",
+                "G0 Z15.000",
+                "G0 X30.000 Y40.000",
+            ],
+        )
 
-            # Find G0 lines that are part of the decomposed move
-            g0_lines = [line for line in lines if line.startswith("G0")]
+        z5 = Path.Command("G0", {"Z": 5.0})
+        for up in (
+            [Path.Command("G0", {"Z": 30.0}), Path.Command("G0", {"X": 200.0, "Y": 50.0})],
+            [Path.Command("G0", {"X": 1.0, "Z": 30.0})],
+        ):
+            with self.subTest(up=up):
+                self._assert_xy_before_z_kept([z5, *up])
 
-            # Find a G0 with X or Y but no Z (the XY-only move)
-            xy_only = [l for l in g0_lines if ("X" in l or "Y" in l) and "Z" not in l]
-            z_only = [l for l in g0_lines if "Z" in l and "X" not in l and "Y" not in l]
+    def test092_xy_before_z_feed_move_first(self):
+        """A feed move before any XY rapid leaves the order as it was."""
+        commands = [
+            Path.Command("G0", {"Z": 15.0}),
+            Path.Command("G1", {"X": 10.0, "Y": 20.0, "Z": 5.0, "F": 100.0}),
+            Path.Command("G0", {"X": 30.0, "Y": 40.0}),
+        ]
+        self.assertEqual(
+            self._xy_before_z_moves(commands),
+            ["G0 Z15.000", "G1 X10.000 Y20.000 Z5.000", "G0 X30.000 Y40.000"],
+        )
+        for feed in (
+            Path.Command("G2", {"I": 5.0, "J": 0.0, "F": 300.0}),
+            Path.Command("G1", {"A": 90.0, "F": 300.0}),
+        ):
+            with self.subTest(feed=feed):
+                commands = [
+                    Path.Command("G0", {"Z": 15.0}),
+                    feed,
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+                ]
+                self._assert_xy_before_z_kept(commands)
 
-            self.assertGreater(len(xy_only), 0, "Should have an XY-only G0 move")
-            self.assertGreater(len(z_only), 0, "Should have a Z-only G0 move")
+    def test093_xy_before_z_disabled(self):
+        """With the option off, the moves stay in their order."""
+        commands = [
+            Path.Command("G0", {"Z": 15.0}),
+            Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
+        ]
+        self.assertEqual(
+            self._xy_before_z_moves(commands, enabled=False),
+            ["G0 Z15.000", "G0 X10.000 Y20.000 Z5.000"],
+        )
+
+    def _xy_before_z_run(self, *sections, blocks=None, output=None, tlo=None, **processing):
+        """Run _expand_xy_before_z on the sections, each a list of items. tlo replaces
+        the post's tool length offset commands, or its hook when it is callable."""
+        config = self._get_full_machine_config()
+        config["processing"]["xy_before_z_after_tool_change"] = True
+        config["processing"].update(processing)
+        config["postprocessor"]["properties"].update(blocks or {})
+        config["output"].update(output or {})
+        post = self._create_postprocessor(Machine.from_dict(config))
+        if tlo is not None:
+            post._expand_tool_length_offset_post_command = (
+                tlo if callable(tlo) else lambda item, command: tlo
+            )
+        post._expand_xy_before_z([(f"section{i}", items) for i, items in enumerate(sections)])
+
+    @staticmethod
+    def _xy_before_z_item(item_type, commands=None, text=None, tool_number=None):
+        return PostList.Postable(
+            item_type=item_type,
+            label=item_type,
+            path=None if text is not None else Path.Path(commands),
+            source=None,
+            data={"str": text} if text is not None else {"tool_number": tool_number},
+        )
+
+    def _xy_before_z_expanded(self, commands, before_op=(), blocks=None, **processing):
+        """Run _expand_xy_before_z on a change to T1, the items in before_op, then an
+        operation with the commands; return the operation's commands."""
+        op_item = self._xy_before_z_item("operation", commands)
+        tc_item = self._xy_before_z_item("tool_controller", [Path.Command("M6", {"T": 1})], None, 1)
+        items = [tc_item, *before_op, op_item]
+        self._xy_before_z_run(items, blocks=blocks, **processing)
+        return items[-1].path.Commands
+
+    @staticmethod
+    def _words(commands):
+        return [(cmd.Name, cmd.Parameters) for cmd in commands]
+
+    def _assert_xy_before_z_kept(self, commands, before_op=(), blocks=None, **processing):
+        result = self._xy_before_z_expanded(commands, before_op, blocks, **processing)
+        self.assertEqual(self._words(result), self._words(commands))
+
+    def test094_xy_before_z_translate_rapids(self):
+        """Rapids translated to G1 are still put in order."""
+        moves = self._xy_before_z_moves(
+            [
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
+            ],
+            translate_rapid_moves=True,
+        )
+        self.assertEqual(moves, ["G1 X10.000 Y20.000", "G1 Z15.000", "G1 Z5.000"])
+
+    def test095_xy_before_z_items_before_op(self):
+        """Items between the tool change and the operation that do not move the tool down
+        are passed by; a text block that could move it keeps the order."""
+        item = self._xy_before_z_item
+        commands = [Path.Command("G0", {"Z": 15.0}), Path.Command("G0", {"X": 10.0, "Y": 20.0})]
+        for before in (
+            item("rotation", [Path.Command("G0", {"A": 0.0, "B": 0.0})]),
+            item("fixture", [Path.Command("G54")]),
+            item("command", [Path.Command("G43", {"H": 1.0})]),
+            item("command", [Path.Command("T2")]),
+            item("str", text="(posttoolchange)\nM8 ; coolant"),
+            item("str", text="G53 G0 Z0"),
+        ):
+            with self.subTest(before=before.label, data=before.data.get("str")):
+                self.assertEqual(
+                    self._words(self._xy_before_z_expanded(commands, [before])),
+                    [("G0", {"X": 10.0, "Y": 20.0}), ("G0", {"Z": 15.0})],
+                )
+        for text in ("G0 Z5", "G53 G0 Z-10", "M0", "G0 Z[#5422 + 10]", "G68.2 X0 Y0 Z0 I30 J0 K0"):
+            with self.subTest(text=text):
+                self._assert_xy_before_z_kept(commands, [item("str", text=text)])
+
+        # Blocks the post adds after this step
+        for key, before in (
+            ("post_tool_change", []),
+            ("tool_return", []),
+            ("post_fixture_change", [item("fixture", [Path.Command("G54")])]),
+            ("post_operation", [item("operation", [Path.Command("(no moves)")])]),
+        ):
+            with self.subTest(block=key):
+                self._assert_xy_before_z_kept(commands, before, {key: "G38.2 Z-100"})
+
+        # The tool length offset the post puts after each M6
+        tlo_on = {"output_tool_length_offset": True}
+        self.assertEqual(
+            self._words(self._xy_before_z_expanded(commands, output=tlo_on)),
+            [("G0", {"X": 10.0, "Y": 20.0}), ("G0", {"Z": 15.0})],
+        )
+        macro = [
+            Path.Command("", {}, {Constants.ANNOT_AS_IS: "G91 G0 G43 Z-[#5] H1"}),
+            Path.Command("", {}, {Constants.ANNOT_AS_IS: "G90"}),
+        ]
+        self._assert_xy_before_z_kept(commands, output=tlo_on, tlo=macro)
+
+        # The post's hook gets the real tool controller and its M6
+        def tlo_from_item(item, command):
+            self.assertEqual(item.item_type, "tool_controller")
+            return [Path.Command("G43", {"H": item.data["tool_number"]})]
+
+        self.assertEqual(
+            self._words(self._xy_before_z_expanded(commands, output=tlo_on, tlo=tlo_from_item)),
+            [("G0", {"X": 10.0, "Y": 20.0}), ("G0", {"Z": 15.0})],
+        )
+
+    def test096_xy_before_z_commands_between(self):
+        """Held Z rapids move past a dwell, spindle or coolant start and modes that do not
+        change where a Z rapid goes; past anything else they keep their order."""
+        xy = Path.Command("G0", {"X": 10.0, "Y": 0.0})
+        for between in (
+            Path.Command("G90"),
+            Path.Command("G98"),
+            Path.Command("M3", {"S": 1000.0}),
+            Path.Command("M8"),
+            Path.Command("G4", {"P": 1.0}),
+            Path.Command("T2"),
+        ):
+            with self.subTest(between=between):
+                result = self._xy_before_z_expanded(
+                    [Path.Command("(comment)"), Path.Command("G0", {"Z": 15.0}), between, xy]
+                )
+                self.assertEqual(
+                    self._words(result),
+                    self._words([Path.Command("(comment)"), between, xy]) + [("G0", {"Z": 15.0})],
+                )
+        for between in (
+            Path.Command("G91"),
+            Path.Command("G55"),
+            Path.Command("G20"),
+            Path.Command("G43", {"H": 2.0}),
+            Path.Command("G28"),
+            Path.Command("G38.2", {"Z": -10.0}),
+            Path.Command("M5"),
+        ):
+            with self.subTest(between=between):
+                self._assert_xy_before_z_kept([Path.Command("G0", {"Z": 15.0}), between, xy])
+
+        # Before any Z is held, a mode change is passed by
+        result = self._xy_before_z_expanded(
+            [Path.Command("G43", {"H": 1.0}), Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 10.0})]
+        )
+        self.assertEqual(
+            self._words(result),
+            [("G43", {"H": 1.0}), ("G0", {"X": 0.0, "Y": 0.0}), ("G0", {"Z": 10.0})],
+        )
+        # but not G49, which can move Z on a control that applies offsets with motion
+        self._assert_xy_before_z_kept([Path.Command("G49"), Path.Command("G0", {"Z": 15.0}), xy])
+
+    def test097_xy_before_z_rotary_moves_with_xy(self):
+        """Rotary words move at the safe height: with the XY rapid, or split off a Z rapid."""
+        z15 = ("G0", {"Z": 15.0})
+        xy = ("G0", {"X": 10.0, "Y": 20.0})
+        cases = (
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0}),
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0, "A": 90.0}),
+                ],
+                [("G0", {"X": 10.0, "Y": 20.0, "A": 90.0}), z15],
+            ),
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0, "A": 90.0}),
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+                ],
+                [("G0", {"A": 90.0}), xy, z15],
+            ),
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0}),
+                    Path.Command("G0", {"A": 90.0}),
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+                ],
+                [("G0", {"A": 90.0}), xy, z15],
+            ),
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0}),
+                    Path.Command("G0", {"A": 90.0}),
+                    Path.Command("G1", {"Z": -1.0, "F": 100.0}),
+                ],
+                [("G0", {"A": 90.0}), z15, ("G1", {"Z": -1.0, "F": 100.0})],
+            ),
+        )
+        for commands, expected in cases:
+            with self.subTest(commands=commands):
+                self.assertEqual(self._words(self._xy_before_z_expanded(commands)), expected)
+
+        # A pre- or post-rotary block that could move the machine goes with each rapid
+        # with A, B or C: such a rapid ends the reordering, even with no Z held yet
+        blocks = {"pre_rotary_move": "G53 G0 Z-10"}
+        for commands, expected in cases:
+            with self.subTest(commands=commands, blocks=blocks):
+                self._assert_xy_before_z_kept(commands, blocks=blocks)
+            # A retract to the top of Z goes up only
+            with self.subTest(commands=commands, blocks="G53 G0 Z0"):
+                result = self._xy_before_z_expanded(
+                    commands, blocks={"pre_rotary_move": "G53 G0 Z0"}
+                )
+                self.assertEqual(self._words(result), expected)
+        self._assert_xy_before_z_kept(
+            [
+                Path.Command("G0", {"A": 90.0}),
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+            ],
+            blocks=blocks,
+        )
+
+        # A held Z only crosses rotary blocks that leave where a Z rapid goes alone
+        blocks = {"post_rotary_move": "G55"}
+        self._assert_xy_before_z_kept(
+            [
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"A": 90.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+            ],
+            blocks=blocks,
+        )
+        result = self._xy_before_z_expanded(
+            [
+                Path.Command("G0", {"A": 90.0}),
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+            ],
+            blocks=blocks,
+        )
+        self.assertEqual(self._words(result), [("G0", {"A": 90.0}), xy, z15])
+
+    def test098_xy_before_z_split_keeps_words(self):
+        """Both halves of a split rapid keep the feed and the annotations."""
+        annotations = {Constants.ANNOT_NO_COLLAPSE_G0: True}
+        params = {"X": 10.0, "Y": 20.0, "Z": 5.0, "A": 30.0, "F": 3000.0}
+        result = self._xy_before_z_expanded([Path.Command("G0", params, annotations)])
+        self.assertEqual(
+            self._words(result),
+            [
+                ("G0", {"X": 10.0, "Y": 20.0, "A": 30.0, "F": 3000.0}),
+                ("G0", {"Z": 5.0, "F": 3000.0}),
+            ],
+        )
+        for cmd in result:
+            self.assertTrue(cmd.Annotations.get(Constants.ANNOT_NO_COLLAPSE_G0))
+
+        # U and V go with X and Y; W runs along Z, so a rapid with W keeps its order
+        result = self._xy_before_z_expanded(
+            [Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0, "U": 3.0})]
+        )
+        self.assertEqual(
+            self._words(result),
+            [("G0", {"X": 10.0, "Y": 20.0, "U": 3.0}), ("G0", {"Z": 5.0})],
+        )
+        for commands in (
+            [Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0, "W": -40.0})],
+            [Path.Command("G0", {"Z": 15.0}), Path.Command("G0", {"W": -40.0})],
+        ):
+            with self.subTest(commands=commands):
+                self._assert_xy_before_z_kept(commands)
+
+    def test099_xy_before_z_which_tool_changes(self):
+        """Only an M6 that may change the tool counts: a new tool, an M6 with no tool
+        number, and the first M6 of each output file. The same tool again, a tool change
+        under G91, and tool changes that are not output keep the order."""
+        item = self._xy_before_z_item
+        z_then_xy = [Path.Command("G0", {"Z": 30.0}), Path.Command("G0", {"X": 200.0, "Y": 50.0})]
+        xy_then_z = [("G0", {"X": 200.0, "Y": 50.0}), ("G0", {"Z": 30.0})]
+
+        def tc(number):
+            return item("tool_controller", [Path.Command("M6", {"T": number})], None, number)
+
+        def op(commands):
+            return item("operation", list(commands))
+
+        first_op = [Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 5.0})]
+        bare_m6 = op([Path.Command("M6")])
+        cases = (
+            ("same tool, spindle change only", [[tc(1), op(first_op), tc(1)]], False),
+            ("new tool", [[tc(1), op(first_op), tc(2)]], True),
+            (
+                "same tool, M6 in the path",
+                [[tc(1), op([*first_op, Path.Command("M6", {"T": 1})])]],
+                False,
+            ),
+            (
+                "M6 with no tool number, T1 selected",
+                [[tc(1), op([*first_op, Path.Command("M6")])]],
+                False,
+            ),
+            ("M6 with no tool number, first in the file", [[op([Path.Command("M6")])]], True),
+            (
+                "M6 for the tool prepped, already in the spindle",
+                [[tc(1), op([*first_op, Path.Command("T1"), Path.Command("M6")])]],
+                False,
+            ),
+            ("G91 before the tool change", [[op([Path.Command("G91")]), tc(1)]], False),
+            ("first M6 of the next file", [[tc(1), op(first_op)], [tc(1)]], True),
+            (
+                "next file without a tool change",
+                [[tc(1), op([Path.Command("(empty)")])], []],
+                False,
+            ),
+            (
+                "tool changed in a text block, then back",
+                [[tc(1), op(first_op), item("str", text="T2 M6"), tc(1)]],
+                True,
+            ),
+            (
+                "M6 with no tool number, T1 selected in a text block",
+                [[tc(1), op([*first_op, Path.Command("T2")]), item("str", text="T1"), bare_m6]],
+                False,
+            ),
+            (
+                "M6 with no tool number, T2 selected in a text block",
+                [[tc(1), op(first_op), item("str", text="T2"), bare_m6]],
+                True,
+            ),
+        )
+        for name, sections, reordered in cases:
+            with self.subTest(name):
+                sections[-1].append(op(z_then_xy))
+                self._xy_before_z_run(*sections)
+                self.assertEqual(
+                    self._words(sections[-1][-1].path.Commands),
+                    xy_then_z if reordered else self._words(z_then_xy),
+                )
+
+        with self.subTest("G91 before the tool change, G90 after it"):
+            sections = [[op([Path.Command("G91")]), tc(1), op(z_then_xy)]]
+            self._xy_before_z_run(*sections, blocks={"post_tool_change": "G90"})
+            self.assertEqual(self._words(sections[0][-1].path.Commands), xy_then_z)
+
+        with self.subTest("tool controller path that moves after the M6"):
+            sections = [
+                [
+                    item(
+                        "tool_controller",
+                        [Path.Command("M6", {"T": 1}), Path.Command("G0", {"Z": -50.0})],
+                        None,
+                        1,
+                    ),
+                    op(z_then_xy),
+                ]
+            ]
+            self._xy_before_z_run(*sections)
+            self.assertEqual(self._words(sections[0][-1].path.Commands), self._words(z_then_xy))
+
+        with self.subTest("G91 left by a rotary block"):
+            sections = [[tc(1), op([Path.Command("G0", {"A": 90.0})]), tc(2), op(z_then_xy)]]
+            self._xy_before_z_run(*sections, blocks={"post_rotary_move": "G91"})
+            self.assertEqual(self._words(sections[0][-1].path.Commands), self._words(z_then_xy))
+
+        with self.subTest("same operation under the next fixture"):
+            shared = op(z_then_xy)
+            items = [
+                tc(1),
+                item("fixture", [Path.Command("G54")]),
+                shared,
+                item("fixture", [Path.Command("G55"), Path.Command("G0", {"Z": 10.0})]),
+                shared,
+            ]
+            self._xy_before_z_run(items)
+            self.assertEqual(self._words(items[2].path.Commands), xy_then_z)
+            self.assertEqual(self._words(items[4].path.Commands), self._words(z_then_xy))
+
+        with self.subTest("tool changes not output"):
+            self._assert_xy_before_z_kept(z_then_xy, tool_change_format="no_tool_change")
+
+        with self.subTest("a block of the post keeps the order, said once"):
+            sections = [[tc(1), op(z_then_xy), tc(2), op(z_then_xy)]]
+            with mock.patch.object(Path.Log, "warning") as warning:
+                self._xy_before_z_run(*sections, blocks={"tool_return": "M5\nM25\nG49 H0"})
+            self.assertEqual(self._words(sections[0][-1].path.Commands), self._words(z_then_xy))
+            said = [c.args[0] for c in warning.call_args_list if "XY Before Z" in c.args[0]]
+            self.assertEqual(len(said), 1)
+            self.assertIn("'M5 M25 G49 H0'", said[0])
 
     # ===== 100-109: _expand_bcnc_commands tests =====
 
