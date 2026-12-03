@@ -555,6 +555,7 @@ class _Wall(ArchComponent.Component):
                 # else:  # Seems no need ...
                 # obj.PropertySet = 'Default'
 
+        self.joint_enabled = False
         extdata = self.getExtrusionData(obj)
         if extdata:
             base_faces = extdata[0]
@@ -576,7 +577,8 @@ class _Wall(ArchComponent.Component):
                     and obj.Material.Materials
                 )
                 if not is_multi_layer:
-                    should_fuse_solids = True
+                    if not self.joint_enabled:
+                        should_fuse_solids = True
 
             # Generate solids
             solids = []
@@ -838,7 +840,11 @@ class _Wall(ArchComponent.Component):
         # Get width of each edge/wall segment from ArchWall.OverrideWidth if
         # Base Object does not provide it
         if not widths:
-            if obj.OverrideWidth:
+            if obj.OverrideWidth or obj.Width:
+                if obj.OverrideWidth:
+                    overrideWidth = obj.OverrideWidth
+                elif obj.Width:  # Unlike Align, Wall can have no width, see below.
+                    overrideWidth = [obj.Width.Value]
                 if obj.Base and obj.Base.isDerivedFrom("Sketcher::SketchObject"):
                     # If Base Object is ordinary Sketch (or when ArchSketch.getWidth() not implemented yet):-
                     # sort the width list in OverrrideWidth to correspond to indexes of sorted edges of Sketch
@@ -847,18 +853,21 @@ class _Wall(ArchComponent.Component):
                     except Exception:
                         print("ArchSketchObject add-on module is not installed yet")
                     try:
+                        if obj.Width:
+                            dWidth = obj.Width.Value
+                        else:
+                            dWidth = obj.OverrideWidth[0]  # use 1st value
                         widths = ArchSketchObject.sortSketchWidth(
-                            obj.Base, obj.OverrideWidth, obj.ArchSketchEdges
+                            obj.Base, overrideWidth, obj.ArchSketchEdges,
+                            default = dWidth
                         )
                     except Exception:
-                        widths = obj.OverrideWidth
+                        widths = overrideWidth
                 else:
                     # If Base Object is not Sketch, but e.g. DWire, the width
                     # list in OverrrideWidth just correspond to sequential
                     # order of edges
-                    widths = obj.OverrideWidth
-            elif obj.Width:
-                widths = [obj.Width.Value]
+                    widths = overrideWidth
             else:
                 ## having no width is valid for walls so the user doesn't need to be warned
                 ## it just disables extrusions and return none
@@ -908,28 +917,31 @@ class _Wall(ArchComponent.Component):
         # Base Object does not provide it
         if not aligns:
             if obj.OverrideAlign:
-                if obj.Base and obj.Base.isDerivedFrom("Sketcher::SketchObject"):
-                    # If Base Object is ordinary Sketch (or when
-                    # ArchSketch.getAligns() not implemented yet):- sort the
-                    # align list in OverrideAlign to correspond to indexes of
-                    # sorted edges of Sketch
-                    try:
-                        import ArchSketchObject
-                    except Exception:
-                        print("ArchSketchObject add-on module is not installed yet")
-                    try:
-                        aligns = ArchSketchObject.sortSketchAlign(
-                            obj.Base, obj.OverrideAlign, obj.ArchSketchEdges
-                        )
-                    except Exception:
-                        aligns = obj.OverrideAlign
-                else:
-                    # If Base Object is not Sketch, but e.g. DWire, the align
-                    # list in OverrideAlign just correspond to sequential order
-                    # of edges
-                    aligns = obj.OverrideAlign
+                overrideAlign = obj.OverrideAlign
             else:
-                aligns = [obj.Align]
+                overrideAlign = [obj.Align]
+            if obj.Base and obj.Base.isDerivedFrom("Sketcher::SketchObject"):
+                # If Base Object is ordinary Sketch (or when
+                # ArchSketch.getAligns() not implemented yet):- sort the
+                # align list in OverrideAlign to correspond to indexes of
+                # sorted edges of Sketch
+                try:
+                    import ArchSketchObject
+                except Exception:
+                    print("ArchSketchObject add-on module is not installed yet")
+                try:
+                    dAlign = obj.Align
+                    aligns = ArchSketchObject.sortSketchAlign(
+                        obj.Base, overrideAlign, obj.ArchSketchEdges,
+                        default=dAlign
+                    )
+                except Exception:
+                    aligns = overrideAlign
+            else:
+                # If Base Object is not Sketch, but e.g. DWire, the align
+                # list in OverrideAlign just correspond to sequential order
+                # of edges
+                aligns = overrideAlign
 
         # Set 'default' align - for filling in any item in the list == 0 or None
         align = obj.Align  # or aligns[0]
@@ -951,22 +963,26 @@ class _Wall(ArchComponent.Component):
         # Base Object does not provide it
         if not offsets:
             if obj.OverrideOffset:
-                if obj.Base and obj.Base.isDerivedFrom("Sketcher::SketchObject"):
-                    # If Base Object is ordinary Sketch (or when ArchSketch.getOffsets() not implemented yet):-
-                    # sort the offset list in OverrideOffset to correspond to indexes of sorted edges of Sketch
-                    if hasattr(ArchSketchObject, "sortSketchOffset"):
-                        offsets = ArchSketchObject.sortSketchOffset(
-                            obj.Base, obj.OverrideOffset, obj.ArchSketchEdges
-                        )
-                    else:
-                        offsets = obj.OverrideOffset
+                overrideOffset = obj.OverrideOffset
+            else:
+                overrideOffset = [obj.Offset.Value]
+            if obj.Base and obj.Base.isDerivedFrom("Sketcher::SketchObject"):
+                # If Base Object is ordinary Sketch (or when ArchSketch.getOffsets() not implemented yet):-
+                # sort the offset list in OverrideOffset to correspond to indexes of sorted edges of Sketch
+                if hasattr(ArchSketchObject, "sortSketchOffset"):
+                    dOffset = obj.Offset.Value
+                    offsets = ArchSketchObject.sortSketchOffset(
+                        obj.Base, overrideOffset, obj.ArchSketchEdges,
+                        default=dOffset
+                    )
+
                 else:
-                    # If Base Object is not Sketch, but e.g. DWire, the width
-                    # list in OverrrideWidth just correspond to sequential
-                    # order of edges
-                    offsets = obj.OverrideOffset
-            elif obj.Offset:
-                offsets = [obj.Offset.Value]
+                    offsets = overrideOffset
+            else:
+                # If Base Object is not Sketch, but e.g. DWire, the width
+                # list in OverrrideWidth just correspond to sequential
+                # order of edges
+                offsets = overrideOffset
 
         # Set 'default' offset - for filling in any item in the list == 0 or None
         offset = obj.Offset.Value  # could be 0
@@ -1007,6 +1023,7 @@ class _Wall(ArchComponent.Component):
         if self.ensureBase(obj):
             if hasattr(obj.Base, "Shape"):
                 if obj.Base.Shape:
+                    clEdgeSameIndex = None
                     if obj.Base.Shape.Solids:
                         return None
 
@@ -1054,6 +1071,15 @@ class _Wall(ArchComponent.Component):
                             self.basewires = wallBaseShapeEdgesInfo.get(
                                 "wallAxis"
                             )  # 'wallEdges'  # widths, aligns, offsets?
+                            pointOnObjContent = wallBaseShapeEdgesInfo.get('pointOnObjContent')
+                            trimexWallEdges = wallBaseShapeEdgesInfo.get('trimexWallEdges')
+                            if propSetUuid:
+                                clEdgeSameIndex = (
+                                    obj.Base.Proxy.clEdgeDict[propSetUuid]
+                                    ['clEdgeSameIndex']
+                                )
+                            else:
+                                clEdgeSameIndex = obj.Base.Proxy.clEdgeSameIndex
 
                     # Sort Sketch edges consistently with below procedures
                     # without using Sketch.Shape.Edges - found the latter order
@@ -1075,6 +1101,19 @@ class _Wall(ArchComponent.Component):
                                 clusterTransformed.append(edge)
                             # Only use cluster of edges rather than turning into wire
                             self.basewires.append(clusterTransformed)
+                        pooIds = ArchSketchObject.getSketchConstraintsIDsByType(obj.Base, 'PointOnObject')
+                        if pooIds:
+                            pointOnObjectInfo = ArchSketchObject.getSketchConstraintsInfo(obj.Base, idList=pooIds)
+                            pointOnObjContent = pointOnObjectInfo[0]
+                            ci2ndLst = pointOnObjectInfo[3]
+                        else:
+                            pointOnObjContent = None
+                            ci2ndLst = None
+                        trimexWallEdges = ArchSketchObject.getSketchWallEdges(
+                            obj.Base, ci2ndLst, None, overrideWidth, overrideAlign, overrideOffset, dWidth, dAlign, dOffset
+                        )
+                        sortedIndexes = ArchSketchObject.getSketchSortedClEdgesOrder(obj.Base, obj.ArchSketchEdges)
+                        clEdgeSameIndex = sortedIndexes[1]
 
                         # Use Sketch's Normal for all edges/wires generated
                         # from sketch for consistency. Discussion on checking
@@ -1364,16 +1403,131 @@ class _Wall(ArchComponent.Component):
                                     )
                             w2 = wNe2[0]
                             w1 = wNe1[0]
-                            face = DraftGeomUtils.bind(w1, w2, per_segment=True)
-                            cEdgesF2 = wNe2[1]
+                            cEdgesF2 = wNe2[1]  # offsetMode=None ("Offset")
+                            cEdgesF1 = wNe1[1]  # offsetMode="BasewireMode"
                             cEdges2 = wNe2[2]
-                            oEdges2 = wNe2[3]
-                            cEdgesF1 = wNe1[1]
                             cEdges1 = wNe1[2]
-                            oEdges1 = wNe1[3]
+                            nEdges2 = wNe2[3]  #oEdges2 = wNe2[3]
+                            nEdges1 = wNe1[3]  #oEdges1 = wNe1[3]
+                            brNEdges2 = wNe2[4]  #orgEdges2 = wNe2[4]  # before reversing (if needed)
+                            brNEdges1 = wNe1[4]  #orgEdges1 = wNe1[4]
+                            anyEdgeF1Replaced = False
+                            anyEdgeF2Replaced = False
+                            #
+                            # if edges in Sketch has pointOnObject constraints,
+                            # form T-Joint for corresponding wall segments
+                            if (clEdgeSameIndex and pointOnObjContent and
+                                not w2.isClosed() and not w1.isClosed()
+                            ):
+                                self.joint_enabled = True
+                                # check 1st/last edge in the wire, cl[0/-1], if it has pointOnObject Constraint
+                                startEndOfEdges = [0,-1]
+                                for se in startEndOfEdges:
+                                    #print (' 2026.6.14: se in startEndOfEdges - ', se)
+                                    # get cluster edges list, for [i] of self.basewires
+                                    cl = clEdgeSameIndex[i]
+                                    # loop all pointOnObjContent Constraint against wires
+                                    lenPOObj = len(pointOnObjContent)
+                                    for j in range(lenPOObj):
+                                        # Get 1st edge vertex used in ptOnObject
+                                        #0: Curve itself, 1: Starting point, 2: Ending point
+                                        #vertex = firstPos -1
+                                        consI1Pos = pointOnObjContent[j][0][1]  #constriant[I].FirstPos
+                                        consI1PosV = consI1Pos - 1
+                                        # Check if 1st edge in the wire, cl[0/-1], has pointOnEdge constraint
+                                        # and if only 1 edge, and both end may has constraints,
+                                        # test one end first:  set rule that to go ahead
+                                        # - startEndOfEdges is 0, and firstPos Vertex = 1 :  | <1-0
+                                        # - startEndOfEdges is -1, and firstPos Vertex = 0 :     1-0> |
+                                        if not (cl[se] == pointOnObjContent[j][0][0]):
+                                            continue
+                                        if len(cEdgesF2) == 1:
+                                            if not( (se == 0 and consI1PosV == 1) or
+                                                    (se == -1 and consI1PosV == 0)  ):
+                                                continue
+                                        # Cut 1st edge in wire cl[0] with trimexWallEdges
+                                        #
+                                        # Get 1st edge other end vertex opposite to ptOnObject to test
+                                        #0: Curve itself, 1: Starting point, 2: Ending point
+                                        #vertex = firstPos -1
+                                        consI1PosVEnd = consI1PosV ^ 1  #xor, x ^ 1 : 1 -> 0, 0 -> 1, x ^ 3 : 2 -> 1, 1 -> 2
+                                        
+                                        # 1. Get 1st edge of 'OffsetMode'(None) wire in the Wire cl[0]
+                                        cEdgesF2eSe = cEdgesF2[se]
+                                        # Check if edges[0] / [se] was reversed: yes if brNEdges2[0] present (not None), invert if so
+                                        if brNEdges2[se]:
+                                            consI1PosVEnd2 = consI1PosVEnd ^ 1  # reverse direction
+                                            reversed2 = True
+                                        else:
+                                            consI1PosVEnd2 = consI1PosVEnd                                            
+                                            reversed2 = False
+                                        cEdgesF2Test = cEdgesF2eSe.Vertexes[consI1PosVEnd2]
+                                        # check starting point pos and if edge direction was reversed
+                                        # extend edge by doubling length (extend to infinity not works)
+                                        cEdgesF2eSeLs = Part.LineSegment(cEdgesF2eSe.Vertexes[0].Point, cEdgesF2eSe.Vertexes[1].Point)
+                                        if (consI1PosV ^ reversed2):  # if consI1PosV XOR reversed Cases
+                                            cEdgesF2eSeLsLP = cEdgesF2eSeLs.LastParameter
+                                            cEdgesF2eSeExtLs = cEdgesF2eSeLs.trim(0,cEdgesF2eSeLsLP*2)
+                                        else:
+                                            cEdgesF2eSeLsLP = cEdgesF2eSeLs.LastParameter
+                                            cEdgesF2eSeExtLs = cEdgesF2eSeLs.trim(-cEdgesF2eSeLsLP,cEdgesF2eSeLsLP)
+                                        cEdgesF2eSeExtLsS = cEdgesF2eSeExtLs.toShape()
+                                        cEdgesF2eSeCut = cEdgesF2eSeExtLsS.cut(trimexWallEdges[j])
+                                        cEdgesF2eSeCutEdges = cEdgesF2eSeCut.Edges
+                                        # Check each vertex of resulted cutted edges to find which is connected
+                                        for e2 in cEdgesF2eSeCutEdges:
+                                            ptOnEdge = any(DraftGeomUtils.isPtOnEdge(v.Point,cEdgesF2Test) for v in e2.Vertexes)
+                                            # if found, update cEdgesF2[0] with trimmed / extended one
+                                            if ptOnEdge:
+                                                # Update cEdgesF2 list
+                                                cEdgesF2[se] = e2
+                                                anyEdgeF2Replaced = True
+                                                break
+
+                                        # 2. Get 1st edge of 'BasewireMode'(None) wire in the Wire cl[0]
+                                        cEdgesF1eSe = cEdgesF1[se]
+                                        # Check if edges[0] / [se] was reversed: yes if brNEdges1[0] present (not None), invert if so
+                                        if brNEdges1[se]:
+                                            consI1PosVEnd1 = consI1PosVEnd ^ 1  # reverse direction
+                                            reversed1 = True
+                                        else:
+                                            consI1PosVEnd1 = consI1PosVEnd                                            
+                                            reversed1 = False
+                                        #cEdgesF1Test = cEdgesF1eSe.Vertexes[consI1PosVEnd2]
+                                        cEdgesF1Test = cEdgesF1eSe.Vertexes[consI1PosVEnd1]
+                                        cEdgesF1eSeLs = Part.LineSegment(cEdgesF1eSe.Vertexes[0].Point, cEdgesF1eSe.Vertexes[1].Point)
+                                        # TODO 2026.6.21: reversed2 -> reversed1, though should be same?
+                                        if (consI1PosV ^ reversed1):  # if consI1PosV XOR reversed Cases
+                                            cEdgesF1eSeLsLP = cEdgesF1eSeLs.LastParameter
+                                            cEdgesF1eSeExtLs = cEdgesF1eSeLs.trim(0,cEdgesF1eSeLsLP*2)
+                                        else:
+                                            cEdgesF1eSeLsLP = cEdgesF1eSeLs.LastParameter
+                                            cEdgesF1eSeExtLs = cEdgesF1eSeLs.trim(-cEdgesF1eSeLsLP,cEdgesF1eSeLsLP)
+                                        cEdgesF1eSeExtLsS = cEdgesF1eSeExtLs.toShape()
+                                        cEdgesF1eSeCut = cEdgesF1eSeExtLsS.cut(trimexWallEdges[j])
+                                        cEdgesF1eSeCutEdges = cEdgesF1eSeCut.Edges
+                                        # Check each vertex of resulted cutted edges to find which is connected
+                                        for e1 in cEdgesF1eSeCutEdges:
+                                            ptOnEdge = any(DraftGeomUtils.isPtOnEdge(v.Point,cEdgesF1Test) for v in e1.Vertexes)
+                                            # if found, update cEdgesF1[0] with trimmed / extended one and w1
+                                            if ptOnEdge:
+                                                # Update cEdgesF1 list
+                                                cEdgesF1[se] = e1
+                                                anyEdgeF1Replaced = True
+                                                break
+                                        if anyEdgeF2Replaced and anyEdgeF1Replaced:
+                                            break
+                            # Update w2/w1 only if any edge is replaced
+                            if anyEdgeF2Replaced:
+                                w2 = Part.Wire(cEdgesF2)
+                            if anyEdgeF1Replaced:
+                                w1 = Part.Wire(cEdgesF1)
+                            # 1: Should have trimexWallEdges cut by
+                            #    Left/Right Edge to make 'end cap'
+                            #    edge
+                            face = DraftGeomUtils.bind(w1, w2, per_segment=True)
                             self.connectEdges.extend(cEdges2)
                             self.connectEdges.extend(cEdges1)
-
                             del widths[0:edgeNum]
                             del aligns[0:edgeNum]
                             del offsets[0:edgeNum]
@@ -1385,7 +1539,6 @@ class _Wall(ArchComponent.Component):
                                     continue
 
                                 if baseface:
-
                                     # To allow exportIFC.py to work properly on
                                     # sketch, which use only 1st face / wire,
                                     # do not fuse baseface here So for a sketch
@@ -1397,7 +1550,7 @@ class _Wall(ArchComponent.Component):
 
                                     # "Bug #2408: [PartDesign] .fuse is splitting edges it should not"
                                     # - https://forum.freecad.org/viewtopic.php?f=10&t=20349&p=346237#p346237
-                                    # - bugtracker - https://tracker.freecad.org/view.php?id=2408
+                                    # - bugtracker - https://freecad.org/tracker/view.php?id=2408
 
                                     # Try Part.Shell before removeSplitter
                                     # - https://forum.freecad.org/viewtopic.php?f=10&t=20349&start=10
