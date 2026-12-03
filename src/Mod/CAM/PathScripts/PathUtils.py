@@ -719,7 +719,7 @@ def guessDepths(objshape, subs=None):
 
 class depth_params:
     """calculates the intermediate depth values for various operations given the starting, ending, and stepdown parameters
-    (self, clearance_height, safe_height, start_depth, step_down, z_finish_depth, final_depth, [user_depths=None], equalstep=False)
+    (self, clearance_height, safe_height, start_depth, step_down, z_finish_depth, final_depth, [user_depths=None], equalstep=False, single_pass=False)
 
         Note: if user_depths are supplied, only user_depths will be used.
 
@@ -731,6 +731,7 @@ class depth_params:
         final_depth:        Lowest point of the cutting operation
         user_depths:        List of specified depths
         equalstep:          Boolean.  If True, steps down except Z_finish_depth will be balanced.
+        single_pass:        Boolean.  If True, use only lowest depth
     """
 
     def __init__(
@@ -743,17 +744,21 @@ class depth_params:
         final_depth,
         user_depths=None,
         equalstep=False,
+        single_pass=False,
     ):
-        """self, clearance_height, safe_height, start_depth, step_down, z_finish_depth, final_depth, [user_depths=None], equalstep=False"""
+        """self, clearance_height, safe_height, start_depth, step_down, z_finish_depth, final_depth, [user_depths=None], equalstep=False, single_pass=False"""
+
+        if not Path.Geom.isStrictlyGreater(step_down, 0):
+            raise ValueError("step_down must be greater than zero")
 
         self.__clearance_height = clearance_height
         self.__safe_height = safe_height
         self.__start_depth = start_depth
-        self.__step_down = math.fabs(step_down)
+        self.__step_down = step_down
         self.__z_finish_step = math.fabs(z_finish_step)
         self.__final_depth = final_depth
         self.__user_depths = user_depths
-        self.data = self.__get_depths(equalstep=equalstep)
+        self.data = self.__get_depths(equalstep=equalstep, singlePass=single_pass)
         self.index = 0
 
         if self.__z_finish_step > self.__step_down:
@@ -830,23 +835,27 @@ class depth_params:
         """
         return self.__user_depths
 
-    def __get_depths(self, equalstep=False):
+    def __get_depths(self, equalstep=False, singlePass=False):
         """returns a list of depths to be used in order from first to last.
-        equalstep=True: all steps down before the finish pass will be equalized."""
+        equalstep=True: all steps down before the finish pass will be equalized.
+        singlePass=True: return only lowest depth"""
 
-        if self.user_depths is not None:
-            return self.__user_depths
+        if self.user_depths:
+            return [min(self.__user_depths)] if singlePass else self.__user_depths
 
         total_depth = self.__start_depth - self.__final_depth
 
-        if total_depth < 0:
+        if Path.Geom.isStrictlyLess(total_depth, 0):
             return []
 
         depths = [self.__final_depth]
 
+        if singlePass or Path.Geom.isRoughly(total_depth, 0):
+            return depths
+
         # apply finish step if necessary
-        if self.__z_finish_step > 0:
-            if self.__z_finish_step < total_depth:
+        if Path.Geom.isStrictlyGreater(self.__z_finish_step, 0):
+            if Path.Geom.isStrictlyLess(self.__z_finish_step, total_depth):
                 depths.append(self.__z_finish_step + self.__final_depth)
             else:
                 return depths

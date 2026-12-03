@@ -99,8 +99,8 @@ class ObjectPocket(PathAreaOp.ObjectOp):
         return data
 
     def areaOpFeatures(self, obj):
-        """areaOpFeatures(obj) ... Pockets have a FinishDepth and work on Faces"""
-        return PathOp.FeatureBaseFaces | PathOp.FeatureFinishDepth | self.pocketOpFeatures(obj)
+        """areaOpFeatures(obj) ... Pockets work on Faces"""
+        return PathOp.FeatureBaseFaces | self.pocketOpFeatures(obj)
 
     def pocketOpFeatures(self, obj):
         return 0
