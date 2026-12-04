@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 disable_occt8_deprecation_warnings()
 
@@ -31,7 +32,7 @@ set(Assembly_Scripts
     CommandCreateSimulation.py
     CommandCreateSnapshot.py
     CommandExportASMT.py
-    TestAssemblyWorkbench.py
+    TestAssemblyApp.py
     JointObject.py
     Preferences.py
     AssemblyImport.py
@@ -40,7 +41,7 @@ set(Assembly_Scripts
 )
 
 if(BUILD_GUI)
-    list (APPEND Assembly_Scripts InitGui.py)
+    list (APPEND Assembly_Scripts InitGui.py TestAssemblyGui.py)
 endif(BUILD_GUI)
 
 INSTALL(

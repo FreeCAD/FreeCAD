@@ -54,7 +54,7 @@ Other options are described on the [wiki Download page](https://wiki.freecad.org
 Compiling
 ---------
 
-See the [Developers Handbook – Getting Started](https://freecad.github.io/DevelopersHandbook/gettingstarted/)
+See the [Developers Handbook – Building FreeCAD](https://www.freecad.org/dev/setup/build/)
 for build instructions.
 
 
@@ -79,6 +79,14 @@ For more details see:
 - [Contributing](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md)
 - [Help Forum](https://forum.freecad.org/viewforum.php?f=3)
 
+Contributing Code
+-----------------
+
+Read the [contribution process](CONTRIBUTING.md) and the
+[contributor guidelines](contrib/guidelines/README.md) for practical advice on architecture,
+code reuse, implementation, UI design, testing, and review. The guides link to relevant
+sections of the [Developers Handbook](https://www.freecad.org/dev) and FEPs.
+
 > [!NOTE]
 The [FPA](https://fpa.freecad.org) offers developers the opportunity
 to apply for a grant to work on projects of their choosing. Check
@@ -96,7 +104,7 @@ View these pages for more information:
 - [Frequent questions](https://wiki.freecad.org/FAQ/en)
 - [Workbenches](https://wiki.freecad.org/Workbenches)
 - [Scripting](https://wiki.freecad.org/Power_users_hub)
-- [Developers Handbook](https://freecad.github.io/DevelopersHandbook/)
+- [Developers Handbook](https://www.freecad.org/dev)
 
 The [FreeCAD forum](https://forum.freecad.org) is a great place
 to find help and solve specific problems when learning to use FreeCAD.
@@ -104,7 +112,5 @@ to find help and solve specific problems when learning to use FreeCAD.
 ---
 
 <p>This project receives generous infrastructure support from
-  <a href="https://www.digitalocean.com/">
-    <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/SVG/DO_Logo_horizontal_blue.svg" width="91px">
-  </a> and <a href="https://www.kipro-pcb.com/">KiCad Services Corp.</a>
+  <a href="https://www.kipro-pcb.com/">KiCad Services Corp.</a>
 </p>

@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 disable_occt8_deprecation_warnings()
 
@@ -50,6 +51,7 @@ SET(DXF_Plate
 set(Import_Scripts
     Init.py
     stepZ.py
+    TestImportApp.py
 )
 
 if(BUILD_GUI)
