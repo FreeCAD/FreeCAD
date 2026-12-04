@@ -19,19 +19,17 @@
 #                                                                              #
 ################################################################################
 
-from lazy_loader.lazy_loader import LazyLoader
 import FreeCAD
+import Part
 import Path
 from Path.Base.Generator import linking
+from PathScripts import PathUtils
 import Path.Op.Base as PathOp
 import Path.Op.Util as PathOpUtil
 import tsp_solver
 
 __doc__ = "Base class for all ops in the engrave family."
 
-# lazily loaded modules
-DraftGeomUtils = LazyLoader("DraftGeomUtils", globals(), "DraftGeomUtils")
-Part = LazyLoader("Part", globals(), "Part")
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
