@@ -79,8 +79,10 @@ void CAMSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::Mes
 
         mDlg.setPathColor(QColor::fromRgbF(lr, lg, lb), QColor::fromRgbF(rr, rg, rb));
     }
-    else if (Reason == "SimulatorStockColor"sv || Reason == "SimulatorCutColor"sv
-             || Reason == "SimulatorToolColor"sv || Reason == "SimulatorModelColor"sv) {
+    else if (
+        Reason == "SimulatorStockColor"sv || Reason == "SimulatorCutColor"sv
+        || Reason == "SimulatorToolColor"sv || Reason == "SimulatorModelColor"sv
+    ) {
         mDlg.setSolidColors(
             getColor(hGrp, "SimulatorStockColor", 2156717823UL),  // (128,140,230)
             getColor(hGrp, "SimulatorCutColor", 2161556223UL),    // (128,214,186)
