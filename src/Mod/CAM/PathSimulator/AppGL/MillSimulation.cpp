@@ -24,6 +24,7 @@
 #include "GlUtils.h"
 #include <algorithm>
 #include <iostream>
+#include <limits>
 #include <numbers>
 
 // include this last as the defines can mess up other includes
@@ -377,7 +378,7 @@ void MillSimulation::SweepsToDraw(int first, int firstStep, bool fromScratch)
 {
     // The moves from `first` to the current step. A new sweep's far side can end inside room an
     // older sweep cleared, and only that older sweep, drawn again, takes the surface on down; so
-    // when the cache holds the older sweeps, the ones whose box meets what is new are drawn too.
+    // when the cache holds the older sweeps, the ones behind what is new are drawn too.
     mSweeps.clear();
     if (!fromScratch && first <= mPathStep) {
         if (mSweepBoxes.size() != MillPathSegments.size()) {
@@ -399,28 +400,43 @@ void MillSimulation::SweepsToDraw(int first, int firstStep, bool fromScratch)
                 box.hi[c] = i == first ? b.hi[c] : std::max(box.hi[c], b.hi[c]);
             }
         }
-        // and the older sweeps those meet in turn, as each can take the surface on down again
-        std::vector<char> drawn(first, 0);
-        for (bool grew = true; grew;) {
-            grew = false;
-            for (int i = 0; i < first; i++) {
-                const SweepBox& b = mSweepBoxes[i];
-                bool meets = drawn[i] == 0 && MillPathSegments[i]->isCutting;
-                for (int c = 0; c < 3 && meets; c++) {
-                    meets = b.lo[c] <= box.hi[c] && box.lo[c] <= b.hi[c];
-                }
-                if (meets) {
-                    drawn[i] = 1;
-                    grew = true;
-                    for (int c = 0; c < 3; c++) {
-                        box.lo[c] = std::min(box.lo[c], b.lo[c]);
-                        box.hi[c] = std::max(box.hi[c], b.hi[c]);
-                    }
-                }
+        // The older sweeps that can take the surface on down again lie behind what is new, seen
+        // from the eye: they meet its box stretched away from the eye. A box apart from it along
+        // any of these six axes does not.
+        vec3 eye, dir;
+        const bool perspective = simDisplay.EyeInScene(eye, dir);
+        vec3 axes[6] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+        for (int a = 0; a < 3; a++) {
+            vec3_mul_cross(axes[3 + a], axes[a], dir);
+        }
+        auto span = [&axes](const SweepBox& b, int a, float& lo, float& hi) {
+            lo = hi = 0;
+            for (int c = 0; c < 3; c++) {
+                lo += axes[a][c] * (axes[a][c] > 0 ? b.lo[c] : b.hi[c]);
+                hi += axes[a][c] * (axes[a][c] > 0 ? b.hi[c] : b.lo[c]);
+            }
+        };
+        float newLo[6], newHi[6];
+        for (int a = 0; a < 6; a++) {
+            span(box, a, newLo[a], newHi[a]);
+            // the rays from the eye through the box go on past it up or down this axis
+            const float e = vec3_mul_inner(eye, axes[a]);
+            const float d = a < 3 ? dir[a] : 0.f;
+            if (perspective ? newHi[a] > e : d > 0) {
+                newHi[a] = std::numeric_limits<float>::infinity();
+            }
+            if (perspective ? newLo[a] < e : d < 0) {
+                newLo[a] = -std::numeric_limits<float>::infinity();
             }
         }
         for (int i = 0; i < first; i++) {
-            if (drawn[i] != 0) {
+            bool meets = MillPathSegments[i]->isCutting;
+            for (int a = 0; a < 6 && meets; a++) {
+                float lo, hi;
+                span(mSweepBoxes[i], a, lo, hi);
+                meets = lo <= newHi[a] && newLo[a] <= hi;
+            }
+            if (meets) {
                 mSweeps.push_back(i);
             }
         }

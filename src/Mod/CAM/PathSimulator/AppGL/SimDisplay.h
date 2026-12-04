@@ -75,6 +75,8 @@ public:
     {
         return mViewVersion;
     }
+    // the eye and its view direction in the scene's frame; true for a perspective view
+    bool EyeInScene(vec3 eye, vec3 dir) const;
 
     void SetPathColor(const vec3& normal, const vec3& rapid);
 
