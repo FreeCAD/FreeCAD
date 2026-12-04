@@ -59,6 +59,7 @@ class ObjectSlot(PathOp.ObjectOp):
         return (
             PathOp.FeatureTool
             | PathOp.FeatureDepths
+            | PathOp.FeatureFinishDepth
             | PathOp.FeatureHeights
             | PathOp.FeatureStepDown
             | PathOp.FeatureCoolant
@@ -537,12 +538,12 @@ class ObjectSlot(PathOp.ObjectOp):
         # Enforce limits and prep depth steps
         self.opApplyPropertyLimits(obj)
         self.depthParams = PathUtils.depth_params(
-            obj.ClearanceHeight.Value,
-            obj.SafeHeight.Value,
-            obj.StartDepth.Value,
-            obj.StepDown.Value,
-            0,
-            obj.FinalDepth.Value,
+            clearance_height=obj.ClearanceHeight.Value,
+            safe_height=obj.SafeHeight.Value,
+            start_depth=obj.StartDepth.Value,
+            step_down=obj.StepDown.Value,
+            z_finish_step=obj.FinishDepth.Value,
+            final_depth=obj.FinalDepth.Value,
         )
 
         # Main path generation
