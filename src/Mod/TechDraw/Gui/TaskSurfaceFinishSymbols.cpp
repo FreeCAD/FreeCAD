@@ -51,7 +51,8 @@ using namespace TechDrawGui;
 SvgString::SvgString(int width, int height)
 {
     svgStream << "<?xml version='1.0'?>\n";
-    svgStream << "<svg width='" << width << "' height='" << height << "'>\n";
+    svgStream << "<svg xmlns='" << SVG_NS_URI << "' xmlns:freecad='" << FREECAD_SVG_NS_URI
+              << "' width='" << width << "' height='" << height << "'>\n";
 }
 
 void SvgString::addLine(int xStart, int yStart, int xEnd, int yEnd)
@@ -69,10 +70,14 @@ void SvgString::addCircle(int xCenter, int yCenter, int radius)
     svgStream << "' fill='none' stroke='#000' stroke-width='1'/>\n";
 }
 
-void SvgString::addText(int xText, int yText, std::string text)
+void SvgString::addText(int xText, int yText, const std::string& text, const std::string& editableId)
 {
-    svgStream << "<text x='" << xText << "' y='" << yText;
-    svgStream << "' style='font-size:18px'>" << text << "</text>\n";
+    std::string escapedText = QString::fromStdString(text).toHtmlEscaped().toStdString();
+    svgStream << "<text x='" << xText << "' y='" << yText << "'";
+    if (!editableId.empty()) {
+        svgStream << " " << FREECAD_ATTR_EDITABLE << "='" << editableId << "'";
+    }
+    svgStream << " style='font-size:18px'><tspan>" << escapedText << "</tspan></text>\n";
 }
 
 std::string SvgString::finish()
@@ -133,7 +138,7 @@ TaskSurfaceFinishSymbols::TaskSurfaceFinishSymbols(const std::string &ownerName)
         }
     }
 
-    raValues = {"Ra50", "Ra25", "Ra12, 5", "Ra6, 3",
+    raValues = {"", "Ra50", "Ra25", "Ra12, 5", "Ra6, 3",
                 "Ra3, 2", "Ra1, 6", "Ra0, 8", "Ra0, 4",
                 "Ra0, 2", "Ra0, 1", "Ra0, 05", "Ra0, 025"};
     laySymbols = {"", "=", "⟂", "X", "M", "C", "R"};
@@ -206,8 +211,8 @@ std::string TaskSurfaceFinishSymbols::completeSymbol()
     int methodTextLength = methodText.length();
     if (isISO)
     {
-        std::string raText = cbRA->itemText(cbRA->currentIndex()).toStdString();
-        symbol.addText(42+moveLeft, 30, raText);
+        std::string raText = cbRA->currentText().toStdString();
+        symbol.addText(42+moveLeft, 30, raText, "ra");
         int raTextLength = raText.length();
         maxTextLength = std::max(methodTextLength, raTextLength)*9.25+moveLeft;
     }
@@ -291,8 +296,10 @@ void TaskSurfaceFinishSymbols::setUiEdit()
     // QComboBox showing RA values
     cbRA = new(QComboBox);
     cbRA->resize(90, 20);
+    cbRA->setEditable(true);
     for (const std::string& nextValue : raValues)
         cbRA->addItem(QString::fromStdString(nextValue));
+    cbRA->setCurrentIndex(1);
     cbRA->setToolTip(QObject::tr("Average roughness"));
     proxyRA = symbolScene->addWidget(cbRA);
     proxyRA->setPos(2, -113);
