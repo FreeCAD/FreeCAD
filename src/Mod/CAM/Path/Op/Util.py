@@ -20,18 +20,15 @@
 #                                                                              #
 ################################################################################
 
-import FreeCAD
-import Path
-import Path.Base.Util as PathUtil
-import Path.Dressup.Utils as PathDressup
 import math
 import time
+
 import area
+import FreeCAD
+import Part
 
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
-
-Part = LazyLoader("Part", globals(), "Part")
+import Path
+import Path.Base.Util as PathUtil
 
 __title__ = "Util - Utility functions for CAM operations."
 __author__ = "sliptonic (Brad Collette)"
@@ -577,7 +574,7 @@ def getClearedAreas(currentOp, bbox):
     tol = job.GeometryTolerance.getValueAs("mm")
     currentFrame = PathUtil.workplaneForOp(currentOp)
     for op in getOperations(job):
-        baseOp = PathDressup.baseOp(op)
+        baseOp = PathUtil.baseOp(op)
         if baseOp.Name == currentOp.Name:
             break
         if getattr(op, "RestMachiningPass", None):
@@ -685,7 +682,7 @@ def getCycleTimeEstimate(obj, formatted=True):
     if obj.Path.Length == 0:
         return "0" if formatted else 0
 
-    tc = PathDressup.toolController(obj)
+    tc = PathUtil.toolControllerForOp(obj)
     if tc is None or tc.ToolNumber == 0:
         Path.Log.error(translate("CAM", "No Tool Controller selected."))
         return translate("CAM", "Tool Error")
