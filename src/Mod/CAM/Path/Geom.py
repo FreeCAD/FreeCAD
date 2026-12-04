@@ -470,7 +470,7 @@ def cmdsForEdge(edge, flip=False, approximation=False, hSpeed=0, vSpeed=0, tol=0
     return commands
 
 
-def edgeForCmd(cmd, startPoint):
+def edgeForCmd(cmd, startPoint, tol=0.01):
     """edgeForCmd(cmd, startPoint).
     Returns an Edge representing the given command, assuming a given startPoint."""
 
@@ -488,6 +488,11 @@ def edgeForCmd(cmd, startPoint):
         A = xy(startPoint - center)
         B = xy(endPoint - center)
         R = A.Length
+
+        if isStrictlyLess(R, tol) and not pointsCoincide(startPoint, endPoint):
+            # Replace small arc by straight line
+            return Part.Edge(Part.LineSegment(startPoint, endPoint))
+
         if isRoughly(startPoint.z, endPoint.z):
             if pointsCoincide(startPoint, endPoint):
                 return Part.makeCircle(R, center, FreeCAD.Vector(0, 0, 1))
