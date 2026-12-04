@@ -101,7 +101,13 @@ The FreeCAD Contribution Process is expressed here with the following specific g
 
 1. The project SHALL have one branch (“main”) that always holds the latest in-progress version and SHOULD always build.
 2. The project SHALL NOT use topic branches for any reason. Personal forks MAY use topic branches.
-3. To make a stable release a Maintainer SHALL tag the repository. Stable releases SHALL always be released from the repository main branch.
+3. On the scheduled branch date, a Maintainer SHALL create `releases/FreeCAD-YY-N` from `main` in the FreeCAD application repository,
+   then advance `main` to the next development version.
+4. For each stable or patch release in the series, a Maintainer SHALL tag the final version commit on that release branch.
+   The version and Git tag SHALL use `YY.N.P`, including `.0` for the first release in the series.
+   The GitHub Release title SHALL be `FreeCAD YY.N.P`. For example, the tag is `27.1.0` and the title is `FreeCAD 27.1.0`.
+
+See the [release handbook](https://www.freecad.org/dev/tech/release/) for the full procedure.
 
 ## 8. Project Administration
 
