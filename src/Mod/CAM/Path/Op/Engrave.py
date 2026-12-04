@@ -20,12 +20,13 @@
 ################################################################################
 
 import FreeCAD
+import Part
+from PathScripts import PathUtils
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 import Path
 import Path.Op.Base as PathOp
 from Path.Op import EngraveBase
-from PathScripts import PathUtils
-
-from PySide.QtCore import QT_TRANSLATE_NOOP
 
 __doc__ = "Class and implementation of CAM Engrave operation"
 
@@ -35,12 +36,8 @@ if False:
 else:
     Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
 
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
 
 translate = FreeCAD.Qt.translate
-
-Part = LazyLoader("Part", globals(), "Part")
 
 
 class ObjectEngrave(EngraveBase.ObjectOp):
