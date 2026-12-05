@@ -31,7 +31,7 @@
 #include <TopTools_IndexedMapOfShape.hxx>
 
 
-#include <SignalException.h>
+#include <OcctFaultGuard.h>
 #include "FeatureChamfer.h"
 #include "TopoShapeOpCode.h"
 
@@ -104,8 +104,8 @@ App::DocumentObjectExecReturn* Chamfer::execute()
         }
         Edges.setValues(edges);
 
-        Part::SignalException sig;
-        TopoDS_Shape shape = mkChamfer.Shape();
+        Part::OcctFaultGuard::run([&] { mkChamfer.Shape(); });
+        const TopoDS_Shape& shape = mkChamfer.Shape();
         if (shape.IsNull()) {
             return new App::DocumentObjectExecReturn("Resulting shape is null");
         }

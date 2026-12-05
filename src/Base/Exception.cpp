@@ -724,37 +724,3 @@ PyObject* RestoreError::getPyExceptionType() const
 {
     return PyExc_IOError;
 }
-
-// ---------------------------------------------------------
-
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-# include <stdexcept>
-# include <iostream>
-# include <csignal>
-
-SignalException::SignalException()
-{
-    memset(&new_action, 0, sizeof(new_action));
-    new_action.sa_handler = throw_signal;
-    sigemptyset(&new_action.sa_mask);
-    new_action.sa_flags = 0;
-    ok = (sigaction(SIGSEGV, &new_action, &old_action) < 0);
-# ifdef _DEBUG
-    std::cout << "Set new signal handler" << std::endl;
-# endif
-}
-
-SignalException::~SignalException()
-{
-    sigaction(SIGSEGV, &old_action, nullptr);
-# ifdef _DEBUG
-    std::cout << "Restore old signal handler" << std::endl;
-# endif
-}
-
-void SignalException::throw_signal(const int signum)
-{
-    std::cerr << "SIGSEGV signal raised: " << signum << std::endl;
-    throw std::runtime_error("throw_signal");
-}
-#endif
