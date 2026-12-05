@@ -63,6 +63,7 @@ class MachineState:
         "WCS",  # work-coordinate system Gcode
         "Spindle",  # rpms
         "ReturnMode",  # Z(G98) or R(G99) for drills
+        "DrillR",  # Modal R retract plane for drilling cycles
         "G0F",  # F for G0's, distinct from all other move F. all G0's should have an F now.
     ]
 
@@ -105,6 +106,7 @@ class MachineState:
         self.WCS = "G54"  #: str = field(default="G54")
         self.Spindle = "off"  #: str = field(default="off")
         self.ReturnMode = "Z"  #: str = Z|R for G98/G99, for drill cycles
+        self.DrillR = None  #: float = modal R retract plane for drill cycles
         self.G0F = 0.0  #: float = field(default=None)
         self.S = 0  #: int = field(default=0)
         self.T = None  #: int = field(default=None)
@@ -165,6 +167,8 @@ class MachineState:
 
         if command.Name in Path.Geom.CmdMoveDrill:
             # Special logic for drill: old-Z or R
+            if "R" in command.Parameters:
+                self.DrillR = command.Parameters["R"]
             for p in command.Parameters:
 
                 # Z depends on ReturnMode
@@ -175,10 +179,10 @@ class MachineState:
                     setattr(self, p, command.Parameters[p])
 
             if self.ReturnMode == "R":
-                self.Z = command.Parameters["R"]
+                self.Z = self.DrillR
             else:  # Z/G98 mode
                 oldZ = self.Z
-                r = command.Parameters.get("R", None)
+                r = self.DrillR
                 if oldZ is None or r is None:
                     # can't test R vs old Z
                     # You need to establish an old Z, and specify an R
