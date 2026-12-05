@@ -145,8 +145,14 @@ bool ViewProvider::setEdit(int ModNum)
             return true;
         }
 
+        // a feature can be outside of a body, e.g. after copy and paste
+        ViewProviderBody* bodyViewProvider = getBodyViewProvider();
+        if (!bodyViewProvider) {
+            return ViewProviderPart::setEdit(ModNum);
+        }
+
         // this is feature so we need to forward the transform to the body
-        forwardedViewProvider = getBodyViewProvider();
+        forwardedViewProvider = bodyViewProvider;
         return forwardedViewProvider->startEditing(ModNum);
     }
     else if (ModNum == ViewProvider::Default) {
@@ -313,7 +319,7 @@ void ViewProvider::onChanged(const App::Property* prop)
 Gui::ViewProvider* ViewProvider::startEditing(int ModNum)
 {
     // in case of transform we forward the request to body
-    if (ModNum == Transform) {
+    if (ModNum == Transform && getBodyViewProvider()) {
         forwardedViewProvider = nullptr;
 
         if (!ViewProviderPart::startEditing(ModNum)) {
