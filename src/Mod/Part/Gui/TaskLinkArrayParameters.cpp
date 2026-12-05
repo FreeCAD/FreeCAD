@@ -65,6 +65,8 @@
 #include "PatternInstanceControls.h"
 #include "PatternParametersWidget.h"
 #include "TaskLinkArrayParameters.h"
+#include "PatternPathParametersWidget.h"
+#include "PatternCircularParametersWidget.h"
 #include "ui_TaskLinkArrayParameters.h"
 
 using namespace PartGui;
@@ -201,8 +203,19 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
     : Gui::TaskView::TaskBox(Gui::BitmapFactory().pixmap(taskIcon(array)), taskTitle(array), true, parent)
     , Gui::SelectionObserver(false, Gui::ResolveMode::OldStyleElement)
     , array(array)
+    , arrayDocument(array->getDocument())
     , arrayReference(reference)
 {
+    // The dialog is not tied to edit mode, so it stays open if the array is deleted, e.g. from
+    // the Python console
+    connectDeletedObject = array->getDocument()->signalDeletedObject.connect(
+        [this](const App::DocumentObject& obj) {
+            if (&obj == this->array) {
+                onArrayDeleted();
+            }
+        }
+    );
+
     proxy = new QWidget(this);
     ui = std::make_unique<Ui_TaskLinkArrayParameters>();
     ui->setupUi(proxy);
@@ -241,8 +254,15 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
             &path->Spacing,
             &path->StartOffset,
             &path->EndOffset,
+            &path->CyclicOffset,
             &path->ReversePath,
-            &path->Align
+            &path->Align,
+            &path->TangentAxis,
+            &path->FlipTangentAxis,
+            &path->VerticalAxis,
+            &path->FlipVerticalAxis,
+            &path->OriginPointIndex,
+            &path->RelativeToFirst
         );
         setupInstanceControls(viewer);
         return;
@@ -282,6 +302,25 @@ TaskLinkArrayParameters::~TaskLinkArrayParameters()
     array = nullptr;
     exitLinkedObjectSelectionMode();
     exitReferenceSelectionMode();
+}
+
+void TaskLinkArrayParameters::onArrayDeleted()
+{
+    cancelPendingUpdate();
+    instanceControls.reset();
+    // cleared first, so a late updatePatternSpacingLabels() call does nothing
+    array = nullptr;
+    // The on-view spacing labels belong to the parameter widgets, not to proxy, and the widgets'
+    // property pointers refer to the array. Destroying a label switches its scenegraph subtree
+    // off, so a label left behind can no longer be rendered or clicked.
+    if (auto* primary = getPrimaryParametersWidget()) {
+        primary->clearAllSpacingLabels();
+    }
+    if (auto* secondary = getSecondaryParametersWidget()) {
+        secondary->clearAllSpacingLabels();
+    }
+    // the parameter widgets are bound to the deleted array's properties
+    proxy->setDisabled(true);
 }
 
 App::DocumentObject* TaskLinkArrayParameters::getPatternObject() const
@@ -544,7 +583,8 @@ void TaskLinkArrayParameters::setInstanceSuppressed(int index, bool suppress)
 
 void TaskLinkArrayParameters::fillDirectionCombo(
     Gui::ComboLinks& combo,
-    Part::LinearPatternDirection direction
+    Part::LinearPatternDirection direction,
+    bool allowEmpty
 )
 {
     combo.clear();
@@ -552,6 +592,16 @@ void TaskLinkArrayParameters::fillDirectionCombo(
     App::PropertyLinkSub defaultAxis;
     const bool isLinear = array->isDerivedFrom<Part::LinkArrayLinear>();
     const bool isSecondDirection = direction == Part::LinearPatternDirection::Second;
+
+    // first so it defaults to this if nothing is selected
+    if (allowEmpty) {
+        combo.addLink(
+            nullptr,
+            std::string(),
+            tr("No reference"),
+            PatternParametersWidget::NoDirectionUserData
+        );
+    }
 
     if (isLinear && !isSecondDirection) {
         combo.addLink(defaultAxis, tr("Object X-axis"), PatternParametersWidget::DefaultDirectionUserData);
@@ -815,8 +865,8 @@ void TaskLinkArrayParameters::onSelectionChanged(const Gui::SelectionChanges& ms
         referenceKind = "polar pattern axis";
     }
     else if (auto* circular = freecad_cast<Part::LinkArrayCircular*>(array)) {
-        Base::Console().log("index: {}\n", getActiveDirectionWidget()->getAxisIndex());
-        if (getActiveDirectionWidget()->getAxisIndex() == 1) {
+        if (getActiveDirectionWidget()->getSelectionIndex()
+            == PartGui::PatternCircularParametersWidget::BINORMAL_AXIS_INDEX) {
             reference = &circular->BinormalAxis;
             referenceKind = "circular pattern tangent axis";
         }
@@ -826,8 +876,22 @@ void TaskLinkArrayParameters::onSelectionChanged(const Gui::SelectionChanges& ms
         }
     }
     else if (auto* path = freecad_cast<Part::LinkArrayPath*>(array)) {
-        reference = &path->Path;
-        referenceKind = "path pattern edges";
+        if (getActiveDirectionWidget()->getSelectionIndex()
+            == PartGui::PatternPathParametersWidget::VERTICAL_AXIS_INDEX) {
+            reference = &path->Path;
+            referenceKind = "path pattern vertical axis";
+        }
+        else if (
+            getActiveDirectionWidget()->getSelectionIndex()
+            == PartGui::PatternPathParametersWidget::TANGENT_AXIS_INDEX
+        ) {
+            reference = &path->Path;
+            referenceKind = "path pattern tangent axis";
+        }
+        else {
+            reference = &path->Path;
+            referenceKind = "path pattern edges";
+        }
     }
     else if (auto* point = freecad_cast<Part::LinkArrayPoint*>(array)) {
         reference = &point->PointObject;
@@ -870,7 +934,8 @@ void TaskLinkArrayParameters::exitReferenceSelectionMode()
 bool TaskLinkArrayParameters::accept()
 {
     if (!array) {
-        return true;
+        // deleted while the dialog was open: nothing to apply
+        return reject();
     }
 
     try {
@@ -905,8 +970,8 @@ bool TaskLinkArrayParameters::accept()
 bool TaskLinkArrayParameters::reject()
 {
     cancelPendingUpdate();
-    if (array && array->getDocument()) {
-        array->getDocument()->abortTransaction();
+    if (App::Document* doc = arrayDocument.getDocument()) {
+        doc->abortTransaction();
         Gui::Command::updateActive();
     }
 

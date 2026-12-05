@@ -1,27 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2002 Jürgen Riegel
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2002 Jürgen Riegel <juergen.riegel@web.de>              *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU Library General Public License (LGPL)   *
- *   as published by the Free Software Foundation; either version 2 of     *
- *   the License, or (at your option) any later version.                   *
- *   for detail see the LICENCE text file.                                 *
- *                                                                         *
- *   FreeCAD is distributed in the hope that it will be useful,            *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with FreeCAD; if not, write to the Free Software        *
- *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
- *   USA                                                                   *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <FCConfig.h>
 
@@ -1696,10 +1692,17 @@ namespace {
     // entries so that their addition can be "replayed" when the language changes (after removing
     // the originals).
 
+    // Given a description string and a list of extensions, construct a type string that Qt's file
+    // dialogs will recognize
+    void appendTypeString(std::string &description, const std::vector<std::string> &extensions) {
+        description = std::format("{} (*.{})", description, Base::Tools::joinFormatted(extensions, " *."));
+    }
+
     struct TranslatableTypeCacheEntry {
         std::string description;
         const std::vector<std::string> extensions;
         std::string moduleName;
+        std::string filter;  // the translated filter as it was registered
     };
 
     class TranslatableTypeCache {
@@ -1715,17 +1718,29 @@ namespace {
         {
             _cache.clear();
         }
+        // Change the module of the entry with the given filter, which may be either translated or
+        // untranslated, so that replaying the entry keeps the change. Returns the translated filter
+        // of the changed entry, or an empty string if there is no such entry.
+        std::string changeModule(const std::string &filter,
+                                 const std::string &oldModuleName,
+                                 const std::string &newModuleName)
+        {
+            for (auto &entry : _cache) {
+                std::string untranslatedFilter = entry.description;
+                appendTypeString(untranslatedFilter, entry.extensions);
+                if ((entry.filter == filter || untranslatedFilter == filter)
+                    && entry.moduleName == oldModuleName) {
+                    entry.moduleName = newModuleName;
+                    return entry.filter;
+                }
+            }
+            return {};
+        }
     private:
         std::vector<TranslatableTypeCacheEntry> _cache;
     };
 
     TranslatableTypeCache translatableExportTypeCache;
-
-    // Given a description string and a list of extensions, construct a type string that Qt's file
-    // dialogs will recognize
-    void appendTypeString(std::string &description, const std::vector<std::string> &extensions) {
-        description = std::format("{} (*.{})", description, Base::Tools::joinFormatted(extensions, " *."));
-    }
 }
 
 void Application::addTranslatableExportType(const std::string &description,
@@ -1746,10 +1761,10 @@ void Application::addTranslatableExportType(const std::string &description,
         return false;  // Did NOT contain the app name
     };
 
-    translatableExportTypeCache.addCacheEntry({description, extensions, moduleName});
     auto translatedDescription = QCoreApplication::translate("FileFormat", description.c_str()).toStdString();
     bool containsAppName = replaceFreeCAD(translatedDescription);  // Run *AFTER* translation
     appendTypeString(translatedDescription, extensions);
+    translatableExportTypeCache.addCacheEntry({description, extensions, moduleName, translatedDescription});
 
     FileTypeItem item;
     item.filter = translatedDescription;
@@ -1780,8 +1795,13 @@ void Application::retranslateExportTypes()
 
 void Application::changeExportModule(const char* filter, const char* oldModuleName, const char* newModuleName)
 {
+    // A translatable type is re-added from the cache when the language changes, so change the
+    // module there as well. This also finds the type by its untranslated filter, which callers pass
+    // regardless of the current language.
+    std::string translatedFilter = translatableExportTypeCache.changeModule(filter, oldModuleName, newModuleName);
     for (auto& it : _mExportTypes) {
-        if (it.filter == filter && it.module == oldModuleName) {
+        if ((it.filter == filter || (!translatedFilter.empty() && it.filter == translatedFilter))
+            && it.module == oldModuleName) {
             it.module = newModuleName;
             break;
         }
@@ -2109,6 +2129,7 @@ void initExceptions()
 
 void Application::init(int argc, char ** argv)
 {
+    const bool isPythonModule = Py_IsInitialized() != 0;
     try {
         // Establish the initial Base snapshot before application or GUI preferences can override it.
         Base::publishNumericLocaleContext(
@@ -2116,7 +2137,12 @@ void Application::init(int argc, char ** argv)
         );
 
         Base::SystemHandler::installNewHandler();
-        Base::SystemHandler::installSegfaultHandler();
+        if (!isPythonModule) {
+            Base::SystemHandler::installSegfaultHandler();
+        }
+        else {
+            Base::SystemHandler::installExceptionTranslator();
+        }
 
         initTypes();
 
@@ -2124,7 +2150,9 @@ void Application::init(int argc, char ** argv)
 
         // Set up our crash reporting AFTER the call to initConfig, but BEFORE we start doing
         // things that might crash...
-        initCrashReporter();
+        // An external Python interpreter owns its process-wide signal handlers,
+        // but can still inspect reports from previous runs.
+        initCrashReporter(!isPythonModule);
 
         initApplication();
         initExceptions();
@@ -2549,7 +2577,7 @@ void parseProgramOptions(int ac, char ** av, const std::string& exe, boost::prog
     if (vm.contains("help")) {
         std::stringstream str;
         str << exe << '\n' << '\n';
-        str << "For a detailed description see https://www.freecad.org/wiki/Start_up_and_Configuration" << '\n'<<'\n';
+        str << "For a detailed description see https://wiki.freecad.org/Start_up_and_Configuration" << '\n'<<'\n';
         str << "Usage: " << exe << " [options] File1 File2 ..." << '\n' << '\n';
         str << visible << '\n';
         throw Base::ProgramInformation(str.str());
@@ -3005,13 +3033,15 @@ void Application::SaveEnv(const char* s)
     }
 }
 
-void Application::initCrashReporter()
+void Application::initCrashReporter(bool installHandlers)
 {
     // Make sure anything that escapes doesn't abort startup: this is non-fatal
     try {
         const std::string crashReportsDirectory {getUserAppDataDir() + "CrashReports"};
-        Base::CrashReporter::Writer::prewarm();
-        Base::CrashReporter::Writer::install(crashReportsDirectory);
+        if (installHandlers) {
+            Base::CrashReporter::Writer::prewarm();
+            Base::CrashReporter::Writer::install(crashReportsDirectory);
+        }
         Base::CrashReporter::Manager::scan(
             crashReportsDirectory,
             {},
@@ -3318,9 +3348,9 @@ void Application::LoadParameters()
         if (_pcUserParamMngr->LoadOrCreateDocument() && mConfig["Verbose"] != "Strict") {
             // The user parameter file doesn't exist. When an alternative parameter file is offered
             // this will be used.
-            const char* userParamPath = getUserParameterTemplatePath();
-            if (userParamPath) {
-                _pcUserParamMngr->LoadDocument(userParamPath);
+            const std::string userParamPath = getUserParameterTemplatePath();
+            if (!userParamPath.empty()) {
+                _pcUserParamMngr->LoadDocument(userParamPath.c_str());
             }
 
             // Configuration file optional when using as Python module
@@ -3341,7 +3371,7 @@ void Application::LoadParameters()
     }
 }
 
-const char* Application::getUserParameterTemplatePath()
+std::string Application::getUserParameterTemplatePath()
 {
     const auto it = mConfig.find("UserParameterTemplate");
     if (it != mConfig.end()) {
@@ -3352,11 +3382,10 @@ const char* Application::getUserParameterTemplatePath()
         }
         const QFileInfo fi(path);
         if (fi.exists()) {
-            const char* templatePath = path.toUtf8().constData();
-            return templatePath;
+            return path.toStdString();
         }
     }
-    return nullptr;
+    return {};
 }
 
 #if defined(_MSC_VER) && BOOST_VERSION < 108200

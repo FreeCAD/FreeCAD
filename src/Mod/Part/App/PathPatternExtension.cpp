@@ -23,11 +23,18 @@
 #include <gp_Quaternion.hxx>
 
 #include <App/DocumentObject.h>
+#include <App/GeoFeature.h>
 #include <Base/Exception.h>
+#include <Mod/Part/App/Part2DObject.h>
+#include <Mod/Part/App/Converter.h>
 
 #include "PartFeature.h"
 #include "PatternConstants.h"
 #include "TopoShape.h"
+#include "CircularPatternExtension.h"
+#include "TopExp_Explorer.hxx"
+#include "BaseGeometry.h"
+#include "LinkArray.h"
 
 using namespace Part;
 
@@ -61,15 +68,25 @@ std::vector<TopoDS_Edge> getPathEdges(const App::PropertyLinkSub& pathProperty)
 
     std::list<Part::TopoShape> edges;
     const auto subnames = pathProperty.getSubValues();
+
     for (const auto& subname : subnames) {
         if (subname.empty()) {
             continue;
         }
+
         const TopoDS_Shape subshape = shape.getSubShape(subname.c_str());
-        if (subshape.ShapeType() != TopAbs_EDGE) {
-            throw Base::TypeError("Path subelements must be edges");
+
+        if (subshape.ShapeType() == TopAbs_EDGE) {
+            edges.emplace_back(subshape);
         }
-        edges.emplace_back(subshape);
+        else if (subshape.ShapeType() == TopAbs_FACE) {
+            for (TopExp_Explorer explorer(subshape, TopAbs_EDGE); explorer.More(); explorer.Next()) {
+                edges.emplace_back(explorer.Current());
+            }
+        }
+        else {
+            throw Base::TypeError("Path subelements must be edges or faces");
+        }
     }
 
     if (edges.empty()) {
@@ -93,6 +110,7 @@ std::vector<TopoDS_Edge> getPathEdges(const App::PropertyLinkSub& pathProperty)
 
     std::vector<TopoDS_Edge> result;
     result.reserve(edges.size());
+
     result.push_back(TopoDS::Edge(edges.front().getShape()));
     edges.pop_front();
 
@@ -100,14 +118,18 @@ std::vector<TopoDS_Edge> getPathEdges(const App::PropertyLinkSub& pathProperty)
         TopoDS_Vertex currentFirst;
         TopoDS_Vertex currentLast;
         TopoDS_Vertex ignored;
+
         TopExp::Vertices(result.front(), currentFirst, ignored, true);
         TopExp::Vertices(result.back(), ignored, currentLast, true);
 
         bool connected = false;
+
         for (auto it = edges.begin(); it != edges.end(); ++it) {
             TopoDS_Edge candidate = TopoDS::Edge(it->getShape());
+
             TopoDS_Vertex candidateFirst;
             TopoDS_Vertex candidateLast;
+
             TopExp::Vertices(candidate, candidateFirst, candidateLast, true);
 
             if (verticesCoincide(currentLast, candidateFirst)) {
@@ -135,6 +157,7 @@ std::vector<TopoDS_Edge> getPathEdges(const App::PropertyLinkSub& pathProperty)
             throw Base::ValueError("Path edges must form one connected path");
         }
     }
+
     return result;
 }
 
@@ -237,35 +260,41 @@ std::vector<double> calculateDistances(
     return distances;
 }
 
-
 /** Build an occurrence frame at an arc-length distance along the ordered path.
  * `ends` contains cumulative edge lengths. Evaluate from the edge's oriented start.
- * With alignment disabled the frame only translates. Otherwise X follows the tangent;
- * the preferred vertical vector is projected perpendicular to X to define Z. If they
- * are parallel, a world axis supplies a stable fallback. Y completes a right-handed frame.
+ * With alignment disabled the frame only translates. Otherwise the Tangent vector is aligned with
+ * the path's tangent on the first transform; the preferred vertical vector is projected
+ * perpendicular to X to define Z. If they are parallel, a world axis supplies a stable fallback. Y
+ * completes a right-handed frame.
  */
-gp_Trsf frameAt(
+std::tuple<gp_Trsf, gp_Pnt, gp_Vec> frameAt(
     const std::vector<TopoDS_Edge>& edges,
     const std::vector<double>& ends,
     double distance,
     bool align,
-    bool reversed,
-    const Base::Vector3d& vertical
+    const gp_Vec& vertical,
+    const gp_Trsf& pathToBody,
+    const gp_Vec* wantedTangent = nullptr,
+    const gp_Quaternion* tangentCorrection = nullptr,
+    const gp_Pnt* originPosition = nullptr
 )
 {
-    auto end = std::lower_bound(ends.begin(), ends.end(), distance - Precision::Confusion());
+    auto end = std::upper_bound(ends.begin(), ends.end(), distance);
     const std::size_t index = end == ends.end() ? edges.size() - 1
                                                 : static_cast<std::size_t>(end - ends.begin());
+
     const double edgeStart = index == 0 ? 0.0 : ends[index - 1];
-    const double edgeEnd = index == 0 ? ends[0] : (ends[index] - ends[index - 1]);
+    const double edgeEnd = ends[index] - edgeStart;
     const double localDistance = std::clamp(distance - edgeStart, 0.0, edgeEnd);
 
     BRepAdaptor_Curve curve(edges[index]);
-    //    const bool reversed = edges[index].Orientation() == TopAbs_REVERSED;
-    const double startParameter = curve.FirstParameter();
+    const bool reversed = edges[index].Orientation() == TopAbs_REVERSED;
+    const double startParameter = reversed ? curve.LastParameter() : curve.FirstParameter();
+
     double parameter = startParameter;
+
     if (localDistance > Precision::Confusion()) {
-        GCPnts_AbscissaPoint point(curve, localDistance, startParameter);
+        GCPnts_AbscissaPoint point(curve, reversed ? -localDistance : localDistance, startParameter);
         if (!point.IsDone()) {
             throw Base::CADKernelError("Failed to evaluate point on path");
         }
@@ -273,42 +302,68 @@ gp_Trsf frameAt(
     }
 
     gp_Pnt position;
-    gp_Vec tangent;
-    curve.D1(parameter, position, tangent);
+    gp_Vec currentTangent;
+    curve.D1(parameter, position, currentTangent);
+
+    position.Transform(pathToBody);
+    currentTangent.Transform(pathToBody);
+
+    if (currentTangent.Magnitude() <= Precision::Confusion()) {
+        throw Base::ValueError("Path tangent is null");
+    }
+    currentTangent.Normalize();
     if (reversed) {
-        tangent.Reverse();
+        currentTangent.Reverse();
     }
 
-    gp_Trsf frame;
-    if (align) {
-        if (tangent.Magnitude() <= Precision::Confusion()) {
+    gp_Trsf toOrigin;
+    if (originPosition) {
+        toOrigin.SetTranslation(
+            gp_Vec(-originPosition->X(), -originPosition->Y(), -originPosition->Z())
+        );
+    }
+
+    gp_Trsf rotationTransform;
+    if (align && wantedTangent) {
+        if (currentTangent.Magnitude() <= Precision::Confusion()) {
             throw Base::ValueError("Path tangent is null");
         }
-        gp_Dir xDirection(tangent);
-        gp_Vec zCandidate = Base::convertTo<gp_Vec>(vertical);
-        zCandidate -= gp_Vec(xDirection) * zCandidate.Dot(gp_Vec(xDirection));
-        if (zCandidate.Magnitude() <= Precision::Confusion()) {
-            zCandidate = std::abs(xDirection.Z()) < 0.9 ? gp_Vec(0.0, 0.0, 1.0)
-                                                        : gp_Vec(0.0, 1.0, 0.0);
-            zCandidate -= gp_Vec(xDirection) * zCandidate.Dot(gp_Vec(xDirection));
+
+        gp_Vec rotationAxis = vertical;
+        if (rotationAxis.Magnitude() <= Precision::Confusion()) {
+            throw Base::ValueError("Vertical direction is null");
         }
-        const gp_Dir zDirection(zCandidate);
-        const gp_Dir yDirection(gp_Vec(zDirection).Crossed(gp_Vec(xDirection)));
-        const gp_Mat rotation(
-            xDirection.X(),
-            yDirection.X(),
-            zDirection.X(),
-            xDirection.Y(),
-            yDirection.Y(),
-            zDirection.Y(),
-            xDirection.Z(),
-            yDirection.Z(),
-            zDirection.Z()
+        rotationAxis.Normalize();
+
+        gp_Vec from(*wantedTangent);
+        gp_Vec to(currentTangent);
+
+        from -= rotationAxis * from.Dot(rotationAxis);
+        to -= rotationAxis * to.Dot(rotationAxis);
+
+        if (from.Magnitude() <= Precision::Confusion() || to.Magnitude() <= Precision::Confusion()) {
+            throw Base::ValueError("Cannot determine tangent angle around vertical");
+        }
+
+        from.Normalize();
+        to.Normalize();
+
+        const double angle = std::atan2(rotationAxis.Dot(from.Crossed(to)), from.Dot(to));
+
+        const gp_Quaternion tangentRotation(rotationAxis, angle);
+
+        rotationTransform.SetRotation(
+            tangentCorrection ? *tangentCorrection * tangentRotation : tangentRotation
         );
-        frame.SetRotation(gp_Quaternion(rotation));
     }
-    frame.SetTranslationPart(Base::convertTo<gp_Vec>(position));
-    return frame;
+
+    gp_Trsf toTarget;
+    toTarget.SetTranslation(gp_Vec(position.X(), position.Y(), position.Z()));
+
+    // toOrigin -> rotationTransform -> toTarget
+    const gp_Trsf frame = toTarget * rotationTransform * toOrigin;
+
+    return {frame, position, currentTangent};
 }
 
 }  // namespace
@@ -356,6 +411,13 @@ PathPatternExtension::PathPatternExtension()
         "Unused distance at path end."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
+        CyclicOffset,
+        (0.0),
+        "PathPattern",
+        App::Prop_None,
+        "Closed paths only: Offsets all transformations by this distance."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
         ReversePath,
         (false),
         "PathPattern",
@@ -367,23 +429,56 @@ PathPatternExtension::PathPatternExtension()
         (false),
         "PathPattern",
         App::Prop_None,
-        "Aligns the occurrence X axes to the path."
+        "Aligns the occurrence to the path using the tangent direction."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
-        VerticalVector,
-        (Base::Vector3d::UnitZ),
+        VerticalAxis,
+        (nullptr),
         "PathPattern",
         App::Prop_None,
-        "Preferred local Z direction when aligning occurrences."
+        "The axis representing the vertical direction of the first occurence."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
+        FlipVerticalAxis,
+        (false),
+        "PathPattern",
+        App::Prop_None,
+        "Reverse the vertical axis' direction."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
+        TangentAxis,
+        (nullptr),
+        "PathPattern",
+        App::Prop_None,
+        "The axis representing the tangent of the first occurence."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
+        FlipTangentAxis,
+        (false),
+        "PathPattern",
+        App::Prop_None,
+        "Reverse the tangent axis' direction."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
+        OriginPointIndex,
+        (0),
+        "PathPattern",
+        App::Prop_None,
+        "The origin point index, used for the identity transformation."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
+        RelativeToFirst,
+        (false),
+        "PathPattern",
+        App::Prop_None,
+        "Moves all transformations relative to the first one."
     );
     updatePropertyStatus();
 }
 
 bool PathPatternExtension::identityTransformSuppressed() const
 {
-    return true; /*(ReversePath.getValue() ? EndOffset.getValue() : StartOffset.getValue())
-        > Precision::Confusion()
-        || Align.getValue();*/
+    return true;
 }
 
 std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
@@ -394,7 +489,18 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
 
     const bool reversed = ReversePath.getValue();
 
+    const auto* target = getExtendedObject();
+    const Base::Placement bodyGlobal = parentGlobalPlacement(target);
+    const Base::Placement targetPlacement = freecad_cast<const Part::LinkArray*>(target)
+        ? Base::Placement {}
+        : localPlacement(target);
+    const gp_Trsf targetToBody = Base::convertTo<gp_Trsf>(targetPlacement);
+    const gp_Trsf bodyToTarget = targetToBody.Inverted();
+
     auto edges = getPathEdges(Path);
+    const gp_Trsf pathToBody = Base::convertTo<gp_Trsf>(
+        bodyGlobal.inverse() * parentGlobalPlacement(Path.getValue())
+    );
     if (reversed) {
         std::reverse(edges.begin(), edges.end());
         for (auto& edge : edges) {
@@ -413,10 +519,12 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
         throw Base::ValueError("Path length must be greater than zero");
     }
 
+    const auto closed = isClosed(edges);
+
     const auto mode = static_cast<PathPatternSpacingMode>(SpacingMode.getValue());
-    const auto distances = calculateDistances(
+    auto distances = calculateDistances(
         totalLength,
-        isClosed(edges),
+        closed,
         Count.getValue(),
         mode,
         Spacing.getValue(),
@@ -427,21 +535,121 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
         throw Base::ValueError("Path pattern produced no occurrences");
     }
 
+    if (closed && !distances.empty()) {
+        const double offset = CyclicOffset.getValue();
+        for (double& distance : distances) {
+            distance = std::fmod(distance + offset, totalLength);
+            if (distance < 0.0) {
+                distance += totalLength;
+            }
+        }
+    }
+
+    const auto getWantedDirection =
+        [&](const App::PropertyLinkSub& axisProperty) -> std::optional<gp_Vec> {
+        const auto tangentAxis = getAxis(axisProperty);
+        if (!tangentAxis) {
+            return std::nullopt;
+        }
+
+        gp_Vec tangent(tangentAxis->Direction());
+
+        if (tangent.SquareMagnitude() < Precision::Confusion() * Precision::Confusion()) {
+            return std::nullopt;
+        }
+
+        return tangent;
+    };
+
+    auto* pathFeature = freecad_cast<Part::Feature*>(Path.getValue());
+    gp_Vec fallbackVertical = BaseGeometry::Z_POS_VEC;
+    if (auto* pathSketch = freecad_cast<Part::Part2DObject*>(pathFeature)) {
+        auto normal = pathSketch->getAxis(Part::Part2DObject::N_Axis).getDirection();
+        fallbackVertical = gp_Vec(Base::convertTo<gp_XYZ>(normal));
+    }
+    if (auto* pathPart = freecad_cast<Part::Feature*>(pathFeature)) {
+        const Base::Placement pathToBody = bodyGlobal.inverse() * pathPart->globalPlacement();
+        fallbackVertical.Transform(Base::convertTo<gp_Trsf>(pathToBody));
+    }
+
+    gp_Vec wantedVertical = getWantedDirection(VerticalAxis).value_or(fallbackVertical);
+    wantedVertical.Normalize();
+    if (FlipVerticalAxis.getValue()) {
+        wantedVertical.Reverse();
+    }
+
+    const bool relative = RelativeToFirst.getValue();
+    const int originIndex = relative
+        ? ((OriginPointIndex.getValue() % distances.size()) + distances.size()) % distances.size()
+        : 0;
+
+    if (originIndex < 0 || static_cast<std::size_t>(originIndex) >= distances.size()) {
+        throw Base::ValueError("Origin point index is out of range");
+    }
+
+    auto [originFrame, originPosition, originTangent]
+        = frameAt(edges, ends, distances[originIndex], Align.getValue(), wantedVertical, pathToBody);
+
+    const auto wantedTangentOpt = getWantedDirection(TangentAxis);
+    auto wantedTangent = wantedTangentOpt.value_or(originTangent);
+    wantedTangent.Normalize();
+    if (FlipTangentAxis.getValue()) {
+        wantedTangent.Reverse();
+    }
+
+    const double angle = std::atan2(
+        wantedVertical.Dot(originTangent.Crossed(wantedTangent)),
+        originTangent.Dot(wantedTangent)
+    );
+    const gp_Quaternion tangentCorrection(wantedVertical, angle);
+
+    const gp_Pnt* anchor = relative ? &originPosition : nullptr;
+
     std::list<gp_Trsf> transformations;
-    for (double distance : distances) {
-        transformations.push_back(
-            frameAt(edges, ends, distance, Align.getValue(), reversed, VerticalVector.getValue())
+    for (std::size_t i = 0; i < distances.size(); ++i) {
+        auto [frame, position, tangent] = frameAt(
+            edges,
+            ends,
+            distances[i],
+            Align.getValue(),
+            wantedVertical,
+            pathToBody,
+            Align.getValue() ? &originTangent : nullptr,
+            Align.getValue() ? &tangentCorrection : nullptr,
+            anchor
         );
+
+        transformations.push_back(bodyToTarget * frame * targetToBody);
     }
 
     return transformations;
+}
+
+Base::Placement PathPatternExtension::localPlacement(const App::DocumentObject* object) const
+{
+    if (object) {
+        if (auto* property = object->getPropertyByName<App::PropertyPlacement>("Placement")) {
+            return property->getValue();
+        }
+    }
+    return {};
+}
+
+Base::Placement PathPatternExtension::parentGlobalPlacement(const App::DocumentObject* object) const
+{
+    if (!object) {
+        return {};
+    }
+    return App::GeoFeature::getGlobalPlacement(object) * localPlacement(object).inverse();
 }
 
 short PathPatternExtension::extensionMustExecute()
 {
     return Path.isTouched() || Count.isTouched() || SpacingMode.isTouched() || Spacing.isTouched()
         || StartOffset.isTouched() || EndOffset.isTouched() || ReversePath.isTouched()
-        || Align.isTouched() || VerticalVector.isTouched();
+        || Align.isTouched() || VerticalAxis.isTouched() || FlipVerticalAxis.isTouched()
+        || TangentAxis.isTouched() || FlipTangentAxis.isTouched() || OriginPointIndex.isTouched()
+        || RelativeToFirst.isTouched();
 }
 
 void PathPatternExtension::extensionOnChanged(const App::Property* prop)
@@ -457,5 +665,20 @@ void PathPatternExtension::updatePropertyStatus()
     const auto mode = static_cast<PathPatternSpacingMode>(SpacingMode.getValue());
     Count.setStatus(App::Property::Hidden, mode == PathPatternSpacingMode::FixedSpacing);
     Spacing.setStatus(App::Property::Hidden, mode == PathPatternSpacingMode::FixedCount);
-    VerticalVector.setStatus(App::Property::Hidden, !Align.getValue());
+    VerticalAxis.setStatus(App::Property::Hidden, !Align.getValue());
+    FlipVerticalAxis.setStatus(App::Property::Hidden, !Align.getValue());
+    TangentAxis.setStatus(App::Property::Hidden, !Align.getValue());
+    FlipTangentAxis.setStatus(App::Property::Hidden, !Align.getValue());
+}
+
+std::optional<gp_Ax2> PathPatternExtension::getAxis(const App::PropertyLinkSub& property) const
+{
+    // nullptr prevents Part::getAxis() from applying the pattern's inverse Placement.
+    auto axis = Part::getAxis(property, nullptr);
+    if (axis && property.getValue()) {
+        const Base::Placement referenceToBody = parentGlobalPlacement(getExtendedObject()).inverse()
+            * parentGlobalPlacement(property.getValue());
+        axis->Transform(Base::convertTo<gp_Trsf>(referenceToBody));
+    }
+    return axis;
 }

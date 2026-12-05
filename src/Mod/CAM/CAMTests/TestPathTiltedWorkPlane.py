@@ -108,7 +108,11 @@ class TestPlaneAngles(unittest.TestCase):
 def _machineCA(strategy):
     m = Machine(name="Test CA Machine")
     m.rotary_axes["C"] = RotaryAxis(
-        name="C", rotation_vector=Vector(0, 0, 1), role=AxisRole.TABLE_ROTARY, sequence=0
+        name="C",
+        rotation_vector=Vector(0, 0, 1),
+        role=AxisRole.TABLE_ROTARY,
+        parent="A",
+        sequence=0,
     )
     m.rotary_axes["A"] = RotaryAxis(
         name="A",
@@ -116,7 +120,7 @@ def _machineCA(strategy):
         min_limit=-120,
         max_limit=120,
         role=AxisRole.TABLE_ROTARY,
-        parent="C",
+        parent=None,
         sequence=1,
     )
     m.kinematics.rotation_strategy = strategy
@@ -256,7 +260,12 @@ class TestTiltedWorkPlanePost(_PlaneFixture):
         items = self._expand([self._item(op)], self._processor(plane_command=PlaneCommand.G268))
         self.assertEqual(
             self._shape(items),
-            ["G268 X30.000 Y10.000 Z5.000 I0.000 J45.000 K0.000", "G53.1", "operation", "G269"],
+            [
+                "G268 X30.000 Y10.000 Z5.000 I45.000 J0.000 K0.000 Q123",
+                "G253",
+                "operation",
+                "G269",
+            ],
         )
 
     def test_heidenhainDialect(self):
@@ -308,9 +317,57 @@ class TestTiltedWorkPlanePost(_PlaneFixture):
         self.assertTrue(shape[0].startswith("rotation:G0"), shape)
         self.assertEqual(shape[1:], [DECLARE, "operation", "G69"])
         positions = dict(rotation.solve_orientation(self.machine, _tiltedAboutX()).angles)
-        rotary = items[0].path.Commands[0]
+        moved = {k: v for c in items[0].path.Commands for k, v in c.Parameters.items()}
         for axis, angle in positions.items():
-            self.assertAlmostEqual(rotary.Parameters[axis], angle, places=6)
+            self.assertAlmostEqual(moved[axis], angle, places=6)
+
+    # the rotary sequence
+
+    def _rotary_moves(self, *ops):
+        items = self._expand([op if isinstance(op, Postable) else self._item(op) for op in ops])
+        return [
+            [sorted(c.Parameters) for c in item.path.Commands]
+            for item in items
+            if item.item_type == "rotation"
+        ]
+
+    def test_theRotariesMoveOneSequenceNumberAtATime(self):
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        moves = self._rotary_moves(self._op("Tilted", self._plane()))
+        self.assertEqual(moves, [[["C"], ["A"]]], "C is sequence 0, A is 1")
+
+    def test_rotariesThatShareASequenceNumberMoveTogether(self):
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        self.machine.rotary_axes["C"].sequence = 1
+        moves = self._rotary_moves(self._op("Tilted", self._plane()))
+        self.assertEqual(moves, [[["A", "C"]]])
+
+    def test_aRotaryAlreadyInPlaceIsLeftOut(self):
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        moves = self._rotary_moves(self._op("Tilted", self._plane()), self._op("Plain", None))
+        self.assertEqual(moves[1], [["A"]], "C stays at 0 on the way home")
+
+    def test_aRotaryWithoutASequenceNumberMovesFirst(self):
+        raw = self.machine.to_dict()
+        raw["machine"]["axes"]["A"]["sequence"] = None
+        self.machine = Machine.from_dict(raw)
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        moves = self._rotary_moves(self._op("Tilted", self._plane()))
+        self.assertEqual(moves, [[["A", "C"]]], "read as sequence 0, C's")
+
+    def test_aFixtureChangeAloneMovesNoRotary(self):
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        other = self._plane()
+        other.Fixture = "G55"
+        moves = self._rotary_moves(self._op("A", self._plane()), self._op("B", other))
+        self.assertEqual(moves, [[["C"], ["A"]]], "already in place under G55")
+
+    def test_aToolChangeCommandsEveryRotaryAgain(self):
+        """Where the rotaries are is not assumed after a tool change."""
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        plane = self._plane()
+        moves = self._rotary_moves(self._op("A", plane), self._tool_change(), self._op("B", plane))
+        self.assertEqual(moves, [[["C"], ["A"]], [["C"], ["A"]]])
 
     # the rotary blocks
 
@@ -584,7 +641,7 @@ class TestTiltedWorkPlanePost(_PlaneFixture):
         self._op("Plain", None)
         self.assertEqual(self._sanity_post("").get_sanity_checks(self.job), [])
 
-    def test_postTransformIsRefusedForNow(self):
+    def test_aPostThatDoesNotListPostTransformRefusesIt(self):
         self.machine = _machineCA(RotationStrategy.POST_TRANSFORM)
         op = self._op("Tilted", self._plane())
         with self.assertRaises(CAMValueError):
@@ -762,10 +819,10 @@ class TestTiltedWorkPlanePost(_PlaneFixture):
 
     # the sanity warning
 
-    def _sanity_post(self, pre):
+    def _sanity_post(self, pre, post=""):
         from Path.Post.Processor import PostProcessorFactory
 
-        self.machine.postprocessor_properties = {"pre_rotary_move": pre}
+        self.machine.postprocessor_properties = {"pre_rotary_move": pre, "post_rotary_move": post}
         post = PostProcessorFactory.get_post_processor(self.job, "generic")
         post._machine = self.machine
         post.apply_configuration_bundle()
@@ -810,6 +867,15 @@ class TestTiltedWorkPlanePost(_PlaneFixture):
         squawks = self._sanity_post("G53 G0 Z0").get_sanity_checks(self.job)
         self.assertEqual([s["squawkType"] for s in squawks], ["WARNING"])
         self.assertIn("G55", squawks[0]["Note"])
+
+    def test_sanityWarnsUnderDWOWithoutAPostRotaryMove(self):
+        self.machine = _machineCA(RotationStrategy.DWO)
+        self._op("A", self._plane())
+        squawks = self._sanity_post("G53 G0 Z0").get_sanity_checks(self.job)
+        self.assertEqual([s["squawkType"] for s in squawks], ["WARNING"])
+        self.assertIn("Post-Rotary Move", squawks[0]["Note"])
+        post = self._sanity_post("G53 G0 Z0", "G54.2 P1")
+        self.assertEqual(post.get_sanity_checks(self.job), [])
 
     def test_sanityIsQuietForAPlaneFixtureTheJobDoesNotRepeatFor(self):
         plane = self._plane()
@@ -880,12 +946,84 @@ class TestLinuxCNCTiltedWorkPlane(_PlaneFixture):
         self.assertTrue(any(c < g55 for c in cancels), "cancelled before G55")
         self.assertTrue(any(d > g55 for d in declares), "declared again after G55")
 
-    def test_linuxcncHasNoDynamicWorkOffset(self):
+    def _notes(self, post, squawk_type):
+        post.apply_configuration_bundle()
+        return [
+            s["Note"] for s in post.get_sanity_checks(self.job) if s["squawkType"] == squawk_type
+        ]
+
+    def test_dwoAndPostTransformCommandTheRotariesAndTurnThePath(self):
+        """With no plane on the control, the post writes the rotary move and the path turned
+        into the machine's frame, as the generic post does under DWO."""
+        from Path.Post.Processor import PostProcessorFactory
+
+        self._op("Tilted", self._plane())
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        generic = PostProcessorFactory.get_post_processor(self.job, "generic")
+        generic.reinitialize()
+        generic._machine = self.machine
+        expected = [
+            line.strip()
+            for _, g in generic.export2()
+            for line in g.splitlines()
+            if line.strip().startswith(("G1 ", "G2 ", "G3 "))
+        ]
+        self.assertTrue(expected)
+        for strategy in (RotationStrategy.DWO, RotationStrategy.POST_TRANSFORM):
+            with self.subTest(strategy=strategy):
+                self.machine.kinematics.rotation_strategy = strategy
+                lines = self._lines(self._post(pre_rotary_move="G53 G0 Z0"))
+                self.assertFalse(
+                    any(line.startswith(("G68.2", "G53.1", "G69")) for line in lines), lines
+                )
+                self.assertTrue(any(line.startswith("G0 ") and " A" in line for line in lines))
+                self.assertEqual(
+                    [line for line in lines if line.startswith(("G1 ", "G2 ", "G3 "))], expected
+                )
+
+    def test_dwoWritesTheMacroCallAfterTheRotaryMove(self):
         self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
         self._op("Tilted", self._plane())
-        with self.assertRaises(CAMValueError) as raised:
-            self._post().export2()
-        self.assertIn("DWO", str(raised.exception))
+        lines = self._lines(self._post(post_rotary_move="O<dwo> call"))
+        rotary = next(i for i, l in enumerate(lines) if l.startswith("G0 ") and " A" in l)
+        self.assertGreater(lines.index("O<dwo> call"), rotary)
+
+    def test_onlyTWPWritesTheKinematicsSelect(self):
+        self._op("Tilted", self._plane())
+        for strategy in (RotationStrategy.DWO, RotationStrategy.POST_TRANSFORM):
+            with self.subTest(strategy=strategy):
+                self.machine.kinematics.rotation_strategy = strategy
+                lines = self._lines(self._post(twp_kinematics_select="G12.1 P1"))
+                self.assertNotIn("G12.1 P1", lines)
+
+    def test_dwoWarnsWithoutAPostRotaryMove(self):
+        self.machine.kinematics.rotation_strategy = RotationStrategy.DWO
+        self._op("Tilted", self._plane())
+        warnings = self._notes(self._post(pre_rotary_move="G53 G0 Z0"), "WARNING")
+        self.assertTrue(any("Post-Rotary Move" in n for n in warnings), warnings)
+        post = self._post(pre_rotary_move="G53 G0 Z0", post_rotary_move="O<dwo> call")
+        self.assertEqual(self._notes(post, "WARNING"), [])
+        self.assertEqual(self._notes(post, "NOTE"), [])
+
+    def test_postTransformNotesTheOffsetsThatBelongOnTheAxis(self):
+        self.machine.kinematics.rotation_strategy = RotationStrategy.POST_TRANSFORM
+        self.job.Fixtures = ["G55", "G56"]
+        self._op("Tilted", self._plane())
+        tilted = self._plane()
+        tilted.Fixture = "g57"
+        self._op("Tilted on G57", tilted)
+        flat = self._plane(Z)
+        flat.Fixture = "G58"
+        self._op("Flat on G58", flat)
+        post = self._post(pre_rotary_move="G53 G0 Z0")
+        notes = self._notes(post, "NOTE")
+        self.assertTrue(any("(G55, G56, G57)" in n and "rotary axis" in n for n in notes), notes)
+        self.assertEqual(self._notes(post, "WARNING"), [])
+
+    def test_twpHasNoPostTransformNote(self):
+        self._op("Tilted", self._plane())
+        notes = self._notes(self._post(pre_rotary_move="G53 G0 Z0"), "NOTE")
+        self.assertFalse(any("rotary axis centerline" in n for n in notes), notes)
 
     def test_sanityWarnsThroughTheLinuxCNCPost(self):
         self._op("A", self._plane(_tiltedAboutX(45)))
@@ -907,19 +1045,6 @@ class TestMachineRotationStrategy(unittest.TestCase):
     def test_roundTrip(self):
         k = Machine.from_dict(_machineCA(RotationStrategy.TWP).to_dict()).kinematics
         self.assertEqual(k.rotation_strategy, RotationStrategy.TWP)
-
-    def test_anOlderFileWithDwoSupportedSelectsDwo(self):
-        data = Machine(name="old").to_dict()
-        kin = data["machine"]["kinematics"]
-        del kin["rotation_strategy"]
-        kin["dwo_supported"] = True
-        k = Machine.from_dict(data).kinematics
-        self.assertEqual(k.rotation_strategy, RotationStrategy.DWO)
-        self.assertTrue(k.dwo_supported)
-        kin["dwo_supported"] = False
-        self.assertEqual(
-            Machine.from_dict(data).kinematics.rotation_strategy, RotationStrategy.NONE
-        )
 
     def test_dwoSupportedIsWrittenForOlderReaders(self):
         self.assertTrue(
