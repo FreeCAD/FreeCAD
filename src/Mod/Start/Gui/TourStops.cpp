@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-// SPDX-FileCopyrightText: 2026 The FreeCAD project associatioon AISBL
+// SPDX-FileCopyrightText: 2026 The FreeCAD project association AISBL
 // SPDX-FileNotice: Part of the FreeCAD project.
 
 /******************************************************************************
