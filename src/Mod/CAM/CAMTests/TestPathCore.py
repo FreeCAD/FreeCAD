@@ -211,6 +211,32 @@ G0 Z0.500000
         )
         self.assertAlmostEqual(absolute_center_path.Length, expected_length, places=12)
 
+    def test52(self):
+        """Test G33 is drawn and measured as a straight feed move"""
+        commands = [Path.Command("G0", {"X": 0.0, "Z": 0.0})]
+        for x in (-1.0, -2.0):
+            commands += [
+                Path.Command("G0", {"X": x}),
+                Path.Command("G33", {"Z": -20.0, "K": 1.5}),
+                Path.Command("G0", {"X": 0.0}),
+                Path.Command("G0", {"Z": 0.0}),
+            ]
+        path = Path.Path(commands)
+        reference = Path.Path(
+            [
+                Path.Command(
+                    "G1" if c.Name == "G33" else c.Name,
+                    {k: v for k, v in c.Parameters.items() if k != "K"},
+                )
+                for c in commands
+            ]
+        )
+
+        self.assertAlmostEqual(path.Length, reference.Length, places=12)
+        self.assertAlmostEqual(path.Length, 86, places=12)
+        self.assertAlmostEqual(path.BoundBox.ZMin, -20, places=12)
+        self.assertAlmostEqual(path.BoundBox.XMin, -2, places=12)
+
     # Command (App/Command.cpp) does not try to correctly parse modal g-code.
     # (strings with just the axis, missing the "command" part).
     # As implemented, Command (setFromGCode()) skips non-alpha leading chars (unless comment).
