@@ -108,6 +108,20 @@ class TestPointPattern(unittest.TestCase):
         self.assertAlmostEqual(multi.Shape.BoundBox.YMax, 6)
         self.assertAlmostEqual(multi.Shape.BoundBox.ZMax, 6)
 
+        # A later point within modeling tolerance of the origin reuses the source.
+        points.Shape = Part.makeCompound(
+            [
+                Part.Vertex(FreeCAD.Vector(5, 5, 5)),
+                Part.Vertex(FreeCAD.Vector(5e-8, 0, 0)),
+            ]
+        )
+        self.doc.recompute()
+
+        self.assertEqual(multi.getStatusString(), "Valid")
+        self.assertAlmostEqual(multi.Shape.Volume, 2 * box.Shape.Volume)
+        self.assertAlmostEqual(multi.Shape.BoundBox.XMin, 0, places=10)
+        self.assertAlmostEqual(multi.Shape.BoundBox.XMax, 6)
+
     def testPointPatternInMultiTransformPreservesSourceOrientation(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         points = body.newObject("PartDesign::Feature", "Points")
