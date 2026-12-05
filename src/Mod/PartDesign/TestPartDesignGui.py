@@ -381,6 +381,79 @@ class CreateBody(unittest.TestCase):
             App.closeDocument(doc.Name)
 
 
+class TestBooleanTaskTools(unittest.TestCase):
+    def setUp(self):
+        self.doc = App.newDocument("BooleanTaskTools")
+        self.result = self.doc.addObject("PartDesign::Body", "Result")
+        self.result.newObject("PartDesign::AdditiveBox", "ResultBox")
+        self.boolean = self.result.newObject("PartDesign::Boolean", "Boolean")
+        self.template = self.doc.addObject("PartDesign::Body", "Template")
+        self.template.newObject("PartDesign::AdditiveBox", "TemplateBox")
+        self.link = self.doc.addObject("App::Link", "Link")
+        self.link.LinkedObject = self.template
+        self.array = self.doc.addObject("App::Link", "LinkArray")
+        self.array.LinkedObject = self.template
+        self.array.ElementCount = 2
+        self.array.ShowElement = True
+        self.assy = self.doc.addObject("App::Part", "Assy")
+        inner = self.doc.addObject("PartDesign::Body", "Inner")
+        self.assy.addObject(inner)
+        inner.newObject("PartDesign::AdditiveBox", "InnerBox")
+        self.linkToResult = self.doc.addObject("App::Link", "LinkToResult")
+        self.linkToResult.LinkedObject = self.result
+        self.doc.recompute()
+        Gui.Selection.clearSelection()
+        Gui.ActiveDocument = Gui.getDocument(self.doc.Name)
+        Gui.ActiveDocument.getObject("Boolean").doubleClicked()
+
+    def tearDown(self):
+        Gui.Control.closeDialog()
+        App.closeDocument(self.doc.Name)
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+
+    def pick(self, button, obj, sub=""):
+        Gui.getMainWindow().findChild(QtGui.QToolButton, button).click()
+        Gui.Selection.addSelection(self.doc.Name, obj, sub)
+        Gui.Selection.clearSelection()
+        return [tool.Name for tool in self.boolean.Group]
+
+    def testAddLinkFromTree(self):
+        self.assertEqual(self.pick("buttonBodyAdd", "Link"), ["Link"])
+
+    def testAddLinkFromView(self):
+        self.assertEqual(self.pick("buttonBodyAdd", "Link", "TemplateBox.Face1"), ["Link"])
+
+    def testAddLinkArrayFromElement(self):
+        element = self.array.ElementList[1].Name
+        self.assertEqual(
+            self.pick("buttonBodyAdd", "LinkArray", element + ".TemplateBox.Face1"), ["LinkArray"]
+        )
+
+    def testAddBodyFromItsFeature(self):
+        self.assertEqual(self.pick("buttonBodyAdd", "Template", "TemplateBox.Face1"), ["Template"])
+
+    def testAppPartPicks(self):
+        plane = [obj for obj in self.assy.Origin.OriginFeatures if obj.Role == "XY_Plane"][0]
+        self.assertEqual(self.pick("buttonBodyAdd", "Assy", "Inner.InnerBox.Face1"), ["Inner"])
+        self.assertEqual(
+            self.pick("buttonBodyAdd", "Assy", self.assy.Origin.Name + "." + plane.Name + "."),
+            ["Inner"],
+        )
+        Gui.getMainWindow().findChild(QtGui.QToolButton, "buttonBodyAdd").click()
+        self.assertEqual(self.pick("buttonBodyAdd", "Assy"), ["Inner", "Assy"])
+
+    def testRefuseToolsDependingOnBoolean(self):
+        self.assertEqual(self.pick("buttonBodyAdd", "Result", "ResultBox.Face1"), [])
+        Gui.getMainWindow().findChild(QtGui.QToolButton, "buttonBodyAdd").click()
+        self.assertEqual(self.pick("buttonBodyAdd", "LinkToResult"), [])
+        Gui.getMainWindow().findChild(QtGui.QToolButton, "buttonBodyAdd").click()
+        self.assertEqual(self.pick("buttonBodyAdd", "LinkToResult", "ResultBox.Face1"), [])
+
+    def testRemoveToolSelectedBelowBoolean(self):
+        self.assertEqual(self.pick("buttonBodyAdd", "Link"), ["Link"])
+        self.assertEqual(self.pick("buttonBodyRemove", "Result", "Boolean.Link."), [])
+
+
 # class PartDesignGuiTestCases(unittest.TestCase):
 #   def setUp(self):
 #       self.Doc = FreeCAD.newDocument("SketchGuiTest")
