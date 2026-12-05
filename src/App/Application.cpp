@@ -1357,6 +1357,11 @@ std::string Application::getHomePath()
     return Base::FileInfo::pathToString(Application::directories()->getHomePath()) + PATHSEP;
 }
 
+std::string Application::getExecutablePath()
+{
+    return Base::FileInfo::pathToString(ApplicationDirectories::findExecutablePath());
+}
+
 std::string Application::getExecutableName()
 {
     return mConfig["ExeName"];

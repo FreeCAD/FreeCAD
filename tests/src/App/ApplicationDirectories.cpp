@@ -957,6 +957,18 @@ TEST_F(ApplicationDirectoriesTest, appendCreateAlreadyVersionedBails)
     EXPECT_EQ(sub, before);
 }
 
+TEST_F(ApplicationDirectoriesTest, findExecutablePathIsAbsoluteAndPointsToAFile)
+{
+#ifdef __OpenBSD__
+    GTEST_SKIP() << "findExecutablePath() is not implemented on OpenBSD";
+#else
+    const fs::path executable = App::ApplicationDirectories::findExecutablePath();
+
+    EXPECT_TRUE(executable.is_absolute());
+    EXPECT_TRUE(fs::is_regular_file(executable));
+#endif
+}
+
 /* NOLINTEND(
     readability-magic-numbers,
     cppcoreguidelines-avoid-magic-numbers,

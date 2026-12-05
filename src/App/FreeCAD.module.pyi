@@ -113,6 +113,13 @@ def getHelpDir() -> str:
 def getHomePath() -> str:
     """Return the current FreeCAD home directory."""
 
+def getFreeCADExecutable() -> str:
+    """Return the absolute path of the running FreeCAD executable.
+
+    The path is resolved from the operating system, so it is also valid in console mode
+    and does not depend on ``sys.executable`` or ``argv[0]``.
+    """
+
 # Document lifecycle
 def loadFile(path: str, doc: str = "", module: str = "", /) -> None:
     """Load one file by delegating to an importer module.
