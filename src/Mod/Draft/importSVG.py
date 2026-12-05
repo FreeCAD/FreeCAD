@@ -68,7 +68,7 @@ from draftutils import utils
 from draftutils.utils import svg_precision
 from draftutils.translate import translate
 from draftutils.messages import _err, _msg, _wrn
-from draftutils.utils import pyopen
+from draftutils.utils import 
 from SVGPath import SvgPathParser
 import xml.etree.ElementTree as ET
 from copy import deepcopy
@@ -1217,7 +1217,6 @@ def getContents(filename, tag, stringmode=False):
     if stringmode:
         contents = filename
     else:
-        # Use the native Python open which was saved as `pyopen`
         f = pyopen(filename)
         contents = f.read()
         f.close()
@@ -1392,7 +1391,6 @@ def export(exportList, filename):
     sizey = maxy - miny
     miny += margin
 
-    # Use the native Python open which was saved as `pyopen`
     svg = pyopen(filename, "w")
 
     # Write header.
