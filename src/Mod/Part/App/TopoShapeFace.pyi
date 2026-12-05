@@ -3,7 +3,7 @@
 from Base.Metadata import deprecated, deprecated_attributes, export, constmethod
 from Base.Vector import Vector
 from TopoShape import TopoShape
-from typing import Final, Tuple, Dict, Optional, List, Sequence, overload
+from typing import Final, Tuple, Dict, Optional, List, Sequence, overload, Iterable
 
 @export(
     PythonName="Part.Face",
@@ -188,11 +188,19 @@ class TopoShapeFace(TopoShape):
         curvatureAt(u,v) -> Float
         """
 
+    @overload
     @constmethod
-    def isPartOfDomain(self, u: float, v: float, /) -> bool:
+    def isPartOfDomain(self, u: float, v: float, /) -> bool: ...
+    @overload
+    @constmethod
+    def isPartOfDomain(self, points: Iterable[Sequence[float]], /) -> List[bool]: ...
+    @constmethod
+    def isPartOfDomain(self, *args) -> bool | List[bool]:
         """
         Check if a given (u,v) pair is inside the domain of a face
-        isPartOfDomain(u,v) -> bool
+
+        Supplying an iterable with multiple (u,v) pairs returns a list classifying each point,
+        reusing the classifier for much faster results with complex faces than if checked one-by-one
         """
 
     @constmethod

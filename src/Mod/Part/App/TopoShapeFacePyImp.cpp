@@ -108,6 +108,68 @@ const TopoDS_Face& getTopoDSFace(const TopoShapeFacePy* theFace)
     }
     return f;
 }
+
+PyObject* isPartOfDomainBatch(const TopoDS_Face& face, PyObject* points)
+{
+    Py::Object seq(PySequence_Fast(points, "expected a sequence of (u, v) pairs"), true);
+    if (seq.isNull()) {
+        return nullptr;
+    }
+
+    const double tol = Precision::Confusion();
+    try {
+        // Constructing the classifier is expensive so only do it once and re-use it for each item
+        BRepTopAdaptor_FClass2d CL(face, tol);
+
+        Py_ssize_t n = PySequence_Fast_GET_SIZE(seq.ptr());
+        Py::List results(n);
+        for (Py_ssize_t i = 0; i < n; ++i) {
+            PyObject* item = PySequence_Fast_GET_ITEM(seq.ptr(), i);
+
+            Py::Object pair(PySequence_Fast(item, "each point must be a (u, v) pair"), true);
+            if (pair.isNull()) {
+                if (PyErr_ExceptionMatches(PyExc_TypeError)) {
+                    // substitute in a clearer error message
+                    PyErr_Format(
+                        PyExc_TypeError,
+                        "point %zd must be a sequence, not %s",
+                        i,
+                        Py_TYPE(item)->tp_name
+                    );
+                }
+                return nullptr;
+            }
+
+            Py_ssize_t pair_size = PySequence_Fast_GET_SIZE(pair.ptr());
+            if (pair_size != 2) {
+                PyErr_Format(
+                    PyExc_TypeError,
+                    "point %zd must be a sequence of length 2, not %zd",
+                    i,
+                    pair_size
+                );
+                return nullptr;
+            }
+
+            double u = PyFloat_AsDouble(PySequence_Fast_GET_ITEM(pair.ptr(), 0));
+            if (PyErr_Occurred()) {
+                return nullptr;
+            }
+            double v = PyFloat_AsDouble(PySequence_Fast_GET_ITEM(pair.ptr(), 1));
+            if (PyErr_Occurred()) {
+                return nullptr;
+            }
+
+            TopAbs_State state = CL.Perform(gp_Pnt2d(u, v));
+            results.setItem(i, Py::Boolean(state == TopAbs_ON || state == TopAbs_IN));
+        }
+        return Py::new_reference_to(results);
+    }
+    catch (Standard_Failure& e) {
+        PyErr_SetString(PartExceptionOCCError, e.GetMessageString());
+        return nullptr;
+    }
+}
 }  // namespace
 
 // returns a string which represent the object e.g. when printed in python
@@ -618,6 +680,12 @@ PyObject* TopoShapeFacePy::derivative2At(PyObject* args) const
 
 PyObject* TopoShapeFacePy::isPartOfDomain(PyObject* args) const
 {
+    if (PyTuple_GET_SIZE(args) == 1) {
+        PyObject* points = PyTuple_GET_ITEM(args, 0);
+
+        return isPartOfDomainBatch(TopoDS::Face(getTopoShapePtr()->getShape()), points);
+    }
+
     double u, v;
     if (!PyArg_ParseTuple(args, "dd", &u, &v)) {
         return nullptr;
