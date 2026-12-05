@@ -21,6 +21,10 @@
  ***************************************************************************/
 
 
+#include <atomic>
+#include <mutex>
+#include <utility>
+
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QKeyEvent>
@@ -31,6 +35,8 @@
 #include <QTimer>
 #include <QWindow>
 
+
+#include <Base/Tools.h>
 
 #include "ProgressBar.h"
 #include "MainWindow.h"
@@ -45,13 +51,23 @@ namespace Gui
 {
 struct SequencerBarPrivate
 {
+    enum class PendingAction
+    {
+        None,
+        ProcessEvents,
+        ConfirmAbort
+    };
+
     ProgressBar* bar;
     WaitCursor* waitCursor;
     QElapsedTimer measureTime;
     QElapsedTimer progressTime;
     QElapsedTimer checkAbortTime;
     QString text;
-    bool guiThread;
+    std::mutex mutex;
+    std::atomic<bool> guiThread {true};
+    PendingAction pendingAction {PendingAction::None};
+    int pendingStep {0};
 };
 
 struct ProgressBarPrivate
@@ -85,6 +101,19 @@ struct ProgressBarPrivate
         return false;
     }
 };
+
+namespace
+{
+void safeProcessEvents()
+{
+    static bool inProcessEvents = false;
+    if (inProcessEvents) {
+        return;
+    }
+    Base::StateLocker lock(inProcessEvents);
+    qApp->processEvents();
+}
+}  // namespace
 }  // namespace Gui
 
 SequencerBar* SequencerBar::_pclSingleton = nullptr;
@@ -104,7 +133,6 @@ SequencerBar::SequencerBar()
     d = new SequencerBarPrivate;
     d->bar = nullptr;
     d->waitCursor = nullptr;
-    d->guiThread = true;
 }
 
 SequencerBar::~SequencerBar()
@@ -116,13 +144,15 @@ void SequencerBar::pause()
 {
     QThread* currentThread = QThread::currentThread();
     QThread* thr = d->bar->thread();  // this is the main thread
-    d->bar->leaveControlEvents(d->guiThread);
+    d->bar->leaveControlEvents(d->guiThread.load(std::memory_order_relaxed));
     if (thr != currentThread) {
         return;
     }
 
     // allow key handling of dialog and restore cursor
-    d->waitCursor->restoreCursor();
+    if (d->waitCursor) {
+        d->waitCursor->restoreCursor();
+    }
     QApplication::setOverrideCursor(Qt::ArrowCursor);
 }
 
@@ -132,19 +162,27 @@ void SequencerBar::resume()
     QThread* thr = d->bar->thread();  // this is the main thread
     if (thr == currentThread) {
         QApplication::restoreOverrideCursor();
-        d->waitCursor->setWaitCursor();
+        if (d->waitCursor) {
+            d->waitCursor->setWaitCursor();
+        }
     }
 
     // must be called as last to get control before WaitCursor
-    d->bar->enterControlEvents(d->guiThread);  // grab again
+    d->bar->enterControlEvents(d->guiThread.load(std::memory_order_relaxed));  // grab again
 }
 
 void SequencerBar::startStep()
 {
     QThread* currentThread = QThread::currentThread();
     QThread* thr = d->bar->thread();  // this is the main thread
+    {
+        std::lock_guard<std::mutex> lock(d->mutex);
+        d->progressTime.start();
+        d->checkAbortTime.start();
+        d->measureTime.start();
+    }
     if (thr != currentThread) {
-        d->guiThread = false;
+        d->guiThread.store(false, std::memory_order_relaxed);
         QMetaObject::invokeMethod(
             d->bar,
             "setRangeEx",
@@ -152,20 +190,17 @@ void SequencerBar::startStep()
             Q_ARG(int, 0),
             Q_ARG(int, (int)nTotalSteps)
         );
-        d->progressTime.start();
-        d->checkAbortTime.start();
-        d->measureTime.start();
         QMetaObject::invokeMethod(d->bar, "aboutToShow", Qt::QueuedConnection);
-        d->bar->enterControlEvents(d->guiThread);
+        d->bar->enterControlEvents(false);
     }
     else {
-        d->guiThread = true;
+        d->guiThread.store(true, std::memory_order_relaxed);
+        d->pendingAction = SequencerBarPrivate::PendingAction::None;
         d->bar->setRangeEx(0, (int)nTotalSteps);
-        d->progressTime.start();
-        d->checkAbortTime.start();
-        d->measureTime.start();
-        d->waitCursor = new Gui::WaitCursor;
-        d->bar->enterControlEvents(d->guiThread);
+        if (!d->waitCursor) {
+            d->waitCursor = new Gui::WaitCursor;
+        }
+        d->bar->enterControlEvents(true);
         d->bar->aboutToShow();
     }
 }
@@ -181,11 +216,14 @@ void SequencerBar::checkAbort()
         return;
     }
     if (!wasCanceled()) {
-        if (d->checkAbortTime.elapsed() < 500) {
-            return;
+        {
+            std::lock_guard<std::mutex> lock(d->mutex);
+            if (d->checkAbortTime.elapsed() < 500) {
+                return;
+            }
+            d->checkAbortTime.restart();
         }
-        d->checkAbortTime.restart();
-        qApp->processEvents();
+        safeProcessEvents();
         return;
     }
     // restore cursor
@@ -217,20 +255,8 @@ void SequencerBar::nextStep(bool canAbort)
     }
     else {
         if (wasCanceled() && canAbort) {
-            // restore cursor
-            pause();
-            bool ok = d->bar->canAbort();
-            // continue and show up wait cursor if needed
-            resume();
-
-            // force to abort the operation
-            if (ok) {
-                abort();
-            }
-            else {
-                rejectCancel();
-                setValue((int)nProgress + 1);
-            }
+            d->pendingAction = SequencerBarPrivate::PendingAction::ConfirmAbort;
+            d->pendingStep = (int)nProgress + 1;
         }
         else {
             setValue((int)nProgress + 1);
@@ -252,53 +278,139 @@ void SequencerBar::setProgress(size_t step)
     setValue((int)step);
 }
 
+void SequencerBar::nestedProgress()
+{
+    QThread* currentThread = QThread::currentThread();
+    QThread* thr = d->bar->thread();  // this is the main thread
+    bool shouldUpdate = false;
+    {
+        std::lock_guard<std::mutex> lock(d->mutex);
+        // allow an update every 100 milliseconds only
+        if (d->progressTime.elapsed() > 100) {
+            d->progressTime.restart();
+            shouldUpdate = true;
+        }
+    }
+    if (!shouldUpdate) {
+        return;
+    }
+
+    if (thr != currentThread) {
+        if (nTotalSteps == 0) {
+            QMetaObject::invokeMethod(
+                d->bar,
+                "setValueEx",
+                Qt::/*Blocking*/ QueuedConnection,
+                Q_ARG(int, d->bar->value() + 1)
+            );
+        }
+    }
+    else {
+        if (nTotalSteps == 0) {
+            d->bar->setValueEx(d->bar->value() + 1);
+        }
+        d->bar->resetObserveEventFilter();
+        if (d->pendingAction == SequencerBarPrivate::PendingAction::None) {
+            d->pendingAction = SequencerBarPrivate::PendingAction::ProcessEvents;
+        }
+    }
+}
+
+bool SequencerBar::hasPendingActions() const
+{
+    return d->bar && d->bar->thread() == QThread::currentThread()
+        && d->pendingAction != SequencerBarPrivate::PendingAction::None;
+}
+
+void SequencerBar::dispatchPendingActions()
+{
+    if (!d->bar || d->bar->thread() != QThread::currentThread()) {
+        return;
+    }
+
+    auto action = std::exchange(d->pendingAction, SequencerBarPrivate::PendingAction::None);
+    int step = d->pendingStep;
+
+    if (action == SequencerBarPrivate::PendingAction::ConfirmAbort) {
+        // restore cursor
+        pause();
+        bool ok = d->bar->canAbort();
+        // continue and show up wait cursor if needed
+        resume();
+
+        // force to abort the operation
+        if (ok) {
+            abort();
+        }
+        else {
+            rejectCancel();
+            setValue(step);
+            if (d->pendingAction == SequencerBarPrivate::PendingAction::ProcessEvents) {
+                d->pendingAction = SequencerBarPrivate::PendingAction::None;
+                safeProcessEvents();
+            }
+        }
+    }
+    else if (action == SequencerBarPrivate::PendingAction::ProcessEvents) {
+        safeProcessEvents();
+    }
+}
+
 void SequencerBar::setValue(int step)
 {
     QThread* currentThread = QThread::currentThread();
     QThread* thr = d->bar->thread();  // this is the main thread
+    bool shouldUpdate = false;
+    {
+        std::lock_guard<std::mutex> lock(d->mutex);
+        // allow an update every 100 milliseconds only
+        if (d->progressTime.elapsed() > 100) {
+            d->progressTime.restart();
+            shouldUpdate = true;
+        }
+    }
+    if (!shouldUpdate) {
+        return;
+    }
+
     // if number of total steps is unknown then increment only by one
     if (nTotalSteps == 0) {
-        int elapsed = d->progressTime.elapsed();
-        // allow an update every 100 milliseconds only
-        if (elapsed > 100) {
-            d->progressTime.restart();
-            if (thr != currentThread) {
-                QMetaObject::invokeMethod(
-                    d->bar,
-                    "setValueEx",
-                    Qt::/*Blocking*/ QueuedConnection,
-                    Q_ARG(int, d->bar->value() + 1)
-                );
-            }
-            else {
-                d->bar->setValueEx(d->bar->value() + 1);
-                qApp->processEvents();
+        if (thr != currentThread) {
+            QMetaObject::invokeMethod(
+                d->bar,
+                "setValueEx",
+                Qt::/*Blocking*/ QueuedConnection,
+                Q_ARG(int, d->bar->value() + 1)
+            );
+        }
+        else {
+            d->bar->setValueEx(d->bar->value() + 1);
+            d->bar->resetObserveEventFilter();
+            if (d->pendingAction == SequencerBarPrivate::PendingAction::None) {
+                d->pendingAction = SequencerBarPrivate::PendingAction::ProcessEvents;
             }
         }
     }
     else {
-        int elapsed = d->progressTime.elapsed();
-        // allow an update every 100 milliseconds only
-        if (elapsed > 100) {
-            d->progressTime.restart();
-            if (thr != currentThread) {
-                QMetaObject::invokeMethod(
-                    d->bar,
-                    "setValueEx",
-                    Qt::/*Blocking*/ QueuedConnection,
-                    Q_ARG(int, step)
-                );
-                if (d->bar->isVisible()) {
-                    showRemainingTime();
-                }
+        if (thr != currentThread) {
+            QMetaObject::invokeMethod(
+                d->bar,
+                "setValueEx",
+                Qt::/*Blocking*/ QueuedConnection,
+                Q_ARG(int, step)
+            );
+            if (d->bar->isVisible()) {
+                showRemainingTime();
             }
-            else {
-                d->bar->setValueEx(step);
-                if (d->bar->isVisible()) {
-                    showRemainingTime();
-                }
-                d->bar->resetObserveEventFilter();
-                qApp->processEvents();
+        }
+        else {
+            d->bar->setValueEx(step);
+            if (d->bar->isVisible()) {
+                showRemainingTime();
+            }
+            d->bar->resetObserveEventFilter();
+            if (d->pendingAction == SequencerBarPrivate::PendingAction::None) {
+                d->pendingAction = SequencerBarPrivate::PendingAction::ProcessEvents;
             }
         }
     }
@@ -309,11 +421,15 @@ void SequencerBar::showRemainingTime()
     QThread* currentThread = QThread::currentThread();
     QThread* thr = d->bar->thread();  // this is the main thread
 
-    int elapsed = d->measureTime.elapsed();
+    int elapsed = 0;
+    QString txt;
+    {
+        std::lock_guard<std::mutex> lock(d->mutex);
+        elapsed = d->measureTime.elapsed();
+        txt = d->text;
+    }
     int progress = d->bar->value();
     int totalSteps = d->bar->maximum() - d->bar->minimum();
-
-    QString txt = d->text;
     // More than 5 percent complete or more than 5 secs have elapsed.
     if (progress * 20 > totalSteps || elapsed > 5000) {
         int rest = (int)((double)totalSteps / progress * elapsed) - elapsed;
@@ -344,6 +460,7 @@ void SequencerBar::resetData()
 {
     QThread* currentThread = QThread::currentThread();
     QThread* thr = d->bar->thread();  // this is the main thread
+    bool blocking = d->guiThread.load(std::memory_order_relaxed);
     if (thr != currentThread) {
         QMetaObject::invokeMethod(d->bar, "resetEx", Qt::QueuedConnection);
         QMetaObject::invokeMethod(d->bar, "aboutToHide", Qt::QueuedConnection);
@@ -360,9 +477,10 @@ void SequencerBar::resetData()
             Q_ARG(int, 1),
             Q_ARG(QString, QString())
         );
-        d->bar->leaveControlEvents(d->guiThread);
+        d->bar->leaveControlEvents(blocking);
     }
     else {
+        d->pendingAction = SequencerBarPrivate::PendingAction::None;
         d->bar->resetEx();
         // Note: Under Qt 4.1.4 this forces to run QWindowsStyle::eventFilter() twice
         // handling the same event thus a warning is printed. Possibly, this is a bug
@@ -370,7 +488,7 @@ void SequencerBar::resetData()
         d->bar->aboutToHide();
         delete d->waitCursor;
         d->waitCursor = nullptr;
-        d->bar->leaveControlEvents(d->guiThread);
+        d->bar->leaveControlEvents(blocking);
         getMainWindow()->setPaneText(1, QString());
         getMainWindow()->showMessage(QString());
     }
@@ -392,23 +510,27 @@ void SequencerBar::setText(const char* pszTxt)
     QThread* thr = d->bar->thread();  // this is the main thread
 
     // print message to the statusbar
-    d->text = pszTxt ? QString::fromUtf8(pszTxt) : QLatin1String("");
+    QString text = pszTxt ? QString::fromUtf8(pszTxt) : QLatin1String("");
+    {
+        std::lock_guard<std::mutex> lock(d->mutex);
+        d->text = text;
+    }
     if (thr != currentThread) {
         QMetaObject::invokeMethod(
             getMainWindow(),
             "showMessage",
             Qt::/*Blocking*/ QueuedConnection,
-            Q_ARG(QString, d->text)
+            Q_ARG(QString, text)
         );
     }
     else {
-        getMainWindow()->showMessage(d->text);
+        getMainWindow()->showMessage(text);
     }
 }
 
 bool SequencerBar::isBlocking() const
 {
-    return d->guiThread;
+    return d->guiThread.load(std::memory_order_relaxed);
 }
 
 QProgressBar* SequencerBar::getProgressBar(QWidget* parent)

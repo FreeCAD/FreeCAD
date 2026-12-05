@@ -63,6 +63,7 @@ private Q_SLOTS:
 private:
     std::unordered_set<App::DocumentObjectWeakPtrT> toBeUpdated;
     bool scheduled = false;
+    bool flushing = false;
 };
 
 }  // namespace PartGui
