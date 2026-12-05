@@ -103,6 +103,7 @@ FeatureBaseModels = 0x0800  # Base
 FeatureLocations = 0x1000  # Locations
 FeatureCoolant = 0x2000  # Coolant
 FeatureDiameters = 0x4000  # Turning Diameters
+FeatureUserDepths = 0x8000  # UserDepths
 
 FeatureBaseGeometry = FeatureBaseVertexes | FeatureBaseFaces | FeatureBaseEdges
 
@@ -189,6 +190,7 @@ class ObjectOp:
         FeatureLocations     ... Base location support
         FeatureCoolant       ... Support for operation coolant
         FeatureDiameters     ... Support for turning operation diameters
+        FeatureUserDepths    ... Support for user depths list
 
     The base class handles all base API and forwards calls to subclasses with
     an op prefix. For instance, an op is not expected to overwrite onChanged(),
@@ -392,6 +394,14 @@ class ObjectOp:
                 "StepDown",
                 "Depth",
                 QT_TRANSLATE_NOOP("App::Property", "Incremental Step Down of Tool"),
+            )
+
+        if FeatureUserDepths & features:
+            obj.addProperty(
+                "App::PropertyFloatList",
+                "UserDepths",
+                "Depth",
+                QT_TRANSLATE_NOOP("App::Property", "List of specific depths"),
             )
 
         if FeatureFinishDepth & features:
@@ -689,6 +699,14 @@ class ObjectOp:
                 QT_TRANSLATE_NOOP("App::Property", "Incremental Step Down of Tool"),
             )
             obj.StepDown = 0
+
+        if FeatureUserDepths & features and not hasattr(obj, "UserDepths"):
+            obj.addProperty(
+                "App::PropertyFloatList",
+                "UserDepths",
+                "Depth",
+                QT_TRANSLATE_NOOP("App::Property", "List of specific depths"),
+            )
 
         if FeatureLinking & features and not hasattr(obj, "CollisionAvoidanceStrategy"):
             self.addLinking(obj)
