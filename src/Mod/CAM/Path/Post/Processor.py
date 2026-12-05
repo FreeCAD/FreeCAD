@@ -782,6 +782,21 @@ class PostProcessor:
         return []
 
     @classmethod
+    def get_default_processing_options(cls) -> list[dict[str, Any]]:
+        """
+        Return defaults for machine.processing fields found in the options tab (ProcessingOptions).
+
+        Each entry is a dict with:
+        - name: str - a ProcessingOptions field name (e.g. "tool_change_format")
+        - default: Any - the value to preset on a newly created machine
+        
+        example: [{"name": "tool_change_format", "default": ToolChangeFormat.T_M6}]
+        
+        Empty list means keep the machine's built-in defaults.
+        """
+        return []
+
+    @classmethod
     def get_full_property_schema(cls) -> list[dict[str, Any]]:
         """
         Return the complete property schema including both common and postprocessor-specific properties.
