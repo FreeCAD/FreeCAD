@@ -52,6 +52,21 @@ class TestLinkArrayPoint(unittest.TestCase):
         self.assertEqual(self.array.getStatusString(), "Valid")
         self.assertEqual(self.array.ElementCount, 2)
 
+    def testMovingArrayTransformsCopies(self):
+        self.doc.recompute()
+        original_centers = [solid.CenterOfMass for solid in self.array.Shape.Solids]
+        self.assertEqual(len(original_centers), 3)
+
+        move = App.Placement(App.Vector(100, 20, 0), App.Rotation(App.Vector(0, 0, 1), 90))
+        self.array.Placement = move
+        self.array.touch()
+        self.doc.recompute()
+
+        centers = [solid.CenterOfMass for solid in self.array.Shape.Solids]
+        self.assertEqual(len(centers), len(original_centers))
+        for center, original in zip(centers, original_centers):
+            self.assertAlmostEqual((center - move.multVec(original)).Length, 0)
+
     def testUnsetPointObjectIsSilent(self):
         self.array.PointObject = None
         self.doc.recompute()
