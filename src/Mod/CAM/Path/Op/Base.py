@@ -681,6 +681,14 @@ class ObjectOp:
                 ),
             )
 
+        if FeatureFinishDepth & features and not hasattr(obj, "FinishDepth"):
+            obj.addProperty(
+                "App::PropertyDistance",
+                "FinishDepth",
+                "Depth",
+                QT_TRANSLATE_NOOP("App::Property", "Maximum material removed on final pass."),
+            )
+
         if FeatureStepDown & features and not hasattr(obj, "StepDown"):
             obj.addProperty(
                 "App::PropertyDistance",
