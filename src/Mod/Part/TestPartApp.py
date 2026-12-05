@@ -607,6 +607,41 @@ class PartTestRuledSurface(unittest.TestCase):
             same = getCoincidentVertexes(sketch.Shape.Vertexes, ruled.Shape.Vertexes)
             self.assertEqual(len(same), 4)
 
+    def testRuledSurfaceFromEdgeChains(self):
+        def chain(z):
+            pts = [FreeCAD.Vector(0, 0, z), FreeCAD.Vector(10, 0, z), FreeCAD.Vector(10, 10, z)]
+            # second edge first: the edges are joined whatever their order
+            return Part.Compound([Part.makeLine(pts[1], pts[2]), Part.makeLine(pts[0], pts[1])])
+
+        fea1 = self.Doc.addObject("Part::Feature")
+        fea2 = self.Doc.addObject("Part::Feature")
+        fea1.Shape = chain(0)
+        fea2.Shape = chain(5)
+        ruled = self.Doc.addObject("Part::RuledSurface")
+        ruled.Curve1 = (fea1, ["Edge1", "Edge2"])
+        ruled.Curve2 = (fea2, ["Edge1", "Edge2"])
+        self.Doc.recompute()
+
+        self.assertTrue(ruled.Shape.isValid())
+        self.assertEqual(len(ruled.Shape.Faces), 2)
+        self.assertAlmostEqual(ruled.Shape.Area, 100)
+
+    def testRuledSurfaceFromDisconnectedEdges(self):
+        lines = [
+            Part.makeLine(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(10, 0, 0)),
+            Part.makeLine(FreeCAD.Vector(0, 5, 0), FreeCAD.Vector(10, 5, 0)),
+        ]
+        fea1 = self.Doc.addObject("Part::Feature")
+        fea2 = self.Doc.addObject("Part::Feature")
+        fea1.Shape = Part.Compound(lines)
+        fea2.Shape = Part.makeLine(FreeCAD.Vector(0, 0, 5), FreeCAD.Vector(10, 0, 5))
+        ruled = self.Doc.addObject("Part::RuledSurface")
+        ruled.Curve1 = (fea1, ["Edge1", "Edge2"])
+        ruled.Curve2 = fea2
+        self.Doc.recompute()
+
+        self.assertIn("Invalid", ruled.State)
+
     def tearDown(self):
         FreeCAD.closeDocument(self.Doc.Name)
 
