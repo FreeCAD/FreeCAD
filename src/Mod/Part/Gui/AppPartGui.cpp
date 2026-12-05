@@ -37,6 +37,7 @@
 #include <Mod/Part/App/PreviewExtension.h>
 
 #include "AttacherTexts.h"
+#include "BooleanToolSelection.h"
 #include "PropertyEnumAttacherItem.h"
 #include "DlgSettings3DViewPartImp.h"
 #include "DlgSettingsGeneral.h"
@@ -105,10 +106,29 @@ public:
     Module()
         : Py::ExtensionModule<Module>("PartGui")
     {
+        add_varargs_method(
+            "_getBooleanOperandNames",
+            &Module::getBooleanOperandNames,
+            "Read the selected Boolean operands and optionally create links to their array "
+            "occurrences."
+        );
         initialize("This module is the PartGui module.");  // register with Python
     }
 
 private:
+    Py::Object getBooleanOperandNames(const Py::Tuple& args)
+    {
+        int createLinks = false;
+        if (!PyArg_ParseTuple(args.ptr(), "|p", &createLinks)) {
+            throw Py::Exception();
+        }
+        Py::List names;
+        for (const auto& operand : getBooleanOperands()) {
+            auto* object = createLinks ? makeBooleanOperand(operand) : operand.getObject();
+            names.append(Py::String(object->getNameInDocument()));
+        }
+        return names;
+    }
 };
 
 PyObject* initModule()

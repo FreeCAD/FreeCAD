@@ -101,6 +101,23 @@ class TestLinkArrayLinear(unittest.TestCase):
         self.doc.recompute()
         self.assertSuppressed([])
 
+    def testCannotCollapseElementsUsedByPartFusion(self):
+        elements = self.array.ElementList[:3]
+        fusion = self.doc.addObject("Part::MultiFuse", "Fusion")
+        fusion.Shapes = elements
+        self.doc.recompute()
+
+        with self.assertRaises((RuntimeError, ValueError)):
+            self.array.ShowElement = False
+        self.assertTrue(self.array.ShowElement)
+        self.assertEqual(fusion.Shapes, elements)
+
+        fusion.Shapes = [self.array]
+        self.array.ShowElement = False
+        self.doc.recompute()
+        self.assertFalse(self.array.ShowElement)
+        self.assertEqual(fusion.Shapes, [self.array])
+
     def testFailedResizeKeepsExistingElementCoordinates(self):
         self.array.Occurrences2 = 4
         self.array.Length2 = 0

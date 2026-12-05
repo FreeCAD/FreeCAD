@@ -58,6 +58,7 @@
 #include <Mod/Part/App/Part2DObject.h>
 
 #include "BoxSelection.h"
+#include "BooleanToolSelection.h"
 #include "CrossSections.h"
 #include "DlgBooleanOperation.h"
 #include "DlgExtrusion.h"
@@ -243,6 +244,16 @@ bool CmdPartPrimitives::isActive()
 
 namespace PartGui
 {
+static std::vector<std::string> makeBooleanOperandNames(const std::vector<App::SubObjectT>& operands)
+{
+    std::vector<std::string> names;
+    names.reserve(operands.size());
+    for (const auto& operand : operands) {
+        names.push_back(Base::Tools::quoted(makeBooleanOperand(operand)->getNameInDocument()));
+    }
+    return names;
+}
+
 bool checkForSolids(const TopoDS_Shape& shape)
 {
     TopExp_Explorer xp;
@@ -264,6 +275,23 @@ bool checkForSolids(const TopoDS_Shape& shape)
     }
 
     return true;
+}
+
+static bool confirmBooleanOperands(const std::vector<App::SubObjectT>& operands)
+{
+    if (std::ranges::all_of(operands, [](const App::SubObjectT& operand) {
+            return checkForSolids(getBooleanOperandShape(operand));
+        })) {
+        return true;
+    }
+    return QMessageBox::warning(
+               Gui::getMainWindow(),
+               QObject::tr("Non-solids selected"),
+               QObject::tr("The use of non-solids for boolean operations may lead to unexpected results.\nContinue?"),
+               QMessageBox::Yes,
+               QMessageBox::No
+           )
+        == QMessageBox::Yes;
 }
 /*
  * returns vector of Part::TopoShapes from selected Part::Feature derived objects,
@@ -326,11 +354,7 @@ CmdPartCut::CmdPartCut()
 void CmdPartCut::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    std::vector<Gui::SelectionObject> Sel = getSelection().getSelectionEx(
-        nullptr,
-        App::DocumentObject::getClassTypeId(),
-        Gui::ResolveMode::FollowLink
-    );
+    const auto Sel = PartGui::getBooleanOperands();
     if (Sel.size() != 2) {
         QMessageBox::warning(
             Gui::getMainWindow(),
@@ -340,35 +364,12 @@ void CmdPartCut::activated(int iMsg)
         return;
     }
 
-    bool askUser = false;
-    std::vector<std::string> names;
-    for (const auto& it : Sel) {
-        const App::DocumentObject* obj = it.getObject();
-        const TopoDS_Shape& shape = Part::Feature::getShape(
-            obj,
-            Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform
-        );
-        if (!PartGui::checkForSolids(shape) && !askUser) {
-            int ret = QMessageBox::warning(
-                Gui::getMainWindow(),
-                QObject::tr("Non-solids selected"),
-                QObject::tr(
-                    "The use of non-solids for boolean operations may lead to unexpected results.\n"
-                    "Continue?"
-                ),
-                QMessageBox::Yes,
-                QMessageBox::No
-            );
-            if (ret == QMessageBox::No) {
-                return;
-            }
-            askUser = true;
-        }
-
-        names.push_back(Base::Tools::quoted(it.getFeatName()));
+    if (!PartGui::confirmBooleanOperands(Sel)) {
+        return;
     }
 
     openCommand(QT_TRANSLATE_NOOP("Command", "Part Cut"));
+    const auto names = PartGui::makeBooleanOperandNames(Sel);
     doCommand(Doc, "from BOPTools import BOPFeatures");
     doCommand(Doc, "bp = BOPFeatures.BOPFeatures(App.activeDocument())");
     doCommand(Doc, "bp.make_cut([%s])", Base::Tools::joinList(names).c_str());
@@ -378,8 +379,7 @@ void CmdPartCut::activated(int iMsg)
 
 bool CmdPartCut::isActive()
 {
-    return getSelection().countObjectsOfType<App::DocumentObject>(nullptr, Gui::ResolveMode::FollowLink)
-        == 2;
+    return PartGui::getBooleanOperands().size() == 2;
 }
 
 //===========================================================================
@@ -402,11 +402,7 @@ CmdPartCommon::CmdPartCommon()
 void CmdPartCommon::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    std::vector<Gui::SelectionObject> Sel = getSelection().getSelectionEx(
-        nullptr,
-        App::DocumentObject::getClassTypeId(),
-        Gui::ResolveMode::FollowLink
-    );
+    const auto Sel = PartGui::getBooleanOperands();
 
     if (Sel.empty()) {
         QMessageBox::warning(
@@ -417,35 +413,12 @@ void CmdPartCommon::activated(int iMsg)
         return;
     }
 
-    bool askUser = false;
-    std::vector<std::string> names;
-    for (const auto& it : Sel) {
-        const App::DocumentObject* obj = it.getObject();
-        const TopoDS_Shape& shape = Part::Feature::getShape(
-            obj,
-            Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform
-        );
-        if (!PartGui::checkForSolids(shape) && !askUser) {
-            int ret = QMessageBox::warning(
-                Gui::getMainWindow(),
-                QObject::tr("Non-solids selected"),
-                QObject::tr(
-                    "The use of non-solids for boolean operations may lead to unexpected results.\n"
-                    "Continue?"
-                ),
-                QMessageBox::Yes,
-                QMessageBox::No
-            );
-            if (ret == QMessageBox::No) {
-                return;
-            }
-            askUser = true;
-        }
-
-        names.push_back(Base::Tools::quoted(it.getFeatName()));
+    if (!PartGui::confirmBooleanOperands(Sel)) {
+        return;
     }
 
     openCommand(QT_TRANSLATE_NOOP("Command", "Common"));
+    const auto names = PartGui::makeBooleanOperandNames(Sel);
     doCommand(Doc, "from BOPTools import BOPFeatures");
     doCommand(Doc, "bp = BOPFeatures.BOPFeatures(App.activeDocument())");
     doCommand(Doc, "bp.make_multi_common([%s])", Base::Tools::joinList(names).c_str());
@@ -455,8 +428,7 @@ void CmdPartCommon::activated(int iMsg)
 
 bool CmdPartCommon::isActive()
 {
-    return getSelection().countObjectsOfType<App::DocumentObject>(nullptr, Gui::ResolveMode::FollowLink)
-        >= 1;
+    return PartGui::getBooleanOperands().size() >= 1;
 }
 
 //===========================================================================
@@ -479,22 +451,14 @@ CmdPartFuse::CmdPartFuse()
 void CmdPartFuse::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    std::vector<Gui::SelectionObject> Sel = getSelection().getSelectionEx(
-        nullptr,
-        App::DocumentObject::getClassTypeId(),
-        Gui::ResolveMode::FollowLink
-    );
+    const auto Sel = PartGui::getBooleanOperands();
 
     // test if selected object is a compound, and if it is, look how many children it has...
     std::size_t numShapes = 0;
     if (Sel.size() == 1) {
         numShapes = 1;  // to be updated later in code
-        Gui::SelectionObject selobj = Sel[0];
-        TopoDS_Shape sh = Part::Feature::getShape(
-            selobj.getObject(),
-            Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform
-        );
-        while (numShapes == 1 && sh.ShapeType() == TopAbs_COMPOUND) {
+        auto sh = PartGui::getBooleanOperandShape(Sel.front());
+        while (numShapes == 1 && !sh.IsNull() && sh.ShapeType() == TopAbs_COMPOUND) {
             numShapes = 0;
             TopoDS_Iterator it(sh);
             TopoDS_Shape last;
@@ -517,35 +481,12 @@ void CmdPartFuse::activated(int iMsg)
         return;
     }
 
-    bool askUser = false;
-    std::vector<std::string> names;
-    for (const auto& it : Sel) {
-        const App::DocumentObject* obj = it.getObject();
-        const TopoDS_Shape& shape = Part::Feature::getShape(
-            obj,
-            Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform
-        );
-        if (!PartGui::checkForSolids(shape) && !askUser) {
-            int ret = QMessageBox::warning(
-                Gui::getMainWindow(),
-                QObject::tr("Non-solids selected"),
-                QObject::tr(
-                    "The use of non-solids for boolean operations may lead to unexpected results.\n"
-                    "Continue?"
-                ),
-                QMessageBox::Yes,
-                QMessageBox::No
-            );
-            if (ret == QMessageBox::No) {
-                return;
-            }
-            askUser = true;
-        }
-
-        names.push_back(Base::Tools::quoted(it.getFeatName()));
+    if (!PartGui::confirmBooleanOperands(Sel)) {
+        return;
     }
 
     openCommand(QT_TRANSLATE_NOOP("Command", "Fusion"));
+    const auto names = PartGui::makeBooleanOperandNames(Sel);
     doCommand(Doc, "from BOPTools import BOPFeatures");
     doCommand(Doc, "bp = BOPFeatures.BOPFeatures(App.activeDocument())");
     doCommand(Doc, "bp.make_multi_fuse([%s])", Base::Tools::joinList(names).c_str());
@@ -555,8 +496,7 @@ void CmdPartFuse::activated(int iMsg)
 
 bool CmdPartFuse::isActive()
 {
-    return getSelection().countObjectsOfType<App::DocumentObject>(nullptr, Gui::ResolveMode::FollowLink)
-        >= 1;
+    return PartGui::getBooleanOperands().size() >= 1;
 }
 
 //===========================================================================
@@ -1002,11 +942,7 @@ CmdPartSection::CmdPartSection()
 void CmdPartSection::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    std::vector<Gui::SelectionObject> Sel = getSelection().getSelectionEx(
-        nullptr,
-        App::DocumentObject::getClassTypeId(),
-        Gui::ResolveMode::FollowLink
-    );
+    const auto Sel = PartGui::getBooleanOperands();
     if (Sel.size() != 2) {
         QMessageBox::warning(
             Gui::getMainWindow(),
@@ -1017,10 +953,10 @@ void CmdPartSection::activated(int iMsg)
     }
 
     std::string FeatName = getUniqueObjectName("Section");
-    std::string BaseName = Sel[0].getFeatName();
-    std::string ToolName = Sel[1].getFeatName();
 
     openCommand(QT_TRANSLATE_NOOP("Command", "Section"));
+    const std::string BaseName = PartGui::makeBooleanOperand(Sel[0])->getNameInDocument();
+    const std::string ToolName = PartGui::makeBooleanOperand(Sel[1])->getNameInDocument();
     doCommand(Doc, "App.activeDocument().addObject(\"Part::Section\",\"%s\")", FeatName.c_str());
     doCommand(
         Doc,
@@ -1048,8 +984,7 @@ void CmdPartSection::activated(int iMsg)
 
 bool CmdPartSection::isActive()
 {
-    return getSelection().countObjectsOfType<App::DocumentObject>(nullptr, Gui::ResolveMode::FollowLink)
-        == 2;
+    return PartGui::getBooleanOperands().size() == 2;
 }
 
 //===========================================================================
