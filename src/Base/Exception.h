@@ -601,20 +601,4 @@ inline void Exception::setTranslatable(const bool translatable)
     isTranslatable = translatable;
 }
 
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-class SignalException
-{
-public:
-    SignalException();
-    ~SignalException();
-
-private:
-    static void throw_signal(int signum);
-
-    struct sigaction new_action {};  // NOLINT (keep struct)
-    struct sigaction old_action {};  // NOLINT (keep struct)
-    bool ok {false};
-};
-#endif
-
 }  // namespace Base
