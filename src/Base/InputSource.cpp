@@ -22,9 +22,11 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <algorithm>
 #include <istream>
 #include <cstddef>
 #include <cstdint>
+#include <string>
 
 #include "InputSource.h"
 #include "XMLTools.h"
@@ -161,10 +163,36 @@ void sanitizeUtf8Bytes(XMLByte* const toFill, const std::size_t len)
     }
 }
 
+// Returns the number of trailing bytes that start a valid UTF-8 sequence which is not complete yet.
+std::size_t incompleteUtf8Tail(const XMLByte* const data, const std::size_t len)
+{
+    for (std::size_t back = 1; back <= 3 && back <= len; ++back) {
+        const std::uint8_t b = data[len - back];
+        if ((b & 0xC0) == 0x80) {
+            continue;
+        }
+
+        std::size_t needed = 1;
+        if (b >= 0xC2 && b <= 0xDF) {
+            needed = 2;
+        }
+        else if (b >= 0xE0 && b <= 0xEF) {
+            needed = 3;
+        }
+        else if (b >= 0xF0 && b <= 0xF4) {
+            needed = 4;
+        }
+        return needed > back ? back : 0;
+    }
+    return 0;
+}
+
 }  // namespace
 
 struct StdInputStream::TextCodec
 {
+    std::string pending;
+
     void validateBytes(XMLByte* const toFill, std::streamsize len)
     {
         if (len <= 0) {
@@ -202,11 +230,29 @@ XMLSize_t StdInputStream::readBytes(XMLByte* const toFill, const XMLSize_t maxTo
     //  Read up to the maximum bytes requested. We return the number
     //  actually read.
     //
-    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-    stream.read(reinterpret_cast<char*>(toFill), static_cast<std::streamsize>(maxToRead));
-    std::streamsize len = stream.gcount();
+    auto& pending = codec->pending;
+    std::size_t len = std::min<std::size_t>(pending.size(), maxToRead);
+    std::copy_n(pending.begin(), len, toFill);
+    pending.erase(0, len);
 
-    codec->validateBytes(toFill, len);
+    if (pending.empty()) {
+        stream.read(
+            // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
+            reinterpret_cast<char*>(toFill + len),
+            static_cast<std::streamsize>(maxToRead - len)
+        );
+        len += static_cast<std::size_t>(stream.gcount());
+
+        // a character split between two reads is completed by the next read
+        const std::size_t tail = incompleteUtf8Tail(toFill, len);
+        if (tail < len) {
+            // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
+            pending.assign(reinterpret_cast<const char*>(toFill + len - tail), tail);
+            len -= tail;
+        }
+    }
+
+    codec->validateBytes(toFill, static_cast<std::streamsize>(len));
 
     return static_cast<XMLSize_t>(len);
 }
