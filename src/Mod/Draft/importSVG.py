@@ -68,7 +68,7 @@ from draftutils import utils
 from draftutils.utils import svg_precision
 from draftutils.translate import translate
 from draftutils.messages import _err, _msg, _wrn
-from draftutils.utils import 
+from draftutils.utils import pyopen
 from SVGPath import SvgPathParser
 import xml.etree.ElementTree as ET
 from copy import deepcopy
