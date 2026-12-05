@@ -2114,6 +2114,30 @@ G1 X20.000 Y10.000 F6000.000
                 f"Only the G1 word should be dropped, in\n{gcode}",
             )
 
+    def test129d_modal_arc_drops_the_normal_center_word(self):
+        """A second G2 in a row loses its G2 word, and is still an arc in the
+        plane: LinuxCNC refuses its K under G17 just the same."""
+        machine = self._create_machine(
+            commands=False,
+            parameters=True,
+            axis_precision=4,
+            line_numbers=False,
+            comments_enabled=False,
+            output_header=False,
+        )
+
+        with self._modify_operation_path(
+            [
+                Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 7.0}),
+                Path.Command("G2", {"X": 10.0, "Y": 10.0, "I": 10.0, "J": 0.0, "K": 0.0}),
+                Path.Command("G2", {"X": 20.0, "Y": 0.0, "I": 10.0, "J": 0.0, "K": 0.0}),
+            ]
+        ):
+            gcode = self._get_first_section_gcode(self._run_export2(machine))
+
+        self.assertIn("X20.0000 Y0.0000 I10.0000 J0.0000", gcode.split("\n"), gcode)
+        self.assertNotIn("K", gcode, gcode)
+
     def test130_modal_state_reset_after_tool_change(self):
         """
         Test that modal state resets after tool change so parameters are not
