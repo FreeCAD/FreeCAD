@@ -2192,6 +2192,33 @@ TopoShape& TopoShape::makeElementEvolve(
     }
 }
 
+// BRepFill::Shell() pairs the edges of two wires in the order they are stored, which
+// can differ from the order they are walked, and ignores the orientation of the wire.
+// Rebuild the wire with its edges stored along the way it is walked.
+static TopoDS_Wire walkOrderedWire(const TopoDS_Shape& shape)
+{
+    std::vector<TopoDS_Edge> edges;
+    for (BRepTools_WireExplorer xp(TopoDS::Wire(shape.Oriented(TopAbs_FORWARD))); xp.More();
+         xp.Next()) {
+        edges.push_back(TopoDS::Edge(xp.Current().Oriented(xp.Orientation())));
+    }
+    if (shape.Orientation() == TopAbs_REVERSED) {
+        std::ranges::reverse(edges);
+        for (auto& edge : edges) {
+            edge.Reverse();
+        }
+    }
+    BRep_Builder builder;
+    TopoDS_Wire wire;
+    builder.MakeWire(wire);
+    for (const auto& edge : edges) {
+        builder.Add(wire, edge);
+    }
+    // BRepFill::Shell() shares the closing edge of the shell only for closed wires
+    wire.Closed(BRep_Tool::IsClosed(wire));
+    return wire;
+}
+
 TopoShape& TopoShape::makeElementRuledSurface(
     const std::vector<TopoShape>& shapes,
     int orientation,
@@ -2318,7 +2345,7 @@ TopoShape& TopoShape::makeElementRuledSurface(
         ruledShape = BRepFill::Face(TopoDS::Edge(S1.getShape()), TopoDS::Edge(S2.getShape()));
     }
     else {
-        ruledShape = BRepFill::Shell(TopoDS::Wire(S1.getShape()), TopoDS::Wire(S2.getShape()));
+        ruledShape = BRepFill::Shell(walkOrderedWire(S1.getShape()), walkOrderedWire(S2.getShape()));
     }
 
     // Both BRepFill::Face() and Shell() modifies the original input edges

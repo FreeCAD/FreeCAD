@@ -626,6 +626,27 @@ class PartTestRuledSurface(unittest.TestCase):
         self.assertEqual(len(ruled.Shape.Faces), 2)
         self.assertAlmostEqual(ruled.Shape.Area, 100)
 
+    def testRuledSurfaceFromOppositeEdgeChains(self):
+        def chain(z):
+            pts = [FreeCAD.Vector(0, 0, z), FreeCAD.Vector(10, 0, z), FreeCAD.Vector(10, 20, z)]
+            return [Part.makeLine(pts[0], pts[1]), Part.makeLine(pts[1], pts[2])]
+
+        # the wires run in opposite directions and one is stored out of walking order
+        lower = chain(0)
+        upper = [e.reversed() for e in chain(5)]
+        fea1 = self.Doc.addObject("Part::Feature")
+        fea2 = self.Doc.addObject("Part::Feature")
+        fea1.Shape = Part.Compound([lower[1], lower[0]])
+        fea2.Shape = Part.Compound(upper)
+        ruled = self.Doc.addObject("Part::RuledSurface")
+        ruled.Curve1 = (fea1, ["Edge1", "Edge2"])
+        ruled.Curve2 = (fea2, ["Edge1", "Edge2"])
+        self.Doc.recompute()
+
+        self.assertTrue(ruled.Shape.isValid())
+        # each face stands on its own edge: 10 x 5 and 20 x 5
+        self.assertEqual(sorted(round(f.Area) for f in ruled.Shape.Faces), [50, 100])
+
     def testRuledSurfaceFromDisconnectedEdges(self):
         lines = [
             Part.makeLine(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(10, 0, 0)),
