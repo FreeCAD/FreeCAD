@@ -30,6 +30,7 @@ So if you add to this file and think about importing anything from PathScripts
 other than Path.Log, then it probably doesn't belong here.
 """
 
+import Constants
 import FreeCAD
 import Part
 import Path
@@ -409,7 +410,8 @@ def getPathWithPlacement(pathobj):
 
 def applyPlacementToPath(placement, path):
     """
-    Applies the rotation, and then position of the placement to path
+    Applies the rotation, and then position of the placement to path. GCODE_NOT_PATH_POINTS are
+    left as they are, and in G91 a move's words are distances, which turn but do not shift.
     """
 
     commands = []
@@ -428,32 +430,40 @@ def applyPlacementToPath(placement, path):
 
     # Angles of rotation (on A, B or C) do not need translation but may need a correction on start position, get transformed angles of 0 deg.
     cmd = Path.Command("G0 A0 B0 C0")
-    t = cmd.transform(placement)
-    tparams = t.Parameters
-    transA0 = tparams.get("A", 0)
-    transB0 = tparams.get("B", 0)
-    transC0 = tparams.get("C", 0)
+    tparams = cmd.transform(placement).Parameters
+    trans0 = {k: tparams.get(k, 0) for k in "ABC"}
+    turn = FreeCAD.Placement(FreeCAD.Vector(), placement.Rotation)
+    incremental = False
 
     for cmd in path.Commands:
+        # a line's second G word is kept as its G parameter
+        words = (cmd.Name, f"G{cmd.Parameters.get('G', 0):g}")
+        if any(word in Constants.GCODE_DISTANCE_MODE for word in words):
+            incremental = any(word in Constants.GCODE_INCREMENTAL for word in words)
+        if any(word in Constants.GCODE_NOT_PATH_POINTS for word in words):
+            commands.append(cmd)
+            continue
+        frame = turn if incremental else placement
+
         if cmd.Name in Path.Geom.CmdMoveAll:
             params = cmd.Parameters
-            currX = x = params.get("X", currX)
-            currY = y = params.get("Y", currY)
-            currZ = z = params.get("Z", currZ)
+            current = (currX, currY, currZ)
+            given = [params.get(k, 0 if incremental else c) for k, c in zip("XYZ", current)]
+            x, y, z = given
+            if incremental:
+                currX, currY, currZ = (c + g for c, g in zip(current, given))
+            else:
+                currX, currY, currZ = given
 
             # A canned cycle's R is the height of its retract plane, a Z at
             # the cycle's X, Y, so it moves with the frame the way Z does.
             if "R" in params:
-                params["R"] = placement.multVec(FreeCAD.Vector(x, y, params["R"])).z
+                params["R"] = frame.multVec(FreeCAD.Vector(x, y, params["R"])).z
 
-            x, y, z = placement.Rotation.multVec(FreeCAD.Vector(x, y, z))
-
-            if x != currX:
-                params.update({"X": x})
-            if y != currY:
-                params.update({"Y": y})
-            if z != currZ:
-                params.update({"Z": z})
+            turned = placement.Rotation.multVec(FreeCAD.Vector(x, y, z))
+            for key, value, word in zip("XYZ", turned, given):
+                if value != word:
+                    params.update({key: value})
 
             # Arcs need to have the I and J params rotated as well
             if cmd.Name in Path.Geom.CmdMoveArc:
@@ -471,23 +481,19 @@ def applyPlacementToPath(placement, path):
 
             cmd.Parameters = params
 
-        # Angles of rotation (on A, B or C) do not need translation, find values before translation.
+        # Angles of rotation (on A, B or C) do not need translation: take them out before it, or
+        # Command.transform turns the placement's shift by the command's own angles.
         params = cmd.Parameters
-        aVal = params.get("A", None)
-        bVal = params.get("B", None)
-        cVal = params.get("C", None)
+        angles = {k: params.pop(k) for k in "ABC" if k in params}
+        if angles:
+            cmd.Parameters = params
 
-        t = cmd.transform(placement)
+        t = cmd.transform(frame)
 
         # Set angles of rotation on A, B or C corrected for the transformed angle of 0 deg..
-        tparams = t.Parameters
-        if aVal is not None:
-            tparams.update({"A": transA0 + aVal})
-        if bVal is not None:
-            tparams.update({"B": transB0 + bVal})
-        if cVal is not None:
-            tparams.update({"C": transC0 + cVal})
-        if aVal is not None or bVal is not None or cVal is not None:
+        if angles:
+            tparams = t.Parameters
+            tparams.update({k: trans0[k] + v for k, v in angles.items()})
             t.Parameters = tparams
 
         commands.append(t)

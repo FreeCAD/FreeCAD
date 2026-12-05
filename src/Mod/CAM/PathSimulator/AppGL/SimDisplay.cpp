@@ -354,6 +354,14 @@ void SimDisplay::StartCloserGeometryPass(const vec3& objColor)
     glDisable(GL_BLEND);
 }
 
+void SimDisplay::GetOverlayView(mat4x4 machineClip, mat4x4 partClip, mat4x4 cameraRot, mat4x4 scene) const
+{
+    mat4x4_mul(machineClip, mMatProjection, mMatLookAt);
+    mat4x4_mul(partClip, mMatProjection, mMatView);
+    mat4x4_dup(cameraRot, mMatLookAt);
+    mat4x4_dup(scene, mMatScene);
+}
+
 bool SimDisplay::MakeCache()
 {
     // made on first use, the same attachments as the frame buffer and as large
@@ -814,6 +822,7 @@ void SimDisplay::UpdateProjectionMatrix()
         mat4x4_ortho(projmat, -w / 2, w / 2, -h / 2, h / 2, mCameraNearDistance, mCameraFarDistance);
     }
 
+    mat4x4_dup(mMatProjection, projmat);
     shader3D.Activate();
     shader3D.UpdateProjectionMat(projmat);
     shaderInv3D.Activate();

@@ -66,6 +66,19 @@ class JobTemplate:
     PostProcessorPropertyOverrides = "PostPropertyOverrides"
     Machine = "Machine"
     Version = "Version"
+    Zero = "Zero"
+
+
+def stockTemplateAttrs(job, includeExtent=True, includePlacement=True):
+    """stockTemplateAttrs(job, includeExtent=True, includePlacement=True) ... the Job's stock as
+    a Job template keeps it, its placement measured from the Job's zero, as a version without a
+    Job zero reads it."""
+    from Path.Main.Workplane import placementAttrs, toProgram
+
+    attrs = PathStock.TemplateAttributes(job.Stock, includeExtent, includePlacement)
+    if attrs and "posX" in attrs:
+        attrs.update(placementAttrs(toProgram(job, job.Stock.Placement)))
+    return attrs
 
 
 def isResourceClone(obj, propLink, resourceName):
@@ -174,8 +187,11 @@ def objectsInModelFrame(job):
             return
         carried.append(obj)
 
+    # the Job's zero stays where it was set when the model moves within the setup
+    zero = getattr(job, "Zero", None)
     for workplane in getattr(getattr(job, "Workplanes", None), "Group", []) or []:
-        carry(workplane)
+        if workplane != zero:
+            carry(workplane)
     from PathScripts import PathUtils
 
     for obj in job.Document.Objects:
@@ -425,6 +441,9 @@ class ObjectJob:
 
         self.setupOperations(obj)
         self.setupWorkplanes(obj)
+        from Path.Main.Workplane import setupZero
+
+        setupZero(obj)
         self.setupSetupSheet(obj)
         self.setupBaseModel(obj, models)
         self.setupToolTable(obj)
@@ -804,8 +823,11 @@ class ObjectJob:
         self.adoptOrphanWorkplanes(obj)
         import Path.Main.Workplane as PathWorkplane
 
+        PathWorkplane.setupZero(obj)
+        # the zero names no Fixture: the Job's own Fixtures run what is on no plane
         for workplane in PathWorkplane.workplanesOf(obj):
-            PathWorkplane.ensureFixtureProperty(workplane)
+            if workplane != PathWorkplane.zeroOf(obj):
+                PathWorkplane.ensureFixtureProperty(workplane)
         if FreeCAD.GuiUp:
             for workplane in PathWorkplane.workplanesOf(obj):
                 PathWorkplane.configureView(workplane)
@@ -962,8 +984,21 @@ class ObjectJob:
                             tcs.append(ctrl)
                         else:
                             Path.Log.debug(f"skipping TC {tc['name']}")
+                from Path.Main.Workplane import (
+                    fromProgram,
+                    placementFromAttrs,
+                    setZeroFromTemplate,
+                )
+
+                # the zero first: the stock is kept measured from it
+                setZeroFromTemplate(obj, attrs.get(JobTemplate.Zero))
                 if attrs.get(JobTemplate.Stock):
                     obj.Stock = PathStock.CreateFromTemplate(obj, attrs.get(JobTemplate.Stock))
+                    placed = placementFromAttrs(attrs[JobTemplate.Stock])
+                    if obj.Stock and placed is not None:
+                        placement = fromProgram(obj, placed)
+                        if not placement.isSame(obj.Stock.Placement, 1e-9):
+                            obj.Stock.Placement = placement
 
                 if attrs.get(JobTemplate.Fixtures):
                     obj.Fixtures = [x for y in attrs.get(JobTemplate.Fixtures) for x in y]
@@ -1010,6 +1045,11 @@ class ObjectJob:
         attrs[JobTemplate.GeometryTolerance] = str(obj.GeometryTolerance.Value)
         if obj.Description:
             attrs[JobTemplate.Description] = obj.Description
+        from Path.Main.Workplane import zeroTemplateAttrs
+
+        zero = zeroTemplateAttrs(obj)
+        if zero:
+            attrs[JobTemplate.Zero] = zero
         return attrs
 
     def dumps(self):

@@ -33,6 +33,7 @@ import Path.Dressup.Utils as PathDressup
 from Machine.models.machine import AxisRole
 from Path.Base.Generator import rotation
 from Path.Post import Utils as PostUtils
+import Path.Main.Workplane as PathWorkplane
 from PathScripts import PathUtils
 import CAMSimulator
 
@@ -386,6 +387,8 @@ class CAMSimulation:
                 for ax in axes
             ]
         )
+        # the work coordinates are drawn at the Job's zero
+        self.millSim.SetWorkZero(PathWorkplane.zeroPlacement(self.job))
         positions = None
         for op in self.activeOps:
             self.millSim.BeginOperation(op.Label)
