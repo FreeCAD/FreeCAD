@@ -93,8 +93,10 @@ packages=(
   python3-pyside6.qtnetwork
   python3-pyside6.qtsvg
   python3-pyside6.qtsvgwidgets
+  python3-pyside6.qttest
   python3-pyside6.qtwidgets
   qt6-base-dev
+  qt6-image-formats-plugins
   qt6-l10n-tools
   qt6-tools-dev
   qt6-tools-dev-tools
