@@ -6,6 +6,7 @@
         <file>icons/SheetDesign_Convert.svg</file>
         <file>icons/SheetDesign_CornerRelief.svg</file>
         <file>icons/SheetDesign_Cut.svg</file>
+        <file>icons/SheetDesign_CutBySolid.svg</file>
         <file>icons/SheetDesign_Drawing.svg</file>
         <file>icons/SheetDesign_ExportDxf.svg</file>
         <file>icons/SheetDesign_Extend.svg</file>
@@ -23,6 +24,7 @@
         <file>panels/TaskConvert.ui</file>
         <file>panels/TaskCornerRelief.ui</file>
         <file>panels/TaskCut.ui</file>
+        <file>panels/TaskCutBySolid.ui</file>
         <file>panels/TaskExtend.ui</file>
         <file>panels/TaskFlange.ui</file>
         <file>panels/TaskFlatPattern.ui</file>

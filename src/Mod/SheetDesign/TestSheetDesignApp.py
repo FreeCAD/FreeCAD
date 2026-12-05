@@ -1319,9 +1319,12 @@ class TestSheetDesign(unittest.TestCase):
         self.assertEqual(len(flat.Shape.Faces), 1)
         depth = self.allowance() + 10.0
         panel = 100 * 30 + 60 * 20
-        # Each flange loses the half of the square that the two had together.
-        expected = panel + (40 * depth - depth**2 / 2) + (20 * depth - depth**2 / 2)
-        self.assertAlmostEqual(flat.Shape.Faces[0].Area, expected, places=4)
+        # The two flanges had a square of the flat pattern together. The miter in the folded
+        # part and the miter in the flat pattern remove a part of it. The second miter makes
+        # slanted ends on the walls: a blank cannot have two layers.
+        removed = panel + 40 * depth + 20 * depth - flat.Shape.Faces[0].Area
+        self.assertGreater(removed, depth**2 - 1e-6)
+        self.assertLess(removed, depth**2 + 2 * self.T * depth)
         self.assertEqual(len(flat.Shape.SubShapes), 3)  # The face and two bend lines.
 
     def test_automatic_miter_can_be_set_to_off(self):
@@ -1351,6 +1354,84 @@ class TestSheetDesign(unittest.TestCase):
         depth = self.allowance() + 20.0
         expected = self.LENGTH * self.WIDTH + depth * self.WIDTH + depth * self.LENGTH
         self.assertAlmostEqual(flat.Shape.Faces[0].Area, expected, places=5)
+
+    def tub_with_lips(self, **properties):
+        """A tub with a lip on the top edge of each wall. The lips go to the inner side.
+
+        Each lip is on a different panel. In the flat pattern the lips are apart, but in the
+        folded part two lips go into the same space at each corner.
+        """
+        tub = self.add_feature(
+            "BaseShape", "Tub", Rule=self.rule, Type="Tub", Length=100.0, Width=60.0, Height=30.0
+        )
+        top = tub.Shape.BoundBox.ZMax
+        edges = []
+        for index, edge in enumerate(tub.Shape.Edges):
+            name = f"Edge{index + 1}"
+            info = SheetDesign.edgeInfo(tub, name)
+            if info and info["Top"] and edge.Length > 50.0 and abs(edge.BoundBox.ZMin - top) < 1e-6:
+                edges.append(name)
+        self.assertEqual(len(edges), 4)
+        return self.add_feature("Flange", "Lips", Edge=(tub, edges), Length=10.0, **properties)
+
+    def test_automatic_miter_of_flanges_that_collide_in_the_folded_part(self):
+        lips = self.tub_with_lips(AutoMiter=False)
+        self.assertTrue(lips.isValid(), lips.getStatusString())
+        collision = lips.Overlap.Value
+        self.assertGreater(collision, 0.0)
+        flat = self.add_flat(lips)
+        open_area = flat.Shape.Faces[0].Area
+        lips.AutoMiter = True
+        lips.MiterGap = 0.0
+        self.doc.recompute()
+        self.assertSolid(lips)
+        self.assertEqual(lips.Overlap.Value, 0.0)
+        self.assertTrue(flat.isValid(), flat.getStatusString())
+        self.assertEqual(len(flat.Shape.Faces), 1)
+        # At each corner, each lip loses the half of the region that the two had together.
+        self.assertAlmostEqual(open_area - flat.Shape.Faces[0].Area, collision / self.T, places=4)
+
+    def test_miter_gap_of_flanges_that_collide_in_the_folded_part(self):
+        lips = self.tub_with_lips(MiterGap=0.0)
+        flat = self.add_flat(lips)
+        closed = flat.Shape.Faces[0].Area
+        lips.MiterGap = 1.0
+        self.doc.recompute()
+        self.assertSolid(lips)
+        self.assertEqual(lips.Overlap.Value, 0.0)
+        # A band of 1 mm along each of the four seams. A seam crosses the lip and its bend.
+        removed = closed - flat.Shape.Faces[0].Area
+        self.assertGreater(removed, 4 * 10.0 * math.sqrt(2))
+        self.assertLess(removed, 4 * (10.0 + self.allowance()) * math.sqrt(2))
+
+    def test_miter_of_flanges_with_a_large_bend_radius(self):
+        """The miter also cuts the bends. With a large radius, the bends are at the corner."""
+        lips = self.tub_with_lips(UseRuleRadius=False, Radius=3 * self.T)
+        self.assertSolid(lips)
+        self.assertEqual(lips.Overlap.Value, 0.0)
+        self.assertEqual(len(self.add_flat(lips).Shape.Faces), 1)
+
+    def test_automatic_miter_with_the_material_inside(self):
+        """The bend lines are in the panel. Two walls on adjacent edges go into the same space."""
+        base = self.add_base()
+        edges = [
+            find_edge(base.Shape, V(0, 0, self.T), V(self.LENGTH, 0, self.T)),
+            find_edge(base.Shape, V(0, 0, self.T), V(0, self.WIDTH, self.T)),
+        ]
+        walls = self.add_feature(
+            "Flange", "Walls", Edge=(base, edges), Length=10.0, Position="Material Inside"
+        )
+        self.assertSolid(walls)
+        self.assertEqual(walls.Overlap.Value, 0.0)
+        self.assertWallsEndSquare(walls)
+        self.assertEqual(len(self.add_flat(walls).Shape.Faces), 1)
+
+    def assertWallsEndSquare(self, obj):
+        """Each plane face is parallel or perpendicular to the base panel: no slanted seam."""
+        for face in obj.Shape.Faces:
+            if face.Surface.TypeId == "Part::GeomPlane":
+                z = abs(face.normalAt(0, 0).z)
+                self.assertTrue(z < 1e-6 or abs(z - 1.0) < 1e-6, f"slanted face, normal z {z}")
 
     # ------------------------------------------------------------------ flange from a sketch
 
@@ -2966,3 +3047,179 @@ class TestSheetDesign(unittest.TestCase):
         self.assertTrue(path["Complete"])
         self.assertEqual(len(path["States"]), 5)
         self.assertAlmostEqual(path["States"][-1][0], math.pi / 2, places=9)
+
+    # -------------------------------------------------------------------------------- cut by solid
+
+    def add_cut_by_solid(self, source, solid, **properties):
+        product = self.add_shape(solid, "Product")
+        return self.add_feature(
+            "CutBySolid", "CutBySolid", Source=source, Tool=product, **properties
+        )
+
+    def flat_area(self, feature):
+        return self.add_flat(feature).Shape.Faces[0].Area
+
+    def rounded_rectangle(self, a, b, r):
+        """The area of a rectangle a x b, made larger by r with round corners."""
+        return a * b + 2.0 * (a + b) * r + math.pi * r * r
+
+    def test_cut_by_solid_gives_a_closed_opening(self):
+        base = self.add_base()
+        product = Part.makeBox(20.0, 10.0, 30.0, V(40, 20, -10))
+        cut = self.add_cut_by_solid(base, product, Clearance=1.0)
+        self.assertSolid(cut)
+        opening = self.rounded_rectangle(20.0, 10.0, 1.0)
+        self.assertAlmostEqual(
+            cut.Shape.Volume, (self.LENGTH * self.WIDTH - opening) * self.T, places=4
+        )
+        face = self.add_flat(cut).Shape.Faces[0]
+        self.assertEqual(len(face.Wires), 2)
+        self.assertAlmostEqual(face.Area, self.LENGTH * self.WIDTH - opening, places=4)
+        # The product goes through the opening.
+        self.assertAlmostEqual(cut.Shape.common(product).Volume, 0.0, places=6)
+
+    def test_cut_by_solid_is_large_enough_on_the_two_sides_of_the_sheet(self):
+        """The sphere is larger on the top side. The opening is straight and has that size."""
+        base = self.add_base()
+        center_height = self.T + 5.0
+        sphere = Part.makeSphere(10.0, V(50, 25, center_height))
+        cut = self.add_cut_by_solid(base, sphere, Clearance=0.0)
+        self.assertSolid(cut)
+        radius = math.sqrt(10.0**2 - (center_height - self.T) ** 2)
+        self.assertAlmostEqual(
+            self.flat_area(cut), self.LENGTH * self.WIDTH - math.pi * radius**2, places=3
+        )
+
+    def test_cut_by_solid_with_the_widest_part_in_the_sheet(self):
+        """The equator of the sphere is in the sheet: the opening has the full radius."""
+        base = self.add_base()
+        sphere = Part.makeSphere(10.0, V(50, 25, self.T / 2))
+        cut = self.add_cut_by_solid(base, sphere, Clearance=0.0)
+        self.assertSolid(cut)
+        self.assertAlmostEqual(
+            self.flat_area(cut), self.LENGTH * self.WIDTH - math.pi * 100.0, places=3
+        )
+
+    def test_cut_by_solid_opens_to_the_edge_against_the_insertion(self):
+        """The product goes in along +Y, thus the cut goes on to the edge at y = 0."""
+        base = self.add_base()
+        product = Part.makeBox(20.0, 10.0, 30.0, V(40, 20, -10))
+        cut = self.add_cut_by_solid(base, product, Clearance=1.0, InsertionDirection=V(0, 1, 0))
+        self.assertSolid(cut)
+        face = self.add_flat(cut).Shape.Faces[0]
+        self.assertEqual(len(face.Wires), 1)
+        notch = 22.0 * 31.0 - 2.0 * (1.0 - math.pi / 4.0)
+        self.assertAlmostEqual(face.Area, self.LENGTH * self.WIDTH - notch, places=4)
+
+    def test_cut_by_solid_through_a_panel_at_90_degrees(self):
+        """A bottle hangs in a shelf by its neck. The direction gives the size of the opening."""
+        neck = Part.makeCylinder(5.0, 25.0, V(50, 25, -5))
+        body = Part.makeCylinder(15.0, 35.0, V(50, 25, -40))
+        bottle = body.fuse(neck).removeSplitter()
+        for direction, radius in ((V(0, 0, 1), 5.0), (V(0, 0, -1), 15.0), (V(0, 0, 0), 5.0)):
+            base = self.add_base()
+            cut = self.add_cut_by_solid(base, bottle, Clearance=1.0, InsertionDirection=direction)
+            self.assertSolid(cut)
+            self.assertAlmostEqual(
+                self.flat_area(cut),
+                self.LENGTH * self.WIDTH - math.pi * (radius + 1.0) ** 2,
+                places=3,
+                msg=f"direction {direction}",
+            )
+
+    def test_cut_by_solid_on_a_flange(self):
+        flange = self.add_end_flange(self.add_base())
+        before = self.flat_area(flange)
+        product = Part.makeBox(30.0, 10.0, 5.0, V(90, 20, 10))
+        cut = self.add_cut_by_solid(flange, product, Clearance=1.0)
+        self.assertSolid(cut)
+        self.assertAlmostEqual(
+            before - self.flat_area(cut), self.rounded_rectangle(10.0, 5.0, 1.0), places=4
+        )
+        self.assertAlmostEqual(cut.Shape.common(product).Volume, 0.0, places=6)
+
+    def test_cut_by_solid_that_touches_a_bend_is_rejected(self):
+        flange = self.add_end_flange(self.add_base())
+        cut = self.add_cut_by_solid(flange, Part.makeBox(8.0, 10.0, 6.0, V(98, 20, -1)))
+        self.assertFalse(cut.isValid())
+        self.assertIn("bend", cut.getStatusString())
+
+    def test_cut_by_solid_with_an_oblique_insertion_is_rejected(self):
+        base = self.add_base()
+        cut = self.add_cut_by_solid(
+            base, Part.makeBox(20.0, 10.0, 30.0, V(40, 20, -10)), InsertionDirection=V(1, 0, -1)
+        )
+        self.assertFalse(cut.isValid())
+        self.assertIn("insertion direction", cut.getStatusString())
+
+    def test_cut_by_solid_that_touches_nothing_changes_nothing(self):
+        base = self.add_base()
+        cut = self.add_cut_by_solid(base, Part.makeBox(10.0, 10.0, 10.0, V(40, 20, 20)))
+        self.assertSolid(cut)
+        self.assertAlmostEqual(cut.Shape.Volume, base.Shape.Volume, places=6)
+
+    def test_cut_by_solid_follows_a_move_of_the_solid(self):
+        base = self.add_base()
+        product = Part.makeBox(20.0, 10.0, 30.0, V(40, 20, -10))
+        cut = self.add_cut_by_solid(base, product, Clearance=0.0)
+        flat = self.add_flat(cut)
+        product = cut.Tool
+        product.Placement.Base = V(20, 0, 0)
+        self.doc.recompute()
+        face = flat.Shape.Faces[0]
+        hole = [w for w in face.Wires if not w.isSame(face.OuterWire)][0]
+        self.assertAlmostEqual(hole.BoundBox.XMin, 60.0, places=6)
+        self.assertAlmostEqual(hole.BoundBox.XMax, 80.0, places=6)
+
+    def test_flange_after_cut_by_solid(self):
+        base = self.add_base()
+        cut = self.add_cut_by_solid(base, Part.makeBox(20.0, 10.0, 30.0, V(40, 20, -10)))
+        flange = self.add_end_flange(cut)
+        self.assertSolid(flange)
+        self.assertEqual(len(self.add_flat(flange).BendAngles), 1)
+
+    def test_cut_by_solid_with_a_free_form_product(self):
+        """A B-spline product: the clearance covers the steps between the sections."""
+        matrix = FreeCAD.Matrix()
+        matrix.scale(1.6, 1.0, 0.7)
+        product = Part.makeSphere(10.0).transformGeometry(matrix)
+        product.translate(V(50, 25, self.T / 2 + 1.0))
+        self.assertNotIn("Part::GeomSphere", [f.Surface.TypeId for f in product.Faces])
+        base = self.add_base()
+        for direction, wires in ((V(0, 0, 0), 2), (V(0, -1, 0), 1)):
+            cut = self.add_cut_by_solid(base, product, Clearance=0.5, InsertionDirection=direction)
+            self.assertSolid(cut)
+            self.assertEqual(len(self.add_flat(cut).Shape.Faces[0].Wires), wires)
+            # No material in the product, and the gap is not much larger than the clearance:
+            # a copy that is larger by 1.05 mm or more on all sides touches the sheet.
+            self.assertAlmostEqual(cut.Shape.common(product).Volume, 0.0, places=6)
+            grown = product.copy()
+            grown.scale(1.15, V(50, 25, self.T / 2 + 1.0))
+            self.assertGreater(cut.Shape.common(grown).Volume, 0.0)
+
+    def test_cut_by_solid_direction_is_in_the_coordinates_of_the_solid(self):
+        """The sheet part stands up in a turned container. "From the top" is the top of the
+        product, not the Z axis of the Body."""
+        part = self.doc.addObject("App::Part", "Card")
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        part.addObject(body)
+        part.Placement = FreeCAD.Placement(V(0, 30, 0), FreeCAD.Rotation(V(1, 0, 0), 90))
+        corners = [V(0, 0, 0), V(self.LENGTH, 0, 0), V(self.LENGTH, self.WIDTH, 0), V(0, self.WIDTH, 0)]
+        profile = self.add_shape(Part.makePolygon(corners + [corners[0]]))
+        part.addObject(profile)
+        base = body.newObject("SheetDesign::BasePanel", "Base")
+        base.Profile = profile
+        base.Rule = self.rule
+        # The card is in the plane y = 30 (thickness to y = 28) and goes up to z = 50.
+        product = Part.makeBox(20.0, 20.0, 10.0, V(40, 20, 30))
+        cut = body.newObject("SheetDesign::CutBySolid", "CutBySolid")
+        cut.Source = base
+        cut.Tool = self.add_shape(product, "Product")
+        cut.Clearance = 0.0
+        cut.InsertionDirection = V(0, 0, -1)
+        self.doc.recompute()
+        self.assertSolid(cut)
+        face = self.add_flat(cut).Shape.Faces[0]
+        # The cut opens to the top edge of the card: 20 wide, from z = 30 to the top at z = 50.
+        self.assertEqual(len(face.Wires), 1)
+        self.assertAlmostEqual(face.Area, self.LENGTH * self.WIDTH - 20.0 * 20.0, places=4)

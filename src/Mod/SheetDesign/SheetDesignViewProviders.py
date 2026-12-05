@@ -43,6 +43,7 @@ ICONS = {
     "SheetDesign::BasePanel": "SheetDesign_Base",
     "SheetDesign::Flange": "SheetDesign_Flange",
     "SheetDesign::Cut": "SheetDesign_Cut",
+    "SheetDesign::CutBySolid": "SheetDesign_CutBySolid",
     "SheetDesign::FoldBlank": "SheetDesign_FoldBlank",
     "SheetDesign::Unfold": "SheetDesign_Unfold",
     "SheetDesign::FlatPattern": "SheetDesign_FlatPattern",

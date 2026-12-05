@@ -24,6 +24,7 @@
 #include <memory>
 
 #include <App/DocumentObject.h>
+#include <App/PropertyGeo.h>
 #include <App/PropertyLinks.h>
 #include <App/PropertyStandard.h>
 #include <App/PropertyUnits.h>
@@ -238,6 +239,27 @@ public:
     App::PropertyLink Source;
     App::PropertyLink Profile;
     App::PropertyEnumeration Space;
+
+protected:
+    std::shared_ptr<SheetModel> buildModel() override;
+    App::DocumentObject* modelSource() const override
+    {
+        return Source.getValue();
+    }
+};
+
+/// A cut through the sheet with the shape of a solid, for example a product in a box insert.
+class SheetDesignExport CutBySolid: public Feature
+{
+    PROPERTY_HEADER_WITH_OVERRIDE(SheetDesign::CutBySolid);
+
+public:
+    CutBySolid();
+
+    App::PropertyLink Source;
+    App::PropertyLink Tool;
+    App::PropertyLength Clearance;
+    App::PropertyVector InsertionDirection;
 
 protected:
     std::shared_ptr<SheetModel> buildModel() override;

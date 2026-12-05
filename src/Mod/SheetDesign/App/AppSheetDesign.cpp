@@ -345,6 +345,7 @@ PyMOD_INIT_FUNC(SheetDesign)
     SheetDesign::Unfold   ::init();
     SheetDesign::Flange      ::init();
     SheetDesign::Cut         ::init();
+    SheetDesign::CutBySolid  ::init();
     SheetDesign::Extend      ::init();
     SheetDesign::SketchedBend        ::init();
     SheetDesign::Hem         ::init();

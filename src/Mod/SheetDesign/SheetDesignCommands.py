@@ -510,6 +510,44 @@ class CommandCut(_Command):
         _finish(doc, hide=[source, profile], edit=obj)
 
 
+def _has_solid(obj):
+    shape = getattr(obj, "Shape", None)
+    return shape is not None and not shape.isNull() and len(shape.Solids) > 0
+
+
+class CommandCutBySolid(_Command):
+    name = "SheetDesign_CutBySolid"
+    menu = "Cut by Solid"
+    tip = (
+        "Cuts the selected sheet design feature with the shape of the selected solid, for "
+        "example a product in a box insert. Each panel that the solid touches gets a cut"
+    )
+
+    def _pick(self):
+        sel = FreeCADGui.Selection.getSelection()
+        if len(sel) != 2:
+            return None
+        features = [obj for obj in sel if _is_feature(obj)]
+        solids = [obj for obj in sel if not _is_feature(obj) and _has_solid(obj)]
+        if len(features) != 1 or len(solids) != 1:
+            return None
+        return features[0], solids[0]
+
+    def IsActive(self):
+        return self._pick() is not None
+
+    def Activated(self):
+        source, solid = self._pick()
+        doc = source.Document
+        doc.openTransaction(self.menu)
+        obj = _attach(_new_after(source, "SheetDesign::CutBySolid", "CutBySolid"))
+        obj.Source = source
+        obj.Tool = solid
+        _advance_flat_patterns(source, obj)
+        # The solid stays visible: it is usually the product, not a tool.
+        _finish(doc, hide=[source], edit=obj)
+
+
 class CommandBaseShape(_Command):
     name = "SheetDesign_BaseShape"
     menu = "Base Shape"
@@ -783,6 +821,7 @@ def register():
         CommandExtend,
         CommandSketchedBend,
         CommandCut,
+        CommandCutBySolid,
         CommandCornerRelief,
         CommandForm,
         CommandPerforation,

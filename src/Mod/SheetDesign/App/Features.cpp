@@ -1302,8 +1302,8 @@ Flange::Flange()
         (true),
         "Sheet Design",
         App::Prop_None,
-        "Cut this flange and a flange on an adjacent edge on the line between them, if the "
-        "two overlap in the flat pattern"
+        "Cut two adjacent flanges between them, if the two overlap in the flat pattern, or if "
+        "two flanges of this feature collide in the folded part"
     );
     ADD_PROPERTY_TYPE(
         MiterGap,
@@ -1530,6 +1530,59 @@ std::shared_ptr<SheetModel> Cut::buildModel()
     return result;
 }
 
+
+// ------------------------------------------------------------------------------------------------
+
+PROPERTY_SOURCE(SheetDesign::CutBySolid, SheetDesign::Feature)
+
+CutBySolid::CutBySolid()
+{
+    ADD_PROPERTY_TYPE(Source, (nullptr), "Sheet Design", App::Prop_None, "Feature to cut");
+    ADD_PROPERTY_TYPE(
+        Tool,
+        (nullptr),
+        "Sheet Design",
+        App::Prop_None,
+        "Solid that gives the shape of the cut, for example the product in a box insert"
+    );
+    ADD_PROPERTY_TYPE(
+        Clearance,
+        (1.0),
+        "Sheet Design",
+        App::Prop_None,
+        "Gap between the solid and the edge of the cut"
+    );
+    ADD_PROPERTY_TYPE(
+        InsertionDirection,
+        (Base::Vector3d(0.0, 0.0, 0.0)),
+        "Sheet Design",
+        App::Prop_None,
+        "Direction in which the solid moves when it goes into the part, in the coordinates of the "
+        "solid. Zero: the cut is a closed opening. Parallel to a panel: the cut goes on to the "
+        "edge of the panel. At 90 degrees to a panel: the cut lets all of the solid go through"
+    );
+    Tool.setScope(App::LinkScope::Global);
+}
+
+std::shared_ptr<SheetModel> CutBySolid::buildModel()
+{
+    auto result = std::make_shared<SheetModel>(*sourceModel(Source.getValue()));
+    if (!Tool.getValue()) {
+        throw Base::ValueError("Sheet design: select the solid for the cut");
+    }
+    const gp_Trsf toFeature = toLocal(Tool.getValue());
+    const TopoDS_Shape tool = profileShape(Tool.getValue(), toFeature);
+    // The direction is a motion of the solid, thus it is in the coordinates of the solid, as
+    // its shape is. A vector takes only the rotation of the transformation.
+    const Base::Vector3d direction = InsertionDirection.getValue();
+    result->cutBySolid(
+        tool,
+        gp_Vec(direction.x, direction.y, direction.z).Transformed(toFeature),
+        Clearance.getValue(),
+        getNameInDocument()
+    );
+    return result;
+}
 
 // ------------------------------------------------------------------------------------------------
 

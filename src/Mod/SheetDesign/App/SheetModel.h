@@ -33,6 +33,7 @@
 #include <gp_Pnt.hxx>
 #include <gp_Pnt2d.hxx>
 #include <gp_Trsf.hxx>
+#include <gp_Vec.hxx>
 #include <gp_Vec2d.hxx>
 
 #include <Mod/SheetDesign/SheetDesignGlobal.h>
@@ -164,8 +165,10 @@ struct FlangeOptions
     /// narrower to its far end. The side starts at the bend line.
     double miter1 {0.0};
     double miter2 {0.0};
-    /// Cut this flange and a flange on an adjacent edge on the line between them, if the two
-    /// overlap in the flat pattern.
+    /// Cut this flange and an earlier flange on the plane between them, if the two collide in
+    /// the folded part (miterFolded): flanges on adjacent edges of one panel, or flanges of
+    /// the same feature on different panels. Also cut two flanges on adjacent edges of one
+    /// panel on the line between them, if they overlap only in the flat pattern.
     bool autoMiter {true};
     double miterGap {0.0};  ///< The distance between two flanges after an automatic miter.
     /// The outline of the flange, as a face in flat space that touches the edge. The part of
@@ -269,6 +272,27 @@ public:
      * @return the number of panels that changed.
      */
     int cut(const TopoDS_Shape& faces, bool flat, const std::string& tag = "Cut", bool wrapped = false);
+
+    /**
+     * Cut each panel that a solid touches with the shape of that solid, for example a product
+     * in a box insert. The cut goes straight through the sheet. Its outline is the projection of
+     * the solid on the panel, made larger by the clearance.
+     *
+     * @param solid      The solid in folded space.
+     * @param insertion  The direction in which the solid moves when it goes into the part. A zero
+     *                   vector: no motion, and the cut is the projection of the solid in the
+     *                   sheet. Parallel to a panel: the cut goes on to the edge of the panel,
+     *                   against the direction. At 90 degrees to a panel: the cut is the
+     *                   projection of all of the solid that goes through the panel.
+     * @param clearance  The gap between the solid and the edge of the cut.
+     * @return the number of panels that changed.
+     */
+    int cutBySolid(
+        const TopoDS_Shape& solid,
+        const gp_Vec& insertion,
+        double clearance,
+        const std::string& tag
+    );
 
     /// Move a straight edge of a panel out by a length. A negative length moves it in.
     void extend(const EdgeRef& ref, double length, double gap1, double gap2, const std::string& tag);
@@ -427,6 +451,18 @@ private:
 
     /// Set the folded position of all panels after a panel again.
     void place(int panel);
+
+    /// The solids of a bend in the folded position.
+    std::vector<TopoDS_Shape> foldedBend(const Bend& bend) const;
+
+    /**
+     * Cut a new flange and an earlier flange, if the two collide in the folded part. The
+     * earlier flange is on an adjacent edge of the same panel, or it is of the same feature.
+     * The cut is on the plane between their inner edges, with half of the gap on each side.
+     * The panels and the bends of each flange stay on their side of the plane at all depths
+     * of the sheet. A collision after the cut gives an error.
+     */
+    void miterFolded(int bendIndex, double gap, const std::string& tag);
 
     /// The folded position of a panel after a bend, from the position of the panel before it.
     gp_Trsf afterBend(

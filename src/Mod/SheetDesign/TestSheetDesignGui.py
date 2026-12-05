@@ -634,3 +634,47 @@ class TestSheetDesignGui(unittest.TestCase):
         children = flats[0].ViewObject.Proxy.claimChildren()
         self.assertEqual(len(children), 1)
         self.assertIn(children[0], part.Group)
+
+    # -------------------------------------------------------------------------- cut by solid
+
+    def test_cut_by_solid_command_and_panel(self):
+        product = self.doc.addObject("Part::Feature", "Product")
+        product.Shape = Part.makeBox(20, 10, 30, V(40, 20, -10))
+        self.doc.recompute()
+        FreeCADGui.activateWorkbench("SheetDesignWorkbench")
+        FreeCADGui.Selection.clearSelection()
+        FreeCADGui.Selection.addSelection(self.flange)
+        FreeCADGui.Selection.addSelection(product)
+        FreeCADGui.runCommand("SheetDesign_CutBySolid")
+        cut = self.doc.getObject("CutBySolid")
+        self.assertIsNotNone(cut)
+        self.assertTrue(cut.isValid(), cut.getStatusString())
+        self.assertIs(cut.Tool, product)
+        # The product stays visible. The source is hidden.
+        self.assertTrue(product.ViewObject.Visibility)
+        self.assertFalse(self.flange.ViewObject.Visibility)
+        panel = SheetDesignViewProviders.ACTIVE_PANEL
+        self.assertEqual(panel.form.toolLabel.text(), "Product")
+        self.assertEqual(panel.form.insertion.currentIndex(), 0)
+        closed = cut.Shape.Volume
+        panel.form.insertion.setCurrentIndex(5)  # From +Y: the product moves along -Y.
+        self.assertEqual(cut.InsertionDirection, V(0, -1, 0))
+        self.assertTrue(cut.isValid(), cut.getStatusString())
+        self.assertLess(cut.Shape.Volume, closed)
+        panel.accept()
+        FreeCADGui.Control.closeDialog()
+        self.assertEqual(cut.InsertionDirection, V(0, -1, 0))
+
+    def test_cut_by_solid_panel_shows_a_direction_that_is_not_in_the_list(self):
+        product = self.doc.addObject("Part::Feature", "Product")
+        product.Shape = Part.makeBox(20, 10, 30, V(40, 20, -10))
+        cut = self.add("SheetDesign::CutBySolid", "CutBySolid")
+        cut.Source = self.base
+        cut.Tool = product
+        cut.InsertionDirection = V(0.6, 0.8, 0)
+        self.doc.recompute()
+        panel = self.open_panel(cut)
+        combo = panel.form.insertion
+        self.assertEqual(combo.currentIndex(), combo.count() - 1)
+        self.assertIn("0.600", combo.currentText())
+        self.close_panel(accept=False)

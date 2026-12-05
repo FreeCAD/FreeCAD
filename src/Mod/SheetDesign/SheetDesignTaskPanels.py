@@ -688,6 +688,59 @@ class TaskForm(TaskPanel):
         self.form.toolLabel.setText(f"{label_of(tool)} ({', '.join(subs)})" if tool else "")
 
 
+class TaskCutBySolid(TaskPanel):
+    ui_file = "TaskCutBySolid.ui"
+    title = "Cut by Solid"
+    icon = "SheetDesign_CutBySolid"
+
+    #: The entries of the insertion list: the text and the direction of the motion of the solid,
+    #: in the coordinates of the solid.
+    INSERTIONS = (
+        ("None", FreeCAD.Vector(0, 0, 0)),
+        ("From the top (+Z)", FreeCAD.Vector(0, 0, -1)),
+        ("From the bottom (-Z)", FreeCAD.Vector(0, 0, 1)),
+        ("From +X", FreeCAD.Vector(-1, 0, 0)),
+        ("From -X", FreeCAD.Vector(1, 0, 0)),
+        ("From +Y", FreeCAD.Vector(0, -1, 0)),
+        ("From -Y", FreeCAD.Vector(0, 1, 0)),
+    )
+
+    def setup(self):
+        combo = self.form.insertion
+        combo.blockSignals(True)
+        combo.clear()
+        for text, _direction in self.INSERTIONS:
+            combo.addItem(translate("SheetDesign", text))
+        combo.setCurrentIndex(self.insertion_index())
+        combo.blockSignals(False)
+        combo.currentIndexChanged.connect(self.insertion_changed)
+
+    def insertion_index(self):
+        """The entry of the direction of the feature. A different direction adds an entry."""
+        current = self.obj.InsertionDirection
+        for index, (_text, direction) in enumerate(self.INSERTIONS):
+            if current.Length < 1e-9 and direction.Length < 1e-9:
+                return index
+            if current.Length > 1e-9 and direction.Length > 1e-9:
+                if current.normalize().distanceToPoint(direction) < 1e-9:
+                    return index
+        combo = self.form.insertion
+        if combo.count() == len(self.INSERTIONS):
+            text = translate("SheetDesign", "Other ({:.3f}, {:.3f}, {:.3f})")
+            combo.addItem(text.format(*current))
+        return len(self.INSERTIONS)
+
+    def insertion_changed(self, index):
+        if index >= len(self.INSERTIONS):
+            return
+        self.obj.InsertionDirection = self.INSERTIONS[index][1]
+        self.changed()
+
+    def update(self):
+        super().update()
+        self.form.toolLabel.setText(label_of(self.obj.Tool))
+
+
 class TaskPerforation(TaskPanel):
     ui_file = "TaskPerforation.ui"
     title = "Perforation"
@@ -711,6 +764,7 @@ PANELS = {
     "SheetDesign::BasePanel": TaskBasePanel,
     "SheetDesign::Flange": TaskFlange,
     "SheetDesign::Cut": TaskCut,
+    "SheetDesign::CutBySolid": TaskCutBySolid,
     "SheetDesign::FoldBlank": TaskFoldBlank,
     "SheetDesign::Unfold": TaskUnfold,
     "SheetDesign::FlatPattern": TaskFlatPattern,

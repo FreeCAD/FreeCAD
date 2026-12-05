@@ -38,6 +38,7 @@
 #include <BRepClass_FaceClassifier.hxx>
 #include <BRepGProp.hxx>
 #include <BRepOffsetAPI_MakeThickSolid.hxx>
+#include <BRepPrimAPI_MakeBox.hxx>
 #include <BRepPrimAPI_MakePrism.hxx>
 #include <BRepPrimAPI_MakeRevol.hxx>
 #include <BRep_Builder.hxx>
@@ -74,6 +75,8 @@
 #include <TopTools_MapOfShape.hxx>
 #include <BRep_Tool.hxx>
 #include <gp_Cylinder.hxx>
+#include <gp_Sphere.hxx>
+#include <gp_Torus.hxx>
 #include <deque>
 #include <TopLoc_Location.hxx>
 #include <TopTools_ListOfShape.hxx>
@@ -85,6 +88,7 @@
 #include <gp_Vec2d.hxx>
 
 #include <Base/Exception.h>
+#include <Mod/Part/App/TopoShape.h>
 
 #include "SheetModel.h"
 
@@ -191,6 +195,19 @@ double volumeOf(const TopoDS_Shape& shape)
         BRepGProp::VolumeProperties(shape, props);
     }
     return props.Mass();
+}
+
+/// The volume that two shapes have in common. Zero if their boxes do not overlap.
+double commonVolume(const TopoDS_Shape& a, const TopoDS_Shape& b)
+{
+    if (!boxesOverlap(a, b)) {
+        return 0.0;
+    }
+    BRepAlgoAPI_Common common(a, b);
+    if (!common.IsDone() || common.HasErrors()) {
+        throw Base::CADKernelError("Sheet design: the common operation with the solid failed");
+    }
+    return volumeOf(common.Shape());
 }
 
 /// Make sure that a solid has its material on the inner side. Gives the volume of the solid.
@@ -1130,9 +1147,11 @@ int SheetModel::addFlange(
     bends[bendIndex].farEnd = b2;
 
     if (options.autoMiter) {
-        // Two flanges on adjacent edges of one panel can overlap in the flat pattern, for
-        // example with the bend lines inside the panel, or at an inner corner. Cut the two on
-        // the line through the point where their bend lines meet, in the middle between them.
+        miterFolded(bendIndex, options.miterGap, tag);
+        // Two flanges on adjacent edges of one panel can also overlap in the flat pattern
+        // only, for example two flanges at an inner corner that bend to opposite sides. Cut
+        // the two on the line through the point where their bend lines meet, in the middle
+        // between them.
         const double big = 1.0e4;
         auto cutShape = [](const TopoDS_Shape& shape, const TopoDS_Face& tool) {
             BRepAlgoAPI_Cut op(shape, tool);
@@ -1204,6 +1223,284 @@ int SheetModel::addFlange(
         }
     }
     return bendIndex;
+}
+
+namespace
+{
+
+/// The feature of a flange panel: its tag without the number of the edge ("Flange_2").
+std::string featureOf(const std::string& tag)
+{
+    const std::size_t mark = tag.rfind('_');
+    if (mark == std::string::npos || mark + 1 == tag.size()) {
+        return tag;
+    }
+    for (std::size_t i = mark + 1; i < tag.size(); ++i) {
+        if (tag[i] < '0' || tag[i] > '9') {
+            return tag;
+        }
+    }
+    return tag.substr(0, mark);
+}
+
+/// The solid of a panel in its folded position.
+TopoDS_Shape foldedPanel(const Panel& panel, double t)
+{
+    BRepPrimAPI_MakePrism prism(panel.profile, gp_Vec(0.0, 0.0, t));
+    return prism.Shape().Moved(TopLoc_Location(panel.folded));
+}
+
+}  // namespace
+
+std::vector<TopoDS_Shape> SheetModel::foldedBend(const Bend& bend) const
+{
+    const double t = params.thickness;
+    std::vector<TopoDS_Shape> result;
+    if (bend.plain) {
+        result.push_back(revolveBend(bend, t));
+    }
+    else {
+        for (const TopoDS_Face& zone : facesOf(bend.strip)) {
+            result.push_back(wrapBendFace(bend, zone, t));
+        }
+    }
+    for (TopoDS_Shape& solid : result) {
+        double volume = 0.0;
+        solid = orientSolid(solid, volume).Moved(TopLoc_Location(panels[bend.parentPanel].folded));
+    }
+    return result;
+}
+
+void SheetModel::miterFolded(int bendIndex, double gap, const std::string& tag)
+{
+    // Two flanges can collide in the folded part: flanges on adjacent edges of one panel, or
+    // flanges on edges of different panels, for example the lips on the top edges of the walls
+    // of a tray. Cut the two on the plane that divides them equally: the plane between the
+    // inner edges of the two flanges. Each panel and each bend stays fully on its own side of
+    // the plane, at all depths of the sheet. On different panels, only flanges of one feature:
+    // the flaps of a box are separate features, and they overlap on purpose.
+    const double t = params.thickness;
+    const double big = 1.0e4;
+    const double minVolume = 1.0e-6;
+    const int myPanel = bends[bendIndex].childPanel;
+
+    // The inner edge of the panel of a flange (the side at the bend), at the middle of the
+    // sheet, in the folded position.
+    auto innerEdge = [&](const Bend& bend, gp_Pnt& p, gp_Pnt& q) {
+        const gp_Vec2d shift = gp_Vec2d(bend.normal) * bend.allowance;
+        const gp_Trsf& place = panels[bend.childPanel].folded;
+        p = to3d(bend.start.Translated(shift), t / 2.0).Transformed(place);
+        q = to3d(bend.end.Translated(shift), t / 2.0).Transformed(place);
+    };
+    auto collide = [&](const std::vector<TopoDS_Shape>& first,
+                       const std::vector<TopoDS_Shape>& second) {
+        double volume = 0.0;
+        for (const TopoDS_Shape& x : first) {
+            for (const TopoDS_Shape& y : second) {
+                volume += commonVolume(x, y);
+            }
+        }
+        return volume;
+    };
+    auto pieces = [&](const Bend& bend) {
+        std::vector<TopoDS_Shape> result = foldedBend(bend);
+        result.push_back(foldedPanel(panels[bend.childPanel], t));
+        return result;
+    };
+
+    for (int index = 0; index < bendIndex; ++index) {
+        Bend& mine = bends[bendIndex];
+        Bend& other = bends[index];
+        const int otherPanel = other.childPanel;
+        if (other.closing || otherPanel == mine.parentPanel || other.parentPanel == myPanel) {
+            continue;
+        }
+        if (other.parentPanel != mine.parentPanel
+            && featureOf(panels[otherPanel].tag) != featureOf(panels[myPanel].tag)) {
+            continue;
+        }
+        if (collide(pieces(mine), pieces(other)) <= minVolume) {
+            continue;
+        }
+        // The two inner edges must meet at a corner: lines that are not parallel and that
+        // come near each other, near an end of each edge.
+        gp_Pnt p1, q1, p2, q2;
+        innerEdge(mine, p1, q1);
+        innerEdge(other, p2, q2);
+        gp_Vec d1(p1, q1);
+        gp_Vec d2(p2, q2);
+        const double length1 = d1.Magnitude();
+        const double length2 = d2.Magnitude();
+        if (length1 <= tol || length2 <= tol) {
+            continue;
+        }
+        d1 /= length1;
+        d2 /= length2;
+        const gp_Vec cross = d1.Crossed(d2);
+        if (cross.Magnitude() < 1.0e-6) {
+            continue;  // Parallel flanges: no corner between them.
+        }
+        // The nearest points of the two lines.
+        const gp_Vec w(p2, p1);
+        const double b = d1.Dot(d2);
+        const double denom = 1.0 - b * b;
+        const double s1 = (b * d2.Dot(w) - d1.Dot(w)) / denom;
+        const double s2 = (d2.Dot(w) - b * d1.Dot(w)) / denom;
+        const gp_Pnt c1 = p1.Translated(d1 * s1);
+        const gp_Pnt c2 = p2.Translated(d2 * s2);
+        const double reach = 4.0 * (mine.radius + other.radius + 2.0 * t) + gap;
+        if (c1.Distance(c2) > t || s1 < -reach || s1 > length1 + reach || s2 < -reach
+            || s2 > length2 + reach) {
+            continue;
+        }
+        const gp_Pnt meet((c1.XYZ() + c2.XYZ()) / 2.0);
+        // From the corner along each inner edge, into the flange.
+        const gp_Vec u1 = s1 > length1 / 2.0 ? -d1 : d1;
+        const gp_Vec u2 = s2 > length2 / 2.0 ? -d2 : d2;
+        gp_Vec normal = u1 - u2;
+        if (normal.Magnitude() < 1.0e-6) {
+            continue;
+        }
+        normal.Normalize();
+        const double meetLevel = normal.Dot(gp_Vec(meet.XYZ()));
+
+        auto cutFace = [](const TopoDS_Shape& shape, const TopoDS_Face& tool) {
+            BRepAlgoAPI_Cut op(shape, tool);
+            if (!op.IsDone() || op.HasErrors()) {
+                throw Base::CADKernelError("Sheet design: cannot make the miter");
+            }
+            return facesOf(op.Shape());
+        };
+
+        // Keep the part of a panel on its own side of the plane, half of the gap from it.
+        // side: +1 for this flange, -1 for the other.
+        auto trimPanel = [&](int panel, double side) {
+            const gp_Trsf toFlat = panels[panel].folded.Inverted();
+            const gp_Pnt origin = meet.Transformed(toFlat);
+            const gp_Vec n = normal.Transformed(toFlat) * side;
+            // Keep n.x x + n.y y + n.z z >= level at z = 0 and at z = t.
+            const gp_Vec2d inPlane(n.X(), n.Y());
+            const double size = inPlane.Magnitude();
+            if (size < 1.0e-3) {
+                throw Base::ValueError(
+                    "Sheet design: two flanges collide, and the plane between them is parallel to "
+                    "a flange"
+                );
+            }
+            const double level = gap / 2.0 + n.Dot(gp_Vec(origin.XYZ())) + std::max(0.0, -n.Z() * t);
+            const gp_Dir2d keep(inPlane);
+            const gp_Pnt2d onLine(keep.X() * level / size, keep.Y() * level / size);
+            const gp_Vec2d along(-keep.Y(), keep.X());
+            const gp_Vec2d away = gp_Vec2d(keep) * -big;
+            const TopoDS_Face tool = makeFlatQuad(
+                onLine.Translated(along * -big),
+                onLine.Translated(along * big),
+                onLine.Translated(along * big + away),
+                onLine.Translated(along * -big + away)
+            );
+            const std::vector<TopoDS_Face> profile = cutFace(panels[panel].profile, tool);
+            if (profile.size() != 1) {
+                throw Base::ValueError("Sheet design: the miter removes a flange or divides it");
+            }
+            panels[panel].profile = profile.front();
+            panels[panel].solid.Nullify();
+            origins.push_back(
+                {tag + "_Miter", panel, onLine.Translated(along * -big), onLine.Translated(along * big)}
+            );
+        };
+
+        // Keep the part of a bend on its own side of the plane. The plane cuts the cylinders
+        // of the bend on a curve: in the flat strip, the limit position along the bend line
+        // for each position across it. A line through samples of the curve, moved by the
+        // largest chord error, is the cut.
+        auto trimBend = [&](Bend& bend, double side) {
+            const BendFrame frame(bend, t);
+            const double turn = bend.angle / bend.allowance;
+            const gp_Dir xDir = bend.up ? gp_Dir(0.0, 0.0, -1.0) : gp_Dir(0.0, 0.0, 1.0);
+            const gp_Ax3 system(frame.center, frame.axisDir, xDir);
+            const gp_Trsf& place = panels[bend.parentPanel].folded;
+            // The signed distance from the plane, at a position across the bend, a position
+            // along the bend line, and a radius.
+            auto distance = [&](double across, double along, double radius) {
+                const double angle = across * turn;
+                const gp_Vec radial = gp_Vec(system.XDirection()) * std::cos(angle)
+                    + gp_Vec(system.YDirection()) * std::sin(angle);
+                const gp_Pnt point
+                    = frame.center
+                          .Translated(gp_Vec(frame.axisDir) * (frame.sign * along) + radial * radius)
+                          .Transformed(place);
+                return side * (normal.Dot(gp_Vec(point.XYZ())) - meetLevel) - gap / 2.0;
+            };
+            const double slope = distance(0.0, 1.0, bend.radius) - distance(0.0, 0.0, bend.radius);
+            if (std::fabs(slope) < 1.0e-3) {
+                return;  // The plane is parallel to the bend line. The check below decides.
+            }
+            // The limit for one position across: the position along where the distance is
+            // zero, for the inner and for the outer cylinder. Keep the stricter one.
+            auto limit = [&](double across) {
+                const double inner = -distance(across, 0.0, bend.radius) / slope;
+                const double outer = -distance(across, 0.0, bend.radius + t) / slope;
+                return slope > 0.0 ? std::max(inner, outer) : std::min(inner, outer);
+            };
+            const int count = 32;
+            std::vector<double> limits;
+            double error = 0.0;
+            for (int i = 0; i <= count; ++i) {
+                limits.push_back(limit(bend.allowance * i / count));
+            }
+            for (int i = 0; i < count; ++i) {
+                const double middle = limit(bend.allowance * (i + 0.5) / count);
+                error = std::max(error, std::fabs(middle - (limits[i] + limits[i + 1]) / 2.0));
+            }
+            const double keep = slope > 0.0 ? 1.0 : -1.0;
+            gp_Vec2d alongDir(bend.start, bend.end);
+            alongDir.Normalize();
+            const gp_Vec2d acrossDir(bend.normal);
+            auto flat = [&](double across, double along) {
+                return bend.start.Translated(alongDir * along + acrossDir * across);
+            };
+            BRepBuilderAPI_MakePolygon polygon;
+            const double margin = error + 1.0e-6;
+            const double outside = 1.0 + bend.allowance;
+            polygon.Add(to3d(flat(-outside, limits.front() + keep * margin)));
+            for (int i = 0; i <= count; ++i) {
+                polygon.Add(to3d(flat(bend.allowance * i / count, limits[i] + keep * margin)));
+            }
+            polygon.Add(to3d(flat(bend.allowance + outside, limits.back() + keep * margin)));
+            polygon.Add(to3d(flat(bend.allowance + outside, -keep * big)));
+            polygon.Add(to3d(flat(-outside, -keep * big)));
+            polygon.Close();
+            const TopoDS_Face tool
+                = BRepBuilderAPI_MakeFace(gp_Pln(gp::XOY()), polygon.Wire(), Standard_True).Face();
+            if (!boxesOverlap(bend.strip, tool)) {
+                return;
+            }
+            std::vector<TopoDS_Face> strip = cutFace(bend.strip, tool);
+            if (strip.empty()) {
+                throw Base::ValueError("Sheet design: the miter removes a bend");
+            }
+            TopoDS_Compound zones;
+            BRep_Builder builder;
+            builder.MakeCompound(zones);
+            for (const TopoDS_Face& zone : strip) {
+                builder.Add(zones, zone);
+            }
+            bend.strip = strip.size() == 1 ? TopoDS_Shape(strip.front()) : TopoDS_Shape(zones);
+            bend.plain = false;
+        };
+
+        trimPanel(myPanel, 1.0);
+        trimPanel(otherPanel, -1.0);
+        trimBend(mine, 1.0);
+        trimBend(other, -1.0);
+
+        if (collide(pieces(mine), pieces(other)) > minVolume) {
+            throw Base::ValueError(
+                "Sheet design: the automatic miter cannot separate two flanges at a corner. Make "
+                "the flanges shorter at the corner with Gap1 or Gap2"
+            );
+        }
+    }
 }
 
 gp_Trsf SheetModel::afterBend(
@@ -1506,6 +1803,445 @@ int SheetModel::cut(const TopoDS_Shape& faces, bool flat, const std::string& tag
         if (!used) {
             throw Base::ValueError("Sheet design: the cut profile is not in the plane of a panel");
         }
+    }
+    return changed;
+}
+
+namespace
+{
+
+/// A box solid around a bounding box in x and y, with a margin, from z0 to z1.
+TopoDS_Shape levelBox(const Bnd_Box& box, double z0, double z1)
+{
+    double x0 = 0.0;
+    double y0 = 0.0;
+    double bz0 = 0.0;
+    double x1 = 0.0;
+    double y1 = 0.0;
+    double bz1 = 0.0;
+    box.Get(x0, y0, bz0, x1, y1, bz1);
+    const double margin = 1.0;
+    return BRepPrimAPI_MakeBox(
+               gp_Pnt(x0 - margin, y0 - margin, z0),
+               gp_Pnt(x1 + margin, y1 + margin, z1)
+    )
+        .Shape();
+}
+
+/// A rectangle face in the plane z = level, larger than a bounding box in x and y.
+TopoDS_Face levelFace(const Bnd_Box& box, double level)
+{
+    double x0 = 0.0;
+    double y0 = 0.0;
+    double z0 = 0.0;
+    double x1 = 0.0;
+    double y1 = 0.0;
+    double z1 = 0.0;
+    box.Get(x0, y0, z0, x1, y1, z1);
+    const double margin = 1.0;
+    BRepBuilderAPI_MakePolygon poly(
+        gp_Pnt(x0 - margin, y0 - margin, level),
+        gp_Pnt(x1 + margin, y0 - margin, level),
+        gp_Pnt(x1 + margin, y1 + margin, level),
+        gp_Pnt(x0 - margin, y1 + margin, level),
+        Standard_True
+    );
+    BRepBuilderAPI_MakeFace face(gp_Pln(gp_Pnt(0.0, 0.0, level), gp::DZ()), poly.Wire(), Standard_True);
+    return face.Face();
+}
+
+/// Move a face in a horizontal plane to the plane z = 0, with the normal +z.
+TopoDS_Face toFloor(const TopoDS_Face& face)
+{
+    const gp_Pln plane = BRepAdaptor_Surface(face).Plane();
+    gp_Trsf drop;
+    drop.SetTranslation(gp_Vec(0.0, 0.0, -plane.Location().Z()));
+    TopoDS_Face moved = TopoDS::Face(BRepBuilderAPI_Transform(face, drop, Standard_True).Shape());
+    double nz = plane.Axis().Direction().Z();
+    if (face.Orientation() == TopAbs_REVERSED) {
+        nz = -nz;
+    }
+    if (nz < 0.0) {
+        moved.Reverse();
+    }
+    return moved;
+}
+
+/// The union of faces in the plane z = 0.
+TopoDS_Shape unionFlat(const std::vector<TopoDS_Shape>& faces)
+{
+    if (faces.empty()) {
+        return {};
+    }
+    if (faces.size() == 1) {
+        return faces.front();
+    }
+    return unify(fuseAll(faces, false));
+}
+
+/**
+ * The projection of a solid along z on the plane z = 0, as faces in that plane.
+ *
+ * The result is the union of sections of the solid at levels, and of the horizontal planar
+ * faces of the solid. The levels include the height of each vertex, and the height where an
+ * analytic surface has its outline: the equator of a sphere, the axis of a horizontal
+ * cylinder. Thus the result is exact for planar and analytic solids. Between two levels, the
+ * outline of a free-form surface can go out of the result by a small distance. The clearance
+ * of the cut is larger than that distance.
+ */
+std::vector<TopoDS_Shape> projectAlongZ(const TopoDS_Shape& part)
+{
+    Bnd_Box box;
+    BRepBndLib::AddOptimal(part, box, Standard_False, Standard_False);
+    if (box.IsVoid()) {
+        return {};
+    }
+    double x0 = 0.0;
+    double y0 = 0.0;
+    double z0 = 0.0;
+    double x1 = 0.0;
+    double y1 = 0.0;
+    double z1 = 0.0;
+    box.Get(x0, y0, z0, x1, y1, z1);
+
+    const double eps = 1.0e-4;
+    std::vector<double> marks;
+    for (TopExp_Explorer ex(part, TopAbs_VERTEX); ex.More(); ex.Next()) {
+        marks.push_back(BRep_Tool::Pnt(TopoDS::Vertex(ex.Current())).Z());
+    }
+
+    std::vector<TopoDS_Shape> pieces;
+    for (TopExp_Explorer ex(part, TopAbs_FACE); ex.More(); ex.Next()) {
+        const TopoDS_Face face = TopoDS::Face(ex.Current());
+        BRepAdaptor_Surface surface(face);
+        switch (surface.GetType()) {
+            case GeomAbs_Plane:
+                if (std::fabs(surface.Plane().Axis().Direction().Z()) > 1.0 - 1.0e-9) {
+                    pieces.push_back(toFloor(face));
+                }
+                break;
+            case GeomAbs_Sphere:
+                marks.push_back(surface.Sphere().Location().Z());
+                break;
+            case GeomAbs_Cylinder:
+                if (std::fabs(surface.Cylinder().Axis().Direction().Z()) < 1.0e-9) {
+                    marks.push_back(surface.Cylinder().Location().Z());
+                }
+                break;
+            case GeomAbs_Torus:
+                if (std::fabs(surface.Torus().Axis().Direction().Z()) > 1.0 - 1.0e-9) {
+                    marks.push_back(surface.Torus().Location().Z());
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    // Levels near each mark, on the two sides of it, and levels at equal steps between them.
+    // No level is on a mark: a section in the plane of a horizontal face is not reliable.
+    std::vector<double> levels;
+    for (double mark : marks) {
+        levels.push_back(mark - eps);
+        levels.push_back(mark + eps);
+    }
+    const int steps = std::clamp(static_cast<int>(std::ceil((z1 - z0) / 0.5)), 4, 64);
+    for (int i = 0; i < steps; ++i) {
+        const double level = z0 + (z1 - z0) * (i + 0.5) / steps;
+        const bool nearMark = std::any_of(marks.begin(), marks.end(), [&](double mark) {
+            return std::fabs(level - mark) < 2.0 * eps;
+        });
+        if (!nearMark) {
+            levels.push_back(level);
+        }
+    }
+    std::sort(levels.begin(), levels.end());
+    levels.erase(
+        std::unique(levels.begin(), levels.end(), [](double a, double b) { return b - a < 1.0e-7; }),
+        levels.end()
+    );
+
+    for (double level : levels) {
+        if (level <= z0 || level >= z1) {
+            continue;
+        }
+        BRepAlgoAPI_Common section(part, levelFace(box, level));
+        if (!section.IsDone() || section.HasErrors()) {
+            throw Base::CADKernelError("Sheet design: a section of the solid failed");
+        }
+        for (const TopoDS_Face& face : facesOf(section.Shape())) {
+            pieces.push_back(toFloor(face));
+        }
+    }
+    return pieces;
+}
+
+/**
+ * The faces that an edge in the plane z = 0 covers when it moves along a vector in that plane.
+ *
+ * The edge is first divided where its tangent is parallel to the vector. Each part then goes
+ * in one direction across the vector, thus it and its moved copy make a face with no loop.
+ */
+void addSweptEdge(const TopoDS_Edge& edge, const gp_Vec& move, std::vector<TopoDS_Shape>& faces)
+{
+    if (BRep_Tool::Degenerated(edge)) {
+        return;
+    }
+    TopLoc_Location location;
+    double first = 0.0;
+    double last = 0.0;
+    Handle(Geom_Curve) curve = BRep_Tool::Curve(edge, location, first, last);
+    if (curve.IsNull()) {
+        return;
+    }
+    if (!location.IsIdentity()) {
+        curve = Handle(Geom_Curve)::DownCast(curve->Transformed(location.Transformation()));
+    }
+    auto side = [&](double u) {
+        gp_Pnt p;
+        gp_Vec d;
+        curve->D1(u, p, d);
+        return d.X() * move.Y() - d.Y() * move.X();
+    };
+
+    std::vector<double> splits {first};
+    const int samples = 64;
+    double before = first;
+    double sideBefore = side(first);
+    for (int i = 1; i <= samples; ++i) {
+        const double u = first + (last - first) * i / samples;
+        const double sideNow = side(u);
+        if (sideBefore * sideNow < 0.0) {
+            double a = before;
+            double b = u;
+            for (int k = 0; k < 50; ++k) {
+                const double m = (a + b) / 2.0;
+                if (side(a) * side(m) <= 0.0) {
+                    b = m;
+                }
+                else {
+                    a = m;
+                }
+            }
+            splits.push_back((a + b) / 2.0);
+        }
+        before = u;
+        sideBefore = sideNow;
+    }
+    splits.push_back(last);
+
+    gp_Trsf shift;
+    shift.SetTranslation(move);
+    for (std::size_t i = 0; i + 1 < splits.size(); ++i) {
+        const double a = splits[i];
+        const double b = splits[i + 1];
+        if (b - a < 1.0e-12) {
+            continue;
+        }
+        const gp_Pnt pa = curve->Value(a);
+        const gp_Pnt pb = curve->Value(b);
+        // The part goes in one direction across the vector, thus the area of the swept face
+        // is the cross product of its chord and the vector.
+        const double swept = (pb.X() - pa.X()) * move.Y() - (pb.Y() - pa.Y()) * move.X();
+        if (std::fabs(swept) < 1.0e-9) {
+            continue;
+        }
+        const TopoDS_Edge near = BRepBuilderAPI_MakeEdge(curve, a, b).Edge();
+        const TopoDS_Edge far = TopoDS::Edge(
+            BRepBuilderAPI_Transform(near, shift, Standard_True).Shape()
+        );
+        BRepBuilderAPI_MakeWire wire;
+        wire.Add(near);
+        wire.Add(BRepBuilderAPI_MakeEdge(pb, pb.Translated(move)).Edge());
+        wire.Add(TopoDS::Edge(far.Reversed()));
+        wire.Add(BRepBuilderAPI_MakeEdge(pa.Translated(move), pa).Edge());
+        if (!wire.IsDone()) {
+            throw Base::CADKernelError("Sheet design: cannot make the path of the solid");
+        }
+        TopoDS_Wire loop = wire.Wire();
+        if (swept < 0.0) {
+            loop.Reverse();
+        }
+        BRepBuilderAPI_MakeFace face(gp_Pln(gp::XOY()), loop, Standard_True);
+        if (!face.IsDone()) {
+            throw Base::CADKernelError("Sheet design: cannot make the path of the solid");
+        }
+        faces.push_back(face.Face());
+    }
+}
+
+/// The region that a region in the plane z = 0 covers when it moves along a vector in that plane.
+TopoDS_Shape sweepFlat(const TopoDS_Shape& region, const gp_Vec& move)
+{
+    std::vector<TopoDS_Shape> faces;
+    gp_Trsf shift;
+    shift.SetTranslation(move);
+    for (const TopoDS_Face& face : facesOf(region)) {
+        faces.push_back(face);
+        faces.push_back(BRepBuilderAPI_Transform(face, shift, Standard_True).Shape());
+    }
+    TopTools_IndexedMapOfShape edges;
+    TopExp::MapShapes(region, TopAbs_EDGE, edges);
+    for (int i = 1; i <= edges.Extent(); ++i) {
+        addSweptEdge(TopoDS::Edge(edges(i)), move, faces);
+    }
+    return unionFlat(faces);
+}
+
+/// A region in the plane z = 0, made larger by a distance. The corners become arcs.
+TopoDS_Shape growFlat(const TopoDS_Shape& region, double distance)
+{
+    if (distance <= tol) {
+        return region;
+    }
+    std::vector<TopoDS_Shape> grown;
+    for (const TopoDS_Face& face : facesOf(region)) {
+        const TopoDS_Shape offset
+            = Part::TopoShape(face).makeOffset2D(distance, 0, false, false, false);
+        for (const TopoDS_Face& part : facesOf(offset)) {
+            grown.push_back(part);
+        }
+    }
+    if (grown.empty()) {
+        throw Base::CADKernelError("Sheet design: the clearance of the cut failed");
+    }
+    return unionFlat(grown);
+}
+
+}  // namespace
+
+int SheetModel::cutBySolid(
+    const TopoDS_Shape& solid,
+    const gp_Vec& insertion,
+    double clearance,
+    const std::string& tag
+)
+{
+    if (TopExp_Explorer(solid, TopAbs_SOLID).More() == Standard_False) {
+        throw Base::ValueError("Sheet design: the tool of Cut by Solid must be a solid");
+    }
+    const double t = params.thickness;
+    const double touch = 1.0e-6;
+
+    // Cut by Solid cuts panels only. A solid in a bend would leave material in the bend.
+    for (std::size_t i = 0; i < bends.size(); ++i) {
+        const Bend& bend = bends[i];
+        if (bend.closing) {
+            continue;
+        }
+        std::vector<TopoDS_Shape> parts;
+        if (bend.plain) {
+            parts.push_back(revolveBend(bend, t));
+        }
+        else {
+            for (const TopoDS_Face& zone : facesOf(bend.strip)) {
+                parts.push_back(wrapBendFace(bend, zone, t));
+            }
+        }
+        for (const TopoDS_Shape& part : parts) {
+            double volume = 0.0;
+            const TopoDS_Shape oriented = orientSolid(part, volume);
+            const TopoDS_Shape folded = oriented.Moved(
+                TopLoc_Location(panels[bend.parentPanel].folded)
+            );
+            if (commonVolume(folded, solid) > touch) {
+                throw Base::ValueError(
+                    "Sheet design: the solid touches a bend. Cut by Solid cuts only panels. Move "
+                    "the solid away from the bend, or make the clearance at the bend with a Cut"
+                );
+            }
+        }
+    }
+
+    const double inPlane = std::sin(0.5 * M_PI / 180.0);
+    const double normal = std::cos(0.5 * M_PI / 180.0);
+    std::vector<TopoDS_Shape> regions(panels.size());
+    for (std::size_t i = 0; i < panels.size(); ++i) {
+        const Panel& panel = panels[i];
+        const gp_Trsf toFlat = panel.folded.Inverted();
+        const TopoDS_Shape local = solid.Moved(TopLoc_Location(toFlat));
+        TopoDS_Shape slab = panel.solid;
+        if (slab.IsNull()) {
+            slab = BRepPrimAPI_MakePrism(panel.profile, gp_Vec(0.0, 0.0, t)).Shape();
+        }
+        // Only a panel that the solid touches gets a cut.
+        if (commonVolume(local, slab) <= touch) {
+            continue;
+        }
+
+        Bnd_Box box;
+        BRepBndLib::Add(local, box);
+        BRepBndLib::Add(panel.profile, box);
+        double x0 = 0.0;
+        double y0 = 0.0;
+        double z0 = 0.0;
+        double x1 = 0.0;
+        double y1 = 0.0;
+        double z1 = 0.0;
+        box.Get(x0, y0, z0, x1, y1, z1);
+
+        gp_Vec direction = insertion.Transformed(toFlat);
+        const bool moves = direction.Magnitude() > 1.0e-9;
+        if (moves) {
+            direction.Normalize();
+        }
+        const double nz = moves ? direction.Z() : 0.0;
+        if (moves && std::fabs(nz) > inPlane && std::fabs(nz) < normal) {
+            throw Base::ValueError(
+                "Sheet design: the insertion direction must be parallel to each panel that the "
+                "solid touches, or at 90 degrees to it"
+            );
+        }
+
+        // The part of the solid that goes through the sheet of this panel.
+        double low = 0.0;
+        double high = t;
+        if (moves && nz <= -normal) {
+            low = z0 - 1.0;  // The solid moves to -z: all of it under the top side goes through.
+        }
+        else if (moves && nz >= normal) {
+            high = z1 + 1.0;
+        }
+        BRepAlgoAPI_Common through(local, levelBox(box, low, high));
+        if (!through.IsDone() || through.HasErrors()) {
+            throw Base::CADKernelError("Sheet design: the common operation with the solid failed");
+        }
+        TopoDS_Shape region = unionFlat(projectAlongZ(through.Shape()));
+        if (region.IsNull()) {
+            continue;
+        }
+        if (moves && std::fabs(nz) <= inPlane) {
+            // The solid came from the opposite direction: the cut goes on to the edge.
+            const double reach = 2.0 * std::sqrt(box.SquareExtent()) + 10.0;
+            region = sweepFlat(region, gp_Vec(-direction.X(), -direction.Y(), 0.0).Normalized() * reach);
+        }
+        regions[i] = growFlat(region, clearance);
+    }
+
+    int changed = 0;
+    for (std::size_t i = 0; i < panels.size(); ++i) {
+        if (regions[i].IsNull()) {
+            continue;
+        }
+        Panel& panel = panels[i];
+        BRepAlgoAPI_Cut op(panel.profile, regions[i]);
+        if (!op.IsDone() || op.HasErrors()) {
+            throw Base::CADKernelError("Sheet design: the cut operation failed");
+        }
+        if (!op.HasModified() && !op.HasDeleted()) {
+            continue;
+        }
+        const std::vector<TopoDS_Face> rest = facesOf(op.Shape());
+        if (rest.empty()) {
+            throw Base::ValueError("Sheet design: the cut removes a full panel");
+        }
+        if (rest.size() > 1) {
+            throw Base::ValueError("Sheet design: the cut divides a panel into parts");
+        }
+        panel.profile = rest.front();
+        panel.solid.Nullify();
+        addOrigins(regions[i], gp_Trsf(), tag + "_P" + std::to_string(i) + "_E", static_cast<int>(i));
+        ++changed;
     }
     return changed;
 }
