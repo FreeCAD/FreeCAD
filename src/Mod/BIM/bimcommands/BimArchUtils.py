@@ -455,41 +455,6 @@ class Arch_CloneComponent:
             FreeCAD.ActiveDocument.recompute()
 
 
-class Arch_IfcSpreadsheet:
-    "the Arch Schedule command definition"
-
-    def GetResources(self):
-        return {
-            "Pixmap": "Arch_Schedule",
-            "MenuText": QT_TRANSLATE_NOOP("Arch_IfcSpreadsheet", "New IFC Spreadsheet"),
-            "Accel": "I, S",
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "Arch_IfcSpreadsheet", "Creates a spreadsheet to store IFC properties of an object"
-            ),
-        }
-
-    def IsActive(self):
-        v = hasattr(FreeCADGui.getMainWindow().getActiveWindow(), "getSceneGraph")
-        return v
-
-    def Activated(self):
-        sel = FreeCADGui.Selection.getSelection()
-        FreeCAD.ActiveDocument.openTransaction(
-            translate("Arch", "Create IFC properties spreadsheet")
-        )
-        FreeCADGui.addModule("Arch")
-        FreeCADGui.Control.closeDialog()
-        if sel:
-            for o in sel:
-                FreeCADGui.doCommand(
-                    "Arch.makeIfcSpreadsheet(FreeCAD.ActiveDocument." + o.Name + ")"
-                )
-        else:
-            FreeCADGui.doCommand("Arch.makeIfcSpreadsheet()")
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCAD.ActiveDocument.recompute()
-
-
 class Arch_ToggleSubs:
     "the ToggleSubs command definition"
 
@@ -621,6 +586,5 @@ FreeCADGui.addCommand("Arch_Survey", Arch_Survey())
 FreeCADGui.addCommand("Arch_ToggleIfcBrepFlag", Arch_ToggleIfcBrepFlag())
 FreeCADGui.addCommand("Arch_Component", Arch_Component())
 FreeCADGui.addCommand("Arch_CloneComponent", Arch_CloneComponent())
-FreeCADGui.addCommand("Arch_IfcSpreadsheet", Arch_IfcSpreadsheet())
 FreeCADGui.addCommand("Arch_ToggleSubs", Arch_ToggleSubs())
 FreeCADGui.addCommand("Arch_MergeWalls", Arch_MergeWalls())
