@@ -1672,7 +1672,7 @@ class TaskPanel:
                 PathUtil.clearExpressionEngine(self.obj)
                 FreeCAD.ActiveDocument.removeObject(self.obj.Name)
             except Exception as ee:
-                Path.Log.debug("{}\n".format(ee))
+                Path.Log.debug(f"{ee}\n")
             FreeCAD.ActiveDocument.commitTransaction()
         self.cleanup(resetEdit)
         return True
