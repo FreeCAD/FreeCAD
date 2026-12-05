@@ -883,31 +883,61 @@ void TourOverlay::applyLayout()
     }
 
     const int chapterHeight = std::clamp(chapterContentHeight, chapterMinHeight, maxChapterHeight);
-    const bool chapterScrollBarVisible = chapterContentHeight > chapterHeight;
-
-    _chapters->setGeometry(layoutMargin, chapterTop, chapterWidth, chapterHeight);
-    _chapters->setVerticalScrollBarPolicy(
-        chapterScrollBarVisible ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff
-    );
-
-    const int leftLimit = layoutMargin + chapterWidth + layoutLeftGap;
-    const int rightLimit = width() - layoutMargin;
     const int topLimit = layoutMargin;
     const int bottomLimit = height() - layoutMargin;
     const bool rtl = layoutDirection() == Qt::RightToLeft;
 
-    const auto availableBubbleWidth = std::max(0, rightLimit - leftLimit);
-    const int bubbleWidth = availableBubbleWidth >= minBubbleWidth
-        ? std::min(availableBubbleWidth, maxBubbleWidth)
-        : std::max(1, availableBubbleWidth);
+    const auto placeBubble = [&](int leftLimit, int rightLimit) {
+        const auto availableBubbleWidth = std::max(0, rightLimit - leftLimit);
+        const int bubbleWidth = availableBubbleWidth >= minBubbleWidth
+            ? std::min(availableBubbleWidth, maxBubbleWidth)
+            : std::max(1, availableBubbleWidth);
 
-    _bubble->setFixedWidth(bubbleWidth);
-    _bubble->setMaximumHeight(std::max(1, bottomLimit - topLimit));
-    _bubble->layout()->invalidate();
-    _bubble->layout()->activate();
-    _bubble->adjustSize();
-    _bubble->move(
-        bubblePosition(_targetRect, _bubble->size(), leftLimit, rightLimit, topLimit, bottomLimit, chapterTop, rtl)
+        _bubble->setFixedWidth(bubbleWidth);
+        _bubble->setMaximumHeight(std::max(1, bottomLimit - topLimit));
+        _bubble->layout()->invalidate();
+        _bubble->layout()->activate();
+        _bubble->adjustSize();
+        _bubble->move(bubblePosition(
+            _targetRect,
+            _bubble->size(),
+            leftLimit,
+            rightLimit,
+            topLimit,
+            bottomLimit,
+            chapterTop,
+            rtl
+        ));
+    };
+    placeBubble(layoutMargin + chapterWidth + layoutLeftGap, width() - layoutMargin);
+
+    // Move the chapter list off the highlight: under the bubble if it fits, else to the right.
+    const QRect highlight = _targetRect.adjusted(-6, -6, 6, 6);  // same padding as paintEvent()
+    const auto covers = [&](const QPoint& pos, int listHeight) {
+        return !_targetRect.isNull()
+            && QRect(pos, QSize(chapterWidth, listHeight)).intersects(highlight);
+    };
+    const int rightX = width() - layoutMargin - chapterWidth;
+    QPoint chapterPos(layoutMargin, chapterTop);
+    int shownChapterHeight = chapterHeight;
+    if (covers(chapterPos, chapterHeight)) {
+        const int underY = _bubble->geometry().bottom() + std::lround(kBubbleGapEm * em);
+        const int underHeight = std::min(chapterHeight, bottomLimit - underY);
+        const QPoint under(std::min(_bubble->x(), rightX), underY);
+        if (underHeight >= std::min(chapterHeight, chapterFloorHeight)
+            && !covers(under, underHeight)) {
+            chapterPos = under;
+            shownChapterHeight = underHeight;
+        }
+        else if (!covers({rightX, chapterTop}, chapterHeight)) {
+            chapterPos = {rightX, chapterTop};
+            placeBubble(layoutMargin, rightX - layoutLeftGap);
+        }
+    }
+
+    _chapters->setGeometry(chapterPos.x(), chapterPos.y(), chapterWidth, shownChapterHeight);
+    _chapters->setVerticalScrollBarPolicy(
+        chapterContentHeight > shownChapterHeight ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff
     );
 }
 
