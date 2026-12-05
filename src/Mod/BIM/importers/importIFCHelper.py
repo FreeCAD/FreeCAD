@@ -98,7 +98,6 @@ def getPreferences():
         "MERGE_MODE_ARCH": params.get_param_arch("ifcImportModeArch"),
         "MERGE_MODE_STRUCT": params.get_param_arch("ifcImportModeStruct"),
         "CREATE_CLONES": params.get_param_arch("ifcCreateClones"),
-        "IMPORT_PROPERTIES": params.get_param_arch("ifcImportProperties"),
         "SPLIT_LAYERS": params.get_param_arch(
             "ifcSplitLayers"
         ),  # wall layer, not layer for visual props
