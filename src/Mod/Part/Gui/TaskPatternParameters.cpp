@@ -323,14 +323,16 @@ void TaskPatternParameters::setupPointPatternParameterUI(
     QObject* signalContext,
     App::PropertyLinkSub* pointObject,
     App::PropertyBool* relativeToFirst,
-    App::PropertyInteger* originPointIndex
+    App::PropertyInteger* originPointIndex,
+    App::PropertyBool* distanceBasedIndex
 )
 {
     pointParametersWidget = new PatternPointParametersWidget(parent);
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(pointParametersWidget);
-    pointParametersWidget->bindProperty(pointObject, relativeToFirst, originPointIndex);
+    pointParametersWidget
+        ->bindProperty(pointObject, relativeToFirst, originPointIndex, distanceBasedIndex);
 
     QObject::connect(
         pointParametersWidget,
@@ -499,6 +501,7 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         FCMD_OBJ_CMD(pattern, "PointObject = " + patternReferenceCommand(object, subnames));
         FCMD_OBJ_CMD(pattern, "RelativeToFirst = " << pointParametersWidget->getRelativeToFirst());
         FCMD_OBJ_CMD(pattern, "OriginPointIndex = " << pointParametersWidget->getOriginPointIndex());
+        FCMD_OBJ_CMD(pattern, "DistanceBasedIndex = " << pointParametersWidget->getDistanceBasedIndex());
         return;
     }
 

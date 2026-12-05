@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>316</width>
-    <height>117</height>
+    <height>137</height>
    </rect>
   </property>
   <layout class="QFormLayout" name="formLayout">
@@ -30,20 +30,27 @@
        </property>
       </widget>
      </item>
-     <item row="2" column="0" colspan="2">
+     <item row="2" column="1">
+      <widget class="QSpinBox" name="originPointIndex"/>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="originPointLabel">
+       <property name="text">
+        <string>Origin point index</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0" colspan="2">
       <widget class="QCheckBox" name="relativeToFirst">
        <property name="text">
         <string>Relative to first</string>
        </property>
       </widget>
      </item>
-     <item row="1" column="1">
-      <widget class="QSpinBox" name="originPointIndex"/>
-     </item>
-     <item row="1" column="0">
-      <widget class="QLabel" name="label">
+     <item row="3" column="0" colspan="2">
+      <widget class="QCheckBox" name="distanceBasedIndex">
        <property name="text">
-        <string>Origin point index</string>
+        <string>Distance-based index</string>
        </property>
       </widget>
      </item>
@@ -54,7 +61,6 @@
  <tabstops>
   <tabstop>pointObjectButton</tabstop>
   <tabstop>originPointIndex</tabstop>
-  <tabstop>relativeToFirst</tabstop>
  </tabstops>
  <resources/>
  <connections/>

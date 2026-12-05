@@ -31,7 +31,6 @@
 #include "FeatureMultiTransform.h"
 #include "FeatureAddSub.h"
 #include "FeatureScaled.h"
-#include "FeaturePointPattern.h"
 
 #include <cmath>
 
@@ -91,8 +90,7 @@ const std::list<gp_Trsf> MultiTransform::getTransformations(
 )
 {
     generatedSuppression.clear();
-    originalTransformation = true;
-    suppressOriginalTransformation = false;
+    originalIndex = 0;
     const auto transFeatures = Transformations.getValues();
     if (transFeatures.empty()) {
         return {};
@@ -121,21 +119,7 @@ const std::list<gp_Trsf> MultiTransform::getTransformations(
             throw Base::TypeError("Transformation features must be subclasses of Transformed");
         }
 
-        // A standalone point pattern puts its first point in Placement. Helpers must
-        // carry that translation in the transformations instead, since they are not executed.
-        // auto* points = freecad_cast<PartDesign::PointPattern*>(transformed);
-        auto transformations = transformed->getTransformations(originals);
-        if (transformed->deleteOriginalTransformation()) {
-            suppressOriginalTransformation = true;
-        }
-        // if (points) {
-        //     const gp_Trsf inverse = getLocation().Transformation().Inverted();
-        //     for (auto& transformation : transformations) {
-        //         gp_Pnt point(transformation.TranslationPart());
-        //         point.Transform(inverse);
-        //         transformation.SetTranslation(gp_Vec(gp_Pnt(), point));
-        //     }
-        // }
+        const auto transformations = transformed->getTransformations(originals);
         transformed->purgeTouched();
         if (firstFeature) {
             int index = 0;
@@ -204,13 +188,41 @@ const std::list<gp_Trsf> MultiTransform::getTransformations(
         generatedSuppression.push_back(true);
         return {gp_Trsf()};
     }
-    const auto& first = instances.front().transform;
-    for (int row = 1; row <= 3; ++row) {
-        for (int column = 1; column <= 4; ++column) {
-            if (std::abs(first.Value(row, column) - (row == column ? 1.0 : 0.0))
-                > Precision::Confusion()) {
-                originalTransformation = false;
+
+    const auto isIdentity = [](const gp_Trsf& transform) {
+        if (transform.TranslationPart().Modulus() > Precision::Confusion()) {
+            return false;
+        }
+
+        for (int row = 1; row <= 3; ++row) {
+            for (int column = 1; column <= 3; ++column) {
+                const double expected = row == column ? 1.0 : 0.0;
+
+                if (std::abs(transform.Value(row, column) - expected) > Precision::Confusion()) {
+                    return false;
+                }
             }
+        }
+
+        return true;
+    };
+
+    originalIndex = -1;
+
+    for (std::size_t i = 0; i < instances.size(); ++i) {
+        if (!isIdentity(instances[i].transform)) {
+            continue;
+        }
+
+        if (originalIndex < 0) {
+            originalIndex = static_cast<int>(i);
+        }
+
+        // Prefer a non-suppressed identity transformation.
+        if (!instances[i].suppressed
+            && !Transformed::isTransformationSuppressed(static_cast<int>(i))) {
+            originalIndex = static_cast<int>(i);
+            break;
         }
     }
 

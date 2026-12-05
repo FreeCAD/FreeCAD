@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Mod/Part/App/Tools.h>
+
 #include <gp_Trsf.hxx>
 
 namespace Base
