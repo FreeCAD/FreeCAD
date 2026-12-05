@@ -401,7 +401,7 @@ void SketchObject::buildShape()
         }
         vertex.setElementName(
             Data::IndexedName::fromConst("Vertex", 1),
-            Data::MappedName::fromRawData(name.c_str()),
+            Data::MappedName::fromRawData(name),
             0L
         );
         vertices.push_back(vertex);
@@ -1806,7 +1806,7 @@ App::DocumentObject *SketchObject::getSubObject(
             shape.resetElementMap(std::make_shared<Data::ElementMap>());
         }
         shape.setElementName(Data::IndexedName::fromConst("Vertex", 1),
-                             Data::MappedName::fromRawData(name.c_str()),0);
+                             Data::MappedName::fromRawData(name),0);
     }
     shape.Tag = getID();
     *pyObj = Py::new_reference_to(Part::shape2pyshape(shape));

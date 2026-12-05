@@ -193,6 +193,19 @@ class TopoShapeTest(unittest.TestCase, TopoShapeAssertions):
         # Assert Shape
         self.assertBounds(compound2, App.BoundBox(0, 0, 0, 2, 2, 2))
 
+    def testTopoShapeSetElementNameKeepsElementMap(self):
+        """setElementName must add to the existing element map, not take it away"""
+        # Arrange
+        box = Part.makeBox(1, 1, 1)
+        box.ElementMap = {"Edge1x": "Edge1", "Face1x": "Face1"}
+        # Act
+        box.setElementName("Face2", "MyFace2")
+        box.setElementName("Face3", "MyFace3")
+        # Assert
+        self.assertEqual(box.ElementMapSize, 4)
+        self.assertEqual(box.getElementMappedName("Face2"), "MyFace2")
+        self.assertEqual(box.getElementMappedName("Face3"), "MyFace3")
+
     def testPartCommon(self):
         # Arrange
         self.doc.addObject("Part::MultiCommon", "Common")
