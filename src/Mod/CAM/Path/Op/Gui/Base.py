@@ -1197,9 +1197,12 @@ class TaskPanelHeightsPage(TaskPanelPage):
 
         if self.haveStepDown():
             self.stepDown = PathGuiUtil.QuantitySpinBox(self.form.stepDown, obj, "StepDown")
+            for mode in ("Multi pass", "Multi pass with equal steps", "Single pass"):
+                self.form.StepDownMode.addItem(translate("CAM_Operation", mode), mode)
         else:
+            self.form.groupStepDown.hide()
             self.form.stepDown.hide()
-            self.form.stepDownLabel.hide()
+            self.form.stepDownLabel.setEnabled(False)
 
         if self.haveFinishDepth():
             self.finishDepth = PathGuiUtil.QuantitySpinBox(
@@ -1294,6 +1297,9 @@ class TaskPanelHeightsPage(TaskPanelPage):
             self.finalDepth.updateProperty()
         if self.haveStepDown():
             self.stepDown.updateProperty()
+            mode = self.form.StepDownMode.currentData()
+            if mode and obj.StepDownMode != mode:
+                obj.StepDownMode = mode
         if self.haveFinishDepth():
             self.finishDepth.updateProperty()
         if PathOp.FeatureLinking & self.features:
@@ -1311,6 +1317,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
             self.finalDepth.updateWidget()
         if self.haveStepDown():
             self.stepDown.updateWidget()
+            self.selectInComboBox(obj.StepDownMode, self.form.StepDownMode)
         if self.haveFinishDepth():
             self.finishDepth.updateWidget()
         if PathOp.FeatureLinking & self.features:
@@ -1330,6 +1337,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
                 self.form.workplane.blockSignals(False)
 
         self.updateSelection(obj, FreeCADGui.Selection.getSelectionEx())
+        self.updateVisibility()
 
     def getSignalsForUpdate(self, obj):
         signals = []
@@ -1341,6 +1349,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
             signals.append(self.form.finalDepth.editingFinished)
         if self.haveStepDown():
             signals.append(self.form.stepDown.editingFinished)
+            signals.append(self.form.StepDownMode.currentIndexChanged)
         if self.haveFinishDepth():
             signals.append(self.form.finishDepth.editingFinished)
         if PathOp.FeatureLinking & self.features:
@@ -1356,6 +1365,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
             "StartDepth",
             "FinalDepth",
             "StepDown",
+            "StepDownMode",
             "FinishDepth",
             "CollisionAvoidanceStrategy",
             "CollisionClearance",
@@ -1373,6 +1383,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
                 lambda: self.depthSet(obj, self.finalDepth, "FinalDepth")
             )
         self.form.resetDefaults.clicked.connect(lambda: self.resetDefaults(obj))
+        self.form.StepDownMode.currentIndexChanged.connect(self.updateVisibility)
 
     def resetDefaults(self, obj):
         """Re-derive every height and depth for the operation's current work
@@ -1409,6 +1420,15 @@ class TaskPanelHeightsPage(TaskPanelPage):
         enabled = self.selectionZLevel(obj, sel) is not None
         self.form.startDepthSet.setEnabled(enabled)
         self.form.finalDepthSet.setEnabled(enabled)
+
+    def updateVisibility(self):
+        if self.haveStepDown():
+            enabled = self.form.StepDownMode.currentIndex() < 2
+            self.form.stepDown.setEnabled(enabled)
+            self.form.stepDownLabel.setEnabled(enabled)
+            if self.haveFinishDepth():
+                self.form.finishDepthLabel.setEnabled(enabled)
+                self.form.finishDepth.setEnabled(enabled)
 
 
 class TaskPanelToolControllerPage(TaskPanelPage):
