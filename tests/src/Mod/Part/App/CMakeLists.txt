@@ -21,13 +21,13 @@ add_executable(Part_tests_run
         Geometry.cpp
         LinkArrayPolar.cpp
         ModelRefine.cpp
+        OcctFaultGuard.cpp
         PartFeature.cpp
         PartFeatures.cpp
         PartTestHelpers.cpp
         PreviewExtension.cpp
         PropertyLinkElementReferences.cpp
         PropertyTopoShape.cpp
-        SignalException.cpp
         Tools.cpp
         TopoDS_Shape.cpp
         TopoShape.cpp

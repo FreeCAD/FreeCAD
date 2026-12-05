@@ -106,7 +106,7 @@
 #include <Base/Exception.h>
 #include <Base/Sequencer.h>
 #include <Base/Tools.h>
-#include <SignalException.h>
+#include <OcctFaultGuard.h>
 #include <ShapeAnalysis_FreeBoundsProperties.hxx>
 #include <BRepFeat_MakeRevol.hxx>
 
@@ -2836,10 +2836,7 @@ TopoShape& TopoShape::makeElementOffset2D(
                 mkOffset.AddWire(TopoDS::Wire(w.getShape()));
             }
             try {
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-                Base::SignalException se;
-#endif
-                mkOffset.Perform(offset);
+                Part::OcctFaultGuard::run([&] { mkOffset.Perform(offset); });
             }
             catch (Standard_Failure&) {
                 throw;
@@ -4134,6 +4131,8 @@ TopoShape& TopoShape::makeElementFillet(
         }
         mkFillet.Add(radius1, radius2, TopoDS::Edge(edge));
     }
+    // OCCT#1822 segfaults here on oversized radii (FreeCAD#25134); keep as a guard after its fix
+    Part::OcctFaultGuard::run([&] { mkFillet.Shape(); });
     return makeElementShape(mkFillet, shape, op);
 }
 
@@ -4196,7 +4195,8 @@ TopoShape& TopoShape::makeElementChamfer(
                 break;
         }
     }
-    Part::SignalException sig;
+    // Shape() builds on first use; later calls in makeElementShape() reuse the result
+    Part::OcctFaultGuard::run([&] { mkChamfer.Shape(); });
     return makeElementShape(mkChamfer, shape, op);
 }
 

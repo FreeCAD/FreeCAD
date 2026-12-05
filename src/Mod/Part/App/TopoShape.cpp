@@ -177,6 +177,7 @@
 #include "modelRefine.h"
 #include "PartPyCXX.h"
 #include "ProgressIndicator.h"
+#include "OcctFaultGuard.h"
 #include "Tools.h"
 #include "TopoShape.h"
 #include "TopoShapeCompoundPy.h"
@@ -2945,10 +2946,7 @@ TopoDS_Shape TopoShape::makeOffset2D(
 
         if (fabs(offset) > Precision::Confusion()) {
             try {
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-                Base::SignalException se;
-#endif
-                mkOffset.Perform(offset);
+                Part::OcctFaultGuard::run([&] { mkOffset.Perform(offset); });
             }
             catch (Standard_Failure&) {
                 throw;

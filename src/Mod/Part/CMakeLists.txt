@@ -87,6 +87,7 @@ set(Part_tests
     parttests/TestViewProviderGui.py
     parttests/TopoShapeTest.py
     parttests/TestTangentMode3-0.21.FCStd
+    parttests/oversized-fillet-25134.brep
     parttests/TestLinkArrayCircular.py
     parttests/TestLinkArrayLinear.py
     parttests/TestLinkArrayPath.py

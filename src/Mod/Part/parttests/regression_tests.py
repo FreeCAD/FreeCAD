@@ -6,6 +6,7 @@ import Part
 
 import math
 import os
+import sys
 
 if "BUILD_SKETCHER" in FreeCAD.__cmake__:
     import Sketcher
@@ -258,6 +259,27 @@ class RegressionTests(unittest.TestCase):
 
             # cluster should contain all edges
             self.assertEqual(len(clusters[0]), i)
+
+    @unittest.skipIf(sys.platform == "win32", "Windows faults are handled by the SEH translator")
+    def test_issue_25134_oversized_fillet_fails_without_crash(self):
+        """OCCT#1822 segfaults in ChFi3d on this fillet; it must fail with an error or succeed, not crash"""
+        location = os.path.dirname(os.path.realpath(__file__))
+        shape = Part.Shape()
+        shape.read(os.path.join(location, "oversized-fillet-25134.brep"))
+        edges = [shape.Edges[i - 1] for i in (4, 7, 21, 10)]
+        try:
+            result = shape.makeFillet(35.0, edges)
+        except Part.OCCError:
+            pass
+        else:
+            # An OCCT release that fixes the fault may build the fillet instead
+            self.assertTrue(result.isValid())
+
+        # A later fillet must still work after the recovered fault
+        box = Part.makeBox(10, 10, 10)
+        fillet = box.makeFillet(1.0, [box.Edge1])
+        self.assertTrue(fillet.isValid())
+        self.assertLess(fillet.Volume, box.Volume)
 
     def tearDown(self):
         """Clean up our test, optionally preserving the test document"""

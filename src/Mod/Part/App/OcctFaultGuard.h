@@ -23,21 +23,40 @@
 
 #pragma once
 
+#include <functional>
+
 #include <Mod/Part/PartGlobal.h>
 
 namespace Part
 {
 
-class PartExport SignalException
+/**
+ * @brief Converts signals raised inside an OCCT call (e.g. SIGSEGV) into a Standard_Failure.
+ *
+ * Use run() to guard a call. Constructing the object alone only installs the handlers, without
+ * the Standard_ErrorHandler they jump to, so a fault would terminate the process.
+ * On Windows run() just calls the function; the SEH translator covers that platform.
+ */
+class PartExport OcctFaultGuard
 {
 public:
-    SignalException();
-    ~SignalException();
+    OcctFaultGuard();
+    ~OcctFaultGuard();
 
-    SignalException(const SignalException&) = default;
-    SignalException(SignalException&&) = default;
-    SignalException& operator=(const SignalException&) = default;
-    SignalException& operator=(SignalException&&) = default;
+    OcctFaultGuard(const OcctFaultGuard&) = default;
+    OcctFaultGuard(OcctFaultGuard&&) = default;
+    OcctFaultGuard& operator=(const OcctFaultGuard&) = default;
+    OcctFaultGuard& operator=(OcctFaultGuard&&) = default;
+
+    /**
+     * @brief Calls @p operation and turns a fault inside it into a Standard_Failure.
+     *
+     * Wrap only the OCCT call: the jump skips destructors in the frames inside @p operation.
+     * Previous signal actions are restored on every exit.
+     * @param[in] operation The OCCT call to guard.
+     * @throws Standard_Failure A subclass such as OSD_SIGSEGV when @p operation faults.
+     */
+    static void run(const std::function<void()>& operation);
 
 private:
     [[maybe_unused]] bool enabled {false};

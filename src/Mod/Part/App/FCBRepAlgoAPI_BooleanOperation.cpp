@@ -35,7 +35,7 @@
 #include <TopoDS_Iterator.hxx>
 #include <Precision.hxx>
 #include <FuzzyHelper.h>
-#include <SignalException.h>
+#include <OcctFaultGuard.h>
 #include <Base/Console.h>
 
 FCBRepAlgoAPI_BooleanOperation::FCBRepAlgoAPI_BooleanOperation()
@@ -104,7 +104,6 @@ void FCBRepAlgoAPI_BooleanOperation::Build()
 
 void FCBRepAlgoAPI_BooleanOperation::Build(const Message_ProgressRange& progressRange)
 {
-    Part::SignalException sig;
     if (progressRange.UserBreak()) {
         throw Standard_ConstructionError("User aborted");
     }
@@ -127,7 +126,7 @@ void FCBRepAlgoAPI_BooleanOperation::Build(const Message_ProgressRange& progress
         myArguments = myOriginalArguments;
     }
     else {
-        BRepAlgoAPI_BooleanOperation::Build(progressRange);
+        Part::OcctFaultGuard::run([&] { BRepAlgoAPI_BooleanOperation::Build(progressRange); });
     }
     if (progressRange.UserBreak()) {
         throw Standard_ConstructionError("User aborted");
