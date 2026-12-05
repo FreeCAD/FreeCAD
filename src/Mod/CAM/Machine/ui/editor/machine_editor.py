@@ -2058,6 +2058,8 @@ class MachineEditorDialog(QtGui.QDialog):
         # Connect signals
         self.post_processor_combo.currentIndexChanged.connect(self.updatePostProcessorTooltip)
         self.post_processor_combo.currentIndexChanged.connect(self.updatePostProcessorProperties)
+        # Update post processor options tab only when switching post processors in the dropdown
+        self.post_processor_combo.currentIndexChanged.connect(self._apply_default_processing_options)
         self.post_processor_combo.currentIndexChanged.connect(
             lambda: self._update_machine_field(
                 "postprocessor_file_name", self.post_processor_combo.currentText()
@@ -2281,6 +2283,39 @@ class MachineEditorDialog(QtGui.QDialog):
         else:
             self.post_processor_combo.setToolTip(self.postProcessorDefaultTooltip)
             # self.post_processor_args_edit.setToolTip(self.postProcessorArgsDefaultTooltip)
+
+    def _apply_default_processing_options(self):
+        """Reset processing options panel to the default values,
+        then apply the selected post processor's overrides
+        from get_default_processing_options to the machine.
+
+        Runs only when the user picks a post processor in the combo.
+        """
+        if not self.machine:
+            return
+
+        # Clear all previously chosen processing options
+        self.machine.processing = type(self.machine.processing)()
+
+        processor = self.getPostProcessor(str(self.post_processor_combo.currentText()))
+        options_overrides = getattr(processor.__class__, "get_default_processing_options", None)
+        if processor is not None and options_overrides is not None:
+            processing = self.machine.processing
+            for opt in options_overrides():
+                name = opt.get("name")
+                if not name or not hasattr(processing, name):
+                    Path.Log.warning(
+                        f"Unknown processing option {name!r} in post processor defaults"
+                    )
+                    continue
+                value = opt.get("default")
+                current = getattr(processing, name)
+                if isinstance(current, Enum):
+                    value = type(current)(value)  # accepts a member or its raw value
+                setattr(processing, name, value)
+
+        if hasattr(self, "post_widgets"):
+            self._populate_post_widgets_from_machine(self.machine)
 
     def updatePostProcessorProperties(self):
         """Dynamically update postprocessor properties UI based on selected postprocessor's schema."""
