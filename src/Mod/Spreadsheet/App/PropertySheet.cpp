@@ -2096,8 +2096,12 @@ App::Range PropertySheet::getRange(const char* range, bool silent) const
     else {
         std::string addr(range, sep);
 
-        auto findCell = [this, &addr](CellAddress caddr, int r, int c) -> CellAddress {
-            if (!getValue(caddr)) {
+        auto hasContent = [this](CellAddress address) {
+            const auto* cell = getValue(address);
+            return cell && cell->getExpression();
+        };
+        auto findCell = [&addr, &hasContent](CellAddress caddr, int r, int c) -> CellAddress {
+            if (!hasContent(caddr)) {
                 return CellAddress();
             }
             if (addr == "-") {
@@ -2109,7 +2113,7 @@ App::Range PropertySheet::getRange(const char* range, bool silent) const
             for (;;) {
                 caddr.setRow(caddr.row() + r);
                 caddr.setCol(caddr.col() + c);
-                if (!caddr.isValid() || !getValue(caddr)) {
+                if (!caddr.isValid() || !hasContent(caddr)) {
                     break;
                 }
             }
