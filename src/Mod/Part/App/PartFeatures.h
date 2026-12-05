@@ -45,6 +45,7 @@ public:
     App::PropertyEnumeration Orientation;
     App::PropertyLinkSub Curve1;
     App::PropertyLinkSub Curve2;
+    App::PropertyEnumeration EdgePairing;
 
     /** @name methods override feature */
     //@{
@@ -58,6 +59,7 @@ public:
     //@}
 
 protected:
+    void setupObject() override;
     void onChanged(const App::Property* prop) override;
 
 private:
@@ -65,6 +67,7 @@ private:
 
 private:
     static const char* OrientationEnums[];
+    static const char* EdgePairingEnums[];
 };
 
 class PartExport Loft: public Part::Feature

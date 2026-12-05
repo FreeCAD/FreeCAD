@@ -54,6 +54,7 @@ using namespace Part;
 PROPERTY_SOURCE(Part::RuledSurface, Part::Feature)
 
 const char* RuledSurface::OrientationEnums[] = {"Automatic", "Forward", "Reversed", nullptr};
+const char* RuledSurface::EdgePairingEnums[] = {"StoredOrder", "WalkingOrder", nullptr};
 
 RuledSurface::RuledSurface()
 {
@@ -67,6 +68,21 @@ RuledSurface::RuledSurface()
         "Orientation of ruled surface"
     );
     Orientation.setEnums(OrientationEnums);
+    // Default for old documents. See setupObject for default for new ruled surfaces.
+    ADD_PROPERTY_TYPE(
+        EdgePairing,
+        (static_cast<long>(RuledEdgePairing::storedOrder)),
+        "Compatibility",
+        App::Prop_Hidden,
+        "How the edges of two wires are paired"
+    );
+    EdgePairing.setEnums(EdgePairingEnums);
+}
+
+void RuledSurface::setupObject()
+{
+    Part::Feature::setupObject();
+    EdgePairing.setValue(static_cast<long>(RuledEdgePairing::walkingOrder));
 }
 
 short RuledSurface::mustExecute() const
@@ -78,6 +94,9 @@ short RuledSurface::mustExecute() const
         return 1;
     }
     if (Orientation.isTouched()) {
+        return 1;
+    }
+    if (EdgePairing.isTouched()) {
         return 1;
     }
     return 0;
@@ -166,7 +185,12 @@ App::DocumentObjectExecReturn* RuledSurface::execute()
             }
         }
         TopoShape res(0, getDocument()->getStringHasher());
-        res.makeElementRuledSurface(shapes, Orientation.getValue());
+        res.makeElementRuledSurface(
+            shapes,
+            Orientation.getValue(),
+            nullptr,
+            static_cast<RuledEdgePairing>(EdgePairing.getValue())
+        );
         this->Shape.setValue(res);
         return Part::Feature::execute();
     }

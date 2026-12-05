@@ -169,6 +169,15 @@ enum class IsClosed
     closed
 };
 
+/// How a ruled surface pairs the edges of two wires
+enum class RuledEdgePairing
+{
+    /// in the order the edges are stored in each wire, ignoring its orientation
+    storedOrder,
+    /// in the order each wire is walked, along its orientation
+    walkingOrder
+};
+
 /// Option to manage discontinuity in pipe sweeping
 enum class TransitionMode
 {
@@ -1848,6 +1857,7 @@ public:
      * @param orientation: A Qt::Orientation, where Qt::Horizontal is 1 and Qt::Vertical is 2.
      * @param op: optional string to be encoded into topo naming for indicating
      *            the operation
+     * @param pairing: how the edges of two wires are paired
      *
      * @return The original content of this TopoShape is discarded and replaced
      *         with the new shape. The function returns the TopoShape itself as
@@ -1857,7 +1867,8 @@ public:
     TopoShape& makeElementRuledSurface(
         const std::vector<TopoShape>& source,
         int orientation = 0,
-        const char* op = nullptr
+        const char* op = nullptr,
+        RuledEdgePairing pairing = RuledEdgePairing::storedOrder
     );
 
     /** Core function to generate mapped element names from shape history
