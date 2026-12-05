@@ -281,14 +281,14 @@ class ObjectEngrave(EngraveBase.ObjectOp):
                     jobshapes.append(base.Shape)
 
         if jobshapes:
-            Path.Log.debug("processing {} jobshapes".format(len(jobshapes)))
+            Path.Log.debug(f"processing {len(jobshapes)} jobshapes")
             wires = []
             for shape in jobshapes:
                 if isinstance(shape, Part.Edge):
                     shapeWires = [Part.Wire(shape)]
                 else:
                     shapeWires = shape.Wires
-                Path.Log.debug("jobshape has {} edges".format(len(shape.Edges)))
+                Path.Log.debug(f"jobshape has {len(shape.Edges)} edges")
                 wires.extend(shapeWires)
 
             self.buildpathocc(
@@ -298,7 +298,7 @@ class ObjectEngrave(EngraveBase.ObjectOp):
                 forward=not obj.Reverse,
                 start_idx=obj.StartVertex,
             )
-            Path.Log.debug("processing {} jobshapes -> {} wires".format(len(jobshapes), len(wires)))
+            Path.Log.debug(f"processing {len(jobshapes)} jobshapes -> {len(wires)} wires")
 
     def opUpdateDepths(self, obj):
         """updateDepths(obj) ... engraving is always done at the top most z-value"""
