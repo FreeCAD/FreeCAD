@@ -40,6 +40,14 @@ else:
     Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
 
 
+LEGACY_METHODS = {
+    "RampMethod1": "RampAndReturn",
+    "RampMethod2": "ReverseRamp",
+    "RampMethod3": "ZigZag",
+    "RampMethod4": "RampAndContinue",
+}
+
+
 class ObjectDressup:
     def __init__(self, obj, base):
         obj.addProperty(
@@ -60,16 +68,20 @@ class ObjectDressup:
             "Path",
             QT_TRANSLATE_NOOP(
                 "App::Property",
-                "Select ramping method."
-                "\n\nRamp Method 0: Helix like path."
-                "\nRamp Method 1: Ramp down at rampangle along the path"
-                " and move backwards to the original plunge end point."
-                "\nRamp Method 2: Travel at start depth along the path"
-                " and Ramp backwards at rampangle along the path to the original plunge end point."
-                "\nRamp Method 3: Ramp down along the path until traveled half of the Z distance,"
-                " change direction and ramp backwards to the original plunge end point."
-                "\nRamp Method 4: Ramp down at rampangle along the path,"
-                " continue with the original path, extend and close the path on the final loop",
+                "How to replace each plunge with a ramp.\n"
+                "\nHelix: spiral down along a closed contour to the next step down,"
+                " then cut a last flat lap at final depth."
+                " On a multi-level profile this is one continuous spiral from top to bottom."
+                " Open paths keep their plunges."
+                "\nRampAndReturn: ramp down along the path,"
+                " then go back along it at depth to where the plunge ended."
+                "\nReverseRamp: travel along the path at the plunge's start height,"
+                " then ramp back down along it to where the plunge ended."
+                "\nZigZag: ramp down along the path for half the depth,"
+                " then ramp back down to where the plunge ended."
+                "\nRampAndContinue: ramp down along the path and keep cutting from there."
+                " At final depth, a closed contour goes on past its start"
+                " to cut what the ramp left.",
             ),
         )
         obj.addProperty(
@@ -123,10 +135,10 @@ class ObjectDressup:
         enums = {
             "Method": [
                 (translate("CAM_DressupRampEntry", "Helix"), "Helix"),
-                (translate("CAM_DressupRampEntry", "RampMethod1"), "RampMethod1"),
-                (translate("CAM_DressupRampEntry", "RampMethod2"), "RampMethod2"),
-                (translate("CAM_DressupRampEntry", "RampMethod3"), "RampMethod3"),
-                (translate("CAM_DressupRampEntry", "RampMethod4"), "RampMethod4"),
+                (translate("CAM_DressupRampEntry", "RampAndReturn"), "RampAndReturn"),
+                (translate("CAM_DressupRampEntry", "ReverseRamp"), "ReverseRamp"),
+                (translate("CAM_DressupRampEntry", "ZigZag"), "ZigZag"),
+                (translate("CAM_DressupRampEntry", "RampAndContinue"), "RampAndContinue"),
             ],
         }
 
@@ -186,16 +198,18 @@ class ObjectDressup:
             )
             obj.RampVertical = True
 
-        # update enumeration
+        # update enumeration, migrating the old method names
+        method = LEGACY_METHODS.get(obj.Method, obj.Method)
         for n in self.propertyEnumerations():
             if n[0] == "Method":
                 setattr(obj, n[0], n[1])
+        obj.Method = method
 
         self.setEditorProperties(obj)
 
     def setup(self, obj):
         obj.Angle = 60
-        obj.Method = obj.Proxy.propertyEnumerations(dataType="data")[0][1].index("RampMethod3")
+        obj.Method = obj.Proxy.propertyEnumerations(dataType="data")[0][1].index("ZigZag")
         baseOp = PathDressup.baseOp(obj.Base)
         if hasattr(baseOp, "StartDepth"):
             obj.setExpression("DressupStartDepth", f"{baseOp.Name}.StartDepth")
