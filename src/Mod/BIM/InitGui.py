@@ -192,7 +192,6 @@ class BIMWorkbench(Workbench):
             "Arch_ToggleSubs",
             "BIM_Diff",
             "BIM_IfcExplorer",
-            "Arch_IfcSpreadsheet",
             "BIM_ImagePlane",
             "BIM_Rewire",
             "BIM_Glue",
