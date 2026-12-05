@@ -77,6 +77,16 @@ class DrawViewBalloonTest(unittest.TestCase):
         FreeCAD.ActiveDocument.recompute()
         self.assertTrue("Up-to-date" in balloon2.State)
 
+    def testRemoveViewRemovesBalloon(self):
+        """Tests if a balloon is removed with its view"""
+        balloon = FreeCAD.ActiveDocument.addObject("TechDraw::DrawViewBalloon", "Balloon")
+        balloon.SourceView = self.view1
+        self.page.addView(balloon)
+        FreeCAD.ActiveDocument.recompute()
+
+        FreeCAD.ActiveDocument.removeObject(self.view1.Name)
+        self.assertIsNone(FreeCAD.ActiveDocument.getObject("Balloon"))
+
 
 if __name__ == "__main__":
     unittest.main()
