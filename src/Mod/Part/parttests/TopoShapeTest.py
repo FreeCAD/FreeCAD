@@ -319,6 +319,19 @@ class TopoShapeTest(unittest.TestCase, TopoShapeAssertions):
         # Assert Shape
         self.assertBounds(shell1, App.BoundBox(0, 0, 0, 1, 2, 2))
 
+    def testTopoShapeSewShapeUsesTolerance(self):
+        first = Part.makePlane(10, 10)
+        second = first.copy()
+        second.translate(App.Vector(10.001, 0, 0))
+        unsewn = Part.Compound([first, second])
+        unsewn.sewShape()
+        sewn = Part.Compound([first, second])
+        sewn.sewShape(0.01)
+        self.assertEqual(len(unsewn.Shells), 0)
+        self.assertEqual(len(unsewn.Edges), 8)
+        self.assertEqual(len(sewn.Shells), 1)
+        self.assertEqual(len(sewn.Edges), 7)
+
     def testAppPartMakeFace(self):
         # Act
         face1 = Part.makeFace(self.doc.Box1.Shape.Faces[0], "Part::FaceMakerCheese")
