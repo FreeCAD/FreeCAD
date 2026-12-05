@@ -619,7 +619,7 @@ std::list<Data::HistoryItem> Feature::getElementHistory(
         element = Data::MappedName(Data::newElementName(name));
     }
     else {
-        element = Data::MappedName(name);
+        element = name ? Data::MappedName(name) : Data::MappedName();
     }
     char element_type = 0;
     if (sameType) {
