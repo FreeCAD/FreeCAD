@@ -1067,6 +1067,7 @@ TEST_F(QuantityInput, QuantityOrExpressionHasValueSemantics)
 
 TEST_F(QuantityInput, QuantityOrExpressionAcceptsLocalizedUnarySigns)
 {
+    tests::initApplication();
     const ObjectIdentifier path;
     const QuantityConstraints constraints;
     const Base::NumericLocaleContext custom {"custom", ".", ",", "plus", "minus", 3, 3, "0"};
