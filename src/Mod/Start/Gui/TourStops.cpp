@@ -240,7 +240,9 @@ QList<TourStop> buildStops(const QMainWindow* mainWindow)
             "Green means fully constrained -- its position is locked down completely. Red or "
             "orange means a constraint conflicts with another or is redundant; the Report view "
             "will tell you which ones so you can remove one. Aim for a fully constrained, green "
-            "sketch before using it in a feature."),
+            "sketch before using it in a feature.<br>"
+            "Colors may be changed and reviewed further in Edit → Preferences → Sketcher → "
+            "Appearance."),
          true,
          sketcherWorkbenchStages},
 

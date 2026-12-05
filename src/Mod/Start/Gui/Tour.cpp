@@ -336,8 +336,8 @@ void TourOverlay::buildUi()
     bubbleLayout->addWidget(_body);
 
     auto buttonRow = new QHBoxLayout();
-    auto skipButton = new QPushButton(tr("Skip tour"));
-    connect(skipButton, &QPushButton::clicked, this, &TourOverlay::closeTour);
+    auto endButton = new QPushButton(tr("End tour"));
+    connect(endButton, &QPushButton::clicked, this, &TourOverlay::closeTour);
 
     auto readMoreButton = new QPushButton(tr("Read more"));
     _readMoreButton = readMoreButton;
@@ -349,7 +349,7 @@ void TourOverlay::buildUi()
     _nextButton = new QPushButton(tr("Next"));
     connect(_nextButton, &QPushButton::clicked, this, &TourOverlay::advance);
 
-    buttonRow->addWidget(skipButton);
+    buttonRow->addWidget(endButton);
     buttonRow->addWidget(readMoreButton);
     buttonRow->addStretch();
     buttonRow->addWidget(_nextButton);
