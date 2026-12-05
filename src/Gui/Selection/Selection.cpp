@@ -1181,12 +1181,11 @@ const SelectionChanges& SelectionSingleton::getPreselection() const
 // add a SelectionGate to control what is selectable
 void SelectionSingleton::addSelectionGate(Gui::SelectionGate* gate, ResolveMode resolve)
 {
-    if (ActiveGate) {
-        rmvSelectionGate();
-    }
+    deleteActiveGate();
 
     ActiveGate = gate;
     gateResolve = resolve;
+    signalSelectionGateChanged(ActiveGate);
 }
 
 const Gui::SelectionGate* SelectionSingleton::getSelectionGate(const App::Document* /*doc*/) const
@@ -1196,6 +1195,14 @@ const Gui::SelectionGate* SelectionSingleton::getSelectionGate(const App::Docume
 
 // remove the active SelectionGate
 void SelectionSingleton::rmvSelectionGate()
+{
+    if (ActiveGate) {
+        deleteActiveGate();
+        signalSelectionGateChanged(nullptr);
+    }
+}
+
+void SelectionSingleton::deleteActiveGate()
 {
     if (ActiveGate) {
         delete ActiveGate;
