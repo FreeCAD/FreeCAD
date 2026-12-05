@@ -356,7 +356,7 @@ class ViewProvider:
 
                     job = PathUtils.findParentJob(self.operation)
                     workplane = PathWorkplane.createWorkplane(
-                        job, picked, sub, label="%s.%s" % (picked.Label, sub)
+                        job, picked, sub, label="f{picked.Label}.{sub}"
                     )
                     self.operation.Workplane = workplane
                     FreeCAD.ActiveDocument.recompute()
@@ -366,7 +366,7 @@ class ViewProvider:
                         + "\n"
                     )
                 except Exception as e:
-                    FreeCAD.Console.PrintError("Error setting work plane: %s\n" % e)
+                    FreeCAD.Console.PrintError(f"Error setting work plane: {e}\n")
                 finally:
                     self.active = False
                     FreeCADGui.Selection.removeObserver(self)
@@ -970,7 +970,7 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         ops = FreeCAD.ActiveDocument.getObjectsByLabel(opLabel)
         if len(ops) > 1:
             msg = translate("PathOp", "Multiple operations are labeled as")
-            msg += " {}\n".format(opLabel)
+            msg += f" {opLabel}\n"
             FreeCAD.Console.PrintWarning(msg)
         for base, subList in ops[0].Base:
             FreeCADGui.Selection.clearSelection()
@@ -1011,9 +1011,7 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         row = (qList.count() + qList.frameWidth()) * 15
         # qList.setMinimumHeight(row)
         Path.Log.debug(
-            "baseList({}, {}) {} * {}".format(
-                qList.size(), row, qList.count(), qList.sizeHintForRow(0)
-            )
+            f"baseList({qList.size()}, {row}) {qList.count()} * {qList.sizeHintForRow(0)}"
         )
 
 
@@ -1672,7 +1670,7 @@ class TaskPanel:
                 PathUtil.clearExpressionEngine(self.obj)
                 FreeCAD.ActiveDocument.removeObject(self.obj.Name)
             except Exception as ee:
-                Path.Log.debug("{}\n".format(ee))
+                Path.Log.debug(f"{ee}\n")
             FreeCAD.ActiveDocument.commitTransaction()
         self.cleanup(resetEdit)
         return True
