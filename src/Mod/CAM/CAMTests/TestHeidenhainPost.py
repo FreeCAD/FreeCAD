@@ -206,6 +206,12 @@ class TestHeidenhainPost(PathTestUtils.PathTestBase):
         self.assertEqual("BLK FORM 0.1 Z X+0.000 Y+0.000 Z+0.000", lines[1])
         self.assertEqual("BLK FORM 0.2 X+100.000 Y+100.000 Z+10.000", lines[2])
 
+    def test_blk_form_is_measured_from_the_zero(self):
+        PostTestMocks.moveZero(self, self.job, 10, 20, 5)
+        lines = self.blocks([])
+        self.assertEqual("BLK FORM 0.1 Z X-10.000 Y-20.000 Z-5.000", lines[1])
+        self.assertEqual("BLK FORM 0.2 X+90.000 Y+80.000 Z+5.000", lines[2])
+
     def test_blk_form_disabled(self):
         self.post._machine.postprocessor_properties["output_blk_form"] = False
         lines = self.blocks([])
