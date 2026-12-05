@@ -15,6 +15,7 @@
 #include <App/GeoFeature.h>
 #include <Mod/Part/App/Converter.h>
 
+#include "LinkArray.h"
 #include "PartFeature.h"
 #include "TopoShape.h"
 
@@ -82,8 +83,12 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
     const Base::Placement pointParentGlobal = feature->globalPlacement()
         * feature->Placement.getValue().inverse();
 
-    // parent space -> feature space
-    const Base::Placement targetGlobal = App::GeoFeature::getGlobalPlacement(getExtendedObject());
+    const auto* target = getExtendedObject();
+    Base::Placement targetGlobal = App::GeoFeature::getGlobalPlacement(target);
+    // Link arrays apply their own placement to the generated elements.
+    if (const auto* array = freecad_cast<const Part::LinkArray*>(target)) {
+        targetGlobal = targetGlobal * array->Placement.getValue().inverse();
+    }
 
     const gp_Trsf pointToTarget = Base::convertTo<gp_Trsf>(targetGlobal.inverse() * pointParentGlobal);
 
