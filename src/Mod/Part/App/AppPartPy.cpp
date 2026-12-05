@@ -61,10 +61,12 @@
 #include <ShapeUpgrade_ShellSewing.hxx>
 #include <Standard_DomainError.hxx>
 #include <Standard_Version.hxx>
+#include <TopExp.hxx>
 #include <TopExp_Explorer.hxx>
 #include <TopoDS_Compound.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
+#include <TopoDS_Iterator.hxx>
 #include <TopoDS_Shell.hxx>
 #include <TopoDS_Solid.hxx>
 #include <TopTools_ListOfShape.hxx>
@@ -184,21 +186,50 @@ struct EdgePoints
     TopoDS_Edge edge;
 };
 
+// copy of edge with the start vertex stored first, optionally with the curve reversed
+TopoDS_Edge rebuildEdge(const TopoDS_Edge& edge, bool reverse)
+{
+    Standard_Real first, last;
+    BRepLib::BuildCurves3d(edge);
+    Handle(Geom_Curve) curve = BRep_Tool::Curve(edge, first, last);
+    if (curve.IsNull()) {
+        return edge;
+    }
+    TopoDS_Vertex vFirst, vLast;
+    TopExp::Vertices(edge, vFirst, vLast);
+    if (reverse) {
+        return BRepBuilderAPI_MakeEdge(
+            curve->Reversed(),
+            vLast,
+            vFirst,
+            curve->ReversedParameter(last),
+            curve->ReversedParameter(first)
+        );
+    }
+    return BRepBuilderAPI_MakeEdge(curve, vFirst, vLast, first, last);
+}
+
 }  // namespace
 
 PartExport std::list<TopoDS_Edge> sort_Edges(double tol3d, std::list<TopoDS_Edge>& edges)
 {
     tol3d = tol3d * tol3d;
     std::list<EdgePoints> edge_points;
-    TopExp_Explorer xp;
     for (std::list<TopoDS_Edge>::iterator it = edges.begin(); it != edges.end(); ++it) {
         EdgePoints ep;
-        xp.Init(*it, TopAbs_VERTEX);
-        ep.v1 = BRep_Tool::Pnt(TopoDS::Vertex(xp.Current()));
-        xp.Next();
-        ep.v2 = BRep_Tool::Pnt(TopoDS::Vertex(xp.Current()));
+        TopoDS_Vertex V1, V2;
+        TopExp::Vertices(*it, V1, V2);
+        ep.v1 = BRep_Tool::Pnt(V1);
+        ep.v2 = BRep_Tool::Pnt(V2);
         ep.it = it;
-        ep.edge = *it;
+        ep.edge = TopoDS::Edge(it->Oriented(TopAbs_FORWARD));
+
+        // Check that the start vertex is stored first; fix it if not
+        TopoDS_Iterator vit(ep.edge);
+        if (vit.More() && vit.Value().Orientation() == TopAbs_REVERSED) {
+            ep.edge = rebuildEdge(ep.edge, false);
+        }
+
         edge_points.push_back(ep);
     }
 
@@ -237,15 +268,7 @@ PartExport std::list<TopoDS_Edge> sort_Edges(double tol3d, std::list<TopoDS_Edge
             }
             else if (pEI->v2.SquareDistance(last) <= tol3d) {
                 last = pEI->v1;
-                Standard_Real first, last;
-                BRepLib::BuildCurves3d(pEI->edge);
-                const Handle(Geom_Curve) & curve = BRep_Tool::Curve(pEI->edge, first, last);
-                if (!curve.IsNull()) {
-                    first = curve->ReversedParameter(first);
-                    last = curve->ReversedParameter(last);
-                    TopoDS_Edge edgeReversed = BRepBuilderAPI_MakeEdge(curve->Reversed(), last, first);
-                    sorted.push_back(edgeReversed);
-                }
+                sorted.push_back(rebuildEdge(pEI->edge, true));
                 edges.erase(pEI->it);
                 edge_points.erase(pEI);
                 pEI = edge_points.begin();
@@ -253,15 +276,7 @@ PartExport std::list<TopoDS_Edge> sort_Edges(double tol3d, std::list<TopoDS_Edge
             }
             else if (pEI->v1.SquareDistance(first) <= tol3d) {
                 first = pEI->v2;
-                Standard_Real first, last;
-                BRepLib::BuildCurves3d(pEI->edge);
-                const Handle(Geom_Curve) & curve = BRep_Tool::Curve(pEI->edge, first, last);
-                if (!curve.IsNull()) {
-                    first = curve->ReversedParameter(first);
-                    last = curve->ReversedParameter(last);
-                    TopoDS_Edge edgeReversed = BRepBuilderAPI_MakeEdge(curve->Reversed(), last, first);
-                    sorted.push_front(edgeReversed);
-                }
+                sorted.push_front(rebuildEdge(pEI->edge, true));
                 edges.erase(pEI->it);
                 edge_points.erase(pEI);
                 pEI = edge_points.begin();

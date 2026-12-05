@@ -259,6 +259,98 @@ class RegressionTests(unittest.TestCase):
             # cluster should contain all edges
             self.assertEqual(len(clusters[0]), i)
 
+    def test_sortEdges(self):
+        "Part.__sortEdges__ outputs all edges in order, oriented, and marked Forward"
+        p = [
+            Vector(0, 0, 0),
+            Vector(10, 0, 0),
+            Vector(10, 10, 0),
+            Vector(20, 10, 0),
+            Vector(20, 20, 0),
+            Vector(30, 20, 0),
+        ]
+        edges = [
+            Part.makeLine(p[0], p[1]),  # forward, marked forward
+            Part.makeLine(p[1], p[2]),  # forward, marked forward
+            Part.makeLine(p[2], p[3]).reversed(),  # forward, marked reversed
+            Part.makeLine(p[4], p[3]),  # reversed, marked forward
+            Part.makeLine(p[5], p[4]).reversed(),  # reversed, marked reversed
+        ]
+        shuffled_edges = [edges[0], edges[3], edges[1], edges[4], edges[2]]
+
+        def check(sortedEdges):
+            self.assertEqual(len(sortedEdges), len(p) - 1)
+            for i, e in enumerate(sortedEdges):
+                # Check that the edge is marked as oriented forwards
+                self.assertEqual(e.Orientation, "Forward", f"edge {i}")
+
+                # Check that the first and last vertices are the correct points
+                self.assertAlmostEqual(e.firstVertex().Point, p[i], f"edge {i}")
+                self.assertAlmostEqual(e.lastVertex().Point, p[i + 1], f"edge {i}")
+
+                # Check that the curve start and end are the correct points
+                self.assertAlmostEqual(e.valueAt(e.FirstParameter), p[i], f"edge {i}")
+                self.assertAlmostEqual(e.valueAt(e.LastParameter), p[i + 1], f"edge {i}")
+
+        check(Part.__sortEdges__(edges))
+        check(Part.__sortEdges__(shuffled_edges))
+
+    def test_sortEdgesVertexStorageOrder(self):
+        "Part.__sortEdges__ outputs edges marked Forward with the start vertex stored first"
+
+        def line(a, b, reversed, endFirst):
+            # Helper method to build a line from A to B, with options to mark it reversed or to
+            # store the end vertex first in the vertex list
+            u = (b - a).normalize()
+            dist = a.distanceToPoint(b)
+            brep = "\n".join(
+                [
+                    "CASCADE Topology V1, (c) Matra-Datavision",
+                    "Locations 0",
+                    "Curve2ds 0",
+                    "Curves 1",
+                    f"1 {a.x} {a.y} {a.z} {u.x} {u.y} {u.z}",  # line through a, direction u
+                    "Polygon3D 0",
+                    "PolygonOnTriangulations 0",
+                    "Surfaces 0",
+                    "Triangulations 0",
+                    "TShapes 3",
+                    # TShapes are referenced by index counting backwards: 3 = a, 2 = b, 1 = edge.
+                    f"Ve 1e-07 {a.x} {a.y} {a.z} 0 0 0101101 *",  # vertex A
+                    f"Ve 1e-07 {b.x} {b.y} {b.z} 0 0 0101101 *",  # vertex B
+                    f"Ed 1e-07 1 1 0 1 1 0 0 {dist} 0 1101000",  # edge parameterized [0, dist]
+                    # Vertex storage, as <orientation=+/-><TShape=A/B> <location=0>:
+                    # + (Forward) marks the start vertex, - (Reversed) the end vertex.
+                    "-2 0 +3 0 *" if endFirst else "+3 0 -2 0 *",  # [-B, +A] or [+A, -B]
+                    "+1 0",  # final shape: the edge
+                ]
+            )
+            e = Part.Shape()
+            e.importBrepFromString(brep)
+            e = e.Edges[0]
+            return e.reversed() if reversed else e
+
+        p = [Vector(0, 0, 0), Vector(10, 0, 0), Vector(10, 10, 0), Vector(0, 10, 0)]
+        edges = [
+            line(p[0], p[1], reversed=False, endFirst=True),
+            line(p[1], p[2], reversed=True, endFirst=True),
+            line(p[2], p[3], reversed=False, endFirst=False),
+            line(p[3], p[0], reversed=True, endFirst=False),
+        ]
+
+        def kind(e):
+            "(orientation, which curve end is stored first) of an edge"
+            startFirst = e.Vertexes[0].Point.isEqual(e.valueAt(e.FirstParameter), 1e-7)
+            return (e.Orientation, "start" if startFirst else "end")
+
+        self.assertEqual(
+            sorted(kind(e) for e in edges),
+            [("Forward", "end"), ("Forward", "start"), ("Reversed", "end"), ("Reversed", "start")],
+        )
+        self.assertEqual(
+            [kind(e) for e in Part.__sortEdges__(edges)], [("Forward", "start")] * len(edges)
+        )
+
     def tearDown(self):
         """Clean up our test, optionally preserving the test document"""
         # This flag allows doing something like this:
