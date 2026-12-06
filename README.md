@@ -3,7 +3,7 @@
 ### Your own 3D Parametric Modeler
 
 [Website](https://www.freecad.org) •
-[Documentation](https://www.freecad.org/docs/) •
+[Documentation](https://freecad.org/docs/) •
 [Forum](https://forum.freecad.org/) •
 [Bug tracker](https://github.com/FreeCAD/FreeCAD/issues) •
 [Git repository](https://github.com/FreeCAD/FreeCAD) •
