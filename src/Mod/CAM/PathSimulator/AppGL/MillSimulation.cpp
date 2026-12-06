@@ -365,6 +365,7 @@ void MillSimulation::CalcSegmentPositions()
     if (mPathStep >= 0) {
         const MillPathSegment* p = MillPathSegments[mPathStep];
         mCurFeed = p->feed;
+        mCurSpindle = p->spindle;
         mCurRapid = p->isRapid;
         // while playing, the tool moves on smoothly between the steps
         if (mSimPlaying && p->duration > 0 && mCurStep < mNTotalSteps) {
@@ -726,17 +727,25 @@ void MillSimulation::SimNext(const clock::duration& elapsed)
         mSimTime = mTimeline.Advance(mSimTime, seconds, mSimSpeed);
         if (mPauseAtStops || mPauseAtToolChanges) {
             // a tool change or a program stop passed: pause at it, as asked. The segments
-            // are in time order, so only those starting since the last frame are looked at.
-            const double until = mSimTime;
+            // are in time order, so only those starting since the last frame are looked at,
+            // up to the end of a line played by StepLine.
+            const double until = mStopAt >= 0 ? std::min(mSimTime, TimeOfStep(mStopAt)) : mSimTime;
             auto it
                 = std::ranges::upper_bound(MillPathSegments, before, {}, &MillPathSegment::startTime);
             for (; it != MillPathSegments.end() && (*it)->startTime <= until; ++it) {
                 if (PausesAt(*it)) {
                     mSimTime = (*it)->startTime;
                     mSimPlaying = false;
+                    mStopAt = -1;
                     break;
                 }
             }
+        }
+        // a program line played by StepLine ends where the next one starts
+        if (mStopAt >= 0 && mSimTime >= TimeOfStep(mStopAt)) {
+            mSimTime = TimeOfStep(mStopAt);
+            mSimPlaying = false;
+            mStopAt = -1;
         }
         StepFromTime();
     }
@@ -1106,16 +1115,103 @@ const std::vector<float>& MillSimulation::GetOperationStarts() const
     return mTimeline.OperationStarts();
 }
 
+const MillPathSegment* MillSimulation::ShownSegment(float& step) const
+{
+    if (MillPathSegments.empty() || mPathStep >= (int)MillPathSegments.size()) {
+        return nullptr;
+    }
+    // before the first move, its start
+    if (mPathStep < 0) {
+        step = 0;
+        return MillPathSegments.front();
+    }
+    step = mShownStep;
+    return MillPathSegments[mPathStep];
+}
+
+bool MillSimulation::GetCurrentPosition(vec3 pos, std::vector<float>& angles) const
+{
+    float step = 0;
+    const MillPathSegment* p = ShownSegment(step);
+    if (p == nullptr) {
+        return false;
+    }
+    p->GetProgramPosition(step, pos);
+    // as the program writes it: from the Job's zero
+    const vec4 local = {pos[0], pos[1], pos[2], 1};
+    vec4 written;
+    mat4x4_mul_vec4(written, mCodeParser.Frames[p->frameTo].program, local);
+    vec3_set(pos, written[0], written[1], written[2]);
+    if (!CurrentAngles(angles)) {
+        angles.clear();
+    }
+    return true;
+}
+
+const EndMill* MillSimulation::GetCurrentTool() const
+{
+    float step = 0;
+    const MillPathSegment* p = ShownSegment(step);
+    return p != nullptr ? p->endmill : nullptr;
+}
+
+int MillSimulation::GetCurrentOperationIndex(int& count) const
+{
+    count = (int)mCodeParser.OpNames.size();
+    float step = 0;
+    const MillPathSegment* p = ShownSegment(step);
+    return p != nullptr && p->op >= 0 && p->op < count ? p->op : -1;
+}
+
+bool MillSimulation::GetDistanceToGo(vec3 toGo, std::vector<float>& anglesToGo) const
+{
+    float step = 0;
+    const MillPathSegment* p = ShownSegment(step);
+    if (p == nullptr) {
+        return false;
+    }
+    vec3 now, end;
+    p->GetProgramPosition(step, now);
+    p->GetProgramPosition((float)p->numSimSteps, end);
+    vec3_sub(toGo, end, now);
+    // turned as the program writes it, a distance only turning
+    const vec4 local = {toGo[0], toGo[1], toGo[2], 0};
+    vec4 written;
+    mat4x4_mul_vec4(written, mCodeParser.Frames[p->frameTo].program, local);
+    vec3_set(toGo, written[0], written[1], written[2]);
+    anglesToGo.clear();
+    std::vector<float> at, last;
+    if (CurrentAngles(at) && mRotary.AnglesAt(p, 1.f, last) && at.size() == last.size()) {
+        for (size_t k = 0; k < at.size(); k++) {
+            anglesToGo.push_back(last[k] - at[k]);
+        }
+    }
+    return true;
+}
+
+float MillSimulation::GetFastestFeed() const
+{
+    float fastest = 0;
+    for (const MillPathSegment* p : MillPathSegments) {
+        fastest = std::max(fastest, p->feed);
+    }
+    return fastest;
+}
+
+float MillSimulation::GetFastestSpindle() const
+{
+    float fastest = 0;
+    for (const MillPathSegment* p : MillPathSegments) {
+        fastest = std::max(fastest, p->spindle);
+    }
+    return fastest;
+}
+
 std::string MillSimulation::GetCurrentOperation() const
 {
-    if (mPathStep < 0 || mPathStep >= (int)MillPathSegments.size()) {
-        return {};
-    }
-    const int op = MillPathSegments[mPathStep]->op;
-    if (op < 0 || op >= (int)mCodeParser.OpNames.size()) {
-        return {};
-    }
-    return mCodeParser.OpNames[op];
+    int count = 0;
+    const int op = GetCurrentOperationIndex(count);
+    return op >= 0 ? mCodeParser.OpNames[op] : std::string();
 }
 
 void MillSimulation::SkipToPreviousMark()
@@ -1144,6 +1240,8 @@ void MillSimulation::SkipTo(double time)
     if (time == mSimTime) {
         return;
     }
+    // a jump ends a line played by StepLine
+    mStopAt = -1;
     mSimTime = time;
     StepFromTime();
     CalcSegmentPositions();
@@ -1157,6 +1255,8 @@ void MillSimulation::SetPlaying(bool b)
     }
 
     mSimPlaying = b;
+    // play or pause pressed: no longer playing just one line
+    mStopAt = -1;
     simDisplay.updateDisplay = true;
 }
 
@@ -1171,9 +1271,61 @@ void MillSimulation::SingleStep()
     simDisplay.updateDisplay = true;
 }
 
+void MillSimulation::StepLine()
+{
+    // played at the current speed, then paused
+    mSingleStep = false;
+    if (MillPathSegments.empty()) {
+        return;
+    }
+    // before the first move, the first line is the one played
+    int seg = std::max(mPathStep, 0);
+    const int line = LineOf(seg);
+    while (seg < (int)MillPathSegments.size() && LineOf(seg) == line) {
+        seg++;
+    }
+    const int stop = seg < (int)MillPathSegments.size() ? MillPathSegments[seg]->firstStep
+                                                        : mNTotalSteps;
+    if (stop <= mCurStep) {
+        return;
+    }
+    mSimPlaying = true;
+    mStopAt = stop;
+    simDisplay.updateDisplay = true;
+}
+
 void MillSimulation::SetSpeed(float s)
 {
     mSimSpeed = s;
+}
+
+int MillSimulation::LineOf(int seg) const
+{
+    const int motion = seg >= 0 && seg < (int)MillPathSegments.size()
+        ? MillPathSegments[seg]->indexInArray
+        : -1;
+    return motion >= 0 && motion < (int)mCodeParser.Operations.size()
+        ? mCodeParser.Operations[motion].line
+        : -1;
+}
+
+int MillSimulation::GetCurrentLine() const
+{
+    return LineOf(mPathStep);
+}
+
+void MillSimulation::JumpToLine(int line)
+{
+    if (mTotalTime <= 0) {
+        return;
+    }
+    for (int seg = 0; seg < (int)MillPathSegments.size(); seg++) {
+        const int at = LineOf(seg);
+        if (at >= 0 && at >= line) {
+            SetSimulationStage(MillPathSegments[seg]->startTime / mTotalTime);
+            return;
+        }
+    }
 }
 
 void MillSimulation::SetSimulationStage(double stage)
@@ -1185,6 +1337,8 @@ void MillSimulation::SetSimulationStage(double stage)
     if (mCurStep == oldStep) {
         return;
     }
+    // a jump ends a line played by StepLine
+    mStopAt = -1;
 
     CalcSegmentPositions();
 

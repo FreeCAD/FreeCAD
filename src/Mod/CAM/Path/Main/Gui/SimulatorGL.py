@@ -30,7 +30,7 @@ import Part
 import Path
 import Path.Base.Util as PathUtil
 import Path.Dressup.Utils as PathDressup
-from Machine.models.machine import AxisRole
+from Machine.models.machine import AxisRole, RotationStrategy
 from Path.Base.Generator import rotation
 from Path.Post import Utils as PostUtils
 import Path.Main.Workplane as PathWorkplane
@@ -320,6 +320,23 @@ def TablePose(machine, placement, current=None):
     return Rotation(axis, z), None
 
 
+def ProgramFrame(job, machine, placement, positions):
+    """Return placement, a work plane frame in the document, as the post writes paths in it
+    (Processor._expand_workplane_frames): measured from the Job's zero and, on a rotary machine,
+    turned by the rotary positions, but for a tilted plane the post declares (TWP), whose paths
+    it writes as they are."""
+    program = PathWorkplane.toProgram(job, placement)
+    if machine is None or not machine.has_rotary_axes:
+        return program
+    z = Vector(0, 0, 1)
+    tilted = not program.Rotation.multVec(z).isEqual(z, 1e-6)
+    if tilted and machine.kinematics.rotation_strategy == RotationStrategy.TWP:
+        return Placement()
+    chain = rotation.build_kinematic_chain(machine)
+    turn = rotation.compute_rotation_matrix(chain, positions) if positions else Rotation()
+    return Placement(Vector(), turn).multiply(program)
+
+
 def RotaryAxes(machine):
     """Return the machine's (table, head) rotary axes, in the order compute_rotation_matrix
     applies them: each one's axes from the one nearest the part or tool out to the one on the
@@ -351,6 +368,19 @@ def LastRotaryPositions(op, axes):
                 positions[ax.name] = float(cmd.Parameters[ax.name])
                 break
     return positions
+
+
+def PostUnits(job, machine):
+    """The units the Job's program is posted in, "metric" or "imperial": the machine's output
+    units, else the post's own: a legacy post writes inches when its arguments say --inches. ""
+    for a Job with neither."""
+    if machine is not None:
+        from Machine.models.machine import OutputUnits
+
+        return "imperial" if machine.output.units == OutputUnits.IMPERIAL else "metric"
+    if not getattr(job, "PostProcessor", ""):
+        return ""
+    return "imperial" if "--inches" in (getattr(job, "PostProcessorArgs", "") or "") else "metric"
 
 
 def TSError(msg):
@@ -671,27 +701,40 @@ class CAMSimulation:
                 for ax in axes
             ]
         )
+        # lengths and feeds shown as the post writes them
+        self.postUnits = PostUnits(self.job, machine)
+        self.millSim.SetUnits(self.postUnits)
         # the work coordinates are drawn at the Job's zero
         self.millSim.SetWorkZero(PathWorkplane.zeroPlacement(self.job))
         positions = None
-        for op in self.activeOps:
-            self.millSim.BeginOperation(op.Label)
+        # each operation's tool, for the tool the program's next change takes
+        jobTools = [PathDressup.toolController(op).ToolNumber for op in self.activeOps]
+        for index, op in enumerate(self.activeOps):
             tc = PathDressup.toolController(op)
             tool = tc.Tool
             toolNumber = tc.ToolNumber
             # arcs in the profile become chords: finer at high quality, where the cut surface
             # is fine enough to show them
             toolProfile = self.GetToolProfile(tool, 0.25 if self.quality >= 9 else 0.5)
-            self.millSim.AddTool(toolProfile, toolNumber, tool.Diameter, 1)
+            # the tool the program's next change takes, 0 for none
+            nextTool = next((t for t in jobTools[index + 1 :] if t != toolNumber), 0)
+            self.millSim.BeginOperation(op.Label, nextTool)
+            self.millSim.AddTool(toolProfile, toolNumber, tool.Diameter, 1, name=tool.Label)
             # The simulation runs at the programmed feeds. As in the cycle time estimate, a G0
             # without F moves at the tool controller's rapid rate (its feed if none is set) and a
             # feed move without F at its horizontal feed; a G0 or G1 with only F sets them.
+            # Not listed: the post writes none of these. The spindle is shown with the feed.
             hFeed = tc.HorizFeed.Value
             rapid = tc.HorizRapid.Value or hFeed
             if rapid > 0:
-                self.millSim.AddCommand(Path.Command("G0", {"F": rapid}))
+                self.millSim.AddCommand(Path.Command("G0", {"F": rapid}), False)
             if hFeed > 0:
-                self.millSim.AddCommand(Path.Command("G1", {"F": hFeed}))
+                self.millSim.AddCommand(Path.Command("G1", {"F": hFeed}), False)
+            if tc.SpindleDir == "None" or tc.SpindleSpeed <= 0:
+                self.millSim.AddCommand(Path.Command("M5"), False)
+            else:
+                spin = "M4" if tc.SpindleDir == "Reverse" else "M3"
+                self.millSim.AddCommand(Path.Command(spin, {"S": tc.SpindleSpeed}), False)
             # An operation's path is stored in its work plane's frame, the tool along the
             # frame's Z, and its Placement positions it. The simulator takes path and frame as
             # they are, so a tilted operation cuts with a tilted tool and its arcs stay arcs.
@@ -700,7 +743,8 @@ class CAMSimulation:
             pose, solved = TablePose(machine, frame, positions)
             positions = solved or positions
             angles = [float(solved[ax.name]) for ax in axes] if solved else []
-            self.millSim.SetFrame(frame, pose, indexRate, angles)
+            programFrame = ProgramFrame(self.job, machine, frame, solved)
+            self.millSim.SetFrame(frame, pose, indexRate, angles, programFrame)
             # the drill cycles' G98, G99 and G80 as the post writes them
             opCommands = PostUtils.cannedCycleTerminator(op.Path).Commands
             for cmd in opCommands:

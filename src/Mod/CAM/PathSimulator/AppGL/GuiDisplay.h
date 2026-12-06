@@ -23,6 +23,7 @@
 
 #include <QColor>
 #include <QWidget>
+#include <memory>
 #include <utility>
 #include <vector>
 
@@ -31,6 +32,8 @@
 
 class QAbstractButton;
 class QButtonGroup;
+class QPlainTextEdit;
+class QSyntaxHighlighter;
 
 namespace CAMSimulator
 {
@@ -50,10 +53,30 @@ public:
     void setSpeed(float s);
     void setStage(float f, int total);
     void setTime(float seconds, float totalSeconds);
-    void setFeed(float feed, bool rapid);
-    void setFeedLabel(const QString& text, bool rapid);
+    // feed in mm/s, 0 when not known; needed: the move cuts, so a feed of 0 is flagged
+    void setFeed(float feed, bool rapid, bool needed = false);
+    // the feed (mm/s) and spindle speed (rpm) the readouts' bars fill at; 0 for none
+    void setRates(float feed, float rpm);
     void setOperationStarts(const std::vector<float>& starts);
-    void setOperation(const QString& name);
+    // the current operation, index counted from 0 (-1 for none) of count
+    void setOperation(const QString& name, int index, int count);
+    // The tool in the spindle, by its name, else its diameter in mm; number < 0 for none. next:
+    // the tool the next tool change takes, 0 for none.
+    void setTool(int number, const QString& name, float diameter, int next);
+    // spindle speed in rpm, 0 when stopped or not known; needed: the tool turns as it cuts, so a
+    // speed of 0 is flagged
+    void setSpindle(float rpm, bool needed = false);
+    // The tool tip in the program's coordinates (mm) and the rotary positions (degrees), as a
+    // machine's display shows them, and how far the current move still goes on each; xyz empty
+    // for none.
+    void setPosition(
+        const std::vector<float>& xyz,
+        const QStringList& axisNames,
+        const std::vector<float>& angles,
+        const std::vector<float>& toGo,
+        const std::vector<float>& anglesToGo
+    );
+    // the rotary turns, and the rotary axes' names
     void setRotaryTurns(const std::vector<SimTimeSpan>& spans, const QStringList& names);
     void showIndexAngles(const QStringList& axisNames, const std::vector<float>& angles);
 
@@ -64,15 +87,22 @@ public:
     void setSwitch(void (GuiDisplay::*changed)(bool), bool on);
     // the part turns with the rotary table, else the tool tilts
     void setTablePose(bool b);
+    // the program listing: rows, and each row's line (-1 for an operation's name)
+    void setProgram(const QStringList& rows, const std::vector<int>& lines);
+    // highlights the current line; -1 for none
+    void setProgramLine(int line);
+    // the readout box and the program listing show only once the simulation is ready to play
+    void setReady(bool b);
     // playback pauses at program stops and at tool changes, as fractions of the program time
     void setPauses(const std::vector<float>& stops, const std::vector<float>& toolChanges);
-    // the frame rate, shown only with shown (the DebugFps parameter)
+    // the frame rate, 0 when none is drawn; shown only with shown (the DebugFps parameter)
     void setFps(float fps, bool shown);
-    void setBackgroundColor(const QColor& background);
 
 Q_SIGNALS:
     void play(bool b);
     void singleStep();
+    // play the rest of the current program line
+    void stepLine();
     void nextMark();
     void previousMark();
     void speedChanged(float s);
@@ -87,12 +117,15 @@ Q_SIGNALS:
     void edgesEnableChanged(bool b);
     void antialiasEnableChanged(bool b);
     void tablePoseEnableChanged(bool b);
+    // a program line was clicked
+    void programLineClicked(int line);
     void axesEnableChanged(bool b);
     void pauseAtStopsChanged(bool b);
     void pauseAtToolChangesChanged(bool b);
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
+    void changeEvent(QEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
     // Clears to transparent first, so a partial repaint never blends over stale pixels.
     void paintEvent(QPaintEvent* event) override;
@@ -111,12 +144,41 @@ private:
     void showView();
     // show the view picked: stock, model or both
     void pickView(int view);
-    // apply ink and rapidInk to the readouts and slider marks
-    void restyle();
+    // the timeline's marks in the color that shows on its groove, as the theme draws it
+    void inkTimeline();
+    // the readout box and the control bar as solid as the theme wants them (see panelShade)
+    void shadePanels();
+    QWidget* consolePanel = nullptr;
 
     Ui_GuiDisplay* ui;
+    // the program, under the readouts
+    void showProgram(bool show);
+    // sizes the readout box as last left, kept inside the view: narrower and its program
+    // shorter while the view is too small
+    void fitReadouts();
+    void markProgram();
+    QWidget* programPanel = nullptr;
+    // the readouts: frame rate, operation, position, feed, spindle and tool
+    QWidget* infoPanel = nullptr;
+    struct Readouts;
+    std::unique_ptr<Readouts> readouts;
+    // makes the readout box's rows, as a machine's display
+    void buildReadouts();
+    // the readouts' height as shown, over the program
+    int readoutsAbove();
+    // the readouts stacked, or the axes beside the rest when the box is wide
+    void arrangeReadouts(bool sideBySide);
+    bool ready = false;          // the simulation is ready to play: the panels show
+    bool programWanted = false;  // the program listing is toggled on
+    QPlainTextEdit* programText = nullptr;
+    QSyntaxHighlighter* programColors = nullptr;  // colors the program listing's lines
     // switch buttons, by the signal each sends
     std::vector<std::pair<void (GuiDisplay::*)(bool), QAbstractButton*>> switchButtons;
+    std::vector<int> programRowLines;  // the line each row is
+    std::vector<int> programLineRows;  // the row each line is in
+    // the row a click on the program began on
+    int programPressRow = -1;
+    int programLine = -1;
     // the view buttons, and the settings, one button of each picked
     QButtonGroup* viewGroup = nullptr;
     QButtonGroup* tablePoseGroup = nullptr;
@@ -133,10 +195,6 @@ private:
 
     bool stockVisible = true;
     bool baseVisible = false;
-    // readout text color, and the feed's during a rapid move
-    QColor ink = Qt::white;
-    QColor rapidInk = QColor(255, 80, 80);
-    bool feedRapid = false;  // the feed readout currently shows a rapid move
 };
 
 }  // namespace CAMSimulator

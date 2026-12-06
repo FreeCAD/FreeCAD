@@ -63,10 +63,14 @@ protected:
     const char* ParseFloat(const char* ptr, float* retFloat);
     bool ParseLine(const char* ptr);
     int lastTool = -1;
+    int mLines = 0;      // lines added so far
     bool mStop = false;  // an M00 or M01 was read; the next move carries it
     // modal feed rates, kept apart for rapids (G0) and feed moves (G1)
     float rapidFeed = 0;
     float cutFeed = 0;
+    // modal spindle speed, and whether an M3 or M4 started it (an M5 stops it)
+    float spindleSpeed = 0;
+    bool spindleOn = false;
     bool mHasR = false;      // the drill cycle running has had an R word
     bool mHasDepth = false;  // and a Z, its depth, kept in mDepth
     float mDepth = 0.0f;

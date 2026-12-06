@@ -85,8 +85,11 @@ struct SimGCode
 {
 public:
     std::string line;  // the G-code line, or the operation name when isOpStart is set
+    // shown in the program listing; false for the simulator's own lines the post never writes
+    bool listed = true;
     bool isFrame = false;
     bool isOpStart = false;
+    int nextTool = 0;  // an operation start: the tool the next change takes, 0 for none
     MillFrame frame;
 };
 
@@ -97,6 +100,7 @@ public:
     int id;
     float diameter;
     float resolution;
+    std::string name;  // as the Job names it; empty if none
 };
 
 class DlgCAMSimulator: public QOpenGLWidget
@@ -123,20 +127,22 @@ public:
     }
     void resetSimulation();
 
-    void addGcodeCommand(const char* cmd);
-    void beginOperation(const std::string& name);
+    void addGcodeCommand(const char* cmd, bool listed = true);
+    void beginOperation(const std::string& name, int next = 0);
     void setFrame(
         const Base::Placement& placement,
         const Base::Rotation& pose,
         float indexRate,
-        const std::vector<float>& angles
+        const std::vector<float>& angles,
+        const Base::Placement& program = Base::Placement()
     );
     void setRotaryAxes(const std::vector<SimRotaryAxis>& axes);
     void addTool(
         const std::vector<float>& toolProfilePoints,
         int toolNumber,
         float diameter,
-        float resolution
+        float resolution,
+        const std::string& name = {}
     );
 
     void setStockShape(const Part::TopoShape& shape, float resolution);
@@ -193,7 +199,13 @@ private:
     std::vector<SimGCode> mGCode;
     bool mHasProgram = false;
     std::size_t mLastGCode = 0;
-    int mShownTimes = -1;  // the simulation's TimesComputed the pauses are shown for
+    // the program listing: rows, each row's line (-1 for an operation header), and a dirty flag
+    std::vector<std::string> mListing;
+    std::vector<int> mListingLines;
+    bool mListingChanged = false;
+    int mListedLine = -2;
+    int mShownTimes = -1;  // the simulation's TimesComputed the readouts show the rates for
+    int mListedLineCount = 0;
 
     std::vector<SimTool> mTools;
     std::vector<SimRotaryAxis> mRotaryAxes;
@@ -204,6 +216,8 @@ private:
     // the Job's model, in pieces that fit GLushort indices
     std::vector<SimShape> mBase;
     bool mBaseNeedsUpdate = false;
+    // each operation's next tool, as beginOperation gives it, in the order the operations play
+    std::vector<int> mOpNextTools;
 
     // view switches kept in the CAM preferences between sessions
     static void loadViewState(MillSimulationState& state);

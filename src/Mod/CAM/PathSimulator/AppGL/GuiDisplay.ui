@@ -148,43 +148,23 @@
        <property name="toolTip">
         <string>Machine time into the program, and the whole program's time, at the programmed feed rates</string>
        </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
-       </property>
        <property name="text">
         <string notr="true">0:00 / 0:00</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="feedLabel">
-       <property name="toolTip">
-        <string>Feed rate of the current move</string>
+      <spacer name="barSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="fpsLabel">
-       <property name="toolTip">
-        <string>Frames drawn per second</string>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="opLabel">
-       <property name="toolTip">
-        <string>Operation the current move belongs to</string>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
-       </property>
-      </widget>
+      </spacer>
      </item>
      <item>
       <widget class="QWidget" name="viewChoice">
@@ -389,6 +369,52 @@
     </layout>
    </item>
    <item>
+    <widget class="QWidget" name="infoBox">
+     <layout class="QVBoxLayout" name="infoLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="fpsLabel">
+        <property name="toolTip">
+         <string>Frames drawn per second</string>
+        </property>
+        <property name="text">
+         <string notr="true"/>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="opLabel">
+        <property name="toolTip">
+         <string>Operation the current move belongs to</string>
+        </property>
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string notr="true"/>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QWidget" name="stopPanel">
      <layout class="QGridLayout" name="stopLayout">
       <property name="leftMargin">
@@ -552,6 +578,63 @@
         <property name="checked">
          <bool>true</bool>
         </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QWidget" name="opacityRow">
+        <layout class="QHBoxLayout" name="opacityRowLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="opacityLabel">
+           <property name="text">
+            <string>Panel opacity</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="opacityField">
+           <property name="toolTip">
+            <string>How solid the readout box and the control bar are over the view: 100 % hides what is behind them</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+           <property name="suffix">
+            <string> %</string>
+           </property>
+           <property name="minimum">
+            <number>50</number>
+           </property>
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="value">
+            <number>90</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="opacitySpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
        </widget>
       </item>
       <item row="0" column="1">

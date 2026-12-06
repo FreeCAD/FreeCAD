@@ -58,6 +58,7 @@ struct MillSimulationState
     double mTotalTime = 0;  // machine time of the whole program, in seconds
     float mCurFeed = 0;     // feed rate of the current move in mm/s, 0 when unknown
     bool mCurRapid = false;
+    float mCurSpindle = 0;  // spindle speed of the current move in rpm, 0 when stopped or unknown
     int mViewItems = VIEWITEM_SIMULATION;
     bool mViewPath = false;
     bool mViewSSAO = false;
@@ -70,6 +71,7 @@ struct MillSimulationState
 
     bool mSimPlaying = false;
     bool mSingleStep = false;
+    int mStopAt = -1;  // the step StepLine plays to and pauses at; -1 for none
 };
 
 class MillSimulation: private MillSimulationState
@@ -108,11 +110,30 @@ public:
     bool GetIndexAngles(std::vector<float>& angles) const;
     const std::vector<float>& GetOperationStarts() const;
     std::string GetCurrentOperation() const;
-    // how many times the program was timed; its pauses change only then
+    // the current operation's index, counted from 0, and how many there are; -1 for none
+    int GetCurrentOperationIndex(int& count) const;
+    // How far the current move still goes, along each axis in the program's coordinates (mm), and
+    // on each rotary axis (degrees, empty without rotary axes); false with no moves.
+    bool GetDistanceToGo(vec3 toGo, std::vector<float>& anglesToGo) const;
+    // the fastest feed (mm/s) and spindle speed (rpm) in the program, 0 when none is known
+    float GetFastestFeed() const;
+    float GetFastestSpindle() const;
+    // how many times the program was timed; its fastest feed and spindle and its pauses change
+    // only then
     int TimesComputed() const
     {
         return mTimesComputed;
     }
+    // the tool of the current move, or of the first before it plays; nullptr with no moves
+    const EndMill* GetCurrentTool() const;
+    // The tool tip now (the first move's start before it plays), in the program's coordinates, as
+    // a machine's display reads them, and the rotary positions in degrees (empty without rotary
+    // axes); false with no moves.
+    bool GetCurrentPosition(vec3 pos, std::vector<float>& angles) const;
+    // the program line of the current move, counted from 0; -1 before the first move
+    int GetCurrentLine() const;
+    // moves the simulation to the start of the first move from that line on
+    void JumpToLine(int line);
 
     // where playback pauses, at tool changes (toolChanges) or at M00 and M01, as fractions of the
     // program time
@@ -124,6 +145,8 @@ public:
 
     void SetPlaying(bool b);
     void SingleStep();
+    // plays the rest of the current program line's moves and pauses where the next line starts
+    void StepLine();
     void SetSpeed(float s);
 
     void SetSimulationStage(double stage);
@@ -187,6 +210,8 @@ protected:
     void UpdateScene();
     // the turn the rotary axes give the part at a step, as the machine turns it
     void SceneAt(MillPathSegment* p, float step, mat4x4 scene) const;
+    // the segment shown now and the step on it; the first at its start before it plays
+    const MillPathSegment* ShownSegment(float& step) const;
     // Times and draws the index moves as the machine makes them; redone once the pivots are known.
     void RefreshIndexMoves();
     // the tool tip where an index starts and ends, as the scene is turned at each
@@ -200,6 +225,8 @@ protected:
     EndMill* GetTool(int tool);
     void RemoveTool(int toolId);
     void ShowViewItem(int item, bool b);
+    // the program line a segment's move comes from; -1 for none
+    int LineOf(int seg) const;
 
 protected:
     bool simulationInitiated = false;

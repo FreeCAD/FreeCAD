@@ -60,6 +60,7 @@ SET(CAMSimulator_SRCS_Core
     SimShapes.h
     SimRotary.cpp
     SimRotary.h
+    SimUnits.h
     SimTimeline.cpp
     SimTimeline.h
     StockObject.cpp

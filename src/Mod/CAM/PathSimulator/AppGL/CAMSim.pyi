@@ -6,6 +6,7 @@ from typing import Any
 from Base.BaseClass import BaseClass
 from Base.Placement import Placement
 from Base.Rotation import Rotation
+from Base.Vector import Vector
 from Base.Metadata import export, no_args
 
 from Gui import Document
@@ -41,9 +42,23 @@ class CAMSim(BaseClass):
         Clear the simulation and all gcode commands
         """
 
-    def AddTool(self, shape: TopoShape, toolnumber: int, diameter: float, resolution: float) -> Any:
+    def AddTool(
+        self,
+        shape: list[float],
+        toolnumber: int,
+        diameter: float,
+        resolution: float,
+        name: str = "",
+    ) -> Any:
         """
-        Set the shape of the tool to be used for simulation
+        Set the shape of the tool to be used for simulation: its outline as a flat list of radius,
+        height pairs. name is shown while the tool is in the spindle.
+        """
+
+    def SetUnits(self, units: str, /) -> None:
+        """
+        Set the units lengths and feeds are shown in, the post's: "metric" (mm, mm/min),
+        "imperial" (in, in/min), or "" for the user's unit schema.
         """
 
     def SetBaseShape(self, shape: TopoShape, resolution: float) -> None:
@@ -51,14 +66,16 @@ class CAMSim(BaseClass):
         Set the shape of the base object of the job
         """
 
-    def AddCommand(self, command: Command, /) -> Any:
+    def AddCommand(self, command: Command, listed: bool = True, /) -> Any:
         """
-        Add a path command to the simulation.
+        Add a path command to the simulation. With listed False it is left out of the program
+        window, as the simulator's own lines the post never writes.
         """
 
-    def BeginOperation(self, name: str, /) -> None:
+    def BeginOperation(self, name: str, next: int = 0, /) -> None:
         """
-        Start the named operation; commands added after this belong to it.
+        Start the named operation; commands added after this belong to it. next is the next tool
+        number, 0 for none.
         """
 
     def SetRotaryAxes(self, axes: list, /) -> None:
@@ -79,9 +96,11 @@ class CAMSim(BaseClass):
         pose: Rotation = ...,
         indexRate: float = ...,
         angles: list = ...,
+        program: Placement = ...,
         /,
     ) -> None:
         """
         Set the work plane frame of the commands added after this call, with the optional table
-        pose, index rate in degrees per second, and axis angles in SetRotaryAxes order.
+        pose, index rate in degrees per second, axis angles in SetRotaryAxes order, and the frame
+        as the program writes it, measured from the Job's zero (the readouts show positions so).
         """

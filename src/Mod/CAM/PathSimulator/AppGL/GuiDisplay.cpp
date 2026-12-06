@@ -26,29 +26,460 @@
 
 #include "ui_GuiDisplay.h"
 #include <QButtonGroup>
+#include <QFontDatabase>
+#include <QFrame>
+#include <QBoxLayout>
+#include <QGridLayout>
 #include <QFontMetrics>
 #include <QLabel>
 #include <QMenu>
+#include <QMouseEvent>
+#include <QPlainTextEdit>
+#include <QPainterPath>
+#include <QPointer>
+#include <QRegularExpression>
+#include <QSyntaxHighlighter>
+#include <QTextBlock>
+#include <QTextCharFormat>
 #include <QScreen>
+#include <QTimer>
 #include <QToolButton>
+#include <QHBoxLayout>
+#include <QIcon>
+#include <QImage>
+#include <QSlider>
+#include <QVBoxLayout>
 #include <QWidgetAction>
 #include <QPaintEvent>
 #include <QPainter>
-#include <Base/Quantity.h>
+#include <App/Application.h>
 #include <Base/Unit.h>
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include <optional>
 #include <string>
 
 // include this last as the defines can mess up other includes
 #include "OpenGlWrapper.h"
+#include "SimUnits.h"
 
 namespace CAMSimulator
 {
 
 namespace
 {
+
+// The overlay takes the mouse only where its panels are, so the view under it takes the rest; with
+// none shown, nowhere: an empty mask would be none, the whole overlay taking it.
+void maskToPanels(QWidget* overlay)
+{
+    const QRegion panels = overlay->childrenRegion();
+    overlay->setMask(panels.isEmpty() ? QRegion(-1, -1, 1, 1) : panels);
+}
+
+// a thin line between the parts of the readout box
+QFrame* panelRule(QWidget* parent)
+{
+    auto line = new QFrame(parent);
+    line->setStyleSheet(QStringLiteral("background: %1").arg(styleColor(panelTheme().ink, 36)));
+    line->setFixedHeight(1);
+    return line;
+}
+
+// How solid the panels over the view are, in percent, as the settings panel sets it
+constexpr int DefaultPanelOpacity = 90;
+
+int panelOpacity()
+{
+    return (int)SimulatorParams()->GetInt("PanelOpacity", DefaultPanelOpacity);
+}
+
+// that as an alpha, 0 to 255
+int panelShade()
+{
+    constexpr int Opaque = 255;
+    constexpr int Percent = 100;
+    return (int)std::lround(std::clamp(panelOpacity(), 0, Percent) * Opaque / (double)Percent);
+}
+
+// A see-through window over the simulation, dragged by its title, fitting its contents, which
+// any of its corners sizes, the opposite one staying put, or any of its edges, the other way only.
+// What it holds keeps the arrow, so only the title shows the move cursor.
+// moved is called after a move or resize, dropped after the user moves or resizes it. Where it
+// was put stays where it is wanted, kept inside the view as the view resizes.
+class FloatingPanel: public QFrame
+{
+public:
+    FloatingPanel(const QString& title, QWidget* parent, std::function<void()> moved)
+        : QFrame(parent)
+        , mMoved(std::move(moved))
+    {
+        setObjectName(QStringLiteral("FloatingPanel"));
+        setShade(panelShade());
+        auto layout = new QVBoxLayout(this);
+        layout->setSpacing(0);
+        // the lower corners and the edges in the margin, over neither the readouts nor the program
+        layout->setContentsMargins(Edge, 0, Edge, Grip);
+        layout->setSizeConstraint(QLayout::SetFixedSize);
+        // the panel takes the presses on its title and shows the cursor there, so its upper
+        // corners show they size it
+        mTitle = new QLabel(title, this);
+        mTitle->setObjectName(QStringLiteral("FloatingPanelTitle"));
+        mTitle->setAttribute(Qt::WA_TransparentForMouseEvents);
+        layout->addWidget(mTitle);
+        addBand(mTitle);
+        setMouseTracking(true);
+    }
+
+protected:
+    void mousePressEvent(QMouseEvent* event) override
+    {
+        const QPoint at = event->position().toPoint();
+        mCorner = cornerAt(at);
+        mResizing = mCorner != NoCorner;
+        mDragging = !mResizing && onTitle(at);
+        mFrom = event->globalPosition().toPoint();
+        mStart = geometry();
+        if (mResizing) {
+            mResize({0, 0}, true);
+        }
+        event->accept();
+    }
+    void mouseMoveEvent(QMouseEvent* event) override
+    {
+        const QPoint shift = event->globalPosition().toPoint() - mFrom;
+        if (mDragging) {
+            moveInside(mStart.topLeft() + shift);
+        }
+        else if (mResizing) {
+            // fitting its contents: they take the change, as wider or taller toward the corner
+            mResize(grown(shift), false);
+            adjustSize();
+            keepOppositeCorner();
+        }
+        else {
+            showCursor(event->position().toPoint());
+        }
+    }
+    void mouseReleaseEvent(QMouseEvent* event) override
+    {
+        // the corner's cursor is not left on once the corner is let go
+        showCursor(event->position().toPoint());
+        if (mDragging || mResizing) {
+            mWanted = pos();
+            if (mDropped) {
+                mDropped();
+            }
+        }
+        mDragging = mResizing = false;
+        mCorner = NoCorner;
+        event->accept();
+    }
+    void moveEvent(QMoveEvent* event) override
+    {
+        QFrame::moveEvent(event);
+        mMoved();
+    }
+    void resizeEvent(QResizeEvent* event) override
+    {
+        QFrame::resizeEvent(event);
+        placeMinimizeButton();
+        mMoved();
+    }
+    void paintEvent(QPaintEvent* event) override
+    {
+        QFrame::paintEvent(event);
+        // the bands, the whole width inside the border, its corners rounded
+        QPainter painter(this);
+        QPainterPath inside;
+        inside.addRoundedRect(QRectF(rect()).adjusted(1, 1, -1, -1), BandRadius, BandRadius);
+        painter.setClipPath(inside);
+        for (const QPointer<QWidget>& band : mBands) {
+            if (!band || !band->isVisibleTo(this)) {
+                continue;
+            }
+            const QRect at(0, band->mapTo(this, QPoint(0, 0)).y(), width(), band->height());
+            painter.fillRect(at, panelInk(22));
+            painter.setPen(panelInk(36));
+            painter.drawLine(at.left(), at.bottom(), at.right(), at.bottom());
+            if (band != mTitle) {
+                painter.drawLine(at.left(), at.top(), at.right(), at.top());
+            }
+        }
+    }
+
+public:
+    void setDropped(std::function<void()> dropped)
+    {
+        mDropped = std::move(dropped);
+    }
+    // How its corners size its contents: resize is called with start true as a corner is taken,
+    // then with how much wider and taller dragging it has made the panel, and sizes the contents
+    // for it.
+    void setResize(std::function<void(const QPoint& shift, bool start)> resize)
+    {
+        mResize = std::move(resize);
+    }
+    // A button at the right of its title minimizes it to the title and restores it; minimize
+    // shows or hides what it holds.
+    void setMinimize(
+        const QString& minimizeTip,
+        const QString& restoreTip,
+        std::function<void(bool minimized)> minimize
+    )
+    {
+        mMinimizeTip = minimizeTip;
+        mRestoreTip = restoreTip;
+        mMinimize = std::move(minimize);
+        mMinimizeButton = new QToolButton(this);
+        styleHeadingButton(mMinimizeButton);
+        mMinimizeButton->setCursor(Qt::ArrowCursor);
+        connect(mMinimizeButton, &QToolButton::clicked, this, [this] { setMinimized(!mMinimized); });
+        // room for it on the title alone
+        mTitle->setMinimumWidth(mTitle->sizeHint().width() + mTitle->sizeHint().height() + Grip);
+        placeMinimizeButton();
+    }
+    // how high its title is, for other headings to match
+    int titleHeight() const
+    {
+        // with its style sheet's padding, which it may not have taken on yet
+        mTitle->ensurePolished();
+        return mTitle->sizeHint().height();
+    }
+    // A heading's button, as the one minimizing it at the right of its title: small and boxed,
+    // a little wider than high, so its hover shows around the sign.
+    static void styleHeadingButton(QToolButton* button)
+    {
+        button->setFixedSize(HeadingButtonWidth, HeadingButtonHeight);
+        const QColor ink = panelTheme().ink;
+        button->setStyleSheet(QStringLiteral(
+                                  "QToolButton { border: 1px solid %1; border-radius: 3px; "
+                                  "padding: 0px; }"
+                                  "QToolButton:hover { color: %2; background: %3; }"
+        )
+                                  .arg(styleColor(ink, 60), styleColor(ink, 255), styleColor(ink, 40)));
+    }
+    void setMinimized(bool minimized)
+    {
+        mMinimized = minimized;
+        mMinimizeButton->setText(minimized ? QStringLiteral("+") : QStringLiteral("\u2212"));
+        mMinimizeButton->setToolTip(minimized ? mRestoreTip : mMinimizeTip);
+        // the title alone: no lower corners to take
+        layout()->setContentsMargins(Edge, 0, Edge, minimized ? 0 : Grip);
+        mMinimize(minimized);
+    }
+    bool minimized() const
+    {
+        return mMinimized;
+    }
+    // how solid its background is, 0 to 255 (see panelShade), in the theme's colors
+    void setShade(int shade)
+    {
+        const PanelTheme& theme = panelTheme();
+        const QString sheet = QStringLiteral(
+                                  // what is inside it shows the panel through, whatever the theme
+                                  // gives widgets
+                                  "QWidget { background: transparent; }"
+                                  "#FloatingPanel { background: %1; border: 1px solid %2; "
+                                  "border-radius: 4px; }"
+                                  "QLabel { color: %3; padding: 2px 6px; }"
+                                  // on a band (see addBand)
+                                  "#FloatingPanelTitle { color: %4; padding: 4px 6px; }"
+                                  "QPlainTextEdit { background: transparent; color: %5; "
+                                  "border: none; }"
+                                  "QToolButton { color: %4; border: none; padding: 0; }"
+                                  "QToolButton:hover { color: %6; background: %7; }"
+        )
+                                  .arg(
+                                      styleColor(theme.body, shade),
+                                      styleColor(theme.ink, 60),
+                                      styleColor(theme.ink, 220),
+                                      styleColor(theme.ink, 170),
+                                      styleColor(theme.ink, 235),
+                                      styleColor(theme.ink, 255),
+                                      styleColor(theme.ink, 40)
+                                  );
+        if (styleSheet() != sheet) {
+            setStyleSheet(sheet);
+        }
+    }
+    // Behind widget, a band the panel's whole width, edge to edge past its margins: a heading,
+    // as its title is.
+    void addBand(QWidget* widget)
+    {
+        mBands.emplace_back(widget);
+        update();
+    }
+    // what it holds, under its title, with the arrow rather than the panel's cursor
+    void addContents(QWidget* contents)
+    {
+        contents->setCursor(Qt::ArrowCursor);
+        layout()->addWidget(contents);
+    }
+    // puts it at, kept inside the view
+    void setWanted(const QPoint& at)
+    {
+        mWanted = at;
+        fitInside();
+    }
+    // back where it is wanted, as far as the view allows
+    void fitInside()
+    {
+        const QWidget* view = parentWidget();
+        if (!mWanted || view->width() <= 0 || view->height() <= 0) {
+            return;
+        }
+        moveInside(*mWanted);
+    }
+
+private:
+    enum Corner
+    {
+        NoCorner,
+        TopLeft,
+        TopRight,
+        BottomLeft,
+        BottomRight,
+        // an edge: sized that way only
+        Left,
+        Right,
+        Top,
+        Bottom,
+    };
+    // the corner at is in, within Grip of both its edges
+    Corner cornerAt(const QPoint& at) const
+    {
+        if (mMinimized) {
+            return NoCorner;
+        }
+        const bool onLeft = at.x() < Grip;
+        const bool onRight = at.x() > width() - Grip;
+        const bool onTop = at.y() < Grip;
+        const bool onBottom = at.y() > height() - Grip;
+        if (onTop && onLeft) {
+            return TopLeft;
+        }
+        if (onTop && onRight) {
+            return TopRight;
+        }
+        if (onBottom && onLeft) {
+            return BottomLeft;
+        }
+        if (onBottom && onRight) {
+            return BottomRight;
+        }
+        if (onLeft) {
+            return Left;
+        }
+        if (onRight) {
+            return Right;
+        }
+        if (onBottom) {
+            return Bottom;
+        }
+        // the top edge only along the title's upper rim: the rest of the title drags the panel
+        if (at.y() < Edge) {
+            return Top;
+        }
+        return NoCorner;
+    }
+    bool onTitle(const QPoint& at) const
+    {
+        return at.y() <= mTitle->geometry().bottom();
+    }
+    bool left() const
+    {
+        return mCorner == TopLeft || mCorner == BottomLeft || mCorner == Left;
+    }
+    bool top() const
+    {
+        return mCorner == TopLeft || mCorner == TopRight || mCorner == Top;
+    }
+    // How much wider and taller dragging the corner by shift makes the panel: toward the corner,
+    // never past the view's edge.
+    QPoint grown(const QPoint& shift) const
+    {
+        const QRect inside = parentWidget()->rect();
+        const int roomX = left() ? mStart.x() : inside.width() - mStart.x() - mStart.width();
+        const int roomY = top() ? mStart.y() : inside.height() - mStart.y() - mStart.height();
+        // an edge sizes one way
+        const bool wide = mCorner != Top && mCorner != Bottom;
+        const bool tall = mCorner != Left && mCorner != Right;
+        return {
+            wide ? std::min(left() ? -shift.x() : shift.x(), std::max(0, roomX)) : 0,
+            tall ? std::min(top() ? -shift.y() : shift.y(), std::max(0, roomY)) : 0
+        };
+    }
+    // sized from a corner: the corner across from it where it was as the corner was taken, as
+    // far as the view allows: stacking its readouts can make it taller than the room above it
+    void keepOppositeCorner()
+    {
+        moveInside(
+            {left() ? mStart.x() + mStart.width() - width() : mStart.x(),
+             top() ? mStart.y() + mStart.height() - height() : mStart.y()}
+        );
+    }
+    // at the right of its title, clear of the corner
+    void placeMinimizeButton()
+    {
+        if (mMinimizeButton) {
+            const int middle = (mTitle->sizeHint().height() - HeadingButtonHeight) / 2;
+            mMinimizeButton->move(width() - ButtonInset - HeadingButtonWidth, std::max(0, middle));
+            mMinimizeButton->raise();
+        }
+    }
+    // puts it at, kept inside the view, so its title can always be reached
+    void moveInside(const QPoint& at)
+    {
+        const QWidget* view = parentWidget();
+        move(
+            std::clamp(at.x(), 0, std::max(0, view->width() - width())),
+            std::clamp(at.y(), 0, std::max(0, view->height() - height()))
+        );
+    }
+    // the panel's own cursor, on its corners and its title
+    void showCursor(const QPoint& at)
+    {
+        const Corner corner = cornerAt(at);
+        setCursor(
+            corner == TopLeft || corner == BottomRight       ? Qt::SizeFDiagCursor
+                : corner == TopRight || corner == BottomLeft ? Qt::SizeBDiagCursor
+                : corner == Left || corner == Right          ? Qt::SizeHorCursor
+                : corner == Top || corner == Bottom          ? Qt::SizeVerCursor
+                : onTitle(at)                                ? Qt::SizeAllCursor
+                                                             : Qt::ArrowCursor
+        );
+    }
+
+    // a corner's size in pixels; the bottom margin is as high
+    static constexpr int Grip = 12;
+    // the side margins, and the top edge, taken to size it
+    static constexpr int Edge = 5;
+    // a heading's button (see styleHeadingButton)
+    static constexpr int HeadingButtonWidth = 20;
+    static constexpr int HeadingButtonHeight = 14;
+    // how far in from the right a heading's button is
+    static constexpr int ButtonInset = Grip / 2;
+    // the bands' corners, inside the panel's rounded border
+    static constexpr qreal BandRadius = 3;
+    std::vector<QPointer<QWidget>> mBands;
+    std::function<void()> mMoved;
+    std::function<void()> mDropped;
+    std::function<void(const QPoint& shift, bool start)> mResize;
+    std::function<void(bool minimized)> mMinimize;
+    std::optional<QPoint> mWanted;
+    QLabel* mTitle = nullptr;
+    QToolButton* mMinimizeButton = nullptr;
+    QString mMinimizeTip;
+    QString mRestoreTip;
+    bool mMinimized = false;
+    bool mDragging = false;
+    bool mResizing = false;
+    Corner mCorner = NoCorner;
+    QPoint mFrom;
+    QRect mStart;
+};
 
 // Buttons in a row, one picked, framed as one control (the widget named name): the picked one in
 // the theme's accent, the ends rounded as the frame is (segment, set by GuiDisplay), the frame and
@@ -78,7 +509,351 @@ QString segmentedStyle(const QString& name)
         );
 }
 
+// the program under the readouts is never shorter
+constexpr int MinProgramHeight = 80;
+// the program's height, the readouts' over it, and the box's width until the box is sized
+constexpr int DefaultProgramHeight = 360;
+constexpr int DefaultReadoutsHeight = 200;
+constexpr int DefaultReadoutsWidth = 340;
+
+// the step-a-line button's text this much larger than the bar's
+constexpr qreal LineButtonScale = 1.2;
+
+// The colors the readout box and the program listing share, on a dark theme's panels and a light
+// one's: the X, Y and Z axes, text, dim text, and amber for rapids and tools (a spindle past the
+// machine's fastest too).
+QColor readoutAxisColor(int axis)
+{
+    static const QColor dark[] = {QColor(255, 123, 114), QColor(126, 231, 135), QColor(121, 184, 255)};
+    static const QColor light[] = {QColor(200, 40, 30), QColor(30, 140, 50), QColor(25, 100, 210)};
+    return onPanel(dark[axis], light[axis]);
+}
+QColor readoutInk()
+{
+    return panelTheme().ink;
+}
+// the text color share of the way toward the panel's
+QColor towardPanel(float share)
+{
+    const PanelTheme& theme = panelTheme();
+    return QColor::fromRgbF(
+        theme.ink.redF() + (theme.body.redF() - theme.ink.redF()) * share,
+        theme.ink.greenF() + (theme.body.greenF() - theme.ink.greenF()) * share,
+        theme.ink.blueF() + (theme.body.blueF() - theme.ink.blueF()) * share
+    );
+}
+// dim text, and the program's line numbers, a little less dim
+constexpr float DimShare = 0.45F;
+constexpr float LineNumberShare = 0.25F;
+QColor readoutDim()
+{
+    return towardPanel(DimShare);
+}
+QColor readoutAmber()
+{
+    return onPanel(QColor(255, 200, 87), QColor(176, 110, 0));
+}
+// pixels over and under the axes' column titles
+constexpr int ColumnTitleGap = 3;
+// the X, Y and Z rows this many times the digits' cap height apart
+constexpr qreal AxisRowCaps = 1.5;
+
+// a color of FreeCAD's code editors (Preferences, General, Editor), as the macro editor and the
+// G-code inspector show code; fallback is FreeCAD's own until the user sets it
+QColor editorColor(const char* name, const QColor& fallback)
+{
+    const auto editor = App::GetApplication().GetParameterGroupByPath(
+        "User parameter:BaseApp/Preferences/Editor"
+    );
+    const unsigned long packed = editor->GetUnsigned(name, 0);
+    if (packed == 0) {
+        return fallback;
+    }
+    constexpr int Red = 24;
+    constexpr int Green = 16;
+    constexpr int Blue = 8;
+    constexpr unsigned long Byte = 0xFF;
+    return {
+        (int)((packed >> Red) & Byte),
+        (int)((packed >> Green) & Byte),
+        (int)((packed >> Blue) & Byte)
+    };
+}
+
+QTextCharFormat codeFormat(const QColor& color, bool bold = false, bool italic = false)
+{
+    QTextCharFormat format;
+    format.setForeground(color);
+    if (bold) {
+        format.setFontWeight(QFont::Bold);
+    }
+    format.setFontItalic(italic);
+    return format;
+}
+
+// The program listing's lines colored as FreeCAD's code editors color code (see editorColor): G, M
+// and tool words in the keyword color, bold, other numbers in the number color; but each axis word
+// in its axis's color, as the readout box has it (a rotary one as on the timeline), and F and S
+// bold teal. Line numbers and comments are dim, the operations' names bold.
+class GCodeHighlighter: public QSyntaxHighlighter
+{
+public:
+    explicit GCodeHighlighter(QTextDocument* document)
+        : QSyntaxHighlighter(document)
+    {
+        auto rule = [](const char* pattern) {
+            return QRegularExpression(QString::fromLatin1(pattern));
+        };
+        const QColor keyword = editorColor("Keyword", Qt::blue);
+        words = {
+            {rule("-?[0-9.]+"), codeFormat(editorColor("Number", Qt::blue))},
+            {rule("\\b[GMTHD][0-9]+(\\.[0-9]+)?\\b"), codeFormat(keyword, true)},
+            {rule("\\b[FS]-?[0-9.]+"),
+             codeFormat(onPanel(QColor(86, 212, 221), QColor(0, 130, 140)), true)},
+            {rule("\\bX-?[0-9.]+"), codeFormat(readoutAxisColor(0))},
+            {rule("\\bY-?[0-9.]+"), codeFormat(readoutAxisColor(1))},
+            {rule("\\bZ-?[0-9.]+"), codeFormat(readoutAxisColor(2))},
+        };
+        // over the words: line numbers, comments and the operations' names
+        marks = {
+            {rule("^N[0-9]+"), codeFormat(towardPanel(LineNumberShare))},
+            {rule("\\([^)]*\\)"), codeFormat(readoutDim(), false, true)},
+            {rule("^== .* ==$"), codeFormat(readoutInk(), true)},
+        };
+    }
+    // the rotary axes' names in the machine's order, which gives their colors
+    void setRotaryNames(const QStringList& names)
+    {
+        rotary.clear();
+        for (int k = 0; k < names.size(); k++) {
+            rotary.emplace_back(
+                QRegularExpression(
+                    QStringLiteral("\\b%1-?[0-9.]+").arg(QRegularExpression::escape(names[k]))
+                ),
+                codeFormat(RotaryAxisColor(k))
+            );
+        }
+        rehighlight();
+    }
+
+protected:
+    void highlightBlock(const QString& text) override
+    {
+        for (const auto* rules : {&words, &rotary, &marks}) {
+            for (const auto& [pattern, format] : *rules) {
+                QRegularExpressionMatchIterator it = pattern.globalMatch(text);
+                while (it.hasNext()) {
+                    const QRegularExpressionMatch match = it.next();
+                    setFormat((int)match.capturedStart(), (int)match.capturedLength(), format);
+                }
+            }
+        }
+    }
+
+private:
+    using Rules = std::vector<std::pair<QRegularExpression, QTextCharFormat>>;
+    Rules words;
+    Rules rotary;
+    Rules marks;
+};
+
+// pixels above each rotary axis's row, setting the rotaries apart from X, Y and Z
+constexpr int RotaryRowGap = 3;
+
+// A readout's level as a bar three quarters as high as its row's text: its track, and the share
+// of it filled. The fill is at least a dot as wide as the bar is high, once there is any.
+class ReadoutBar: public QWidget
+{
+public:
+    ReadoutBar(QWidget* parent, const QFont& font)
+        : QWidget(parent)
+    {
+        setFixedHeight((int)std::lround(QFontMetrics(font).height() * Share));
+        setMinimumWidth(MinWidth);
+        // as wide as its cell, never widening the box
+        setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+    }
+    void setLevel(float level, const QColor& color)
+    {
+        level = std::clamp(level, 0.f, 1.f);
+        if (level != mLevel || color != mColor) {
+            mLevel = level;
+            mColor = color;
+            update();
+        }
+    }
+
+protected:
+    void paintEvent(QPaintEvent* /*event*/) override
+    {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(panelInk(30));
+        painter.drawRoundedRect(rect(), Radius, Radius);
+        if (mLevel > 0) {
+            painter.setBrush(mColor);
+            painter.drawRoundedRect(
+                QRectF(0, 0, std::max<qreal>(height(), width() * mLevel), height()),
+                Radius,
+                Radius
+            );
+        }
+    }
+
+private:
+    // its height, as a share of its row's text height
+    static constexpr qreal Share = 0.75;
+    static constexpr int MinWidth = 60;
+    // pixels the corners are rounded by: square, the corners softened
+    static constexpr qreal Radius = 3;
+    float mLevel = 0;
+    QColor mColor;
+};
+
+QString readoutStyle(const QColor& color)
+{
+    return QStringLiteral("padding: 0px; color: %1").arg(color.name());
+}
+
+// A label that cuts its text short to fit its width, at elide; it keeps the whole text, so it
+// shows more as it is widened.
+class ElidedLabel: public QLabel
+{
+public:
+    ElidedLabel(QWidget* parent, Qt::TextElideMode elide)
+        : QLabel(QStringLiteral("\u00A0"), parent)
+        , mElide(elide)
+    {
+        // the box's width holds: it does not widen the box
+        setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+        // a name is shown as written, markup and all
+        setTextFormat(Qt::PlainText);
+    }
+    void setWholeText(const QString& text)
+    {
+        if (text != mWhole) {
+            mWhole = text;
+            fit();
+        }
+    }
+
+protected:
+    void resizeEvent(QResizeEvent* event) override
+    {
+        QLabel::resizeEvent(event);
+        fit();
+    }
+
+private:
+    void fit()
+    {
+        const QString shown = fontMetrics().elidedText(mWhole, mElide, contentsRect().width());
+        // a blank keeps the row
+        const QString text = shown.isEmpty() ? QStringLiteral("\u00A0") : shown;
+        if (text != this->text()) {
+            setText(text);
+        }
+    }
+
+    QString mWhole;
+    Qt::TextElideMode mElide;
+};
+
+// The marks' color on a slider's groove: black on a light groove, white on a dark one. A theme's
+// style sheet may draw the groove without telling the palette, so the slider is drawn, without
+// the marks on it, over the bar's dark panel and the middle of its groove looked at; the median
+// along it, so the handle does not count.
+QColor inkOnGroove(QSlider* slider)
+{
+    const QColor light(255, 255, 255, 220);
+    if (slider->width() < 10 || slider->height() < 3) {
+        return light;
+    }
+    QImage image(slider->size(), QImage::Format_ARGB32);
+    image.fill(panelTheme().body);
+    // all of the groove as yet unplayed: the played part may be in the theme's highlight color
+    const int value = slider->value();
+    const QSignalBlocker blocker(slider);
+    slider->setValue(slider->minimum());
+    slider->render(&image, QPoint(), QRegion(), QWidget::DrawWindowBackground);
+    slider->setValue(value);
+    // (drawing may have resized the slider: the image's size holds)
+    std::vector<int> lightness;
+    const int y = image.height() / 2;
+    for (int x = image.width() / 20; x < image.width() * 19 / 20; x += 2) {
+        lightness.push_back(qGray(image.pixel(x, y)));
+    }
+    std::ranges::nth_element(lightness, lightness.begin() + lightness.size() / 2);
+    return lightness[lightness.size() / 2] > 128 ? QColor(0, 0, 0, 200) : light;
+}
+
+// a readout box label in font and color, aligned so, blank for now
+QLabel* readoutLabel(
+    QWidget* parent,
+    const QFont& font,
+    const QColor& color,
+    Qt::Alignment align = Qt::AlignLeft
+)
+{
+    auto label = new QLabel(QStringLiteral("\u00A0"), parent);
+    label->setFont(font);
+    label->setStyleSheet(readoutStyle(color));
+    label->setAlignment(align | Qt::AlignVCenter);
+    return label;
+}
+
 }  // namespace
+
+// The readout box's rows, as a machine's display: the operation, the axes with how far the move
+// still goes, the feed and spindle with their levels, and the tool.
+struct GuiDisplay::Readouts
+{
+    struct Axis
+    {
+        QLabel* name = nullptr;
+        QLabel* value = nullptr;
+        QLabel* unit = nullptr;
+        QLabel* toGo = nullptr;
+    };
+    ElidedLabel* opName = nullptr;
+    QLabel* opCount = nullptr;
+    // X, Y, Z, then rows for the rotary axes, shown as the machine has them
+    std::vector<Axis> axes;
+    ReadoutBar* feedBar = nullptr;
+    QLabel* feedValue = nullptr;
+    ReadoutBar* spindleBar = nullptr;
+    QLabel* spindleValue = nullptr;
+    ElidedLabel* tool = nullptr;
+    ElidedLabel* next = nullptr;
+    // the feed (mm/s) and spindle speed (rpm) the bars fill at; 0 for none
+    float feedScale = 0;
+    float spindleScale = 0;
+    int narrowest = 0;  // the box's narrowest width: the position's longest digits
+    // The readouts' width and their height with the program's, as last sized, and as shown as a
+    // resize starts; less is shown while the view is smaller. The program gets what the readouts
+    // leave, so the box holds its height as they change.
+    QSize wanted;
+    QSize resizeFrom;
+    // Narrow, the readouts are stacked; from sideBySide wide, the axes stand beside the feed,
+    // spindle and tool, so the readouts take half the height.
+    QBoxLayout* body = nullptr;
+    QFrame* split = nullptr;      // between the axes and the rest
+    QFrame* toolSplit = nullptr;  // between the rates and the tool, stacked only
+    QGridLayout* rates = nullptr;
+    struct Rate
+    {
+        QLabel* title = nullptr;
+        ReadoutBar* bar = nullptr;
+        QLabel* value = nullptr;
+        // the bar and, right after it, the notice of a rate missing
+        QWidget* gauge = nullptr;
+        QLabel* notice = nullptr;
+    };
+    Rate rateRows[2];
+    int sideBySide = 0;
+    int side = -1;  // the arrangement shown: 1 side by side, 0 stacked, -1 none yet
+};
 
 GuiDisplay::GuiDisplay(QWidget* parent)
     : QWidget(parent)
@@ -86,25 +861,35 @@ GuiDisplay::GuiDisplay(QWidget* parent)
 {
     ui->setupUi(this);
 
-    // Give each readout the width of its longest text, so the row does not shift as values change.
+    // the readouts, in a box at the upper left that drags by its title anywhere in the view
+    const auto moved = [this] {
+        maskToPanels(this);
+    };
+    ui->verticalLayout->removeWidget(ui->infoBox);
+    const ParameterGrp::handle params = SimulatorParams();
+    auto info = new FloatingPanel(tr("Readouts"), this, moved);
+    info->addContents(ui->infoBox);
+    info->setWanted(QPoint((int)params->GetInt("ReadoutsX", 8), (int)params->GetInt("ReadoutsY", 8)));
+    info->setDropped([this, info, params] {
+        params->SetInt("ReadoutsX", info->x());
+        params->SetInt("ReadoutsY", info->y());
+        // and its size as sized from its corners, not as a small view shows it
+        params->SetInt("ProgramWidth", readouts->wanted.width());
+        params->SetInt("ReadoutsBoxHeight", readouts->wanted.height());
+    });
+    infoPanel = info;
+    // shown once the program is ready, as is the program listing
+    info->hide();
+    // size each readout for its longest text, so the box does not jump
     const QFontMetrics metrics(ui->timeLabel->font());
     const int padding = 16;
     ui->timeLabel->setMinimumWidth(
         metrics.horizontalAdvance(QStringLiteral("00:00:00 / 00:00:00")) + padding
     );
-    ui->feedLabel->setMinimumWidth(
-        metrics.horizontalAdvance(tr("Rapid %1").arg(QStringLiteral("00000.0 mm/min"))) + padding
-    );
-    ui->fpsLabel->setMinimumWidth(
-        metrics.horizontalAdvance(tr("%1 fps").arg(QStringLiteral("000"))) + padding
-    );
-    // The readouts keep fixed widths; the operation name, which can be long, takes the remaining
-    // space.
     ui->speedLabel->setMinimumWidth(metrics.horizontalAdvance(QStringLiteral("x1000")));
-    for (QLabel* label : {ui->speedLabel, ui->timeLabel, ui->feedLabel, ui->fpsLabel}) {
-        label->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
-    }
-    ui->opLabel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    // the frame rate only with DebugFps on
+    ui->fpsLabel->hide();
+    buildReadouts();
 
     // a row of buttons, one picked: each button's value is its place in the row
     const auto addChoice = [this](
@@ -140,7 +925,8 @@ GuiDisplay::GuiDisplay(QWidget* parent)
             }
         }
         choice->setAttribute(Qt::WA_StyledBackground);
-        choice->setStyleSheet(segmentedStyle(choice->objectName()));
+        // styled with the panels (see shadePanels)
+        choice->setProperty("segmented", true);
     }
     // a thin line between the bar's groups of buttons, in place of each spacer
     for (QSpacerItem* spacer : {ui->transportSpacer, ui->viewSpacer, ui->machineSpacer}) {
@@ -168,11 +954,19 @@ GuiDisplay::GuiDisplay(QWidget* parent)
     axisNames = new AxisNames(this);
     row->addWidget(axisNames);
     row->addWidget(ui->stageSlider);
-    ui->verticalLayout->insertLayout(sliderRow, row);
 
-    // the frame rate goes in the top left corner, away from the control bar
-    ui->horizontalLayout->removeWidget(ui->fpsLabel);
-    ui->verticalLayout->insertWidget(0, ui->fpsLabel, 0, Qt::AlignLeft | Qt::AlignTop);
+    // the slider and the buttons on a see-through panel, so they stand out on any view
+    auto console = new QFrame(this);
+    console->setObjectName(QStringLiteral("SimConsole"));
+    console->setAttribute(Qt::WA_StyledBackground);
+    auto consoleLayout = new QVBoxLayout(console);
+    consoleLayout->setContentsMargins(6, 4, 6, 2);
+    consoleLayout->setSpacing(0);
+    consoleLayout->addLayout(row);
+    ui->verticalLayout->removeItem(ui->horizontalLayout);
+    ui->horizontalLayout->setParent(nullptr);
+    consoleLayout->addLayout(ui->horizontalLayout);
+    ui->verticalLayout->insertWidget(sliderRow, console);
 
     playing = true;
     setPlaying(false);
@@ -202,6 +996,16 @@ GuiDisplay::GuiDisplay(QWidget* parent)
     });
     setTablePose(true);
 
+    // how solid the readout box and the control bar are, kept with the simulator's settings; a
+    // value typed counts once it is entered, and replaces the one shown (see eventFilter)
+    ui->opacityField->setValue(panelOpacity());
+    ui->opacityField->setKeyboardTracking(false);
+    ui->opacityField->installEventFilter(this);
+    connect(ui->opacityField, &QSpinBox::valueChanged, this, [this](int percent) {
+        SimulatorParams()->SetInt("PanelOpacity", percent);
+        shadePanels();
+    });
+
     // the stop at and settings panels drop down from their buttons (opened above them by
     // eventFilter)
     const auto addPopup = [this](QToolButton* button, QWidget* panel) {
@@ -220,6 +1024,222 @@ GuiDisplay::GuiDisplay(QWidget* parent)
     ui->settingsButton->setStyleSheet(
         QStringLiteral("QToolButton::menu-indicator { image: none; width: 0px; }")
     );
+
+    // a button not in the .ui file, put after the one given
+    const auto addButton =
+        [this](QWidget* after, const QString& text, const QString& tip, bool checkable) {
+            auto button = new QToolButton(this);
+            button->setText(text);
+            button->setCheckable(checkable);
+            button->setAutoRaise(true);
+            button->setToolTip(tip);
+            ui->horizontalLayout->insertWidget(ui->horizontalLayout->indexOf(after) + 1, button);
+            return button;
+        };
+
+    // The program under the readouts, in their box, toggled by a button beside the stop at
+    // button. (A trial: the program had a window of its own.)
+    auto programBox = new QWidget(infoPanel);
+    auto programLayout = new QVBoxLayout(programBox);
+    programLayout->setContentsMargins(0, 4, 0, 0);
+    programLayout->setSpacing(4);
+    programLayout->addWidget(panelRule(programBox));
+    programText = new QPlainTextEdit(programBox);
+    programText->setReadOnly(true);
+    // colored as the readout box is; the document owns it
+    programColors = new GCodeHighlighter(programText->document());
+    programText->setLineWrapMode(QPlainTextEdit::NoWrap);
+    programText->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    programText->setTextInteractionFlags(Qt::NoTextInteraction);
+    // the lines show the hand that picks one
+    programText->viewport()->setCursor(Qt::PointingHandCursor);
+    programText->viewport()->installEventFilter(this);
+    // as tall as it was left
+    readouts->wanted.setHeight(
+        (int)params->GetInt("ReadoutsBoxHeight", DefaultProgramHeight + DefaultReadoutsHeight)
+    );
+    programLayout->addWidget(programText);
+    static_cast<FloatingPanel*>(infoPanel)->addContents(programBox);
+    programBox->hide();
+    programPanel = programBox;
+    // The box's corners size it: both widths, and the program's height while it is shown. The
+    // readouts never go narrower than their digits.
+    static_cast<FloatingPanel*>(infoPanel)->setResize([this](const QPoint& shift, bool start) {
+        Readouts& r = *readouts;
+        // from the sizes shown as the corner was taken
+        if (start) {
+            r.resizeFrom = QSize(ui->infoBox->width(), readoutsAbove() + programText->height());
+            return;
+        }
+        r.wanted.setWidth(std::max(r.narrowest, r.resizeFrom.width() + shift.x()));
+        if (programPanel->isVisible()) {
+            r.wanted.setHeight(
+                std::max(readoutsAbove() + MinProgramHeight, r.resizeFrom.height() + shift.y())
+            );
+        }
+        fitReadouts();
+    });
+    static_cast<FloatingPanel*>(infoPanel)->setMinimize(
+        tr("Minimize the readouts"),
+        tr("Restore the readouts"),
+        [this, params](bool minimized) {
+            ui->infoBox->setVisible(!minimized);
+            showProgram(programWanted);
+            params->SetBool("ReadoutsMinimized", minimized);
+        }
+    );
+    fitReadouts();
+    // step one program line, beside the step button
+    auto lineButton = addButton(
+        ui->singleStepButton,
+        QStringLiteral("N\u25B8"),
+        tr("Step one program line: play the rest of the current line's moves and pause where the "
+           "next line starts"),
+        false
+    );
+    // bold and a little larger, as heavy as the icons beside it
+    QFont lineFont = lineButton->font();
+    lineFont.setBold(true);
+    lineFont.setPointSizeF(lineFont.pointSizeF() * LineButtonScale);
+    lineButton->setFont(lineFont);
+    connect(lineButton, &QToolButton::clicked, this, [this] { Q_EMIT stepLine(); });
+    auto programButton = addButton(
+        ui->stopAtButton,
+        QStringLiteral("N"),
+        tr("Show the program the simulator runs, the line playing now highlighted. Click a "
+           "line to go there."),
+        true
+    );
+    connect(programButton, &QToolButton::toggled, this, [this, params](bool show) {
+        showProgram(show);
+        params->SetBool("ProgramShown", show);
+    });
+    // open as it was left
+    programButton->setChecked(params->GetBool("ProgramShown", false));
+    static_cast<FloatingPanel*>(infoPanel)->setMinimized(params->GetBool("ReadoutsMinimized", false));
+    // the panel dark, as the readout box, with light text (see shadePanels)
+    consolePanel = console;
+    // the bar too waits for the simulation to be ready (see setReady)
+    console->setVisible(ready);
+    shadePanels();
+    // the speed and the time, on the panel
+    const QString text
+        = QStringLiteral("color: %1; background: transparent").arg(panelTheme().ink.name());
+    ui->speedLabel->setStyleSheet(text);
+    ui->timeLabel->setStyleSheet(text + QStringLiteral("; padding-left: 12px"));
+    inkTimeline();
+}
+
+void GuiDisplay::showProgram(bool show)
+{
+    programWanted = show;
+    programPanel->setVisible(show && !static_cast<FloatingPanel*>(infoPanel)->minimized());
+    // the readout box grows or shrinks with it, kept inside the view
+    fitReadouts();
+    maskToPanels(this);
+}
+
+void GuiDisplay::fitReadouts()
+{
+    // Sized as last left, but never wider or taller than the view, so its corners can always be
+    // reached: the readouts give up width down to their digits and the program height down to
+    // its shortest, and have them back as the view grows.
+    Readouts& r = *readouts;
+    // What it holds is laid out now, not on the next pass of the event loop: else the box is
+    // sized, and kept inside the view, by the heights before the change.
+    const auto layOut = [](QWidget* part) {
+        if (part != nullptr && part->layout() != nullptr) {
+            part->layout()->activate();
+        }
+    };
+    // the program gets the height the readouts, stacked or side by side, leave
+    const auto size = [&](int wide, int height) {
+        ui->infoBox->setFixedWidth(wide);
+        arrangeReadouts(wide >= r.sideBySide);
+        layOut(ui->infoBox);
+        programText->setFixedSize(wide, std::max(MinProgramHeight, height - readoutsAbove()));
+        layOut(programPanel);
+        infoPanel->layout()->invalidate();
+        infoPanel->layout()->activate();
+        infoPanel->adjustSize();
+    };
+    size(r.wanted.width(), r.wanted.height());
+    if (const int over = infoPanel->width() - width(); over > 0) {
+        size(std::max(r.narrowest, r.wanted.width() - over), r.wanted.height());
+    }
+    if (const int over = infoPanel->height() - height(); over > 0 && programPanel->isVisible()) {
+        size(ui->infoBox->width(), r.wanted.height() - over);
+    }
+    static_cast<FloatingPanel*>(infoPanel)->fitInside();
+}
+
+void GuiDisplay::setReady(bool b)
+{
+    if (b == ready) {
+        return;
+    }
+    ready = b;
+    infoPanel->setVisible(ready);
+    consolePanel->setVisible(ready);
+    maskToPanels(this);
+    showProgram(programWanted);
+}
+
+void GuiDisplay::setProgram(const QStringList& rows, const std::vector<int>& lines)
+{
+    programRowLines = lines;
+    programLineRows.clear();
+    for (size_t r = 0; r < lines.size(); r++) {
+        if (lines[r] >= 0) {
+            if ((int)programLineRows.size() <= lines[r]) {
+                programLineRows.resize(lines[r] + 1, -1);
+            }
+            programLineRows[lines[r]] = (int)r;
+        }
+    }
+    // a line left out of the listing shows as the row listed before it
+    for (size_t l = 1; l < programLineRows.size(); l++) {
+        if (programLineRows[l] < 0) {
+            programLineRows[l] = programLineRows[l - 1];
+        }
+    }
+    programText->setPlainText(rows.join(QLatin1Char('\n')));
+    programLine = -1;
+    markProgram();
+}
+
+void GuiDisplay::setProgramLine(int line)
+{
+    programLine = line;
+    markProgram();
+    const int row = line >= 0 && line < (int)programLineRows.size() ? programLineRows[line] : -1;
+    if (row < 0 || !programPanel->isVisible()) {
+        return;
+    }
+    QTextCursor cursor(programText->document()->findBlockByNumber(row));
+    programText->setTextCursor(cursor);
+    programText->centerCursor();
+}
+
+void GuiDisplay::markProgram()
+{
+    // the current line
+    QList<QTextEdit::ExtraSelection> marks;
+    auto mark = [&](int line, const QColor& color) {
+        const int row = line >= 0 && line < (int)programLineRows.size() ? programLineRows[line] : -1;
+        if (row < 0) {
+            return;
+        }
+        QTextEdit::ExtraSelection selection;
+        selection.cursor = QTextCursor(programText->document()->findBlockByNumber(row));
+        selection.format.setBackground(color);
+        selection.format.setProperty(QTextFormat::FullWidthSelection, true);
+        marks.append(selection);
+    };
+    QColor playing = panelTheme().accent;
+    playing.setAlpha(170);
+    mark(programLine, playing);
+    programText->setExtraSelections(marks);
 }
 
 GuiDisplay::~GuiDisplay()
@@ -236,6 +1256,10 @@ void GuiDisplay::paintEvent(QPaintEvent* event)
 
 bool GuiDisplay::eventFilter(QObject* watched, QEvent* event)
 {
+    // the opacity selects all it shows as it takes the focus, so what is typed replaces it
+    if (event->type() == QEvent::FocusIn && watched == ui->opacityField) {
+        QTimer::singleShot(0, ui->opacityField, &QAbstractSpinBox::selectAll);
+    }
     // a drop-down panel opens a little above its button, right edges lined up: the bar is at
     // the bottom
     if (event->type() == QEvent::Show) {
@@ -246,6 +1270,33 @@ bool GuiDisplay::eventFilter(QObject* watched, QEvent* event)
             const int left = button->screen()->availableGeometry().left();
             menu->move(std::max(left, corner.x() - menu->width()), corner.y() - menu->height() - gap);
         }
+    }
+    // A left click on a program line, pressed and let go on the same one. A press on the program
+    // is no drag of the box it is in.
+    if (programText != nullptr && watched == programText->viewport()
+        && (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonRelease)) {
+        const auto mouse = static_cast<QMouseEvent*>(event);
+        const QPoint at = mouse->position().toPoint();
+        const QTextCursor cursor = programText->cursorForPosition(at);
+        // under the last row the cursor is still in it
+        const bool onRow = mouse->button() == Qt::LeftButton
+            && at.y() <= programText->cursorRect(cursor).bottom();
+        const int row = onRow ? cursor.blockNumber() : -1;
+        if (event->type() == QEvent::MouseButtonPress) {
+            programPressRow = row;
+            return true;
+        }
+        if (row >= 0 && row == programPressRow && row < (int)programRowLines.size()) {
+            int line = programRowLines[row];
+            // an operation's name goes to its first line
+            for (size_t r = row; line < 0 && r < programRowLines.size(); r++) {
+                line = programRowLines[r];
+            }
+            if (line >= 0) {
+                Q_EMIT programLineClicked(line);
+            }
+        }
+        return true;
     }
     // keep the markers the same size as the slider they cover
     if (watched == ui->stageSlider && event->type() == QEvent::Resize) {
@@ -261,7 +1312,10 @@ bool GuiDisplay::eventFilter(QObject* watched, QEvent* event)
 void GuiDisplay::resizeEvent(QResizeEvent* event)
 {
     QWidget::resizeEvent(event);
-    setMask(childrenRegion());
+    fitReadouts();
+    maskToPanels(this);
+    // shown, or the slider sized as the theme draws it; once this resize is done
+    QTimer::singleShot(0, this, [this] { inkTimeline(); });
 }
 
 void GuiDisplay::setPlaying(bool b)
@@ -313,6 +1367,7 @@ void GuiDisplay::setRotaryTurns(const std::vector<SimTimeSpan>& spans, const QSt
     }
     if (names != axisNames->names()) {
         axisNames->setNames(names);
+        static_cast<GCodeHighlighter*>(programColors)->setRotaryNames(names);
         // the slider's tooltip is the legend: each axis name in its color
         QString tip = tr("When the rotary axes turn:");
         for (int k = 0; k < names.size(); k++) {
@@ -321,18 +1376,6 @@ void GuiDisplay::setRotaryTurns(const std::vector<SimTimeSpan>& spans, const QSt
         }
         ui->stageSlider->setToolTip(names.isEmpty() ? QString() : tip);
     }
-}
-
-void GuiDisplay::showIndexAngles(const QStringList& axisNames, const std::vector<float>& angles)
-{
-    // shown in place of the feed during an index turn, each axis name in its color
-    QString text = tr("Index");
-    for (size_t k = 0; k < angles.size() && (int)k < axisNames.size(); k++) {
-        text += QStringLiteral(" &nbsp;<b style='color:%1'>%2</b> %3°")
-                    .arg(RotaryAxisColor((int)k).name(), axisNames[(int)k])
-                    .arg(angles[k], 0, 'f', 1);
-    }
-    setFeedLabel(text, false);
 }
 
 void GuiDisplay::setOperationStarts(const std::vector<float>& starts)
@@ -349,6 +1392,28 @@ void setLabelText(QLabel* label, const QString& text)
     if (label->text() != text) {
         label->setText(text);
     }
+}
+
+// A rate of 0 where the move needs one: the notice after its bar shows, with why in its tooltip;
+// an empty why clears it.
+void showMissingRate(QLabel* notice, const QString& why)
+{
+    if (notice->toolTip() == why) {
+        return;
+    }
+    notice->setToolTip(why);
+    if (why.isEmpty()) {
+        notice->clear();
+    }
+    else {
+        notice->setPixmap(QIcon(QStringLiteral(":/icons/Warning.svg")).pixmap(notice->size()));
+    }
+}
+
+// a readout's text; a blank keeps the row, so the box keeps its size
+void setReadout(QLabel* label, const QString& text)
+{
+    setLabelText(label, text.isEmpty() ? QStringLiteral("\u00A0") : text);
 }
 
 void setLabelStyle(QLabel* label, const QString& style)
@@ -373,12 +1438,6 @@ void setChoice(QButtonGroup* group, int value)
     }
 }
 
-// style for readouts spaced from their left neighbor
-QString paddedLabelStyle(const QString& color)
-{
-    return QStringLiteral("color:%1; padding-left:12px").arg(color);
-}
-
 QString formatTime(float seconds)
 {
     const int s = (int)std::lround(seconds);
@@ -393,9 +1452,371 @@ QString formatTime(float seconds)
 
 }  // namespace
 
-void GuiDisplay::setOperation(const QString& name)
+void GuiDisplay::buildReadouts()
 {
-    setLabelText(ui->opLabel, name);
+    readouts = std::make_unique<Readouts>();
+    Readouts& r = *readouts;
+    QWidget* box = ui->infoBox;
+    auto layout = static_cast<QVBoxLayout*>(box->layout());
+    // a machine display's digits: fixed width, the position large
+    const QFont plain = font();
+    const qreal size = plain.pointSizeF() > 0 ? plain.pointSizeF() : 9.0;
+    const QFont fixed = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    auto sized = [size](QFont f, qreal scale, bool bold) {
+        f.setPointSizeF(size * scale);
+        f.setBold(bold);
+        return f;
+    };
+    const QFont valueFont = sized(fixed, 1.8, false);
+    const QFont letterFont = sized(fixed, 1.4, true);
+    const QFont toGoFont = sized(fixed, 1.15, false);
+    const QFont rotaryFont = sized(fixed, 1.35, false);
+    const QFont rotaryLetterFont = sized(fixed, 1.35, true);
+    const QFont rateFont = sized(fixed, 1.1, false);
+    const QFont smallFont = sized(plain, 0.85, false);
+    const QFont textFont = sized(plain, 0.95, false);
+    const QString nine = QStringLiteral("-9999.999");
+
+    // the operation's name, and which of how many it is
+    layout->removeWidget(ui->opLabel);
+    ui->opLabel->hide();
+    // cut short to fit, the whole name shown again as the box widens
+    r.opName = new ElidedLabel(box, Qt::ElideRight);
+    r.opName->setFont(ui->opLabel->font());
+    // its text, and the frame rate's, in line with the axes': no indent past the padding
+    r.opName->setIndent(0);
+    ui->fpsLabel->setIndent(0);
+    r.opName->setToolTip(ui->opLabel->toolTip());
+    r.opCount = readoutLabel(box, smallFont, readoutDim(), Qt::AlignRight);
+    auto header = new QHBoxLayout;
+    header->setContentsMargins(0, 0, 6, 0);
+    header->addWidget(r.opName, 1);
+    header->addWidget(r.opCount);
+    layout->insertLayout(layout->indexOf(ui->fpsLabel) + 1, header);
+
+
+    // the axes: the letter, where it is, its unit, and how far the move still goes
+    auto axesBox = new QWidget(box);
+    axesBox->setToolTip(
+        tr("Where the tool tip is, in the program's coordinates, and the rotary axes' positions")
+    );
+    auto axes = new QGridLayout(axesBox);
+    // narrow, giving the feed, spindle and tool beside them the room
+    axes->setContentsMargins(6, 2, 2, 2);
+    axes->setHorizontalSpacing(4);
+    axes->setVerticalSpacing(0);
+    axes->setColumnStretch(1, 1);
+    // the columns' titles: the axis, where it is, how far the move still goes
+    auto axisTitle = readoutLabel(axesBox, smallFont, readoutDim());
+    axisTitle->setText(tr("AXIS"));
+    // over the letters and into the values' column, not widening the letters'
+    axes->addWidget(axisTitle, 0, 0, 1, 2);
+    auto positionTitle = readoutLabel(axesBox, smallFont, readoutDim(), Qt::AlignRight);
+    positionTitle->setText(tr("POSITION"));
+    positionTitle->setToolTip(tr("Where the tool tip is, in the program's coordinates"));
+    axes->addWidget(positionTitle, 0, 1);
+    auto toGoTitle = readoutLabel(axesBox, smallFont, readoutDim(), Qt::AlignRight);
+    toGoTitle->setText(tr("TO GO"));
+    toGoTitle->setToolTip(tr("How far the current move still goes on each axis"));
+    axes->addWidget(toGoTitle, 0, 3);
+    // a little apart from the work offset over them and the axes under them
+    for (QLabel* title : {axisTitle, positionTitle, toGoTitle}) {
+        title->setContentsMargins(0, ColumnTitleGap, 0, ColumnTitleGap);
+    }
+    // the X, Y and Z rows close together: the digits have no descenders
+    const int axisRow = (int)std::lround(QFontMetrics(valueFont).capHeight() * AxisRowCaps);
+    const int toGoWidth = QFontMetrics(toGoFont).horizontalAdvance(nine);
+    const int unitWidth = QFontMetrics(smallFont).horizontalAdvance(QStringLiteral("mm"));
+    // three linear axes and as many rotary ones as a machine may have, the rotary hidden until
+    // the machine has them
+    for (int k = 0; k < 3 + 4; k++) {
+        const bool linear = k < 3;
+        Readouts::Axis axis;
+        axis.name = readoutLabel(
+            axesBox,
+            linear ? letterFont : rotaryLetterFont,
+            linear ? readoutAxisColor(k) : readoutInk()
+        );
+        axis.name->setText(linear ? QString(QLatin1Char("XYZ"[k])) : QString());
+        axis.value
+            = readoutLabel(axesBox, linear ? valueFont : rotaryFont, readoutInk(), Qt::AlignRight);
+        axis.value->setMinimumWidth(QFontMetrics(axis.value->font()).horizontalAdvance(nine));
+        axis.unit = readoutLabel(axesBox, smallFont, readoutDim());
+        axis.unit->setMinimumWidth(unitWidth);
+        axis.toGo = readoutLabel(axesBox, toGoFont, readoutDim(), Qt::AlignRight);
+        axis.toGo->setMinimumWidth(toGoWidth);
+        axis.toGo->setToolTip(toGoTitle->toolTip());
+        if (linear) {
+            axis.name->setFixedHeight(axisRow);
+            axis.value->setFixedHeight(axisRow);
+        }
+        int column = 0;
+        for (QLabel* label : {axis.name, axis.value, axis.unit, axis.toGo}) {
+            axes->addWidget(label, 1 + k, column++);
+            label->setVisible(linear);
+            if (!linear) {
+                label->setContentsMargins(0, RotaryRowGap, 0, 0);
+            }
+        }
+        r.axes.push_back(axis);
+    }
+    // the work offset, the titles and the axes together at the top, beside a taller feed, spindle
+    // and tool
+    axes->setRowStretch(axes->rowCount(), 1);
+    // the axes, a line, then the feed, spindle and tool: stacked or side by side
+    r.body = new QBoxLayout(QBoxLayout::TopToBottom);
+    r.body->setSpacing(4);
+    layout->addLayout(r.body);
+    r.body->addWidget(axesBox);
+    r.split = panelRule(box);
+    r.body->addWidget(r.split);
+    auto rest = new QWidget(box);
+    auto restLayout = new QVBoxLayout(rest);
+    restLayout->setContentsMargins(0, 0, 0, 0);
+    restLayout->setSpacing(4);
+    r.body->addWidget(rest, 1);
+
+    // the feed and the spindle, each with its level
+    auto ratesBox = new QWidget(rest);
+    auto rates = new QGridLayout(ratesBox);
+    r.rates = rates;
+    rates->setContentsMargins(6, 0, 6, 0);
+    rates->setHorizontalSpacing(8);
+    rates->setVerticalSpacing(4);
+    rates->setColumnStretch(1, 1);
+    const int rateWidth = QFontMetrics(rateFont).horizontalAdvance(QStringLiteral("25400.0 mm/min"));
+    auto rateRow =
+        [&](int row, const QString& letter, const QString& tip, ReadoutBar*& bar, QLabel*& value) {
+            auto title = readoutLabel(ratesBox, sized(fixed, 1.1, true), readoutDim());
+            title->setText(letter);
+            auto gauge = new QWidget(ratesBox);
+            gauge->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+            auto gaugeLayout = new QHBoxLayout(gauge);
+            gaugeLayout->setContentsMargins(0, 0, 0, 0);
+            gaugeLayout->setSpacing(4);
+            bar = new ReadoutBar(gauge, rateFont);
+            gaugeLayout->addWidget(bar, 1, Qt::AlignVCenter);
+            // always its size, empty but for a missing rate: the bar and the value stay put
+            auto notice = new QLabel(gauge);
+            // without the panel's label padding, which leaves the icon a sliver
+            notice->setStyleSheet(QStringLiteral("padding: 0px"));
+            const int noticeSize = QFontMetrics(rateFont).ascent();
+            notice->setFixedSize(noticeSize, noticeSize);
+            gaugeLayout->addWidget(notice);
+            value = readoutLabel(ratesBox, rateFont, readoutInk(), Qt::AlignRight);
+            value->setMinimumWidth(rateWidth);
+            for (QWidget* widget : std::initializer_list<QWidget*> {title, bar, value}) {
+                widget->setToolTip(tip);
+            }
+            r.rateRows[row] = {title, bar, value, gauge, notice};
+        };
+    rateRow(0, QStringLiteral("F"), tr("Feed rate of the current move"), r.feedBar, r.feedValue);
+    rateRow(1, QStringLiteral("S"), tr("Spindle speed"), r.spindleBar, r.spindleValue);
+    restLayout->addWidget(ratesBox);
+    // side by side the tool is at the bottom
+    restLayout->addStretch(1);
+    r.toolSplit = panelRule(box);
+    restLayout->addWidget(r.toolSplit);
+
+    // the tool and the tool the next change takes
+    auto toolBox = new QWidget(rest);
+    auto tools = new QGridLayout(toolBox);
+    tools->setContentsMargins(6, 0, 6, 4);
+    tools->setHorizontalSpacing(10);
+    tools->setVerticalSpacing(2);
+    tools->setColumnStretch(1, 1);
+    auto toolRow = [&](int row, const QString& title, const QString& tip, const QColor& color) {
+        auto name = readoutLabel(toolBox, smallFont, readoutDim());
+        name->setText(title);
+        // long names cut short in the middle, shown whole again as the box widens
+        auto value = new ElidedLabel(toolBox, Qt::ElideMiddle);
+        value->setFont(textFont);
+        value->setStyleSheet(readoutStyle(color));
+        name->setToolTip(tip);
+        value->setToolTip(tip);
+        tools->addWidget(name, row, 0);
+        tools->addWidget(value, row, 1);
+        return value;
+    };
+    r.tool = toolRow(0, tr("Tool"), tr("Tool in the spindle"), readoutInk());
+    r.next = toolRow(1, tr("Next"), tr("The tool the next tool change takes"), readoutAmber());
+    restLayout->addWidget(toolBox);
+
+    // As wide as the position's longest digits, or the program under it, whatever the names,
+    // so the box never changes width but as it is sized. Side by side from as wide as that
+    // arrangement needs.
+    arrangeReadouts(true);
+    layout->activate();
+    r.sideBySide = box->sizeHint().width();
+    arrangeReadouts(false);
+    layout->activate();
+    r.narrowest = box->sizeHint().width();
+    // as wide as it was left
+    const auto width = SimulatorParams()->GetInt("ProgramWidth", DefaultReadoutsWidth);
+    r.wanted.setWidth(std::max(r.narrowest, (int)width));
+}
+
+void GuiDisplay::arrangeReadouts(bool sideBySide)
+{
+    Readouts& r = *readouts;
+    if (r.side == (sideBySide ? 1 : 0)) {
+        return;
+    }
+    r.side = sideBySide ? 1 : 0;
+    r.body->setDirection(sideBySide ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom);
+    // the line between them: across when stacked, down side by side
+    if (sideBySide) {
+        r.split->setMinimumSize(1, 0);
+        r.split->setMaximumSize(1, QWIDGETSIZE_MAX);
+    }
+    else {
+        r.split->setMinimumSize(0, 1);
+        r.split->setMaximumSize(QWIDGETSIZE_MAX, 1);
+    }
+    r.toolSplit->setVisible(!sideBySide);
+    // each rate's bar beside its value when stacked, under it side by side
+    for (int k = 0; k < 2; k++) {
+        const Readouts::Rate& rate = r.rateRows[k];
+        for (QWidget* widget : std::initializer_list<QWidget*> {rate.title, rate.gauge, rate.value}) {
+            r.rates->removeWidget(widget);
+        }
+        if (sideBySide) {
+            r.rates->addWidget(rate.title, 2 * k, 0);
+            r.rates->addWidget(rate.value, 2 * k, 1);
+            r.rates->addWidget(rate.gauge, 2 * k + 1, 1, Qt::AlignVCenter);
+        }
+        else {
+            r.rates->addWidget(rate.title, k, 0);
+            r.rates->addWidget(rate.gauge, k, 1, Qt::AlignVCenter);
+            r.rates->addWidget(rate.value, k, 2);
+        }
+    }
+}
+
+void GuiDisplay::setRates(float feed, float rpm)
+{
+    readouts->feedScale = feed;
+    readouts->spindleScale = rpm;
+}
+
+void GuiDisplay::showIndexAngles(const QStringList& axisNames, const std::vector<float>& angles)
+{
+    // in place of the feed during an index turn, the turning axes in their colors; the rotary
+    // rows show where they are
+    Readouts& r = *readouts;
+    QStringList turning;
+    for (size_t k = 0; k < angles.size() && (int)k < axisNames.size(); k++) {
+        turning << QStringLiteral("<span style='color:%1'>%2</span>")
+                       .arg(RotaryAxisColor((int)k).name(), axisNames[(int)k]);
+    }
+    setLabelText(r.feedValue, tr("index %1").arg(turning.join(QLatin1Char(' '))));
+    setLabelStyle(r.feedValue, readoutStyle(readoutInk()));
+    showMissingRate(r.rateRows[0].notice, QString());
+    r.feedBar->setLevel(0, readoutInk());
+}
+
+void GuiDisplay::setOperation(const QString& name, int index, int count)
+{
+    readouts->opName->setWholeText(name);
+    setReadout(
+        readouts->opCount,
+        index >= 0 && count > 1 ? tr("op %1 of %2").arg(index + 1).arg(count) : QString()
+    );
+}
+
+void GuiDisplay::setTool(int number, const QString& name, float diameter, int next)
+{
+    Readouts& r = *readouts;
+    QString text;
+    if (number >= 0) {
+        const QString shown = name.isEmpty() ? QString::fromStdString(simLength(diameter)) : name;
+        text = QStringLiteral("T%1 \u00B7 %2").arg(number).arg(shown);
+    }
+    r.tool->setWholeText(text);
+    r.next->setWholeText(next > 0 ? QStringLiteral("T%1").arg(next) : QString());
+}
+
+void GuiDisplay::setPosition(
+    const std::vector<float>& xyz,
+    const QStringList& axisNames,
+    const std::vector<float>& angles,
+    const std::vector<float>& toGo,
+    const std::vector<float>& anglesToGo
+)
+{
+    Readouts& r = *readouts;
+    // in the post's length unit, to a thousandth of a mm or a ten-thousandth of an inch
+    double factor = 1;
+    std::string unit;
+    simLengthUnit(factor, unit);
+    const int decimals = simLengthDecimals(factor);
+    // how far the move still goes: dim when it is done on that axis
+    auto showToGo = [](QLabel* label, double value, int places) {
+        const bool moving = std::fabs(value) >= 0.5 * std::pow(10.0, -places);
+        setLabelText(label, QString::number(moving ? value : 0.0, 'f', places));
+        setLabelStyle(label, readoutStyle(moving ? readoutInk() : readoutDim()));
+    };
+    const QString blank = QStringLiteral("\u00A0");
+    for (int k = 0; k < 3; k++) {
+        const Readouts::Axis& axis = r.axes[k];
+        if (xyz.size() != 3) {
+            setLabelText(axis.value, blank);
+            setLabelText(axis.toGo, blank);
+            continue;
+        }
+        setLabelText(axis.value, QString::number(xyz[k] / factor, 'f', decimals));
+        setLabelText(axis.unit, QString::fromStdString(unit));
+        showToGo(axis.toGo, k < (int)toGo.size() ? toGo[k] / factor : 0.0, decimals);
+    }
+    // the rotary axes by name, A before B before C, each in its color on the timeline
+    std::vector<int> rotary;
+    for (int k = 0; k < (int)angles.size() && k < (int)axisNames.size(); k++) {
+        rotary.push_back(k);
+    }
+    std::ranges::sort(rotary, {}, [&axisNames](int k) { return axisNames[k]; });
+    for (size_t row = 3; row < r.axes.size(); row++) {
+        const Readouts::Axis& axis = r.axes[row];
+        const bool shown = row - 3 < rotary.size();
+        if (axis.name->isHidden() == shown) {
+            for (QLabel* label : {axis.name, axis.value, axis.unit, axis.toGo}) {
+                label->setVisible(shown);
+            }
+            // the box grows or shrinks by the row
+            fitReadouts();
+        }
+        if (!shown) {
+            continue;
+        }
+        const int k = rotary[row - 3];
+        setLabelText(axis.name, axisNames[k]);
+        setLabelStyle(axis.name, readoutStyle(RotaryAxisColor(k)));
+        setLabelText(axis.value, QString::number(angles[k], 'f', 3));
+        setLabelText(axis.unit, QStringLiteral("\u00B0"));
+        showToGo(axis.toGo, k < (int)anglesToGo.size() ? anglesToGo[k] : 0.0, 3);
+    }
+}
+
+void GuiDisplay::setSpindle(float rpm, bool needed)
+{
+    Readouts& r = *readouts;
+    // past the machine's fastest: full, in amber
+    const bool over = r.spindleScale > 0 && rpm > r.spindleScale * 1.0001f;
+    const QColor color = over ? readoutAmber() : readoutInk();
+    setLabelStyle(r.spindleValue, readoutStyle(color));
+    showMissingRate(
+        r.rateRows[1].notice,
+        rpm <= 0 && needed
+            ? tr("The spindle is stopped while the tool cuts. A probe or a laser, whose tool "
+                 "controller's spindle direction is None, is not flagged.")
+            : QString()
+    );
+    if (rpm <= 0) {
+        setReadout(r.spindleValue, needed ? tr("0 rpm") : QString());
+        r.spindleBar->setLevel(0, readoutInk());
+        return;
+    }
+    setLabelText(r.spindleValue, tr("%1 rpm").arg(rpm, 0, 'f', 0));
+    r.spindleBar->setLevel(r.spindleScale > 0 ? rpm / r.spindleScale : 0.f, color);
 }
 
 void GuiDisplay::setSpeed(float s)
@@ -452,54 +1873,104 @@ void GuiDisplay::setTime(float seconds, float totalSeconds)
     );
 }
 
-void GuiDisplay::setFeedLabel(const QString& text, bool rapid)
+void GuiDisplay::inkTimeline()
 {
-    setLabelText(ui->feedLabel, text);
-    // rapid moves are shown in red
-    feedRapid = rapid;
-    setLabelStyle(ui->feedLabel, paddedLabelStyle((rapid ? rapidInk : ink).name()));
+    opMarkers->setInk(inkOnGroove(ui->stageSlider));
 }
 
-void GuiDisplay::setBackgroundColor(const QColor& background)
+void GuiDisplay::changeEvent(QEvent* event)
 {
-    // perceived brightness (Rec. 601 luma); above lightLuma the readouts use dark text
-    const double luma = 0.299 * background.redF() + 0.587 * background.greenF()
-        + 0.114 * background.blueF();
-    const double lightLuma = 0.55;
-    const bool light = luma > lightLuma;
-    ink = light ? QColor(25, 25, 25) : QColor(Qt::white);
-    rapidInk = light ? QColor(200, 30, 30) : QColor(255, 80, 80);
-    restyle();
-}
-
-void GuiDisplay::restyle()
-{
-    const QString color = ink.name();
-    setLabelStyle(ui->speedLabel, QStringLiteral("color:%1").arg(color));
-    const QString padded = paddedLabelStyle(color);
-    for (QLabel* label : {ui->timeLabel, ui->fpsLabel, ui->opLabel}) {
-        setLabelStyle(label, padded);
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::StyleChange || event->type() == QEvent::PaletteChange) {
+        QTimer::singleShot(0, this, [this] {
+            inkTimeline();
+            shadePanels();
+        });
     }
-    setFeedLabel(ui->feedLabel->text(), feedRapid);
-    QColor mark = ink;
-    mark.setAlpha(200);
-    opMarkers->setInk(mark);
 }
 
-void GuiDisplay::setFeed(float feed, bool rapid)
+void GuiDisplay::shadePanels()
 {
-    if (feed <= 0) {
-        setFeedLabel(rapid ? tr("Rapid") : QString(), rapid);
+    refreshPanelTheme();
+    const PanelTheme& theme = panelTheme();
+    const int shade = panelShade();
+    static_cast<FloatingPanel*>(infoPanel)->setShade(shade);
+    const QString sheet
+        = QStringLiteral(
+              "#SimConsole { background: %1; border: 1px solid %2; "
+              "border-radius: 4px; }"
+              // the text buttons' letters, as strong as the icons beside them,
+              // not those in the menus it opens
+              "#SimConsole > QToolButton { color: %3; }"
+        )
+              .arg(styleColor(theme.body, shade), styleColor(theme.ink, 60), theme.ink.name());
+    if (consolePanel->styleSheet() != sheet) {
+        consolePanel->setStyleSheet(sheet);
+    }
+    for (QWidget* choice : findChildren<QWidget*>()) {
+        if (choice->property("segmented").toBool()) {
+            const QString style = segmentedStyle(choice->objectName());
+            if (choice->styleSheet() != style) {
+                choice->setStyleSheet(style);
+            }
+        }
+    }
+    // the playhead square, in the accent color, ringed in the text's, to stand out on any panel;
+    // the played part of the groove in the accent too
+    const QString slider
+        = QStringLiteral(
+              "QSlider::groove:horizontal { height: 4px; background: %1; border-radius: 2px; }"
+              "QSlider::sub-page:horizontal { background: %2; border-radius: 2px; }"
+              "QSlider::handle:horizontal { width: 10px; margin: -5px 0px; border-radius: 3px; "
+              "background: %2; border: 1px solid %3; }"
+        )
+              .arg(styleColor(theme.ink, 60), theme.accent.name(), styleColor(theme.ink, 230));
+    if (ui->stageSlider->styleSheet() != slider) {
+        ui->stageSlider->setStyleSheet(slider);
+    }
+}
+
+void GuiDisplay::setFeed(float feed, bool rapid, bool needed)
+{
+    Readouts& r = *readouts;
+    showMissingRate(
+        r.rateRows[0].notice,
+        !rapid && feed <= 0 && needed
+            ? tr("No feed rate on a cutting move: the machine may not move, or may stop with an "
+                 "alarm.")
+            : QString()
+    );
+    // a rapid in amber, its bar full
+    if (rapid) {
+        setLabelText(r.feedValue, tr("rapid"));
+        setLabelStyle(r.feedValue, readoutStyle(readoutAmber()));
+        r.feedBar->setLevel(1, readoutAmber());
         return;
     }
-    // feed is in mm/s; shown in the user's unit schema, to one decimal
+    setLabelStyle(r.feedValue, readoutStyle(readoutInk()));
+    // feed is in mm/s; shown in the post's unit, to one decimal
     double factor = 1;
     std::string unit;
-    Base::Quantity(feed, Base::Unit::Velocity).getUserString(factor, unit);
-    const QString rate = QStringLiteral("%1 %2")
-                             .arg(feed / (factor != 0 ? factor : 1.0), 0, 'f', 1)
-                             .arg(QString::fromStdString(unit));
-    setFeedLabel(rapid ? tr("Rapid %1").arg(rate) : tr("F %1").arg(rate), rapid);
+    simFeedUnit(feed, factor, unit);
+    if (feed <= 0) {
+        setReadout(
+            r.feedValue,
+            needed ? QStringLiteral("0 %1").arg(QString::fromStdString(unit)) : QString()
+        );
+        r.feedBar->setLevel(0, readoutInk());
+        return;
+    }
+    setLabelText(
+        r.feedValue,
+        QStringLiteral("%1 %2").arg(feed / factor, 0, 'f', 1).arg(QString::fromStdString(unit))
+    );
+    // On a log scale from 10 mm/min to the fastest, so a slow cutting feed still shows against
+    // the rapids.
+    const float slowest = 10.f / (float)SecondsPerMinute;
+    const float level = r.feedScale > slowest
+        ? std::log10(feed / slowest) / std::log10(r.feedScale / slowest)
+        : 0.f;
+    r.feedBar->setLevel(level, readoutInk());
 }
 
 void GuiDisplay::on_stageSlider_sliderMoved(int value)
@@ -565,11 +2036,12 @@ void GuiDisplay::setFps(float fps, bool shown)
 {
     if (ui->fpsLabel->isHidden() == shown) {
         ui->fpsLabel->setVisible(shown);
-        // only what the mask covers shows over the view
-        layout()->activate();
-        setMask(childrenRegion());
+        fitReadouts();
     }
-    setLabelText(ui->fpsLabel, fps > 0 ? tr("%1 fps").arg(fps, 0, 'f', 0) : QString());
+    setReadout(
+        ui->fpsLabel,
+        tr("%1 fps").arg(fps > 0 ? QString::number(fps, 'f', 0) : QStringLiteral("-"))
+    );
 }
 
 void GuiDisplay::setSwitch(void (GuiDisplay::*changed)(bool), bool on)
@@ -586,4 +2058,8 @@ void GuiDisplay::setTablePose(bool b)
     setChoice(tablePoseGroup, b ? 1 : 0);
 }
 
+int GuiDisplay::readoutsAbove()
+{
+    return ui->infoBox->isVisibleTo(infoPanel) ? ui->infoBox->sizeHint().height() : 0;
+}
 }  // namespace CAMSimulator

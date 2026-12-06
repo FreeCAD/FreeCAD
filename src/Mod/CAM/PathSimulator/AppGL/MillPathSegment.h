@@ -58,6 +58,8 @@ public:
     virtual void AppendPathPoints(std::vector<MillPathPosition>& pointsBuffer);
     virtual void render(int substep);
     virtual void GetHeadPosition(vec3 headPos);
+    // the tool tip at a step, in the coordinates the program gives it (its frame's)
+    void GetProgramPosition(float step, vec3 pos) const;
     void GetToolRotation(mat4x4 rot) const;
     void SetMinSimSteps(int steps);
     float Length() const;
@@ -82,6 +84,7 @@ public:
     int frameFrom = 0;      // frame of the motion the segment starts from
     int frameTo = 0;        // frame the segment is given and drawn in
     float feed = 0;         // mm/s, 0 when not known
+    float spindle = 0;      // rpm, 0 when stopped or not known
     bool isRapid = false;
     double duration = 0;   // seconds the machine takes for the segment
     double startTime = 0;  // seconds from program start to the segment's start
