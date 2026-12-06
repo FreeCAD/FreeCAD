@@ -51,5 +51,8 @@ QColor panelInk(int alpha);
 QString styleColor(const QColor& color, int alpha);
 // dark on a dark theme's panels, light on a light one's
 QColor onPanel(const QColor& dark, const QColor& light);
+// a color picked in the preferences, lightened on a dark theme's panels or darkened on a light
+// one's as far as it takes to read on them
+QColor readable(const QColor& color);
 
 }  // namespace CAMSimulator

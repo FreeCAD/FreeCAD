@@ -272,6 +272,7 @@ MillPathSegment* SimRotary::MakeSegment(
     segment->turn = turn;
     segment->axisTurn = axisTurn;
     segment->feed = to.feed;
+    segment->spindle = to.spindle;
     segment->isRapid = to.rapid;
     return segment;
 }
@@ -417,6 +418,7 @@ std::vector<MillPathSegment*> SimRotary::MakeContinuousSegments(
         segment->rotaryTravel = maxTurn / (float)pieces;
         segment->op = to.op;
         segment->feed = to.feed;
+        segment->spindle = to.spindle;
         segment->isRapid = to.rapid;
         segments.push_back(segment);
     }

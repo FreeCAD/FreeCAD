@@ -26,6 +26,7 @@
 #include "Dummy3DViewer.h"
 #include "GuiDisplay.h"
 #include "MillSimulation.h"
+#include "SimUnits.h"
 #include "ViewCAMSimulator.h"
 #include <atomic>
 #include <Base/Matrix.h>
@@ -38,6 +39,7 @@
 #include <QMdiSubWindow>
 #include <QMetaMethod>
 #include <QPointer>
+#include <QRegularExpression>
 #include <QScreen>
 #include <QSurfaceFormat>
 #include <BRepTools.hxx>
@@ -45,6 +47,7 @@
 #include <deque>
 #include <limits>
 #include <numeric>
+#include <string>
 #include <utility>
 
 // include this last as the defines can mess up other includes
@@ -57,6 +60,43 @@ namespace CAMSimulator
 
 namespace
 {
+
+// A path command's line in the post's units: its lengths in the post's length unit, its feed per
+// minute. In the user's unit schema, with no post to follow, it stays as the path has it.
+std::string inPostUnits(const std::string& line)
+{
+    if (simUnits() == SimUnits::Schema || line.empty() || line[0] == '(') {
+        return line;
+    }
+    double length = 1;
+    double feed = 1;
+    std::string unit;
+    simLengthUnit(length, unit);
+    simFeedUnit(0, feed, unit);
+    static const QRegularExpression word(QStringLiteral("([A-Z])(-?\\d+(?:\\.\\d+)?)"));
+    const QString text = QString::fromStdString(line);
+    QString shown;
+    qsizetype from = 0;
+    for (auto it = word.globalMatch(text); it.hasNext();) {
+        const QRegularExpressionMatch m = it.next();
+        const QChar letter = m.captured(1).at(0);
+        double factor = 0;
+        if (QStringLiteral("XYZIJKRQ").contains(letter)) {
+            factor = length;
+        }
+        else if (letter == QLatin1Char('F')) {
+            factor = feed;
+        }
+        if (factor == 0) {
+            continue;
+        }
+        shown += text.mid(from, m.capturedStart() - from) + letter
+            + QString::number(m.captured(2).toDouble() / factor, 'f', 6);
+        from = m.capturedEnd();
+    }
+    shown += text.mid(from);
+    return shown.toStdString();
+}
 
 // Base::Matrix4D is row-major, linmath is column-major: transpose while copying
 void placementToMatrix(const Base::Placement& placement, mat4x4 out)
@@ -208,15 +248,13 @@ void DlgCAMSimulator::connectTo(GuiDisplay& gui, Dummy3DViewer& dv)
     // connect to gui
 
     mGui = &gui;
-    if (mBackground.isValid()) {
-        mGui->setBackgroundColor(mBackground);
-    }
     mShownTimes = -1;
     updateGui();
 
     connect(&gui, &GuiDisplay::play, this, [this](bool b) { mMillSimulator->SetPlaying(b); });
 
     connect(&gui, &GuiDisplay::singleStep, this, [this] { mMillSimulator->SingleStep(); });
+    connect(&gui, &GuiDisplay::stepLine, this, [this] { mMillSimulator->StepLine(); });
 
     connect(&gui, &GuiDisplay::nextMark, this, [this] { mMillSimulator->SkipToNextMark(); });
     connect(&gui, &GuiDisplay::previousMark, this, [this] { mMillSimulator->SkipToPreviousMark(); });
@@ -230,6 +268,10 @@ void DlgCAMSimulator::connectTo(GuiDisplay& gui, Dummy3DViewer& dv)
     });
 
     connect(&gui, &GuiDisplay::rotateEnableChanged, this, &DlgCAMSimulator::setRotateEnabled);
+    connect(&gui, &GuiDisplay::programLineClicked, this, [this](int line) {
+        mMillSimulator->JumpToLine(line);
+        update();
+    });
     connect(&gui, &GuiDisplay::stockVisibleChanged, this, &DlgCAMSimulator::setStockVisible);
     connect(&gui, &GuiDisplay::baseVisibleChanged, this, &DlgCAMSimulator::setBaseVisible);
 
@@ -289,6 +331,8 @@ void DlgCAMSimulator::updateGui()
 
     const auto state = mMillSimulator->GetState();
 
+    // the readout box and the program listing wait for the simulation to be ready
+    mGui->setReady(state.mNPathSteps > 0);
     mGui->setPlaying(state.mSimPlaying);
     mGui->setSpeed(state.mSimSpeed);
 
@@ -296,25 +340,72 @@ void DlgCAMSimulator::updateGui()
     mGui->setStage(stage, state.mNTotalSteps);
     mGui->setTime(state.mSimTime, state.mTotalTime);
     mGui->setOperationStarts(mMillSimulator->GetOperationStarts());
-    mGui->setOperation(QString::fromStdString(mMillSimulator->GetCurrentOperation()));
-    // the pauses change only when the program is timed
+    int opCount = 0;
+    const int opIndex = mMillSimulator->GetCurrentOperationIndex(opCount);
+    mGui->setOperation(QString::fromStdString(mMillSimulator->GetCurrentOperation()), opIndex, opCount);
+    // the bars measure the feed and spindle against the machine's fastest, else the program's;
+    // these and the pauses change only when the program is timed
     if (mMillSimulator->TimesComputed() != mShownTimes) {
         mShownTimes = mMillSimulator->TimesComputed();
+        mGui->setRates(
+            mMachineFeed > 0 ? mMachineFeed : mMillSimulator->GetFastestFeed(),
+            mMachineRpm > 0 ? mMachineRpm : mMillSimulator->GetFastestSpindle()
+        );
         mGui->setPauses(mMillSimulator->GetPauses(false), mMillSimulator->GetPauses(true));
     }
+    // the tool in the spindle, named as the Job names it (the first of its number is the one
+    // used), and the tool the next change takes
+    const int next = opIndex >= 0 && opIndex < (int)mOpNextTools.size() ? mOpNextTools[opIndex] : 0;
+    const EndMill* tool = mMillSimulator->GetCurrentTool();
+    // a probe's or a laser's spindle does not turn
+    bool spins = true;
+    if (tool != nullptr) {
+        const auto named = std::ranges::find(mTools, tool->toolId, &SimTool::id);
+        const bool known = named != mTools.end();
+        spins = !known || named->spins;
+        mGui->setTool(
+            tool->toolId,
+            QString::fromStdString(known ? named->name : std::string()),
+            tool->radius * 2,
+            next
+        );
+    }
+    else {
+        mGui->setTool(-1, {}, 0, 0);
+    }
+    mGui->setSpindle(state.mCurSpindle, state.mCurCutting && spins);
 
     QStringList axisNames;
     for (const SimRotaryAxis& axis : mMillSimulator->GetRotaryAxes()) {
         axisNames << QString::fromStdString(axis.name);
     }
     mGui->setRotaryTurns(mMillSimulator->GetRotaryTurns(), axisNames);
-    // the feed readout, or the rotary axis angles while an index turn is in progress
+    // the tool tip and rotary positions, as a machine's display reads them, and how far the
+    // move still goes
+    vec3 tip;
+    std::vector<float> turned;
+    if (mMillSimulator->GetCurrentPosition(tip, turned)) {
+        vec3 toGo = {0, 0, 0};
+        std::vector<float> turnsToGo;
+        mMillSimulator->GetDistanceToGo(toGo, turnsToGo);
+        mGui->setPosition(
+            {tip[0], tip[1], tip[2]},
+            axisNames,
+            turned,
+            {toGo[0], toGo[1], toGo[2]},
+            turnsToGo
+        );
+    }
+    else {
+        mGui->setPosition({}, axisNames, {}, {}, {});
+    }
+    // the rotary angles during an index turn, else the feed
     std::vector<float> angles;
     if (mMillSimulator->GetIndexAngles(angles)) {
         mGui->showIndexAngles(axisNames, angles);
     }
     else {
-        mGui->setFeed(state.mCurFeed, state.mCurRapid);
+        mGui->setFeed(state.mCurFeed, state.mCurRapid, state.mCurCutting);
     }
 
     mGui->setStockVisible(state.mViewItems & VIEWITEM_SIMULATION);
@@ -327,6 +418,48 @@ void DlgCAMSimulator::updateGui()
         }
     }
     mGui->setTablePose(state.mViewTablePose);
+    // the listing, with the current line and the lines that hit something
+    if (mListingChanged) {
+        QStringList rows;
+        rows.reserve((int)mListing.size());
+        // show numbers to three places, four in inches, as a post writes them
+        static const QRegularExpression number(QStringLiteral("([A-Z])(-?\\d+\\.\\d+)"));
+        const int places = simUnits() == SimUnits::Imperial ? 4 : 3;
+        // numbered as listed: the lines left out take no number
+        int listed = 0;
+        for (size_t r = 0; r < mListing.size(); r++) {
+            QString text = QString::fromStdString(mListing[r]);
+            if (mListingLines[r] < 0) {
+                rows << QStringLiteral("== %1 ==").arg(text);
+                continue;
+            }
+            QString shown;
+            qsizetype from = 0;
+            for (auto it = number.globalMatch(text); it.hasNext();) {
+                const QRegularExpressionMatch m = it.next();
+                shown += text.mid(from, m.capturedStart() - from) + m.captured(1);
+                QString value = QString::number(m.captured(2).toDouble(), 'f', places);
+                while (value.endsWith(QLatin1Char('0'))) {
+                    value.chop(1);
+                }
+                if (value.endsWith(QLatin1Char('.'))) {
+                    value.chop(1);
+                }
+                shown += value == QLatin1String("-0") ? QStringLiteral("0") : value;
+                from = m.capturedEnd();
+            }
+            shown += text.mid(from);
+            rows << QStringLiteral("N%1  %2").arg(++listed).arg(shown);
+        }
+        mGui->setProgram(rows, mListingLines);
+        mListingChanged = false;
+        mListedLine = -2;
+    }
+    const int line = mMillSimulator->GetCurrentLine();
+    if (line != mListedLine) {
+        mGui->setProgramLine(line);
+        mListedLine = line;
+    }
     // the frame rate only with DebugFps on, where every frame is drawn
     mGui->setFps(mFps, mDebugFps);
 
@@ -409,6 +542,8 @@ void DlgCAMSimulator::resetSimulation()
     mGCode.clear();
     mTools.clear();
     mRotaryAxes.clear();
+    mMachineFeed = 0;
+    mMachineRpm = 0;
     setWorkZero(Base::Placement());
     mStock = {};
     // a Job without a model leaves none of the last one's behind
@@ -416,19 +551,22 @@ void DlgCAMSimulator::resetSimulation()
     mBaseNeedsUpdate = true;
 }
 
-void DlgCAMSimulator::addGcodeCommand(const char* cmd)
+void DlgCAMSimulator::addGcodeCommand(const char* cmd, bool listed, const std::string& program)
 {
     mHasProgram = true;
     SimGCode gcode;
     gcode.line = cmd;
+    gcode.program = program;
+    gcode.listed = listed;
     mGCode.push_back(gcode);
 }
 
-void DlgCAMSimulator::beginOperation(const std::string& name)
+void DlgCAMSimulator::beginOperation(const std::string& name, int next)
 {
     SimGCode gcode;
     gcode.line = name;
     gcode.isOpStart = true;
+    gcode.nextTool = next;
     mGCode.push_back(gcode);
 }
 
@@ -445,16 +583,24 @@ void DlgCAMSimulator::setWorkZero(const Base::Placement& zero)
     mMillSimulator->mAxisIndicators.SetWorkZero(mat);
 }
 
+void DlgCAMSimulator::setMachineRates(float feed, float rpm)
+{
+    mMachineFeed = feed;
+    mMachineRpm = rpm;
+}
+
 void DlgCAMSimulator::setFrame(
     const Base::Placement& placement,
     const Base::Rotation& pose,
     float indexRate,
-    const std::vector<float>& angles
+    const std::vector<float>& angles,
+    const Base::Placement& program
 )
 {
     SimGCode gcode;
     gcode.isFrame = true;
     placementToMatrix(placement, gcode.frame.mat);
+    placementToMatrix(program, gcode.frame.program);
     // Base::Rotation's quaternion order is x, y, z, w, the same as linmath's
     double q[4];
     placement.getRotation().getValue(q[0], q[1], q[2], q[3]);
@@ -474,14 +620,23 @@ void DlgCAMSimulator::addTool(
     const std::vector<float>& toolProfilePoints,
     int toolNumber,
     float diameter,
-    float resolution
+    float resolution,
+    const std::string& name,
+    bool spins
 )
 {
-    Q_UNUSED(resolution)
-
+    // the tool the operation uses; not listed: the post writes no such T word (an M6 changes the
+    // tool)
     std::string toolCmd = "T" + std::to_string(toolNumber);
-    addGcodeCommand(toolCmd.c_str());
-    mTools.emplace_back(toolProfilePoints, toolNumber, diameter);
+    addGcodeCommand(toolCmd.c_str(), false);
+    mTools.push_back({
+        toolProfilePoints,
+        toolNumber,
+        diameter,
+        resolution,
+        name,
+        spins,
+    });
 }
 
 // The shape's faces meshed: their vertices, with normals, and their triangles' vertex numbers
@@ -696,9 +851,6 @@ void DlgCAMSimulator::setBackgroundColor(const QColor& c)
 {
     mMillSimulator->SetBackgroundColor({c.redF(), c.greenF(), c.blueF()});
     mBackground = c;
-    if (mGui) {
-        mGui->setBackgroundColor(c);
-    }
     update();
 }
 
@@ -721,6 +873,15 @@ void DlgCAMSimulator::setSimColors(const std::vector<QColor>& colors)
         const vec3 c = {(float)colors[i].redF(), (float)colors[i].greenF(), (float)colors[i].blueF()};
         mMillSimulator->SetSimColor((int)i, c);
     }
+    update();
+}
+
+void DlgCAMSimulator::recolorPanels()
+{
+    if (mGui != nullptr) {
+        mGui->recolorPanels();
+    }
+    // the rotary axes in the view too
     update();
 }
 
@@ -779,6 +940,12 @@ void DlgCAMSimulator::updateResources()
         mMillSimulator->Clear();
         mLastGCode = 0;
         mNeedsClear = false;
+        mListing.clear();
+        mListingLines.clear();
+        mListedLineCount = 0;
+        mOpNextTools.clear();
+        mListingChanged = true;
+        mListedLine = -2;
     }
 
     // update gcode
@@ -790,9 +957,23 @@ void DlgCAMSimulator::updateResources()
         }
         else if (cmd.isOpStart) {
             mMillSimulator->BeginOperation(cmd.line);
+            mOpNextTools.push_back(cmd.nextTool);
+            // the listing groups lines under their operation's name
+            mListing.push_back(cmd.line);
+            mListingLines.push_back(-1);
+            mListingChanged = true;
         }
         else {
             mMillSimulator->AddGcodeLine(cmd.line.c_str());
+            // a line the program listing leaves out still counts, so later rows find their lines
+            if (cmd.listed) {
+                // the command as the program writes it, from the Job's zero
+                const std::string& written = cmd.program.empty() ? cmd.line : cmd.program;
+                mListing.push_back(inPostUnits(written));
+                mListingLines.push_back(mListedLineCount);
+                mListingChanged = true;
+            }
+            mListedLineCount++;
         }
     }
 

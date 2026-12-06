@@ -194,6 +194,7 @@
         <file>gl_simulator/ViewModel.svg</file>
         <file>gl_simulator/ViewBoth.svg</file>
         <file>gl_simulator/Settings.svg</file>
+        <file>gl_simulator/StepLine.svg</file>
         <file>preferences/Advanced.ui</file>
         <file>preferences/PathDressupHoldingTags.ui</file>
         <file>preferences/PathJob.ui</file>

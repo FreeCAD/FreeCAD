@@ -132,6 +132,8 @@ void View3DSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::
         || Reason == "OriginColor"sv
     ) {
         applyAxisColors(rGrp, mDlg);
+        // the readouts' and the program listing's X, Y and Z too
+        mDlg.recolorPanels();
     }
 }
 

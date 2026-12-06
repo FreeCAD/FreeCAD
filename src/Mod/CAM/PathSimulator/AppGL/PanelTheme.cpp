@@ -21,6 +21,8 @@
 
 #include "PanelTheme.h"
 
+#include <algorithm>
+
 #include <Gui/Application.h>
 #include <Gui/StyleParameters/ParameterManager.h>
 
@@ -38,6 +40,9 @@ DEFINE_STYLE_PARAMETER(AccentColor, Base::Color(0.F, AccentGreen, 1.F));
 
 // a background lighter than this is a light theme's
 constexpr int LightTheme = 128;
+// a color picked is never darker than this on a dark theme's panels, nor lighter on a light one's
+constexpr int LightestOnLight = 120;
+constexpr int DarkestOnDark = 160;
 
 PanelTheme readTheme()
 {
@@ -92,6 +97,14 @@ QString styleColor(const QColor& color, int alpha)
 QColor onPanel(const QColor& dark, const QColor& light)
 {
     return current().light ? light : dark;
+}
+
+QColor readable(const QColor& color)
+{
+    const QColor hsl = color.toHsl();
+    const int lightness = current().light ? std::min(hsl.lightness(), LightestOnLight)
+                                          : std::max(hsl.lightness(), DarkestOnDark);
+    return QColor::fromHsl(hsl.hslHue(), hsl.hslSaturation(), lightness);
 }
 
 }  // namespace CAMSimulator
