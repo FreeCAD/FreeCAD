@@ -63,7 +63,7 @@ To report an issue please:
 
 - Consider posting to the [Forum](https://forum.freecad.org), [Discord](https://discord.com/invite/w2cTKGzccC) channel, or [Reddit](https://www.reddit.com/r/FreeCAD) to verify the issue.
 - Search the existing [issues](https://github.com/FreeCAD/FreeCAD/issues) for potential duplicates.
-- Use the latest [development version]([https://github.com/FreeCAD/FreeCAD/releases/](https://www.freecad.org/download/unstable/)) of FreeCAD; 
+- Use the latest [development version](https://freecad.org/download/unstable/) of FreeCAD; 
 - Post version info from `Help > About FreeCAD > Copy to clipboard`.
 - Restart FreeCAD in safe mode `Help > Restart in safe mode` and try to reproduce the issue again. If the issue is resolved it can be fixed by deleting the FreeCAD config files.
 - Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue.
