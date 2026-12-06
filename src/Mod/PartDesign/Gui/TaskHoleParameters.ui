@@ -752,7 +752,7 @@ over 90: larger hole radius at the bottom</string>
     </layout>
    </item>
    <item>
-    <layout class="QGridLayout" name="profileLayout" rowstretch="0,0" columnstretch="2,2">
+    <layout class="QGridLayout" name="profileLayout" rowstretch="0,0,0" columnstretch="2,2">
      <property name="topMargin">
       <number>0</number>
      </property>
@@ -822,6 +822,44 @@ Only available for holes without thread</string>
          <string>Wide</string>
         </property>
        </item>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="Gui::ElideCheckBox" name="UseCustomDrillDiameter">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Use a custom drill diameter instead of the standard tap drill</string>
+       </property>
+       <property name="text">
+        <string>Custom drill diameter</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="Gui::PrefQuantitySpinBox" name="CustomDrillDiameter">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Drill diameter, larger than the thread root and smaller than the thread major diameter</string>
+       </property>
+       <property name="keyboardTracking">
+        <bool>false</bool>
+       </property>
+       <property name="unit" stdset="0">
+        <string notr="true">mm</string>
+       </property>
+       <property name="singleStep" stdset="0">
+        <double>0.100000000000000</double>
+       </property>
       </widget>
      </item>
     </layout>
@@ -1287,6 +1325,8 @@ Note that the calculation can take some time</string>
   <tabstop>TaperedAngle</tabstop>
   <tabstop>HoleType</tabstop>
   <tabstop>ThreadFit</tabstop>
+  <tabstop>UseCustomDrillDiameter</tabstop>
+  <tabstop>CustomDrillDiameter</tabstop>
   <tabstop>ModelThread</tabstop>
   <tabstop>UpdateView</tabstop>
   <tabstop>ThreadClass</tabstop>
