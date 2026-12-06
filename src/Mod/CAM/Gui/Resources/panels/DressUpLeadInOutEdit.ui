@@ -21,6 +21,20 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_3">
    <item>
+    <layout class="QFormLayout" name="formLayout_1">
+     <item row="0" column="0">
+      <widget class="QLabel" name="labelMode">
+       <property name="text">
+        <string>Lead mode</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="cboMode"/>
+     </item>
+    </layout>
+   </item>
+   <item>
     <widget class="QGroupBox" name="groupBoxIn">
      <property name="title">
       <string>Lead In</string>
@@ -98,6 +112,16 @@
          <widget class="QCheckBox" name="chkInvertDirectionIn">
           <property name="text">
            <string>Invert Direction</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QToolButton" name="btnCopyIn">
+          <property name="toolTip">
+           <string>Copy values and expressions from Lead Out group</string>
+          </property>
+          <property name="text">
+           <string>Copy from Lead Out</string>
           </property>
          </widget>
         </item>
@@ -184,6 +208,16 @@
          <widget class="QCheckBox" name="chkInvertDirectionOut">
           <property name="text">
            <string>Invert Direction</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QToolButton" name="btnCopyOut">
+          <property name="toolTip">
+           <string>Copy values and expressions from Lead In group</string>
+          </property>
+          <property name="text">
+           <string>Copy from Lead In</string>
           </property>
          </widget>
         </item>
