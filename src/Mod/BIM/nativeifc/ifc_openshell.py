@@ -48,7 +48,7 @@ class IFC_UpdateIOS:
         """Shows the updater UI"""
 
         version, path = self.get_current_version_and_path()
-        
+
         # If ifcopenshell is in the home path (included with FreeCAD) it cannot be updated:
         home_path = FreeCAD.getHomePath().strip("/\\")  # v27.1 Linux: path ends in double slash.
         if home_path in path:
