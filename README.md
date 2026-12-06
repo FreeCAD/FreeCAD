@@ -3,7 +3,7 @@
 ### Your own 3D Parametric Modeler
 
 [Website](https://www.freecad.org) •
-[Documentation](https://wiki.freecad.org) •
+[Documentation](https://freecad.org/docs/) •
 [Forum](https://forum.freecad.org/) •
 [Bug tracker](https://github.com/FreeCAD/FreeCAD/issues) •
 [Git repository](https://github.com/FreeCAD/FreeCAD) •
@@ -49,8 +49,6 @@ software center application.
 
 For weekly development releases visit the [releases page](https://github.com/FreeCAD/FreeCAD/releases/).
 
-Other options are described on the [wiki Download page](https://wiki.freecad.org/Download).
-
 Compiling
 ---------
 
@@ -63,18 +61,17 @@ Reporting Issues
 
 To report an issue please:
 
-- Consider posting to the [Forum](https://forum.freecad.org), [Discord](https://discord.com/invite/w2cTKGzccC) channel, or [Reddit](https://www.reddit.com/r/FreeCAD) to verify the issue; 
-- Search the existing [issues](https://github.com/FreeCAD/FreeCAD/issues) for potential duplicates; 
-- Use the most updated stable or [development versions](https://github.com/FreeCAD/FreeCAD/releases/) of FreeCAD; 
-- Post version info from `Help > About FreeCAD > Copy to clipboard`; 
+- Consider posting to the [Forum](https://forum.freecad.org), [Discord](https://discord.com/invite/w2cTKGzccC) channel, or [Reddit](https://www.reddit.com/r/FreeCAD) to verify the issue.
+- Search the existing [issues](https://github.com/FreeCAD/FreeCAD/issues) for potential duplicates.
+- Use the latest [development version](https://freecad.org/download/unstable/) of FreeCAD; 
+- Post version info from `Help > About FreeCAD > Copy to clipboard`.
 - Restart FreeCAD in safe mode `Help > Restart in safe mode` and try to reproduce the issue again. If the issue is resolved it can be fixed by deleting the FreeCAD config files.
-- Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue; 
-- Post a Step-By-Step explanation on how to recreate the issue; 
-- Upload an example file (FCStd as ZIP file) to demonstrate the problem; 
+- Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue.
+- Post a Step-By-Step explanation on how to recreate the issue.
+- Upload an example file (FCStd as ZIP file) to demonstrate the problem. 
 
 For more details see:
 
-- [Bug Tracker](https://github.com/FreeCAD/FreeCAD/issues)
 - [Reporting Issues and Requesting Features](https://github.com/FreeCAD/FreeCAD/issues/new/choose)
 - [Contributing](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md)
 - [Help Forum](https://forum.freecad.org/viewforum.php?f=3)
