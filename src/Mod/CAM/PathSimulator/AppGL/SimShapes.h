@@ -22,6 +22,9 @@
 #pragma once
 
 #include <QOpenGLFunctions>
+#include <algorithm>
+#include <memory>
+#include <utility>
 #include <vector>
 #include "linmath.h"
 
@@ -69,6 +72,22 @@ struct Vertex
     float nx, ny, nz;
 };
 
+// The box of verts, its low and its high corner; low above high without any.
+inline void VertexBounds(const std::vector<Vertex>& verts, float lo[3], float hi[3])
+{
+    for (int c = 0; c < 3; c++) {
+        lo[c] = 1e30f;
+        hi[c] = -1e30f;
+    }
+    for (const Vertex& v : verts) {
+        const float p[3] = {v.x, v.y, v.z};
+        for (int c = 0; c < 3; c++) {
+            lo[c] = std::min(lo[c], p[c]);
+            hi[c] = std::max(hi[c], p[c]);
+        }
+    }
+}
+
 class Shape
 {
 public:
@@ -81,11 +100,32 @@ public:
     uint ibo = 0;
     int numIndices = 0;
 
+    // CPU copy of the triangles, for the CPU dexel cutter's rays
+    std::shared_ptr<const std::vector<Vertex>> cpuVerts;
+    std::shared_ptr<const std::vector<GLushort>> cpuIndices;
+
+    // While set, Render(model, normal) passes the shape to this callback instead of drawing it
+    using Capture
+        = void (*)(void* context, const Shape& shape, const mat4x4& model, const mat4x4& normal);
+    static Capture sCapture;
+    static void* sCaptureContext;
+
+    // A tool that narrows and widens again is meshed as convex bands: bands[k] is band k's index
+    // range (first, count); without bands the whole mesh is band 0. While sBand >= 0,
+    // Render(model, normal) draws only that band and raises sBands to the shape's band count.
+    std::vector<std::pair<int, int>> bands;
+    static int sBand;
+    static int sBands;
+    // The indices of the band sBand selects; false if the shape has no such band.
+    bool BandRange(int& first, int& count) const;
+
 public:
     void Render() const;
     void Render(const mat4x4& modelMat, const mat4x4& normallMat) const;
     void FreeResources();
     void SetModelData(const std::vector<Vertex>& vbuffer, const std::vector<GLushort>& ibuffer);
+    // Takes the meshes of parts as its bands, in order, and frees the parts.
+    void SetBands(std::vector<Shape>& parts);
     void RotateProfile(
         const float* profPoints,
         int nPoints,

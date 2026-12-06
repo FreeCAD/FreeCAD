@@ -22,6 +22,7 @@
 #pragma once
 
 #include "AxisIndicators.h"
+#include "DexelSimulation.h"
 #include "GCodeParser.h"
 #include "MillPathLine.h"
 #include "MillPathSegment.h"
@@ -52,6 +53,8 @@ struct MillSimulationState
     // Where the tool is drawn on the segment, in steps: while playing, between mSubStep - 1 and
     // mSubStep; else mSubStep. The cuts stop at the last whole step behind it.
     float mShownStep = 0;
+    int mCutPath = -1;  // the segment and step the dexel stock was last cut to
+    int mCutSub = 0;
     int mNPathSteps = 0;
     float mSimSpeed = 1;    // playback speed: 60 steps a second for each 1
     double mSimTime = 0;    // machine time into the program, in seconds
@@ -65,6 +68,7 @@ struct MillSimulationState
     bool mViewEdges = true;           // thin outlines where surfaces end
     bool mAntialias = true;           // stair-stepped edges smoothed (FXAA)
     bool mViewTablePose = true;       // the part turns with the rotary table, else the tool tilts
+    bool mDexelEngine = true;         // cut the stock as dexels once, instead of CSG every frame
     bool mViewAxes = true;            // draw the work coordinates, work plane and rotary axes
     bool mPauseAtStops = true;        // pause playback at program stops, M00 and M01
     bool mPauseAtToolChanges = true;  // pause playback at tool changes
@@ -86,6 +90,12 @@ public:
     void MakeSegments();
     void Clear();
     void InitSimulation(float quality, float maxStockDimension);
+    // the stock has shapes of its own, from the next InitSimulation (see
+    // DexelSimulation::PlanSpacing)
+    void SetStockDetailed(bool detailed)
+    {
+        mStockDetailed = detailed;
+    }
     void AddTool(EndMill* tool);
     void AddTool(const std::vector<float>& toolProfile, int toolid, float diameter);
     bool ToolExists(int toolid);
@@ -169,6 +179,7 @@ public:
     void EnableSsao(bool b);
     void EnableEdges(bool b);
     void EnableAntialias(bool b);
+    void EnableDexel(bool b);
     void EnableAxes(bool b);
     void EnableTablePose(bool b);
     void SetRotaryAxes(const std::vector<SimRotaryAxis>& axes);
@@ -177,12 +188,15 @@ public:
     void UpdateCamera(const SoCamera& camera);
 
     void SetBackgroundColor(const vec3& c);
+    // FreeCAD's 3D view lights, which light the dexel stock and the scene with it (CSG keeps the
+    // simulator's own)
+    void SetViewLights(const ViewLights& lights);
     void SetPathColor(const vec3& normal, const vec3& rapid);
     // a color by index: stock, cut, model
     void SetSimColor(int index, const vec3& color);
 
 protected:
-    void InitDisplay(float quality);
+    void InitDisplay();
     void GlsimStart();
     void GlsimToolStep1(void);
     void GlsimToolStep2(void);
@@ -203,6 +217,8 @@ protected:
     // The last whole step behind the tool on the current segment: the cuts are drawn to it, so
     // they never show ahead of the tool as it moves on between the steps.
     int StepBehindTool() const;
+    // the step on the current segment the dexel stock is cut to
+    int CutStep();
     void StepFromTime();
     void SkipTo(double time);
     double TimeOfStep(int step) const;
@@ -243,6 +259,7 @@ public:
     AxisIndicators mAxisIndicators {simDisplay, mRotary, mTimeline, mCodeParser.Frames};
     std::vector<Point3D> mStockPoints;  // stock vertices, to find how far it reaches from an axis
 
+    DexelSimulation mDexelSim;
     StockCache mStockCache;
     struct SweepBox
     {
@@ -257,6 +274,7 @@ public:
 
     StockObject mStockObject;
     std::vector<std::unique_ptr<SolidObject>> mBaseShapes;  // one for each piece
+    bool mStockDetailed = false;                            // see SetStockDetailed
 
     vec3 bgndColor = {0.1f, 0.2f, 0.3f};
     vec3 stockColor = {0.5f, 0.55f, 0.9f};

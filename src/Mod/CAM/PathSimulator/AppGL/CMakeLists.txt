@@ -32,6 +32,14 @@ SET(CAMSimulator_SRCS_Core
     AxisIndicators.h
     AxisOverlay.cpp
     AxisOverlay.h
+    DexelCutter.cpp
+    DexelCutter.h
+    DexelMesh.cpp
+    DexelMesh.h
+    DexelStock.cpp
+    DexelStock.h
+    DexelSimulation.cpp
+    DexelSimulation.h
     EndMill.cpp
     EndMill.h
     GCodeParser.cpp

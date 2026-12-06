@@ -78,6 +78,7 @@ extern QOpenGLExtraFunctions gOpenGLFunctions;
 #define glGenTextures gOpenGLFunctions.glGenTextures
 #define glTexParameteri gOpenGLFunctions.glTexParameteri
 #define glTexImage2D gOpenGLFunctions.glTexImage2D
+#define glTexSubImage2D gOpenGLFunctions.glTexSubImage2D
 #define glDeleteTextures gOpenGLFunctions.glDeleteTextures
 #define glPolygonOffset gOpenGLFunctions.glPolygonOffset
 
@@ -89,6 +90,7 @@ extern QOpenGLExtraFunctions gOpenGLFunctions;
 #define glBlitFramebuffer gOpenGLFunctions.glBlitFramebuffer
 #define glReadBuffer gOpenGLFunctions.glReadBuffer
 #define glStencilMask gOpenGLFunctions.glStencilMask
+#define glDisableVertexAttribArray gOpenGLFunctions.glDisableVertexAttribArray
 #define glGenRenderbuffers gOpenGLFunctions.glGenRenderbuffers
 #define glBindRenderbuffer gOpenGLFunctions.glBindRenderbuffer
 #define glRenderbufferStorage gOpenGLFunctions.glRenderbufferStorage

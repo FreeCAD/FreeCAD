@@ -97,6 +97,8 @@ const ViewSwitch ViewSwitches[] = {
      {&GuiDisplay::antialiasEnableChanged, &MillSimulation::EnableAntialias}},
     {{"TablePose", &MillSimulationState::mViewTablePose},
      {&GuiDisplay::tablePoseEnableChanged, &MillSimulation::EnableTablePose}},
+    {{"Dexel", &MillSimulationState::mDexelEngine},
+     {&GuiDisplay::dexelEnableChanged, &MillSimulation::EnableDexel}},
     {{"Axes", &MillSimulationState::mViewAxes},
      {&GuiDisplay::axesEnableChanged, &MillSimulation::EnableAxes, true}},
     {{"PauseAtStops", &MillSimulationState::mPauseAtStops},
@@ -348,6 +350,7 @@ void DlgCAMSimulator::updateGui()
         }
     }
     mGui->setTablePose(state.mViewTablePose);
+    mGui->setDexelEnabled(state.mDexelEngine);
     // the listing, with the current line and the lines that hit something
     if (mListingChanged) {
         QStringList rows;
@@ -411,6 +414,7 @@ void DlgCAMSimulator::cloneFrom(const DlgCAMSimulator& from)
 
     mStock = from.mStock;
     mStock.needsUpdate = true;
+    mStockDetailed = from.mStockDetailed;
 
     mBase = from.mBase;
     mBaseNeedsUpdate = true;
@@ -557,6 +561,24 @@ void DlgCAMSimulator::addTool(
     });
 }
 
+// A stock with more faces than a box has shapes of its own, such as one cut by an earlier Job
+// (see DexelSimulation::PlanSpacing).
+constexpr unsigned long PlainStockFaces = 6;
+
+static bool hasShapesOfItsOwn(const Part::TopoShape& shape)
+{
+    if (shape.countSubShapes(TopAbs_FACE) > PlainStockFaces) {
+        return true;
+    }
+    // so has one with a face that is not flat, such as a round blank
+    for (const Part::TopoShape& face : shape.getSubTopoShapes(TopAbs_FACE)) {
+        if (!face.isPlanarFace()) {
+            return true;
+        }
+    }
+    return false;
+}
+
 static SimShape getMeshData(const Part::TopoShape& shape, float resolution)
 {
     SimShape ret;
@@ -645,6 +667,7 @@ std::vector<SimShape> meshInPieces(const Part::TopoShape& shape, float resolutio
 
 void DlgCAMSimulator::setStockShape(const Part::TopoShape& shape, float resolution)
 {
+    mStockDetailed = hasShapesOfItsOwn(shape);
     mStock = getMeshData(shape, resolution);
 
     if (mDummyViewer) {
@@ -731,6 +754,12 @@ void DlgCAMSimulator::setBackgroundColor(const QColor& c)
 {
     mMillSimulator->SetBackgroundColor({c.redF(), c.greenF(), c.blueF()});
     mBackground = c;
+    update();
+}
+
+void DlgCAMSimulator::setViewLights(const ViewLights& lights)
+{
+    mMillSimulator->SetViewLights(lights);
     update();
 }
 
@@ -877,6 +906,7 @@ void DlgCAMSimulator::updateResources()
         const float maxStockDimension = mStock.maxDimension();
 
         mMillSimulator->SetRotaryAxes(mRotaryAxes);
+        mMillSimulator->SetStockDetailed(mStockDetailed);
         mMillSimulator->InitSimulation(mQuality, maxStockDimension);
         mNeedsInitialize = false;
 

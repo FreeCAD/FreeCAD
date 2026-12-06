@@ -25,6 +25,9 @@
 
 #include "DlgCAMSimulator.h"
 #include "Dummy3DViewer.h"
+#include "SimDisplay.h"
+#include <Inventor/nodes/SoDirectionalLight.h>
+#include <Inventor/nodes/SoEnvironment.h>
 #include <string_view>
 
 using namespace std::literals;
@@ -47,10 +50,40 @@ void applyAxisColors(const ParameterGrp& rGrp, DlgCAMSimulator& dlg)
     );
 }
 
+// A plain material's ambient gray (SoMaterial's default), which the ambient light falls on
+constexpr float MaterialAmbient = 0.2F;
+
+// the lights FreeCAD's view preferences gave the viewer under the simulation, which it lights with
+void applyLights(Dummy3DViewer& view, DlgCAMSimulator& dlg)
+{
+    ViewLights lights {};
+    auto take = [](const SoDirectionalLight* light, vec3 dir, vec3 color) {
+        SbVec3f toward = -light->direction.getValue();
+        toward.normalize();
+        const SbColor c = light->color.getValue()
+            * (light->on.getValue() ? light->intensity.getValue() : 0.F);
+        for (int i = 0; i < 3; i++) {
+            dir[i] = toward[i];
+            color[i] = c[i];
+        }
+    };
+    take(view.getHeadlight(), lights.headDir, lights.head);
+    take(view.getBacklight(), lights.backDir, lights.back);
+    take(view.getFillLight(), lights.fillDir, lights.fill);
+    const SoEnvironment* env = view.getEnvironment();
+    const SbColor ambient = env->ambientColor.getValue()
+        * (env->ambientIntensity.getValue() * MaterialAmbient);
+    for (int i = 0; i < 3; i++) {
+        lights.ambient[i] = ambient[i];
+    }
+    dlg.setViewLights(lights);
+}
+
 }  // namespace
 
 View3DSettings::View3DSettings(ParameterGrp::handle hGrp, Dummy3DViewer& view, DlgCAMSimulator& dlg)
     : Gui::View3DSettings(hGrp, &view)
+    , mView(view)
     , mDlg(dlg)
 {
     applyAxisColors(*hGrp, mDlg);
@@ -132,6 +165,9 @@ void View3DSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::
         || Reason == "OriginColor"sv
     ) {
         applyAxisColors(rGrp, mDlg);
+    }
+    else if (rGrp.GetGroupName() == "LightSources"sv) {
+        applyLights(mView, mDlg);
     }
 }
 

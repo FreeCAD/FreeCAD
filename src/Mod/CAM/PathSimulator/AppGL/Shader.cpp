@@ -198,6 +198,20 @@ void Shader::SetUniform1i(const char* name, int v) const
     }
 }
 
+void Shader::SetUniform3f(const char* name, const vec3 v) const
+{
+    if (const int loc = UniformAt(name); loc >= 0) {
+        glUniform3fv(loc, 1, v);
+    }
+}
+
+void Shader::SetUniformMat(const char* name, const mat4x4 m) const
+{
+    if (const int loc = UniformAt(name); loc >= 0) {
+        glUniformMatrix4fv(loc, 1, GL_FALSE, (const GLfloat*)m);
+    }
+}
+
 
 bool CheckCompileResult(int shaderId, const char* shaderName, bool isVertex)
 {
@@ -648,6 +662,16 @@ const char* FragShaderSSAOLighting = R"(
     const float shine = 0.08;
     const float shineSpread = 16.0;
 
+    // Or lit as the document's 3D view lights a plain material (see ViewLights)
+    uniform bool viewLights;
+    uniform vec3 viewHeadDir;
+    uniform vec3 viewHead;
+    uniform vec3 viewBackDir;
+    uniform vec3 viewBack;
+    uniform vec3 viewFillDir;
+    uniform vec3 viewFill;
+    uniform vec3 viewAmbient;
+
     uniform sampler2D ColorTex;
     uniform sampler2D PositionTex;
     uniform sampler2D NormalTex;
@@ -687,6 +711,13 @@ const char* FragShaderSSAOLighting = R"(
         return ambient + lightColor * diff * lit + lightColor * spec * shine;
     }
 
+    vec3 viewLit( vec3 norm, vec3 diff, float ao ) {
+        vec3 lit = viewHead * max(dot(viewHeadDir, norm), 0.0)
+            + viewBack * max(dot(viewBackDir, norm), 0.0)
+            + viewFill * max(dot(viewFillDir, norm), 0.0);
+        return viewAmbient * pow(ao, 4) + diff * lit;
+    }
+
     void main()
     {
         vec3 pos = texture2D( PositionTex, texCoord ).xyz;
@@ -695,8 +726,8 @@ const char* FragShaderSSAOLighting = R"(
         vec3 diffColor = DiffColorA.rgb;
         float aoVal = ssaoActive ? texture2D( AoTex, texCoord).r : 1.0;
 
-        vec3 col = ambAndDiffuse(pos, norm, diffColor, aoVal);
-        col = pow(col, vec3(1.0/2.2));
+        vec3 col = viewLights ? viewLit(norm, diffColor, aoVal)
+                              : pow(ambAndDiffuse(pos, norm, diffColor, aoVal), vec3(1.0/2.2));
         // outlines: darken by how many of the four diagonal neighbors lie across an edge
         if (edgesActive && dot(norm, norm) > 0.5) {
             // mm per pixel here

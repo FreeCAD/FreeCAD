@@ -34,7 +34,7 @@ class CAMSim(BaseClass):
 
     def BeginSimulation(self, stock: TopoShape, resolution: float) -> None:
         """
-        Start a simulation process on a box shape stock with given resolution
+        Start a simulation process on a box shape stock with given resolution (quality 1 to 10).
         """
 
     def ResetSimulation(self, document: Document, /) -> None:

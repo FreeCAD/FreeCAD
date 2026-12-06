@@ -21,9 +21,36 @@
 
 #include "EndMill.h"
 #include <algorithm>
+#include <cmath>
+#include <numbers>
 
 namespace CAMSimulator
 {
+
+namespace
+{
+
+// sides of the tool as drawn on screen
+constexpr int DrawSlices = 48;
+
+// The most slices a mesh turned from an outline of this many points can have, its indices 16-bit:
+// two rings of slices + 1 vertices per point.
+int slicesThatFit(int points)
+{
+    return MaxShortVertices / (2 * std::max(points, 1)) - 1;
+}
+
+// The outline turns the wrong way for a convex band where its turn, as the cross product of two
+// following edges, is more than this share of their lengths' product.
+constexpr float BandTurnTolerance = 1e-4f;
+
+// sides of the meshes that cut, however coarse or fine their tolerance: enough for a 4 in. tool
+// to stay within about the grown outline (see the EndMill constructor)
+constexpr int MinCutSlices = 8;
+constexpr int MaxCutSlices = 128;
+
+
+}  // namespace
 
 EndMill::EndMill(int toolid, float diameter)
 {
@@ -52,66 +79,195 @@ EndMill::EndMill(const std::vector<float>& toolProfile, int toolid, float diamet
     profilePoints.resize(buffSize);
 
     // copy profile points
-    // Grow the profile slightly to reduce simulation artifacts, capped so a large tool does not
-    // cut past its path. Points on the axis stay on it, or the mesh opens at the tip.
-    constexpr float maxGrow = 0.05f;  // mm
+    // Grow the profile slightly outward to reduce simulation artifacts, capped at 0.001 in. so
+    // the tool cuts no wider than that past its path (the cutting meshes get the sides to stay
+    // within it, see SlicesFor). Points on the axis stay on it, or the mesh opens at the tip.
+    // Heights stay as they are, so the tool cuts no deeper than it does; the top grows up, so
+    // the cutting edges reach as high as they do.
+    constexpr float maxGrow = 0.0254f;  // mm
     const float grow = std::min(diameter * 0.01f, maxGrow);
+    outlineGrow = grow;
     for (int i = 0; i < srcBuffSize; i += 2) {
         const bool onAxis = fabs(toolProfile[i]) <= 0.0001f;
+        const bool atTop = fabs(toolProfile[i + 1] - toolProfile[1]) <= 0.0001f
+            && toolProfile[1] - toolProfile[srcBuffSize - 1] > 2 * grow;
         profilePoints[i] = onAxis ? 0.0f : toolProfile[i] + grow;
-        profilePoints[i + 1] = toolProfile[i + 1] - grow;
+        profilePoints[i + 1] = toolProfile[i + 1] + (atTop ? grow : 0.0f);
     }
     if (missingCenterPoint) {
         profilePoints[srcBuffSize] = 0.0F;
         profilePoints[srcBuffSize + 1] = profilePoints[srcBuffSize - 1];
     }
 
-    MirrorPointBuffer();
+    profilePoints = Mirrored(
+        std::vector<float>(profilePoints.begin(), profilePoints.begin() + 2 * nPoints)
+    );
+    SplitBands();
 }
 
 EndMill::~EndMill()
 {
     toolShape.FreeResources();
     halfToolShape.FreeResources();
+    toolDrawShape.FreeResources();
     pathShape.FreeResources();
+    closedPathShape.FreeResources();
 }
 
-void EndMill::GenerateDisplayLists(float quality)
+int EndMill::MeshPoints() const
 {
-    // calculate number of slices based on quality.
-    int nslices = 16;
-    if (quality < 3) {
-        nslices = 4;
+    int points = bandOutlines.empty() ? nPoints : 0;
+    for (const std::vector<float>& band : bandOutlines) {
+        points += (int)band.size() / 2;
     }
-    else if (quality < 7) {
-        nslices = 8;
-    }
+    return points;
+}
 
-    // full tool
-    toolShape.RotateProfile(profilePoints.data(), nPoints, 0, 0, nslices, false);
+int EndMill::SlicesFor(float outerRadius, int points) const
+{
+    // a polygon of n sides on a circle of radius r strays r (1 - cos(pi / n)) from it
+    const float ratio = std::clamp(cutTolerance / std::max(outerRadius, 1e-3f), 1e-6f, 1.f);
+    const int slices = (int)std::ceil(std::numbers::pi_v<float> / std::acos(1.f - ratio));
+    return std::clamp(std::min(slices, slicesThatFit(points)), MinCutSlices, MaxCutSlices);
+}
+
+void EndMill::GenerateDisplayLists()
+{
+    // the meshes that cut and look for collisions, their sides within cutTolerance of round
+    const int nslices = SlicesFor(radius, MeshPoints());
+    sliceCos = cosf(std::numbers::pi_v<float> / (float)nslices);
+
+    // full tool, in convex bands when its outline has more than one
+    BuildBands(toolShape, [nslices](Shape& shape, const std::vector<float>& half) {
+        shape.RotateProfile(half.data(), (int)half.size() / 2, 0, 0, nslices, false);
+    });
+
+    toolDrawShape.RotateProfile(
+        profilePoints.data(),
+        nPoints,
+        0,
+        0,
+        std::min(DrawSlices, slicesThatFit(nPoints)),
+        false
+    );
 
     // half tool
-    halfToolShape.RotateProfile(profilePoints.data(), nPoints, 0, 0, nslices / 2, true);
+    BuildBands(halfToolShape, [nslices](Shape& shape, const std::vector<float>& half) {
+        shape.RotateProfile(half.data(), (int)half.size() / 2, 0, 0, nslices / 2, true);
+    });
 
-    // unit path
-    int nFullPoints = PROFILE_BUFFER_POINTS(nPoints);
-    pathShape.ExtrudeProfileLinear(profilePoints.data(), nFullPoints, 0, 1, 0, 0, true, false);
+    // unit path, as wide as the tool mesh's narrowest: at full width the cap at its start pokes
+    // out of the polygon left at the end of the move before where the path turns, and the stock
+    // there takes the cap's normal, along the move
+    for (auto [shape, width] : {std::pair {&pathShape, sliceCos}, {&closedPathShape, 1.F}}) {
+        BuildBands(*shape, [width](Shape& band, const std::vector<float>& half) {
+            const std::vector<float> full = Mirrored(half, width);
+            band.ExtrudeProfileLinear(full.data(), (int)full.size() / 2, 0, 1, 0, 0, true, false);
+        });
+    }
+}
+
+void EndMill::SplitBands()
+{
+    // The outline bounds a convex cross-section wherever it only turns clockwise going down;
+    // where it turns the other way (a neck above a wider tooth) a band ends and the next starts.
+    bandOutlines.clear();
+    if (nPoints < 2) {
+        return;
+    }
+    auto radiusAt = [this](int i) {
+        return std::fabs(profilePoints[2 * i]);
+    };
+    auto heightAt = [this](int i) {
+        return profilePoints[2 * i + 1];
+    };
+    std::vector<float> band = {radiusAt(0), heightAt(0)};
+    for (int i = 1; i < nPoints; i++) {
+        band.insert(band.end(), {radiusAt(i), heightAt(i)});
+        if (i + 1 >= nPoints || radiusAt(i) <= 0) {
+            continue;
+        }
+        const float e1r = radiusAt(i) - radiusAt(i - 1);
+        const float e1z = heightAt(i) - heightAt(i - 1);
+        const float e2r = radiusAt(i + 1) - radiusAt(i);
+        const float e2z = heightAt(i + 1) - heightAt(i);
+        const float turn = e1r * e2z - e1z * e2r;
+        const float scale = std::sqrt((e1r * e1r + e1z * e1z) * (e2r * e2r + e2z * e2z));
+        if (turn > BandTurnTolerance * scale) {
+            band.insert(band.end(), {0.f, heightAt(i)});
+            bandOutlines.push_back(band);
+            band = {radiusAt(i), heightAt(i)};
+        }
+    }
+    bandOutlines.push_back(band);
+    if (bandOutlines.size() == 1) {
+        bandOutlines.clear();
+    }
+}
+
+std::vector<float> EndMill::Mirrored(const std::vector<float>& half, float scale)
+{
+    // the outline from the top on one side, down to the axis, and back up the other side
+    const int n = (int)half.size() / 2;
+    std::vector<float> full(PROFILE_BUFFER_SIZE(n));
+    std::copy(half.begin(), half.end(), full.begin());
+    for (int i = 0; i < n * 2; i += 2) {
+        full[i] *= scale;
+    }
+    for (int i = 0, j = (2 * n - 2) * 2; i < (n - 1) * 2; i += 2, j -= 2) {
+        full[j] = -full[i];
+        full[j + 1] = half[i + 1];
+    }
+    return full;
+}
+
+void EndMill::BuildBands(
+    Shape& shape,
+    const std::function<void(Shape&, const std::vector<float>&)>& build
+) const
+{
+    // the whole outline as one mesh, or each band's as one band of the shape
+    if (bandOutlines.empty()) {
+        build(shape, std::vector<float>(profilePoints.begin(), profilePoints.begin() + 2 * nPoints));
+        return;
+    }
+    std::vector<Shape> parts(bandOutlines.size());
+    for (size_t k = 0; k < bandOutlines.size(); k++) {
+        build(parts[k], bandOutlines[k]);
+    }
+    shape.SetBands(parts);
 }
 
 unsigned int EndMill::GenerateArcSegmentDL(float radius, float angleRad, float zShift, Shape* retShape) const
 {
-    int nFullPoints = PROFILE_BUFFER_POINTS(nPoints);
-    retShape->ExtrudeProfileRadial(profilePoints.data(), nFullPoints, radius, angleRad, zShift, true, true);
+    // as wide as the tool mesh's narrowest, as the unit path is; worked out here, as the moves are
+    // made before GenerateDisplayLists sets sliceCos
+    const float scale = cosf(std::numbers::pi_v<float> / (float)SlicesFor(this->radius, MeshPoints()));
+    // The piece is a chord, which falls inside the arc midway; the outer side reaches out so the
+    // middle of its chord is on the arc, or rays beside the wall it cuts are left standing. The
+    // inner side's chord only cuts a little more.
+    const float reachOut = 1.f / cosf(0.5f * fabsf(angleRad));
+    BuildBands(
+        *retShape,
+        [radius, angleRad, zShift, scale, reachOut](Shape& shape, const std::vector<float>& half) {
+            std::vector<float> full = Mirrored(half, scale);
+            for (size_t i = 0; i < full.size(); i += 2) {
+                if (full[i] > 0) {
+                    full[i] = (radius + full[i]) * reachOut - radius;
+                }
+            }
+            shape.ExtrudeProfileRadial(
+                full.data(),
+                (int)full.size() / 2,
+                radius,
+                angleRad,
+                zShift,
+                true,
+                true
+            );
+        }
+    );
     return 0;
-}
-
-void EndMill::MirrorPointBuffer()
-{
-    int endpoint = PROFILE_BUFFER_POINTS(nPoints) - 1;
-    for (int i = 0, j = endpoint * 2; i < (nPoints - 1) * 2; i += 2, j -= 2) {
-        profilePoints[j] = -profilePoints[i];
-        profilePoints[j + 1] = profilePoints[i + 1];
-    }
 }
 
 }  // namespace CAMSimulator

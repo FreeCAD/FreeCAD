@@ -56,13 +56,19 @@ public:
     virtual ~MillPathSegment();
 
     virtual void AppendPathPoints(std::vector<MillPathPosition>& pointsBuffer);
-    virtual void render(int substep);
+    // Draws the tool's sweep up to substep; straight and vertical moves start it at step `from`.
+    // closed: as one closed shape, which CSG needs (see EndMill::closedPathShape).
+    virtual void render(int substep, int from = 0, bool closed = false);
     virtual void GetHeadPosition(vec3 headPos);
     // the tool tip at a step, in the coordinates the program gives it (its frame's)
     void GetProgramPosition(float step, vec3 pos) const;
     void GetToolRotation(mat4x4 rot) const;
+    // The world axis (0, 1 or 2) the tool's axis runs along on this move, or -1 when it is tilted
+    // off all of them or turns during the move.
+    int AlongAxis() const;
     void SetMinSimSteps(int steps);
     float Length() const;
+    void BoundingBox(vec3 lo, vec3 hi) const;
     // the world box of the tool's sweep over steps (fromStep, toStep], as render draws it
     void StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const;
     // the step to place the tool at; between two steps on its way along the move
@@ -109,6 +115,9 @@ public:
     int segmentIndex = -1;
 
 protected:
+    // the world box of the tool from fraction t0 to t1 of the way, its height padded by zPad
+    void SweptBox(float t0, float t1, float zPad, vec3 lo, vec3 hi) const;
+
     mat4x4 mShearMat;
     mat4x4 mFrame;
     mat4x4 mFrameRot;
@@ -126,7 +135,6 @@ protected:
     bool mSmallRad = false;
     float mStepNumber = 0;
 
-    static float mSmallRadStep;
     static float mResolution;
 
     vec3 mDiff;
