@@ -35,9 +35,19 @@
 namespace CAMSimulator
 {
 
+// A box, in stock coordinates, where cuts use rays 2^level times closer (see EndMill::level).
+struct DexelRefine
+{
+    vec3 lo = {0, 0, 0};
+    vec3 hi = {0, 0, 0};
+    int level = 0;
+};
+
 // The stock as a dexel model: three grids of parallel rays along X, Y and Z, each ray holding its
 // material intervals as sorted ends with a normal at each. A cut subtracts the tool's sweep from
 // every ray it crosses, and only the changed surface is remeshed, so frame cost stays flat.
+// Where fine tools cut, and where moves come near the model's faces, blocks get finer fine
+// patches (2, 4 or 8 times closer).
 // Cutting runs on the processor (DexelCutter). OpenGL 2.1 and GLSL 1.20 only.
 class DexelStock
 {
@@ -47,13 +57,30 @@ public:
 
     ~DexelStock();
 
-    // Set up from the stock's mesh, part coordinates, rays resolution apart. Needs a current GL
-    // context; false if it lacks what is needed (the simulation then uses CSG).
+    // Set up from the stock's mesh, part coordinates, rays resolution apart and closer where refine
+    // asks. Needs a current GL context; false if it lacks what is needed (the simulation then uses
+    // CSG).
     bool Init(
         const std::vector<Vertex>& verts,
         const std::vector<unsigned short>& indices,
-        float resolution
+        float resolution,
+        const std::vector<DexelRefine>& refine = {}
     );
+    // The rays Init would set up for a stock from lo to hi, resolution apart: those of the three
+    // grids, and those of the fine patches refine asks for, within their budget.
+    static void CountRays(
+        const vec3 lo,
+        const vec3 hi,
+        float resolution,
+        const std::vector<DexelRefine>& refine,
+        double& grid,
+        double& fine
+    );
+    // how many times the closer rays halved less than asked, to keep within memory
+    int Coarsened() const
+    {
+        return mCoarsened;
+    }
     void Free();
     bool IsValid() const
     {
@@ -85,25 +112,35 @@ public:
 
     // Bring the mesh up to date with the cuts, spending about budgetMs; true when up to date.
     bool Sync(double budgetMs);
-    // whether part of the mesh is waiting to be made again
+    // whether part of the mesh is waiting to be made again: cut, or shown finer or coarser
     bool MeshPending() const
     {
         return mMesher.HasDirty();
     }
 
     // Draw the surface into the bound geometry buffer, foldLines drawing sharp edges dark (see
-    // DexelMesher).
+    // DexelMesher). Also sets each tile's detail for this view, coarser while playing.
     void Render(
         const mat4x4 view,
         const mat4x4 projection,
         const vec3 stockColor,
         const vec3 cutColor,
-        bool foldLines
+        bool foldLines,
+        bool playing = false
     );
+
+    float Resolution() const
+    {
+        return mRes;
+    }
+
 
 private:
     struct Grid: DexelCutter::GridLayout
     {
+        // a fine patch's level and its column of blocks along a and b; 0 for the stock's grids
+        int level = 0;
+        int column[2] = {0, 0};
         std::vector<float> initEnds;     // the ends as set up, stride per ray, for Reset
         std::vector<float> initNormals;  // their packed normals, same layout
         std::vector<float> ends;         // the ends as cut
@@ -119,8 +156,11 @@ private:
     bool InitFromMesh(
         const std::vector<Vertex>& verts,
         const std::vector<unsigned int>& indices,
-        float resolution
+        float resolution,
+        const std::vector<DexelRefine>& refine
     );
+    // Sets block levels from refine and makes a fine patch per refined column, within budget.
+    void MakePatches(const std::vector<DexelRefine>& refine);
     // Sets up the rays of the grids in which (all along axis d) from the stock's mesh.
     void InitRays(
         int d,
@@ -137,11 +177,16 @@ private:
     float mRes = 1.f;
     vec3 mOrigin = {0, 0, 0};
     int mDims[3] = {0, 0, 0};  // rays across each axis
-    // the stock's grids along X, Y and Z
+    // the stock's grids along X, Y and Z, then the fine patches
     std::vector<Grid> mGrids;
+    int mBlocks[3] = {0, 0, 0};            // blocks along each axis
+    std::vector<signed char> mBlockLevel;  // each block's level, X fastest
+    int mCoarsened = 0;  // levels every block dropped to keep within the fine ray budget
     // per axis: a cut ran across the rays along it, so their ends are only as close as the tool's
     // polygon; until then they are exact, as the tool's axis ran along them
     bool mCutAcross[3] = {false, false, false};
+    // per axis d and column of blocks across it ((d + 1) % 3 fastest): its patch in mGrids, or -1
+    std::vector<int> mPatchAt[3];
     // Coarse cells of the stock's box, X fastest, 1 where it starts with material. Cuts reaching
     // only empty cells are skipped.
     std::vector<unsigned char> mOccupied;

@@ -48,6 +48,7 @@ void GCodeParser::Clear()
 {
     Operations.clear();
     OpNames.clear();
+    OpRoughing.clear();
     Frames.assign(1, MillFrame {});
     mat4x4_identity(Frames[0].mat);
     quat_identity(Frames[0].rot);
@@ -112,10 +113,11 @@ void GCodeParser::SetFrame(const MillFrame& frame)
     std::ranges::fill(lastState.rotSet, false);
 }
 
-void GCodeParser::BeginOperation(const std::string& name)
+void GCodeParser::BeginOperation(const std::string& name, bool roughing)
 {
     // Motions from here on belong to this operation, with no rotary positions until it sets them.
     OpNames.push_back(name);
+    OpRoughing.push_back(roughing);
     lastState.op = (int)OpNames.size() - 1;
     lastState.hasRot = false;
     lastState.rot[0] = lastState.rot[1] = lastState.rot[2] = 0;

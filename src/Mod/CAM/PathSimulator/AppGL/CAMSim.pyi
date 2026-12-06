@@ -32,9 +32,10 @@ class CAMSim(BaseClass):
     License: LGPL-2.1-or-later
     """
 
-    def BeginSimulation(self, stock: TopoShape, resolution: float) -> None:
+    def BeginSimulation(self, stock: TopoShape, resolution: float, detail: float = 0) -> None:
         """
         Start a simulation process on a box shape stock with given resolution (quality 1 to 10).
+        detail: the rays' spacing near the model, mm; 0 for automatic, below 0 for none.
         """
 
     def ResetSimulation(self, document: Document, /) -> None:
@@ -61,6 +62,13 @@ class CAMSim(BaseClass):
         "imperial" (in, in/min), or "" for the user's unit schema.
         """
 
+    def PlannedRays(self) -> tuple[float, float, int] | None:
+        """
+        The dexel stock's ray spacing and its closest near the model, mm, and how many times
+        the closer rays halved less than asked to keep within memory; None until the stock is
+        set up.
+        """
+
     def SetBaseShape(self, shape: TopoShape, resolution: float) -> None:
         """
         Set the shape of the base object of the job
@@ -72,10 +80,10 @@ class CAMSim(BaseClass):
         window, as the simulator's own lines the post never writes.
         """
 
-    def BeginOperation(self, name: str, next: int = 0, /) -> None:
+    def BeginOperation(self, name: str, next: int = 0, roughing: bool = False, /) -> None:
         """
         Start the named operation; commands added after this belong to it. next is the next tool
-        number, 0 for none.
+        number, 0 for none. A roughing operation gets no closer rays near the model.
         """
 
     def SetRotaryAxes(self, axes: list, /) -> None:

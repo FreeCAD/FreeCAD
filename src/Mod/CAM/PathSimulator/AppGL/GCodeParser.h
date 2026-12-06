@@ -49,12 +49,14 @@ public:
     bool Parse(const char* filename);
     bool AddLine(const char* ptr);
     void SetFrame(const MillFrame& frame);
-    void BeginOperation(const std::string& name);
+    // roughing: the operation leaves stock for a later one (see MillPathSegment::roughing)
+    void BeginOperation(const std::string& name, bool roughing = false);
 
 public:
     std::vector<MillMotion> Operations;
     std::vector<MillFrame> Frames;
     std::vector<std::string> OpNames;
+    std::vector<bool> OpRoughing;  // per operation, as OpNames
     MillMotion lastState;
 
 protected:

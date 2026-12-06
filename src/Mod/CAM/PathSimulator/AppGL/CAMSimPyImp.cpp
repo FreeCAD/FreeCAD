@@ -74,23 +74,25 @@ PyObject* CAMSimPy::ResetSimulation(PyObject* args)
 
 PyObject* CAMSimPy::BeginSimulation(PyObject* args, PyObject* kwds)
 {
-    static const std::array<const char*, 3> kwlist {"stock", "resolution", nullptr};
+    static const std::array<const char*, 4> kwlist {"stock", "resolution", "detail", nullptr};
     PyObject* pObjStock;
     float resolution;
+    float detail = 0;
     if (!Base::Wrapped_ParseTupleAndKeywords(
             args,
             kwds,
-            "O!f",
+            "O!f|f",
             kwlist,
             &(Part::TopoShapePy::Type),
             &pObjStock,
-            &resolution
+            &resolution,
+            &detail
         )) {
         return nullptr;
     }
     CAMSim* sim = getCAMSimPtr();
     const Part::TopoShape& stock = *static_cast<Part::TopoShapePy*>(pObjStock)->getTopoShapePtr();
-    sim->BeginSimulation(stock, resolution);
+    sim->BeginSimulation(stock, resolution, detail);
     Py_IncRef(Py_None);
     return Py_None;
 }
@@ -220,6 +222,20 @@ PyObject* CAMSimPy::SetUnits(PyObject* args)
     Py_Return;
 }
 
+PyObject* CAMSimPy::PlannedRays(PyObject* args)
+{
+    if (!PyArg_ParseTuple(args, "")) {
+        return nullptr;
+    }
+    float spacing = 0;
+    float closest = 0;
+    int coarsened = 0;
+    if (!DlgCAMSimulator::instance()->plannedRays(spacing, closest, coarsened)) {
+        Py_Return;
+    }
+    return Py_BuildValue("(ffi)", spacing, closest, coarsened);
+}
+
 PyObject* CAMSimPy::AddCommand(PyObject* args)
 {
     PyObject* pObjCmd;
@@ -240,10 +256,11 @@ PyObject* CAMSimPy::BeginOperation(PyObject* args)
 {
     const char* name;
     int next = 0;
-    if (!PyArg_ParseTuple(args, "s|i", &name, &next)) {
+    int roughing = 0;
+    if (!PyArg_ParseTuple(args, "s|ip", &name, &next, &roughing)) {
         return nullptr;
     }
-    DlgCAMSimulator::instance()->beginOperation(name, next);
+    DlgCAMSimulator::instance()->beginOperation(name, next, roughing != 0);
     Py_Return;
 }
 

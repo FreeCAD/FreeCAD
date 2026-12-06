@@ -90,7 +90,8 @@ public:
     bool listed = true;
     bool isFrame = false;
     bool isOpStart = false;
-    int nextTool = 0;  // an operation start: the tool the next change takes, 0 for none
+    bool roughing = false;  // an operation start that leaves stock for a later one
+    int nextTool = 0;       // an operation start: the tool the next change takes, 0 for none
     MillFrame frame;
 };
 
@@ -120,7 +121,8 @@ public:
     static DlgCAMSimulator* instance(Gui::Document* doc = nullptr);
 
     void setAnimating(bool animating);
-    void startSimulation(const Part::TopoShape& stock, float quality);
+    // detail: the rays' spacing near the model, mm; 0 automatic, below 0 none
+    void startSimulation(const Part::TopoShape& stock, float quality, float detail = 0);
     // whether a program was run; still so while the next one is set up
     bool hasProgram() const
     {
@@ -129,7 +131,7 @@ public:
     void resetSimulation();
 
     void addGcodeCommand(const char* cmd, bool listed = true);
-    void beginOperation(const std::string& name, int next = 0);
+    void beginOperation(const std::string& name, int next = 0, bool roughing = false);
     void setFrame(
         const Base::Placement& placement,
         const Base::Rotation& pose,
@@ -149,6 +151,8 @@ public:
     void setStockShape(const Part::TopoShape& shape, float resolution);
     void setStockVisible(bool b);
     void setBaseShape(const Part::TopoShape& shape, float resolution);
+    // the dexel stock's ray spacings as set up; false until it is
+    bool plannedRays(float& spacing, float& closest, int& coarsened) const;
     void setBaseVisible(bool b);
     // the Job's zero, where the work coordinates are drawn
     void setWorkZero(const Base::Placement& zero);
@@ -198,6 +202,7 @@ private:
 
     std::unique_ptr<MillSimulation> mMillSimulator;
     float mQuality = 10;
+    float mDetail = 0;  // see startSimulation
     // the stock has shapes of its own (see MillSimulation::SetStockDetailed)
     bool mStockDetailed = false;
 

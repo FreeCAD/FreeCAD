@@ -55,7 +55,8 @@ private:
 public:
     CAMSim() = default;
 
-    void BeginSimulation(const Part::TopoShape& stock, float resolution);
+    // detail: the rays' spacing near the model, mm; 0 automatic, below 0 none
+    void BeginSimulation(const Part::TopoShape& stock, float resolution, float detail = 0);
     void resetSimulation(Gui::Document* doc);
     void addTool(
         const std::vector<float>& toolProfilePoints,

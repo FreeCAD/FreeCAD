@@ -407,6 +407,7 @@ void DlgCAMSimulator::cloneFrom(const DlgCAMSimulator& from)
     setAnimating(from.mAnimating);
 
     mQuality = from.mQuality;
+    mDetail = from.mDetail;
 
     mGCode = from.mGCode;
     mTools = from.mTools;
@@ -455,9 +456,10 @@ void DlgCAMSimulator::wake()
     }
 }
 
-void DlgCAMSimulator::startSimulation(const Part::TopoShape& stock, float quality)
+void DlgCAMSimulator::startSimulation(const Part::TopoShape& stock, float quality, float detail)
 {
     mQuality = quality;
+    mDetail = detail;
     mNeedsInitialize = true;
     // a debugging switch, set only in the parameter editor
     mDebugFps = SimulatorParams()->GetBool("DebugFps", false);
@@ -491,11 +493,12 @@ void DlgCAMSimulator::addGcodeCommand(const char* cmd, bool listed)
     mGCode.push_back(gcode);
 }
 
-void DlgCAMSimulator::beginOperation(const std::string& name, int next)
+void DlgCAMSimulator::beginOperation(const std::string& name, int next, bool roughing)
 {
     SimGCode gcode;
     gcode.line = name;
     gcode.isOpStart = true;
+    gcode.roughing = roughing;
     gcode.nextTool = next;
     mGCode.push_back(gcode);
 }
@@ -664,6 +667,13 @@ std::vector<SimShape> meshInPieces(const Part::TopoShape& shape, float resolutio
 }
 
 }  // namespace
+
+bool DlgCAMSimulator::plannedRays(float& spacing, float& closest, int& coarsened) const
+{
+    // none while a new start waits: the old stock's would pass for the new settings'
+    return !mNeedsInitialize && mMillSimulator
+        && mMillSimulator->mDexelSim.Planned(spacing, closest, coarsened);
+}
 
 void DlgCAMSimulator::setStockShape(const Part::TopoShape& shape, float resolution)
 {
@@ -861,7 +871,7 @@ void DlgCAMSimulator::updateResources()
             mMillSimulator->SetFrame(cmd.frame);
         }
         else if (cmd.isOpStart) {
-            mMillSimulator->BeginOperation(cmd.line);
+            mMillSimulator->BeginOperation(cmd.line, cmd.roughing);
             mOpNextTools.push_back(cmd.nextTool);
             // the listing groups lines under their operation's name
             mListing.push_back(cmd.line);
@@ -890,6 +900,7 @@ void DlgCAMSimulator::updateResources()
         }
     }
 
+    // the model: how deep pointed tools cut below it sets how finely their cuts are shown
     if (mBaseNeedsUpdate) {
         std::vector<std::pair<std::vector<Vertex>, std::vector<GLushort>>> pieces;
         for (const SimShape& piece : mBase) {
@@ -906,8 +917,10 @@ void DlgCAMSimulator::updateResources()
         const float maxStockDimension = mStock.maxDimension();
 
         mMillSimulator->SetRotaryAxes(mRotaryAxes);
+        // the rays' spacing near the model, from the task panel's detail slider
+        mMillSimulator->SetSurfaceSpacing(mDetail);
         mMillSimulator->SetStockDetailed(mStockDetailed);
-        mMillSimulator->InitSimulation(mQuality, maxStockDimension);
+        mMillSimulator->InitSimulation(mQuality, maxStockDimension, mStock.verts);
         mNeedsInitialize = false;
 
         mLastProcessSim = clock::time_point::min();

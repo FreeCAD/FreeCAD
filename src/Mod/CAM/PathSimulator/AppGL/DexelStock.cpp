@@ -23,6 +23,8 @@
 
 #include "DexelStock.h"
 
+#include <Base/Console.h>
+
 #include <OSD_Parallel.hxx>
 
 #include <algorithm>
@@ -44,6 +46,11 @@ constexpr int MaxOccupiedCells = 128;
 
 // The fold lines are drawn in the cut color darkened to this share.
 constexpr float FoldLineShade = 0.3f;
+
+// The ray budget for all fine patches: about 200 bytes each, plus about 20 per snapshot (most rays
+// use few of their slots, and a snapshot keeps only those). About 1.4 GB in all, as 2e6 rays took
+// when snapshots kept every slot.
+constexpr double FineRayBudget = 4.5e6;
 
 // What Shader::CompileShader returns when compiling or linking fails.
 constexpr unsigned int ShaderFailed = 0xdeadbeef;
@@ -126,19 +133,121 @@ void drawIntoCutter(DexelCutter& cutter, const std::function<void()>& draw)
 }
 
 // The rays across each axis lie between the stock's two faces, never in one: rays in a face
-// (an inch thick stock at 0.4 mm is 63.5 spacings) cross it at random and speckle it. Sets the
-// position of the rays before the first along each axis, and how many there are.
+// (an inch thick stock at 0.4 mm is 63.5 spacings) cross it at random and speckle it. That holds
+// for the fine patches' rays too, which lie on the stock's rays and up to DexelMesher::MaxLevel
+// halvings between them (an inch at 1.5875 mm is 16 spacings, its faces halfway between two
+// rays, where the patches' rays run). Sets the position of the rays before the first along each
+// axis, and how many there are.
 void layOut(const vec3 lo, const vec3 hi, float res, vec3 origin, int dims[3])
 {
+    // the patches' rays repeat every this share of the spacing
+    const float period = 1.f / (float)(1 << DexelMesher::MaxLevel);
     for (int c = 0; c < 3; c++) {
         const float spans = (hi[c] - lo[c]) / res;
-        const float t = std::fmod(spans, 1.f);
+        const float t = std::fmod(spans, period);
         // Where the low face sits above a ray, in spacings: both faces as far as can be from the
-        // rays.
-        const float x = t < 0.5f ? 0.5f * (1.f - t) : 1.f - 0.5f * t;
+        // finest rays, about halfway between two of the stock's rays as before.
+        float x = t < 0.5f * period ? 0.5f * (period - t) : period - 0.5f * t;
+        x += period * std::round((0.5f - x) / period);
         origin[c] = lo[c] - (0.5f + x) * res;
         dims[c] = (int)std::ceil((hi[c] - origin[c]) / res) + 1;
     }
+}
+
+// Blocks along each axis for that many rays.
+void blocksFor(const int dims[3], int blocks[3])
+{
+    for (int c = 0; c < 3; c++) {
+        blocks[c] = std::max(1, (dims[c] - 1 + DexelMesher::Block - 1) / DexelMesher::Block);
+    }
+}
+
+// Sets each block's level, X fastest: the finest of the boxes it overlaps. Returns the finest.
+int markBlocks(
+    const vec3 origin,
+    const int blocks[3],
+    float res,
+    const std::vector<DexelRefine>& refine,
+    std::vector<signed char>& blockLevel
+)
+{
+    const float blockSize = DexelMesher::Block * res;
+    int finest = 0;
+    for (const DexelRefine& box : refine) {
+        if (box.level <= 0) {
+            continue;
+        }
+        int first[3];
+        int last[3];
+        bool misses = false;
+        for (int c = 0; c < 3; c++) {
+            const float start = origin[c] + 0.5f * res;  // the first node, where block 0 starts
+            first[c] = std::max(0, (int)std::floor((box.lo[c] - start) / blockSize));
+            last[c] = std::min(blocks[c] - 1, (int)std::floor((box.hi[c] - start) / blockSize));
+            misses = misses || first[c] > last[c];
+        }
+        if (misses) {
+            continue;
+        }
+        for (int z = first[2]; z <= last[2]; z++) {
+            for (int y = first[1]; y <= last[1]; y++) {
+                for (int x = first[0]; x <= last[0]; x++) {
+                    signed char& level = blockLevel[((size_t)z * blocks[1] + y) * blocks[0] + x];
+                    level = (signed char)std::max<int>(level, box.level);
+                    finest = std::max(finest, box.level);
+                }
+            }
+        }
+    }
+    return finest;
+}
+
+// The finest level the column of blocks along d at pa, pb needs, less drop.
+int columnLevel(
+    const std::vector<signed char>& blockLevel,
+    const int blocks[3],
+    int d,
+    int pa,
+    int pb,
+    int drop
+)
+{
+    int level = 0;
+    int at[3];
+    at[(d + 1) % 3] = pa;
+    at[(d + 2) % 3] = pb;
+    for (at[d] = 0; at[d] < blocks[d]; at[d]++) {
+        level = std::max<int>(
+            level,
+            blockLevel[((size_t)at[2] * blocks[1] + at[1]) * blocks[0] + at[0]]
+        );
+    }
+    return std::max(level - drop, 0);
+}
+
+// How many levels every block drops, all alike, for the patches to fit in FineRayBudget; their
+// rays in rays. Each level quadruples a patch's rays.
+int budgetDrop(const std::vector<signed char>& blockLevel, const int blocks[3], int finest, double& rays)
+{
+    int drop = 0;
+    for (; drop <= finest; drop++) {
+        rays = 0;
+        for (int d = 0; d < 3; d++) {
+            for (int pb = 0; pb < blocks[(d + 2) % 3]; pb++) {
+                for (int pa = 0; pa < blocks[(d + 1) % 3]; pa++) {
+                    const int level = columnLevel(blockLevel, blocks, d, pa, pb, drop);
+                    if (level > 0) {
+                        const double side = DexelMesher::Block * (1 << level) + 1;
+                        rays += side * side;
+                    }
+                }
+            }
+        }
+        if (rays <= FineRayBudget) {
+            break;
+        }
+    }
+    return std::min(drop, finest);
 }
 
 }  // namespace
@@ -151,6 +260,11 @@ DexelStock::~DexelStock()
 void DexelStock::Free()
 {
     mGrids.clear();
+    mBlockLevel.clear();
+    mCoarsened = 0;
+    for (std::vector<int>& patches : mPatchAt) {
+        patches.clear();
+    }
     mOccupied.clear();
     FreeSnapshots();
     mMesher.Free();
@@ -162,17 +276,19 @@ void DexelStock::Free()
 bool DexelStock::Init(
     const std::vector<Vertex>& verts,
     const std::vector<unsigned short>& indices,
-    float resolution
+    float resolution,
+    const std::vector<DexelRefine>& refine
 )
 {
     const std::vector<unsigned int> wide(indices.begin(), indices.end());
-    return InitFromMesh(verts, wide, resolution);
+    return InitFromMesh(verts, wide, resolution, refine);
 }
 
 bool DexelStock::InitFromMesh(
     const std::vector<Vertex>& verts,
     const std::vector<unsigned int>& indices,
-    float resolution
+    float resolution,
+    const std::vector<DexelRefine>& refine
 )
 {
     Free();
@@ -192,7 +308,7 @@ bool DexelStock::InitFromMesh(
         return false;
     }
 
-    // the stock's grids
+    // the stock's grids, then the fine patches
     mGrids.assign(3, Grid {});
     for (int d = 0; d < 3; d++) {
         Grid& g = mGrids[d];
@@ -205,8 +321,19 @@ bool DexelStock::InitFromMesh(
         g.ob = mOrigin[g.b] + 0.5f * mRes;
         g.step = mRes;
     }
+    blocksFor(mDims, mBlocks);
+    mBlockLevel.assign((size_t)mBlocks[0] * mBlocks[1] * mBlocks[2], 0);
+    if (!refine.empty()) {
+        MakePatches(refine);
+    }
     for (int d = 0; d < 3; d++) {
-        InitRays(d, {d}, verts, indices);
+        std::vector<int> which = {d};
+        for (int i = 3; i < (int)mGrids.size(); i++) {
+            if (mGrids[i].axis == d) {
+                which.push_back(i);
+            }
+        }
+        InitRays(d, which, verts, indices);
     }
     MarkOccupied();
 
@@ -218,10 +345,81 @@ bool DexelStock::InitFromMesh(
         return false;
     }
     mCutter.Setup(mOrigin, mRes, mDims);
-    mMesher.Setup(mOrigin, mRes, mDims);
+    mMesher.Setup(mOrigin, mRes, mDims, mBlockLevel, mPatchAt);
     mMesher.MarkAllDirty();
     mValid = true;
     return true;
+}
+
+void DexelStock::MakePatches(const std::vector<DexelRefine>& refine)
+{
+    // each block's level, then all of them coarser alike until the patches fit in FineRayBudget
+    const int finest = markBlocks(mOrigin, mBlocks, mRes, refine, mBlockLevel);
+    double rays = 0;
+    mCoarsened = budgetDrop(mBlockLevel, mBlocks, finest, rays);
+    if (mCoarsened > 0) {
+        Base::Console().warning(
+            "CAM Simulator: the closer rays are {} times farther apart than asked (the finest "
+            "{:.3f} mm rather than {:.3f} mm), to keep within memory.\n",
+            1 << mCoarsened,
+            mRes / (float)(1 << (finest - mCoarsened)),
+            mRes / (float)(1 << finest)
+        );
+    }
+    for (signed char& level : mBlockLevel) {
+        level = (signed char)std::max<int>(level - mCoarsened, 0);
+    }
+
+    // a fine patch for each column of blocks with a level above 0
+    for (int d = 0; d < 3; d++) {
+        const int a = (d + 1) % 3;
+        const int b = (d + 2) % 3;
+        mPatchAt[d].assign((size_t)mBlocks[a] * mBlocks[b], -1);
+        for (int pb = 0; pb < mBlocks[b]; pb++) {
+            for (int pa = 0; pa < mBlocks[a]; pa++) {
+                const int level = columnLevel(mBlockLevel, mBlocks, d, pa, pb, 0);
+                if (level <= 0) {
+                    continue;
+                }
+                Grid g;
+                g.axis = d;
+                g.a = a;
+                g.b = b;
+                g.level = level;
+                g.column[0] = pa;
+                g.column[1] = pb;
+                g.step = mRes / (float)(1 << level);
+                g.w = g.h = DexelMesher::Block * (1 << level) + 1;
+                g.oa = mOrigin[a] + (0.5f + (float)(DexelMesher::Block * pa)) * mRes;
+                g.ob = mOrigin[b] + (0.5f + (float)(DexelMesher::Block * pb)) * mRes;
+                mPatchAt[d][(size_t)pb * mBlocks[a] + pa] = (int)mGrids.size();
+                mGrids.push_back(g);
+            }
+        }
+    }
+}
+
+void DexelStock::CountRays(
+    const vec3 lo,
+    const vec3 hi,
+    float resolution,
+    const std::vector<DexelRefine>& refine,
+    double& grid,
+    double& fine
+)
+{
+    vec3 origin;
+    int dims[3];
+    layOut(lo, hi, resolution, origin, dims);
+    grid = 0;
+    for (int d = 0; d < 3; d++) {
+        grid += (double)dims[(d + 1) % 3] * dims[(d + 2) % 3];
+    }
+    int blocks[3];
+    blocksFor(dims, blocks);
+    std::vector<signed char> blockLevel((size_t)blocks[0] * blocks[1] * blocks[2], 0);
+    fine = 0;
+    budgetDrop(blockLevel, blocks, markBlocks(origin, blocks, resolution, refine, blockLevel), fine);
 }
 
 void DexelStock::InitRays(
@@ -255,7 +453,8 @@ void DexelStock::InitRays(
             const float maxA = std::max({pa[0], pa[1], pa[2]});
             const float minB = std::min({pb[0], pb[1], pb[2]});
             const float maxB = std::max({pb[0], pb[1], pb[2]});
-            // rays near the triangle's bounds, clamped before the casts
+            // rays near the triangle's bounds; clamped before the casts, as a fine patch is far
+            // from most triangles
             const auto rayAt = [&g](float x, float o, int n, bool up) {
                 const float r = std::clamp((x - o) / g.step, -1.f, (float)n);
                 return up ? std::min(n - 1, (int)std::ceil(r)) : std::max(0, (int)std::floor(r));
@@ -631,6 +830,7 @@ bool DexelStock::Sync(double budgetMs)
         m.originalWithin = mCutAcross[g.axis] ? 0.25f * g.step : DexelCutter::AxisTolerance;
         m.stride = g.stride;
         m.lossy = g.lossy.empty() ? nullptr : g.lossy.data();
+        m.level = g.level;
         grids.push_back(m);
     }
     return mMesher.Update(grids, budgetMs);
@@ -641,7 +841,8 @@ void DexelStock::Render(
     const mat4x4 projection,
     const vec3 stockColor,
     const vec3 cutColor,
-    bool foldLines
+    bool foldLines,
+    bool playing
 )
 {
     if (!mValid) {
@@ -655,6 +856,10 @@ void DexelStock::Render(
     glEnable(GL_DEPTH_TEST);
     glDepthMask(GL_TRUE);
     glDepthFunc(GL_LESS);
+    // the next Sync meshes each part as fine as it shows in this view
+    GLint viewport[4] = {0, 0, 0, 0};
+    glGetIntegerv(GL_VIEWPORT, viewport);
+    mMesher.SetView(view, projection, viewport[3], playing);
     mMeshShader.Activate();
     mMeshShader.SetUniformMat("view", view);
     mMeshShader.SetUniformMat("projection", projection);

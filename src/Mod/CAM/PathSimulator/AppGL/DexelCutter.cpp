@@ -310,7 +310,8 @@ void DexelCutter::CaptureCut(
     const float bLow = ob + (float)(rect[1] - 1) * step;
     const float bHigh = ob + (float)rect[3] * step;
     // First the triangles with ray centers inside their bounds, each with those rays (i0, i1,
-    // j0, j1): no other ray changes, so the capture keeps only the rectangle around them.
+    // j0, j1): no other ray changes, so the capture keeps only the rectangle around them. Most
+    // sweep triangles are far from a small fine patch, and often none is near.
     thread_local std::vector<int> reached;
     reached.clear();
     cap.rect[0] = rect[2];

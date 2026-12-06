@@ -48,19 +48,28 @@ if FreeCAD.GuiUp:
 
 _filePath = os.path.dirname(os.path.abspath(__file__))
 
+# The detail slider's positions, left to right: the rays' spacing near the model in mm, -1 for
+# none, 0 for automatic. CAMSimulator never goes much finer than 4 mm / Accuracy (DetailSpacing).
+DETAIL_STEPS = (-1.0, 0.8, 0.6, 0.4, 0.0)
 SIM_PREFS = "User parameter:BaseApp/Preferences/Mod/CAM/Simulator"
 # The simulation whose panel is open; kept, as nothing else keeps it.
 _open = None
 
 
 # CAMSimulator's ray planner (DexelSimulation.cpp): the Accuracy range, the rays per longest stock
-# side and per tool diameter at quality 10, and the spacing in mm at quality 1 without tools and
-# for a stock with shapes of its own
+# side and per tool diameter at quality 10, the spacing in mm at quality 1 without tools, near the
+# model, and for a stock with shapes of its own, how many times rays halve at most, and the slack
+# before they do
 QUALITY_RANGE = (1, 10)
 RAYS_PER_SIDE = 60.0
 RAYS_PER_DIAMETER = 4.0
 MIN_SPACING = 4.0
 DETAIL_SPACING = 16.0
+MAX_LEVEL = 3
+LEVEL_SLACK = 1.25
+# how often the panel asks the simulator for the spacings it set up, ms, and for how many times
+PLAN_POLL_MS = 250
+PLAN_POLLS = 240
 
 
 def _clampQuality(quality):
@@ -71,7 +80,8 @@ def StockSpacing(maxDimension, quality, diameters=(), detailed=False):
     """Return the stock's ray spacing, mm, as CAMSimulator plans it for quality 1 to 10: the
     longest side over 60 times quality, at least what the smallest of the tools' diameters needs
     (4 rays across at quality 10), or 4 mm over quality without tools. detailed: the stock has
-    shapes of its own (HasShapesOfItsOwn), so no coarser than without tools."""
+    shapes of its own (HasShapesOfItsOwn), so no coarser than without tools. A toothed tool such
+    as a thread mill can make it closer still; that is left out here."""
     q = _clampQuality(quality)
     if diameters:
         tools = min(diameters) / RAYS_PER_DIAMETER * QUALITY_RANGE[1] / q
@@ -91,6 +101,141 @@ def HasShapesOfItsOwn(shape):
     """Whether shape, a stock, is no plain block: cut by an earlier Job, say, or a round blank."""
     faces = shape.Faces
     return len(faces) > PLAIN_STOCK_FACES or not all(map(PathUtil.isPlanarFace, faces))
+
+
+def SnapToDetail(spacing, quality, detail):
+    """Return the stock's ray spacing, mm, as CAMSimulator moves it from StockSpacing for a
+    DETAIL_STEPS value: the value (4 mm over quality for automatic) rounded to a tenth of a mm,
+    times 8, 4, 2 or 1, the first at most 1.25 times spacing, when that is at least spacing / 2.5;
+    otherwise spacing unchanged. Its halvings then meet the value exactly."""
+    if detail < 0:
+        return spacing
+    q = _clampQuality(quality)
+    # to a tenth, half away from zero as C++ rounds
+    target = math.floor(max(detail, MIN_SPACING / q) * 10 + 0.5) / 10
+    for level in range(MAX_LEVEL, -1, -1):
+        snapped = target * 2**level
+        if snapped <= LEVEL_SLACK * spacing:
+            return snapped if snapped >= spacing / (2 * LEVEL_SLACK) else spacing
+    return spacing
+
+
+def DetailSpacing(spacing, quality, detail):
+    """Return the rays' spacing near the model, mm, as CAMSimulator picks it from the stock's
+    spacing and a DETAIL_STEPS value: the stock's spacing halved up to three times, nearest the
+    value, never finer than 4 mm over quality by more than 1.25 times; the stock's spacing for
+    none."""
+    if detail < 0:
+        return spacing
+    floor = MIN_SPACING / _clampQuality(quality)
+    target = max(detail, floor)
+    level = 0
+    while level < MAX_LEVEL and spacing / 2**level > math.sqrt(2) * target:
+        level += 1
+    while level > 0 and spacing / 2**level < floor / LEVEL_SLACK:
+        level -= 1
+    return spacing / 2**level
+
+
+# Operations that clear material for a later one to finish, and the properties by which an
+# operation leaves stock on the model: an operation of either kind is roughing, and CAMSimulator
+# gives its cuts near the model no closer rays. A pocket that leaves no stock is the finish, and so
+# is a clearing operation that ends with a finish pass (Adaptive's FinishingProfile).
+ROUGHING_OPS = ("Path.Op.Adaptive", "Path.Op.MillFace", "Path.Op.MillFacing")
+POCKET_OPS = ("Path.Op.Pocket", "Path.Op.PocketShape")
+STOCK_LEFT = (
+    "StockToLeave",
+    "ZStockToLeave",
+    "AxialStockToLeave",
+    "RadialStockToLeave",
+    "RadialStockToLeaveInner",
+    "RadialStockToLeaveOuter",
+    "OffsetExtra",
+    "DepthOffset",
+)
+
+
+def IsRoughing(op):
+    """Return True when op (or the operation under its dressups) is a clearing operation without
+    a finish pass or leaves stock on the model for a later one."""
+    base = PathDressup.baseOp(op)
+    module = type(getattr(base, "Proxy", None)).__module__
+    if module in ROUGHING_OPS and not getattr(base, "FinishingProfile", False):
+        return True
+    # a pocket's ExtraOffset leaves stock on its walls when above 0
+    names = STOCK_LEFT + ("ExtraOffset",) if module in POCKET_OPS else STOCK_LEFT
+    for name in names:
+        value = getattr(base, name, None)
+        if value is not None and float(getattr(value, "Value", value)) > 0:
+            return True
+    return False
+
+
+# A round tip's width across, mm, by ToolBit shape: ball, bull nose corner, roundover radius.
+ROUND_TIPS = {
+    "Ballend": lambda tool: _length(tool, "Diameter"),
+    "Lollipop": lambda tool: _length(tool, "Diameter"),
+    "TaperedBallNose": lambda tool: _length(tool, "Diameter"),
+    "Bullnose": lambda tool: 2 * _length(tool, "CornerRadius"),
+    "Radius": lambda tool: 2 * _length(tool, "CuttingRadius"),
+}
+# rays across a round tip, and across a 3D finish's stepover, for its scallops to show
+RAYS_ACROSS_TIP = 10
+RAYS_ACROSS_STEPOVER = 2
+# rays along the radius of the smallest arc a finish cuts
+RAYS_ALONG_ARC = 4
+
+
+def _length(obj, name):
+    """Return the property name of obj in mm, 0 without it."""
+    value = getattr(obj, name, None)
+    return float(getattr(value, "Value", value)) if value is not None else 0.0
+
+
+def RecommendedDetail(ops):
+    """Return the rays' spacing near the model, mm, the finishing operations among ops ask for,
+    or None when none asks: the closest of about RAYS_ACROSS_TIP rays across a round tip, half a
+    3D finish's stepover, and a quarter of the radius of the smallest arc it cuts, the operation's
+    own and not a dressup's (lead-in and lead-out arcs are in the air). A flat end mill along
+    straight walls asks for none. CAMSimulator keeps it no finer than 4 mm / quality."""
+    wanted = []
+    for op in ops:
+        if IsRoughing(op):
+            continue
+        tool = getattr(PathDressup.toolController(op), "Tool", None)
+        if tool is None:
+            continue
+        base = PathDressup.baseOp(op)
+        width = ROUND_TIPS.get(getattr(tool, "ShapeType", ""), lambda _tool: 0.0)(tool)
+        if width > 0:
+            wanted.append(width / RAYS_ACROSS_TIP)
+            if hasattr(base, "StepOver"):
+                # a quantity is a length; a plain number is a percent of the tool's diameter
+                stepover = base.StepOver
+                if hasattr(stepover, "Value"):
+                    stepover = float(stepover.Value)
+                else:
+                    stepover *= _length(tool, "Diameter") / 100.0
+                if stepover > 0:
+                    wanted.append(stepover / RAYS_ACROSS_STEPOVER)
+        radii = []
+        for command in getattr(getattr(base, "Path", None), "Commands", []):
+            if command.Name in ("G2", "G3", "G02", "G03"):
+                p = command.Parameters
+                radius = p.get("R") or math.sqrt(sum(p.get(k, 0.0) ** 2 for k in "IJK"))
+                if radius > 1e-3:
+                    radii.append(radius)
+        if radii:
+            wanted.append(min(radii) / RAYS_ALONG_ARC)
+    return min(wanted) if wanted else None
+
+
+def RecommendedAccuracy(recommended):
+    """Return the Accuracy values recommended for a RecommendedDetail value: 8 or more, and high
+    enough that 4 mm over it reaches the value."""
+    if recommended is None:
+        return range(8, 11)
+    return range(min(max(math.ceil(MIN_SPACING / (LEVEL_SLACK * recommended) - 1e-6), 8), 10), 11)
 
 
 def IsSame(x, y):
@@ -436,6 +581,8 @@ class CAMSimulation:
 
     def __init__(self):
         self.quality = 10
+        self.detail = 0.0
+        self.simDetail = 0.0  # what the simulator is given: Auto made a spacing or none
         self.jobs = []
         self.taskForm = None
         self.view = None  # what the simulator draws in, once it has a window
@@ -563,8 +710,23 @@ class CAMSimulation:
         form = self.taskForm.form
         self.Connect(form.toolButtonPlay, self.SimPlay)
         form.sliderAccuracy.valueChanged.connect(self.onAccuracyBarChange)
-        # The simulator saves its Dexel switch as it is flipped; the ray spacing is for dexels
-        # only. The group is kept: its observers go when it does.
+        form.sliderDetail.setValue(
+            FreeCAD.ParamGet(SIM_PREFS).GetInt("DetailNearModel", len(DETAIL_STEPS) - 1)
+        )
+        form.sliderDetail.valueChanged.connect(self.onAccuracyBarChange)
+        # the recommended values, green under each slider
+        form.sliderAccuracy.band = _SliderBand(form.sliderAccuracy)
+        form.sliderDetail.band = _SliderBand(form.sliderDetail)
+        # Near model is always Auto, which gives RecommendedDetail's value, or none when the
+        # finishing operations ask for nothing
+        form.sliderDetail.band.mark({len(DETAIL_STEPS) - 1})
+        self.planned = None
+        self.planKey = None
+        self.planTimer = QtCore.QTimer()
+        self.planTimer.setInterval(PLAN_POLL_MS)
+        self.planTimer.timeout.connect(self._pollPlanned)
+        # The simulator saves its Dexel switch as it is flipped; Near model is for dexels only.
+        # The group is kept: its observers go when it does.
         self.simPrefs = FreeCAD.ParamGet(SIM_PREFS)
         self.prefsObserver = _PrefObserver("Dexel", self.onAccuracyBarChange)
         self.onAccuracyBarChange()
@@ -661,30 +823,67 @@ class CAMSimulation:
             self._showStock()
 
     def onAccuracyBarChange(self):
-        """Update simulation quality, its label showing the ray spacing it gives this Job's
-        stock; with the dexel stock off (CSG), no spacing"""
+        """Update simulation quality and the detail near the model, each label showing the ray
+        spacing it gives this Job's stock; with the dexel stock off (CSG), no spacing and no
+        detail near the model"""
         form = self.taskForm.form
+        dexel = FreeCAD.ParamGet(SIM_PREFS).GetBool("Dexel", True)
+        for widget in (form.labelDetailName, form.sliderDetail, form.labelDetail):
+            widget.setEnabled(dexel)
         checked = [
             op
             for i, op in enumerate(getattr(self, "operations", []))
             if form.listOperations.item(i).checkState() == QtCore.Qt.CheckState.Checked
         ]
+        # the finishing operations' spacing near the model, read once per set of operations
+        key = tuple(op.Name for op in checked)
+        if getattr(self, "recommendedFor", None) != key:
+            self.recommendedFor = key
+            self.recommended = RecommendedDetail(checked)
         self.quality = form.sliderAccuracy.value()
+        position = form.sliderDetail.value()
+        self.detail = DETAIL_STEPS[position]
+        FreeCAD.ParamGet(SIM_PREFS).SetInt("DetailNearModel", position)
+        # Auto gives the simulator the finishing operations' spacing, or none when they ask none
+        if self.detail == 0:
+            self.simDetail = self.recommended if self.recommended is not None else -1.0
+        else:
+            self.simDetail = self.detail
         qualText = translate("CAM_Simulator", "High")
         if self.quality < 4:
             qualText = translate("CAM_Simulator", "Low")
         elif self.quality < 9:
             qualText = translate("CAM_Simulator", "Medium")
+        detailText = (
+            translate("CAM_Simulator", "Off")
+            if self.detail < 0
+            else (translate("CAM_Simulator", "Auto") if self.detail == 0 else "")
+        )
         rays = self._stockRays(checked, self.quality)
         if rays is not None:
+            spacing = SnapToDetail(rays, self.quality, self.simDetail)
+            near = DetailSpacing(spacing, self.quality, self.simDetail)
+            # once simulated with these settings, what the simulator set up: it may have made
+            # one grid as close as the model's detail, or coarsened that to fit in memory
+            coarsened = 0
+            if self.planned is not None and self.planKey == self._planKey():
+                spacing, near, coarsened = self.planned
 
             def length(mm):
                 # the ray spacing in mm to a tenth, no unit, to compare settings by; a
                 # hundredth below that (a thread mill's)
                 return "%.1f" % mm if mm >= 0.095 else "%.2f" % mm
 
-            qualText = "%s, %s" % (qualText, length(rays))
+            qualText = "%s, %s" % (qualText, length(spacing))
+            if self.simDetail >= 0:
+                detailText = "%s, %s" % (detailText, length(near)) if detailText else length(near)
+                if coarsened:
+                    detailText += translate("CAM_Simulator", " (coarser: memory)")
+            elif self.detail == 0:
+                detailText += translate("CAM_Simulator", ", none needed")
         form.labelAccuracy.setText(qualText)
+        form.labelDetail.setText(detailText)
+        form.sliderAccuracy.band.mark(RecommendedAccuracy(self.recommended))
 
     def _stockRays(self, checked, quality):
         """Return the stock's ray spacing, mm, for the checked operations at quality; None with
@@ -760,7 +959,7 @@ class CAMSimulation:
         """Show the Job's stock and model, before any program is run"""
         self.millSim.ResetSimulation(FreeCADGui.getDocument(self.job.Document))
         self.millSim.SetWorkZero(PathWorkplane.zeroPlacement(self.job))
-        self.millSim.BeginSimulation(self.job.Stock.Shape, self.quality)
+        self.millSim.BeginSimulation(self.job.Stock.Shape, self.quality, self.simDetail)
         if self.baseShape is not None:
             self.millSim.SetBaseShape(self.baseShape, 1)
         self._closeWithView()
@@ -800,7 +999,7 @@ class CAMSimulation:
             toolProfile = self.GetToolProfile(tool, 0.25 if self.quality >= 9 else 0.5)
             # the tool the program's next change takes, 0 for none
             nextTool = next((t for t in jobTools[index + 1 :] if t != toolNumber), 0)
-            self.millSim.BeginOperation(op.Label, nextTool)
+            self.millSim.BeginOperation(op.Label, nextTool, IsRoughing(op))
             self.millSim.AddTool(toolProfile, toolNumber, tool.Diameter, 1, name=tool.Label)
             # The simulation runs at the programmed feeds. As in the cycle time estimate, a G0
             # without F moves at the tool controller's rapid rate (its feed if none is set) and a
@@ -836,11 +1035,38 @@ class CAMSimulation:
             ended = LastRotaryPositions(op, axes)
             if ended:
                 positions = dict(positions or {}, **ended)
-        self.millSim.BeginSimulation(self.stock, self.quality)
+        self.millSim.BeginSimulation(self.stock, self.quality, self.simDetail)
         if self.baseShape is not None:
             self.millSim.SetBaseShape(self.baseShape, 1)
+        # the labels show the spacings the simulator sets up once it has, for these settings
+        self.planned = None
+        self.planKey = self._planKey()
+        self.planPolls = 0
+        self.planTimer.start()
         self._closeWithView()
         self.taskForm.autoHide()
+
+    def _planKey(self):
+        """Return what the ray spacings depend on: the Job, its checked operations and both
+        sliders."""
+        return (getattr(self.job, "Name", None), self.recommendedFor, self.quality, self.detail)
+
+    def _pollPlanned(self):
+        """Read the spacings the simulator set up, for the labels; stop once read, or after a
+        minute (the dexel stock is off, or never drawn), or once the simulator's view is closed."""
+        try:
+            planned = self.millSim.PlannedRays()
+        except FreeCAD.Base.FreeCADError:
+            # the simulator's view was closed: asking it makes a new one, which needs a document
+            self.planTimer.stop()
+            return
+        self.planPolls += 1
+        if planned is not None:
+            self.planned = planned
+            self.planTimer.stop()
+            self.onAccuracyBarChange()
+        elif self.planPolls > PLAN_POLLS:
+            self.planTimer.stop()
 
     def cancel(self):
         """Close the simulator's panel"""
@@ -852,6 +1078,57 @@ class CAMSimulation:
         # once FreeCAD's layout is done with the panel
         QtCore.QTimer.singleShot(SimulatorPanel.LAYOUT_MS, self.aside.restore)
         self.simPrefs.Detach(self.prefsObserver)
+        self.planTimer.stop()
+
+
+if FreeCAD.GuiUp:
+
+    class _SliderBand(QtGui.QWidget):
+        """A green band under a slider's groove, beneath the values it shows."""
+
+        Color = QtGui.QColor(76, 175, 80)
+        Height = 3  # px, at the slider's bottom
+
+        def __init__(self, slider):
+            super().__init__(slider)
+            self.slider = slider
+            self.values = set()
+            self.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents)
+            slider.installEventFilter(self)
+            self.setGeometry(slider.rect())
+
+        def mark(self, values):
+            """Mark these slider values; none hides the band."""
+            self.values = set(values)
+            self.setVisible(bool(self.values))
+            self.update()
+
+        def eventFilter(self, watched, event):
+            if watched is self.slider and event.type() == QtCore.QEvent.Resize:
+                self.setGeometry(self.slider.rect())
+            return False
+
+        def paintEvent(self, _event):
+            slider = self.slider
+            span = max(slider.maximum() - slider.minimum(), 1)
+            handle = slider.style().pixelMetric(QtGui.QStyle.PM_SliderLength, None, slider)
+            width = slider.width() - handle
+            step = width / span
+            # right to left, the slider's maximum is at its left
+            flipped = slider.invertedAppearance() != slider.isRightToLeft()
+            painter = QtGui.QPainter(self)
+            painter.setPen(QtCore.Qt.NoPen)
+            painter.setBrush(self.Color if slider.isEnabled() else self.Color.lighter(160))
+            for value in sorted(self.values):
+                x = handle / 2 + QtGui.QStyle.sliderPositionFromValue(
+                    slider.minimum(), slider.maximum(), value, width, flipped
+                )
+                painter.drawRect(
+                    QtCore.QRectF(
+                        x - step / 2, slider.height() - self.Height, step, self.Height
+                    ).intersected(QtCore.QRectF(self.rect()))
+                )
+            painter.end()
 
 
 class _PrefObserver:

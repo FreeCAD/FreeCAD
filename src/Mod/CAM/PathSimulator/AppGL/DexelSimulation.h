@@ -23,7 +23,10 @@
 
 #include "DexelStock.h"
 #include "linmath.h"
+#include <array>
+#include <cstdint>
 #include <functional>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -44,20 +47,62 @@ class DexelSimulation
 public:
     // the stock mesh the dexels are made from
     void SetStock(const std::vector<Vertex>& verts, const std::vector<GLushort>& indices);
+    // the job's model, whose faces get closer rays where moves come near them
+    void SetModel(const std::vector<Vertex>& verts, const std::vector<std::uint32_t>& indices);
     // drops the dexels; they are set up again when needed
     void Free();
     // Returns the ray spacing, mm, for quality 1 to 10, from the stock's size and the tools, and
-    // sets each tool's cutTolerance. detailed: the stock has shapes of its own, which big tools
-    // must not show coarser than no tools would.
+    // sets each tool's level and cutTolerance. surface: the rays' spacing near the model, mm, never
+    // much finer than 4 / quality; 0 for that, below 0 for none. detailed: the stock has shapes of
+    // its own, which big tools must not show coarser than no tools would.
     // Called before the program's moves are made.
     static float PlanSpacing(
         float quality,
         float maxStockDimension,
         const std::vector<EndMill*>& tools,
+        float surface = 0,
         bool detailed = false
     );
+    // Sets each tool's level and cutTolerance for this ray spacing, mm (see PlanSpacing).
+    static void PlanLevels(
+        float quality,
+        float spacing,
+        const std::vector<EndMill*>& tools,
+        float surface = 0
+    );
+    // Returns spacing, or the closest spacing the moves' fine patches are for (near the model, or
+    // a fine tool's need) when one grid that close everywhere costs less than the stock's grid
+    // and the patches.
+    float PlanUniform(
+        float quality,
+        float spacing,
+        const std::vector<EndMill*>& tools,
+        const std::vector<MillPathSegment*>& segments,
+        const std::vector<Vertex>& stockVerts,
+        float surface = 0
+    ) const;
+    // Sets each pointed tool's level from how deep it cuts below the model, so how wide its
+    // grooves are. True if a level changed: the moves must be made again for the new cutTolerance.
+    bool PlanCutDepths(
+        float quality,
+        float spacing,
+        const std::vector<EndMill*>& tools,
+        const std::vector<MillPathSegment*>& segments,
+        float surface = 0
+    ) const;
+    // The boxes where rays come closer: along each fine tool's moves at its level, and along the
+    // pieces of moves near the model's faces at the surface level (see PlanSpacing); along every
+    // finishing move when the model is a drawing with no faces; and at the stock's corners the
+    // moves come near, at the surface level. stockVerts: the stock, as its corners are found.
+    const std::vector<DexelRefine>& RefineBoxes(
+        const std::vector<MillPathSegment*>& segments,
+        float quality,
+        float spacing,
+        float surface,
+        const std::vector<Vertex>& stockVerts
+    ) const;
     // starts a new program from the uncut stock; spacing from PlanSpacing, mm
-    void Restart(float quality, float spacing);
+    void Restart(float quality, float spacing, float surface = 0);
 
     // Cuts up to the playback position and updates the mesh within the frame budget. False when
     // the dexels cannot be used (draw with CSG instead); Behind() says if they have not caught up.
@@ -68,6 +113,9 @@ public:
         int subStep
     );
     bool Behind() const;
+    // The stock's ray spacing and the closest near the model, mm, as set up, and how many times
+    // the closer rays halved less than asked to keep within memory. False until set up.
+    bool Planned(float& spacing, float& closest, int& coarsened) const;
     // the mesh has been built whole once; until then it is a scatter of rays, not worth drawing
     bool Meshed() const
     {
@@ -76,7 +124,7 @@ public:
     void Render(const SimDisplay& display, const vec3 stockColor, const vec3 cutColor);
 
 private:
-    bool Prepare(const StockObject& stock);
+    bool Prepare(const std::vector<MillPathSegment*>& segments, const StockObject& stock);
     bool Cut(const std::vector<MillPathSegment*>& segments, int pathStep, int subStep);
     void CutStep(MillPathSegment* p, const vec3 lo, const vec3 hi, const std::function<void()>& drawSweep);
     void Rewind(int seg, int snapshot);
@@ -84,8 +132,18 @@ private:
     DexelStock mDexel;
     std::vector<Vertex> mStockVerts;
     std::vector<GLushort> mStockIndices;
+    std::vector<Vertex> mModelVerts;
+    std::vector<std::uint32_t> mModelIndices;
+    // RefineBoxes' last answer and what it was for: the moves, quality, spacing, surface and
+    // the stock's bounds
+    using RefineKey
+        = std::tuple<MillPathSegment* const*, size_t, float, float, float, std::array<float, 6>>;
+    mutable RefineKey mRefineKey;
+    mutable std::vector<DexelRefine> mRefine;
+    mutable bool mRefineValid = false;
     float mQuality = 10;
     float mSpacing = 0;     // the rays' spacing, mm, from PlanSpacing
+    float mSurface = 0;     // the rays' spacing near the model, mm; 0 from quality
     bool mTried = false;    // setup was attempted (do not retry after a failure)
     bool mBehind = false;   // the dexels have not caught up with the current step
     int mFramesBehind = 0;  // consecutive frames the dexels have been behind

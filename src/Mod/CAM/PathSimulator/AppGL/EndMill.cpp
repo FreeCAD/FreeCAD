@@ -40,9 +40,16 @@ int slicesThatFit(int points)
     return MaxShortVertices / (2 * std::max(points, 1)) - 1;
 }
 
+// radius changes along the outline smaller than this, mm, are no change, so no tooth
+constexpr float FlatRadiusChange = 1e-4f;
+
 // The outline turns the wrong way for a convex band where its turn, as the cross product of two
 // following edges, is more than this share of their lengths' product.
 constexpr float BandTurnTolerance = 1e-4f;
+
+// Points of the outline above the tip lie on the tip's round while their circle's center height
+// is within this share of the first point's.
+constexpr float TipRoundTolerance = 0.02f;
 
 // sides of the meshes that cut, however coarse or fine their tolerance: enough for a 4 in. tool
 // to stay within about the grown outline (see the EndMill constructor)
@@ -56,12 +63,14 @@ EndMill::EndMill(int toolid, float diameter)
 {
     radius = diameter / 2;
     toolId = toolid;
+    detail = diameter;
 }
 
 EndMill::EndMill(const std::vector<float>& toolProfile, int toolid, float diameter)
     : EndMill(toolid, diameter)
 {
     profilePoints.clear();
+    FindTip(toolProfile);
 
     int srcBuffSize = toolProfile.size();
     nPoints = srcBuffSize / 2;
@@ -102,7 +111,108 @@ EndMill::EndMill(const std::vector<float>& toolProfile, int toolid, float diamet
     profilePoints = Mirrored(
         std::vector<float>(profilePoints.begin(), profilePoints.begin() + 2 * nPoints)
     );
+    FindDetail();
     SplitBands();
+}
+
+void EndMill::FindDetail()
+{
+    // A tooth is where the radius grows then shrinks going down, from where growing starts to
+    // where shrinking stops; a plateau between two teeth belongs to neither.
+    detail = 2 * radius;
+    float growFrom = 0;   // height where the radius last started to grow
+    float shrinkTo = 0;   // height the radius last shrank to
+    int direction = 0;    // 1 growing, -1 shrinking, 0 not yet known
+    bool peaked = false;  // a tooth's top was passed since growFrom
+    auto closeTooth = [&] {
+        if (peaked) {
+            detail = std::min(detail, growFrom - shrinkTo);
+            toothed = true;
+            peaked = false;
+        }
+    };
+    for (int i = 1; i < nPoints; i++) {
+        const float r0 = std::fabs(profilePoints[2 * i - 2]);
+        const float r1 = std::fabs(profilePoints[2 * i]);
+        const float z1 = profilePoints[2 * i + 1];
+        if (r1 - r0 > FlatRadiusChange) {
+            if (direction <= 0) {
+                closeTooth();
+                growFrom = profilePoints[2 * i - 1];
+            }
+            direction = 1;
+        }
+        else if (r0 - r1 > FlatRadiusChange) {
+            peaked = peaked || direction > 0;
+            direction = -1;
+            shrinkTo = z1;
+        }
+    }
+    closeTooth();
+}
+
+void EndMill::FindTip(const std::vector<float>& profile)
+{
+    // Above a flat bottom, the tip's round lies on one circle centered on the flat's edge, as high
+    // above the tip as its radius. A V-bit's straight side has a single point, which is no round.
+    tipHeight = 0;
+    const int n = (int)profile.size() / 2;
+    if (n < 2) {
+        return;
+    }
+    const float zTip = profile[2 * n - 1];
+    int i = n - 1;
+    float flat = 0;
+    for (; i >= 0 && std::fabs(profile[2 * i + 1] - zTip) <= FlatRadiusChange; i--) {
+        flat = std::max(flat, std::fabs(profile[2 * i]));
+    }
+    float center = 0;
+    int onRound = 0;
+    for (; i >= 0; i--) {
+        const float across = std::fabs(profile[2 * i]) - flat;
+        const float up = profile[2 * i + 1] - zTip;
+        if (up <= 0) {
+            break;
+        }
+        const float c = (across * across + up * up) / (2 * up);
+        if (onRound > 0 && std::fabs(c - center) > TipRoundTolerance * center) {
+            break;
+        }
+        center = onRound > 0 ? center : c;
+        onRound++;
+        if (onRound >= 2) {
+            tipHeight = up;
+        }
+    }
+}
+
+float EndMill::WidthAt(float height) const
+{
+    if (nPoints < 2) {
+        return 2 * radius;
+    }
+    float zTip = profilePoints[1];
+    for (int i = 1; i < nPoints; i++) {
+        zTip = std::min(zTip, profilePoints[2 * i + 1]);
+    }
+    const float top = zTip + height;
+    float widest = 0;
+    for (int i = 0; i < nPoints; i++) {
+        const float r0 = std::fabs(profilePoints[2 * i]);
+        const float z0 = profilePoints[2 * i + 1];
+        if (z0 <= top) {
+            widest = std::max(widest, r0);
+        }
+        // where an edge of the outline crosses that height
+        if (i + 1 < nPoints) {
+            const float r1 = std::fabs(profilePoints[2 * i + 2]);
+            const float z1 = profilePoints[2 * i + 3];
+            if ((z0 - top) * (z1 - top) < 0) {
+                widest = std::max(widest, r0 + (r1 - r0) * (top - z0) / (z1 - z0));
+            }
+        }
+    }
+    return 2 * widest;
 }
 
 EndMill::~EndMill()

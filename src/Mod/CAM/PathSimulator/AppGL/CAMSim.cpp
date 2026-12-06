@@ -33,9 +33,9 @@ TYPESYSTEM_SOURCE(CAMSimulator::CAMSim, Base::BaseClass);
 namespace CAMSimulator
 {
 
-void CAMSim::BeginSimulation(const Part::TopoShape& stock, float quality)
+void CAMSim::BeginSimulation(const Part::TopoShape& stock, float quality, float detail)
 {
-    DlgCAMSimulator::instance()->startSimulation(stock, quality);
+    DlgCAMSimulator::instance()->startSimulation(stock, quality, detail);
 }
 
 void CAMSim::resetSimulation(Gui::Document* doc)

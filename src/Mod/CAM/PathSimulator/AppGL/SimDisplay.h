@@ -69,6 +69,8 @@ public:
     {
         mViewLights = lights;
     }
+    // playback is running: the dexel stock is meshed coarser and only where it shows
+    bool playing = false;
     // smooth the picture's stair-stepped edges (FXAA)
     bool antialias = true;
     // the color behind the scene, which the smoothing blends edges against

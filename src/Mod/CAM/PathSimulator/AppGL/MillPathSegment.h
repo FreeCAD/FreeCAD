@@ -26,6 +26,7 @@
 #include "MillPathLine.h"
 #include "SimShapes.h"
 #include "linmath.h"
+#include <functional>
 
 namespace CAMSimulator
 {
@@ -71,6 +72,13 @@ public:
     void BoundingBox(vec3 lo, vec3 hi) const;
     // the world box of the tool's sweep over steps (fromStep, toStep], as render draws it
     void StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const;
+    // Calls fn with the world box of the sweep over each piece no longer than pieceLength; with
+    // height > 0, only the tool up to that height above its tip counts.
+    void ForEachSweptBox(
+        float pieceLength,
+        float height,
+        const std::function<void(const vec3, const vec3)>& fn
+    ) const;
     // the step to place the tool at; between two steps on its way along the move
     void SetStepNumber(float step)
     {
@@ -103,6 +111,9 @@ public:
     // playback may pause before it: after an M00 or M01 (programStop), or for a new tool (newTool)
     bool programStop = false;
     bool newTool = false;
+    // Its operation leaves stock for a later one, so its cuts near the model are not the finished
+    // surface and get no closer rays there (a fine tool's own still apply).
+    bool roughing = false;
     bool continuous = false;  // program turns the rotaries while cutting (XYZA moves and similar)
     std::vector<float> angFrom, angTo;  // rotary positions at the segment ends, degrees
     float machineLength = 0;            // continuous move: machine X, Y, Z travel
@@ -116,7 +127,7 @@ public:
 
 protected:
     // the world box of the tool from fraction t0 to t1 of the way, its height padded by zPad
-    void SweptBox(float t0, float t1, float zPad, vec3 lo, vec3 hi) const;
+    void SweptBox(float t0, float t1, float zPad, vec3 lo, vec3 hi, float height = 0) const;
 
     mat4x4 mShearMat;
     mat4x4 mFrame;
