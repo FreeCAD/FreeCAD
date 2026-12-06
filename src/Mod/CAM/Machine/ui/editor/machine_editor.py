@@ -2048,7 +2048,9 @@ class MachineEditorDialog(QtGui.QDialog):
         self.post_processor_combo.currentIndexChanged.connect(self.updatePostProcessorTooltip)
         self.post_processor_combo.currentIndexChanged.connect(self.updatePostProcessorProperties)
         # Update post processor options tab only when switching post processors in the dropdown
-        self.post_processor_combo.currentIndexChanged.connect(self._apply_default_processing_options)
+        self.post_processor_combo.currentIndexChanged.connect(
+            self._apply_default_processing_options
+        )
         self.post_processor_combo.currentIndexChanged.connect(
             lambda: self._update_machine_field(
                 "postprocessor_file_name", self.post_processor_combo.currentText()
