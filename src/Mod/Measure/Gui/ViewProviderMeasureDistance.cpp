@@ -217,7 +217,6 @@ void MeasureGui::DimensionLinear::setupDimension()
     textNode->textColor.connectFrom(&dColor);
     textNode->backgroundColor.connectFrom(&backgroundColor);
     textNode->size.connectFrom(&fontSize);
-    textNode->name.setValue("Helvetica");
     textSep->addChild(textNode);
 
     // this prevents the 2d text from screwing up the bounding box for a viewall

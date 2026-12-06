@@ -129,7 +129,7 @@ SoStringLabel::SoStringLabel()
     SO_NODE_CONSTRUCTOR(SoStringLabel);
     SO_NODE_ADD_FIELD(string, (""));
     SO_NODE_ADD_FIELD(textColor, (SbVec3f(1.0f, 1.0f, 1.0f)));
-    SO_NODE_ADD_FIELD(name, ("Helvetica"));
+    SO_NODE_ADD_FIELD(name, (""));
     SO_NODE_ADD_FIELD(size, (12));
 
     textRoot = new Inventor::SoFCScreenSpaceGroup;
@@ -272,8 +272,8 @@ void SoStringLabel::ensureTextGeometry(SoState* state)
 
     QStringList lines;
     lines.reserve(count);
-    QString fontFamily = QString::fromLatin1(name.getValue().getString());
-    QFont font(fontFamily);
+    const auto family = QString::fromLatin1(name.getValue().getString());
+    QFont font = family.isEmpty() ? QFont() : QFont(family);
     const int fontSize = std::max(1, size.getValue());
     font.setPixelSize(fontSize);
 
@@ -359,7 +359,7 @@ SoFrameLabel::SoFrameLabel()
     SO_NODE_ADD_FIELD(textColor, (SbVec3f(1.0f, 1.0f, 1.0f)));
     SO_NODE_ADD_FIELD(backgroundColor, (SbVec3f(0.0f, 0.333f, 1.0f)));
     SO_NODE_ADD_FIELD(justification, (LEFT));
-    SO_NODE_ADD_FIELD(name, ("Helvetica"));
+    SO_NODE_ADD_FIELD(name, (""));
     SO_NODE_ADD_FIELD(size, (12));
     SO_NODE_ADD_FIELD(frame, (true));
     SO_NODE_ADD_FIELD(border, (true));
@@ -396,7 +396,9 @@ void SoFrameLabel::drawImage(const SbColor& effectiveBackground, const SbColor& 
         return;
     }
 
-    QFont font(QString::fromLatin1(QByteArray(name.getValue())), size.getValue());
+    const auto family = QString::fromLatin1(name.getValue().getString());
+    QFont font = family.isEmpty() ? QFont() : QFont(family);
+    font.setPointSize(std::max(1, size.getValue()));
     QFontMetrics fm(font);
     int w = 0;
     int h = fm.height() * num;
