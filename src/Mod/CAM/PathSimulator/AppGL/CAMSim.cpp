@@ -33,9 +33,9 @@ TYPESYSTEM_SOURCE(CAMSimulator::CAMSim, Base::BaseClass);
 namespace CAMSimulator
 {
 
-void CAMSim::BeginSimulation(const Part::TopoShape& stock, float quality)
+void CAMSim::BeginSimulation(const Part::TopoShape& stock, float quality, float detail)
 {
-    DlgCAMSimulator::instance()->startSimulation(stock, quality);
+    DlgCAMSimulator::instance()->startSimulation(stock, quality, detail);
 }
 
 void CAMSim::resetSimulation(Gui::Document* doc)
@@ -49,10 +49,12 @@ void CAMSim::addTool(
     float diameter,
     float resolution,
     const std::string& name,
-    bool spins
+    bool spins,
+    bool toothed
 )
 {
-    DlgCAMSimulator::instance()->addTool(toolProfilePoints, toolNumber, diameter, resolution, name, spins);
+    DlgCAMSimulator::instance()
+        ->addTool(toolProfilePoints, toolNumber, diameter, resolution, name, spins, toothed);
 }
 
 void CAMSim::SetBaseShape(const Part::TopoShape& baseShape, float resolution)

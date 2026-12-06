@@ -91,7 +91,14 @@ public:
     // the program's moves as segments, with the path line and the step count
     void MakeSegments();
     void Clear();
-    void InitSimulation(float quality, float maxStockDimension);
+    // stockVerts: the stock the program will cut, to plan its rays
+    void InitSimulation(float quality, float maxStockDimension, const std::vector<Vertex>& stockVerts);
+    // the rays' spacing near the model, mm, from the next InitSimulation; 0 from its quality,
+    // below 0 none
+    void SetSurfaceSpacing(float mm)
+    {
+        mSurfaceSpacing = mm;
+    }
     // the stock has shapes of its own, from the next InitSimulation (see
     // DexelSimulation::PlanSpacing)
     void SetStockDetailed(bool detailed)
@@ -99,7 +106,7 @@ public:
         mStockDetailed = detailed;
     }
     void AddTool(EndMill* tool);
-    void AddTool(const std::vector<float>& toolProfile, int toolid, float diameter);
+    void AddTool(const std::vector<float>& toolProfile, int toolid, float diameter, bool toothed = false);
     bool ToolExists(int toolid);
     void RenderSimulation(int first = 0, int firstStep = 0, bool fromScratch = true);
     void RenderTool();
@@ -114,7 +121,7 @@ public:
     bool LoadGCodeFile(const char* fileName);
     bool AddGcodeLine(const char* line);
     void SetFrame(const MillFrame& frame);
-    void BeginOperation(const std::string& name);
+    void BeginOperation(const std::string& name, bool roughing = false);
     void SkipToNextMark();
     void SkipToPreviousMark();
     const std::vector<SimTimeSpan>& GetRotaryTurns() const;
@@ -291,6 +298,7 @@ public:
 
     StockObject mStockObject;
     std::vector<std::unique_ptr<SolidObject>> mBaseShapes;  // one for each piece
+    float mSurfaceSpacing = 0;                              // see SetSurfaceSpacing
     bool mStockDetailed = false;                            // see SetStockDetailed
 
     vec3 bgndColor = {0.1f, 0.2f, 0.3f};

@@ -32,9 +32,10 @@ class CAMSim(BaseClass):
     License: LGPL-2.1-or-later
     """
 
-    def BeginSimulation(self, stock: TopoShape, resolution: float) -> None:
+    def BeginSimulation(self, stock: TopoShape, resolution: float, detail: float = 0) -> None:
         """
         Start a simulation process on a box shape stock with given resolution (quality 1 to 10).
+        detail: the rays' spacing near the model, mm; 0 for automatic, below 0 for none.
         """
 
     def ResetSimulation(self, document: Document, /) -> None:
@@ -50,12 +51,15 @@ class CAMSim(BaseClass):
         resolution: float,
         name: str = "",
         spins: bool = True,
+        toothed: bool = False,
     ) -> Any:
         """
         Set the shape of the tool to be used for simulation: its outline as a flat list of radius,
         height pairs. name is shown while the tool is in the spindle. spins is False for a tool
         whose spindle does not turn, such as a probe or a laser: the readouts then do not flag a
-        stopped spindle while it cuts.
+        stopped spindle while it cuts. toothed is True for a tool whose teeth reach out past what
+        is below them (a keyway cutter, a dovetail, a thread mill): the stock is then shown as
+        finely as its narrowest tooth needs.
         """
 
     def SetUnits(self, units: str, /) -> None:
@@ -69,6 +73,13 @@ class CAMSim(BaseClass):
         Set the machine's fastest feed (mm/s) and spindle speed (rpm), which the readout box's
         feed and spindle bars are measured against; 0 for none known (the program's fastest is
         used).
+        """
+
+    def PlannedRays(self) -> tuple[float, float, int] | None:
+        """
+        The dexel stock's ray spacing and its closest near the model, mm, and how many times
+        the closer rays halved less than asked to keep within memory; None until the stock is
+        set up.
         """
 
     def SetBaseShape(self, shape: TopoShape, resolution: float) -> None:
@@ -89,10 +100,10 @@ class CAMSim(BaseClass):
         the program writes it, measured from the Job's zero, when not as the command itself.
         """
 
-    def BeginOperation(self, name: str, next: int = 0, /) -> None:
+    def BeginOperation(self, name: str, next: int = 0, roughing: bool = False, /) -> None:
         """
         Start the named operation; commands added after this belong to it. next is the next tool
-        number, 0 for none.
+        number, 0 for none. A roughing operation gets no closer rays near the model.
         """
 
     def SetRotaryAxes(self, axes: list, /) -> None:

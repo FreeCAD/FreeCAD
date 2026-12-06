@@ -103,7 +103,11 @@ void MillSimulation::Clear()
     simulationInitiated = false;
 }
 
-void MillSimulation::InitSimulation(float quality, float maxStockDimension)
+void MillSimulation::InitSimulation(
+    float quality,
+    float maxStockDimension,
+    const std::vector<Vertex>& stockVerts
+)
 {
     ClearMillPathSegments();
     mStockCache.Invalidate();
@@ -116,8 +120,8 @@ void MillSimulation::InitSimulation(float quality, float maxStockDimension)
         }
     }
     const float spacing
-        = DexelSimulation::PlanSpacing(quality, maxStockDimension, used, mStockDetailed);
-    mDexelSim.Restart(quality, spacing);
+        = DexelSimulation::PlanSpacing(quality, maxStockDimension, used, mSurfaceSpacing, mStockDetailed);
+    mDexelSim.Restart(quality, spacing, mSurfaceSpacing);
     mDexelSim.Free();
     // a new program tries the dexels again
     if (mDexelFellBack) {
@@ -137,6 +141,30 @@ void MillSimulation::InitSimulation(float quality, float maxStockDimension)
 
     MillPathSegment::SetQuality(quality, maxStockDimension);
     MakeSegments();
+    // the moves made again, for a new cutTolerance
+    auto remake = [this] {
+        ClearMillPathSegments();
+        mTimeline.Clear();
+        millPathLine.Clear();
+        mNTotalSteps = 0;
+        MakeSegments();
+    };
+    // how deep pointed tools cut can make their cuts finer, with their arcs in more pieces
+    auto planCutDepths = [&](float rays) {
+        if (mDexelSim.PlanCutDepths(quality, rays, used, MillPathSegments, mSurfaceSpacing)) {
+            remake();
+        }
+    };
+    planCutDepths(spacing);
+    // one grid as close as the fine patches everywhere, where that costs less
+    const float uniform
+        = mDexelSim.PlanUniform(quality, spacing, used, MillPathSegments, stockVerts, mSurfaceSpacing);
+    if (uniform != spacing) {
+        DexelSimulation::PlanLevels(quality, uniform, used, mSurfaceSpacing);
+        mDexelSim.Restart(quality, uniform, mSurfaceSpacing);
+        remake();
+        planCutDepths(uniform);
+    }
 
     assert(mNTotalSteps >= 0);
 
@@ -177,6 +205,9 @@ void MillSimulation::MakeSegments()
                 const bool first = segment == segments.front();
                 segment->programStop = curMotion.stop && first;
                 segment->newTool = newTool && first;
+                segment->roughing = curMotion.op >= 0
+                    && curMotion.op < (int)mCodeParser.OpRoughing.size()
+                    && mCodeParser.OpRoughing[curMotion.op];
                 segment->firstStep = mNTotalSteps;
                 segment->indexInArray = i;
                 segment->segmentIndex = segId++;
@@ -223,9 +254,9 @@ void MillSimulation::AddTool(EndMill* tool)
     mToolTable.push_back(tool);
 }
 
-void MillSimulation::AddTool(const std::vector<float>& toolProfile, int toolid, float diameter)
+void MillSimulation::AddTool(const std::vector<float>& toolProfile, int toolid, float diameter, bool toothed)
 {
-    EndMill* tool = new EndMill(toolProfile, toolid, diameter);
+    EndMill* tool = new EndMill(toolProfile, toolid, diameter, toothed);
     AddTool(tool);
 }
 
@@ -710,6 +741,7 @@ void MillSimulation::Render()
         if (dexel) {
             // the stock once its mesh is whole: half built, it is a scatter of rays
             if ((mViewItems & VIEWITEM_SIMULATION) != 0 && mDexelSim.Meshed()) {
+                simDisplay.playing = mSimPlaying;
                 mDexelSim.Render(simDisplay, stockColor, cutColor);
             }
         }
@@ -921,10 +953,19 @@ void MillSimulation::SetBaseObject(
 )
 {
     mBaseShapes.clear();
+    // as one mesh, which can have more vertices than GLushort indices reach (a sheet of signs)
+    std::vector<Vertex> allVerts;
+    std::vector<std::uint32_t> allIndices;
     for (const auto& [verts, indices] : pieces) {
         mBaseShapes.push_back(std::make_unique<SolidObject>());
         mBaseShapes.back()->GenerateSolid(verts, indices);
+        const auto offset = (std::uint32_t)allVerts.size();
+        allVerts.insert(allVerts.end(), verts.begin(), verts.end());
+        for (const GLushort index : indices) {
+            allIndices.push_back(offset + index);
+        }
     }
+    mDexelSim.SetModel(allVerts, allIndices);
 }
 
 void MillSimulation::RefreshIndexMoves()
@@ -1204,9 +1245,9 @@ void MillSimulation::SetFrame(const MillFrame& frame)
     mCodeParser.SetFrame(frame);
 }
 
-void MillSimulation::BeginOperation(const std::string& name)
+void MillSimulation::BeginOperation(const std::string& name, bool roughing)
 {
-    mCodeParser.BeginOperation(name);
+    mCodeParser.BeginOperation(name, roughing);
 }
 
 const std::vector<float>& MillSimulation::GetOperationStarts() const

@@ -354,11 +354,15 @@ void MillPathSegment::BoundingBox(vec3 lo, vec3 hi) const
     MovedBox(mFrame, boxLo, boxHi, lo, hi);
 }
 
-void MillPathSegment::SweptBox(float t0, float t1, float zPad, vec3 lo, vec3 hi) const
+void MillPathSegment::SweptBox(float t0, float t1, float zPad, vec3 lo, vec3 hi, float height) const
 {
-    // the tool's reach about its tip
+    // the tool's reach about its tip, or that of the tool up to height
     float maxR, zMin, zMax;
     ProfileReach(*endmill, maxR, zMin, zMax);
+    if (height > 0) {
+        maxR = std::min(maxR, 0.5f * endmill->WidthAt(height));
+        zMax = std::min(zMax, zMin + height);
+    }
     // the tip at fraction t of the way along the segment, in the segment's frame
     auto tipAt = [this](float t, vec3 at) {
         if (mMotionType == MTCurved) {
@@ -412,6 +416,21 @@ void MillPathSegment::StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const
         t1 = (float)toStep / (float)numSimSteps;
     }
     SweptBox(std::clamp(t0, 0.f, 1.f), std::clamp(t1, 0.f, 1.f), zPad, lo, hi);
+}
+
+void MillPathSegment::ForEachSweptBox(
+    float pieceLength,
+    float height,
+    const std::function<void(const vec3, const vec3)>& fn
+) const
+{
+    const int pieces = std::max(1, (int)std::ceil(Length() / std::max(pieceLength, EPSILON)));
+    for (int k = 1; k <= pieces; k++) {
+        vec3 lo;
+        vec3 hi;
+        SweptBox((float)(k - 1) / (float)pieces, (float)k / (float)pieces, 0.f, lo, hi, height);
+        fn(lo, hi);
+    }
 }
 
 float MillPathSegment::Length() const
