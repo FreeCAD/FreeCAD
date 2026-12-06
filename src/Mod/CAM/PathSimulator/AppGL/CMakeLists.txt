@@ -50,6 +50,8 @@ SET(CAMSimulator_SRCS_Core
     MillSimulation.h
     OpenGlWrapper.cpp
     OpenGlWrapper.h
+    PanelTheme.cpp
+    PanelTheme.h
     Shader.cpp
     Shader.h
     SimDisplay.cpp

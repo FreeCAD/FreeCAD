@@ -25,6 +25,8 @@
 #include <Gui/View3DInventorViewer.h>
 #include <Inventor/SbLinear.h>
 #include <Inventor/actions/SoGLRenderAction.h>
+#include <Inventor/sensors/SoNodeSensor.h>
+#include <functional>
 
 namespace CAMSimulator
 {
@@ -46,6 +48,12 @@ public:
     bool naviCubeShown() const;
     void drawNaviCube();
 
+    // called when the camera, the scene or the NaviCube changes, so the simulation draws again
+    void setChangedCallback(std::function<void()> callback)
+    {
+        changed = std::move(callback);
+    }
+
 protected:
     void paintEvent(QPaintEvent* event) override;
 
@@ -53,9 +61,17 @@ public:
     bool discardPaintEvent_ = true;
 
 private:
+    static void sceneChanged(void* data, SoSensor* sensor);
+
+    // the render manager's scene, which holds the camera
+    SoNodeSensor sceneSensor;
+    std::function<void()> changed;
+
     TopoShapeViewProvider stockViewProvider;
     TopoShapeViewProvider baseViewProvider;
 
+    // wakes the simulation when the NaviCube changes (hovered, turned)
+    SoNodeSensor naviSensor;
     // draws the NaviCube in the simulation's GL context
     SoGLRenderAction naviAction {SbViewportRegion()};
 };

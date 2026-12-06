@@ -44,6 +44,15 @@ namespace CAMSimulator
 
 constexpr auto pi = std::numbers::pi_v<float>;
 
+namespace
+{
+
+// the frame buffer's and the stock cache's color, position and normal attachments
+constexpr GLenum GBufferAttachments[3]
+    = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2};
+
+}  // namespace
+
 void SimDisplay::InitShaders()
 {
     // use shaders
@@ -89,6 +98,10 @@ void SimDisplay::InitShaders()
 
     // Stock cache shader - erases the cached stock where it has been cut through
     shaderClear.CompileShader("Clear", VertShader2DFbo, FragShaderClear);
+
+    // FXAA - smooths the lit picture's edges on its way to the screen
+    shaderFxaa.CompileShader("Fxaa", VertShader2DFbo, FragShaderFxaa);
+    shaderFxaa.UpdateColorTexSlot(0);
 }
 
 void SimDisplay::CreateFboQuad()
@@ -124,6 +137,9 @@ void SimDisplay::CreateGBufTex(GLenum texUnit, GLint intFormat, GLenum format, G
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
+    // the screen's edge pixels repeat past it, so the passes reading neighbors see no wrap
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 }
 
 void SimDisplay::UniformHemisphere(vec3& randVec)
@@ -144,48 +160,76 @@ void SimDisplay::UniformCircle(vec3& randVec)
     randVec[2] = 0;
 }
 
+bool SimDisplay::CreateGBufferFbo(GLuint& fbo, GLuint& col, GLuint& pos, GLuint& norm, GLuint& rbo)
+{
+    glGenFramebuffers(1, &fbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+    CreateGBufTex(GL_TEXTURE0, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, col);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, col, 0);
+    CreateGBufTex(GL_TEXTURE1, GL_RGB32F, GL_RGBA, GL_FLOAT, pos);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, pos, 0);
+    CreateGBufTex(GL_TEXTURE2, GL_RGB32F, GL_RGBA, GL_FLOAT, norm);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT2, GL_TEXTURE_2D, norm, 0);
+    glDrawBuffers(3, GBufferAttachments);
+
+    // a single renderbuffer object for both the depth and the stencil buffer
+    glGenRenderbuffers(1, &rbo);
+    glBindRenderbuffer(GL_RENDERBUFFER, rbo);
+    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, mWidth, mHeight);
+    glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);
+    return glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE;
+}
+
 void SimDisplay::CreateDisplayFbos()
 {
-    // setup frame buffer for simulation
-    glGenFramebuffers(1, &mFbo);
-    glBindFramebuffer(GL_FRAMEBUFFER, mFbo);
-
-    // a color texture for the frame buffer
-    CreateGBufTex(GL_TEXTURE0, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, mFboColTexture);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, mFboColTexture, 0);
-
-    // a position texture for the frame buffer
-    CreateGBufTex(GL_TEXTURE1, GL_RGB32F, GL_RGBA, GL_FLOAT, mFboPosTexture);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, mFboPosTexture, 0);
-
-    // a normal texture for the frame buffer
-    CreateGBufTex(GL_TEXTURE2, GL_RGB32F, GL_RGBA, GL_FLOAT, mFboNormTexture);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT2, GL_TEXTURE_2D, mFboNormTexture, 0);
-
-    unsigned int attachments[3] = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2};
-    glDrawBuffers(3, attachments);
-
-    glGenRenderbuffers(1, &mRboDepthStencil);
-    glBindRenderbuffer(GL_RENDERBUFFER, mRboDepthStencil);
-    glRenderbufferStorage(
-        GL_RENDERBUFFER,
-        GL_DEPTH24_STENCIL8,
-        mWidth,
-        mHeight
-    );  // use a single renderbuffer object for both a depth AND stencil buffer.
-    glFramebufferRenderbuffer(
-        GL_FRAMEBUFFER,
-        GL_DEPTH_STENCIL_ATTACHMENT,
-        GL_RENDERBUFFER,
-        mRboDepthStencil
-    );  // now actually attach it
-
-    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+    // the frame buffer for the simulation; the stock cache is made on first use (BeginCacheDraw)
+    if (!CreateGBufferFbo(mFbo, mFboColTexture, mFboPosTexture, mFboNormTexture, mRboDepthStencil)) {
         return;
     }
 
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     mViewVersion++;
+}
+
+void SimDisplay::CreateAaFbo()
+{
+    mAaFresh = false;
+    // the lighting pass target; linear filtering lets FXAA sample between pixels
+    glGenFramebuffers(1, &mAaFbo);
+    glBindFramebuffer(GL_FRAMEBUFFER, mAaFbo);
+    CreateGBufTex(GL_TEXTURE0, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, mAaTexture);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, mAaTexture, 0);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+        GLDELETE_FRAMEBUFFER(mAaFbo);
+        GLDELETE_TEXTURE(mAaTexture);
+    }
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+}
+
+void SimDisplay::SetBackground(const vec3 color)
+{
+    vec3_dup(mBackground, color);
+}
+
+void SimDisplay::DrawSmoothed()
+{
+    // the picture in the smoothing buffer, smoothed onto the screen
+    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    shaderFxaa.Activate();
+    shaderFxaa.UpdateColorTexSlot(0);
+    shaderFxaa.UpdateScreenDimension(mWidth, mHeight);
+    glDisable(GL_BLEND);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, mAaTexture);
+    SetupVertexAttribs();
+    glDrawArrays(GL_TRIANGLES, 0, 6);
+    // blending as the lighting pass left it, for what is drawn over the picture
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 }
 
 void SimDisplay::CreateSsaoFbos()
@@ -275,6 +319,8 @@ void SimDisplay::CleanFbos()
     GLDELETE_FRAMEBUFFER(mCacheFbo);
     GLDELETE_FRAMEBUFFER(mSsaoFbo);
     GLDELETE_FRAMEBUFFER(mSsaoBlurFbo);
+    GLDELETE_FRAMEBUFFER(mAaFbo);
+    GLDELETE_TEXTURE(mAaTexture);
 
     // cleanup fbo textures
     GLDELETE_TEXTURE(mFboColTexture);
@@ -306,6 +352,7 @@ void SimDisplay::CleanGL()
     shaderSSAO.Destroy();
     shaderSSAOLighting.Destroy();
     shaderSSAOBlur.Destroy();
+    shaderFxaa.Destroy();
     shaderClear.Destroy();
 
     displayInitiated = false;
@@ -330,28 +377,27 @@ void SimDisplay::StartDepthPass()
     shaderFlat.UpdateViewMat(mMatView);
 }
 
-void SimDisplay::StartGeometryPass(const vec3& objColor, bool invertNormals)
+void SimDisplay::BeginGeometryShader(Shader& shader, const vec3& objColor, bool invertNormals)
 {
     glBindFramebuffer(GL_FRAMEBUFFER, mDrawToCache ? mCacheFbo : mFbo);
-    shaderGeom.Activate();
-    shaderGeom.UpdateNormalState(invertNormals);
-    shaderGeom.UpdateViewMat(mMatView);
-    shaderGeom.UpdateObjColor(objColor);
+    shader.Activate();
+    shader.UpdateNormalState(invertNormals);
+    shader.UpdateViewMat(mMatView);
+    shader.UpdateObjColor(objColor);
     glEnable(GL_CULL_FACE);
     glDisable(GL_BLEND);
+}
+
+void SimDisplay::StartGeometryPass(const vec3& objColor, bool invertNormals)
+{
+    BeginGeometryShader(shaderGeom, objColor, invertNormals);
 }
 
 // A 'closer' geometry pass is similar to std geometry pass, but render the objects
 // slightly closer to the camera. This mitigates overlapping faces artifacts.
 void SimDisplay::StartCloserGeometryPass(const vec3& objColor)
 {
-    glBindFramebuffer(GL_FRAMEBUFFER, mDrawToCache ? mCacheFbo : mFbo);
-    shaderGeomCloser.Activate();
-    shaderGeomCloser.UpdateNormalState(false);
-    shaderGeomCloser.UpdateViewMat(mMatView);
-    shaderGeomCloser.UpdateObjColor(objColor);
-    glEnable(GL_CULL_FACE);
-    glDisable(GL_BLEND);
+    BeginGeometryShader(shaderGeomCloser, objColor, false);
 }
 
 void SimDisplay::GetOverlayView(mat4x4 machineClip, mat4x4 partClip, mat4x4 cameraRot, mat4x4 scene) const
@@ -368,26 +414,8 @@ bool SimDisplay::MakeCache()
     if (mCacheFbo != 0 || mCacheFailed) {
         return !mCacheFailed;
     }
-    glGenFramebuffers(1, &mCacheFbo);
+    CreateGBufferFbo(mCacheFbo, mCacheColTexture, mCachePosTexture, mCacheNormTexture, mCacheRboDepthStencil);
     glBindFramebuffer(GL_FRAMEBUFFER, mCacheFbo);
-    CreateGBufTex(GL_TEXTURE0, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, mCacheColTexture);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, mCacheColTexture, 0);
-    CreateGBufTex(GL_TEXTURE1, GL_RGB32F, GL_RGBA, GL_FLOAT, mCachePosTexture);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT1, GL_TEXTURE_2D, mCachePosTexture, 0);
-    CreateGBufTex(GL_TEXTURE2, GL_RGB32F, GL_RGBA, GL_FLOAT, mCacheNormTexture);
-    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT2, GL_TEXTURE_2D, mCacheNormTexture, 0);
-    const unsigned int attachments[3]
-        = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2};
-    glDrawBuffers(3, attachments);
-    glGenRenderbuffers(1, &mCacheRboDepthStencil);
-    glBindRenderbuffer(GL_RENDERBUFFER, mCacheRboDepthStencil);
-    glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, mWidth, mHeight);
-    glFramebufferRenderbuffer(
-        GL_FRAMEBUFFER,
-        GL_DEPTH_STENCIL_ATTACHMENT,
-        GL_RENDERBUFFER,
-        mCacheRboDepthStencil
-    );
     mCacheFailed = glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE;
     glBindFramebuffer(GL_FRAMEBUFFER, mFbo);
     if (mCacheFailed) {
@@ -487,28 +515,18 @@ void SimDisplay::CopyCacheToFrame()
     // all three attachments plus depth and stencil, so the tool and the rest draw on top
     glBindFramebuffer(GL_READ_FRAMEBUFFER, mCacheFbo);
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, mFbo);
-    const unsigned int attachments[3]
-        = {GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2};
-    for (unsigned int attachment : attachments) {
+    auto blit = [this](GLbitfield mask) {
+        glBlitFramebuffer(0, 0, mWidth, mHeight, 0, 0, mWidth, mHeight, mask, GL_NEAREST);
+    };
+    for (GLenum attachment : GBufferAttachments) {
         glReadBuffer(attachment);
         glDrawBuffers(1, &attachment);
-        glBlitFramebuffer(0, 0, mWidth, mHeight, 0, 0, mWidth, mHeight, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        blit(GL_COLOR_BUFFER_BIT);
     }
-    glBlitFramebuffer(
-        0,
-        0,
-        mWidth,
-        mHeight,
-        0,
-        0,
-        mWidth,
-        mHeight,
-        GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT,
-        GL_NEAREST
-    );
+    blit(GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
     // the loop narrowed the frame buffer's draw buffers (the cache's read buffer is set each time)
     glBindFramebuffer(GL_FRAMEBUFFER, mFbo);
-    glDrawBuffers(3, attachments);
+    glDrawBuffers(3, GBufferAttachments);
 }
 
 void SimDisplay::RenderLightObject()
@@ -533,47 +551,27 @@ void SimDisplay::RenderResult(bool recalculate, bool ssao)
         return;
     }
 
+    if (!recalculate && antialias && mAaFresh) {
+        // nothing changed: the last picture, smoothed again
+        DrawSmoothed();
+        return;
+    }
+
     if (mSsaoValid && ssao) {
         RenderResultSSAO(recalculate);
     }
     else {
-        RenderResultStandard();
+        RenderLighting(false);
     }
-}
-
-void SimDisplay::RenderResultStandard()
-{
-    // set default frame buffer
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
-
-    // display the sim result within the FBO
-    shaderSSAOLighting.Activate();
-    shaderSSAOLighting.UpdateColorTexSlot(0);
-    shaderSSAOLighting.UpdatePositionTexSlot(1);
-    shaderSSAOLighting.UpdateNormalTexSlot(2);
-    shaderSSAOLighting.UpdateSsaoActive(false);
-    // shaderSimFbo.Activate();
-    SetupVertexAttribs();
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_CULL_FACE);
-    glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, mFboColTexture);
-    glActiveTexture(GL_TEXTURE1);
-    glBindTexture(GL_TEXTURE_2D, mFboPosTexture);
-    glActiveTexture(GL_TEXTURE2);
-    glBindTexture(GL_TEXTURE_2D, mFboNormTexture);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    glDrawArrays(GL_TRIANGLES, 0, 6);
 }
 
 void SimDisplay::RenderResultSSAO(bool recalculate)
 {
-    glDisable(GL_BLEND);
-    glDisable(GL_DEPTH_TEST);
-    glDisable(GL_CULL_FACE);
-
     if (recalculate) {
+        glDisable(GL_BLEND);
+        glDisable(GL_DEPTH_TEST);
+        glDisable(GL_CULL_FACE);
+
         // generate SSAO texture
         glBindFramebuffer(GL_FRAMEBUFFER, mSsaoFbo);
         shaderSSAO.Activate();
@@ -604,26 +602,49 @@ void SimDisplay::RenderResultSSAO(bool recalculate)
         glDrawArrays(GL_TRIANGLES, 0, 6);
     }
 
-    // lighting pass:
-    glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    RenderLighting(true);
+}
+
+void SimDisplay::RenderLighting(bool ssao)
+{
+    // lighting pass: onto the screen, or into the smoothing buffer
+    mAaFresh = antialias && mAaFbo != 0;
+    if (mAaFresh) {
+        // the scene's background first, as on the screen: the lit picture blends onto it
+        glBindFramebuffer(GL_FRAMEBUFFER, mAaFbo);
+        glClearColor(mBackground[0], mBackground[1], mBackground[2], 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+    }
+    else {
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+    }
     shaderSSAOLighting.Activate();
     shaderSSAOLighting.UpdateColorTexSlot(0);
     shaderSSAOLighting.UpdatePositionTexSlot(1);
     shaderSSAOLighting.UpdateNormalTexSlot(2);
     shaderSSAOLighting.UpdateSsaoTexSlot(3);
-    shaderSSAOLighting.UpdateSsaoActive(true);
+    shaderSSAOLighting.UpdateSsaoActive(ssao);
+    shaderSSAOLighting.SetUniform1i("edgesActive", edges ? 1 : 0);
+    shaderSSAOLighting.UpdateScreenDimension(mWidth, mHeight);
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_CULL_FACE);
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, mFboColTexture);
     glActiveTexture(GL_TEXTURE1);
     glBindTexture(GL_TEXTURE_2D, mFboPosTexture);
     glActiveTexture(GL_TEXTURE2);
     glBindTexture(GL_TEXTURE_2D, mFboNormTexture);
-    glActiveTexture(GL_TEXTURE3);
-    glBindTexture(GL_TEXTURE_2D, mFboSsaoBlurTexture);
+    if (ssao) {
+        glActiveTexture(GL_TEXTURE3);
+        glBindTexture(GL_TEXTURE_2D, mFboSsaoBlurTexture);
+    }
     glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     SetupVertexAttribs();
     glDrawArrays(GL_TRIANGLES, 0, 6);
+    if (mAaFresh) {
+        DrawSmoothed();
+    }
 }
 
 void SimDisplay::SetPathColor(const vec3& normal, const vec3& rapid)
@@ -639,6 +660,9 @@ void SimDisplay::SetPathColor(const vec3& normal, const vec3& rapid)
 
 void SimDisplay::SetupLinePathPass(int curSegment, bool isHidden)
 {
+    // color only, so the edge outlines do not take the lines for surfaces
+    const GLenum color = GL_COLOR_ATTACHMENT0;
+    glDrawBuffers(1, &color);
     glEnable(GL_DEPTH_TEST);
     glDepthMask(GL_FALSE);
     glDepthFunc(isHidden ? GL_GREATER : GL_LESS);
@@ -651,6 +675,11 @@ void SimDisplay::SetupLinePathPass(int curSegment, bool isHidden)
     shaderLinePath.UpdateObjColor(pathLineColorPassed);
     shaderLinePath.UpdateCurSegment(curSegment);
     shaderLinePath.UpdateViewMat(mMatView);
+}
+
+void SimDisplay::EndLinePathPass()
+{
+    glDrawBuffers(3, GBufferAttachments);
 }
 
 void SimDisplay::UpdateWindowScale(int width, int height)
@@ -669,6 +698,7 @@ void SimDisplay::UpdateWindowScale(int width, int height)
 
     CreateDisplayFbos();
     CreateSsaoFbos();
+    CreateAaFbo();
     UpdateProjectionMatrix();
 }
 
@@ -839,20 +869,17 @@ void SimDisplay::UpdateProjectionMatrix()
     }
 
     mat4x4_dup(mMatProjection, projmat);
-    shader3D.Activate();
-    shader3D.UpdateProjectionMat(projmat);
-    shaderInv3D.Activate();
-    shaderInv3D.UpdateProjectionMat(projmat);
-    shaderFlat.Activate();
-    shaderFlat.UpdateProjectionMat(projmat);
-    shaderGeom.Activate();
-    shaderGeom.UpdateProjectionMat(projmat);
-    shaderSSAO.Activate();
-    shaderSSAO.UpdateProjectionMat(projmat);
-    shaderLinePath.Activate();
-    shaderLinePath.UpdateProjectionMat(projmat);
-    shaderSSAOLighting.Activate();
-    shaderSSAOLighting.UpdateProjectionMat(projmat);
+    for (Shader* shader :
+         {&shader3D,
+          &shaderInv3D,
+          &shaderFlat,
+          &shaderGeom,
+          &shaderSSAO,
+          &shaderSSAOLighting,
+          &shaderLinePath}) {
+        shader->Activate();
+        shader->UpdateProjectionMat(projmat);
+    }
 
     // the closer pass draws each point half a pixel nearer the eye, at any zoom and any tilt
     constexpr float closerPixels = 0.5F;

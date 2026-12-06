@@ -185,13 +185,15 @@
         <file>gl_simulator/Slider.png</file>
         <file>gl_simulator/Thumb.png</file>
         <file>gl_simulator/Path.png</file>
-        <file>gl_simulator/View.png</file>
-        <file>gl_simulator/AmbientOclusion.png</file>
         <file>gl_simulator/Home.png</file>
-        <file>gl_simulator/TablePose.png</file>
         <file>gl_simulator/NextOperation.png</file>
         <file>gl_simulator/PreviousOperation.png</file>
         <file>gl_simulator/Axes.png</file>
+        <file>gl_simulator/StopOnCollision.png</file>
+        <file>gl_simulator/ViewStock.svg</file>
+        <file>gl_simulator/ViewModel.svg</file>
+        <file>gl_simulator/ViewBoth.svg</file>
+        <file>gl_simulator/Settings.svg</file>
         <file>preferences/Advanced.ui</file>
         <file>preferences/PathDressupHoldingTags.ui</file>
         <file>preferences/PathJob.ui</file>

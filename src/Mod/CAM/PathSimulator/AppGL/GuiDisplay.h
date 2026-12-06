@@ -23,10 +23,14 @@
 
 #include <QColor>
 #include <QWidget>
+#include <utility>
 #include <vector>
 
 #include "MillMotion.h"
 #include "TimelineWidgets.h"
+
+class QAbstractButton;
+class QButtonGroup;
 
 namespace CAMSimulator
 {
@@ -41,7 +45,9 @@ public:
     ~GuiDisplay();
 
     void setPlaying(bool b);
-    void setSpeed(int s);
+    // play or pause, as the play button does
+    void togglePlaying();
+    void setSpeed(float s);
     void setStage(float f, int total);
     void setTime(float seconds, float totalSeconds);
     void setFeed(float feed, bool rapid);
@@ -54,10 +60,12 @@ public:
     void setStockVisible(bool b);
     void setBaseVisible(bool b);
     void setRotateEnabled(bool b);
-    void setPathVisible(bool b);
-    void setSsaoEnabled(bool b);
-    void setTablePoseEnabled(bool b);
-    void setAxesEnabled(bool b);
+    // sets the switch that sends changed, without sending it
+    void setSwitch(void (GuiDisplay::*changed)(bool), bool on);
+    // the part turns with the rotary table, else the tool tilts
+    void setTablePose(bool b);
+    // playback pauses at program stops and at tool changes, as fractions of the program time
+    void setPauses(const std::vector<float>& stops, const std::vector<float>& toolChanges);
     // the frame rate, shown only with shown (the DebugFps parameter)
     void setFps(float fps, bool shown);
     void setBackgroundColor(const QColor& background);
@@ -67,7 +75,7 @@ Q_SIGNALS:
     void singleStep();
     void nextMark();
     void previousMark();
-    void speedChanged(int s);
+    void speedChanged(float s);
     void stageChanged(float f);
 
     void viewAll();
@@ -76,8 +84,12 @@ Q_SIGNALS:
     void rotateEnableChanged(bool b);
     void pathVisibleChanged(bool b);
     void ssaoEnableChanged(bool b);
+    void edgesEnableChanged(bool b);
+    void antialiasEnableChanged(bool b);
     void tablePoseEnableChanged(bool b);
     void axesEnableChanged(bool b);
+    void pauseAtStopsChanged(bool b);
+    void pauseAtToolChangesChanged(bool b);
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
@@ -94,22 +106,30 @@ private Q_SLOTS:
     void onSlowerFasterButtonClicked();
     void on_stageSlider_sliderMoved(int value);
 
-    void on_stockModelButton_clicked();
-
 private:
+    // check the button of the current view
+    void showView();
+    // show the view picked: stock, model or both
+    void pickView(int view);
     // apply ink and rapidInk to the readouts and slider marks
     void restyle();
 
     Ui_GuiDisplay* ui;
-    OperationMarkers* opMarkers;
+    // switch buttons, by the signal each sends
+    std::vector<std::pair<void (GuiDisplay::*)(bool), QAbstractButton*>> switchButtons;
+    // the view buttons, and the settings, one button of each picked
+    QButtonGroup* viewGroup = nullptr;
+    QButtonGroup* tablePoseGroup = nullptr;
+    OperationMarkers* opMarkers = nullptr;
     AxisNames* axisNames;
+    // where each time shows on the slider, and the time shown now (0 to 1)
     TimelineScale timeScale;
     float stage = 0;
     // puts the slider's handle at stage
     void showStage();
 
     bool playing = true;
-    int speed = 1;
+    float speed = 1;
 
     bool stockVisible = true;
     bool baseVisible = false;
