@@ -41,6 +41,13 @@ struct Point3D
     float x, y, z;
 };
 
+// The lights of FreeCAD's 3D views (see Gui::View3DSettings), in view space: each toward the light,
+// its color times its intensity (black when off); the ambient light on a plain material's ambient
+struct ViewLights
+{
+    vec3 headDir, head, backDir, back, fillDir, fill, ambient;
+};
+
 class SimDisplay
 {
 public:
@@ -56,6 +63,12 @@ public:
     void ScaleViewToStock(StockObject* obj);
     // thin dark outlines where surfaces end, drawn in the lighting pass
     bool edges = true;
+    // lit as the document's 3D views (SetViewLights), else with the simulator's own lights
+    bool viewLights = false;
+    void SetViewLights(const ViewLights& lights)
+    {
+        mViewLights = lights;
+    }
     // smooth the picture's stair-stepped edges (FXAA)
     bool antialias = true;
     // the color behind the scene, which the smoothing blends edges against
@@ -86,6 +99,8 @@ public:
     // the eye and its view direction in the scene's frame; true for a perspective view
     bool EyeInScene(vec3 eye, vec3 dir) const;
 
+    // View and projection matrices for drawing the dexel stock
+    void GetDexelView(mat4x4 view, mat4x4 projection) const;
     // Overlay matrices: machine to clip (camera only), part to clip (camera and table pose),
     // the camera rotation, and the table pose.
     void GetOverlayView(mat4x4 machineClip, mat4x4 partClip, mat4x4 cameraRot, mat4x4 scene) const;
@@ -140,6 +155,7 @@ protected:
     vec3 lightColor = {0.5f, 0.6f, 0.7f};
     vec3 lightPos = {20.0f, 20.0f, 10.0f};
     vec3 ambientCol = {0.2f, 0.2f, 0.25f};
+    ViewLights mViewLights {};
     vec4 pathLineColor = {0.0f, 0.9f, 0.0f, 1.0};
     vec3 pathLineColorPassed = {0.9f, 0.3f, 0.3f};
 

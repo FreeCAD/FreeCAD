@@ -400,6 +400,12 @@ void SimDisplay::StartCloserGeometryPass(const vec3& objColor)
     BeginGeometryShader(shaderGeomCloser, objColor, false);
 }
 
+void SimDisplay::GetDexelView(mat4x4 view, mat4x4 projection) const
+{
+    mat4x4_dup(view, mMatView);
+    mat4x4_dup(projection, mMatProjection);
+}
+
 void SimDisplay::GetOverlayView(mat4x4 machineClip, mat4x4 partClip, mat4x4 cameraRot, mat4x4 scene) const
 {
     mat4x4_mul(machineClip, mMatProjection, mMatLookAt);
@@ -625,6 +631,16 @@ void SimDisplay::RenderLighting(bool ssao)
     shaderSSAOLighting.UpdateSsaoTexSlot(3);
     shaderSSAOLighting.UpdateSsaoActive(ssao);
     shaderSSAOLighting.SetUniform1i("edgesActive", edges ? 1 : 0);
+    shaderSSAOLighting.SetUniform1i("viewLights", viewLights ? 1 : 0);
+    if (viewLights) {
+        shaderSSAOLighting.SetUniform3f("viewHeadDir", mViewLights.headDir);
+        shaderSSAOLighting.SetUniform3f("viewHead", mViewLights.head);
+        shaderSSAOLighting.SetUniform3f("viewBackDir", mViewLights.backDir);
+        shaderSSAOLighting.SetUniform3f("viewBack", mViewLights.back);
+        shaderSSAOLighting.SetUniform3f("viewFillDir", mViewLights.fillDir);
+        shaderSSAOLighting.SetUniform3f("viewFill", mViewLights.fill);
+        shaderSSAOLighting.SetUniform3f("viewAmbient", mViewLights.ambient);
+    }
     shaderSSAOLighting.UpdateScreenDimension(mWidth, mHeight);
     glDisable(GL_DEPTH_TEST);
     glDisable(GL_CULL_FACE);

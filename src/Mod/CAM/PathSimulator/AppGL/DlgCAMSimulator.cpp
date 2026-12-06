@@ -138,6 +138,8 @@ const ViewSwitch ViewSwitches[] = {
      {&GuiDisplay::antialiasEnableChanged, &MillSimulation::EnableAntialias}},
     {{"TablePose", &MillSimulationState::mViewTablePose},
      {&GuiDisplay::tablePoseEnableChanged, &MillSimulation::EnableTablePose}},
+    {{"Dexel", &MillSimulationState::mDexelEngine},
+     {&GuiDisplay::dexelEnableChanged, &MillSimulation::EnableDexel}},
     {{"Axes", &MillSimulationState::mViewAxes},
      {&GuiDisplay::axesEnableChanged, &MillSimulation::EnableAxes, true}},
     {{"PauseAtStops", &MillSimulationState::mPauseAtStops},
@@ -232,7 +234,10 @@ void DlgCAMSimulator::saveViewState()
     p->SetInt("ViewItems", state.mViewItems);
     for (const ViewSwitch& s : ViewSwitches) {
         if (s.kept.key != nullptr) {
-            p->SetBool(s.kept.key, state.*s.kept.state);
+            // a stock the dexels could not take is drawn with CSG; Dexel stays the choice kept
+            const bool fellBack = s.kept.state == &MillSimulationState::mDexelEngine
+                && mMillSimulator->DexelFellBack();
+            p->SetBool(s.kept.key, state.*s.kept.state || fellBack);
         }
     }
 }
@@ -418,6 +423,7 @@ void DlgCAMSimulator::updateGui()
         }
     }
     mGui->setTablePose(state.mViewTablePose);
+    mGui->setDexelEnabled(state.mDexelEngine);
     // the listing, with the current line and the lines that hit something
     if (mListingChanged) {
         QStringList rows;
@@ -482,13 +488,16 @@ void DlgCAMSimulator::cloneFrom(const DlgCAMSimulator& from)
 
     mStock = from.mStock;
     mStock.needsUpdate = true;
+    mStockDetailed = from.mStockDetailed;
 
     mBase = from.mBase;
     mBaseNeedsUpdate = true;
 
     setWorkZero(from.mWorkZero);
 
-    const auto state = from.mMillSimulator->GetState();
+    auto state = from.mMillSimulator->GetState();
+    // the copy tries the dexels again, as a new stock does
+    state.mDexelEngine = state.mDexelEngine || from.mMillSimulator->DexelFellBack();
     mState = std::make_unique<MillSimulationState>(state);
 }
 
@@ -639,6 +648,24 @@ void DlgCAMSimulator::addTool(
     });
 }
 
+// A stock with more faces than a box has shapes of its own, such as one cut by an earlier Job
+// (see DexelSimulation::PlanSpacing).
+constexpr unsigned long PlainStockFaces = 6;
+
+static bool hasShapesOfItsOwn(const Part::TopoShape& shape)
+{
+    if (shape.countSubShapes(TopAbs_FACE) > PlainStockFaces) {
+        return true;
+    }
+    // so has one with a face that is not flat, such as a round blank
+    for (const Part::TopoShape& face : shape.getSubTopoShapes(TopAbs_FACE)) {
+        if (!face.isPlanarFace()) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // The shape's faces meshed: their vertices, with normals, and their triangles' vertex numbers
 static void meshFaces(
     const Part::TopoShape& shape,
@@ -697,12 +724,16 @@ static void meshFaces(
     }
 }
 
-static SimShape getMeshData(const Part::TopoShape& shape, float resolution)
+// The shape's mesh; with wide set, its wideIndices too.
+static SimShape getMeshData(const Part::TopoShape& shape, float resolution, bool wide = false)
 {
     SimShape ret;
     std::vector<int> indices;
     meshFaces(shape, resolution, ret.verts, indices);
     ret.indices.assign(indices.begin(), indices.end());
+    if (wide) {
+        ret.wideIndices.assign(indices.begin(), indices.end());
+    }
     ret.needsUpdate = true;
     return ret;
 }
@@ -765,7 +796,8 @@ std::vector<SimShape> meshInPieces(const Part::TopoShape& shape, float resolutio
 
 void DlgCAMSimulator::setStockShape(const Part::TopoShape& shape, float resolution)
 {
-    mStock = getMeshData(shape, resolution);
+    mStockDetailed = hasShapesOfItsOwn(shape);
+    mStock = getMeshData(shape, resolution, true);
 
     if (mDummyViewer) {
         mDummyViewer->setStockShape(shape);
@@ -851,6 +883,12 @@ void DlgCAMSimulator::setBackgroundColor(const QColor& c)
 {
     mMillSimulator->SetBackgroundColor({c.redF(), c.greenF(), c.blueF()});
     mBackground = c;
+    update();
+}
+
+void DlgCAMSimulator::setViewLights(const ViewLights& lights)
+{
+    mMillSimulator->SetViewLights(lights);
     update();
 }
 
@@ -1003,6 +1041,7 @@ void DlgCAMSimulator::updateResources()
         const float maxStockDimension = mStock.maxDimension();
 
         mMillSimulator->SetRotaryAxes(mRotaryAxes);
+        mMillSimulator->SetStockDetailed(mStockDetailed);
         mMillSimulator->InitSimulation(mQuality, maxStockDimension);
         mNeedsInitialize = false;
 
@@ -1012,7 +1051,7 @@ void DlgCAMSimulator::updateResources()
     // update stock and base
 
     if (mStock.needsUpdate) {
-        mMillSimulator->SetArbitraryStock(mStock.verts, mStock.indices);
+        mMillSimulator->SetArbitraryStock(mStock.verts, mStock.indices, mStock.wideIndices);
         mStock.needsUpdate = false;
     }
 

@@ -68,6 +68,7 @@ struct Vertex;
 class ViewCAMSimulator;
 class GuiDisplay;
 class Dummy3DViewer;
+struct ViewLights;
 
 struct SimShape
 {
@@ -77,6 +78,8 @@ public:
 public:
     std::vector<Vertex> verts;
     std::vector<GLushort> indices;
+    // the same at 32 bits, for a mesh past 65,535 vertices; filled for the stock only
+    std::vector<std::uint32_t> wideIndices;
     bool needsUpdate = false;
 };
 
@@ -163,6 +166,8 @@ public:
     void setBackgroundColor(const QColor& c);
     // FreeCAD's axis and origin colors from the view preferences, as 0xRRGGBBAA
     void setAxisColors(unsigned long x, unsigned long y, unsigned long z, unsigned long origin);
+    // the lights of FreeCAD's 3D views (see View3DSettings)
+    void setViewLights(const ViewLights& lights);
     void setPathColor(const QColor& normal, const QColor& rapid);
     // stock, cut and model colors
     void setSimColors(const std::vector<QColor>& colors);
@@ -206,6 +211,8 @@ private:
 
     std::unique_ptr<MillSimulation> mMillSimulator;
     float mQuality = 10;
+    // the stock has shapes of its own (see MillSimulation::SetStockDetailed)
+    bool mStockDetailed = false;
 
     std::vector<SimGCode> mGCode;
     bool mHasProgram = false;

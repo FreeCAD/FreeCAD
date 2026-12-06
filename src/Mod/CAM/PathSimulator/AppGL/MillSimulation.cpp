@@ -55,6 +55,9 @@ bool IsIndex(const MillPathSegment* p)
     return !p->continuous && !p->isCutting && (p->index || p->frameFrom != p->frameTo);
 }
 
+// how much farther off CSG draws the sweeps, in the depth buffer's steps (see GlsimToolStep2)
+constexpr float SweepDepthUnits = 2.f;
+
 }  // namespace
 
 MillSimulation::MillSimulation()
@@ -80,6 +83,7 @@ void MillSimulation::Clear()
 
     ClearMillPathSegments();
     mTimeline.Clear();
+    mDexelSim.Free();
 
     for (unsigned int i = 0; i < mToolTable.size(); i++) {
         delete mToolTable[i];
@@ -103,6 +107,22 @@ void MillSimulation::InitSimulation(float quality, float maxStockDimension)
 {
     ClearMillPathSegments();
     mStockCache.Invalidate();
+    // the stock's ray spacing, and how fine each tool's cuts are shown, before the moves are made
+    std::vector<EndMill*> used;
+    for (const MillMotion& motion : mCodeParser.Operations) {
+        EndMill* tool = GetTool(motion.tool);
+        if (tool != nullptr && std::ranges::find(used, tool) == used.end()) {
+            used.push_back(tool);
+        }
+    }
+    const float spacing
+        = DexelSimulation::PlanSpacing(quality, maxStockDimension, used, mStockDetailed);
+    mDexelSim.Restart(quality, spacing);
+    mDexelSim.Free();
+    // a new program tries the dexels again
+    if (mDexelFellBack) {
+        EnableDexel(true);
+    }
     millPathLine.Clear();
     // mViewSSAO = guiDisplay.IsChecked(eGuiItemAmbientOclusion);
 
@@ -127,7 +147,7 @@ void MillSimulation::InitSimulation(float quality, float maxStockDimension)
     mNPathSteps = (int)MillPathSegments.size();
     millPathLine.GenerateModel();
 
-    InitDisplay(quality);
+    InitDisplay();
 
     simulationInitiated = true;
 }
@@ -162,7 +182,9 @@ void MillSimulation::MakeSegments()
                 segment->segmentIndex = segId++;
                 mNTotalSteps += segment->numSimSteps;
                 MillPathSegments.push_back(segment);
+                millPathLine.BeginOperationPoints(segment->op);
                 segment->AppendPathPoints(millPathLine.MillPathPointsBuffer);
+                millPathLine.EndOperationPoints(segment->op);
             }
         }
 
@@ -221,6 +243,7 @@ void MillSimulation::GlsimStart()
 
 void MillSimulation::GlsimToolStep1(void)
 {
+    glDisable(GL_POLYGON_OFFSET_FILL);
     glCullFace(GL_BACK);
     glDepthFunc(GL_LESS);
     glDepthMask(GL_FALSE);
@@ -230,6 +253,10 @@ void MillSimulation::GlsimToolStep1(void)
 
 void MillSimulation::GlsimToolStep2(void)
 {
+    // A sweep exactly at a face of the stock ties with it in depth and flickers; a little farther
+    // off in depth only, it shows as cut. GlsimRenderTools draws at the same depth.
+    glEnable(GL_POLYGON_OFFSET_FILL);
+    glPolygonOffset(0.f, SweepDepthUnits);
     glCullFace(GL_FRONT);
     glDepthFunc(GL_GREATER);
     glDepthMask(GL_TRUE);
@@ -258,11 +285,14 @@ void MillSimulation::GlsimRenderStock(void)
 
 void MillSimulation::GlsimRenderTools(void)
 {
+    glEnable(GL_POLYGON_OFFSET_FILL);
+    glPolygonOffset(0.f, SweepDepthUnits);
     glCullFace(GL_FRONT);
 }
 
 void MillSimulation::GlsimEnd(void)
 {
+    glDisable(GL_POLYGON_OFFSET_FILL);
     glCullFace(GL_BACK);
     glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
 
@@ -283,9 +313,9 @@ void MillSimulation::renderSegmentForward(int iSeg)
     int start = p->isMultyPart ? 1 : step;
     for (int i = start; i <= step; i++) {
         GlsimToolStep1();
-        p->render(i);
+        p->render(i, 0, true);
         GlsimToolStep2();
-        p->render(i);
+        p->render(i, 0, true);
     }
 }
 
@@ -299,9 +329,9 @@ void MillSimulation::renderSegmentReversed(int iSeg)
     int end = p->isMultyPart ? 1 : step;
     for (int i = step; i >= end; i--) {
         GlsimToolStep1();
-        p->render(i);
+        p->render(i, 0, true);
         GlsimToolStep2();
-        p->render(i);
+        p->render(i, 0, true);
     }
 }
 
@@ -422,8 +452,7 @@ void MillSimulation::SweepsToDraw(int first, int firstStep, bool fromScratch)
         if (mSweepBoxes.size() != MillPathSegments.size()) {
             mSweepBoxes.resize(MillPathSegments.size());
             for (size_t i = 0; i < MillPathSegments.size(); i++) {
-                const MillPathSegment* p = MillPathSegments[i];
-                p->StepBox(0, p->numSimSteps, mSweepBoxes[i].lo, mSweepBoxes[i].hi);
+                MillPathSegments[i]->BoundingBox(mSweepBoxes[i].lo, mSweepBoxes[i].hi);
             }
         }
         // what is new: segment first past firstStep, on to the current step
@@ -550,7 +579,7 @@ void MillSimulation::RenderSimulation(int first, int firstStep, bool fromScratch
         int step = (i == mPathStep) ? StepBehindTool() : p->numSimSteps;
         int start = p->isMultyPart ? 1 : step;
         for (int j = start; j <= step; j++) {
-            p->render(j);
+            p->render(j, 0, true);
         }
     }
 
@@ -609,7 +638,7 @@ void MillSimulation::RenderTool()
     mat4x4_translate(tmat, toolPos[0], toolPos[1], toolPos[2]);
     mat4x4_mul(tmat, tmat, rmat);
     simDisplay.StartGeometryPass(toolColor, false);
-    p->endmill->toolShape.Render(tmat, rmat);
+    p->endmill->toolDrawShape.Render(tmat, rmat);
 }
 
 void MillSimulation::RenderPath()
@@ -617,10 +646,14 @@ void MillSimulation::RenderPath()
     if (!mViewPath) {
         return;
     }
+    // dexel stock: the current operation's toolpath only (the first before the start); CSG: all
+    const int op = !mDexelEngine || MillPathSegments.empty()
+        ? -1
+        : MillPathSegments[std::clamp(mPathStep, 0, (int)MillPathSegments.size() - 1)]->op;
     simDisplay.SetupLinePathPass(mPathStep, false);
-    millPathLine.Render();
+    millPathLine.Render(op);
     simDisplay.SetupLinePathPass(mPathStep, true);
-    millPathLine.Render();
+    millPathLine.Render(op);
     simDisplay.EndLinePathPass();
     glDepthMask(GL_TRUE);
 }
@@ -647,6 +680,7 @@ void MillSimulation::Render()
         return;
     }
 
+    simDisplay.viewLights = mDexelEngine;
     // set background
     glClearColor(bgndColor[0], bgndColor[1], bgndColor[2], 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
@@ -660,8 +694,26 @@ void MillSimulation::Render()
     }
     if (simDisplay.updateDisplay) {
         UpdateScene();
+        // the dexels are needed to show the stock
+        const bool dexel = mDexelEngine && (mViewItems & VIEWITEM_SIMULATION) != 0
+            && mDexelSim.Update(MillPathSegments, mStockObject, mPathStep, CutStep());
+        // the dexel stock could not be set up: CSG, with its speeds, toolpaths and lights
+        if (mDexelEngine && mDexelSim.Failed()) {
+            EnableDexel(false);
+            mDexelFellBack = true;
+            simDisplay.viewLights = false;
+        }
+        if (dexel) {
+            glViewport(0, 0, simDisplay.Width(), simDisplay.Height());
+        }
         simDisplay.PrepareFrameBuffer();
-        if ((mViewItems & VIEWITEM_SIMULATION) != 0 && simDisplay.MakeCache()) {
+        if (dexel) {
+            // the stock once its mesh is whole: half built, it is a scatter of rays
+            if ((mViewItems & VIEWITEM_SIMULATION) != 0 && mDexelSim.Meshed()) {
+                mDexelSim.Render(simDisplay, stockColor, cutColor);
+            }
+        }
+        else if ((mViewItems & VIEWITEM_SIMULATION) != 0 && simDisplay.MakeCache()) {
             mStockCache.Render(
                 simDisplay,
                 mPathStep,
@@ -677,7 +729,8 @@ void MillSimulation::Render()
         RenderTool();
         RenderBaseShape();
         RenderPath();
-        simDisplay.updateDisplay = false;
+        // if the dexels are behind the current step, they keep cutting on the next frame
+        simDisplay.updateDisplay = dexel && mDexelSim.Behind();
         simDisplay.RenderResult(true, mViewSSAO);
     }
     else {
@@ -709,6 +762,7 @@ void MillSimulation::ProcessSim(const clock::duration& elapsed)
 
 bool MillSimulation::NeedsFrames() const
 {
+    // the scene is redrawn on the next frame while the dexels catch up or are meshed
     return simulationInitiated && (mSimPlaying || mSingleStep || simDisplay.updateDisplay);
 }
 
@@ -776,11 +830,24 @@ int MillSimulation::StepBehindTool() const
     return mShownStep < (float)mSubStep ? (int)std::floor(mShownStep) : mSubStep;
 }
 
-void MillSimulation::InitDisplay(float quality)
+int MillSimulation::CutStep()
+{
+    // The last whole step behind the tool, so the cut never shows ahead of it, but not before
+    // where this segment is already cut: going back would restore a snapshot and cut again.
+    int step = StepBehindTool();
+    if (mPathStep == mCutPath && mSimPlaying) {
+        step = std::max(step, mCutSub);
+    }
+    mCutPath = mPathStep;
+    mCutSub = step;
+    return step;
+}
+
+void MillSimulation::InitDisplay()
 {
     // generate tools
     for (unsigned int i = 0; i < mToolTable.size(); i++) {
-        mToolTable[i]->GenerateDisplayLists(quality);
+        mToolTable[i]->GenerateDisplayLists();
     }
 
     // Make sure the next call to UpdateWindowScale will not return early.
@@ -808,12 +875,19 @@ void MillSimulation::SetBoxStock(float x, float y, float z, float l, float w, fl
 
 void MillSimulation::SetArbitraryStock(
     const std::vector<Vertex>& verts,
-    const std::vector<GLushort>& indices
+    const std::vector<GLushort>& indices,
+    const std::vector<std::uint32_t>& wideIndices
 )
 {
     mStockObject.GenerateSolid(verts, indices);
     simDisplay.ScaleViewToStock(&mStockObject);
     mStockCache.Invalidate();
+    mDexelSim.SetStock(verts, wideIndices);
+    mDexelSim.Free();
+    // a new stock tries the dexels again
+    if (mDexelFellBack) {
+        EnableDexel(true);
+    }
     mStockPoints.clear();
     for (const Vertex& v : verts) {
         mStockPoints.push_back({v.x, v.y, v.z});
@@ -924,8 +998,10 @@ void MillSimulation::BuildPathLine()
     AddPathStart(mCodeParser.Operations.front());
     MillPathPosition point;
     for (MillPathSegment* p : MillPathSegments) {
+        millPathLine.BeginOperationPoints(p->op);
         if (!IsIndex(p) || !mViewTablePose) {
             p->AppendPathPoints(millPathLine.MillPathPointsBuffer);
+            millPathLine.EndOperationPoints(p->op);
             continue;
         }
         for (int k = 1; k <= p->numSimSteps; k++) {
@@ -938,6 +1014,7 @@ void MillSimulation::BuildPathLine()
             point.SegmentId = p->segmentIndex;
             millPathLine.MillPathPointsBuffer.push_back(point);
         }
+        millPathLine.EndOperationPoints(p->op);
     }
     millPathLine.GenerateModel();
 }
@@ -1003,6 +1080,19 @@ void MillSimulation::EnableSsao(bool b)
     }
 
     mViewSSAO = b;
+    simDisplay.updateDisplay = true;
+}
+
+void MillSimulation::EnableDexel(bool b)
+{
+    if (b == mDexelEngine) {
+        return;
+    }
+
+    mDexelEngine = b;
+    mDexelFellBack = false;
+    // CSG plays by steps, up to x50; only dexel playback goes faster
+    mSimSpeed = b ? mSimSpeed : std::min(mSimSpeed, 50.f);
     simDisplay.updateDisplay = true;
 }
 
@@ -1280,8 +1370,9 @@ void MillSimulation::SkipTo(double time)
     if (time == mSimTime) {
         return;
     }
-    // a jump ends a line played by StepLine
+    // a jump ends a line played by StepLine, and may go back on the segment already cut
     mStopAt = -1;
+    mCutPath = -1;
     mSimTime = time;
     StepFromTime();
     CalcSegmentPositions();
@@ -1379,6 +1470,8 @@ void MillSimulation::SetSimulationStage(double stage)
     if (mCurStep == oldStep) {
         return;
     }
+    // a jump may go back on the segment already cut
+    mCutPath = -1;
 
     CalcSegmentPositions();
 
@@ -1402,6 +1495,7 @@ void MillSimulation::SetState(const MillSimulationState& state)
     EnableEdges(state.mViewEdges);
     EnableAntialias(state.mAntialias);
     EnableTablePose(state.mViewTablePose);
+    EnableDexel(state.mDexelEngine);
     EnableAxes(state.mViewAxes);
     EnablePauseAtStops(state.mPauseAtStops);
     EnablePauseAtToolChanges(state.mPauseAtToolChanges);
@@ -1417,6 +1511,12 @@ void MillSimulation::SetBackgroundColor(const vec3& c)
     bgndColor[0] = c[0];
     bgndColor[1] = c[1];
     bgndColor[2] = c[2];
+    simDisplay.updateDisplay = true;
+}
+
+void MillSimulation::SetViewLights(const ViewLights& lights)
+{
+    simDisplay.SetViewLights(lights);
     simDisplay.updateDisplay = true;
 }
 

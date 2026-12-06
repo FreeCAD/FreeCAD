@@ -96,6 +96,7 @@ public:
     void setProgramLine(int line);
     // the readout box and the program listing show only once the simulation is ready to play
     void setReady(bool b);
+    void setDexelEnabled(bool b);
     // playback pauses at program stops and at tool changes, as fractions of the program time
     void setPauses(const std::vector<float>& stops, const std::vector<float>& toolChanges);
     // the frame rate, 0 when none is drawn; shown only with shown (the DebugFps parameter)
@@ -122,6 +123,7 @@ Q_SIGNALS:
     void tablePoseEnableChanged(bool b);
     // a program line was clicked
     void programLineClicked(int line);
+    void dexelEnableChanged(bool b);
     void axesEnableChanged(bool b);
     void pauseAtStopsChanged(bool b);
     void pauseAtToolChangesChanged(bool b);
@@ -187,6 +189,7 @@ private:
     // the view buttons, and the settings, one button of each picked
     QButtonGroup* viewGroup = nullptr;
     QButtonGroup* tablePoseGroup = nullptr;
+    QButtonGroup* engineGroup = nullptr;
     OperationMarkers* opMarkers = nullptr;
     AxisNames* axisNames;
     // where each time shows on the slider, and the time shown now (0 to 1)
@@ -197,6 +200,7 @@ private:
 
     bool playing = true;
     float speed = 1;
+    bool dexel = false;  // dexel playback, which offers faster speeds
 
     bool stockVisible = true;
     bool baseVisible = false;

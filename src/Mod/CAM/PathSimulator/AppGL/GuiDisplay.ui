@@ -355,7 +355,7 @@
      <item>
       <widget class="QToolButton" name="settingsButton">
        <property name="toolTip">
-        <string>Display and machine settings</string>
+        <string>Display, drawing and machine settings</string>
        </property>
        <property name="icon">
         <iconset resource="../../Gui/Resources/Path.qrc">
@@ -532,8 +532,11 @@
       <property name="verticalSpacing">
        <number>10</number>
       </property>
-      <item row="0" column="0" colspan="2">
+      <item row="2" column="0" colspan="2">
        <widget class="QLabel" name="displayTitle">
+        <property name="styleSheet">
+         <string notr="true">margin-top: 8px</string>
+        </property>
         <property name="font">
          <font>
           <bold>true</bold>
@@ -544,7 +547,7 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="0" colspan="2">
+      <item row="4" column="0" colspan="2">
        <widget class="QCheckBox" name="edgesCheck">
         <property name="toolTip">
          <string>Outline edges: a thin dark line where surfaces turn, step or end against the background</string>
@@ -557,7 +560,7 @@
         </property>
        </widget>
       </item>
-      <item row="1" column="0" colspan="2">
+      <item row="3" column="0" colspan="2">
        <widget class="QCheckBox" name="ssaoCheck">
         <property name="toolTip">
          <string>Toggle ambient occlusion</string>
@@ -567,7 +570,7 @@
         </property>
        </widget>
       </item>
-      <item row="3" column="0" colspan="2">
+      <item row="5" column="0" colspan="2">
        <widget class="QCheckBox" name="antialiasCheck">
         <property name="toolTip">
          <string>Smooth stair-stepped edges and outlines (FXAA)</string>
@@ -580,7 +583,7 @@
         </property>
        </widget>
       </item>
-      <item row="4" column="0" colspan="2">
+      <item row="6" column="0" colspan="2">
        <widget class="QWidget" name="opacityRow">
         <layout class="QHBoxLayout" name="opacityRowLayout">
          <property name="spacing">
@@ -637,7 +640,91 @@
         </layout>
        </widget>
       </item>
-      <item row="5" column="0" colspan="2">
+      <item row="0" column="0" colspan="2">
+       <widget class="QLabel" name="drawingTitle">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Engine</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <widget class="QWidget" name="engineRow">
+        <layout class="QHBoxLayout" name="engineRowLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QWidget" name="engineChoice">
+           <property name="toolTip">
+            <string>Dexel stock: keep the stock as rays of material, each move cut from them once, so a frame costs the same however far the program has run and from any view. Off: the stock less every move so far, drawn every frame (CSG).</string>
+           </property>
+           <layout class="QHBoxLayout" name="engineChoiceLayout">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QToolButton" name="engineDexelButton">
+              <property name="text">
+               <string>Dexel</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="engineCsgButton">
+              <property name="text">
+               <string>CSG</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <spacer name="engineSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item row="7" column="0" colspan="2">
        <widget class="QLabel" name="machineTitle">
         <property name="styleSheet">
          <string notr="true">margin-top: 8px</string>
@@ -652,7 +739,7 @@
         </property>
        </widget>
       </item>
-      <item row="6" column="0" colspan="2">
+      <item row="8" column="0" colspan="2">
        <layout class="QGridLayout" name="machineLayout">
         <property name="horizontalSpacing">
          <number>10</number>
