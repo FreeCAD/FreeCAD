@@ -509,13 +509,6 @@ class MachineEditorDialog(QtGui.QDialog):
         # Text editor (initially hidden)
         self.text_editor = CodeEditor()
 
-        p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Editor")
-        font = QtGui.QFont()
-        font.setFamily(p.GetString("Font", "Courier"))
-        font.setFixedPitch(True)
-        font.setPointSize(p.GetInt("FontSize", 10))
-
-        self.text_editor.setFont(font)
         self.layout.addWidget(self.text_editor)
         self.text_editor.hide()
 
