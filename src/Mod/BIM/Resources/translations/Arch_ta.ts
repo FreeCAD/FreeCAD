@@ -2139,12 +2139,22 @@ FreeCAD இல் அல்லது இல்லை.
     </message>
     <message>
       <location filename="../ui/dialogTutorial.ui" line="20"/>
-      <source>Loading tutorial contents from the FreeCAD wiki. Please wait…
-
-If this is the first time viewing the tutorial, this can take a while. Subsequent runs will complete more quickly.</source>
-      <translation>FreeCAD விக்கியில் இருந்து பயிற்சி உள்ளடக்கங்களை ஏற்றுகிறது. காத்திருக்கவும்...
-
-இது முதல் முறையாக டுடோரியலைப் பார்ப்பது என்றால், இதற்கு சிறிது நேரம் ஆகலாம். அடுத்தடுத்த ஓட்டங்கள் மிக விரைவாக முடிவடையும்.</translation>
+      <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'Fira Sans'; font-size:9pt; font-weight:400; font-style:normal;"&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Loading tutorial contents from the FreeCAD wiki. Please wait…&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;If this is the first time viewing the tutorial, this can take a while. Subsequent runs will complete more quickly.&lt;/p&gt;
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;</source>
+      <translation>&lt;!DOCTYPE உஉகுமொ PUBLIC "-//W3C//DTD உஉகுமொ 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt; 
+&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt; 
+ப, லி {வெள்ளை-வெளி: முன் மடக்கு; } 
+&lt;/style&gt; &lt;/head&gt;&lt;body style=" font-family:'Fira Sans'; font-size:9pt; font-weight:400; font-style:normal;"&gt; 
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;FreeCAD விக்கியில் இருந்து பயிற்சி உள்ளடக்கங்களை ஏற்றுகிறது. காத்திருக்கவும்...&lt;/p&gt; 
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt; 
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;இது முதல் முறையாக டுடோரியலைப் பார்ப்பது என்றால், இதற்கு சிறிது நேரம் ஆகலாம். அடுத்தடுத்த ஓட்டங்கள் மிக விரைவாக முடிவடையும்.&lt;/p&gt; 
+&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogTutorial.ui" line="40"/>
