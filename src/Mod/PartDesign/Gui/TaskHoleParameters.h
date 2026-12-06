@@ -82,6 +82,8 @@ public:
     Base::Quantity getTaperedAngle() const;
     bool getUseCustomThreadClearance() const;
     double getCustomThreadClearance() const;
+    bool getUseCustomDrillDiameter() const;
+    double getCustomDrillDiameter() const;
     bool getModelThread() const;
     bool getCosmeticThreaded() const;
     long getThreadDepthType() const;
@@ -113,6 +115,8 @@ private Q_SLOTS:
     void modelThreadChanged();
     void useCustomThreadClearanceChanged();
     void customThreadClearanceChanged(double value);
+    void useCustomDrillDiameterChanged();
+    void customDrillDiameterChanged(double value);
     void updateViewChanged(bool isChecked);
     void threadDepthTypeChanged(int index);
     void threadDepthChanged(double value);
@@ -153,6 +157,7 @@ protected:
 private:
     void onSelectionChanged(const Gui::SelectionChanges& msg) override;
     void updateHoleCutLimits(PartDesign::Hole* hole);
+    void updateCustomDrillDiameter(PartDesign::Hole* hole);
     void updateHoleTypeCombo();
     void updateStartUI();
     void updateStartReferenceName();

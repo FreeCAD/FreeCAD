@@ -485,6 +485,53 @@ class TestSubShapeBinder(unittest.TestCase):
         self.assertEqual(packed_color, color)
 
 
+class TestHoleTaskPanel(unittest.TestCase):
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignTestHoleTaskPanel")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length = box.Width = box.Height = 20
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.Placement.Base = App.Vector(10, 10, 20)
+        sketch.addGeometry(Part.Circle(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 3), False)
+        self.Hole = body.newObject("PartDesign::Hole", "Hole")
+        self.Hole.Profile = sketch
+        self.Hole.ThreadType = "ISOMetricProfile"
+        self.Hole.ThreadSize = "M6x1.0"
+        self.Hole.Threaded = True
+        self.Doc.recompute()
+
+    def tearDown(self):
+        Gui.Control.closeDialog()
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def testCustomDrillDiameter(self):
+        Gui.getDocument(self.Doc.Name).setEdit(self.Hole.Name)
+        window = Gui.getMainWindow()
+        checkBox = window.findChild(QtGui.QCheckBox, "UseCustomDrillDiameter")
+        spinBox = window.findChild(QtGui.QAbstractSpinBox, "CustomDrillDiameter")
+
+        self.assertFalse(spinBox.isEnabled())
+        self.assertAlmostEqual(spinBox.property("rawValue"), 5.0)
+        self.Hole.ThreadSize = "M8x1.25"
+        self.assertAlmostEqual(spinBox.property("rawValue"), 6.8)
+        self.Hole.ThreadSize = "M6x1.0"
+
+        checkBox.setChecked(True)
+        self.assertTrue(spinBox.isEnabled())
+        spinBox.setProperty("rawValue", 5.3)
+        self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, 5.3)
+        self.assertLess(spinBox.property("maximum"), 6.0)
+        spinBox.setProperty("rawValue", 7.5)
+        self.assertLess(self.Hole.CustomDrillDiameter.Value, 6.0)
+        spinBox.setProperty("rawValue", 5.3)
+
+        checkBox.setChecked(False)
+        self.assertAlmostEqual(spinBox.property("rawValue"), 5.0)
+        checkBox.setChecked(True)
+        self.assertAlmostEqual(spinBox.property("rawValue"), 5.3)
+
+
 class TestDatumPlane(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestDatumPlane")

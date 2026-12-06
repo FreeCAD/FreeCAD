@@ -184,6 +184,10 @@ TaskHoleParameters::TaskHoleParameters(ViewProviderHole* HoleView, QWidget* pare
 
     ui->CustomClearanceWidget->setVisible(isThreaded && isModeled);
     ui->CustomThreadClearance->setEnabled(ui->UseCustomThreadClearance->isChecked());
+    ui->UseCustomDrillDiameter->setChecked(pcHole->UseCustomDrillDiameter.getValue());
+    updateCustomDrillDiameter(pcHole);
+    ui->UseCustomDrillDiameter->setVisible(!isNone && isThreaded);
+    ui->CustomDrillDiameter->setVisible(!isNone && isThreaded);
     ui->UpdateView->setChecked(false);
     ui->UpdateView->setVisible(isThreaded && isModeled);
 
@@ -257,6 +261,10 @@ TaskHoleParameters::TaskHoleParameters(ViewProviderHole* HoleView, QWidget* pare
             this, &TaskHoleParameters::useCustomThreadClearanceChanged);
     connect(ui->CustomThreadClearance, qOverload<double>(&Gui::QuantitySpinBox::valueChanged),
             this, &TaskHoleParameters::customThreadClearanceChanged);
+    connect(ui->UseCustomDrillDiameter, &QCheckBox::toggled,
+            this, &TaskHoleParameters::useCustomDrillDiameterChanged);
+    connect(ui->CustomDrillDiameter, qOverload<double>(&Gui::QuantitySpinBox::valueChanged),
+            this, &TaskHoleParameters::customDrillDiameterChanged);
     connect(ui->ThreadDepthType, qOverload<int>(&QComboBox::currentIndexChanged),
             this, &TaskHoleParameters::threadDepthTypeChanged);
     connect(ui->ThreadDepth, qOverload<double>(&Gui::QuantitySpinBox::valueChanged),
@@ -280,6 +288,7 @@ TaskHoleParameters::TaskHoleParameters(ViewProviderHole* HoleView, QWidget* pare
     ui->TaperedAngle->bind(pcHole->TaperedAngle);
     ui->ThreadDepth->bind(pcHole->ThreadDepth);
     ui->CustomThreadClearance->bind(pcHole->CustomThreadClearance);
+    ui->CustomDrillDiameter->bind(pcHole->CustomDrillDiameter);
 
     // NOLINTBEGIN
     connectPropChanged = App::GetApplication().signalChangePropertyEditor.connect(
@@ -341,6 +350,8 @@ void TaskHoleParameters::holeTypeChanged(int index)
 
     ui->ThreadFit->setHidden(isNone || isThreaded);
     ui->labelThreadClearance->setHidden(isNone || isThreaded);
+    ui->UseCustomDrillDiameter->setVisible(!isNone && isThreaded);
+    ui->CustomDrillDiameter->setVisible(!isNone && isThreaded);
 
     ui->ThreadGroupBox->setVisible(isModeled || isCosmetic);
 
@@ -401,6 +412,25 @@ void TaskHoleParameters::customThreadClearanceChanged(double value)
 {
     if (auto hole = getObject<PartDesign::Hole>()) {
         hole->CustomThreadClearance.setValue(value);
+        recomputeFeature();
+    }
+}
+
+void TaskHoleParameters::useCustomDrillDiameterChanged()
+{
+    bool isChecked = ui->UseCustomDrillDiameter->isChecked();
+    ui->CustomDrillDiameter->setEnabled(isChecked);
+
+    if (auto hole = getObject<PartDesign::Hole>()) {
+        hole->UseCustomDrillDiameter.setValue(isChecked);
+        recomputeFeature();
+    }
+}
+
+void TaskHoleParameters::customDrillDiameterChanged(double value)
+{
+    if (auto hole = getObject<PartDesign::Hole>()) {
+        hole->CustomDrillDiameter.setValue(value);
         recomputeFeature();
     }
 }
@@ -768,6 +798,8 @@ void TaskHoleParameters::threadTypeChanged(int index)
     ui->HoleType->setHidden(isNone);
     ui->ThreadFit->setHidden(isNone || isThreaded);
     ui->labelThreadClearance->setHidden(isNone || isThreaded);
+    ui->UseCustomDrillDiameter->setVisible(!isNone && isThreaded);
+    ui->CustomDrillDiameter->setVisible(!isNone && isThreaded);
 
     if (TypeClass == QByteArray("None")) {
         QString noneText = QStringLiteral("-");
@@ -978,6 +1010,7 @@ void TaskHoleParameters::changedObject(const App::Document&, const App::Property
     else if (&Prop == &hole->ThreadClass) {
         ui->ThreadClass->setEnabled(true);
         updateComboBox(ui->ThreadClass, hole->ThreadClass.getValue());
+        updateCustomDrillDiameter(hole);
     }
     else if (&Prop == &hole->ThreadFit) {
         ui->ThreadFit->setEnabled(true);
@@ -987,6 +1020,7 @@ void TaskHoleParameters::changedObject(const App::Document&, const App::Property
         ui->Diameter->setEnabled(true);
         updateSpinBox(ui->Diameter, hole->Diameter.getValue());
         updateHoleCutLimits(hole);
+        updateCustomDrillDiameter(hole);
     }
     else if (&Prop == &hole->ThreadDirection) {
         ui->directionRightHand->setEnabled(true);
@@ -1050,6 +1084,14 @@ void TaskHoleParameters::changedObject(const App::Document&, const App::Property
     else if (&Prop == &hole->CustomThreadClearance) {
         ui->CustomThreadClearance->setEnabled(true);
         updateSpinBox(ui->CustomThreadClearance, hole->CustomThreadClearance.getValue());
+    }
+    else if (&Prop == &hole->UseCustomDrillDiameter) {
+        ui->UseCustomDrillDiameter->setEnabled(true);
+        updateCheckable(ui->UseCustomDrillDiameter, hole->UseCustomDrillDiameter.getValue());
+        updateCustomDrillDiameter(hole);
+    }
+    else if (&Prop == &hole->CustomDrillDiameter) {
+        updateCustomDrillDiameter(hole);
     }
     else if (&Prop == &hole->ThreadDepthType) {
         ui->ThreadDepthType->setEnabled(true);
@@ -1288,6 +1330,16 @@ double TaskHoleParameters::getCustomThreadClearance() const
     return ui->CustomThreadClearance->value().getValue();
 }
 
+bool TaskHoleParameters::getUseCustomDrillDiameter() const
+{
+    return ui->UseCustomDrillDiameter->isChecked();
+}
+
+double TaskHoleParameters::getCustomDrillDiameter() const
+{
+    return ui->CustomDrillDiameter->value().getValue();
+}
+
 long TaskHoleParameters::getThreadDepthType() const
 {
     return ui->ThreadDepthType->currentIndex();
@@ -1336,6 +1388,12 @@ void TaskHoleParameters::apply()
     if (!hole->CustomThreadClearance.isReadOnly()) {
         FCMD_OBJ_CMD(hole, "CustomThreadClearance = " << getCustomThreadClearance());
     }
+    if (!hole->UseCustomDrillDiameter.isReadOnly()) {
+        FCMD_OBJ_CMD(hole, "UseCustomDrillDiameter = " << (getUseCustomDrillDiameter() ? 1 : 0));
+    }
+    if (!hole->CustomDrillDiameter.isReadOnly()) {
+        FCMD_OBJ_CMD(hole, "CustomDrillDiameter = " << getCustomDrillDiameter());
+    }
     if (!hole->ThreadType.isReadOnly()) {
         FCMD_OBJ_CMD(hole, "ThreadType = " << getThreadType());
     }
@@ -1375,6 +1433,24 @@ void TaskHoleParameters::apply()
     FCMD_OBJ_CMD(hole, "StartOffset = " << ui->StartOffset->value().getValue());
     FCMD_OBJ_CMD(hole, "StartType = " << ui->StartType->currentIndex());
     FCMD_OBJ_CMD(hole, "StartReference = " << getStartReference().toUtf8().data());
+}
+
+void TaskHoleParameters::updateCustomDrillDiameter(PartDesign::Hole* hole)
+{
+    QSignalBlocker blocker(ui->CustomDrillDiameter);
+    if (!hole->UseCustomDrillDiameter.getValue()) {
+        // shows the standard diameter, which may lie outside the custom range
+        double diameter = hole->Diameter.getValue();
+        ui->CustomDrillDiameter->setRange(diameter, diameter);
+        ui->CustomDrillDiameter->setValue(diameter);
+        ui->CustomDrillDiameter->setEnabled(false);
+        return;
+    }
+    // the range first, setValue() clamps to it
+    auto [minimum, maximum] = hole->getCustomDrillDiameterRange();
+    ui->CustomDrillDiameter->setRange(minimum, maximum);
+    ui->CustomDrillDiameter->setValue(hole->CustomDrillDiameter.getValue());
+    ui->CustomDrillDiameter->setEnabled(true);
 }
 
 void TaskHoleParameters::updateHoleCutLimits(PartDesign::Hole* hole)
