@@ -33,7 +33,7 @@
 namespace CAMSimulator
 {
 
-// Cuts the dexel stock on the processor.
+// Cuts the dexel stock on the processor, matching the graphics card passes.
 // Each cut's tool sweep triangles are rasterized over the three ray grids to find where every ray
 // enters and leaves the sweep, and that interval is removed from the ray's material.
 // Cuts are queued in batches: sweeps are rasterized in parallel, one cut per task, then applied
@@ -182,7 +182,7 @@ constexpr float NoEndLimit = 1e29f;
 // Twice a triangle's projected area below which it is edge-on to the rays and skipped, mm².
 constexpr float EdgeOnArea = 1e-12f;
 
-// A normal packed into one float (octahedral, 12 bits per coordinate).
+// A normal packed into one float (octahedral, 12 bits per coordinate), as the shaders pack it.
 float PackNormal(float x, float y, float z);
 void UnpackNormal(float packed, float n[3]);
 

@@ -32,6 +32,8 @@ SET(CAMSimulator_SRCS_Core
     AxisIndicators.h
     AxisOverlay.cpp
     AxisOverlay.h
+    DexelAuto.cpp
+    DexelAuto.h
     DexelCutter.cpp
     DexelCutter.h
     DexelMesh.cpp

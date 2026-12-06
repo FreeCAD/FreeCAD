@@ -56,6 +56,8 @@ public:
     // A uniform by name, set only where the shader has it. Its location is kept by the name's
     // address (pass string literals): asking the driver costs more than a cut's drawing.
     void SetUniform1i(const char* name, int v) const;
+    void SetUniform1f(const char* name, float v) const;
+    void SetUniform2f(const char* name, float x, float y) const;
     void SetUniform3f(const char* name, const vec3 v) const;
     void SetUniformMat(const char* name, const mat4x4 m) const;
 

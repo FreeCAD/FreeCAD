@@ -48,8 +48,8 @@ constexpr int BandsPerThread = 8;
 constexpr int BandRows = 4;
 
 // Removes [t0, t1] from one ray of (start, stop) pairs, unused slots at NoEnd. New ends take the
-// sweep's normals (nIn at t0, nOut at t1); leftovers no longer than sliver are dropped.
-// [cutLo, cutHi] widens to take in the removed material.
+// sweep's normals (nIn at t0, nOut at t1); leftovers no longer than sliver are dropped, as in the
+// subtraction shader. [cutLo, cutHi] widens to take in the removed material.
 // Returns false, ray unchanged, when the result needs more than capacity ends; with lossy set it
 // drops the narrowest gap or stretch instead and sets lost.
 bool subtractRay(

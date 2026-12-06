@@ -46,6 +46,10 @@ Shader* CurrentShader = nullptr;
 Shader::~Shader()
 {
     Destroy();
+    // a deleted shader must not stay the current one
+    if (CurrentShader == this) {
+        CurrentShader = nullptr;
+    }
 }
 
 void Shader::UpdateModelMat(const mat4x4& tmat, const mat4x4& nmat)
@@ -195,6 +199,20 @@ void Shader::SetUniform1i(const char* name, int v) const
 {
     if (const int loc = UniformAt(name); loc >= 0) {
         glUniform1i(loc, v);
+    }
+}
+
+void Shader::SetUniform1f(const char* name, float v) const
+{
+    if (const int loc = UniformAt(name); loc >= 0) {
+        glUniform1f(loc, v);
+    }
+}
+
+void Shader::SetUniform2f(const char* name, float x, float y) const
+{
+    if (const int loc = UniformAt(name); loc >= 0) {
+        glUniform2f(loc, x, y);
     }
 }
 

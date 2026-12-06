@@ -734,9 +734,9 @@ void MillSimulation::Render()
             mDexelFellBack = true;
             simDisplay.viewLights = false;
         }
-        if (dexel) {
-            glViewport(0, 0, simDisplay.Width(), simDisplay.Height());
-        }
+        // the dexel cuts and the benchmark draw at their own sizes, even when the stock then
+        // falls back to CSG
+        glViewport(0, 0, simDisplay.Width(), simDisplay.Height());
         simDisplay.PrepareFrameBuffer();
         if (dexel) {
             // the stock once its mesh is whole: half built, it is a scatter of rays
