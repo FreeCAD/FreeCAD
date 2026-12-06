@@ -21,6 +21,7 @@
 
 #pragma once
 
+#include "DexelAuto.h"
 #include "DexelStock.h"
 #include "linmath.h"
 #include <array>
@@ -125,9 +126,16 @@ public:
 
 private:
     bool Prepare(const std::vector<MillPathSegment*>& segments, const StockObject& stock);
+    DexelJob JobOf(
+        const std::vector<MillPathSegment*>& segments,
+        const StockObject& stock,
+        float resolution
+    ) const;
     bool Cut(const std::vector<MillPathSegment*>& segments, int pathStep, int subStep);
     void CutStep(MillPathSegment* p, const vec3 lo, const vec3 hi, const std::function<void()>& drawSweep);
     void Rewind(int seg, int snapshot);
+    // True if the graphics card cannot hold the stock as cut: it is cut again on the processor.
+    bool LeaveCard();
 
     DexelStock mDexel;
     std::vector<Vertex> mStockVerts;
@@ -144,6 +152,7 @@ private:
     float mQuality = 10;
     float mSpacing = 0;     // the rays' spacing, mm, from PlanSpacing
     float mSurface = 0;     // the rays' spacing near the model, mm; 0 from quality
+    bool mOffCard = false;  // this program's stock is more than the graphics card holds
     bool mTried = false;    // setup was attempted (do not retry after a failure)
     bool mBehind = false;   // the dexels have not caught up with the current step
     int mFramesBehind = 0;  // consecutive frames the dexels have been behind

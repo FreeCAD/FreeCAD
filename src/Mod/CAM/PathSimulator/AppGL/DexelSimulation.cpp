@@ -118,6 +118,9 @@ constexpr float DexelToleranceShare = 0.25f;
 // Where rays come closer, a move is refined in pieces this many ray spacings long.
 constexpr float DexelRefinePiece = 4.f;
 
+// an RGBA float texel
+constexpr double TexelBytes = 16;
+
 
 // the Accuracy slider's range
 constexpr float MinQuality = 1.f;
@@ -843,6 +846,7 @@ void DexelSimulation::Restart(float quality, float spacing, float surface)
     mSurface = surface;
     mSeg = 0;
     mSub = 0;
+    mOffCard = false;
 }
 
 bool DexelSimulation::Planned(float& spacing, float& closest, int& coarsened) const
@@ -878,16 +882,46 @@ bool DexelSimulation::Prepare(const std::vector<MillPathSegment*>& segments, con
     mSeg = 0;
     mSub = 0;
     mSnaps.clear();
-    // where the rays come closer
+    // where the rays come closer; these are cut on the processor
     const std::vector<DexelRefine>& refine
         = RefineBoxes(segments, mQuality, resolution, mSurface, mStockVerts);
-    if (!mDexel.Init(mStockVerts, mStockIndices, resolution, refine)) {
+    DexelJob job = JobOf(segments, stock, resolution);
+    job.patches = !refine.empty();
+    const bool cpu = mOffCard || RunOnProcessor(job);
+    if (!mDexel.Init(mStockVerts, mStockIndices, resolution, cpu, refine)) {
         Base::Console().warning(
             "CAM Simulator: the dexel stock could not be set up on this OpenGL; drawing with CSG.\n"
         );
         return false;
     }
     return true;
+}
+
+DexelJob DexelSimulation::JobOf(
+    const std::vector<MillPathSegment*>& segments,
+    const StockObject& stock,
+    float resolution
+) const
+{
+    // The program's dexel workload: cuts, swept area and graphics memory. Each ray of the three
+    // grids takes two sets of six 16-byte texels, 16 bytes more, and six texels per snapshot.
+    DexelJob job;
+    for (const MillPathSegment* p : segments) {
+        if (!p->isCutting) {
+            continue;
+        }
+        job.cuts += p->isMultyPart ? p->numSimSteps : 1;
+        job.sweptArea += p->Length() * 2.0 * p->endmill->radius;
+    }
+    // the rays DexelStock lays out for this stock
+    const vec3 lo = {0, 0, 0};
+    double rays = 0;
+    double fine = 0;
+    DexelStock::CountRays(lo, stock.size, resolution, {}, rays, fine);
+    const double snapshots = segments.size() >= DexelSnapshotMinSegments ? DexelSnapshots : 0;
+    const double texels = DexelStock::Intervals * TexelBytes;
+    job.cardBytes = rays * (2 * texels + TexelBytes + snapshots * texels);
+    return job;
 }
 
 bool DexelSimulation::Update(
@@ -911,6 +945,9 @@ bool DexelSimulation::Update(
         if (mDexel.Sync(DexelMeshMsPerFrame)) {
             mMeshed = true;
         }
+        else if (LeaveCard()) {
+            return Update(segments, stock, pathStep, subStep);
+        }
         else {
             mBehind = true;
         }
@@ -919,6 +956,20 @@ bool DexelSimulation::Update(
     if (pathStep >= 0) {
         segments[pathStep]->SetStepNumber(subStep);
     }
+    return true;
+}
+
+bool DexelSimulation::LeaveCard()
+{
+    if (!mDexel.Overflowed()) {
+        return false;
+    }
+    Base::Console().message(
+        "CAM Simulator: this stock is cut into more pieces than the graphics card holds, so it is "
+        "cut on the processor.\n"
+    );
+    Free();
+    mOffCard = true;
     return true;
 }
 

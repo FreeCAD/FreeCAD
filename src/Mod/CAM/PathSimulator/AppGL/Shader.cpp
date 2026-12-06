@@ -198,6 +198,20 @@ void Shader::SetUniform1i(const char* name, int v) const
     }
 }
 
+void Shader::SetUniform1f(const char* name, float v) const
+{
+    if (const int loc = UniformAt(name); loc >= 0) {
+        glUniform1f(loc, v);
+    }
+}
+
+void Shader::SetUniform2f(const char* name, float x, float y) const
+{
+    if (const int loc = UniformAt(name); loc >= 0) {
+        glUniform2f(loc, x, y);
+    }
+}
+
 void Shader::SetUniform3f(const char* name, const vec3 v) const
 {
     if (const int loc = UniformAt(name); loc >= 0) {

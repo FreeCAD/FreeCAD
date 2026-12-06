@@ -47,23 +47,27 @@ struct DexelRefine
 // material intervals as sorted ends with a normal at each. A cut subtracts the tool's sweep from
 // every ray it crosses, and only the changed surface is remeshed, so frame cost stays flat.
 // Where fine tools cut, and where moves come near the model's faces, blocks get finer fine
-// patches (2, 4 or 8 times closer).
-// Cutting runs on the processor (DexelCutter). OpenGL 2.1 and GLSL 1.20 only.
+// patches (2, 4 or 8 times closer), processor only.
+// Cutting runs on the processor (DexelCutter) or on the graphics card in float textures (six
+// intervals per ray), as the CAM preferences choose. OpenGL 2.1 and GLSL 1.20 only.
 class DexelStock
 {
 public:
-    // the fewest ends a grid keeps per ray
+    // ends per ray on the graphics card, and the fewest a grid keeps on the processor
     static constexpr int Ends = DexelCutter::Ends;
+    // intervals per ray on the graphics card
+    static constexpr int Intervals = Ends / 2;
 
     ~DexelStock();
 
     // Set up from the stock's mesh, part coordinates, rays resolution apart and closer where refine
-    // asks. Needs a current GL context; false if it lacks what is needed (the simulation then uses
-    // CSG).
+    // asks. Cuts on the processor when cpu is set, the card cannot cut, or there are fine patches.
+    // Needs a current GL context; false if it lacks what is needed (the simulation then uses CSG).
     bool Init(
         const std::vector<Vertex>& verts,
         const std::vector<unsigned short>& indices,
         float resolution,
+        bool cpu,
         const std::vector<DexelRefine>& refine = {}
     );
     // The rays Init would set up for a stock from lo to hi, resolution apart: those of the three
@@ -95,22 +99,30 @@ public:
     int SaveSnapshot();
     void RestoreSnapshot(int index);
 
-    // Cut away what drawSweep draws; [lo, hi] is its box (part frame).
+    // Cut away what drawSweep draws with the shader Cut sets up; [lo, hi] is its box (part frame).
     // along is the axis the tool's axis runs along (0, 1 or 2), or -1 (see DexelCutter).
     void Cut(const vec3 lo, const vec3 hi, const std::function<void()>& drawSweep, int along = -1);
 
     // True when the box reaches no material as set up; cuts only remove, so nothing there changes.
     bool MissesMaterial(const vec3 lo, const vec3 hi) const;
 
-    // Run the cuts collected so far.
+    // Run the cuts collected so far, when cutting on the processor.
     void Flush();
-    // the number of cuts collected and not yet run
+    // the number of cuts collected and not yet run (processor only)
     int Pending() const
     {
-        return mCutter.Pending();
+        return mCpu ? mCutter.Pending() : 0;
     }
+    bool OnProcessor() const
+    {
+        return mCpu;
+    }
+    // True if a ray on the graphics card needed more intervals than it holds, so the stock is no
+    // longer right: set it up again on the processor.
+    bool Overflowed();
 
     // Bring the mesh up to date with the cuts, spending about budgetMs; true when up to date.
+    // Makes no mesh of a stock that overflowed.
     bool Sync(double budgetMs);
     // whether part of the mesh is waiting to be made again: cut, or shown finer or coarser
     bool MeshPending() const
@@ -136,19 +148,25 @@ public:
 
 
 private:
+    // Textures per set on the graphics card: ends in three RGBA textures, packed normals in three.
+    static constexpr int SetTextures = 6;
+
     struct Grid: DexelCutter::GridLayout
     {
         // a fine patch's level and its column of blocks along a and b; 0 for the stock's grids
         int level = 0;
         int column[2] = {0, 0};
+        // Graphics card only: a cut reads set 0, writes set 1, then copies back into set 0.
+        unsigned int tex[2][SetTextures] = {};
+        unsigned int fbo[2] = {};
         std::vector<float> initEnds;     // the ends as set up, stride per ray, for Reset
         std::vector<float> initNormals;  // their packed normals, same layout
-        std::vector<float> ends;         // the ends as cut
+        std::vector<float> ends;         // the ends as cut (read back from the card for the mesh)
         std::vector<float> normals;
-        // Ends per ray, grown up to MaxEnds.
+        // Ends per ray: twelve on the graphics card; on the processor grown up to MaxEnds.
         int stride = Ends;
         std::vector<char> initLossy;  // one flag per ray that lost detail, as set up
-        std::vector<char> lossy;      // and as cut
+        std::vector<char> lossy;      // and as cut, on the processor
     };
     // Double the ends per ray of grid i; false if already at the most.
     bool Grow(int i);
@@ -157,6 +175,7 @@ private:
         const std::vector<Vertex>& verts,
         const std::vector<unsigned int>& indices,
         float resolution,
+        bool cpu,
         const std::vector<DexelRefine>& refine
     );
     // Sets block levels from refine and makes a fine patch per refined column, within budget.
@@ -170,8 +189,36 @@ private:
     );
     // Marks the cells of mOccupied that hold material as the stock is set up.
     void MarkOccupied();
+    void UploadInitialRays(Grid& g, int set);
+    // attach a texture set to the bound framebuffer's color attachments 0-5
+    static void AttachSet(const unsigned int tex[SetTextures]);
+    // Activates a pass's shader on g: names[i] reads unit i, set[i] for the first count, then the
+    // two capture textures if capture.
+    void StartPass(
+        Shader& shader,
+        const Grid& g,
+        const char* const names[],
+        const unsigned int* set,
+        int count,
+        bool capture
+    ) const;
+    // bind the full-target quad to vertex attributes 0 and 1
+    void BindQuad() const;
+    void ReadBack(Grid& g, const int rect[4]);
+    void SetupCapture(const Grid& g);
+    // Captures, per ray of g in rect, the first entry into and last exit from what draw draws.
+    void CaptureSweep(const Grid& g, const int rect[4], const std::function<void()>& draw);
+    // Captures draw over each grid [lo, hi] reaches and runs pass after each, restoring GL state.
+    void ForEachCapture(
+        const vec3 lo,
+        const vec3 hi,
+        const std::function<void()>& draw,
+        const std::function<void(Grid&)>& pass
+    );
+    void CutOnCard(const vec3 lo, const vec3 hi, const std::function<void()>& drawSweep, int along);
     // runs pass once for each convex band of the shapes it draws, with Shape::sBand set
     static void ForEachBand(const std::function<void()>& pass);
+    bool GridRect(const Grid& g, const vec3 lo, const vec3 hi, int rect[4]) const;
 
     bool mValid = false;
     float mRes = 1.f;
@@ -193,12 +240,34 @@ private:
     int mOccupiedDims[3] = {0, 0, 0};
     float mOccupiedCell = 1.f;
 
-    Shader mMeshShader;
+    unsigned int mCaptureFbo = 0;
+    unsigned int mCaptureTex[2] = {};  // per ray: the sweep's nearest entry, and farthest exit
+    unsigned int mCaptureDepth = 0;
+    int mCaptureW = 0;
+    int mCaptureH = 0;
+    unsigned int mQuadVbo = 0;
 
+    Shader mCaptureShader;
+    Shader mSubtractShader;
+    Shader mMeshShader;
+    Shader mCopyShader;
+
+    struct GpuSnapshot
+    {
+        unsigned int tex[3][SetTextures] = {};
+        unsigned int fbo[3] = {};
+        bool cutAcross[3] = {};  // mCutAcross when saved
+    };
+    void CopyGrid(const Grid& g, const unsigned int src[SetTextures], unsigned int dstFbo);
     void FreeSnapshots();
+    void FreeLastGpuSnapshot();
+    std::vector<GpuSnapshot> mGpuSnapshots;
 
     DexelMesher mMesher;
 
+    // Cut on the processor (default) or graphics card. On the processor the rays live only in the
+    // mesher's copies and the card only draws; the threads outpace a modest card.
+    bool mCpu = true;
     DexelCutter mCutter;
     struct CpuSnapshot
     {
@@ -212,6 +281,12 @@ private:
         bool cutAcross[3] = {};  // mCutAcross when saved
     };
     std::vector<CpuSnapshot> mCpuSnapshots;
+    void CatchUpCpuCopy();
+    bool mOverflowed = false;  // see Overflowed
+    // Graphics card only: cut since the last read back, within [mPendingLo, mPendingHi].
+    bool mPending = false;
+    vec3 mPendingLo = {0, 0, 0};
+    vec3 mPendingHi = {0, 0, 0};
 };
 
 }  // namespace CAMSimulator
