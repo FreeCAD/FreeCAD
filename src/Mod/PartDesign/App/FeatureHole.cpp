@@ -646,6 +646,23 @@ Hole::Hole()
     );
     CustomThreadClearance.setConstraints(&clearanceRange);
 
+    ADD_PROPERTY_TYPE(
+        UseCustomDrillDiameter,
+        (false),
+        "Hole",
+        App::Prop_None,
+        "Use custom drill diameter for threaded holes"
+    );
+
+    ADD_PROPERTY_TYPE(
+        CustomDrillDiameter,
+        (0.0),
+        "Hole",
+        App::Prop_None,
+        "Custom drill diameter (overrides the standard tap drill)"
+    );
+    CustomDrillDiameter.setConstraints(&diameterRange);
+
     // Defaults to circles & arcs so that older files are kept intact
     // while new file get points, circles and arcs set in setupObject()
     ADD_PROPERTY_TYPE(
@@ -960,6 +977,31 @@ double Hole::getThreadClassClearance() const
     return 0.0;
 }
 
+// Between the thread root and major diameter as built by makeThread()
+bool Hole::isCustomDrillDiameterValid() const
+{
+    double pitch = getThreadPitch();
+    double clearance = 0.0;
+    if (ModelThread.getValue()) {
+        clearance = UseCustomThreadClearance.getValue() ? CustomThreadClearance.getValue()
+                                                        : getThreadClassClearance();
+    }
+    double majorDiameter = threadDescription[ThreadType.getValue()][ThreadSize.getValue()].diameter;
+    double crestDiameter = majorDiameter + clearance;
+
+    std::string threadTypeStr = ThreadType.getValueAsString();
+    double threadHeight = 7 * std::sqrt(3) / 2 * pitch / 8;
+    if (threadTypeStr == "BSP" || threadTypeStr == "BSW" || threadTypeStr == "BSF") {
+        threadHeight = 5 * 0.960491 * pitch / 6;
+    }
+
+    // makeThread() insets the root and rounds the BSP crest, so stay clear of both
+    constexpr double margin = 1e-2;
+    double diameter = CustomDrillDiameter.getValue();
+    return diameter >= crestDiameter - 2 * threadHeight + margin
+        && diameter <= std::min(majorDiameter, crestDiameter) - margin;
+}
+
 // Calculates the distance between the bottom hole and the bottom most thread.
 // This is defined in DIN 76-1, there are 3 possibilities:
 // mode=1 (default), For normal cases e1 is wanted.
@@ -1250,9 +1292,19 @@ void Hole::updateDiameterParam()
     if (threadType > 0 && threadSize > 0) {
         ThreadDiameter.setValue(threadDescription[threadType][threadSize].diameter);
     }
-    if (auto opt = determineDiameter()) {
-        Diameter.setValue(opt.value());
+    auto opt = determineDiameter();
+    if (!opt) {
+        return;
     }
+    if (Threaded.getValue() && UseCustomDrillDiameter.getValue()) {
+        // like the hole cut, a value that no longer fits restarts from the standard one
+        if (!isRestoring() && !isCustomDrillDiameterValid()) {
+            CustomDrillDiameter.setValue(opt.value());
+        }
+        Diameter.setValue(CustomDrillDiameter.getValue());
+        return;
+    }
+    Diameter.setValue(opt.value());
 }
 
 double Hole::getThreadProfileAngle()
@@ -1334,6 +1386,7 @@ void Hole::onChanged(const App::Property* prop)
             Threaded.setValue(false);
             ModelThread.setValue(false);
             UseCustomThreadClearance.setValue(false);
+            UseCustomDrillDiameter.setValue(false);
             ThreadFit.setEnums(ClearanceNoneEnums);
         }
         else if (type == "ISOMetricProfile") {
@@ -1401,6 +1454,10 @@ void Hole::onChanged(const App::Property* prop)
         CustomThreadClearance.setReadOnly(
             !UseCustomThreadClearance.getValue() || UseCustomThreadClearance.isReadOnly()
         );
+        UseCustomDrillDiameter.setReadOnly(isNone || !isThreaded);
+        CustomDrillDiameter.setReadOnly(
+            !UseCustomDrillDiameter.getValue() || UseCustomDrillDiameter.isReadOnly()
+        );
 
         std::string holeCutTypeStr;
         if (HoleCutType.isValid()) {
@@ -1464,6 +1521,8 @@ void Hole::onChanged(const App::Property* prop)
             ModelThread.setReadOnly(false);
             UseCustomThreadClearance.setReadOnly(false);
             CustomThreadClearance.setReadOnly(!UseCustomThreadClearance.getValue());
+            UseCustomDrillDiameter.setReadOnly(false);
+            CustomDrillDiameter.setReadOnly(!UseCustomDrillDiameter.getValue());
             ThreadDepthType.setReadOnly(false);
             ThreadDepth.setReadOnly(std::string(ThreadDepthType.getValueAsString()) != "Dimension");
             if (Tapered.getValue() && TaperedAngle.getValue() == 90) {
@@ -1484,6 +1543,8 @@ void Hole::onChanged(const App::Property* prop)
             ModelThread.setReadOnly(true);
             UseCustomThreadClearance.setReadOnly(true);
             CustomThreadClearance.setReadOnly(true);
+            UseCustomDrillDiameter.setReadOnly(true);
+            CustomDrillDiameter.setReadOnly(true);
             ThreadDepthType.setReadOnly(true);
             ThreadDepth.setReadOnly(true);
         }
@@ -1640,6 +1701,17 @@ void Hole::onChanged(const App::Property* prop)
     else if (prop == &CustomThreadClearance) {
         updateDiameterParam();
     }
+    else if (prop == &UseCustomDrillDiameter) {
+        updateDiameterParam();
+        CustomDrillDiameter.setReadOnly(
+            !UseCustomDrillDiameter.getValue() || UseCustomDrillDiameter.isReadOnly()
+        );
+    }
+    else if (prop == &CustomDrillDiameter) {
+        if (Threaded.getValue() && UseCustomDrillDiameter.getValue()) {
+            Diameter.setValue(CustomDrillDiameter.getValue());
+        }
+    }
 
     ProfileBased::onChanged(prop);
 }
@@ -1721,6 +1793,7 @@ short Hole::mustExecute() const
         || Depth.isTouched() || DrillPoint.isTouched() || DrillPointAngle.isTouched()
         || Tapered.isTouched() || TaperedAngle.isTouched() || ModelThread.isTouched()
         || UseCustomThreadClearance.isTouched() || CustomThreadClearance.isTouched()
+        || UseCustomDrillDiameter.isTouched() || CustomDrillDiameter.isTouched()
         || ThreadDepthType.isTouched() || ThreadDepth.isTouched() || BaseProfileType.isTouched()
         || StartType.isTouched() || StartOffset.isTouched() || StartReference.isTouched()) {
         return 1;
@@ -1756,6 +1829,8 @@ void Hole::updateProps()
     onChanged(&ModelThread);
     onChanged(&UseCustomThreadClearance);
     onChanged(&CustomThreadClearance);
+    onChanged(&UseCustomDrillDiameter);
+    onChanged(&CustomDrillDiameter);
     onChanged(&ThreadDepthType);
     onChanged(&ThreadDepth);
     onChanged(&BaseProfileType);
@@ -1797,6 +1872,14 @@ App::DocumentObjectExecReturn* Hole::execute()
             return new App::DocumentObjectExecReturn(
                 QT_TRANSLATE_NOOP("Exception", "Hole error: Diameter too small")
             );
+        }
+        if (Threaded.getValue() && UseCustomDrillDiameter.getValue()
+            && !isCustomDrillDiameterValid()) {
+            return new App::DocumentObjectExecReturn(QT_TRANSLATE_NOOP(
+                "Exception",
+                "Hole error: Custom drill diameter must be larger than the thread root "
+                "and smaller than the thread major diameter"
+            ));
         }
         std::string method(DepthType.getValueAsString());
         double length = 0.0;
