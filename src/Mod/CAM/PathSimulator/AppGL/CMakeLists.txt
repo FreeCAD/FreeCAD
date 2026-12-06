@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 set(CAMSimulator_LIBS
     Path
@@ -51,12 +52,20 @@ SET(CAMSimulator_SRCS_Core
     SimDisplay.h
     SimShapes.cpp
     SimShapes.h
+    SimRotary.cpp
+    SimRotary.h
+    SimTimeline.cpp
+    SimTimeline.h
     StockObject.cpp
     StockObject.h
+    StockCache.cpp
+    StockCache.h
     SolidObject.cpp
     SolidObject.h
     Texture.cpp
     Texture.h
+    TimelineWidgets.cpp
+    TimelineWidgets.h
     TextureLoader.cpp
     TextureLoader.h
     ViewCAMSimulator.cpp
@@ -105,11 +114,9 @@ if(FREECAD_USE_PCH)
     set_source_files_properties(${CAMSimulator_SRCS_Core} PROPERTIES SKIP_PRECOMPILE_HEADERS TRUE)
 endif(FREECAD_USE_PCH)
 
-if (FREECAD_WARN_ERROR)
-    target_compile_warn_error(CAMSimulator)
-endif()
+target_compile_warn_error(CAMSimulator)
 
-SET_BIN_DIR(CAMSimulator CAMSimulator /Mod/CAM)
+SET_BIN_DIR(CAMSimulator)
 SET_PYTHON_PREFIX_SUFFIX(CAMSimulator)
 
 INSTALL(TARGETS CAMSimulator DESTINATION ${CMAKE_INSTALL_LIBDIR})

@@ -39,9 +39,6 @@ ${LangFileString} SecDesktopDescription "Значок FreeCAD на рабоче�
 #${LangFileString} RunConfigureFailed "Не удалось выполнить сценарий настройки"
 ${LangFileString} InstallRunning "Установщик уже запущен!"
 ${LangFileString} AlreadyInstalled "FreeCAD ${APP_SERIES_KEY2} уже установлен!$\r$\n\
-				Установка поверх существующих установок не рекомендуется, если установленная версия$\r$\n\
-				является тестовым выпуском или у вас возникли проблемы с существующей установкой FreeCAD.$\r$\n\
-				В этих случаях лучше переустановить FreeCAD.$\r$\n\
 				Вы все равно хотите установить FreeCAD поверх существующей версии?"
 ${LangFileString} NewerInstalled "Вы пытаетесь установить более старую версию FreeCAD, чем уже установленная.$\r$\n\
 				  Если вы действительно хотите этого, то сначала необходимо удалить существующий FreeCAD $OldVersionNumber."
@@ -68,3 +65,5 @@ ${LangFileString} DialogUnPreferences 'You chose to delete the FreeCADs user con
 						This will also delete all installed FreeCAD addons.$\r$\n\
 						Do you agree with this?'
 ${LangFileString} SecUnProgramFilesDescription "Удалить FreeCAD и все его компоненты."
+
+${LangFileString} DirNotEmptyWarning "The selected folder '$INSTDIR' is not empty. Choose an empty folder."

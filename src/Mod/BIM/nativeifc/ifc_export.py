@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2024 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2024 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import tempfile
 
@@ -42,6 +39,20 @@ from . import ifc_tools
 PARAMS = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/NativeIFC")
 
 
+def add_freecad_storey_pset(obj, product, ifcfile):
+    """Persists storey-only FreeCAD properties used during NativeIFC recreation."""
+
+    properties = {}
+    if "Height" in obj.PropertiesList:
+        properties["FreeCAD_Height"] = get_scaled_value(obj.Height.Value, ifcfile)
+    if "LevelOffset" in obj.PropertiesList:
+        properties["FreeCAD_LevelOffset"] = get_scaled_value(obj.LevelOffset.Value, ifcfile)
+    if not properties:
+        return
+    pset = ifc_tools.api_run("pset.add_pset", ifcfile, product=product, name="FreeCADPropertySet")
+    ifc_tools.api_run("pset.edit_pset", ifcfile, pset=pset, properties=properties)
+
+
 def get_export_preferences(ifcfile, preferred_context=None, create=None):
     """returns a preferences dict for exportIFC.
     Preferred context can either indicate a ContextType like 'Model' or 'Plan',
@@ -51,7 +62,7 @@ def get_export_preferences(ifcfile, preferred_context=None, create=None):
     if the exact context is not found, a new one is created"""
 
     prefs = exportIFC.getPreferences()
-    prefs["SCHEMA"] = ifcfile.wrapped_data.schema_name()
+    prefs["SCHEMA"] = ifcfile.schema_identifier
     s = ifcopenshell.util.unit.calculate_unit_scale(ifcfile)
     # the above lines yields meter -> file unit scale factor. We need mm
     prefs["SCALE_FACTOR"] = 0.001 / s
@@ -163,6 +174,14 @@ def create_product(obj, parent, ifcfile, ifcclass=None):
     product = ifc_tools.api_run("root.create_entity", ifcfile, ifc_class=ifcclass, name=name)
     ifc_tools.set_attribute(ifcfile, product, "Description", description)
     ifc_tools.set_attribute(ifcfile, product, "ObjectPlacement", placement)
+    if ifcclass == "IfcBuildingStorey":
+        ifc_tools.set_attribute(
+            ifcfile,
+            product,
+            "Elevation",
+            get_scaled_value(obj.Placement.Base.z, ifcfile),
+        )
+        add_freecad_storey_pset(obj, product, ifcfile)
     # TODO below cannot be used at the moment because the ArchIFC exporter returns an
     # IfcProductDefinitionShape already and not an IfcShapeRepresentation
     # ifc_tools.api_run("geometry.assign_representation", ifcfile, product=product, representation=representation)

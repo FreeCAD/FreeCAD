@@ -1,2 +1,2 @@
 setup_qt_test(DlgVersionMigrator)
-setup_qt_test(DlgExpressionInput)
+setup_qt_test(DlgAddProperty)

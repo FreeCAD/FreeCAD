@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
 # ***************************************************************************
 # *   Copyright (c) 2009 Juergen Riegel <juergen.riegel@web.de>             *
 # *   Copyright (c) 2020 Bernd Hahnebach <bernd@bimstatik.org>              *
@@ -52,11 +54,7 @@ from femguiutils.migrate_gui import FemMigrateGui
 # migrate old FEM Gui objects
 sys.meta_path.append(FemMigrateGui())
 
-
-# add FEM Gui unit tests
-# Disabled on 2025-10-30 because of unexplained failing CI that appears to trace back to these
-# few tests. - chennes
-# FreeCAD.__unit_test__ += ["TestFemGui"]
+FreeCAD.__unit_test__ += ["TestFemGui"]
 
 
 class FemWorkbench(Workbench):

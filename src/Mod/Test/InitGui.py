@@ -93,11 +93,19 @@ Gui.addWorkbench(TestWorkbench())
 
 # Base system tests
 FreeCAD.__unit_test__ += [
-    "Workbench",
-    "Menu",
-    "Menu.MenuDeleteCases",
-    "Menu.MenuCreateCases",
-    "GuiDocument",
+    "TestWorkbench",
+    "TestMenu",
+    "TestGuiDocument",
+    "TestGuiRecompute",
+    "TestPySideUic",
+    "TestTreeSelection",
+    "TestView3DFramebufferCapture",
+    "TestGroupVisibilityRestoreGui",
+    "TestGraphicsViewWrapping",
+    "TestMDIView",
     "TestRubberbandSelection",
-    "TestCoinSelectionVisual",
+    "TestSelectionVisual",
+    "TestCornerAxisCrossVisual",
+    "TestCoinNodeSnapshots",
+    "TestViewProviderLink",
 ]

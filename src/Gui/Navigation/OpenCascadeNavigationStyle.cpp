@@ -1,25 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-/***************************************************************************
- *   Copyright (c) 2015 Kirill Gavrilov <kirill.gavrilov@opencascade.com>  *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+// SPDX-FileCopyrightText: 2015 Kirill Gavrilov
+// SPDX-FileNotice: Part of the FreeCAD project.
+
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 
 #include <Inventor/nodes/SoCamera.h>
@@ -85,6 +83,7 @@ SbBool OpenCascadeNavigationStyle::processSoEvent(const SoEvent* const ev)
     // event, we only need this flag to see if any processing happened
     // at all.
     SbBool processed = false;
+    bool triedSelectionDrag = false;
 
     const ViewerMode curmode = this->currentmode;
     ViewerMode newmode = curmode;
@@ -205,9 +204,9 @@ SbBool OpenCascadeNavigationStyle::processSoEvent(const SoEvent* const ev)
         this->lockrecenter = true;
         const auto event = (const SoLocation2Event*)ev;
         // Ctrl+LMB drag zooms in this style, so only plain LMB should start box selection.
-        if (this->currentmode == NavigationStyle::SELECTION && this->button1down && !this->ctrldown
-            && tryStartBoxSelection(event)) {
-            processed = true;
+        if (this->currentmode == NavigationStyle::SELECTION && this->button1down && !this->ctrldown) {
+            triedSelectionDrag = true;
+            processed = handleSelectionDragMotion(event, newmode);
         }
         else if (this->currentmode == NavigationStyle::ZOOMING) {
             // OCCT uses horizontal mouse position, not vertical
@@ -259,7 +258,7 @@ SbBool OpenCascadeNavigationStyle::processSoEvent(const SoEvent* const ev)
             break;
         case CTRLDOWN | BUTTON1DOWN:
         case BUTTON1DOWN:
-            if (newmode != NavigationStyle::ZOOMING) {
+            if (newmode != NavigationStyle::ZOOMING && newmode != NavigationStyle::INTERACT) {
                 newmode = NavigationStyle::SELECTION;
             }
             break;
@@ -307,7 +306,7 @@ SbBool OpenCascadeNavigationStyle::processSoEvent(const SoEvent* const ev)
 
     // If not handled in this class, pass on upwards in the inheritance
     // hierarchy.
-    if (!processed) {
+    if (!processed && !triedSelectionDrag) {
         processed = inherited::processSoEvent(ev);
     }
 

@@ -39,9 +39,6 @@ ${LangFileString} SecDesktopDescription "A FreeCAD icon on the desktop."
 #${LangFileString} RunConfigureFailed "Could not run configure script."
 ${LangFileString} InstallRunning "The installer is already running!"
 ${LangFileString} AlreadyInstalled "FreeCAD ${APP_SERIES_KEY2} is already installed!$\r$\n\
-				Installing over existing installations is not recommended if the installed version$\r$\n\
-				is a test release or if you have problems with your existing FreeCAD installation.$\r$\n\
-				In these cases better reinstall FreeCAD.$\r$\n\
 				Do you nevertheless want to install FreeCAD over the existing version?"
 ${LangFileString} NewerInstalled "You are trying to install an older version of FreeCAD than what you have installed.$\r$\n\
 				  If you really want this, you must uninstall the existing FreeCAD $OldVersionNumber before."
@@ -69,3 +66,8 @@ ${LangFileString} DialogUnPreferences 'You chose to delete the FreeCAD user conf
 						preferences for all versions of FreeCAD.$\r$\n\
 						Are you sure you want to proceed?'
 ${LangFileString} SecUnProgramFilesDescription "Uninstall FreeCAD and all of its components."
+
+${LangFileString} DirNotEmptyWarning "This folder already contains files or folders:$\r$\n$INSTDIR$\r$\n$\r$\nChoose an empty folder to install FreeCAD."
+${LangFileString} UnsafeLegacyFolder "Removing the old copy of FreeCAD could delete other files in this folder:$\r$\n$RegisteredDir$\r$\n$\r$\nRun Setup again and choose a new, empty folder. Then clean up the old folder by hand. Keep anything that isn't part of FreeCAD, and don't run the old uninstaller."
+${LangFileString} RegisteredUninstallFailed "Setup couldn't remove the old copy of FreeCAD, so it didn't install the new one."
+${LangFileString} InvalidInstallPath "FreeCAD Setup couldn't open this folder:$\r$\n$INSTDIR"

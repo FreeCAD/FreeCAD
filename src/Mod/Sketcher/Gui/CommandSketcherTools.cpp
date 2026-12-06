@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2014 Abdullah Tahiri
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2014 Abdullah Tahiri <abdullah.tahiri.yo@gmail.com>     *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <FCConfig.h>
 
@@ -248,6 +245,13 @@ bool copySelectionToClipboard(Sketcher::SketchObject* obj)
         Sketcher::PythonConverter::Mode::OmitInternalGeometry);
 
     // Export constraints of selected geos.
+    // Map each original geo id once; remapping in-place can cascade when new ids overlap old ids.
+    std::unordered_map<int, int> copiedGeoIds;
+    copiedGeoIds.reserve(listOfGeoId.size());
+    for (size_t j = 0; j < listOfGeoId.size(); j++) {
+        copiedGeoIds.emplace(listOfGeoId[j], static_cast<int>(j));
+    }
+
     std::vector<std::unique_ptr<Sketcher::Constraint>> shapeConstraints;
     for (auto constr : obj->Constraints.getValues()) {
 
@@ -274,12 +278,10 @@ bool copySelectionToClipboard(Sketcher::SketchObject* obj)
         }
 
         std::unique_ptr<Constraint> temp(constr->copy());
-        for (size_t j = 0; j < listOfGeoId.size(); j++) {
-            for (int i = 0; temp->hasElement(i); ++i) {
-                int geoid = temp->getGeoId(i);
-                if (geoid != GeoEnum::GeoUndef && geoid == listOfGeoId[j]) {
-                    temp->setGeoId(i, j);
-                }
+        for (int i = 0; temp->hasElement(i); ++i) {
+            const auto mappedGeoId = copiedGeoIds.find(temp->getGeoId(i));
+            if (mappedGeoId != copiedGeoIds.end()) {
+                temp->setGeoId(i, mappedGeoId->second);
             }
         }
         shapeConstraints.push_back(std::move(temp));
@@ -909,6 +911,8 @@ void CmdSketcherSelectElementsAssociatedWithConstraints::activated(int iMsg)
                     ss.str(std::string());
 
                     switch (vals[ConstrId]->FirstPos) {
+                        case Sketcher::PointPos::NumPointPos:
+                            break;
                         case Sketcher::PointPos::none:
                             ss << "Edge" << vals[ConstrId]->First + 1;
                             break;
@@ -928,6 +932,8 @@ void CmdSketcherSelectElementsAssociatedWithConstraints::activated(int iMsg)
                     ss.str(std::string());
 
                     switch (vals[ConstrId]->SecondPos) {
+                        case Sketcher::PointPos::NumPointPos:
+                            break;
                         case Sketcher::PointPos::none:
                             ss << "Edge" << vals[ConstrId]->Second + 1;
                             break;
@@ -948,6 +954,8 @@ void CmdSketcherSelectElementsAssociatedWithConstraints::activated(int iMsg)
                     ss.str(std::string());
 
                     switch (vals[ConstrId]->ThirdPos) {
+                        case Sketcher::PointPos::NumPointPos:
+                            break;
                         case Sketcher::PointPos::none:
                             ss << "Edge" << vals[ConstrId]->Third + 1;
                             break;
@@ -2505,7 +2513,7 @@ CmdSketcherRotate::CmdSketcherRotate()
     sAppModule = "Sketcher";
     sGroup = "Sketcher";
     sMenuText = QT_TR_NOOP("Rotate / Polar Transform");
-    sToolTipText = QT_TR_NOOP("Rotates the selected geometry by creating 'n' copies, enabling circular pattern creation");
+    sToolTipText = QT_TR_NOOP("Rotates the selected geometry by creating 'n' total elements, enabling circular pattern creation");
     sWhatsThis = "Sketcher_Rotate";
     sStatusTip = sToolTipText;
     sPixmap = "Sketcher_Rotate";
@@ -2573,7 +2581,7 @@ CmdSketcherTranslate::CmdSketcherTranslate()
     sAppModule = "Sketcher";
     sGroup = "Sketcher";
     sMenuText = QT_TR_NOOP("Move / Array Transform");
-    sToolTipText = QT_TR_NOOP("Translates the selected geometries and enables the creation of 'i' * 'j' copies");
+    sToolTipText = QT_TR_NOOP("Translates the selected geometries and enables the creation of 'i' * 'j' total elements");
     sWhatsThis = "Sketcher_Translate";
     sStatusTip = sToolTipText;
     sPixmap = "Sketcher_Translate";

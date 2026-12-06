@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
 # ***************************************************************************
 # *   Copyright (c) 2018 Bernd Hahnebach <bernd@bimstatik.org>              *
 # *                                                                         *
@@ -35,6 +37,13 @@ import ObjectsFem
 from . import support_utils as testtools
 from .support_utils import fcc_print
 
+try:
+    import pyNastran
+except ImportError:
+    pynastran_available = False
+else:
+    pynastran_available = True
+
 
 class TestObjectCreate(unittest.TestCase):
     fcc_print("import TestObjectCreate")
@@ -70,6 +79,8 @@ class TestObjectCreate(unittest.TestCase):
         # if FEM VTK post processing is disabled, we are not able to create VTK post objects
         vtk_objects_used = "BUILD_FEM_VTK" in FreeCAD.__cmake__
         count_defmake = testtools.get_defmake_count(vtk_objects_used)
+        if not pynastran_available:
+            count_defmake -= 1  # Mystran requires pyNastran
 
         # TODO if the children are added to the analysis, they show up twice on Tree
         # thus they are not added to the analysis group ATM
@@ -1201,34 +1212,48 @@ def create_all_fem_objects_doc(doc):
     analysis = ObjectsFem.makeAnalysis(doc)
 
     analysis.addObject(ObjectsFem.makeConstantVacuumPermittivity(doc))
-    analysis.addObject(ObjectsFem.makeConstraintBearing(doc))
-    analysis.addObject(ObjectsFem.makeConstraintBodyHeatSource(doc))
-    analysis.addObject(ObjectsFem.makeConstraintContact(doc))
-    analysis.addObject(ObjectsFem.makeConstraintCurrentDensity(doc))
-    analysis.addObject(ObjectsFem.makeConstraintDisplacement(doc))
-    analysis.addObject(ObjectsFem.makeConstraintElectromagnetic(doc))
-    analysis.addObject(ObjectsFem.makeConstraintElectricChargeDensity(doc))
-    analysis.addObject(ObjectsFem.makeConstraintFixed(doc))
-    analysis.addObject(ObjectsFem.makeConstraintRigidBody(doc))
-    analysis.addObject(ObjectsFem.makeConstraintFlowVelocity(doc))
-    analysis.addObject(ObjectsFem.makeConstraintFluidBoundary(doc))
-    analysis.addObject(ObjectsFem.makeConstraintSpring(doc))
-    analysis.addObject(ObjectsFem.makeConstraintForce(doc))
-    analysis.addObject(ObjectsFem.makeConstraintGear(doc))
-    analysis.addObject(ObjectsFem.makeConstraintHeatflux(doc))
-    analysis.addObject(ObjectsFem.makeConstraintInitialFlowVelocity(doc))
-    analysis.addObject(ObjectsFem.makeConstraintInitialPressure(doc))
-    analysis.addObject(ObjectsFem.makeConstraintInitialTemperature(doc))
-    analysis.addObject(ObjectsFem.makeConstraintMagnetization(doc))
-    analysis.addObject(ObjectsFem.makeConstraintPlaneRotation(doc))
-    analysis.addObject(ObjectsFem.makeConstraintPressure(doc))
-    analysis.addObject(ObjectsFem.makeConstraintPulley(doc))
-    analysis.addObject(ObjectsFem.makeConstraintSectionPrint(doc))
-    analysis.addObject(ObjectsFem.makeConstraintSelfWeight(doc))
-    analysis.addObject(ObjectsFem.makeConstraintCentrif(doc))
-    analysis.addObject(ObjectsFem.makeConstraintTemperature(doc))
-    analysis.addObject(ObjectsFem.makeConstraintTie(doc))
-    analysis.addObject(ObjectsFem.makeConstraintTransform(doc))
+    analysis.addObject(ObjectsFem.makeConstraintBearing(doc, name="ConstraintBearing"))
+    analysis.addObject(
+        ObjectsFem.makeConstraintBodyHeatSource(doc, name="ConstraintBodyHeatSource")
+    )
+    analysis.addObject(ObjectsFem.makeConstraintContact(doc, name="ConstraintContact"))
+    analysis.addObject(
+        ObjectsFem.makeConstraintCurrentDensity(doc, name="ConstraintCurrentDensity")
+    )
+    analysis.addObject(ObjectsFem.makeConstraintDisplacement(doc, name="ConstraintDisplacement"))
+    analysis.addObject(
+        ObjectsFem.makeConstraintElectromagnetic(doc, name="ConstraintElectromagnetic")
+    )
+    analysis.addObject(
+        ObjectsFem.makeConstraintElectricChargeDensity(doc, name="ConstraintElectricChargeDensity")
+    )
+    analysis.addObject(ObjectsFem.makeConstraintFixed(doc, name="ConstraintFixed"))
+    analysis.addObject(ObjectsFem.makeConstraintRigidBody(doc, name="ConstraintRigidBody"))
+    analysis.addObject(ObjectsFem.makeConstraintFlowVelocity(doc, name="ConstraintFlowVelocity"))
+    analysis.addObject(ObjectsFem.makeConstraintFluidBoundary(doc, name="ConstraintFluidBoundary"))
+    analysis.addObject(ObjectsFem.makeConstraintSpring(doc, name="ConstraintSpring"))
+    analysis.addObject(ObjectsFem.makeConstraintForce(doc, name="ConstraintForce"))
+    analysis.addObject(ObjectsFem.makeConstraintGear(doc, name="ConstraintGear"))
+    analysis.addObject(ObjectsFem.makeConstraintHeatflux(doc, name="ConstraintHeatflux"))
+    analysis.addObject(
+        ObjectsFem.makeConstraintInitialFlowVelocity(doc, name="ConstraintInitialFlowVelocity")
+    )
+    analysis.addObject(
+        ObjectsFem.makeConstraintInitialPressure(doc, name="ConstraintInitialPressure")
+    )
+    analysis.addObject(
+        ObjectsFem.makeConstraintInitialTemperature(doc, name="ConstraintInitialTemperature")
+    )
+    analysis.addObject(ObjectsFem.makeConstraintMagnetization(doc, name="ConstraintMagnetization"))
+    analysis.addObject(ObjectsFem.makeConstraintPlaneRotation(doc, name="ConstraintPlaneRotation"))
+    analysis.addObject(ObjectsFem.makeConstraintPressure(doc, name="ConstraintPressure"))
+    analysis.addObject(ObjectsFem.makeConstraintPulley(doc, name="ConstraintPulley"))
+    analysis.addObject(ObjectsFem.makeConstraintSectionPrint(doc, name="ConstraintSectionPrint"))
+    analysis.addObject(ObjectsFem.makeConstraintSelfWeight(doc, name="ConstraintSelfWeight"))
+    analysis.addObject(ObjectsFem.makeConstraintCentrif(doc, name="ConstraintCentrif"))
+    analysis.addObject(ObjectsFem.makeConstraintTemperature(doc, name="ConstraintTemperature"))
+    analysis.addObject(ObjectsFem.makeConstraintTie(doc, name="ConstraintTie"))
+    analysis.addObject(ObjectsFem.makeConstraintTransform(doc, name="ConstraintTransform"))
 
     analysis.addObject(ObjectsFem.makeElementFluid1D(doc))
     analysis.addObject(ObjectsFem.makeElementGeometry1D(doc))
@@ -1283,7 +1308,8 @@ def create_all_fem_objects_doc(doc):
     analysis.addObject(ObjectsFem.makeSolverCalculiXCcxTools(doc))
     analysis.addObject(ObjectsFem.makeSolverCalculiX(doc))
     sol = analysis.addObject(ObjectsFem.makeSolverElmer(doc))[0]
-    analysis.addObject(ObjectsFem.makeSolverMystran(doc))
+    if pynastran_available:
+        analysis.addObject(ObjectsFem.makeSolverMystran(doc))
     analysis.addObject(ObjectsFem.makeSolverZ88(doc))
 
     ObjectsFem.makeEquationDeformation(doc, sol)

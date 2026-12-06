@@ -39,9 +39,6 @@ ${LangFileString} SecDesktopDescription "Піктограма FreeCAD на ст�
 #${LangFileString} RunConfigureFailed "Не вдалося виконати скрипт налаштування"
 ${LangFileString} InstallRunning "Засіб для встановлення вже працює!"
 ${LangFileString} AlreadyInstalled "FreeCAD ${APP_SERIES_KEY2} вже встановлено!$\r$\n\
-				Встановлення нової версії на місце вже встановлених не рекомендоване, якщо$\r$\n\
-				встановлено тестову версію або у вас виникають проблеми із уже встановленим FreeCAD.$\r$\n\
-				У таких випадках краще перевстановити FreeCAD.$\r$\n\
 				Чи хочете ви попри ці зауваження встановити FreeCAD на місце наявної версії?"
 ${LangFileString} NewerInstalled "Ви намагаєтеся встановити версію FreeCAD, яка є застарілою порівняно з вже встановленою.$\r$\n\
 				  Якщо ви хочете встановити застарілу версію, вам слід спочатку вилучити вже встановлений FreeCAD $OldVersionNumber."
@@ -68,3 +65,5 @@ ${LangFileString} DialogUnPreferences 'You chose to delete the FreeCADs user con
 						This will also delete all installed FreeCAD addons.$\r$\n\
 						Do you agree with this?'
 ${LangFileString} SecUnProgramFilesDescription "Вилучити FreeCAD і всі його компоненти."
+
+${LangFileString} DirNotEmptyWarning "The selected folder '$INSTDIR' is not empty. Choose an empty folder."

@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2017 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2017 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """BIM nudge commands"""
 
@@ -29,6 +26,27 @@ import FreeCADGui
 
 QT_TRANSLATE_NOOP = FreeCAD.Qt.QT_TRANSLATE_NOOP
 translate = FreeCAD.Qt.translate
+
+
+_IMPERIAL_SCHEMAS = {2, 3, 5, 7}
+_METRIC_NUDGE_PRESETS = ("1 mm", "5 mm", "1 cm", "5 cm", "10 cm", "50 cm")
+_IMPERIAL_NUDGE_PRESETS = ('1/16"', '1/8"', '1/4"', '1"', '6"', "1'")
+
+
+def get_unit_schema():
+    doc = FreeCAD.ActiveDocument
+    if doc is None:
+        return FreeCAD.Units.getSchema()
+    return doc.getEnumerationsOfProperty("UnitSystem").index(doc.UnitSystem)
+
+
+def get_nudge_presets():
+    """Return display labels and quantities for the active unit schema."""
+
+    presets = (
+        _IMPERIAL_NUDGE_PRESETS if get_unit_schema() in _IMPERIAL_SCHEMAS else _METRIC_NUDGE_PRESETS
+    )
+    return [(label, FreeCAD.Units.Quantity(label)) for label in presets]
 
 
 class BIM_Nudge:
@@ -48,30 +66,27 @@ class BIM_Nudge:
                 nudgeValue = statuswidget.nudge.text().replace("&", "")
                 dist = 0
                 if "auto" in nudgeValue.lower():
-                    unit = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Units").GetInt(
-                        "UserSchema", 0
-                    )
-                    if unit in [2, 3, 5, 7]:
-                        scale = [1.5875, 3.175, 6.35, 25.4, 152.4, 304.8]
+                    distances = [quantity for _label, quantity in get_nudge_presets()]
+                    if hasattr(FreeCADGui.getMainWindow().getActiveWindow(), "getSceneGraph"):
+                        viewsize = (
+                            FreeCADGui.ActiveDocument.ActiveView.getCameraNode()
+                            .getViewVolume()
+                            .getWidth()
+                        )
                     else:
-                        scale = [1, 5, 10, 50, 100, 500]
-                    viewsize = (
-                        FreeCADGui.ActiveDocument.ActiveView.getCameraNode()
-                        .getViewVolume()
-                        .getWidth()
-                    )
+                        viewsize = 4000
                     if viewsize < 250:
-                        dist = scale[0]
+                        dist = distances[0].Value
                     elif viewsize < 750:
-                        dist = scale[1]
+                        dist = distances[1].Value
                     elif viewsize < 4500:
-                        dist = scale[2]
+                        dist = distances[2].Value
                     elif viewsize < 8000:
-                        dist = scale[3]
+                        dist = distances[3].Value
                     elif viewsize < 25000:
-                        dist = scale[4]
+                        dist = distances[4].Value
                     else:
-                        dist = scale[5]
+                        dist = distances[5].Value
                     # u = FreeCAD.Units.Quantity(dist,FreeCAD.Units.Length).UserString
                     statuswidget.nudge.setText(translate("BIM", "Auto"))
                 else:
@@ -151,7 +166,7 @@ class BIM_Nudge_Up(BIM_Nudge):
     def GetResources(self):
         return {
             "MenuText": QT_TRANSLATE_NOOP("BIM_Nudge_Up", "Nudge Up"),
-            "Accel": "Alt+Up",
+            "Accel": "Alt+'",
         }
 
     def Activated(self):
@@ -171,7 +186,7 @@ class BIM_Nudge_Down(BIM_Nudge):
     def GetResources(self):
         return {
             "MenuText": QT_TRANSLATE_NOOP("BIM_Nudge_Down", "Nudge Down"),
-            "Accel": "Alt+Down",
+            "Accel": "Alt+;",
         }
 
     def Activated(self):
@@ -191,7 +206,7 @@ class BIM_Nudge_Left(BIM_Nudge):
     def GetResources(self):
         return {
             "MenuText": QT_TRANSLATE_NOOP("BIM_Nudge_Left", "Nudge Left"),
-            "Accel": "Alt+Left",
+            "Accel": "Alt+[",
         }
 
     def Activated(self):
@@ -211,7 +226,7 @@ class BIM_Nudge_Right(BIM_Nudge):
     def GetResources(self):
         return {
             "MenuText": QT_TRANSLATE_NOOP("BIM_Nudge_Right", "Nudge Right"),
-            "Accel": "Alt+Right",
+            "Accel": "Alt+]",
         }
 
     def Activated(self):

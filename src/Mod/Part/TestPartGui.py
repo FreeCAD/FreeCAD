@@ -22,90 +22,18 @@
 #   USA                                                                   *
 # **************************************************************************
 
-import os
-import sys
-import unittest
-import FreeCAD
-import FreeCADGui
-import Part
-import PartGui
-from PySide import QtWidgets
-
-
-def findDockWidget(name):
-    """Get a dock widget by name"""
-    mw = FreeCADGui.getMainWindow()
-    dws = mw.findChildren(QtWidgets.QDockWidget)
-    for dw in dws:
-        if dw.objectName() == name:
-            return dw
-    return None
-
-
-"""
-#---------------------------------------------------------------------------
-# define the test cases to test the FreeCAD Part module
-#---------------------------------------------------------------------------
-"""
 from parttests.ColorPerFaceTest import ColorPerFaceTest
 from parttests.ColorTransparencyTest import ColorTransparencyTest
 from parttests.TaskFaceAppearancesTest import TaskFaceAppearancesGuiTest
-
-
-# class PartGuiTestCases(unittest.TestCase):
-#    def setUp(self):
-#        self.Doc = FreeCAD.newDocument("PartGuiTest")
-#
-#    def testBoxCase(self):
-#        self.Box = self.Doc.addObject('Part::SketchObject','SketchBox')
-#        self.Box.addGeometry(Part.LineSegment(App.Vector(-99.230339,36.960674,0),App.Vector(69.432587,36.960674,0)))
-#        self.Box.addGeometry(Part.LineSegment(App.Vector(69.432587,36.960674,0),App.Vector(69.432587,-53.196629,0)))
-#        self.Box.addGeometry(Part.LineSegment(App.Vector(69.432587,-53.196629,0),App.Vector(-99.230339,-53.196629,0)))
-#        self.Box.addGeometry(Part.LineSegment(App.Vector(-99.230339,-53.196629,0),App.Vector(-99.230339,36.960674,0)))
-#
-#    def tearDown(self):
-#        #closing doc
-#        FreeCAD.closeDocument("PartGuiTest")
-class PartGuiViewProviderTestCases(unittest.TestCase):
-    def setUp(self):
-        self.Doc = FreeCAD.newDocument("PartGuiTest")
-
-    def testCanDropObject(self):
-        # https://github.com/FreeCAD/FreeCAD/pull/6850
-        box = self.Doc.addObject("Part::Box", "Box")
-        with self.assertRaises(TypeError):
-            box.ViewObject.canDragObject(0)
-        with self.assertRaises(TypeError):
-            box.ViewObject.canDropObject(0)
-        box.ViewObject.canDropObject()
-        with self.assertRaises(TypeError):
-            box.ViewObject.dropObject(box, 0)
-
-    def tearDown(self):
-        # closing doc
-        FreeCAD.closeDocument("PartGuiTest")
-
-
-class SectionCutTestCases(unittest.TestCase):
-    def setUp(self):
-        self.Doc = FreeCAD.newDocument("SectionCut")
-
-    def testOpenDialog(self):
-        box = self.Doc.addObject("Part::Box", "SectionCutBoxX")
-        comp = self.Doc.addObject("Part::Compound", "SectionCutCompound")
-        comp.Links = box
-        grp = self.Doc.addObject("App::DocumentObjectGroup", "SectionCutX")
-        grp.addObject(comp)
-        self.Doc.recompute()
-
-        FreeCADGui.runCommand("Part_SectionCut")
-        dw = findDockWidget("Section Cutting")
-        if dw:
-            box = dw.findChild(QtWidgets.QDialogButtonBox)
-            button = box.button(QtWidgets.QDialogButtonBox.Close)
-            button.click()
-        else:
-            print("No section cutting panel found")
-
-    def tearDown(self):
-        FreeCAD.closeDocument("SectionCut")
+from parttests.TestPartMirrorGui import PartMirrorGuiTestCases
+from parttests.TestProjectionOnSurfaceGui import ProjectionOnSurfaceTestCases
+from parttests.TestSectionCutGui import SectionCutTestCases
+from parttests.TestViewProviderGui import PartGuiViewProviderTestCases
+from TestPartPreview import (
+    TestExtensionRegisteredNameUnchanged,
+    TestMustRecomputePreviewRouting,
+    TestPreviewExtensionPython,
+    TestPreviewNodeAccess,
+    TestPreviewNodeAccessBeforeAttach,
+    TestPreviewProxyHooks,
+)

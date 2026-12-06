@@ -1,4 +1,4 @@
-﻿/*
+/*
 
 gui.nsh
 
@@ -44,7 +44,37 @@ BrandingText " "
 !insertmacro MULTIUSER_PAGE_INSTALLMODE
 
 # Specify the installation directory.
+!define MUI_PAGE_CUSTOMFUNCTION_LEAVE SelectInstallDir
 !insertmacro MUI_PAGE_DIRECTORY
+
+Function SelectInstallDir
+  Call ReadRegisteredDir
+  ${If} $RegisteredDir != ""
+  ${AndIf} $RegisteredDir == "$INSTDIR"
+    IfFileExists "$INSTDIR\${SETUP_UNINSTALLER}" 0 +3
+    MessageBox MB_YESNO|MB_ICONQUESTION "$(AlreadyInstalled)" IDYES +2
+    Abort
+    Return
+  ${EndIf}
+
+  ${DirState} "$INSTDIR" $0
+  ${If} $0 != 1
+    Return
+  ${EndIf}
+
+  ${GetFileName} "$INSTDIR" $0
+  ${If} $0 != "${APP_DIR}"
+    ${DirState} "$INSTDIR\${APP_DIR}" $0
+    ${If} $0 != 1
+      # Show the dedicated folder before the user confirms it.
+      StrCpy $INSTDIR "$INSTDIR\${APP_DIR}"
+      SendMessage $mui.DirectoryPage.Directory ${WM_SETTEXT} 0 "STR:$INSTDIR"
+      Abort
+    ${EndIf}
+  ${EndIf}
+
+  Call ValidateInstallDir
+FunctionEnd
 
 # Define which components to install.
 !insertmacro MUI_PAGE_COMPONENTS
@@ -57,17 +87,11 @@ BrandingText " "
 # Watch the components being installed.
 !insertmacro MUI_PAGE_INSTFILES
 
-# The option to run FreeCAD from the finish page is currently disabled because
-# it may run with Administrator privileges, therefore causing a different
-# user directory to be used. This could be fixed by creating a separate
-# process without UAC elevation.
-#!define MUI_FINISHPAGE_RUN_TEXT "$(FinishPageRun)"
-#!define MUI_FINISHPAGE_RUN "$INSTDIR\${APP_RUN}"
+!define MUI_FINISHPAGE_RUN_TEXT "$(FinishPageRun)"
+# Use explorer to launch freecad without elevated privileges
+!define MUI_FINISHPAGE_RUN $WINDIR\explorer.exe
+!define MUI_FINISHPAGE_RUN_PARAMETERS "$\"$INSTDIR\${APP_RUN}$\""
 
-!define MUI_FINISHPAGE_SHOWREADME
-!define MUI_FINISHPAGE_SHOWREADME_NOTCHECKED
-!define MUI_FINISHPAGE_SHOWREADME_FUNCTION StartFreeCAD
-!define MUI_FINISHPAGE_SHOWREADME_TEXT $(FinishPageRun)
 !define MUI_FINISHPAGE_LINK $(TEXT_FINISH_WEBSITE)
 !define MUI_FINISHPAGE_LINK_LOCATION "https://www.freecad.org/"
 #!define MUI_PAGE_CUSTOMFUNCTION_SHOW CheckDesktopShortcut

@@ -39,9 +39,6 @@ ${LangFileString} SecDesktopDescription "Masaüstüne bir FreeCAD ikonu koy."
 #${LangFileString} RunConfigureFailed "Yapılandırma programı çalıştırılamadı"
 ${LangFileString} InstallRunning "Kurulum programı zaten çalışıyor!"
 ${LangFileString} AlreadyInstalled "FreeCAD ${APP_SERIES_KEY2} kurulu zaten!$\r$\n\
-				Installing over existing installations is not recommended if the installed version$\r$\n\
-				is a test release or if you have problems with your existing FreeCAD installation.$\r$\n\
-				In these cases better reinstall FreeCAD.$\r$\n\
 				Dou you nevertheles want to install FreeCAD over the existing version?"
 ${LangFileString} NewerInstalled "You are trying to install an older version of FreeCAD than what you have installed.$\r$\n\
 				  If you really want this, you must uninstall the existing FreeCAD $OldVersionNumber before."
@@ -68,3 +65,5 @@ ${LangFileString} DialogUnPreferences 'You chose to delete the FreeCADs user con
 						This will also delete all installed FreeCAD addons.$\r$\n\
 						Do you agree with this?'
 ${LangFileString} SecUnProgramFilesDescription "Uninstall FreeCAD and all of its components."
+
+${LangFileString} DirNotEmptyWarning "The selected folder '$INSTDIR' is not empty. Choose an empty folder."

@@ -34,6 +34,7 @@
 #include <Base/Interpreter.h>
 
 #include "UiLoader.h"
+#include "PySideUicModulePy.h"
 #include "PythonWrapper.h"
 #include "WidgetFactory.h"
 
@@ -106,20 +107,7 @@ Py::Object wrapFromWidgetFactory(
 PySideUicModule::PySideUicModule()
     : Py::ExtensionModule<PySideUicModule>("PySideUic")
 {
-    add_varargs_method(
-        "loadUiType",
-        &PySideUicModule::loadUiType,
-        "PySide lacks the \"loadUiType\" command, so we have to convert the ui file to py code "
-        "in-memory first\n"
-        "and then execute it in a special frame to retrieve the form_class."
-    );
-    add_varargs_method("loadUi", &PySideUicModule::loadUi, "Addition of \"loadUi\" to PySide.");
-    add_varargs_method(
-        "createCustomWidget",
-        &PySideUicModule::createCustomWidget,
-        "Create custom widgets."
-    );
-    initialize("PySideUic helper module");  // register with Python
+    PySideUicModulePy::initialize(*this);
 }
 
 Py::Object PySideUicModule::loadUiType(const Py::Tuple& args)
@@ -128,36 +116,28 @@ Py::Object PySideUicModule::loadUiType(const Py::Tuple& args)
     PyObject* main = PyImport_AddModule("__main__");
     PyObject* dict = PyModule_GetDict(main);
     Py::Dict d(PyDict_Copy(dict), true);
-    Py::String uiFile(args.getItem(0));
-    std::string file = uiFile.as_string();
-    std::replace(file.begin(), file.end(), '\\', '/');
+    d.setItem("uiFile", args.getItem(0));
 
-    QString cmd;
-    QTextStream str(&cmd);
     // https://github.com/albop/dolo/blob/master/bin/load_ui.py
-    str << "import pyside2uic\n"
-        << "from PySide import QtCore, QtGui, QtWidgets\n"
-        << "import xml.etree.ElementTree as xml\n"
-        << "try:\n"
-        << "    from cStringIO import StringIO\n"
-        << "except Exception:\n"
-        << "    from io import StringIO\n"
-        << "\n"
-        << "uiFile = \"" << file.c_str() << "\"\n"
-        << "parsed = xml.parse(uiFile)\n"
-        << "widget_class = parsed.find('widget').get('class')\n"
-        << "form_class = parsed.find('class').text\n"
-        << "with open(uiFile, 'r') as f:\n"
-        << "    o = StringIO()\n"
-        << "    frame = {}\n"
-        << "    pyside2uic.compileUi(f, o, indent=0)\n"
-        << "    pyc = compile(o.getvalue(), '<string>', 'exec')\n"
-        << "    exec(pyc, frame)\n"
-        << "    #Fetch the base_class and form class based on their type in the xml from designer\n"
-        << "    form_class = frame['Ui_%s'%form_class]\n"
-        << "    base_class = eval('QtWidgets.%s'%widget_class)\n";
+    const char* cmd = R"(
+from PySide6 import __version_info__
+from PySide6.QtUiTools import loadUiType
+from PySide6 import QtCore, QtGui, QtWidgets
+import xml.etree.ElementTree as xml
+try:
+    from cStringIO import StringIO
+except Exception:
+    from io import StringIO
 
-    PyObject* result = PyRun_String((const char*)cmd.toLatin1(), Py_file_input, d.ptr(), d.ptr());
+# PySide 6.12 defaults to only looking for pyside6-uic beside sys.executable,
+# which won't work for portable installations.
+if __version_info__ >= (6, 12):
+    form_class, base_class = loadUiType(uiFile, path_search=True)
+else:
+    form_class, base_class = loadUiType(uiFile)
+)";
+
+    PyObject* result = PyRun_String(cmd, Py_file_input, d.ptr(), d.ptr());
     if (result) {
         Py_DECREF(result);
         if (d.hasKey("form_class") && d.hasKey("base_class")) {
@@ -226,7 +206,6 @@ QUiLoader::QUiLoader(QObject* parent)
     Base::PyGILStateLocker lock;
     PythonWrapper wrap;
     wrap.loadUiToolsModule();
-    // PyObject* module = PyImport_ImportModule("PySide2.QtUiTools");
     PyObject* module = PyImport_ImportModule("freecad.UiTools");
     if (module) {
         Py::Tuple args(1);

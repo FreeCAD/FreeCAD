@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2024 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2024 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """BIM wall command"""
 
@@ -144,8 +141,24 @@ class Arch_Wall:
             callback=self.getPoint,
             extradlg=self.taskbox(),
             title=translate("Arch", "First Point of Wall"),
+            hints=self.get_hints(),
         )
         FreeCADGui.draftToolBar.continueCmd.show()
+
+    def get_hints(self):
+        """Return status bar input hints for the current tool state."""
+        from draftguitools import gui_tool_utils
+
+        if not self.points:
+            label = translate("Arch", "%1 pick first point")
+        else:
+            label = translate("Arch", "%1 pick next point")
+        return (
+            [FreeCADGui.InputHint(label, FreeCADGui.UserInput.MouseLeft)]
+            + gui_tool_utils._get_hint_xyz_constrain()
+            + gui_tool_utils._get_hint_mod_constrain()
+            + gui_tool_utils._get_hint_mod_snap()
+        )
 
     def getPoint(self, point=None, obj=None):
         """Callback for clicks during interactive mode.
@@ -187,10 +200,13 @@ class Arch_Wall:
                 extradlg=self.taskbox(),
                 title=translate("Arch", "Next point"),
                 mode="line",
+                hints=self.get_hints(),
             )
 
         elif len(self.points) == 2:
-            self.create_wall()
+            from draftutils import todo
+
+            todo.ToDo.delay(self.create_wall, None)
 
     def _create_baseless_wall(self, p0, p1):
         """Creates a baseless wall and ensures all steps are macro-recordable."""
@@ -200,7 +216,7 @@ class Arch_Wall:
         length = line_vector.Length
         midpoint = (p0 + p1) * 0.5
         direction = line_vector.normalize()
-        rotation = FreeCAD.Rotation(FreeCAD.Vector(1, 0, 0), direction)
+        rotation = FreeCAD.Rotation(direction, FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), "XZY")
 
         # This placement is local to the working plane.
         local_placement = FreeCAD.Placement(midpoint, rotation)

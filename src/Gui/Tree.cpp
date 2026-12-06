@@ -72,13 +72,18 @@
 
 FC_LOG_LEVEL_INIT("Tree", false, true, true)
 
+#define TREE_SEND_MSG(notifier, msg) Base::Console().notify<Base::LogStyle::Message>(notifier, msg)
+#define TREE_SEND_WARN(notifier, msg) Base::Console().notify<Base::LogStyle::Warning>(notifier, msg)
+#define TREE_SEND_ERR(notifier, msg) Base::Console().notify<Base::LogStyle::Error>(notifier, msg)
+#define TREE_SEND_LOG(notifier, msg) Base::Console().notify<Base::LogStyle::Log>(notifier, msg)
+
 #define _TREE_PRINT(_level, _func, _msg) \
     _FC_PRINT(FC_LOG_INSTANCE, _level, _func, '[' << getTreeName() << "] " << _msg)
-#define TREE_MSG(_msg) _TREE_PRINT(FC_LOGLEVEL_MSG, notify<Base::LogStyle::Message>, _msg)
-#define TREE_WARN(_msg) _TREE_PRINT(FC_LOGLEVEL_WARN, notify<Base::LogStyle::Warning>, _msg)
-#define TREE_ERR(_msg) _TREE_PRINT(FC_LOGLEVEL_ERR, notify<Base::LogStyle::Error>, _msg)
-#define TREE_LOG(_msg) _TREE_PRINT(FC_LOGLEVEL_LOG, notify<Base::LogStyle::Log>, _msg)
-#define TREE_TRACE(_msg) _TREE_PRINT(FC_LOGLEVEL_TRACE, notify<Base::LogStyle::Log>, _msg)
+#define TREE_MSG(_msg) _TREE_PRINT(FC_LOGLEVEL_MSG, TREE_SEND_MSG, _msg)
+#define TREE_WARN(_msg) _TREE_PRINT(FC_LOGLEVEL_WARN, TREE_SEND_WARN, _msg)
+#define TREE_ERR(_msg) _TREE_PRINT(FC_LOGLEVEL_ERR, TREE_SEND_ERR, _msg)
+#define TREE_LOG(_msg) _TREE_PRINT(FC_LOGLEVEL_LOG, TREE_SEND_LOG, _msg)
+#define TREE_TRACE(_msg) _TREE_PRINT(FC_LOGLEVEL_TRACE, TREE_SEND_LOG, _msg)
 
 using namespace Gui;
 namespace sp = std::placeholders;
@@ -468,11 +473,11 @@ void TreeWidgetItemDelegate::initStyleOption(QStyleOptionViewItem* option, const
         return;
     }
 
-    // Clear State_Enabled for hidden objects so QSS ::item:disabled rules can
+    // Clear State_Enabled for invisible objects so QSS ::item:disabled rules can
     // override the overlay stylesheet's blanket ::item { color } for text fading.
     if (item->type() == TreeWidget::ObjectType) {
         if (auto* docItem = static_cast<DocumentObjectItem*>(item);
-            docItem->object() && !docItem->object()->isShow()) {
+            docItem->object() && !docItem->isVisibleInTree()) {
             option->state &= ~QStyle::State_Enabled;
         }
     }
@@ -1672,14 +1677,9 @@ int TreeWidget::getIconSize()
     if (defaultSize == 0) {
         auto tree = instance();
         if (tree) {
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            QStyleOptionViewItem opt = tree->viewOptions();
-            defaultSize = opt.decorationSize.width();
-#else
             QStyleOptionViewItem opt;
             tree->initViewItemOption(&opt);
             defaultSize = opt.decorationSize.width();
-#endif
         }
         else {
             defaultSize = QApplication::style()->pixelMetric(QStyle::PM_SmallIconSize);
@@ -1992,14 +1992,17 @@ void TreeWidget::keyPressEvent(QKeyEvent* event)
             if (raw->type() != ObjectType) {
                 continue;
             }
-            auto* vp = static_cast<DocumentObjectItem*>(raw)->object();
+            auto* item = static_cast<DocumentObjectItem*>(raw);
+            auto* vp = item->object();
             if (!vp || !vp->canToggleVisibility()) {
                 continue;
             }
             auto* appObj = vp->getObject();
-            vp->Gui::ViewProvider::toggleVisibility();
+            if (!item->toggleElementVisibility()) {
+                vp->Gui::ViewProvider::toggleVisibility();
+            }
             Selection().updateSelection(
-                vp->isShow(),
+                item->isVisibleInTree(),
                 appObj->getDocument()->getName(),
                 appObj->getNameInDocument()
             );
@@ -2014,6 +2017,8 @@ void TreeWidget::keyPressEvent(QKeyEvent* event)
 
 void TreeWidget::mousePressEvent(QMouseEvent* event)
 {
+    expandIndicatorPressed = false;
+    visibilityIconPressed = false;
     if (isVisibilityIconEnabled()) {
         QTreeWidgetItem* item = itemAt(event->pos());
         if (item && item->type() == TreeWidget::ObjectType && event->button() == Qt::LeftButton) {
@@ -2043,26 +2048,13 @@ void TreeWidget::mousePressEvent(QMouseEvent* event)
 
             // If the visibility icon was clicked, toggle the DocumentObject visibility
             if (iconRect.contains(mousePos)) {
-                auto obj = objitem->object()->getObject();
-                char const* objname = obj->getNameInDocument();
-
-                App::DocumentObject* parent = nullptr;
-                std::ostringstream subName;
-                objitem->getSubName(subName, parent);
-
                 // Try the ElementVisible API, if that is not supported toggle the Visibility property
-                int visible = -1;
-                if (parent) {
-                    visible = parent->isElementVisible(objname);
-                }
-                if (parent && visible >= 0) {
-                    parent->setElementVisible(objname, !visible);
-                }
-                else {
-                    visible = obj->Visibility.getValue();
-                    obj->Visibility.setValue(!visible);
+                if (!objitem->toggleElementVisibility()) {
+                    auto obj = objitem->object()->getObject();
+                    obj->Visibility.setValue(!obj->Visibility.getValue());
                 }
                 visibilityIconDoubleClickTimer.start();
+                visibilityIconPressed = true;
 
                 // to prevent selection of the item via QTreeWidget::mousePressEvent
                 event->accept();
@@ -2071,7 +2063,6 @@ void TreeWidget::mousePressEvent(QMouseEvent* event)
         }
     }
 
-    expandIndicatorPressed = false;
     if (event->button() == Qt::LeftButton) {
         QTreeWidgetItem* pressedItem = itemAt(event->pos());
         if (pressedItem && pressedItem->childCount() > 0) {
@@ -2088,7 +2079,7 @@ void TreeWidget::mousePressEvent(QMouseEvent* event)
 
 void TreeWidget::mouseMoveEvent(QMouseEvent* event)
 {
-    if (expandIndicatorPressed) {
+    if (expandIndicatorPressed || visibilityIconPressed) {
         return;
     }
     QTreeWidget::mouseMoveEvent(event);
@@ -2097,6 +2088,11 @@ void TreeWidget::mouseMoveEvent(QMouseEvent* event)
 void TreeWidget::mouseReleaseEvent(QMouseEvent* event)
 {
     expandIndicatorPressed = false;
+    if (visibilityIconPressed) {
+        visibilityIconPressed = false;
+        event->accept();
+        return;
+    }
     QTreeWidget::mouseReleaseEvent(event);
 }
 
@@ -2109,6 +2105,12 @@ void TreeWidget::mouseDoubleClickEvent(QMouseEvent* event)
 
     if (visibilityIconDoubleClickTimer.isActive()) {
         TreeWidget::mousePressEvent(event);
+        return;
+    }
+
+    QModelIndex index = indexAt(event->pos());
+    if (index.column() != 0) {
+        QTreeWidget::mouseDoubleClickEvent(event);
         return;
     }
 
@@ -2139,13 +2141,24 @@ void TreeWidget::mouseDoubleClickEvent(QMouseEvent* event)
             auto lines = manager->getLines();
 
             std::ostringstream ss;
-            ss << Command::getObjectCmd(vp->getObject()) << ".ViewObject.doubleClicked()";
+            App::DocumentObject* root = nullptr;
+            std::ostringstream subname;
+            objitem->getSubName(subname, root);
+            if (root) {
+                subname << vp->getObject()->getNameInDocument() << '.';
+            }
+            else {
+                root = vp->getObject();
+            }
+            const App::SubObjectT reference(root, subname.str().c_str());
+            ss << Command::getObjectCmd(vp->getObject()) << ".ViewObject.doubleClicked("
+               << Command::getObjectCmd(root) << ", '" << reference.getSubName() << "')";
 
             const char* commandText = vp->getTransactionText();
             if (commandText) {
                 appdoc->openTransaction(commandText);
 
-                if (!vp->doubleClicked()) {
+                if (!vp->doubleClickedObject(reference)) {
                     QTreeWidget::mouseDoubleClickEvent(event);
                 }
                 else if (lines == manager->getLines()) {
@@ -2153,7 +2166,7 @@ void TreeWidget::mouseDoubleClickEvent(QMouseEvent* event)
                 }
             }
             else {
-                if (!vp->doubleClicked()) {
+                if (!vp->doubleClickedObject(reference)) {
                     QTreeWidget::mouseDoubleClickEvent(event);
                 }
                 else if (lines == manager->getLines()) {
@@ -2309,19 +2322,11 @@ public:
 QPoint getPos(QEvent* event)
 {
     if (auto* dragMoveEvent = dynamic_cast<QDragMoveEvent*>(event)) {
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        return dragMoveEvent->pos();
-#else
         return dragMoveEvent->position().toPoint();
-#endif
     }
 
-    else if (auto* dropEvent = dynamic_cast<QDropEvent*>(event)) {
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        return dropEvent->pos();
-#else
+    if (auto* dropEvent = dynamic_cast<QDropEvent*>(event)) {
         return dropEvent->position().toPoint();
-#endif
     }
 
     // For unsupported event types or if casting fails
@@ -2648,7 +2653,10 @@ bool TreeWidget::dropInDocument(
                 if (!link) {
                     continue;
                 }
-                FCMD_OBJ_CMD(link, "Label='" << obj->getLinkedObject(true)->Label.getValue() << "'");
+                std::string linkedLabel = Base::Tools::escapeEncodeString(
+                    obj->getLinkedObject(true)->Label.getValue()
+                );
+                FCMD_OBJ_CMD(link, "Label='" << linkedLabel << "'");
                 propPlacement = dynamic_cast<App::PropertyPlacement*>(
                     link->getPropertyByName("Placement")
                 );
@@ -3909,6 +3917,7 @@ void TreeWidget::setupText()
 
     this->closeDocAction->setText(tr("Close Document"));
     this->closeDocAction->setStatusTip(tr("Closes the document"));
+    this->closeDocAction->setIcon(BitmapFactory().iconFromTheme("Std_CloseActiveWindow"));
 
 #ifdef Q_OS_MAC
     this->openFileLocationAction->setText(tr("Reveal in Finder"));
@@ -4090,6 +4099,10 @@ void TreeWidget::onItemSelectionChanged()
         if (TreeParams::getRecordSelection()) {
             Gui::Selection().selStackPush(true, true);
         }
+    }
+
+    if (selItems.size() == 1 && selItems.front()->type() == ObjectType) {
+        static_cast<DocumentObjectItem*>(selItems.front())->displayStatusInfo();
     }
 
     this->blockSelection(lock);
@@ -4459,7 +4472,7 @@ void DocumentItem::slotInEdit(const Gui::ViewProviderDocumentObject& v)
     ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(
         "User parameter:BaseApp/Preferences/TreeView"
     );
-    unsigned long col = hGrp->GetUnsigned("TreeEditColor", 563609599);
+    unsigned long col = hGrp->GetUnsigned("TreeEditColor", 11272191);
     QColor color(Base::Color::fromPackedRGB<QColor>(col));
 
     if (!getTree()->editingItem) {
@@ -5485,7 +5498,6 @@ void DocumentItem::clearSelection(DocumentObjectItem* exclude)
     // Block signals here otherwise we get a recursion and quadratic runtime
     bool ok = treeWidget()->blockSignals(true);
     FOREACH_ITEM_ALL(item);
-    _v.second->dirtyFlag = false;
     if (item == exclude) {
         if (item->selected > 0) {
             item->selected = -1;
@@ -5493,6 +5505,7 @@ void DocumentItem::clearSelection(DocumentObjectItem* exclude)
         else {
             item->selected = 0;
         }
+        _v.second->dirtyFlag = false;
         updateItemSelection(item);
         // The set has been changed while calling updateItemSelection
         // so that the iterator has become invalid -> Abort
@@ -5559,6 +5572,48 @@ void DocumentItem::updateItemSelection(DocumentObjectItem* item)
     if (!selected && !item->selected) {
         return;
     }
+    auto computeObjAndSubname =
+        [](DocumentObjectItem* treeItem, App::DocumentObject*& outObj, std::string& outSubname) {
+            std::ostringstream str;
+            App::DocumentObject* topParent = nullptr;
+            treeItem->getSubName(str, topParent);
+            if (topParent) {
+                if (!outObj->redirectSubName(str, topParent, nullptr)) {
+                    str << outObj->getNameInDocument() << '.';
+                }
+                outObj = topParent;
+            }
+            outSubname = str.str();
+        };
+
+    // do not select the entire object if only a sub-element is
+    // selected ie. see https://github.com/freecad/freecad/issues/30161
+    // it's not the user's intent to select the whole object
+    // when selecting additional items via the tree menu
+    if (selected) {
+        auto guardObj = item->object()->getObject();
+        if (guardObj && guardObj->isAttachedToDocument()) {
+            // compute this item's full subname ie. matching what would be pushed below
+            std::string guardSubname;
+            computeObjAndSubname(item, guardObj, guardSubname);
+            const char* docname = guardObj->getDocument()->getName();
+
+            // Look for any existing selection entry on the same (object, subname-prefix)
+            // that carries an additional sub-element. If found, this Qt item is selected
+            // only as a visual reflection of the sub-element selection — don't re-push
+            // it as a whole-object selection. See #30161.
+            for (const auto& sel : Gui::Selection().getSelection(docname, ResolveMode::NoResolve)) {
+                if (sel.pObject != guardObj || !sel.SubName) {
+                    continue;
+                }
+                std::string_view existing(sel.SubName);
+                if (existing.starts_with(guardSubname) && existing.size() > guardSubname.size()) {
+                    return;
+                }
+            }
+        }
+    }
+
     if (item->selected != -1) {
         item->mySubs.clear();
     }
@@ -5569,18 +5624,10 @@ void DocumentItem::updateItemSelection(DocumentObjectItem* item)
         return;
     }
 
-    std::ostringstream str;
-    App::DocumentObject* topParent = nullptr;
-    item->getSubName(str, topParent);
-    if (topParent) {
-        if (!obj->redirectSubName(str, topParent, nullptr)) {
-            str << obj->getNameInDocument() << '.';
-        }
-        obj = topParent;
-    }
+    std::string subname;
+    computeObjAndSubname(item, obj, subname);
     const char* objname = obj->getNameInDocument();
     const char* docname = obj->getDocument()->getName();
-    const auto& subname = str.str();
 
 #ifdef FC_DEBUG
     if (!subname.empty()) {
@@ -5600,18 +5647,10 @@ void DocumentItem::updateItemSelection(DocumentObjectItem* item)
                     continue;
                 }
 
-                std::ostringstream str2;
-                App::DocumentObject* topParent2 = nullptr;
-                docitem->getSubName(str2, topParent2);
+                std::string subname2;
+                computeObjAndSubname(docitem, obj2, subname2);
 
-                if (topParent2) {
-                    if (!obj2->redirectSubName(str2, topParent2, nullptr)) {
-                        str2 << obj2->getNameInDocument() << '.';
-                    }
-                    obj2 = topParent2;
-                }
-
-                if (obj2 == obj && str2.str() == subname) {
+                if (obj2 == obj && subname2 == subname) {
                     keep = true;
                     break;
                 }
@@ -5749,6 +5788,18 @@ DocumentObjectItem* DocumentItem::findItemByObject(
     auto it = ObjectMap.find(obj);
     if (it == ObjectMap.end() || it->second->items.empty()) {
         return nullptr;
+    }
+
+    // When selecting the whole object (no subname), mark every tree instance so
+    // all appearances of the object are highlighted regardless of which tree item
+    // was allocated first.
+    if (select && *subname == 0) {
+        for (auto item : it->second->items) {
+            findItem(sync, item, subname, true);
+        }
+        return it->second->rootItem
+            ? it->second->rootItem
+            : (it->second->items.empty() ? nullptr : *it->second->items.begin());
     }
 
     // prefer top level item of this object
@@ -5941,9 +5992,6 @@ void DocumentItem::selectItems(SelectionReason reason)
     if (sync) {
         if (!newSelect) {
             newSelect = oldSelect;
-        }
-        else {
-            getTree()->syncView(newSelect->object());
         }
         if (newSelect) {
             getTree()->scrollToItem(newSelect);
@@ -6335,14 +6383,9 @@ void DocumentObjectItem::generateIcon(int currentStatus, QIcon::Mode mode, QIcon
     // get the original icon set
     QIcon icon_org = object()->getIcon();
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    QStyleOptionViewItem opt = getTree()->viewOptions();
-    int w = opt.decorationSize.width();
-#else
     QStyleOptionViewItem opt;
     getTree()->initViewItemOption(&opt);
     int w = opt.decorationSize.width();
-#endif
 
     QPixmap pxOn, pxOff;
 
@@ -6405,6 +6448,58 @@ QIcon DocumentObjectItem::getVisibilityIcon(int currentStatus, QIcon& original_i
     return new_icon;
 }
 
+App::DocumentObject* DocumentObjectItem::getElementVisibilityParent() const
+{
+    auto parentItem = getParentItem();
+    if (!parentItem) {
+        return nullptr;
+    }
+    auto parent = parentItem->object()->getObject();
+    if (!parent->getExtensionByType<App::GroupExtension>(true, false)) {
+        return parent;
+    }
+    // We are dealing with a plain group. It has special handling when
+    // linked, which allows it to have independent visibility control.
+    // We need to go up the hierarchy and see if there is any link to
+    // it.
+    for (auto pp = parentItem->getParentItem(); pp; pp = pp->getParentItem()) {
+        auto obj = pp->object()->getObject();
+        if (!obj->hasExtension(App::GroupExtension::getExtensionClassTypeId(), false)) {
+            return obj;
+        }
+    }
+    return nullptr;
+}
+
+bool DocumentObjectItem::isVisibleInTree() const
+{
+    int visible = -1;
+    if (auto parent = getElementVisibilityParent()) {
+        visible = parent->isElementVisible(object()->getObject()->getNameInDocument());
+    }
+
+    if (visible < 0) {
+        visible = object()->isShow() ? 1 : 0;
+    }
+
+    return visible != 0;
+}
+
+bool DocumentObjectItem::toggleElementVisibility()
+{
+    auto parent = getElementVisibilityParent();
+    if (!parent) {
+        return false;
+    }
+    const char* name = object()->getObject()->getNameInDocument();
+    int visible = parent->isElementVisible(name);
+    if (visible < 0) {
+        return false;
+    }
+    parent->setElementVisible(name, visible == 0);
+    return true;
+}
+
 void DocumentObjectItem::testStatus(bool resetStatus, QIcon& icon1, QIcon& icon2)
 {
     // guard against calling this during destruction when tree widget may be nullptr
@@ -6413,33 +6508,7 @@ void DocumentObjectItem::testStatus(bool resetStatus, QIcon& icon1, QIcon& icon2
     }
 
     App::DocumentObject* pObject = object()->getObject();
-
-    int visible = -1;
-    auto parentItem = getParentItem();
-    if (parentItem) {
-        auto parent = parentItem->object()->getObject();
-        auto ext = parent->getExtensionByType<App::GroupExtension>(true, false);
-        if (!ext) {
-            visible = parent->isElementVisible(pObject->getNameInDocument());
-        }
-        else {
-            // We are dealing with a plain group. It has special handling when
-            // linked, which allows it to have indpenedent visibility control.
-            // We need to go up the hierarchy and see if there is any link to
-            // it.
-            for (auto pp = parentItem->getParentItem(); pp; pp = pp->getParentItem()) {
-                auto obj = pp->object()->getObject();
-                if (!obj->hasExtension(App::GroupExtension::getExtensionClassTypeId(), false)) {
-                    visible = pp->object()->getObject()->isElementVisible(pObject->getNameInDocument());
-                    break;
-                }
-            }
-        }
-    }
-
-    if (visible < 0) {
-        visible = object()->isShow() ? 1 : 0;
-    }
+    auto visible = isVisibleInTree();
 
     auto obj = object()->getObject();
     auto linked = obj->getLinkedObject(false);
@@ -6499,6 +6568,17 @@ void DocumentObjectItem::testStatus(bool resetStatus, QIcon& icon1, QIcon& icon2
     this->setIcon(0, icon);
 }
 
+QVariant DocumentObjectItem::data(int column, int role) const
+{
+    if (column == 0 && role == Qt::ToolTipRole && object()) {
+        const QString tip = object()->getToolTip();
+        if (!tip.isEmpty()) {
+            return tip;
+        }
+    }
+    return QTreeWidgetItem::data(column, role);
+}
+
 void DocumentObjectItem::displayStatusInfo()
 {
     App::DocumentObject* Obj = object()->getObject();
@@ -6513,7 +6593,7 @@ void DocumentObjectItem::displayStatusInfo()
     }
 
     QString status = TreeWidget::tr("%1, Internal name: %2")
-                         .arg(info, QString::fromLatin1(Obj->getNameInDocument()));
+                         .arg(info, QString::fromUtf8(Obj->getNameInDocument()));
 
     if (!Obj->isError()) {
         getMainWindow()->showMessage(status);

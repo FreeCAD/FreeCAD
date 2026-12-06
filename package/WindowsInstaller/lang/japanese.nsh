@@ -39,9 +39,6 @@ ${LangFileString} SecDesktopDescription "デスクトップ上のFreeCADアイ�
 #${LangFileString} RunConfigureFailed "configureスクリプトを実行することができませんでした"
 ${LangFileString} InstallRunning "導入プログラムは既に動作中です！"
 ${LangFileString} AlreadyInstalled "FreeCAD${APP_SERIES_KEY2}は既に導入済みです！$\r$\n\
-				導入済みのバージョンがテスト版であったり、導入済みFreeCADで問題がある場合には、$\r$\n\
-				上書き導入作業は推奨されません。これらの場合には、FreeCADを最初から再導入する$\r$\n\
-				ことが推奨されます。$\r$\n\
 				これらを承知の上で、既存のFreeCADを上書きしますか？"
 ${LangFileString} NewerInstalled "あなたは、既に導入済みのFreeCADよりも古い版を導入しようとしています。$\r$\n\
 				  本当にそうしたいのであれば、既存の FreeCAD $OldVersionNumber をまず導入解除してください。"
@@ -68,3 +65,5 @@ ${LangFileString} DialogUnPreferences 'You chose to delete the FreeCADs user con
 						This will also delete all installed FreeCAD addons.$\r$\n\
 						Do you agree with this?'
 ${LangFileString} SecUnProgramFilesDescription "FreeCADとすべての附属コンポーネントの導入解除を行います。"
+
+${LangFileString} DirNotEmptyWarning "The selected folder '$INSTDIR' is not empty. Choose an empty folder."
