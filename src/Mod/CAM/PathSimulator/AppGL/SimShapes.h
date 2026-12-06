@@ -48,6 +48,9 @@ namespace CAMSimulator
 {
 typedef unsigned int uint;
 
+// vertices a mesh can index with 16-bit (GLushort) indices
+constexpr int MaxShortVertices = 65536;
+
 struct Vertex
 {
     Vertex()

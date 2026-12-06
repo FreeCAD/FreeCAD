@@ -83,11 +83,11 @@ public:
     // the duration of an index; angles, if given, gets the axis positions s seconds in
     float IndexAngles(const MillPathSegment* p, float s, std::vector<float>* angles) const;
     // the axis positions during an index that turns the axes one by one, at the given step
-    bool IndexAnglesAtStep(const MillPathSegment* p, int step, std::vector<float>& angles) const;
+    bool IndexAnglesAtStep(const MillPathSegment* p, float step, std::vector<float>& angles) const;
     // the axis positions a fraction t through a segment (false when not known)
     bool AnglesAt(const MillPathSegment* p, float t, std::vector<float>& angles) const;
     // the fraction of the segment done at a step, clamped to [0, 1]
-    static float StepFraction(const MillPathSegment* p, int step);
+    static float StepFraction(const MillPathSegment* p, float step);
 
     // the rotation of the part by the table axes
     void PoseFromAngles(quat pose, const std::vector<float>& angles) const;
@@ -98,9 +98,9 @@ public:
     // the pose of the part in a frame: the frame's pose, or none with the table pose view off
     void FramePose(quat pose, const MillFrame& frame) const;
     // the pose of the part at a step of a segment
-    void ScenePose(quat pose, const MillPathSegment* p, int step) const;
+    void ScenePose(quat pose, const MillPathSegment* p, float step) const;
     // the tool tip at a step, in part coordinates, and its rotation, with the part in scenePose
-    void ToolPose(MillPathSegment* p, int step, vec3 toolPos, mat4x4 rmat, const quat scenePose) const;
+    void ToolPose(MillPathSegment* p, float step, vec3 toolPos, mat4x4 rmat, const quat scenePose) const;
 
 private:
     std::vector<float> MotionAngles(const MillMotion& m) const;

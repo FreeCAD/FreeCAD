@@ -36,7 +36,8 @@
 namespace CAMSimulator
 {
 
-static char TokTypes[] = "GTXYZIJKRFABC";
+// M is read for program stops (M00, M01)
+static char TokTypes[] = "GMTXYZIJKRFABC";
 
 GCodeParser::~GCodeParser()
 {
@@ -53,6 +54,7 @@ void GCodeParser::Clear()
     quat_identity(Frames[0].pose);
     lastState = {};
     lastTool = -1;
+    mStop = false;
     mHasR = false;
     mHasDepth = false;
     mInCycle = false;
@@ -291,6 +293,13 @@ bool GCodeParser::ParseLine(const char* ptr)
                 newState.tool = token.ival;
                 break;
 
+            case 'M':
+                // a program stop or an optional stop: the program pauses before the next move
+                if (token.ival == 0 || token.ival == 1) {
+                    mStop = true;
+                }
+                break;
+
             case 'X':
                 newState.x = token.fval;
                 validMotion = true;
@@ -374,11 +383,14 @@ bool GCodeParser::ParseLine(const char* ptr)
 
 bool GCodeParser::AddLine(const char* ptr)
 {
+    lastState.stop = false;
     const float fromX = lastState.x;
     const float fromY = lastState.y;
     const float fromZ = lastState.z;
     bool res = ParseLine(ptr);
     if (res) {
+        lastState.stop = mStop;
+        mStop = false;
         if (lastState.cmd == eDril) {
             // Split into moves as the control runs the cycle (LinuxCNC's preliminary motion): to R
             // if between it and the depth, across to the hole, to R, a feed to the depth, and out
@@ -402,6 +414,7 @@ bool GCodeParser::AddLine(const char* ptr)
                 lastState.rapid = rapid;
                 lastState.feed = rapid ? rapidFeed : cutFeed;
                 Operations.push_back(lastState);
+                lastState.stop = false;
             };
             float z = fromZ;
             if (beyondR < 0) {

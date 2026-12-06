@@ -54,10 +54,18 @@ public:
     void StartCloserGeometryPass(const vec3& objColor);
     void RenderLightObject();
     void ScaleViewToStock(StockObject* obj);
+    // thin dark outlines where surfaces end, drawn in the lighting pass
+    bool edges = true;
+    // smooth the picture's stair-stepped edges (FXAA)
+    bool antialias = true;
+    // the color behind the scene, which the smoothing blends edges against
+    void SetBackground(const vec3 color);
     void RenderResult(bool recalculate, bool ssao);
-    void RenderResultStandard();
     void RenderResultSSAO(bool recalculate);
+    void DrawSmoothed();
     void SetupLinePathPass(int curSegment, bool isHidden);
+    // back to drawing into all the buffers after the path's lines
+    void EndLinePathPass();
     void UpdateWindowScale(int width, int height);
     void UpdateCamera(const SoCamera& camera);
     void SetSceneMatrix(const mat4x4 scene);
@@ -99,7 +107,10 @@ public:
 protected:
     void InitShaders();
     void CreateDisplayFbos();
+    // color, position and normal textures plus depth/stencil; false when incomplete
+    bool CreateGBufferFbo(GLuint& fbo, GLuint& col, GLuint& pos, GLuint& norm, GLuint& rbo);
     void CreateSsaoFbos();
+    void CreateAaFbo();
     void CreateFboQuad();
     void SetupVertexAttribs() const;
     void CreateGBufTex(GLenum texUnit, GLint intFormat, GLenum format, GLenum type, GLuint& texid);
@@ -107,6 +118,10 @@ protected:
     void UniformCircle(vec3& randVec);
 
 private:
+    // starts a geometry pass drawn with shader
+    void BeginGeometryShader(Shader& shader, const vec3& objColor, bool invertNormals);
+    // the lighting pass, with the blurred ambient occlusion when ssao is set
+    void RenderLighting(bool ssao);
     void UpdateCameraView(const SoCamera& camera);
     void UpdateCameraProjection(const SoCamera& camera);
 
@@ -120,6 +135,7 @@ protected:
     Shader shaderGeomCloser;
     Shader shaderLinePath;
     Shader shaderClear;
+    Shader shaderFxaa;
 
     vec3 lightColor = {0.5f, 0.6f, 0.7f};
     vec3 lightPos = {20.0f, 20.0f, 10.0f};
@@ -181,6 +197,12 @@ protected:
     unsigned int mFboSsaoTexture = 0;
     unsigned int mFboSsaoBlurTexture = 0;
     unsigned int mFboRandTexture = 0;
+
+    // the lit picture, smoothed by FXAA on its way to the screen
+    unsigned int mAaFbo = 0;
+    unsigned int mAaTexture = 0;
+    bool mAaFresh = false;  // the smoothing buffer holds the current picture
+    vec3 mBackground = {0, 0, 0};
 };
 
 }  // namespace CAMSimulator

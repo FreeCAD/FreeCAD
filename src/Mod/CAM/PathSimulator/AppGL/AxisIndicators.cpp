@@ -36,13 +36,10 @@ namespace
 {
 
 // fractions of the longest stock side
-constexpr float WorkTriadSize = 0.15f;   // work coordinate arrows
-constexpr float FrameTriadSize = 0.12f;  // work plane arrows
-constexpr float RotaryOverhang = 0.12f;  // how far a table axis line extends past the stock
+constexpr float WorkTriadSize = 0.2f;    // work coordinate arrows
+constexpr float FrameTriadSize = 0.16f;  // work plane arrows
+constexpr float RotaryOverhang = 0.12f;  // how far a rotary axis line extends past the stock
 constexpr float RotaryRadius = 0.06f;    // radius of the rotation arrow around an axis
-constexpr float HeadAxisOffset = 0.25f;  // distance of a head axis marker from the tool tip
-// half length of a head axis line, in RotaryRadius
-constexpr float HeadAxisHalfLength = 1.6f;
 
 }  // namespace
 
@@ -57,13 +54,6 @@ AxisIndicators::AxisIndicators(
     , mTimeline(timeline)
     , mFrames(frames)
 {}
-
-void AxisIndicators::SetTool(const vec3 pos, const mat4x4 rot)
-{
-    vec3_dup(mToolPos, pos);
-    mat4x4_dup(mToolRot, rot);
-    mToolShown = true;
-}
 
 void AxisIndicators::Draw(
     const StockObject& stock,
@@ -121,27 +111,19 @@ void AxisIndicators::Draw(
             }
             const char name = axis.name.empty() ? '?' : (char)std::toupper(axis.name[0]);
             const float radius = RotaryRadius * maxDim;
-            if (!axis.head) {
-                // through the stock center, which the table turns around, and past its ends
-                const float half = 0.5f
-                        * (std::fabs(dir[0]) * size[0] + std::fabs(dir[1]) * size[1]
-                           + std::fabs(dir[2]) * size[2])
-                    + RotaryOverhang * maxDim;
-                mOverlay.Rotary(machineClip, center, dir, half, radius, color, name);
+            // The axis is in machine coordinates; drawn on the part, where the table pose and the
+            // machine's moves have taken it, it takes the scene off (the scene transposed).
+            vec3 onPart;
+            for (int r = 0; r < 3; r++) {
+                onPart[r] = scene[r][0] * dir[0] + scene[r][1] * dir[1] + scene[r][2] * dir[2];
             }
-            else if (mToolShown) {
-                // some way up the tool from its tip, in part coordinates
-                vec3 at;
-                for (int c = 0; c < 3; c++) {
-                    at[c] = mToolPos[c] + mToolRot[2][c] * HeadAxisOffset * maxDim;
-                }
-                // the head axis is in machine coordinates: undo the table pose (scene transposed)
-                vec3 onPart;
-                for (int r = 0; r < 3; r++) {
-                    onPart[r] = scene[r][0] * dir[0] + scene[r][1] * dir[1] + scene[r][2] * dir[2];
-                }
-                mOverlay.Rotary(partClip, at, onPart, HeadAxisHalfLength * radius, radius, color, name);
-            }
+            // through the stock center and past its ends, a head's axes too: there they stay
+            // in view as the head moves about
+            const float half = 0.5f
+                    * (std::fabs(onPart[0]) * size[0] + std::fabs(onPart[1]) * size[1]
+                       + std::fabs(onPart[2]) * size[2])
+                + RotaryOverhang * maxDim;
+            mOverlay.Rotary(partClip, center, onPart, half, radius, color, name);
         }
     }
 }

@@ -61,12 +61,6 @@ public:
     {
         mShowCornerTriad = b;
     }
-    // where the tool was drawn, in part coordinates, and its rotation; head axes are drawn there
-    void SetTool(const vec3 pos, const mat4x4 rot);
-    void HideTool()
-    {
-        mToolShown = false;
-    }
     // the Job's zero, in part coordinates: where the work coordinates are drawn
     void SetWorkZero(const mat4x4 zero)
     {
@@ -95,9 +89,6 @@ private:
     AxisOverlay mOverlay;
     float mPixelRatio = 1;
     bool mShowCornerTriad = true;
-    bool mToolShown = false;
-    vec3 mToolPos = {0, 0, 0};
-    mat4x4 mToolRot = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
     mat4x4 mWorkZero = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
 };
 

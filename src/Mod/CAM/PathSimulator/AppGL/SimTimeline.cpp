@@ -76,14 +76,17 @@ double SimTimeline::ComputeTimes()
     mTotalTime = 0;
     for (MillPathSegment* p : mSegments) {
         // A continuous rotary move is timed as the control does: by its X, Y, Z travel, or by
-        // the turn in degrees when only the rotary axes move.
-        const float length = !p->continuous ? p->Length()
-            : p->machineLength > 1e-6f      ? p->machineLength
-                                            : p->rotaryTravel;
+        // the turn in degrees when only the rotary axes move. An index uses the linear axes'
+        // travel.
+        const float length = p->indexTravel >= 0 ? p->indexTravel
+            : !p->continuous                     ? p->Length()
+            : p->machineLength > 1e-6f           ? p->machineLength
+                                                 : p->rotaryTravel;
         // With no known feed rate, the old fixed pace of a line's steps, by length: an arc's steps
         // are longer than a line's, so counting them would play arcs faster.
-        const float steps = !p->continuous ? std::max(length / MillPathSegment::Resolution(), 1.f)
-                                           : (float)p->numSimSteps;
+        const bool paced = p->indexTravel < 0 && !p->continuous;
+        const float steps = paced ? std::max(length / MillPathSegment::Resolution(), 1.f)
+                                  : (float)p->numSimSteps;
         float duration = p->feed > 0 ? length / p->feed : steps / StepsPerSecondNoFeed;
         if (p->continuous) {
             // and no faster than the rotary axes can turn
@@ -106,18 +109,35 @@ double SimTimeline::ComputeTimes()
         mTotalTime += p->duration;
     }
 
-    // Record when each operation starts and when the rotary axes turn (per axis, or the whole
-    // table). The skip buttons stop at each of these times.
+    // record operation starts and rotary turns; operation starts, tool changes and program stops
+    // are the skip marks
     mOpStarts.clear();
     mRotaryTurns.clear();
     mMarks.clear();
     mOpTurns.clear();
     const double total = mTotalTime > 0 ? mTotalTime : 1.0;
     int op = -1;
+    size_t opMark = 0;  // the current operation's start in mMarks
+    bool cut = false;   // a feed move of the current operation has played
     for (const MillPathSegment* p : mSegments) {
         if (p->op != op) {
             op = p->op;
             mOpStarts.push_back(p->startTime / total);
+            opMark = mMarks.size();
+            mMarks.push_back(p->startTime);
+            cut = false;
+        }
+        // an operation starting with a tool change starts where the change does, as it is marked
+        if (p->newTool) {
+            if (cut) {
+                mMarks.push_back(p->startTime);
+            }
+            else {
+                mMarks[opMark] = p->startTime;
+            }
+        }
+        cut = cut || (!p->isRapid && !p->index);
+        if (p->programStop) {
             mMarks.push_back(p->startTime);
         }
         // which operations turn the rotary axes while they cut
@@ -138,16 +158,12 @@ double SimTimeline::ComputeTimes()
                     const double t0 = p->startTime + begin[k];
                     const double t1 = t0 + span[k];
                     mRotaryTurns.push_back({(float)(t0 / total), (float)(t1 / total), (int)k});
-                    mMarks.push_back(t0);
-                    mMarks.push_back(t1);
                 }
             }
         }
         else {
             const double t1 = p->startTime + p->rotaryTime;
             mRotaryTurns.push_back({(float)(p->startTime / total), (float)(t1 / total), -1});
-            mMarks.push_back(p->startTime);
-            mMarks.push_back(t1);
         }
     }
     // the axes that turn while cutting, each turn as one span over the moves it runs through

@@ -49,8 +49,11 @@ struct MillSimulationState
     int mNTotalSteps = 0;
     int mPathStep = -1;
     int mSubStep = 0;
+    // Where the tool is drawn on the segment, in steps: while playing, between mSubStep - 1 and
+    // mSubStep; else mSubStep. The cuts stop at the last whole step behind it.
+    float mShownStep = 0;
     int mNPathSteps = 0;
-    int mSimSpeed = 1;
+    float mSimSpeed = 1;    // playback speed: 60 steps a second for each 1
     double mSimTime = 0;    // machine time into the program, in seconds
     double mTotalTime = 0;  // machine time of the whole program, in seconds
     float mCurFeed = 0;     // feed rate of the current move in mm/s, 0 when unknown
@@ -58,8 +61,12 @@ struct MillSimulationState
     int mViewItems = VIEWITEM_SIMULATION;
     bool mViewPath = false;
     bool mViewSSAO = false;
-    bool mViewTablePose = true;  // the part turns with the rotary table, else the tool tilts
-    bool mViewAxes = true;       // draw the work coordinates, work plane and rotary axes
+    bool mViewEdges = true;           // thin outlines where surfaces end
+    bool mAntialias = true;           // stair-stepped edges smoothed (FXAA)
+    bool mViewTablePose = true;       // the part turns with the rotary table, else the tool tilts
+    bool mViewAxes = true;            // draw the work coordinates, work plane and rotary axes
+    bool mPauseAtStops = true;        // pause playback at program stops, M00 and M01
+    bool mPauseAtToolChanges = true;  // pause playback at tool changes
 
     bool mSimPlaying = false;
     bool mSingleStep = false;
@@ -73,6 +80,8 @@ public:
     MillSimulation();
     ~MillSimulation();
     void ClearMillPathSegments();
+    // the program's moves as segments, with the path line and the step count
+    void MakeSegments();
     void Clear();
     void InitSimulation(float quality, float maxStockDimension);
     void AddTool(EndMill* tool);
@@ -85,6 +94,8 @@ public:
     void Render();
     void ProcessSim(const clock::duration& elapsed);
     void SimNext(const clock::duration& elapsed);
+    // true while the view must go on drawing: playing, or the stock still catching up
+    bool NeedsFrames() const;
 
     bool LoadGCodeFile(const char* fileName);
     bool AddGcodeLine(const char* line);
@@ -97,10 +108,23 @@ public:
     bool GetIndexAngles(std::vector<float>& angles) const;
     const std::vector<float>& GetOperationStarts() const;
     std::string GetCurrentOperation() const;
+    // how many times the program was timed; its pauses change only then
+    int TimesComputed() const
+    {
+        return mTimesComputed;
+    }
+
+    // where playback pauses, at tool changes (toolChanges) or at M00 and M01, as fractions of the
+    // program time
+    std::vector<float> GetPauses(bool toolChanges) const;
+    void EnablePauseAtStops(bool b);
+    void EnablePauseAtToolChanges(bool b);
+    // whether playback pauses before the segment, as the pause switches say
+    bool PausesAt(const MillPathSegment* p) const;
 
     void SetPlaying(bool b);
     void SingleStep();
-    void SetSpeed(int s);
+    void SetSpeed(float s);
 
     void SetSimulationStage(double stage);
     void SetState(const MillSimulationState& state);
@@ -111,12 +135,17 @@ public:
     void SetStockVisible(bool b);
     bool IsStockVisible() const;
 
-    void SetBaseObject(const std::vector<Vertex>& verts, const std::vector<GLushort>& indices);
+    // the Job's model, in pieces that fit GLushort indices
+    void SetBaseObject(
+        const std::vector<std::pair<std::vector<Vertex>, std::vector<GLushort>>>& pieces
+    );
     void SetBaseVisible(bool b);
     bool IsBaseVisible() const;
 
     void SetPathVisible(bool b);
     void EnableSsao(bool b);
+    void EnableEdges(bool b);
+    void EnableAntialias(bool b);
     void EnableAxes(bool b);
     void EnableTablePose(bool b);
     void SetRotaryAxes(const std::vector<SimRotaryAxis>& axes);
@@ -126,6 +155,8 @@ public:
 
     void SetBackgroundColor(const vec3& c);
     void SetPathColor(const vec3& normal, const vec3& rapid);
+    // a color by index: stock, cut, model
+    void SetSimColor(int index, const vec3& color);
 
 protected:
     void InitDisplay(float quality);
@@ -136,7 +167,9 @@ protected:
     void GlsimRenderStock(void);
     void GlsimRenderTools(void);
     void GlsimEnd(void);
-    void ToolPose(MillPathSegment* p, int step, vec3 pos, mat4x4 rmat);
+    void ToolPose(MillPathSegment* p, float step, vec3 pos, mat4x4 rmat);
+    // at the end of the program, turns the tool's pose back with the part (drawing only)
+    void TurnBackAtEnd(MillPathSegment* p, float step, vec3 toolPos, mat4x4 rmat) const;
     void RenderAxes();
     bool CurrentAngles(std::vector<float>& angles) const;
     void renderSegmentForward(int iSeg);
@@ -144,13 +177,29 @@ protected:
     // fills mSweeps with the moves RenderSimulation draws
     void SweepsToDraw(int first, int firstStep, bool fromScratch);
     void CalcSegmentPositions();
+    // The last whole step behind the tool on the current segment: the cuts are drawn to it, so
+    // they never show ahead of the tool as it moves on between the steps.
+    int StepBehindTool() const;
     void StepFromTime();
     void SkipTo(double time);
     double TimeOfStep(int step) const;
     void GetScenePose(quat pose);
     void UpdateScene();
+    // the turn the rotary axes give the part at a step, as the machine turns it
+    void SceneAt(MillPathSegment* p, float step, mat4x4 scene) const;
+    // Times and draws the index moves as the machine makes them; redone once the pivots are known.
+    void RefreshIndexMoves();
+    // the tool tip where an index starts and ends, as the scene is turned at each
+    void IndexEnds(MillPathSegment* p, vec4 from, vec4 to) const;
+    // the path line, each index drawn where the tool goes on the turning part
+    void BuildPathLine();
+    // the path line's first point, where the first motion is
+    void AddPathStart(const MillMotion& first);
+    bool mPathLineStale = false;  // built again on the next frame, where OpenGL is ready
+    int mTimesComputed = 0;       // see TimesComputed
     EndMill* GetTool(int tool);
     void RemoveTool(int toolId);
+    void ShowViewItem(int item, bool b);
 
 protected:
     bool simulationInitiated = false;
@@ -180,7 +229,7 @@ public:
     int mHeight = -1;
 
     StockObject mStockObject;
-    SolidObject mBaseShape;
+    std::vector<std::unique_ptr<SolidObject>> mBaseShapes;  // one for each piece
 
     vec3 bgndColor = {0.1f, 0.2f, 0.3f};
     vec3 stockColor = {0.5f, 0.55f, 0.9f};

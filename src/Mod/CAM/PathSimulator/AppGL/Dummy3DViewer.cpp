@@ -46,12 +46,23 @@ Dummy3DViewer::Dummy3DViewer(QWidget* parent)
     addViewProvider(&baseViewProvider);
     naviSensor.setFunction(&Dummy3DViewer::naviCubeChanged);
     naviSensor.setData(this);
+    sceneSensor.setFunction(&Dummy3DViewer::sceneChanged);
+    sceneSensor.setData(this);
+    sceneSensor.attach(getSoRenderManager()->getSceneGraph());
 }
 
-void Dummy3DViewer::naviCubeChanged(void* data, SoSensor* /*sensor*/)
+void Dummy3DViewer::naviCubeChanged(void* data, SoSensor* sensor)
+{
+    static_cast<Dummy3DViewer*>(data)->naviDirty = true;
+    sceneChanged(data, sensor);
+}
+
+void Dummy3DViewer::sceneChanged(void* data, SoSensor* /*sensor*/)
 {
     auto viewer = static_cast<Dummy3DViewer*>(data);
-    viewer->naviDirty = true;
+    if (viewer->changed) {
+        viewer->changed();
+    }
 }
 
 namespace

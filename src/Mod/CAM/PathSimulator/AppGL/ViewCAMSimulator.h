@@ -67,6 +67,9 @@ public:
     const std::string& getCamera() const override;
     bool setCamera(const char* pCamera) override;
 
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
 private Q_SLOTS:
     void onSimulationStarted();
 

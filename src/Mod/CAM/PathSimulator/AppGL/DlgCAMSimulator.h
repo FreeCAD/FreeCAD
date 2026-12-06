@@ -116,6 +116,11 @@ public:
 
     void setAnimating(bool animating);
     void startSimulation(const Part::TopoShape& stock, float quality);
+    // whether a program was run; still so while the next one is set up
+    bool hasProgram() const
+    {
+        return mHasProgram;
+    }
     void resetSimulation();
 
     void addGcodeCommand(const char* cmd);
@@ -147,11 +152,14 @@ public:
     // FreeCAD's axis and origin colors from the view preferences, as 0xRRGGBBAA
     void setAxisColors(unsigned long x, unsigned long y, unsigned long z, unsigned long origin);
     void setPathColor(const QColor& normal, const QColor& rapid);
+    // stock, cut and model colors
+    void setSimColors(const std::vector<QColor>& colors);
 
 Q_SIGNALS:
     void simulationStarted();
 
 protected:
+    bool event(QEvent* event) override;
     void timerEvent(QTimerEvent* event) override;
 
     void updateResources();
@@ -164,17 +172,28 @@ protected:
 
     void updateGui();
 
+private Q_SLOTS:
+    // something shown changed: draw a frame, then more while the simulation needs them
+    void wake();
+
 private:
     bool mNeedsInitialize = false;
     bool mNeedsClear = false;
     bool mAnimating = false;
+    // runs while frames are drawn: once after each, for the readouts and the next frame
     int mAnimatingTimer = 0;
+    bool mFrameWanted = false;  // see wake()
+    clock::time_point mGuiUpdated {};
+    // the DebugFps preference: draw every frame and show the frame rate
+    bool mDebugFps = false;
 
     std::unique_ptr<MillSimulation> mMillSimulator;
     float mQuality = 10;
 
     std::vector<SimGCode> mGCode;
+    bool mHasProgram = false;
     std::size_t mLastGCode = 0;
+    int mShownTimes = -1;  // the simulation's TimesComputed the pauses are shown for
 
     std::vector<SimTool> mTools;
     std::vector<SimRotaryAxis> mRotaryAxes;
@@ -182,14 +201,18 @@ private:
 
     const SoCamera* mCamera = nullptr;
     SimShape mStock;
-    SimShape mBase;
+    // the Job's model, in pieces that fit GLushort indices
+    std::vector<SimShape> mBase;
+    bool mBaseNeedsUpdate = false;
 
+    // view switches kept in the CAM preferences between sessions
+    static void loadViewState(MillSimulationState& state);
+    void saveViewState();
     std::unique_ptr<MillSimulationState> mState;
     clock::time_point mLastProcessSim = clock::time_point::min();
+    clock::duration mShownLag {};  // the clock's time not yet given to the simulation
     std::deque<clock::time_point> mFrameTimes;
     float mFps = 0;
-    // the DebugFps parameter: show the frame rate
-    bool mDebugFps = false;
 
     GuiDisplay* mGui = nullptr;
     QColor mBackground;

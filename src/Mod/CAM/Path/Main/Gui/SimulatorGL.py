@@ -41,10 +41,13 @@ from FreeCAD import Vector, Placement, Rotation
 
 if FreeCAD.GuiUp:
     import FreeCADGui
+    import shiboken6
     from PySide import QtGui, QtCore
-    from PySide.QtGui import QDialogButtonBox
 
 _filePath = os.path.dirname(os.path.abspath(__file__))
+
+# The simulation whose panel is open; kept, as nothing else keeps it.
+_open = None
 
 
 def IsSame(x, y):
@@ -59,22 +62,238 @@ def RadiusAt(edge, p):
     return math.sqrt(x * x + y * y)
 
 
-class CAMSimTaskUi:
-    """Handles the simulator task panel"""
+class SimulatorPanel:
+    """The simulator's own panel: what to simulate and how finely. It is out at the right of the
+    simulator's window until a program is run, then auto-hides there, as FreeCAD's own panels can,
+    and goes when the simulator's window does."""
 
-    def __init__(self, parent):
-        # this will create a Qt widget from our ui file
+    # how FreeCAD's layout knows the panel
+    NAME = "CAM_SimulatorPanel"
+    # the panels FreeCAD auto-hides at the right, by name; just Tasks until the user changes them
+    RIGHT_PANELS = "User parameter:BaseApp/MainWindow/DockWindows/OverlayRight"
+    RIGHT_DEFAULT = "Tasks,"
+    # FreeCAD lays its auto-hidden panels out anew 100 ms after the names change; while it is
+    # busy, later: the panel is looked for this many times
+    LAYOUT_MS = 300
+    LAYOUT_TRIES = 10
+
+    def __init__(self):
         self.form = FreeCADGui.PySideUic.loadUi(":/panels/TaskCAMSimulator.ui")
-        self.parent = parent
+        self.dock = QtGui.QDockWidget(self.form.windowTitle(), FreeCADGui.getMainWindow())
+        self.dock.setObjectName(self.NAME)
+        self.dock.setWidget(self.form)
+        # a dialog, which FreeCAD does not make see-through as it does other panels it auto-hides;
+        # Esc hides one
+        self.form.setAutoFillBackground(True)
+        self.form.rejected.connect(self.form.show)
+        self.prefs = FreeCAD.ParamGet(self.RIGHT_PANELS)
+        self.hides = False  # auto-hides, once a program was run
+        self.sideHid = None  # whether that side auto-hid before, when the panel has it alone
+        self.away = False  # that side hidden while another window covers the simulator's
 
-    def getStandardButtons(self, *_args):
-        """Task panel needs only Close button"""
-        return QDialogButtonBox.Close
+    def open(self):
+        """Put the panel out at the right"""
+        window = FreeCADGui.getMainWindow()
+        window.addDockWidget(QtCore.Qt.RightDockWidgetArea, self.dock)
+        prefs = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/DockWindows")
+        if not prefs.GetBool("ActivateOverlay", True):
+            return  # FreeCAD auto-hides no panels: docked it stays
+        self.dock.hide()
+        # FreeCAD gives it a title bar; this name is for its own, which it replaces
+        title = QtGui.QWidget()
+        title.setObjectName("OverlayTitle")
+        self.dock.setTitleBarWidget(title)
+        self._name()
+        QtCore.QTimer.singleShot(self.LAYOUT_MS, self._layOut)
+        # FreeCAD keeps its layout as it closes
+        window.mainWindowClosed.connect(self._forget)
 
-    def reject(self):
-        """User Pressed the Close button"""
-        self.parent.cancel()
-        FreeCADGui.Control.closeDialog()
+    def autoHide(self):
+        """Roll the panel away to the right, where hovering brings it out"""
+        if self.hides:
+            return
+        self.hides = True
+        if not self._otherPanels():
+            # over the document's own windows too
+            self.sideHid = self.prefs.GetBool("AutoHide", False)
+            self.prefs.SetBool("AutoHide", True)
+        self._name()
+        QtCore.QTimer.singleShot(self.LAYOUT_MS, self._unfold)
+
+    def show(self, shown=True):
+        """Show the panel, or hide it while another window covers the simulator's"""
+        if not isinstance(self.dock.parentWidget(), QtGui.QSplitter):
+            self.dock.setVisible(shown)
+            return
+        if shown:
+            # hidden as it was put out (see open)
+            self.dock.show()
+        if self._otherPanels():
+            # once it is rolled away again, if it is
+            wait = 2 * self.LAYOUT_MS if shown and self.hides else 0
+            QtCore.QTimer.singleShot(wait, lambda: self._unfold(shown))
+        elif not self.hides and self._side().isVisible() != shown:
+            FreeCADGui.runCommand("Std_DockOverlayToggleRight")
+            self.away = not shown
+
+    def close(self):
+        """Take the panel out of FreeCAD's window"""
+        self._forget()
+        # FreeCAD keeps a side hidden until it is shown again
+        if self.away:
+            FreeCADGui.runCommand("Std_DockOverlayToggleRight")
+            self.away = False
+        # FreeCAD finds its panels by name: a panel opened before this one is gone is the one named.
+        # Not none: FreeCAD saves its window's layout meanwhile, which needs each panel named.
+        self.dock.setObjectName(self.NAME + "Closed")
+        # FreeCAD shows a panel it no longer auto-hides
+        self.dock.visibilityChanged.connect(self._stayHidden)
+        self.dock.hide()
+        # once FreeCAD is done with it (see LAYOUT_MS)
+        QtCore.QTimer.singleShot(2 * self.LAYOUT_MS, self._delete)
+
+    def _delete(self):
+        # Through shiboken, which forgets the panel's widgets as it deletes them. Deleted by Qt
+        # alone, their Python wrappers stay behind, and a later panel's new widgets can be handed
+        # one of those, already deleted.
+        if shiboken6.isValid(self.dock):
+            shiboken6.delete(self.dock)
+
+    def _stayHidden(self, shown):
+        if shown:
+            # at once, and once FreeCAD has finished laying it out, which can show it again
+            self.dock.hide()
+            QtCore.QTimer.singleShot(0, self.dock.hide)
+
+    def _otherPanels(self):
+        """Return the names of the other panels FreeCAD auto-hides at the right, as it keeps them"""
+        panels = self.prefs.GetString("Widgets", self.RIGHT_DEFAULT).split(",")
+        return "".join(name + "," for name in panels if name and name != self.NAME)
+
+    def _name(self):
+        """Name the panel among those FreeCAD auto-hides, which lays them out anew"""
+        others = self._otherPanels()
+        # without it first: should it be named already, that changes something
+        self.prefs.SetString("Widgets", others)
+        self.prefs.SetString("Widgets", others + self.NAME + ",")
+
+    def _forget(self):
+        """Have FreeCAD's layout as it was without the panel"""
+        self.prefs.SetString("Widgets", self._otherPanels())
+        if self.sideHid is not None:
+            self.prefs.SetBool("AutoHide", self.sideHid)
+            self.sideHid = None
+
+    def _side(self):
+        return FreeCADGui.getMainWindow().findChild(QtGui.QTabWidget, "OverlayRight")
+
+    def _layOut(self, tries=LAYOUT_TRIES):
+        """Show the panel once FreeCAD has put it among its auto-hidden ones, hidden until then,
+        and the side it is on, should that side be hidden"""
+        if not isinstance(self.dock.parentWidget(), QtGui.QSplitter) and tries > 1:
+            QtCore.QTimer.singleShot(self.LAYOUT_MS, lambda: self._layOut(tries - 1))
+            return
+        self.dock.show()
+        self._unfold()
+        if not self._side().isVisible():
+            FreeCADGui.runCommand("Std_DockOverlayToggleRight")
+
+    def _unfold(self, unfold=True):
+        """Open the panel and fold up the others FreeCAD auto-hides with it, or the reverse.
+        FreeCAD may give a panel alone on its side no room, as kept from its last layout."""
+        splitter = self.dock.parentWidget()
+        if isinstance(splitter, QtGui.QSplitter) and (unfold or splitter.count() > 1):
+            room = max(sum(splitter.sizes()), splitter.height(), 1)
+            panels = [splitter.widget(i) for i in range(splitter.count())]
+            splitter.setSizes([room if (panel is self.dock) == unfold else 0 for panel in panels])
+
+
+class PanelsAside:
+    """FreeCAD's property view and Tasks panel, hidden while the simulator's window shows and put
+    back as they were; and once a program was run, the panels FreeCAD auto-hides but at the
+    right, where the simulator's own is."""
+
+    # FreeCAD's sides of auto-hidden panels but the right
+    SIDES = ("OverlayLeft", "OverlayTop", "OverlayBottom")
+
+    def __init__(self):
+        self.hidden = []  # each widget hidden, whether it was in front of its tabs, and its size
+        self.sides = []  # the sides kept hidden, and whether each showed
+        self.keepHidden = _KeepHidden()
+        # FreeCAD keeps which panels show as it closes
+        FreeCADGui.getMainWindow().mainWindowClosed.connect(self.restore)
+
+    def hide(self):
+        if self.hidden:
+            return
+        window = FreeCADGui.getMainWindow()
+        widgets = []
+        # a panel of its own, or the lower half of the model panel
+        properties = window.findChild(QtGui.QTabWidget, "propertyTab")
+        if properties is not None:
+            properties = properties.parentWidget()
+            own = window.findChild(QtGui.QDockWidget, "Property view")
+            widgets.append(own if own and own.isAncestorOf(properties) else properties)
+        # Tasks stays while it is in use
+        if not FreeCADGui.Control.activeDialog():
+            widgets.append(window.findChild(QtGui.QDockWidget, "Tasks"))
+        for widget in widgets:
+            # those FreeCAD auto-hides are out of the way already
+            overlaid = isinstance(widget, QtGui.QDockWidget) and isinstance(
+                widget.parentWidget(), QtGui.QSplitter
+            )
+            if widget and widget.isVisible() and not overlaid:
+                front = not widget.visibleRegion().isEmpty()
+                self.hidden.append((widget, front, widget.size()))
+        for widget, _, _ in self.hidden:
+            widget.hide()
+
+    def hideSides(self):
+        """Keep the auto-hidden panels' sides but the right hidden while the simulator's window
+        shows: hovering at their side would bring them out over the readouts and the program's
+        listing, as it does the simulator's panel at the right. Hidden as Qt widgets, not as
+        FreeCAD hides a side: shown again that way, FreeCAD draws the side as a docked panel while
+        it slides back in."""
+        window = FreeCADGui.getMainWindow()
+        for name in self.SIDES:
+            side = window.findChild(QtGui.QTabWidget, name)
+            if side is not None and side not in dict(self.sides):
+                self.sides.append((side, side.isVisible()))
+                side.installEventFilter(self.keepHidden)
+                side.hide()
+
+    def restore(self):
+        window = FreeCADGui.getMainWindow()
+        # at once, as they were; FreeCAD lays them out for the window now in front a moment later
+        for side, shown in self.sides:
+            side.removeEventFilter(self.keepHidden)
+            side.setVisible(shown)
+        self.sides = []
+        docks = []
+        for widget, front, size in self.hidden:
+            widget.show()
+            if isinstance(widget, QtGui.QDockWidget):
+                docks.append((widget, size))
+                if front:
+                    widget.raise_()
+        # the sizes they had, not what showing them one after the other makes
+        for side, length in (
+            (QtCore.Qt.Horizontal, QtCore.QSize.width),
+            (QtCore.Qt.Vertical, QtCore.QSize.height),
+        ):
+            window.resizeDocks(
+                [dock for dock, _ in docks], [length(size) for _, size in docks], side
+            )
+        self.hidden = []
+
+
+class _KeepHidden(QtCore.QObject if FreeCAD.GuiUp else object):
+    """Hides again a widget it filters that shows"""
+
+    def eventFilter(self, watched, event):
+        if event.type() == QtCore.QEvent.Show:
+            watched.hide()
+        return False
 
 
 def TablePose(machine, placement, current=None):
@@ -146,6 +365,8 @@ class CAMSimulation:
         self.quality = 10
         self.jobs = []
         self.taskForm = None
+        self.view = None  # what the simulator draws in, once it has a window
+        self.simulated = False  # a program was run
         self.millSim = None
         self.job = None
         self.activeOps = []
@@ -253,8 +474,19 @@ class CAMSimulation:
         return profile
 
     def Activate(self):
-        """Invoke the simulator task panel"""
-        self.taskForm = CAMSimTaskUi(self)
+        """Open the simulator's window, showing the Job's stock, with its panel"""
+        global _open
+        if _open is not None:
+            if _open.job.Document == FreeCAD.ActiveDocument:
+                _open.taskForm.show()
+                for window in _open.windows.subWindowList():
+                    if window.isAncestorOf(_open.view):
+                        _open.windows.setActiveSubWindow(window)
+                return
+            _open.cancel()
+        _open = self
+        self.taskForm = SimulatorPanel()
+        self.aside = PanelsAside()
         form = self.taskForm.form
         self.Connect(form.toolButtonPlay, self.SimPlay)
         form.sliderAccuracy.valueChanged.connect(self.onAccuracyBarChange)
@@ -269,10 +501,16 @@ class CAMSimulation:
         form.comboJobs.currentIndexChanged.connect(self.onJobChange)
         self.onJobChange()
         form.listOperations.itemChanged.connect(self.onOperationItemChange)
-        FreeCADGui.Control.showDialog(self.taskForm)
         self.millSim = CAMSimulator.PathSim()
         self.job = self.jobs[self.taskForm.form.comboJobs.currentIndex()]
-        # self.SetupSimulation()
+        self.windows = FreeCADGui.getMainWindow().findChild(QtGui.QMdiArea)
+        self.windows.subWindowActivated.connect(self._windowChanged)
+        # gone from the window open now, before the simulator's opens: over it they would come
+        # out first
+        self.aside.hideSides()
+        self._showStock()
+        self.aside.hide()
+        self.taskForm.open()
 
     def _populateJobSelection(self, form):
         """Make Job selection combobox"""
@@ -340,6 +578,8 @@ class CAMSimulation:
             self.baseShape = Part.makeCompound([o.Shape for o in j.Model.OutList])
         else:
             self.baseShape = None
+        if self.millSim is not None and not self.simulated:
+            self._showStock()
 
     def onAccuracyBarChange(self):
         """Update simulation quality"""
@@ -370,8 +610,52 @@ class CAMSimulation:
                 break
         form.toolButtonPlay.setEnabled(playvalid)
 
+    def _simulatorView(self):
+        """Return the widget the simulator draws in, None when its window is not open"""
+        for widget in QtGui.QApplication.allWidgets():
+            # none being deleted
+            if shiboken6.isValid(widget) and widget.inherits("CAMSimulator::DlgCAMSimulator"):
+                return widget
+        return None
+
+    def _closeWithView(self):
+        """Have the panel close with the simulator's window"""
+        view = self._simulatorView()
+        if view is not None and view is not self.view:
+            self.view = view
+            view.destroyed.connect(lambda: QtCore.QTimer.singleShot(0, self._viewClosed))
+
+    def _windowChanged(self, window):
+        """Show the panel with the simulator's window only, not over another, and FreeCAD's panels
+        with the others"""
+        # None as FreeCAD's window loses or takes the focus; the simulator's window closing, its
+        # view may be gone already
+        if window is not None and self.view is not None and shiboken6.isValid(self.view):
+            simulator = window.isAncestorOf(self.view)
+            self.taskForm.show(simulator)
+            if simulator:
+                self.aside.hide()
+                self.aside.hideSides()
+            else:
+                self.aside.restore()
+
+    def _viewClosed(self):
+        # simulating another document's Job moves the simulator to a new window
+        if self._simulatorView() is None and _open is self:
+            self.cancel()
+
+    def _showStock(self):
+        """Show the Job's stock and model, before any program is run"""
+        self.millSim.ResetSimulation(FreeCADGui.getDocument(self.job.Document))
+        self.millSim.SetWorkZero(PathWorkplane.zeroPlacement(self.job))
+        self.millSim.BeginSimulation(self.job.Stock.Shape, self.quality)
+        if self.baseShape is not None:
+            self.millSim.SetBaseShape(self.baseShape, 1)
+        self._closeWithView()
+
     def SimPlay(self):
         """Activate the simulation"""
+        self.simulated = True
         self.SetupSimulation()
         self.millSim.ResetSimulation(FreeCADGui.getDocument(self.job.Document))
         machine = self.job.Proxy.getMachine()
@@ -429,9 +713,18 @@ class CAMSimulation:
         self.millSim.BeginSimulation(self.stock, self.quality)
         if self.baseShape is not None:
             self.millSim.SetBaseShape(self.baseShape, 1)
+        self._closeWithView()
+        self.taskForm.autoHide()
 
     def cancel(self):
-        """Cancel the simulation"""
+        """Close the simulator's panel"""
+        global _open
+        if _open is self:
+            _open = None
+        self.windows.subWindowActivated.disconnect(self._windowChanged)
+        self.taskForm.close()
+        # once FreeCAD's layout is done with the panel
+        QtCore.QTimer.singleShot(SimulatorPanel.LAYOUT_MS, self.aside.restore)
 
 
 class CommandCAMSimulate:

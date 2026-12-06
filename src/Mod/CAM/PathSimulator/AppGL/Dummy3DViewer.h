@@ -28,6 +28,7 @@
 #include <Inventor/sensors/SoNodeSensor.h>
 #include <QImage>
 #include <QRect>
+#include <functional>
 
 namespace CAMSimulator
 {
@@ -58,6 +59,12 @@ public:
         return naviRect;
     }
 
+    // called when the camera, the scene or the NaviCube changes, so the simulation draws again
+    void setChangedCallback(std::function<void()> callback)
+    {
+        changed = std::move(callback);
+    }
+
 protected:
     void paintEvent(QPaintEvent* event) override;
 
@@ -66,6 +73,11 @@ public:
 
 private:
     static void naviCubeChanged(void* data, SoSensor* sensor);
+    static void sceneChanged(void* data, SoSensor* sensor);
+
+    // the render manager's scene, which holds the camera
+    SoNodeSensor sceneSensor;
+    std::function<void()> changed;
 
     TopoShapeViewProvider stockViewProvider;
     TopoShapeViewProvider baseViewProvider;
