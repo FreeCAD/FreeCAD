@@ -82,6 +82,7 @@
 #include "DrawPage.h"
 #include "DrawProjectSplit.h"
 #include "DrawUtil.h"
+#include "DrawAuxiliaryView.h"
 #include "DrawViewBalloon.h"
 #include "DrawViewDetail.h"
 #include "DrawViewDimension.h"
@@ -1157,12 +1158,11 @@ TopoDS_Shape DrawViewPart::getEdgeCompound() const
     return TopoDS_Shape();
 }
 
-// returns the (unscaled) size of the visible lines along the alignment vector.
+// returns the size of the visible lines along the alignment vector.
 // alignment vector is already projected onto our CS, so only has X,Y components
 // used in calculating the length of a section line
-double DrawViewPart::getSizeAlongVector(Base::Vector3d alignmentVector)
+double DrawViewPart::getSizeAlongVector(Base::Vector3d alignmentVector, bool unscaleResult) const
 {
-    //    Base::Console().message("DVP::GetSizeAlongVector({})\n", DrawUtil::formatVector(alignmentVector));
     double alignmentAngle = atan2(alignmentVector.y, alignmentVector.x) * -1.0;
     gp_Ax2 OXYZ;//shape has already been projected and we will rotate around Z
     if (getEdgeCompound().IsNull()) {
@@ -1174,7 +1174,7 @@ double DrawViewPart::getSizeAlongVector(Base::Vector3d alignmentVector)
     BRepBndLib::AddOptimal(rotatedShape, shapeBox);
     double xMin = 0, xMax = 0, yMin = 0, yMax = 0, zMin = 0, zMax = 0;
     shapeBox.Get(xMin, yMin, zMin, xMax, yMax, zMax);
-    double shapeWidth((xMax - xMin) / getScale());
+    double shapeWidth = (xMax - xMin) / (unscaleResult ? getScale() : 1.0);
     return shapeWidth;
 }
 
@@ -1353,6 +1353,28 @@ std::vector<DrawViewDetail*> DrawViewPart::getDetailRefs() const
     }
     return result;
 }
+
+
+//! return any auxiliary views based on this view.
+std::vector<DrawAuxiliaryView*> DrawViewPart::getAuxiliaryViews() const
+{
+    std::vector<DrawAuxiliaryView*> result;
+    std::vector<App::DocumentObject*> inObjs = getInList();
+    for (auto& o : inObjs) {
+        if (o->isDerivedFrom<DrawAuxiliaryView>()) {
+            // expressions can add extra links to this DVP so we keep only
+            // objects that are BaseViews
+            auto auxView = freecad_cast<TechDraw::DrawAuxiliaryView*>(o);
+            auto base = auxView->getBaseView();
+            if (base == this) {
+                result.push_back(auxView);
+            }
+        }
+    }
+    return result;
+}
+
+
 
 const BaseGeomPtrVector DrawViewPart::getVisibleFaceEdges() const
 {
