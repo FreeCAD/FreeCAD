@@ -115,7 +115,7 @@ class BIM_Setup:
             self.form.labelMissingWorkbenches.setText(t)
             self.form.labelMissingWorkbenches.show()
         if not ifcok:
-            self.form.labelIfcOpenShell.show()
+            self.form.labelIfcOpenShell.show()  # handleLink calls the IFC_UpdateIOS command.
         if (
             FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetString(
                 "snapModes", "111111111101111"
@@ -546,7 +546,7 @@ class BIM_Setup:
     def handleLink(self, link):
         if hasattr(self, "form"):
             if "#install" in link:
-                self.getIfcOpenShell()
+                FreeCADGui.runCommand("IFC_UpdateIOS", 1)
             else:
                 # print("Opening link:",link)
                 from PySide import QtCore, QtGui
@@ -561,114 +561,6 @@ class BIM_Setup:
         from PySide import QtGui
 
         return QtGui.QColor.fromRgbF(r, g, b)
-
-    def getIfcOpenShell(self, force=False):
-        """downloads and installs IfcOpenShell"""
-
-        # TODO WARNING the IfcOpenBot repo below is not actively kept updated.
-        # We need to use PIP
-
-        ifcok = False
-        if not force:
-            try:
-                import ifcopenshell
-            except:
-                ifcok = False
-            else:
-                ifcok = False
-                v = [int(i) for i in ifcopenshell.version.split(".")]
-                if v[0] < 1:
-                    if v[1] > 6:
-                        ifcok = True
-        if not ifcok:
-            # ifcopenshell not installed
-            import json
-            import re
-            from urllib import request
-            import zipfile
-            from PySide import QtGui
-
-            if not FreeCAD.GuiUp:
-                reply = QtGui.QMessageBox.Yes
-            else:
-                reply = QtGui.QMessageBox.question(
-                    None,
-                    translate("BIM", "IfcOpenShell Not Found"),
-                    translate(
-                        "BIM",
-                        "IfcOpenShell is needed to import and export IFC files. It appears to be missing on the system. Download and install it now? It will be installed in FreeCAD's macros directory.",
-                    ),
-                    QtGui.QMessageBox.Yes | QtGui.QMessageBox.No,
-                    QtGui.QMessageBox.No,
-                )
-            if reply == QtGui.QMessageBox.Yes:
-                print(
-                    "Loading list of latest IfcOpenBot builds from https://github.com/IfcOpenBot/IfcOpenShell..."
-                )
-                url1 = "https://api.github.com/repos/IfcOpenBot/IfcOpenShell/comments?per_page=100"
-                u = request.urlopen(url1)
-                if u:
-                    r = u.read()
-                    u.close()
-                    d = json.loads(r)
-                    l = d[-1]["body"]
-                    links = re.findall(r"http.*?zip", l)
-                    pyv = "python-" + str(sys.version_info.major) + str(sys.version_info.minor)
-                    if sys.platform.startswith("linux"):
-                        plat = "linux"
-                    elif sys.platform.startswith("win"):
-                        plat = "win"
-                    elif sys.platform.startswith("darwin"):
-                        plat = "macos"
-                    else:
-                        FreeCAD.Console.PrintError("Error - unknown platform")
-                        return
-                    if sys.maxsize > 2**32:
-                        plat += "64"
-                    else:
-                        plat += "32"
-                    print("Looking for", plat, pyv)
-                    for link in links:
-                        if ("ifcopenshell-" + pyv in link) and (plat in link):
-                            print("Downloading " + link + "...")
-                            p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Macro")
-                            fp = p.GetString(
-                                "MacroPath",
-                                os.path.join(FreeCAD.getUserAppDataDir(), "Macros"),
-                            )
-                            u = request.urlopen(link)
-                            if u:
-                                if sys.version_info.major < 3:
-                                    import StringIO as io
-
-                                    _stringio = io.StringIO
-                                else:
-                                    import io
-
-                                    _stringio = io.BytesIO
-                                zfile = _stringio()
-                                zfile.write(u.read())
-                                zfile = zipfile.ZipFile(zfile)
-                                zfile.extractall(fp)
-                                u.close()
-                                zfile.close()
-                                print("Successfully installed IfcOpenShell to", fp)
-                                break
-                    else:
-                        FreeCAD.Console.PrintWarning(
-                            "Unable to find a build for this version, therefore falling back to a pip install"
-                        )
-                        try:
-                            import pip
-                        except ModuleNotFoundError:
-                            FreeCAD.Console.PrintError(
-                                "Pnstall pip on your system, restart FreeCAD,"
-                                " change to the BIM workbench and navigate the menu: Utils > ifcOpenShell Update"
-                            )
-                            return
-                        from nativeifc import ifc_openshell
-
-                        FreeCADGui.runCommand("IFC_UpdateIOS", 1)
 
 
 FreeCADGui.addCommand("BIM_Setup", BIM_Setup())
