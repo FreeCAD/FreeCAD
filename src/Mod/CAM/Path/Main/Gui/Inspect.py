@@ -104,9 +104,6 @@ class GCodeEditorDialog(QtGui.QDialog):
                 QtGui.Qt.TextInteractionFlag.TextSelectableByMouse
                 | QtGui.Qt.TextInteractionFlag.TextSelectableByKeyboard
             )  #  make a QPlainTextEdit read-only while keeping the text cursor visible
-        family = self.editor.font().family()
-        size = self.editor.font().pointSize()
-        self.editor.setStyleSheet(f"QToolTip {{ font-family: {family}; font-size: {size}; }}")
         layout.addWidget(self.editor)
 
         self.lab = QtGui.QLabel()  # Note

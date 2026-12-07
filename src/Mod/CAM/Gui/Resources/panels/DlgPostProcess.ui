@@ -470,12 +470,6 @@
           </property>
          </widget>
          <widget class="QPlainTextEdit" name="plainTextEditGcode">
-          <property name="font">
-           <font>
-            <family>Courier</family>
-            <pointsize>10</pointsize>
-           </font>
-          </property>
           <property name="toolTip">
            <string>G-code content for the selected file. You may edit before saving.</string>
           </property>
