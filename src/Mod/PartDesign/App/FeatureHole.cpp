@@ -1734,6 +1734,59 @@ void Hole::Restore(Base::XMLReader& reader)
     updateProps();
 }
 
+gp_Vec Hole::locateProfile(TopoShape& profileshape, const TopLoc_Location& invObjLoc) const
+{
+    profileshape.move(invObjLoc);
+
+    // Get vector normal to profile
+    Base::Vector3d SketchVector = guessNormalDirection(profileshape);
+
+    if (Reversed.getValue()) {
+        SketchVector *= -1.0;
+    }
+
+    // Define this as zDir
+    gp_Vec zDir(SketchVector.x, SketchVector.y, SketchVector.z);
+    zDir.Transform(invObjLoc.Transformation());
+
+    gp_Dir holeDirection(zDir);
+    holeDirection.Reverse();
+    const char* startType = StartType.getValueAsString();
+    const double startOffset = std::strcmp(startType, "Profile plane") == 0 ? 0.0
+        : std::strcmp(startType, "Offset") == 0 ? StartOffset.getValue()
+                                                : getStartReferenceOffset(
+                                                      profileshape,
+                                                      StartReference,
+                                                      holeDirection,
+                                                      StartOffset.getValue(),
+                                                      invObjLoc
+                                                  );
+    profileshape = moveProfileToStart(profileshape, holeDirection, startOffset, true);
+    return zDir;
+}
+
+void Hole::onDocumentRestored()
+{
+    ProfileBased::onDocumentRestored();
+
+    // execute() does not run on load, but the cosmetic thread needs the hole locations
+    try {
+        TopoShape profileshape = getProfileShape(
+            Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
+            | Part::ShapeOption::Transform | Part::ShapeOption::DontSimplifyCompound
+        );
+        locateProfile(profileshape, getLocation().Inverted());
+        _holeLocations.clear();
+        for (const auto& [baseshape, loc] : findHoleBases(profileshape)) {
+            _holeLocations.push_back(loc);
+        }
+    }
+    catch (const Base::Exception&) {
+    }
+    catch (const Standard_Failure&) {
+    }
+}
+
 void Hole::updateProps()
 {
     onChanged(&Threaded);
@@ -1805,35 +1858,11 @@ App::DocumentObjectExecReturn* Hole::execute()
         TopLoc_Location invObjLoc = this->getLocation().Inverted();
 
         base.move(invObjLoc);
-        profileshape.move(invObjLoc);
 
         /* Build the prototype hole */
 
-        // Get vector normal to profile
-        Base::Vector3d SketchVector = guessNormalDirection(profileshape);
-
-        if (Reversed.getValue()) {
-            SketchVector *= -1.0;
-        }
-
-        // Define this as zDir
-        gp_Vec zDir(SketchVector.x, SketchVector.y, SketchVector.z);
-        zDir.Transform(invObjLoc.Transformation());
+        gp_Vec zDir = locateProfile(profileshape, invObjLoc);
         gp_Vec xDir = computePerpendicular(zDir);
-
-        gp_Dir holeDirection(zDir);
-        holeDirection.Reverse();
-        const char* startType = StartType.getValueAsString();
-        const double startOffset = std::strcmp(startType, "Profile plane") == 0 ? 0.0
-            : std::strcmp(startType, "Offset") == 0 ? StartOffset.getValue()
-                                                    : getStartReferenceOffset(
-                                                          profileshape,
-                                                          StartReference,
-                                                          holeDirection,
-                                                          StartOffset.getValue(),
-                                                          invObjLoc
-                                                      );
-        profileshape = moveProfileToStart(profileshape, holeDirection, startOffset, true);
 
         if (method == "Dimension") {
             length = Depth.getValue();
@@ -2274,6 +2303,15 @@ TopoShape Hole::findHoles(
         holes.push_back(hole);
     };
 
+    for (const auto& [baseshape, loc] : findHoleBases(profileshape)) {
+        addHole(baseshape, loc);
+    }
+    return TopoShape().makeElementCompound(holes);
+}
+
+std::vector<std::pair<TopoShape, gp_Pnt>> Hole::findHoleBases(const TopoShape& profileshape) const
+{
+    std::vector<std::pair<TopoShape, gp_Pnt>> bases;
     int baseProfileType = BaseProfileType.getValue();
 
     // Iterate over edges and filter out non-circle/non-arc types
@@ -2298,7 +2336,7 @@ TopoShape Hole::findHoles(
             }
 
             gp_Circ circle = adaptor.Circle();
-            addHole(profileEdge, circle.Axis().Location());
+            bases.emplace_back(profileEdge, circle.Axis().Location());
         }
     }
 
@@ -2309,10 +2347,10 @@ TopoShape Hole::findHoles(
         for (const auto& profileVertex : profileshape.getSubTopoShapes(TopAbs_VERTEX, TopAbs_EDGE)) {
             TopoDS_Vertex vertex = TopoDS::Vertex(profileVertex.getShape());
 
-            addHole(profileVertex, BRep_Tool::Pnt(vertex));
+            bases.emplace_back(profileVertex, BRep_Tool::Pnt(vertex));
         }
     }
-    return TopoShape().makeElementCompound(holes);
+    return bases;
 }
 
 std::vector<gp_Pnt> Hole::getHoleLocations() const
