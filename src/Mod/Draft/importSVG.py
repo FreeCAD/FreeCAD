@@ -1080,6 +1080,9 @@ class svgHandler(xml.sax.ContentHandler):
                 sh = transformCopyShape(sh, self.transform)
             for transform in self.grouptransform[::-1]:
                 sh = transformCopyShape(sh, transform)
+            if sh.Faces:
+                # transformCopyShape results in a B-spline face, we want a planar face:
+                return Part.makeFace(sh.Wires, "Part::FaceMakerBullseye")
             return sh
         elif utils.get_type(sh) in ["Dimension", "LinearDimension"]:
             pts = []
@@ -1214,7 +1217,6 @@ def getContents(filename, tag, stringmode=False):
     if stringmode:
         contents = filename
     else:
-        # Use the native Python open which was saved as `pyopen`
         f = pyopen(filename)
         contents = f.read()
         f.close()
@@ -1389,7 +1391,6 @@ def export(exportList, filename):
     sizey = maxy - miny
     miny += margin
 
-    # Use the native Python open which was saved as `pyopen`
     svg = pyopen(filename, "w")
 
     # Write header.

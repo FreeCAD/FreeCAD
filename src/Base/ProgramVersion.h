@@ -34,6 +34,8 @@ namespace Base
 enum class Version : std::uint8_t
 {
     v0_1x,
+    v0_14,
+    v0_15,
     v0_16,
     v0_17,
     v0_18,
@@ -44,6 +46,7 @@ enum class Version : std::uint8_t
     v1_0,
     v1_1,
     v1_2,
+    v26_3,
     v1_x,
 };
 
@@ -56,6 +59,11 @@ inline Version getVersion(std::string_view str)
         Version version;
     };
     static const std::initializer_list<VersionItem> items = {
+        // "pre-0.14" is the default version string used by the document reader
+        // if the ProgramVersion attribute is missing
+        {.name="pre-0.14", .version=Version::v0_1x},
+        {.name="0.14", .version=Version::v0_14},
+        {.name="0.15", .version=Version::v0_15},
         {.name="0.16", .version=Version::v0_16},
         {.name="0.17", .version=Version::v0_17},
         {.name="0.18", .version=Version::v0_18},
@@ -66,6 +74,7 @@ inline Version getVersion(std::string_view str)
         {.name="1.0" , .version=Version::v1_0 },
         {.name="1.1" , .version=Version::v1_1 },
         {.name="1.2" , .version=Version::v1_2 },
+        {.name="26.3", .version=Version::v26_3},
     };
     // clang-format on
     auto it = std::ranges::find_if(items, [str](const auto& item) {

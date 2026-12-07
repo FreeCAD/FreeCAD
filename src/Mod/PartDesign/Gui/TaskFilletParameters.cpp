@@ -27,7 +27,6 @@
 #include <QListWidget>
 #include <QMessageBox>
 
-
 #include <Base/Interpreter.h>
 #include <Base/Converter.h>
 #include <App/Document.h>
@@ -50,7 +49,7 @@ using namespace Gui;
 /* TRANSLATOR PartDesignGui::TaskFilletParameters */
 
 TaskFilletParameters::TaskFilletParameters(ViewProviderDressUp* DressUpView, QWidget* parent)
-    : TaskDressUpParameters(DressUpView, true, true, parent)
+    : TaskDressUpParameters(DressUpView, true, true, false, true, parent)
     , ui(new Ui_TaskFilletParameters)
 {
     // we need a separate container widget to add all controls to
@@ -201,9 +200,10 @@ void TaskFilletParameters::apply()
     ui->filletRadius->apply();
 
     // Alert user if he created an empty feature
-    if (ui->listWidgetReferences->count() == 0) {
+    auto fillet = getObject<PartDesign::Fillet>();
+    if (ui->listWidgetReferences->count() == 0 && !fillet->UseAllEdges.getValue()) {
         std::string text = tr("Empty fillet created!").toStdString();
-        Base::Console().warning("%s\n", text.c_str());
+        Base::Console().warning("{}\n", text);
     }
 }
 
@@ -285,8 +285,6 @@ bool TaskDlgFilletParameters::accept()
     if (!obj->isError()) {
         getViewObject()->showPreviousFeature(false);
     }
-
-    parameter->apply();
 
     return TaskDlgDressUpParameters::accept();
 }

@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2024 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2024 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """Misc Arch util commands"""
 
@@ -458,41 +455,6 @@ class Arch_CloneComponent:
             FreeCAD.ActiveDocument.recompute()
 
 
-class Arch_IfcSpreadsheet:
-    "the Arch Schedule command definition"
-
-    def GetResources(self):
-        return {
-            "Pixmap": "Arch_Schedule",
-            "MenuText": QT_TRANSLATE_NOOP("Arch_IfcSpreadsheet", "New IFC Spreadsheet"),
-            "Accel": "I, S",
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "Arch_IfcSpreadsheet", "Creates a spreadsheet to store IFC properties of an object"
-            ),
-        }
-
-    def IsActive(self):
-        v = hasattr(FreeCADGui.getMainWindow().getActiveWindow(), "getSceneGraph")
-        return v
-
-    def Activated(self):
-        sel = FreeCADGui.Selection.getSelection()
-        FreeCAD.ActiveDocument.openTransaction(
-            translate("Arch", "Create IFC properties spreadsheet")
-        )
-        FreeCADGui.addModule("Arch")
-        FreeCADGui.Control.closeDialog()
-        if sel:
-            for o in sel:
-                FreeCADGui.doCommand(
-                    "Arch.makeIfcSpreadsheet(FreeCAD.ActiveDocument." + o.Name + ")"
-                )
-        else:
-            FreeCADGui.doCommand("Arch.makeIfcSpreadsheet()")
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCAD.ActiveDocument.recompute()
-
-
 class Arch_ToggleSubs:
     "the ToggleSubs command definition"
 
@@ -624,6 +586,5 @@ FreeCADGui.addCommand("Arch_Survey", Arch_Survey())
 FreeCADGui.addCommand("Arch_ToggleIfcBrepFlag", Arch_ToggleIfcBrepFlag())
 FreeCADGui.addCommand("Arch_Component", Arch_Component())
 FreeCADGui.addCommand("Arch_CloneComponent", Arch_CloneComponent())
-FreeCADGui.addCommand("Arch_IfcSpreadsheet", Arch_IfcSpreadsheet())
 FreeCADGui.addCommand("Arch_ToggleSubs", Arch_ToggleSubs())
 FreeCADGui.addCommand("Arch_MergeWalls", Arch_MergeWalls())

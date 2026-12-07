@@ -272,6 +272,16 @@ TaskMassProperties::TaskMassProperties()
     hasCurrentDatumPlacement = false;
     currentAxisReference.reset();
 
+    connectDeletedObject = App::GetApplication().signalDeletedObject.connect(
+        [this](const App::DocumentObject& obj) {
+            if (&obj == currentDatum) {
+                currentDatum = nullptr;
+                hasCurrentDatumPlacement = false;
+                panel->ui.customEdit->clear();
+            }
+        }
+    );
+
     qApp->installEventFilter(this);
 
     if (auto* app = Gui::Application::Instance) {
@@ -371,49 +381,58 @@ bool TaskMassProperties::eventFilter(QObject* watched, QEvent* event)
 
     if (event->type() == QEvent::ShortcutOverride || event->type() == QEvent::KeyPress) {
         auto* keyEvent = static_cast<QKeyEvent*>(event);
-        if (keyEvent->key() == Qt::Key_Delete) {
-            if (event->type() == QEvent::ShortcutOverride) {
-                event->accept();
-                return true;
-            }
-
-            if (panel->ui.objectList->hasFocus()) {
-                QList<QListWidgetItem*> selectedItems = panel->ui.objectList->selectedItems();
-                if (selectedItems.empty()) {
-                    event->accept();
-                    return true;
-                }
-
-                std::vector<QString> toRemove;
-                for (auto* item : selectedItems) {
-                    toRemove.push_back(item->data(Qt::UserRole).toString());
-                }
-
-                if (toRemove.size() == static_cast<std::size_t>(panel->ui.objectList->count())) {
-                    Gui::Selection().clearSelection();
-                }
-
-                for (const auto& userData : toRemove) {
-                    QStringList parts = userData.split(QStringLiteral("|"));
-                    if (parts.size() == 3) {
-                        std::string docName = parts[0].toStdString();
-                        std::string objName = parts[1].toStdString();
-                        std::string subName = parts[2].toStdString();
-                        Gui::Selection().rmvSelection(
-                            docName.empty() ? nullptr : docName.c_str(),
-                            objName.empty() ? nullptr : objName.c_str(),
-                            subName.empty() ? nullptr : subName.c_str()
-                        );
-                    }
-                }
-
-                event->accept();
-                return true;
-            }
-
+        if (keyEvent->key() != Qt::Key_Delete && keyEvent->key() != Qt::Key_Backspace) {
             event->accept();
             return true;
         }
+        if (event->type() == QEvent::ShortcutOverride) {
+            event->accept();
+            return true;
+        }
+    }
+    else if (event->type() == QEvent::MouseButtonRelease) {
+        auto* mouseEvent = static_cast<QMouseEvent*>(event);
+        if (mouseEvent->button() != Qt::RightButton) {
+            return Gui::TaskView::TaskDialog::eventFilter(watched, event);
+        }
+    }
+    else {
+        return Gui::TaskView::TaskDialog::eventFilter(watched, event);
+    }
+
+
+    if (panel->ui.objectList->hasFocus()) {
+        QList<QListWidgetItem*> selectedItems = panel->ui.objectList->selectedItems();
+        if (selectedItems.empty()) {
+            event->accept();
+            return true;
+        }
+
+        std::vector<QString> toRemove;
+        for (auto* item : selectedItems) {
+            toRemove.push_back(item->data(Qt::UserRole).toString());
+        }
+
+        if (toRemove.size() == static_cast<std::size_t>(panel->ui.objectList->count())) {
+            Gui::Selection().clearSelection();
+        }
+
+        for (const auto& userData : toRemove) {
+            QStringList parts = userData.split(QStringLiteral("|"));
+            if (parts.size() == 3) {
+                std::string docName = parts[0].toStdString();
+                std::string objName = parts[1].toStdString();
+                std::string subName = parts[2].toStdString();
+                Gui::Selection().rmvSelection(
+                    docName.empty() ? nullptr : docName.c_str(),
+                    objName.empty() ? nullptr : objName.c_str(),
+                    subName.empty() ? nullptr : subName.c_str()
+                );
+            }
+        }
+
+        event->accept();
+        return true;
     }
 
     return Gui::TaskView::TaskDialog::eventFilter(watched, event);
@@ -481,20 +500,11 @@ void TaskMassProperties::escape()
 void TaskMassProperties::removeTemporaryObjects()
 {
     App::Document* doc = App::GetApplication().getActiveDocument();
-    if (!doc) {
+    if (!doc || !doc->getObject("MassPropertiesPreview")) {
         return;
     }
 
-    if (!doc->getObject("MassPropertiesPreview")) {
-        return;
-    }
-
-    doc->openTransaction("Remove temporary mass properties object");
-    if (doc->getObject("MassPropertiesPreview")) {
-        doc->removeObject("MassPropertiesPreview");
-    }
-
-    doc->commitTransaction();
+    doc->removeObject("MassPropertiesPreview");
 }
 
 
@@ -592,10 +602,10 @@ void TaskMassProperties::update(const Gui::SelectionChanges& msg)
         tryUpdate();
     }
     catch (const Base::Exception& e) {
-        Base::Console().error("Mass Properties update failed: %s\n", e.what());
+        Base::Console().error("Mass Properties update failed: {}\n", e.what());
     }
     catch (const std::exception& e) {
-        Base::Console().error("Mass Properties update failed: %s\n", e.what());
+        Base::Console().error("Mass Properties update failed: {}\n", e.what());
     }
 }
 
@@ -855,6 +865,10 @@ void TaskMassProperties::tryUpdate()
                          const Base::Placement& placement,
                          std::unordered_set<std::string>& objectKeys) {
         if (!obj) {
+            return false;
+        }
+
+        if (obj->Visibility.getValue() == false) {
             return false;
         }
 
@@ -1154,7 +1168,8 @@ void TaskMassProperties::tryUpdate()
         hasAxisReference ? &*currentAxisReference : nullptr
     );
 
-    if (info.volume.getValue() == 0.0 && info.mass.getValue() == 0.0) {
+    if (info.volume.getValue() == 0.0 && info.mass.getValue() == 0.0
+        && info.surfaceArea.getValue() == 0.0) {
         this->clearUiFields();
         this->removeTemporaryObjects();
         objectsToMeasure.clear();
@@ -1195,9 +1210,6 @@ void TaskMassProperties::tryUpdate()
     auto setText =
         [&](QLineEdit* edit, const Base::Quantity& quantity, const QString& suffix = QString()) {
             Base::Quantity q(quantity);
-            if (std::fabs(q.getValue()) < Base::Precision::Confusion()) {
-                q.setValue(0.0);
-            }
             Base::QuantityFormat format(Base::QuantityFormat::Fixed, decimals);
             format.setDenominator(denominator);
             q.setFormat(format);
@@ -1214,74 +1226,117 @@ void TaskMassProperties::tryUpdate()
             edit->setCursorPosition(0);
         };
 
+    auto clampToZero = [](Base::Quantity q) {
+        if (std::fabs(q.getValue()) < Base::Precision::Confusion()) {
+            q.setValue(0.0);
+        }
+        return q;
+    };
+
     const QString densitySuffix = objectsToMeasure.size() > 1 ? tr(" (Average)") : QString();
 
-    setText(panel->ui.volumeEdit, info.volume);
-    setText(panel->ui.massEdit, info.mass);
+    if (info.mass.getValue() + info.volume.getValue() != 0.0) {
+        setText(panel->ui.volumeEdit, info.volume);
+        setText(panel->ui.massEdit, info.mass);
+        setText(panel->ui.densityEdit, info.density, densitySuffix);
+    }
+
     setText(panel->ui.surfaceAreaEdit, info.surfaceArea);
-    setText(panel->ui.densityEdit, info.density, densitySuffix);
 
-    setText(panel->ui.cogXText, Base::Quantity(info.cog.x, Base::Unit::Length));
-    setText(panel->ui.cogYText, Base::Quantity(info.cog.y, Base::Unit::Length));
-    setText(panel->ui.cogZText, Base::Quantity(info.cog.z, Base::Unit::Length));
-    setText(panel->ui.covXText, Base::Quantity(info.cov.x, Base::Unit::Length));
-    setText(panel->ui.covYText, Base::Quantity(info.cov.y, Base::Unit::Length));
-    setText(panel->ui.covZText, Base::Quantity(info.cov.z, Base::Unit::Length));
+    if (info.mass.getValue() != 0.0) {
+        setText(panel->ui.cogXText, clampToZero(Base::Quantity(info.cog.x, Base::Unit::Length)));
+        setText(panel->ui.cogYText, clampToZero(Base::Quantity(info.cog.y, Base::Unit::Length)));
+        setText(panel->ui.cogZText, clampToZero(Base::Quantity(info.cog.z, Base::Unit::Length)));
+        setText(panel->ui.covXText, clampToZero(Base::Quantity(info.cov.x, Base::Unit::Length)));
+        setText(panel->ui.covYText, clampToZero(Base::Quantity(info.cov.y, Base::Unit::Length)));
+        setText(panel->ui.covZText, clampToZero(Base::Quantity(info.cov.z, Base::Unit::Length)));
+        setText(
+            panel->ui.inertiaJoxText,
+            Base::Quantity(info.inertiaJo.x, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.inertiaJoyText,
+            Base::Quantity(info.inertiaJo.y, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.inertiaJozText,
+            Base::Quantity(info.inertiaJo.z, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.inertiaJxyText,
+            Base::Quantity(info.inertiaJCross.x, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.inertiaJzxText,
+            Base::Quantity(info.inertiaJCross.y, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.inertiaJzyText,
+            Base::Quantity(info.inertiaJCross.z, Base::Unit::MassMomentOfInertia)
+        );
 
-    setText(panel->ui.inertiaJoxText, Base::Quantity(info.inertiaJo.x, Base::Unit::Inertia));
-    setText(panel->ui.inertiaJoyText, Base::Quantity(info.inertiaJo.y, Base::Unit::Inertia));
-    setText(panel->ui.inertiaJozText, Base::Quantity(info.inertiaJo.z, Base::Unit::Inertia));
-    setText(panel->ui.inertiaJxyText, Base::Quantity(info.inertiaJCross.x, Base::Unit::Inertia));
-    setText(panel->ui.inertiaJzxText, Base::Quantity(info.inertiaJCross.y, Base::Unit::Inertia));
-    setText(panel->ui.inertiaJzyText, Base::Quantity(info.inertiaJCross.z, Base::Unit::Inertia));
-
-    setText(panel->ui.inertiaJxText, Base::Quantity(info.inertiaJ.x, Base::Unit::Inertia));
-    setText(panel->ui.inertiaJyText, Base::Quantity(info.inertiaJ.y, Base::Unit::Inertia));
-    setText(panel->ui.inertiaJzText, Base::Quantity(info.inertiaJ.z, Base::Unit::Inertia));
-    setText(panel->ui.axisInertiaText, Base::Quantity(info.axisInertia, Base::Unit::Inertia));
+        setText(
+            panel->ui.inertiaJxText,
+            Base::Quantity(info.inertiaJ.x, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.inertiaJyText,
+            Base::Quantity(info.inertiaJ.y, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.inertiaJzText,
+            Base::Quantity(info.inertiaJ.z, Base::Unit::MassMomentOfInertia)
+        );
+        setText(
+            panel->ui.axisInertiaText,
+            Base::Quantity(info.axisInertia, Base::Unit::MassMomentOfInertia)
+        );
+    }
 
     const bool hasAxisSelection = currentMode == MassPropertiesMode::Custom
         && (hasAxisReference || (referenceDatum && referenceDatum->isDerivedFrom<App::Line>()));
 
     const auto infoSnapshot = currentInfo;
-    QTimer::singleShot(0, this, [infoSnapshot, hasAxisSelection]() {
-        App::Document* doc = App::GetApplication().getActiveDocument();
-        if (!doc) {
-            return;
-        }
+    if (info.mass.getValue() != 0.0) {
+        QTimer::singleShot(0, this, [infoSnapshot, hasAxisSelection]() {
+            App::Document* doc = App::GetApplication().getActiveDocument();
+            if (!doc) {
+                return;
+            }
 
-        App::DocumentObject* obj = doc->getObject("MassPropertiesPreview");
-        if (!obj) {
-            obj = doc->addObject("Measure::Result", "MassPropertiesPreview");
-        }
 
-        obj->Visibility.setValue(true);
+            App::DocumentObject* obj = doc->getObject("MassPropertiesPreview");
+            if (!obj) {
+                obj = doc->addObject("Measure::Result", "MassPropertiesPreview");
+            }
 
-        auto* guiDoc = Gui::Application::Instance->activeDocument();
-        if (!guiDoc) {
-            return;
-        }
+            obj->Visibility.setValue(true);
 
-        auto* view = dynamic_cast<Gui::ViewProviderDocumentObject*>(guiDoc->getViewProvider(obj));
-        if (!view) {
-            return;
-        }
+            auto* guiDoc = Gui::Application::Instance->activeDocument();
+            if (!guiDoc) {
+                return;
+            }
 
-        if (auto* resultView = dynamic_cast<ViewProviderMassPropertiesResult*>(view)) {
-            resultView->setCenters(infoSnapshot.cog, infoSnapshot.cov);
-            resultView->setPrincipalAxes(
-                infoSnapshot.cog,
-                infoSnapshot.principalAxis1,
-                infoSnapshot.principalAxis2,
-                infoSnapshot.principalAxis3,
-                !hasAxisSelection
-            );
-        }
+            auto* view = dynamic_cast<Gui::ViewProviderDocumentObject*>(guiDoc->getViewProvider(obj));
+            if (!view) {
+                return;
+            }
 
-        view->setShowable(true);
-        view->ShowInTree.setValue(false);
-        view->show();
-    });
+            if (auto* resultView = dynamic_cast<ViewProviderMassPropertiesResult*>(view)) {
+                resultView->setCenters(infoSnapshot.cog, infoSnapshot.cov);
+                resultView->setPrincipalAxes(
+                    infoSnapshot.cog,
+                    infoSnapshot.principalAxis1,
+                    infoSnapshot.principalAxis2,
+                    infoSnapshot.principalAxis3,
+                    !hasAxisSelection
+                );
+            }
+            view->setShowable(true);
+            view->ShowInTree.setValue(false);
+            view->show();
+        });
+    }
 }
 
 void TaskMassProperties::updateInertiaVisibility()
@@ -1334,10 +1389,10 @@ void TaskMassProperties::createDatum(
         doc->recompute();
     }
     catch (const Base::Exception& e) {
-        Base::Console().error("Datum Creation failed: %s\n", e.what());
+        Base::Console().error("Datum Creation failed: {}\n", e.what());
     }
     catch (const std::exception& e) {
-        Base::Console().error("Datum Creation failed: %s", e.what());
+        Base::Console().error("Datum Creation failed: {}", e.what());
     }
 }
 
@@ -1395,10 +1450,10 @@ void TaskMassProperties::createLCS(std::string name, bool removeExisting)
         doc->recompute();
     }
     catch (const Base::Exception& e) {
-        Base::Console().error("LCS Creation failed: %s\n", e.what());
+        Base::Console().error("LCS Creation failed: {}\n", e.what());
     }
     catch (const std::exception& e) {
-        Base::Console().error("LCS Creation failed: %s", e.what());
+        Base::Console().error("LCS Creation failed: {}", e.what());
     }
 }
 
@@ -1475,7 +1530,11 @@ void TaskMassProperties::saveResult()
     auto group = freecad_cast<App::DocumentObjectGroup*>(doc->getObject("Measurements"));
 
     if (!group || !group->isValid()) {
-        group = doc->addObject<App::DocumentObjectGroup>("Measurements");
+        group = doc->addObject<App::DocumentObjectGroup>(
+            "Measurements",
+            true,
+            "MeasureGui::ViewProviderMeasureGroup"
+        );
     }
 
     auto* obj = doc->addObject("Measure::Result", "MassProperties");
@@ -1486,25 +1545,14 @@ void TaskMassProperties::saveResult()
 
     obj->Visibility.setValue(true);
 
-    auto setQuantity = [&](const char* name, const char* group, const Base::Quantity& quantity) {
+    auto setQuantity = [&](const char* type,
+                           const char* name,
+                           const char* group,
+                           const Base::Quantity& quantity) {
         Base::Quantity q(quantity);
-        if (std::fabs(q.getValue()) < Base::Precision::Confusion()) {
-            q.setValue(0.0);
-        }
-        auto* prop = freecad_cast<App::PropertyString*>(
-            obj->addDynamicProperty("App::PropertyString", name, group)
-        );
+        auto* prop = freecad_cast<App::PropertyQuantity*>(obj->addDynamicProperty(type, name, group));
         if (prop) {
-            std::string text;
-            auto schema = Base::UnitsApi::createSchema(static_cast<std::size_t>(unitsSchemaIndex));
-            if (schema) {
-                text = schema->translate(q);
-            }
-            else {
-                text = Base::UnitsApi::schemaTranslate(q);
-            }
-
-            prop->setValue(text.c_str());
+            prop->setValue(q.getValue());
             prop->setReadOnly(true);
         }
     };
@@ -1540,37 +1588,44 @@ void TaskMassProperties::saveResult()
         currentMode == MassPropertiesMode::Custom ? "Custom" : "Center of gravity"
     );
 
-    setQuantity("Volume", "Physical Properties", currentInfo.volume);
-    setQuantity("Mass", "Physical Properties", currentInfo.mass);
-    setQuantity("Density", "Physical Properties", currentInfo.density);
-    setQuantity("SurfaceArea", "Physical Properties", currentInfo.surfaceArea);
+    setQuantity("App::PropertyVolume", "Volume", "Physical Properties", currentInfo.volume);
+    setQuantity("App::PropertyMass", "Mass", "Physical Properties", currentInfo.mass);
+    setQuantity("App::PropertyDensity", "Density", "Physical Properties", currentInfo.density);
+    setQuantity("App::PropertyArea", "SurfaceArea", "Physical Properties", currentInfo.surfaceArea);
 
+    // PropertyDistance rather than PropertyLength, which clamps negative coordinates to zero
     setQuantity(
+        "App::PropertyDistance",
         "CenterOfGravityX",
         "Center of Gravity",
         Base::Quantity(currentInfo.cog.x, Base::Unit::Length)
     );
     setQuantity(
+        "App::PropertyDistance",
         "CenterOfGravityY",
         "Center of Gravity",
         Base::Quantity(currentInfo.cog.y, Base::Unit::Length)
     );
     setQuantity(
+        "App::PropertyDistance",
         "CenterOfGravityZ",
         "Center of Gravity",
         Base::Quantity(currentInfo.cog.z, Base::Unit::Length)
     );
     setQuantity(
+        "App::PropertyDistance",
         "CenterOfVolumeX",
         "Center of Volume",
         Base::Quantity(currentInfo.cov.x, Base::Unit::Length)
     );
     setQuantity(
+        "App::PropertyDistance",
         "CenterOfVolumeY",
         "Center of Volume",
         Base::Quantity(currentInfo.cov.y, Base::Unit::Length)
     );
     setQuantity(
+        "App::PropertyDistance",
         "CenterOfVolumeZ",
         "Center of Volume",
         Base::Quantity(currentInfo.cov.z, Base::Unit::Length)
@@ -1582,45 +1637,67 @@ void TaskMassProperties::saveResult()
 
     if (hasAxisSelection) {
         setQuantity(
+            "App::PropertyMassMomentOfInertia",
             "AxisInertia",
             "Inertia",
-            Base::Quantity(currentInfo.axisInertia, Base::Unit::Inertia)
+            Base::Quantity(currentInfo.axisInertia, Base::Unit::MassMomentOfInertia)
         );
     }
     else {
         setQuantity(
+            "App::PropertyMassMomentOfInertia",
             "InertiaJox",
             "Inertia",
-            Base::Quantity(currentInfo.inertiaJo.x, Base::Unit::Inertia)
+            Base::Quantity(currentInfo.inertiaJo.x, Base::Unit::MassMomentOfInertia)
         );
         setQuantity(
+            "App::PropertyMassMomentOfInertia",
             "InertiaJoy",
             "Inertia",
-            Base::Quantity(currentInfo.inertiaJo.y, Base::Unit::Inertia)
+            Base::Quantity(currentInfo.inertiaJo.y, Base::Unit::MassMomentOfInertia)
         );
         setQuantity(
+            "App::PropertyMassMomentOfInertia",
             "InertiaJoz",
             "Inertia",
-            Base::Quantity(currentInfo.inertiaJo.z, Base::Unit::Inertia)
+            Base::Quantity(currentInfo.inertiaJo.z, Base::Unit::MassMomentOfInertia)
         );
         setQuantity(
+            "App::PropertyMassMomentOfInertia",
             "InertiaJxy",
             "Inertia",
-            Base::Quantity(currentInfo.inertiaJCross.x, Base::Unit::Inertia)
+            Base::Quantity(currentInfo.inertiaJCross.x, Base::Unit::MassMomentOfInertia)
         );
         setQuantity(
+            "App::PropertyMassMomentOfInertia",
             "InertiaJzx",
             "Inertia",
-            Base::Quantity(currentInfo.inertiaJCross.y, Base::Unit::Inertia)
+            Base::Quantity(currentInfo.inertiaJCross.y, Base::Unit::MassMomentOfInertia)
         );
         setQuantity(
+            "App::PropertyMassMomentOfInertia",
             "InertiaJzy",
             "Inertia",
-            Base::Quantity(currentInfo.inertiaJCross.z, Base::Unit::Inertia)
+            Base::Quantity(currentInfo.inertiaJCross.z, Base::Unit::MassMomentOfInertia)
         );
-        setQuantity("InertiaJx", "Inertia", Base::Quantity(currentInfo.inertiaJ.x, Base::Unit::Inertia));
-        setQuantity("InertiaJy", "Inertia", Base::Quantity(currentInfo.inertiaJ.y, Base::Unit::Inertia));
-        setQuantity("InertiaJz", "Inertia", Base::Quantity(currentInfo.inertiaJ.z, Base::Unit::Inertia));
+        setQuantity(
+            "App::PropertyMassMomentOfInertia",
+            "InertiaJx",
+            "Inertia",
+            Base::Quantity(currentInfo.inertiaJ.x, Base::Unit::MassMomentOfInertia)
+        );
+        setQuantity(
+            "App::PropertyMassMomentOfInertia",
+            "InertiaJy",
+            "Inertia",
+            Base::Quantity(currentInfo.inertiaJ.y, Base::Unit::MassMomentOfInertia)
+        );
+        setQuantity(
+            "App::PropertyMassMomentOfInertia",
+            "InertiaJz",
+            "Inertia",
+            Base::Quantity(currentInfo.inertiaJ.z, Base::Unit::MassMomentOfInertia)
+        );
 
         setVector("PrincipalAxis1", "Inertia", currentInfo.principalAxis1);
         setVector("PrincipalAxis2", "Inertia", currentInfo.principalAxis2);

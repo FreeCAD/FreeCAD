@@ -7,25 +7,23 @@
 [Forum](https://forum.freecad.org/) •
 [Bug tracker](https://github.com/FreeCAD/FreeCAD/issues) •
 [Git repository](https://github.com/FreeCAD/FreeCAD) •
-[Blog](https://blog.freecad.org)
+[Blog](https://www.freecad.org/news/)
 
 
 [![Release](https://img.shields.io/github/release/freecad/freecad.svg)](https://github.com/freecad/freecad/releases/latest) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg)](https://crowdin.com/project/freecad)
 
-<img src="/.github/images/partdesign.png" width="800"/>
+<img src="/.github/images/partdesign.jpg" width="800"/>
 
 Overview
 --------
 
-* **Freedom to build what you want**  FreeCAD is an open-source parametric 3D 
-modeler made primarily to design real-life objects of any size. 
-Parametric modeling allows you to easily modify your design by going back into 
-your model history to change its parameters. 
+* **Freedom to build what you want**  FreeCAD is an open-source parametric 3D
+modeler for designing real-life objects of any size. Parametric modeling lets
+you modify a design by changing parameters in its model history.
 
 * **Create 3D from 2D and back** FreeCAD lets you sketch geometry-constrained
- 2D shapes and use them as a base to build other objects.
- It contains many components to adjust dimensions or extract design details from 
- 3D models to create high quality production-ready drawings.
+2D shapes and use them as a base to build other objects. It also provides tools
+to adjust dimensions and create high-quality production drawings from 3D models.
 
 * **Designed for your needs** FreeCAD is designed to fit a wide range of uses
 including product design, mechanical engineering and architecture,
@@ -56,7 +54,7 @@ Other options are described on the [wiki Download page](https://wiki.freecad.org
 Compiling
 ---------
 
-See the [Developers Handbook – Getting Started](https://freecad.github.io/DevelopersHandbook/gettingstarted/)
+See the [Developers Handbook – Building FreeCAD](https://www.freecad.org/dev/setup/build/)
 for build instructions.
 
 
@@ -81,17 +79,24 @@ For more details see:
 - [Contributing](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md)
 - [Help Forum](https://forum.freecad.org/viewforum.php?f=3)
 
+Contributing Code
+-----------------
+
+Read the [contribution process](CONTRIBUTING.md) and the
+[contributor guidelines](contrib/guidelines/README.md) for practical advice on architecture,
+code reuse, implementation, UI design, testing, and review. The guides link to relevant
+sections of the [Developers Handbook](https://www.freecad.org/dev) and FEPs.
+
 > [!NOTE]
 The [FPA](https://fpa.freecad.org) offers developers the opportunity
 to apply for a grant to work on projects of their choosing. Check
-[jobs and funding](https://blog.freecad.org/jobs/) to know more.
+[jobs and funding](https://fpa.freecad.org/programs/job-offers) to know more.
 
 
 Usage & Getting Help
 --------------------
 
-The FreeCAD wiki contains documentation on 
-general FreeCAD usage, Python scripting, and development.
+The FreeCAD wiki contains documentation on general usage and Python scripting.
 View these pages for more information:
 
 - [Getting started](https://wiki.freecad.org/Getting_started)
@@ -99,7 +104,7 @@ View these pages for more information:
 - [Frequent questions](https://wiki.freecad.org/FAQ/en)
 - [Workbenches](https://wiki.freecad.org/Workbenches)
 - [Scripting](https://wiki.freecad.org/Power_users_hub)
-- [Developers Handbook](https://freecad.github.io/DevelopersHandbook/)
+- [Developers Handbook](https://www.freecad.org/dev)
 
 The [FreeCAD forum](https://forum.freecad.org) is a great place
 to find help and solve specific problems when learning to use FreeCAD.
@@ -107,7 +112,5 @@ to find help and solve specific problems when learning to use FreeCAD.
 ---
 
 <p>This project receives generous infrastructure support from
-  <a href="https://www.digitalocean.com/">
-    <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/SVG/DO_Logo_horizontal_blue.svg" width="91px">
-  </a> and <a href="https://www.kipro-pcb.com/">KiCad Services Corp.</a>
+  <a href="https://www.kipro-pcb.com/">KiCad Services Corp.</a>
 </p>

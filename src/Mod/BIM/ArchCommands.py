@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2011 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2011 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 __title__ = "FreeCAD Arch Commands"
 __author__ = "Yorik van Havre"
@@ -501,6 +498,8 @@ def getCutVolume(cutplane, shapes, clip=False, depth=None):
         return None, None, None
     if not cutplane.Faces:
         return None, None, None
+    limit_depth = depth is not None and depth > 0
+
     import Part
 
     if not isinstance(shapes, list):
@@ -525,7 +524,7 @@ def getCutVolume(cutplane, shapes, clip=False, depth=None):
     prm_range = p.ParameterRange  # (uMin, uMax, vMin, vMax)
     u = p.valueAt(prm_range[0], 0).sub(p.valueAt(prm_range[1], 0)).normalize()
     v = u.cross(ax)
-    if not bb.isCutPlane(ce, ax):
+    if not bb.isCutPlane(ce, ax) and not clip and not limit_depth:
         # FreeCAD.Console.PrintMessage(translate("Arch","No objects are cut by the plane)+"\n")
         return None, None, None
     else:
@@ -745,7 +744,7 @@ def removeShape(objs, mark=True):
                     import Arch
 
                     place.move(place.Rotation.multVec(Vector(-length / 2, 0, 0)))
-                    line = Draft.makeLine(Vector(0, 0, 0), Vector(length, 0, 0))
+                    line = Draft.make_line(Vector(0, 0, 0), Vector(length, 0, 0))
                     line.Placement = place
                     wall = Arch.makeWall(
                         line, width=width, height=height, align="Center", name=name
@@ -1711,42 +1710,6 @@ def printWarning(message):
     FreeCAD.Console.PrintMessage(message)
     if FreeCAD.GuiUp:
         QtGui.QMessageBox.warning(None, "", message)
-
-
-def makeIfcSpreadsheet(archobj=None):
-    ifc_container = None
-    for obj in FreeCAD.ActiveDocument.Objects:
-        if obj.Name == "IfcPropertiesContainer":
-            ifc_container = obj
-    if not ifc_container:
-        ifc_container = FreeCAD.ActiveDocument.addObject(
-            "App::DocumentObjectGroup", "IfcPropertiesContainer"
-        )
-    import Spreadsheet
-
-    ifc_spreadsheet = FreeCAD.ActiveDocument.addObject("Spreadsheet::Sheet", "IfcProperties")
-    ifc_spreadsheet.set("A1", translate("Arch", "Category"))
-    ifc_spreadsheet.set("B1", translate("Arch", "Key"))
-    ifc_spreadsheet.set("C1", translate("Arch", "Type"))
-    ifc_spreadsheet.set("D1", translate("Arch", "Value"))
-    ifc_spreadsheet.set("E1", translate("Arch", "Unit"))
-    ifc_container.addObject(ifc_spreadsheet)
-    if archobj:
-        if hasattr(obj, "IfcProperties"):
-            archobj.IfcProperties = ifc_spreadsheet
-            return ifc_spreadsheet
-        else:
-            FreeCAD.Console.PrintWarning(
-                translate(
-                    "Arch",
-                    "The object does not have an IfcProperties attribute. Cancel spreadsheet creation for object:",
-                )
-                + " "
-                + archobj.Label
-            )
-            FreeCAD.ActiveDocument.removeObject(ifc_spreadsheet)
-    else:
-        return ifc_spreadsheet
 
 
 def override_link_properties(link_obj, prop_names):
