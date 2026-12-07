@@ -537,6 +537,7 @@ def _get_param_dictionary():
         "snapModes":                   ("string",    "100000000000000"),
         "snapRange":                   ("int",       8),
         "SubelementMode":              ("bool",      False),
+        "svgDiscretization":           ("float",     0.0),
         "SvgLinesBlack":               ("bool",      True),
         "useSupport":                  ("bool",      False),
     }
