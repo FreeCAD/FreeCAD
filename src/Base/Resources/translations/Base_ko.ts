@@ -89,7 +89,7 @@
     <message>
       <location filename="../../Exception.cpp" line="330"/>
       <source>Directory does not exist</source>
-      <translation type="unfinished">Directory does not exist</translation>
+      <translation>디렉터리가 존재하지 않습니다</translation>
     </message>
   </context>
 </TS>

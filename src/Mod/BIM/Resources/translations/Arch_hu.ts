@@ -4544,8 +4544,8 @@ Ha a futás = 0, akkor a futást úgy számítják ki, hogy a magasság megegyez
       <location filename="../../ArchSite.py" line="1072"/>
       <source>The latitude of this site in decimal degrees.
 Positive values are north of the Equator, negative values are south.</source>
-      <translation type="unfinished">The latitude of this site in decimal degrees.
-Positive values are north of the Equator, negative values are south.</translation>
+      <translation>A helyszín szélességi foka tizedes fokban kifejezve.
+A pozitív értékek az egyenlítőtől északra, a negatív értékek pedig attól délre jelzik a helyszínt.</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1073"/>
@@ -4556,8 +4556,8 @@ Positive values are north of the Equator, negative values are south.</translatio
       <location filename="../../ArchSite.py" line="1087"/>
       <source>The longitude of this site in decimal degrees.
 Positive values are east of the Prime Meridian, negative values are west.</source>
-      <translation type="unfinished">The longitude of this site in decimal degrees.
-Positive values are east of the Prime Meridian, negative values are west.</translation>
+      <translation>A helyszín hosszúsági foka tizedes fokban kifejezve.
+A pozitív értékek a nullmeridiántól keletre, a negatív értékek pedig nyugatra helyezkednek el.</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1088"/>
@@ -4568,37 +4568,36 @@ Positive values are east of the Prime Meridian, negative values are west.</trans
       <location filename="../../ArchSite.py" line="1100"/>
       <source>The UTC offset of the time zone where this site is located.
 Used when calculating the sun position.</source>
-      <translation type="unfinished">The UTC offset of the time zone where this site is located.
-Used when calculating the sun position.</translation>
+      <translation>Az a időzóna UTC-eltolódása, amelyben ez a hely található.
+A Nap helyzetének kiszámításához használják.</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1101"/>
       <source>Time zone</source>
-      <translation type="unfinished">Time zone</translation>
+      <translation>Időzóna</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1118"/>
       <source>The angle between the model's north and geographic north.
 Drives the compass orientation and the declination used to
 align the solar diagram and sun path.</source>
-      <translation type="unfinished">The angle between the model's north and geographic north.
-Drives the compass orientation and the declination used to
-align the solar diagram and sun path.</translation>
+      <translation>A modellészak és a földrajzi észak közötti szög.
+Ez határozza meg az iránytű tájolását és a megdőlését, amelyet a napdiagram és a Nap pályájának összehangolásához használnak.</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1119"/>
       <source>North offset</source>
-      <translation type="unfinished">North offset</translation>
+      <translation>Északi eltolás</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1123"/>
       <source>Diagrams</source>
-      <translation type="unfinished">Diagrams</translation>
+      <translation>Diagramok</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1126"/>
       <source>Solar Diagram</source>
-      <translation type="unfinished">Solar Diagram</translation>
+      <translation>Napenergia diagram</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1136"/>

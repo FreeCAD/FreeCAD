@@ -432,7 +432,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="141"/>
       <source>Converts edges to faces</source>
-      <translation type="unfinished">Converts edges to faces</translation>
+      <translation>모서리를 면으로 변환합니다</translation>
     </message>
   </context>
   <context>

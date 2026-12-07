@@ -7394,8 +7394,8 @@ Building creation aborted.</source>
       <location filename="../../ArchStructure.py" line="801"/>
       <source>The height or extrusion depth of this element.
 Keep 0 to automatically match the height of the enclosing Level or Building.</source>
-      <translation type="unfinished">The height or extrusion depth of this element.
-Keep 0 to automatically match the height of the enclosing Level or Building.</translation>
+      <translation>이 요소의 높이 또는 돌출 깊이입니다.
+0으로 두면 이를 포함하는 레벨 또는 건물의 높이에 자동으로 맞춥니다.</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="831"/>
@@ -11475,7 +11475,7 @@ Alt+PgUp으로 돌출부 확장, Alt+PgDown으로 돌출부 축소, Alt+/로 자
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="377"/>
       <source>Set the level height to a non-zero value.</source>
-      <translation type="unfinished">Set the level height to a non-zero value.</translation>
+      <translation>레벨 높이를 0이 아닌 값으로 설정하십시오.</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="387"/>
@@ -13841,7 +13841,7 @@ Do you want to proceed?</source>
     <message>
       <location filename="../../bimcommands/BimOffset.py" line="35"/>
       <source>2D Offset</source>
-      <translation>2D 편차</translation>
+      <translation>2D 오프셋</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimOffset.py" line="36"/>

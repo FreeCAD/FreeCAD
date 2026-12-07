@@ -12957,7 +12957,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="179"/>
       <source>Feed rate for ramp and helical entry moves</source>
-      <translation type="unfinished">Feed rate for ramp and helical entry moves</translation>
+      <translation>Velocità di avvicinamento per rampa e movimento elicoidale d'ingresso</translation>
     </message>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="201"/>

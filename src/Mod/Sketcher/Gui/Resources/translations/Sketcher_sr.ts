@@ -1891,7 +1891,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="170"/>
       <source>None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</source>
-      <translation type="unfinished">None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</translation>
+      <translation>Није могуће конвертовати изабране елементе. Изабери ивице које нису ни Б-сплајнови нити унутрашња геометрија.</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="451"/>

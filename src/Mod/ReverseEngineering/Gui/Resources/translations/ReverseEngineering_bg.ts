@@ -580,7 +580,7 @@
     <message>
       <location filename="../../SegmentationManual.cpp" line="335"/>
       <source>Create</source>
-      <translation>Създай</translation>
+      <translation>Създаване</translation>
     </message>
   </context>
   <context>

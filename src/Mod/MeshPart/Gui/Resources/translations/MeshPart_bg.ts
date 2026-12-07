@@ -177,7 +177,7 @@
     <message>
       <location filename="../../CurveOnMesh.cpp" line="357"/>
       <source>Create</source>
-      <translation>Създай</translation>
+      <translation>Създаване</translation>
     </message>
     <message>
       <location filename="../../CurveOnMesh.cpp" line="359"/>

@@ -4381,12 +4381,12 @@ Marque primero una o más aristas.</translation>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="139"/>
       <source>Applies these tessellation settings to all objects in currently open documents</source>
-      <translation type="unfinished">Applies these tessellation settings to all objects in currently open documents</translation>
+      <translation>Aplica esta configuración de teselación a todos los objetos en los documentos abiertos actualmente</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="142"/>
       <source>Apply to Open Documents</source>
-      <translation type="unfinished">Apply to Open Documents</translation>
+      <translation>Aplicar a documentos abiertos</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPartImp.cpp" line="94"/>
@@ -7899,12 +7899,12 @@ Se quitan los volúmenes en que las formas se superponen.</translation>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
       <source>Start at selected shape</source>
-      <translation type="unfinished">Start at selected shape</translation>
+      <translation>Comenzar en la forma seleccionada</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
       <source>Binormal axis</source>
-      <translation type="unfinished">Binormal axis</translation>
+      <translation>Eje binormal</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
@@ -7928,12 +7928,12 @@ Se quitan los volúmenes en que las formas se superponen.</translation>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="36"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>Relativo al primero</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="46"/>
       <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
+      <translation>Índice de punto de origen</translation>
     </message>
   </context>
   <context>
@@ -7987,7 +7987,7 @@ Se quitan los volúmenes en que las formas se superponen.</translation>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="107"/>
       <source>Tangent Axis</source>
-      <translation type="unfinished">Tangent Axis</translation>
+      <translation>Eje tangente</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="117"/>
@@ -8007,17 +8007,17 @@ Se quitan los volúmenes en que las formas se superponen.</translation>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="141"/>
       <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
+      <translation>Índice de punto de origen</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="151"/>
       <source>Total offset</source>
-      <translation type="unfinished">Total offset</translation>
+      <translation>Desplazamiento total</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="161"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>Relativo al primero</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
@@ -8232,7 +8232,7 @@ Se quitan los volúmenes en que las formas se superponen.</translation>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="571"/>
       <source>No reference</source>
-      <translation type="unfinished">No reference</translation>
+      <translation>Sin referencia</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="577"/>

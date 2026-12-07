@@ -1891,7 +1891,7 @@ nevažeća ograničenja, degenerisanu geometriju, itd</translation>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="170"/>
       <source>None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</source>
-      <translation type="unfinished">None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</translation>
+      <translation>Nije moguće konvertovati izabrane elemente. Izaberi ivice koje nisu ni B-splajnovi niti unutrašnja geometrija.</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="451"/>

@@ -471,7 +471,7 @@ This only works if "Link array" is off.</source>
     <message>
       <location filename="../ui/TaskPanel_CircularArray.ui" line="228"/>
       <source>Fuse</source>
-      <translation>병합</translation>
+      <translation>합집합</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_CircularArray.ui" line="235"/>
@@ -889,14 +889,14 @@ view each time a command is started</source>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="86"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="93"/>
       <source>An optional offset to give to the working plane
 above its base position. Use this together with one
 of the buttons above</source>
-      <translation>작업 평면을 기준 위치에서 위쪽으로 이동시키는 선택적 편위입니다. 위의 버튼과 함께 사용하세요</translation>
+      <translation>작업 평면을 기준 위치에서 위쪽으로 이동시키는 선택적 오프셋입니다. 위의 버튼과 함께 사용하세요</translation>
     </message>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="105"/>
@@ -3315,12 +3315,12 @@ Uncheck to use working plane coordinate system</source>
     <message>
       <location filename="../../DraftGui.py" line="801"/>
       <source>If checked, an OCC-style offset will be performed instead of the classic offset</source>
-      <translation>이것을 선택하면 고전적 편위 대신 OCC 방식의 편위가 적용됩니다</translation>
+      <translation>이것을 선택하면 고전적 오프셋 대신 OCC 방식의 오프셋이 적용됩니다</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="794"/>
       <source>OCC-style offset</source>
-      <translation>OCC 방식의 편위</translation>
+      <translation>OCC 방식의 오프셋</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="803"/>
@@ -3449,7 +3449,7 @@ Not available if the 'Use Part Primitives' preference is enabled</source>
       <location filename="../../draftguitools/gui_offset.py" line="262"/>
       <location filename="../../draftguitools/gui_offset.py" line="325"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="1140"/>
@@ -3463,7 +3463,7 @@ Not available if the 'Use Part Primitives' preference is enabled</source>
       <location filename="../../DraftGui.py" line="1164"/>
       <location filename="../../draftguitools/gui_trimex.py" line="301"/>
       <source>Offset distance</source>
-      <translation>편위 거리</translation>
+      <translation>오프셋 거리</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="1160"/>
@@ -3862,7 +3862,7 @@ DWG 파일을 공백과 영어 이외의 문자가 없는 디렉터리 경로로
       <location filename="../../drafttests/test_lines_gui.py" line="56"/>
       <location filename="../../drafttests/test_lines_gui.py" line="94"/>
       <source>Point identical to previous point</source>
-      <translation type="unfinished">Point identical to previous point</translation>
+      <translation>이전 점과 동일한 점</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_lines.py" line="327"/>
@@ -4565,12 +4565,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="92"/>
       <source>Offset only works on one object at a time</source>
-      <translation>편위는 한번에 하나의 대상체에만 적용할 수 있습니다</translation>
+      <translation>오프셋은 한번에 하나의 대상체에만 적용할 수 있습니다</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="132"/>
       <source>Offset of Bézier curves is currently not supported</source>
-      <translation>베지에 곡선의 편위는 현재 지원되지 않습니다</translation>
+      <translation>베지에 곡선의 오프셋은 현재 지원되지 않습니다</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="337"/>
@@ -4592,7 +4592,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="305"/>
       <source>Offset angle</source>
-      <translation>편위 각도</translation>
+      <translation>오프셋 각도</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="610"/>
@@ -4602,7 +4602,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="703"/>
       <source>Trimex: move the mouse into the 3D view before typing a value</source>
-      <translation type="unfinished">Trimex: move the mouse into the 3D view before typing a value</translation>
+      <translation>Trimex: 값을 입력하기 전에 마우스를 3D 보기 안으로 이동하세요</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="714"/>
@@ -4875,12 +4875,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="298"/>
       <source>%1 pick reference distance</source>
-      <translation type="unfinished">%1 pick reference distance</translation>
+      <translation>%1 기준 거리 선택</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="300"/>
       <source>%1 pick new distance</source>
-      <translation type="unfinished">%1 pick new distance</translation>
+      <translation>%1 새 거리 선택</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_layer.py" line="162"/>
@@ -4923,22 +4923,22 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_stretch.py" line="536"/>
       <source>%1 pick first point of selection rectangle</source>
-      <translation type="unfinished">%1 pick first point of selection rectangle</translation>
+      <translation>%1 선택 사각형의 첫 번째 점 선택</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_stretch.py" line="538"/>
       <source>%1 pick opposite point of selection rectangle</source>
-      <translation type="unfinished">%1 pick opposite point of selection rectangle</translation>
+      <translation>%1 선택 사각형의 반대쪽 점 선택</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_stretch.py" line="540"/>
       <source>%1 pick start point of displacement</source>
-      <translation type="unfinished">%1 pick start point of displacement</translation>
+      <translation>%1 변위의 시작점 선택</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_stretch.py" line="542"/>
       <source>%1 pick end point of displacement</source>
-      <translation type="unfinished">%1 pick end point of displacement</translation>
+      <translation>%1 변위의 끝점 선택</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_stretch.py" line="180"/>
@@ -4958,7 +4958,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_rectangles.py" line="67"/>
       <source>Rectangle</source>
-      <translation>사각형</translation>
+      <translation>직사각형</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_rectangles.py" line="131"/>
@@ -4994,12 +4994,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="210"/>
       <source>%1 pick start point of mirror line</source>
-      <translation type="unfinished">%1 pick start point of mirror line</translation>
+      <translation>%1 대칭선의 시작점 선택</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="212"/>
       <source>%1 pick end point of mirror line</source>
-      <translation type="unfinished">%1 pick end point of mirror line</translation>
+      <translation>%1 대칭선의 끝점 선택</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_clone.py" line="86"/>
@@ -5030,12 +5030,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="89"/>
       <source>Select an object to offset</source>
-      <translation>편위시킬 대상체를 선택하세요</translation>
+      <translation>오프셋할 대상체를 선택하세요</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="102"/>
       <source>Cannot offset this object type</source>
-      <translation>이 유형의 대상체는 편위시킬 수 없습니다</translation>
+      <translation>이 유형의 대상체는 오프셋할 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_shapestrings.py" line="75"/>
@@ -5331,12 +5331,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftobjects/patharray.py" line="626"/>
       <source>Start Offset too large for path length. Using 0 instead.</source>
-      <translation>시작 편위가 경로 길이에 비해 너무 큽니다. 대신 0을 사용합니다.</translation>
+      <translation>시작 오프셋이 경로 길이보다 너무 큽니다. 0을 대신 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="636"/>
       <source>End Offset too large for path length minus Start Offset. Using 0 instead.</source>
-      <translation>끝 편위가 경로 길이에서 시작 편위를 뺀 값보다 너무 큽니다. 대신 0으로 설정합니다.</translation>
+      <translation>끝 오프셋이 경로 길이에서 시작 오프셋을 뺀 값보다 너무 큽니다. 대신 0으로 설정합니다.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="776"/>
@@ -6022,7 +6022,7 @@ SVG 패턴 옵션을 업데이트하시겠습니까?</translation>
     <message>
       <location filename="../../draftguitools/gui_split.py" line="123"/>
       <source>%1 click on a line to split it</source>
-      <translation type="unfinished">%1 click on a line to split it</translation>
+      <translation>%1 분할할 선 클릭</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_togglemodes.py" line="76"/>
@@ -6142,17 +6142,17 @@ FreeCAD가 이러한 라이브러리를 다운로드할 수 있도록 하려면 
     <message>
       <location filename="../../draftobjects/hatch.py" line="243"/>
       <source>No valid faces for hatch</source>
-      <translation type="unfinished">No valid faces for hatch</translation>
+      <translation>해칭에 사용할 유효한 면이 없음</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_wpproxy.py" line="97"/>
       <source>Save Camera View</source>
-      <translation type="unfinished">Save Camera View</translation>
+      <translation>카메라 뷰 저장</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_field_locks.py" line="90"/>
       <source>Keeps the value fixed during 3D input. The lock icon or a double-click unlocks the field.</source>
-      <translation type="unfinished">Keeps the value fixed during 3D input. The lock icon or a double-click unlocks the field.</translation>
+      <translation>3D 입력 중 값을 고정합니다. 자물쇠 아이콘을 누르거나 더블 클릭하면 필드 잠금이 해제됩니다.</translation>
     </message>
   </context>
   <context>
@@ -6454,7 +6454,7 @@ FreeCAD가 이러한 라이브러리를 다운로드할 수 있도록 하려면 
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="333"/>
       <source>Offset direction is not defined. Move the mouse on either side of the object first to indicate a direction.</source>
-      <translation>편위 방향이 정의되지 않았습니다. 먼저 대상체의 양쪽 중 한쪽으로 마우스를 이동하여 편위시킬 방향을 지정하십시오.</translation>
+      <translation>오프셋 방향이 정의되지 않았습니다. 먼저 대상체의 양쪽 중 한쪽으로 마우스를 이동하여 오프셋할 방향을 지정하십시오.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/pointarray.py" line="225"/>
@@ -6703,7 +6703,7 @@ If the "Copy" option is active, it will create rotated copies.</source>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="93"/>
       <source>Trims or extends the selected object</source>
-      <translation type="unfinished">Trims or extends the selected object</translation>
+      <translation>선택한 객체를 자르거나 연장합니다</translation>
     </message>
   </context>
   <context>
@@ -6875,14 +6875,14 @@ convert closed edges into filled faces and parametric polygons, and merge faces 
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="72"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="76"/>
       <source>Offsets the selected object.
 It can also create an offset copy of the original object.</source>
-      <translation>선택한 대상체를 편위시킵니다.
-원본 대상체의 편위 복사본도 생성합니다.</translation>
+      <translation>선택한 대상체를 오프셋합니다.
+원본 대상체의 오프셋 복사본도 생성합니다.</translation>
     </message>
   </context>
   <context>
@@ -6991,7 +6991,7 @@ It is a list of strings; each element in the list will be displayed in its own l
     <message>
       <location filename="../../draftobjects/hatch.py" line="55"/>
       <source>The objects and faces used by this object</source>
-      <translation type="unfinished">The objects and faces used by this object</translation>
+      <translation>이 객체에 사용된 객체와 면</translation>
     </message>
     <message>
       <location filename="../../draftobjects/hatch.py" line="63"/>
@@ -7851,7 +7851,7 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="64"/>
       <source>An optional offset value to be applied to all faces</source>
-      <translation>모든 면에 적용할 선택적 편위 값</translation>
+      <translation>모든 면에 적용할 선택적 오프셋 값</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="67"/>
@@ -8997,14 +8997,14 @@ shape. Best for viewing very large files with maximum performance.</source>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="140"/>
       <source>Force 2D View Update</source>
-      <translation type="unfinished">Force 2D View Update</translation>
+      <translation>2D 보기 강제 업데이트</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="144"/>
       <source>Forces an update of the selected 2D Views or all 2D Views in the document.
 The 'Auto Update' property of the views is ignored.</source>
-      <translation type="unfinished">Forces an update of the selected 2D Views or all 2D Views in the document.
-The 'Auto Update' property of the views is ignored.</translation>
+      <translation>선택한 2D 보기 또는 문서의 모든 2D 보기를 강제로 업데이트합니다.
+보기의 'Auto Update' 속성은 무시됩니다.</translation>
     </message>
   </context>
   <context>
@@ -9012,12 +9012,12 @@ The 'Auto Update' property of the views is ignored.</translation>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="176"/>
       <source>2D View Tools</source>
-      <translation type="unfinished">2D View Tools</translation>
+      <translation>2D 보기 도구</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="180"/>
       <source>Tools to create and update 2D Views</source>
-      <translation type="unfinished">Tools to create and update 2D Views</translation>
+      <translation>2D 보기를 생성하고 업데이트하는 도구</translation>
     </message>
   </context>
 </TS>

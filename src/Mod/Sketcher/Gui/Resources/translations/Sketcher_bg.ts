@@ -19,7 +19,7 @@
     <message>
       <location filename="../../CommandConstraints.cpp" line="8955"/>
       <source>Radius/Diameter Dimension</source>
-      <translation>Размери на радиус/диаметър</translation>
+      <translation>Радиус/Диаметър</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="8956"/>
@@ -335,7 +335,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4955"/>
       <source>Add block constraint</source>
-      <translation>Добави ограничение Блокиране</translation>
+      <translation>Добавяне на блокиращо ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5320"/>
@@ -459,7 +459,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="3214"/>
       <location filename="../../CommandConstraints.cpp" line="4907"/>
       <source>Add Block constraint</source>
-      <translation>Добави заключващо ограничение</translation>
+      <translation>Добавяне на блокиращо ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="3229"/>
@@ -571,12 +571,12 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="7497"/>
       <location filename="../../CommandConstraints.cpp" line="7551"/>
       <source>Add perpendicular constraint</source>
-      <translation type="unfinished">Add perpendicular constraint</translation>
+      <translation>Добавяне на перпендикулярно ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7136"/>
       <source>Add perpendicularity constraint</source>
-      <translation type="unfinished">Add perpendicularity constraint</translation>
+      <translation>Добавяне на ограничение за перпендикулярност</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7684"/>
@@ -592,7 +592,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="8398"/>
       <location filename="../../CommandConstraints.cpp" line="8428"/>
       <source>Add tangent constraint</source>
-      <translation type="unfinished">Add tangent constraint</translation>
+      <translation>Добавяне на ограничение за допирателна</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7976"/>
@@ -660,7 +660,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="10067"/>
       <location filename="../../CommandConstraints.cpp" line="10138"/>
       <source>Add symmetric constraint</source>
-      <translation type="unfinished">Add symmetric constraint</translation>
+      <translation>Добавяне на симетрично ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10295"/>
@@ -911,7 +911,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../DrawSketchHandlerCarbonCopy.h" line="204"/>
       <source>Create a carbon copy</source>
-      <translation type="unfinished">Create a carbon copy</translation>
+      <translation>Създаване на копие Под индиго</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerOffset.h" line="428"/>
@@ -946,7 +946,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="137"/>
       <source>Symmetry geometries</source>
-      <translation type="unfinished">Symmetry geometries</translation>
+      <translation>Симетрията на геометрични обекти</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerLineSet.h" line="467"/>
@@ -1337,7 +1337,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="488"/>
       <source>Cannot add a constraint between two fixed geometries. Fixed geometries include external geometry, blocked geometry, and special points such as B-spline knot points.</source>
-      <translation type="unfinished">Cannot add a constraint between two fixed geometries. Fixed geometries include external geometry, blocked geometry, and special points such as B-spline knot points.</translation>
+      <translation>Не може да се добави ограничение между две фиксирани геометрии. Фиксираните геометрии включват външна геометрия, блокирана геометрия и специални точки като B-сплайн възлови точки.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="1051"/>
@@ -1511,7 +1511,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5198"/>
       <source>Select either one point and several curves or one curve and several points for pointOnObject, or several points for coincidence, or several conics for concentricity.</source>
-      <translation type="unfinished">Select either one point and several curves or one curve and several points for pointOnObject, or several points for coincidence, or several conics for concentricity.</translation>
+      <translation>Изберете или една точка и няколко криви или една крива и няколко точки за ТочсаОтОбект, или няколко точки за съвпадение, или няколко конуси за концентричност.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5461"/>
@@ -1574,13 +1574,13 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="7083"/>
       <location filename="../../CommandConstraints.cpp" line="7121"/>
       <source>Cannot add a perpendicularity constraint at an unconnected point!</source>
-      <translation type="unfinished">Cannot add a perpendicularity constraint at an unconnected point!</translation>
+      <translation>Не може да се добави ограничение за перпендикулярност в несвързана точка!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7159"/>
       <location filename="../../CommandConstraints.cpp" line="7353"/>
       <source>One of the selected edges should be a line.</source>
-      <translation type="unfinished">One of the selected edges should be a line.</translation>
+      <translation>Един от избраните ръбове трябва да бъде права линия.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7695"/>
@@ -1640,7 +1640,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="4898"/>
       <location filename="../../CommandConstraints.cpp" line="4950"/>
       <source>The selected edge already has a block constraint!</source>
-      <translation type="unfinished">The selected edge already has a block constraint!</translation>
+      <translation>Избраният ръб вече има блокиръщо ограничение!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4211"/>
@@ -1650,12 +1650,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4268"/>
       <source>The selected items cannot be constrained horizontally or vertically!</source>
-      <translation type="unfinished">The selected items cannot be constrained horizontally or vertically!</translation>
+      <translation>Избраните елементи не могат да бъдат ограничени хоризонтално или вертикално!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4869"/>
       <source>A block constraint cannot be added if the sketch is unsolved or there are redundant and conflicting constraints.</source>
-      <translation type="unfinished">A block constraint cannot be added if the sketch is unsolved or there are redundant and conflicting constraints.</translation>
+      <translation>Не може да се добави блокиращо ограничение, ако скицата е нерешена или има излишни и противоречиви ограничения.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5171"/>
@@ -1780,14 +1780,14 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10022"/>
       <source>Cannot add a symmetry constraint between a line and its end points.</source>
-      <translation type="unfinished">Cannot add a symmetry constraint between a line and its end points.</translation>
+      <translation>Не може да се добави ограничение за симетрия между една линия и нейните крайни точки.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="3808"/>
       <location filename="../../CommandConstraints.cpp" line="3824"/>
       <location filename="../../CommandConstraints.cpp" line="9895"/>
       <source>Cannot add a symmetry constraint between a line and its end points!</source>
-      <translation type="unfinished">Cannot add a symmetry constraint between a line and its end points!</translation>
+      <translation>Не може да се добави симетрично ограничение между една линия и нейните крайни точки!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9784"/>
@@ -1795,31 +1795,31 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="9935"/>
       <location filename="../../CommandConstraints.cpp" line="10044"/>
       <source>Select two points and a symmetry line, two points and a symmetry point, an element and a symmetry line or an element and a symmetry point from the sketch.</source>
-      <translation type="unfinished">Select two points and a symmetry line, two points and a symmetry point, an element and a symmetry line or an element and a symmetry point from the sketch.</translation>
+      <translation>Изберете две точки и линия на симетрия, две точки и точка на симетрия, елемент и линия на симетрия или елемент и точка на симетрия от скицата.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9817"/>
       <location filename="../../CommandConstraints.cpp" line="9981"/>
       <location filename="../../CommandConstraints.cpp" line="10116"/>
       <source>Cannot add a symmetry constraint because the first selected element has no endpoints. Select a line or an open curve instead.</source>
-      <translation type="unfinished">Cannot add a symmetry constraint because the first selected element has no endpoints. Select a line or an open curve instead.</translation>
+      <translation>Не може да се добави ограничение за симетрия, тъй като първият избран елемент няма крайни точки. Вместо това изберете линия или отворена крива.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9828"/>
       <location filename="../../CommandConstraints.cpp" line="10126"/>
       <source>Cannot add a symmetry constraint because the second selected element is not a line. Select a line or an axis instead.</source>
-      <translation type="unfinished">Cannot add a symmetry constraint because the second selected element is not a line. Select a line or an axis instead.</translation>
+      <translation>Не може да се добави ограничение за симетрия, защото вторият избран елемент не е линия. Вместо него изберете линия или ос.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9841"/>
       <location filename="../../CommandConstraints.cpp" line="9966"/>
       <source>Cannot add a symmetry constraint between an element and its end points!</source>
-      <translation type="unfinished">Cannot add a symmetry constraint between an element and its end points!</translation>
+      <translation>Не може да се добави симетрично ограничение между елемент и неговите крайни точки!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10106"/>
       <source>Cannot add a symmetry constraint between an element and itself.</source>
-      <translation type="unfinished">Cannot add a symmetry constraint between an element and itself.</translation>
+      <translation>Не може да се добави симетрично ограничение между елемент и себе си.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10190"/>
@@ -2050,7 +2050,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../DrawSketchHandlerCarbonCopy.h" line="79"/>
       <source>Carbon copy would cause a circular dependency.</source>
-      <translation type="unfinished">Carbon copy would cause a circular dependency.</translation>
+      <translation>Копие Под индиго би предизвикало кръгова зависимост.</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerCarbonCopy.h" line="84"/>
@@ -2148,7 +2148,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="125"/>
       <source>Block</source>
-      <translation>Блокирай</translation>
+      <translation>Блокиране</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="126"/>
@@ -2296,7 +2296,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="139"/>
       <source>PointOnObject</source>
-      <translation type="unfinished">PointOnObject</translation>
+      <translation>ТочсаОтОбект</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="142"/>
@@ -2316,7 +2316,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="151"/>
       <source>Equal</source>
-      <translation type="unfinished">Equal</translation>
+      <translation>Равно</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="154"/>
@@ -2326,7 +2326,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="157"/>
       <source>Lock</source>
-      <translation type="unfinished">Lock</translation>
+      <translation>Заключване</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="160"/>
@@ -2414,7 +2414,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="136"/>
       <source>Insert Angle</source>
-      <translation type="unfinished">Insert Angle</translation>
+      <translation>Въвеждане на ъгъл</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="138"/>
@@ -2425,7 +2425,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../EditDatumDialog.cpp" line="144"/>
       <location filename="../../EditDatumDialog.cpp" line="247"/>
       <source>Insert Radius</source>
-      <translation type="unfinished">Insert Radius</translation>
+      <translation>Въвеждане на радиус</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="146"/>
@@ -2437,7 +2437,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../EditDatumDialog.cpp" line="153"/>
       <location filename="../../EditDatumDialog.cpp" line="253"/>
       <source>Insert Diameter</source>
-      <translation type="unfinished">Insert Diameter</translation>
+      <translation>Въвеждане на диаметър</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="155"/>
@@ -2448,7 +2448,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="162"/>
       <source>Insert Weight</source>
-      <translation type="unfinished">Insert Weight</translation>
+      <translation>Въвеждане на тегло</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="163"/>
@@ -2464,7 +2464,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="177"/>
       <source>Insert Length</source>
-      <translation type="unfinished">Insert Length</translation>
+      <translation>Въвеждане на дължина</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="179"/>
@@ -2576,32 +2576,32 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="76"/>
       <source>Parallel Constraint</source>
-      <translation type="unfinished">Parallel Constraint</translation>
+      <translation>Ограничение за успоредност</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="78"/>
       <source>Perpendicular Constraint</source>
-      <translation type="unfinished">Perpendicular Constraint</translation>
+      <translation>Перпендикулярно ограничение</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="80"/>
       <source>Tangent Constraint</source>
-      <translation type="unfinished">Tangent Constraint</translation>
+      <translation>Ограничение за допирателна</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="86"/>
       <source>Block Constraint</source>
-      <translation type="unfinished">Block Constraint</translation>
+      <translation>Блокиращо ограничение</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="82"/>
       <source>Equal Constraint</source>
-      <translation type="unfinished">Equal Constraint</translation>
+      <translation>Ограничение за равенство</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="68"/>
       <source>Coincident Constraint</source>
-      <translation type="unfinished">Coincident Constraint</translation>
+      <translation>Съвпадащо ограничение</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="70"/>
@@ -2611,12 +2611,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="84"/>
       <source>Symmetric Constraint</source>
-      <translation type="unfinished">Symmetric Constraint</translation>
+      <translation>Симетрично ограничение</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="90"/>
       <source>Lock Position</source>
-      <translation type="unfinished">Lock Position</translation>
+      <translation>Фиксирана позиция</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="92"/>
@@ -2631,12 +2631,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="98"/>
       <source>Radius Dimension</source>
-      <translation>Размери на радиус/диаметър</translation>
+      <translation>Радиус</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="100"/>
       <source>Diameter Dimension</source>
-      <translation>Размери на диаметър</translation>
+      <translation>Диаметър</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="96"/>
@@ -2651,12 +2651,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="102"/>
       <source>Radius/Diameter Dimension</source>
-      <translation>Размери на радиус/диаметър</translation>
+      <translation>Радиус/Диаметър</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="104"/>
       <source>Angle Dimension</source>
-      <translation type="unfinished">Angle Dimension</translation>
+      <translation>Ъгъл</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="106"/>
@@ -2828,22 +2828,22 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../SketchOrientationDialog.ui" line="26"/>
       <source>XY-plane</source>
-      <translation>XY равнина</translation>
+      <translation>Равнина XY</translation>
     </message>
     <message>
       <location filename="../../SketchOrientationDialog.ui" line="36"/>
       <source>XZ-plane</source>
-      <translation>XZ равнина</translation>
+      <translation>Равнина XZ</translation>
     </message>
     <message>
       <location filename="../../SketchOrientationDialog.ui" line="43"/>
       <source>YZ-plane</source>
-      <translation>YZ равнина</translation>
+      <translation>Равнина YZ</translation>
     </message>
     <message>
       <location filename="../../SketchOrientationDialog.ui" line="72"/>
       <source>Reverse direction</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратна посока</translation>
     </message>
     <message>
       <location filename="../../SketchOrientationDialog.ui" line="81"/>
@@ -2891,7 +2891,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../SketchRectangularArrayDialog.ui" line="93"/>
       <source>Constrains each element in the array with respect to the others using construction lines</source>
-      <translation type="unfinished">Constrains each element in the array with respect to the others using construction lines</translation>
+      <translation>Ограничава всеки елемент в масива по отношение на останалите, като използва конструктивни линии</translation>
     </message>
     <message>
       <location filename="../../SketchRectangularArrayDialog.ui" line="115"/>
@@ -2977,12 +2977,12 @@ Requires to re-enter edit mode to take effect.</translation>
     <message>
       <location filename="../../SketcherSettings.ui" line="126"/>
       <source>Allows to leave the sketch edit mode by pressing the Esc key</source>
-      <translation type="unfinished">Allows to leave the sketch edit mode by pressing the Esc key</translation>
+      <translation>Позволява да напуснете режима на редактиране на скица, като натиснете клавиша Esc</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="129"/>
       <source>Esc key can leave sketch edit mode</source>
-      <translation type="unfinished">Esc key can leave sketch edit mode</translation>
+      <translation>С клавиш Esc се напуска режима на редактиране на скица</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="148"/>
@@ -3042,7 +3042,7 @@ Requires to re-enter edit mode to take effect.</translation>
     <message>
       <location filename="../../SketcherSettings.ui" line="295"/>
       <source>Dimension tool diameter/radius mode</source>
-      <translation type="unfinished">Dimension tool diameter/radius mode</translation>
+      <translation>Режим на инструмент за размер Диаметър/Pадиус</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="302"/>
@@ -3353,7 +3353,7 @@ the characters listed here will be drawn using a substitute font.</translation>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="511"/>
       <source>Shows helper lines for directional autoconstraints such as parallel, perpendicular, and tangent</source>
-      <translation type="unfinished">Shows helper lines for directional autoconstraints such as parallel, perpendicular, and tangent</translation>
+      <translation>Показва помощни линии за автоограничения на посоката като паралелни, перпендикулярни и допирателни</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="514"/>
@@ -3670,27 +3670,27 @@ However, no constraints linking to the endpoints were found.</translation>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="982"/>
       <source>Auto constraints</source>
-      <translation type="unfinished">Auto constraints</translation>
+      <translation>Автоматични ограничения</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="983"/>
       <source>Auto remove redundant constraints</source>
-      <translation type="unfinished">Auto remove redundant constraints</translation>
+      <translation>Автоматично премахване на излишни ограничения</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="984"/>
       <source>Display only filtered constraints</source>
-      <translation type="unfinished">Display only filtered constraints</translation>
+      <translation>Показване на филтрираните ограничения само</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="985"/>
       <source>Extended information (in widget)</source>
-      <translation type="unfinished">Extended information (in widget)</translation>
+      <translation>Разширена информация (в джаджа)</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="986"/>
       <source>Hide internal alignment (in widget)</source>
-      <translation type="unfinished">Hide internal alignment (in widget)</translation>
+      <translation>Скриване на вътрешно подравняване (в джаджа)</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="1745"/>
@@ -3841,7 +3841,7 @@ However, no constraints linking to the endpoints were found.</translation>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="2271"/>
       <source>Extended information</source>
-      <translation type="unfinished">Extended information</translation>
+      <translation>Разширена информация</translation>
     </message>
   </context>
   <context>
@@ -4359,8 +4359,8 @@ Select the method to attach this sketch to selected objects.</source>
       <location filename="../../Command.cpp" line="531"/>
       <source>Sketch with a support face cannot be reoriented.
 Detach it from the support?</source>
-      <translation type="unfinished">Sketch with a support face cannot be reoriented.
-Detach it from the support?</translation>
+      <translation>Скицата с прикрепена към лице не може да бъде преориентирана.
+Да го се отмени ли прикрепването ѝ?</translation>
     </message>
   </context>
   <context>
@@ -4704,12 +4704,12 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</tran
     <message>
       <location filename="../../Workbench.cpp" line="45"/>
       <source>B-Spline Tools</source>
-      <translation type="unfinished">B-Spline Tools</translation>
+      <translation>B-сплайн инструменти</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="46"/>
       <source>Visual Helpers</source>
-      <translation type="unfinished">Visual Helpers</translation>
+      <translation>Визуални помощници</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="47"/>
@@ -4936,7 +4936,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="2500"/>
       <source>Selection has no valid geometries. B-splines and points are not supported yet.</source>
-      <translation type="unfinished">Selection has no valid geometries. B-splines and points are not supported yet.</translation>
+      <translation>Изборът не съдържа валидна геометрия. B-спалини и точки все още не се поддържат.</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="194"/>
@@ -5002,7 +5002,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../DrawSketchHandlerCarbonCopy.h" line="226"/>
       <source>Failed to add carbon copy</source>
-      <translation type="unfinished">Failed to add carbon copy</translation>
+      <translation>Не успя да добави копие Под индиго</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerCircle.h" line="221"/>
@@ -5050,7 +5050,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
       <location filename="../../DrawSketchHandlerRectangle.h" line="530"/>
       <location filename="../../DrawSketchHandlerLine.h" line="151"/>
       <source>Tool execution aborted</source>
-      <translation type="unfinished">Tool execution aborted</translation>
+      <translation>Изпълнението на инструмента е прекратено</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerPoint.h" line="110"/>
@@ -5162,7 +5162,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="155"/>
       <source>Failed to create symmetry</source>
-      <translation type="unfinished">Failed to create symmetry</translation>
+      <translation>Неуспешно създаване на симетрия</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="67"/>
@@ -5195,7 +5195,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../CommandConstraints.cpp" line="4077"/>
       <source>Constrains contextually based on the selection. The type can be changed with the M key.</source>
-      <translation type="unfinished">Constrains contextually based on the selection. The type can be changed with the M key.</translation>
+      <translation>Ограничава контекстуално въз основа на селекцията. Типът може да бъде променен с клавиш М.</translation>
     </message>
   </context>
   <context>
@@ -5345,7 +5345,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../DrawSketchHandlerRotate.h" line="560"/>
       <source>Apply equal constraints</source>
-      <translation type="unfinished">Apply equal constraints</translation>
+      <translation>Прилагане на ограничение за равенство</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerRotate.h" line="565"/>
@@ -5878,12 +5878,12 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="280"/>
       <source>Delete original geometries (U)</source>
-      <translation type="unfinished">Delete original geometries (U)</translation>
+      <translation>Изтриване на оригиналните геометрични обекти (U)</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="284"/>
       <source>Removes the original geometry and keeps only the mirrored result.</source>
-      <translation type="unfinished">Removes the original geometry and keeps only the mirrored result.</translation>
+      <translation>Премахва оригиналната геометрия и запазва само огледалния резултат.</translation>
     </message>
   </context>
   <context>
@@ -5905,7 +5905,7 @@ Instead equal constraints are applied between the original objects and their cop
       <location filename="../../CommandConstraints.cpp" line="9067"/>
       <location filename="../../CommandConstraints.cpp" line="9069"/>
       <source>Fix the radius of an arc or a circle</source>
-      <translation type="unfinished">Fix the radius of an arc or a circle</translation>
+      <translation>Фиксиране радиуса на дъга или окръжност</translation>
     </message>
   </context>
   <context>
@@ -5914,7 +5914,7 @@ Instead equal constraints are applied between the original objects and their cop
       <location filename="../../CommandConstraints.cpp" line="9080"/>
       <location filename="../../CommandConstraints.cpp" line="9082"/>
       <source>Fix the radius/diameter of an arc or a circle</source>
-      <translation type="unfinished">Fix the radius/diameter of an arc or a circle</translation>
+      <translation>Ограничава радиуса/диаметъра на дъга или окръжност</translation>
     </message>
   </context>
   <context>
@@ -5922,7 +5922,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../DrawSketchHandlerTranslate.h" line="607"/>
       <source>Apply equal constraints</source>
-      <translation type="unfinished">Apply equal constraints</translation>
+      <translation>Прилагане на ограничение за равенство</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerTranslate.h" line="611"/>
@@ -5963,12 +5963,12 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../Command.cpp" line="370"/>
       <source>Leave Sketch</source>
-      <translation type="unfinished">Leave Sketch</translation>
+      <translation>Напускане на скицата</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="371"/>
       <source>Finishes editing the active sketch. Press Escape to exit.</source>
-      <translation type="unfinished">Finishes editing the active sketch. Press Escape to exit.</translation>
+      <translation>Завършва редактирането на активната скица. Натиснете Eskape, за да излезете.</translation>
     </message>
   </context>
   <context>
@@ -6004,12 +6004,12 @@ This will clear the AttachmentSupport property.</source>
     <message>
       <location filename="../../Command.cpp" line="876"/>
       <source>Align View to Sketch</source>
-      <translation type="unfinished">Align View to Sketch</translation>
+      <translation>Подравняване на изгледа по скицата</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="877"/>
       <source>Aligns the camera orientation perpendicular to the active sketch plane</source>
-      <translation type="unfinished">Aligns the camera orientation perpendicular to the active sketch plane</translation>
+      <translation>Подравнява ориентацията на камерата перпендикулярно на активната равнина на скицата</translation>
     </message>
   </context>
   <context>
@@ -6017,12 +6017,12 @@ This will clear the AttachmentSupport property.</source>
     <message>
       <location filename="../../Command.cpp" line="1422"/>
       <source>Toggle Section View</source>
-      <translation type="unfinished">Toggle Section View</translation>
+      <translation>Превключване на изрязан изглед</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1423"/>
       <source>Toggles between section view and full view</source>
-      <translation type="unfinished">Toggles between section view and full view</translation>
+      <translation>Превключва между изрязан и пълен изглед</translation>
     </message>
   </context>
   <context>
@@ -6196,7 +6196,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4131"/>
       <source>Constrains the selected elements either horizontally or vertically</source>
-      <translation type="unfinished">Constrains the selected elements either horizontally or vertically</translation>
+      <translation>Ограничава избраните елементи хоризонтално или вертикално</translation>
     </message>
   </context>
   <context>
@@ -6204,12 +6204,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4447"/>
       <source>Horizontal/Vertical Constraint</source>
-      <translation type="unfinished">Horizontal/Vertical Constraint</translation>
+      <translation>Ограничения Хоризонталност/Вертикалност</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4448"/>
       <source>Constrains the selected elements either horizontally or vertically, based on their closest alignment</source>
-      <translation type="unfinished">Constrains the selected elements either horizontally or vertically, based on their closest alignment</translation>
+      <translation>Ограничава избраните елементи хоризонтално или вертикално, въз основа на най-близкото им подравняване</translation>
     </message>
   </context>
   <context>
@@ -6217,12 +6217,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4493"/>
       <source>Horizontal Constraint</source>
-      <translation type="unfinished">Horizontal Constraint</translation>
+      <translation>Хоризонталност</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4494"/>
       <source>Constrains the selected elements horizontally</source>
-      <translation type="unfinished">Constrains the selected elements horizontally</translation>
+      <translation>Ограничава избраните елементи хоризонтално</translation>
     </message>
   </context>
   <context>
@@ -6235,7 +6235,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4539"/>
       <source>Constrains the selected elements vertically</source>
-      <translation type="unfinished">Constrains the selected elements vertically</translation>
+      <translation>Ограничава избраните елементи вертикално</translation>
     </message>
   </context>
   <context>
@@ -6243,12 +6243,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4584"/>
       <source>Lock Position</source>
-      <translation type="unfinished">Lock Position</translation>
+      <translation>Фиксирана позиция</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4585"/>
       <source>Constrains the selected vertices by adding horizontal and vertical distance constraints</source>
-      <translation type="unfinished">Constrains the selected vertices by adding horizontal and vertical distance constraints</translation>
+      <translation>Ограничава избраните върхове чрез добавяне на ограничение за хоризонтално и вертикално разстояние</translation>
     </message>
   </context>
   <context>
@@ -6256,12 +6256,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4840"/>
       <source>Block Constraint</source>
-      <translation type="unfinished">Block Constraint</translation>
+      <translation>Блокиращо ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4841"/>
       <source>Constrains the selected edges as fixed</source>
-      <translation type="unfinished">Constrains the selected edges as fixed</translation>
+      <translation>Ограничава избраните ръбове като фиксирани</translation>
     </message>
   </context>
   <context>
@@ -6269,7 +6269,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5057"/>
       <source>Coincident Constraint</source>
-      <translation type="unfinished">Coincident Constraint</translation>
+      <translation>Съвпадащо ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5058"/>
@@ -6282,12 +6282,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5826"/>
       <source>Coincident Constraint</source>
-      <translation type="unfinished">Coincident Constraint</translation>
+      <translation>Съвпадащо ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5827"/>
       <source>Constrains the selected elements to be coincident</source>
-      <translation type="unfinished">Constrains the selected elements to be coincident</translation>
+      <translation>Ограничава избраните елементи, за да съвпадат</translation>
     </message>
   </context>
   <context>
@@ -6295,12 +6295,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5876"/>
       <source>Point-On-Object Constraint</source>
-      <translation type="unfinished">Point-On-Object Constraint</translation>
+      <translation>Ограничение Точка-От-Обект</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5877"/>
       <source>Constrains the selected point onto the selected object</source>
-      <translation type="unfinished">Constrains the selected point onto the selected object</translation>
+      <translation>Ограничава избраната точка да лежи върху избрания обект</translation>
     </message>
   </context>
   <context>
@@ -6308,12 +6308,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5928"/>
       <source>Distance Dimension</source>
-      <translation type="unfinished">Distance Dimension</translation>
+      <translation>Разстояние</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5929"/>
       <source>Constrains the vertical distance between two points, or from a point to the origin if one is selected</source>
-      <translation type="unfinished">Constrains the vertical distance between two points, or from a point to the origin if one is selected</translation>
+      <translation>Ограничава вертикалното разстояние между две точки или от точка до началото, ако е избрана само една</translation>
     </message>
   </context>
   <context>
@@ -6326,7 +6326,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="6450"/>
       <source>Constrains the horizontal distance between two points, or from a point to the origin if only one is selected</source>
-      <translation type="unfinished">Constrains the horizontal distance between two points, or from a point to the origin if only one is selected</translation>
+      <translation>Ограничава хоризонталното разстояние между две точки или от точка до началото, ако е избрана само една</translation>
     </message>
   </context>
   <context>
@@ -6339,7 +6339,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="6716"/>
       <source>Constrains the vertical distance between two points, or from a point to the origin if only one is selected</source>
-      <translation type="unfinished">Constrains the vertical distance between two points, or from a point to the origin if only one is selected</translation>
+      <translation>Ограничава вертикалното разстояние между две точки или от точка до началото, ако е избрана само една</translation>
     </message>
   </context>
   <context>
@@ -6347,12 +6347,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="6768"/>
       <source>Parallel Constraint</source>
-      <translation type="unfinished">Parallel Constraint</translation>
+      <translation>Ограничение за успоредност</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="6769"/>
       <source>Constrains the selected lines to be parallel</source>
-      <translation type="unfinished">Constrains the selected lines to be parallel</translation>
+      <translation>Ограничава избраните линии, за да бъдат успоредни</translation>
     </message>
   </context>
   <context>
@@ -6360,12 +6360,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="6907"/>
       <source>Perpendicular Constraint</source>
-      <translation type="unfinished">Perpendicular Constraint</translation>
+      <translation>Перпендикулярно ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="6908"/>
       <source>Constrains the selected lines to be perpendicular</source>
-      <translation type="unfinished">Constrains the selected lines to be perpendicular</translation>
+      <translation>Ограничава избраните линии, за да бъдат перпендикулярни</translation>
     </message>
   </context>
   <context>
@@ -6373,12 +6373,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="7638"/>
       <source>Tangent/Collinear Constraint</source>
-      <translation type="unfinished">Tangent/Collinear Constraint</translation>
+      <translation>Ограничение за допиране/колинеарност</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7639"/>
       <source>Constrains the selected elements to be tangent or collinear</source>
-      <translation type="unfinished">Constrains the selected elements to be tangent or collinear</translation>
+      <translation>Ограничава избраните елементи да бъдат допирателни или колинерни</translation>
     </message>
   </context>
   <context>
@@ -6386,12 +6386,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="8817"/>
       <source>Radius Dimension</source>
-      <translation>Размери на радиус/диаметър</translation>
+      <translation>Радиус</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="8818"/>
       <source>Constrains the radius of the selected circle or arc</source>
-      <translation type="unfinished">Constrains the radius of the selected circle or arc</translation>
+      <translation>Ограничава радиуса на избраната окръжност или дъга</translation>
     </message>
   </context>
   <context>
@@ -6399,12 +6399,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="8868"/>
       <source>Diameter Dimension</source>
-      <translation>Размери на диаметър</translation>
+      <translation>Диаметър</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="8869"/>
       <source>Constrains the diameter of the selected circle or arc</source>
-      <translation type="unfinished">Constrains the diameter of the selected circle or arc</translation>
+      <translation>Ограничава диаметъра на избраната окръжност или дъга</translation>
     </message>
   </context>
   <context>
@@ -6412,12 +6412,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="8919"/>
       <source>Radius/Diameter Dimension</source>
-      <translation>Размери на радиус/диаметър</translation>
+      <translation>Радиус/Диаметър</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="8920"/>
       <source>Constrains the radius of the selected arc or the diameter of the selected circle</source>
-      <translation type="unfinished">Constrains the radius of the selected arc or the diameter of the selected circle</translation>
+      <translation>Ограничава радиуса на избраната дъга или диаметъра на избраната окръжност</translation>
     </message>
   </context>
   <context>
@@ -6425,7 +6425,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="9115"/>
       <source>Angle Dimension</source>
-      <translation type="unfinished">Angle Dimension</translation>
+      <translation>Ъгъл</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9116"/>
@@ -6438,12 +6438,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="9520"/>
       <source>Equal Constraint</source>
-      <translation type="unfinished">Equal Constraint</translation>
+      <translation>Ограничение за равенство</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9522"/>
       <source>Constrains the selected edges or circles to be equal</source>
-      <translation type="unfinished">Constrains the selected edges or circles to be equal</translation>
+      <translation>Ограничава избраните ръбове или окръжности да бъдат равни</translation>
     </message>
   </context>
   <context>
@@ -6451,12 +6451,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="9746"/>
       <source>Symmetric Constraint</source>
-      <translation type="unfinished">Symmetric Constraint</translation>
+      <translation>Симетрично ограничение</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9747"/>
       <source>Constrains the selected elements to be symmetric</source>
-      <translation type="unfinished">Constrains the selected elements to be symmetric</translation>
+      <translation>Ограничава избраните елементи, за да бъдат симетрични</translation>
     </message>
   </context>
   <context>
@@ -7101,12 +7101,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1948"/>
       <source>Carbon Copy</source>
-      <translation type="unfinished">Carbon Copy</translation>
+      <translation>Копие Под индиго</translation>
     </message>
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1949"/>
       <source>Copies the geometry of another sketch</source>
-      <translation type="unfinished">Copies the geometry of another sketch</translation>
+      <translation>Копира геометрията на друга скица</translation>
     </message>
   </context>
   <context>
@@ -7384,7 +7384,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="613"/>
       <source>Selects the local horizontal axis of the sketch</source>
-      <translation type="unfinished">Selects the local horizontal axis of the sketch</translation>
+      <translation>Избира локалната хоризонтална ос на скицата</translation>
     </message>
   </context>
   <context>
@@ -7488,7 +7488,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="1211"/>
       <source>Creates a mirrored copy of the selected geometry</source>
-      <translation type="unfinished">Creates a mirrored copy of the selected geometry</translation>
+      <translation>Създава огледално копие на избраната геометрия</translation>
     </message>
   </context>
   <context>
@@ -8067,7 +8067,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
       <location filename="../../DrawSketchHandlerRectangle.h" line="230"/>
       <location filename="../../DrawSketchHandlerRectangle.h" line="264"/>
       <source>%1 set corner radius or frame thickness</source>
-      <translation type="unfinished">%1 set corner radius or frame thickness</translation>
+      <translation>%1 задайте радиус на ъгъла или дебелина на рамката</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerRectangle.h" line="162"/>
@@ -8185,13 +8185,13 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="202"/>
       <source>Symmetry Parameters</source>
-      <translation type="unfinished">Symmetry Parameters</translation>
+      <translation>Параметри на симетрия</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="232"/>
       <source>%1 pick axis, edge, or point</source>
       <comment>Sketcher Symmetry: hint</comment>
-      <translation type="unfinished">%1 pick axis, edge, or point</translation>
+      <translation>%1 изберете ос, ръб или точка</translation>
     </message>
   </context>
   <context>
@@ -8277,12 +8277,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="292"/>
       <source>Create symmetry constraints (J)</source>
-      <translation type="unfinished">Create symmetry constraints (J)</translation>
+      <translation>Създаване на ограничения на симетрията (J)</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="296"/>
       <source>Create symmetry constraints between the original and mirrored geometries</source>
-      <translation type="unfinished">Create symmetry constraints between the original and mirrored geometries</translation>
+      <translation>Създаване на ограничения на симетрията между оригиналните и огледалните геометрии</translation>
     </message>
   </context>
   <context>
@@ -8298,7 +8298,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../EditTextDialog.ui" line="14"/>
       <source>Edit Text</source>
-      <translation type="unfinished">Edit Text</translation>
+      <translation>Редактиране на текста</translation>
     </message>
     <message>
       <location filename="../../EditTextDialog.ui" line="22"/>
@@ -8385,7 +8385,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
       <location filename="../../CommandConstraints.cpp" line="2682"/>
       <location filename="../../CommandConstraints.cpp" line="2689"/>
       <source>%1 switch to symmetry</source>
-      <translation type="unfinished">%1 switch to symmetry</translation>
+      <translation>%1 преминаване към симетрия</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2696"/>
@@ -8395,23 +8395,23 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="2699"/>
       <source>%1 switch to block</source>
-      <translation type="unfinished">%1 switch to block</translation>
+      <translation>%1 превключване към блокиране</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2704"/>
       <source>%1 switch to equal length</source>
-      <translation type="unfinished">%1 switch to equal length</translation>
+      <translation>%1 превклочване на еднаква дължина</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2715"/>
       <location filename="../../CommandConstraints.cpp" line="2749"/>
       <source>%1 switch to equal radius</source>
-      <translation type="unfinished">%1 switch to equal radius</translation>
+      <translation>%1 превклочване на равен радиус</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2735"/>
       <source>%1 switch to angle</source>
-      <translation type="unfinished">%1 switch to angle</translation>
+      <translation>%1 превклочете на ъгъл</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2752"/>
@@ -8422,7 +8422,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
       <location filename="../../CommandConstraints.cpp" line="2764"/>
       <location filename="../../CommandConstraints.cpp" line="2774"/>
       <source>%1 switch to arc angle</source>
-      <translation type="unfinished">%1 switch to arc angle</translation>
+      <translation>%1 превклочете на ъгъл на дъга</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2765"/>
@@ -8438,7 +8438,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="2805"/>
       <source>%1 switch to radius</source>
-      <translation type="unfinished">%1 switch to radius</translation>
+      <translation>%1 превклочване на радиус</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2808"/>
@@ -8499,7 +8499,7 @@ Note: While the Text constraint is active, any constraints applied directly to t
       <location filename="../../DrawSketchHandlerCarbonCopy.h" line="284"/>
       <source>%1 pick sketch to copy</source>
       <comment>Sketcher CarbonCopy: hint</comment>
-      <translation type="unfinished">%1 pick sketch to copy</translation>
+      <translation>%1 изберете скица за копиране</translation>
     </message>
   </context>
   <context>
@@ -8512,7 +8512,7 @@ Note: While the Text constraint is active, any constraints applied directly to t
     <message>
       <location filename="../../DrawSketchHandlerTranslate.h" line="625"/>
       <source>Distribute the elements symmetrically around the original position.</source>
-      <translation type="unfinished">Distribute the elements symmetrically around the original position.</translation>
+      <translation>Разпределяне на елементите симетрично около първоначалната позиция.</translation>
     </message>
   </context>
   <context>
@@ -8600,12 +8600,12 @@ Note: While the Text constraint is active, any constraints applied directly to t
     <message>
       <location filename="../../Command.cpp" line="410"/>
       <source>Cancel Editing</source>
-      <translation type="unfinished">Cancel Editing</translation>
+      <translation>Отказ от редактиране</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="411"/>
       <source>Leaves 'edit' mode and reverts any changes</source>
-      <translation type="unfinished">Leaves 'edit' mode and reverts any changes</translation>
+      <translation>Отменя режим "редактиране" и всички промени</translation>
     </message>
   </context>
   <context>
@@ -8631,7 +8631,7 @@ Note: While the Text constraint is active, any constraints applied directly to t
     <message>
       <location filename="../../DrawSketchHandlerRotate.h" line="580"/>
       <source>Distribute the elements symmetrically around the original position.</source>
-      <translation type="unfinished">Distribute the elements symmetrically around the original position.</translation>
+      <translation>Разпределяне на елементите симетрично около първоначалната позиция.</translation>
     </message>
   </context>
   <context>

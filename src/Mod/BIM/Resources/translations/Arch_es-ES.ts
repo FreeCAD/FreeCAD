@@ -13848,7 +13848,7 @@ Do you want to proceed?</source>
     <message>
       <location filename="../../bimcommands/BimUngroup.py" line="35"/>
       <source>Remove From Group</source>
-      <translation type="unfinished">Remove From Group</translation>
+      <translation>Eliminar del grupo</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimUngroup.py" line="38"/>

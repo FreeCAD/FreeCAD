@@ -78,7 +78,7 @@ automatically search for the help files at the default location
       <source>The documentation pages will be fetched from the official
 FreeCADwiki at https://wiki.freecad.org</source>
       <translation>صفحات مستندات از ویکی رسمی FreeCAD
-به نشانی https://wiki.freecad.org دریافت خواهند شد.</translation>
+به نشانی https://wiki.freecad.org دریافت خواهند شد</translation>
     </message>
     <message>
       <location filename="../../dlgPreferencesHelp.ui" line="139"/>
@@ -109,7 +109,7 @@ custom stylesheet below and can look nicer than the wiki option. The &apos;Markd
     <message>
       <location filename="../../dlgPreferencesHelp.ui" line="180"/>
       <source>The documentation will open in the default web browser</source>
-      <translation>مستندات در مرورگر وب پیش‌فرض باز خواهد شد.</translation>
+      <translation>مستندات در مرورگر وب پیش‌فرض باز خواهد شد</translation>
     </message>
     <message>
       <location filename="../../dlgPreferencesHelp.ui" line="183"/>
@@ -125,7 +125,7 @@ custom stylesheet below and can look nicer than the wiki option. The &apos;Markd
       <location filename="../../dlgPreferencesHelp.ui" line="221"/>
       <source>Documentation opens in a dockable dialog within FreeCAD, allowing simultaneous work in the 3D view.
 Requires the PySide QtWebengineWidgets component.</source>
-      <translation>مستندات در یک پنجرهٔ گفت‌وگوی قابل‌داک درون FreeCAD باز می‌شود و امکان کار هم‌زمان در نمای سه‌بعدی را فراهم می‌کند.
+      <translation>مستندات در یک پنجرهٔ گفت‌وگوی قابل‌داک درون FreeCAD باز می‌شود و امکان کار هم‌زمان در نمای 3 بعدی را فراهم می‌کند.
 به مؤلفهٔ PySide QtWebengineWidgets نیاز دارد.</translation>
     </message>
     <message>
@@ -161,17 +161,17 @@ This only applies if Markdown is selected above.</source>
     <message>
       <location filename="../../Help.py" line="74"/>
       <source>Contents for this page could not be retrieved. Please check settings under menu Edit → Preferences → General → Help</source>
-      <translation>محتوای این صفحه دریافت نشد. لطفاً تنظیمات را از مسیر ویرایش → ترجیحات → عمومی → راهنما بررسی کنید.</translation>
+      <translation>محتوای این صفحه دریافت نشد. لطفاً تنظیمات را از مسیر ویرایش → ترجیحات → عمومی → راهنما بررسی کنید</translation>
     </message>
     <message>
       <location filename="../../Help.py" line="78"/>
       <source>Help files location could not be determined. Please check settings under menu Edit → Preferences → General → Help</source>
-      <translation>مکان فایل‌های راهنما تعیین نشد. لطفاً تنظیمات را از مسیر ویرایش → ترجیحات → عمومی → راهنما بررسی کنید.</translation>
+      <translation>مکان فایل‌های راهنما تعیین نشد. لطفاً تنظیمات را از مسیر ویرایش → ترجیحات → عمومی → راهنما بررسی کنید</translation>
     </message>
     <message>
       <location filename="../../Help.py" line="82"/>
       <source>PySide QtWebEngineWidgets module is not available. Help rendering is done with the system browser</source>
-      <translation>ماژول PySide QtWebEngineWidgets در دسترس نیست. رندر راهنما با مرورگر سیستم انجام می‌شود.</translation>
+      <translation>ماژول PySide QtWebEngineWidgets در دسترس نیست. رندر راهنما با مرورگر سیستم انجام می‌شود</translation>
     </message>
     <message>
       <location filename="../../Help.py" line="86"/>

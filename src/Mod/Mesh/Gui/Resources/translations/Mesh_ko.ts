@@ -353,7 +353,7 @@
     <message>
       <location filename="../../Command.cpp" line="802"/>
       <source>Cut</source>
-      <translation>자르기</translation>
+      <translation>차집합</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="803"/>
@@ -949,7 +949,7 @@
     <message>
       <location filename="../../DlgEvaluateMesh.ui" line="517"/>
       <source>Self-intersections</source>
-      <translation>자체 교차</translation>
+      <translation>자기 교차 존재</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateMesh.ui" line="585"/>
@@ -973,7 +973,7 @@
       <location filename="../../DlgEvaluateMeshImp.cpp" line="255"/>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="424"/>
       <source>No selection</source>
-      <translation>선택 없음</translation>
+      <translation>선택 안 함</translation>
     </message>
     <message>
       <location filename="../../DlgEvaluateMeshImp.cpp" line="454"/>
@@ -1645,7 +1645,7 @@ to a smoother appearance.
     <message>
       <location filename="../../SegmentationBestFit.cpp" line="188"/>
       <source>Selection</source>
-      <translation>선택</translation>
+      <translation>선택항목</translation>
     </message>
     <message>
       <location filename="../../SegmentationBestFit.cpp" line="196"/>
@@ -2271,7 +2271,7 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../ViewProvider.cpp" line="1745"/>
       <source>Mesh: %1</source>
-      <translation type="unfinished">Mesh: %1</translation>
+      <translation>메시: %1</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="1748"/>
@@ -2281,17 +2281,17 @@ Visit https://openscad.org/ to install it.</source>
     <message>
       <location filename="../../ViewProvider.cpp" line="1751"/>
       <source>Points: &lt;%1, %2, %3&gt;</source>
-      <translation type="unfinished">Points: &lt;%1, %2, %3&gt;</translation>
+      <translation>점: &lt;%1, %2, %3&gt;</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="1758"/>
       <source>Neighbours: &lt;%1, %2, %3&gt;</source>
-      <translation type="unfinished">Neighbours: &lt;%1, %2, %3&gt;</translation>
+      <translation>인접 요소: &lt;%1, %2, %3&gt;</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="1764"/>
       <source>Triangle:</source>
-      <translation type="unfinished">Triangle:</translation>
+      <translation>삼각형:</translation>
     </message>
     <message>
       <location filename="../../ViewProvider.cpp" line="1798"/>

@@ -71,7 +71,7 @@ i.e. counter-clockwise when moving along its axis.</source>
     <message>
       <location filename="../../../App/FeatureHelix.cpp" line="210"/>
       <source>deprecated, do not use</source>
-      <translation type="unfinished">deprecated, do not use</translation>
+      <translation>더 이상 사용되지 않음, 사용하지 마십시오</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureHelix.cpp" line="190"/>
@@ -163,7 +163,7 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../Command.cpp" line="1619"/>
       <source>Lofts the selected sketch or profile through one or more sections and adds it to the body</source>
-      <translation type="unfinished">Lofts the selected sketch or profile through one or more sections and adds it to the body</translation>
+      <translation>선택한 스케치 또는 프로파일을 하나 이상의 단면을 거쳐 로프트하고 바디에 추가합니다</translation>
     </message>
   </context>
   <context>
@@ -428,7 +428,7 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../Command.cpp" line="2359"/>
       <source>Mirror</source>
-      <translation>미러</translation>
+      <translation>대칭</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2360"/>
@@ -721,7 +721,7 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../Command.cpp" line="1670"/>
       <source>Lofts the selected sketch or profile through one or more sections and removes it from the body</source>
-      <translation type="unfinished">Lofts the selected sketch or profile through one or more sections and removes it from the body</translation>
+      <translation>선택한 스케치 또는 프로파일을 하나 이상의 단면을 거쳐 로프트하고 바디에서 제거합니다</translation>
     </message>
   </context>
   <context>
@@ -978,17 +978,17 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="438"/>
       <source>Circular Pattern</source>
-      <translation type="unfinished">Circular Pattern</translation>
+      <translation>원형 패턴</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="477"/>
       <source>Path Pattern</source>
-      <translation type="unfinished">Path Pattern</translation>
+      <translation>경로 패턴</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="501"/>
       <source>Point Pattern</source>
-      <translation type="unfinished">Point Pattern</translation>
+      <translation>점 패턴</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="523"/>
@@ -1031,7 +1031,7 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../Workbench.cpp" line="61"/>
       <source>Start Part</source>
-      <translation type="unfinished">Start Part</translation>
+      <translation>부품 시작</translation>
     </message>
   </context>
   <context>
@@ -1365,7 +1365,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="2365"/>
       <source>Subtraction</source>
-      <translation type="unfinished">Subtraction</translation>
+      <translation>빼기</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="2370"/>
@@ -1472,92 +1472,92 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="100"/>
       <source>Subtractive Box Parameters</source>
-      <translation type="unfinished">Subtractive Box Parameters</translation>
+      <translation>제거용 박스 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="101"/>
       <source>Additive Box Parameters</source>
-      <translation type="unfinished">Additive Box Parameters</translation>
+      <translation>결합용 박스 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="103"/>
       <source>Subtractive Cylinder Parameters</source>
-      <translation type="unfinished">Subtractive Cylinder Parameters</translation>
+      <translation>제거용 원기둥 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="104"/>
       <source>Additive Cylinder Parameters</source>
-      <translation type="unfinished">Additive Cylinder Parameters</translation>
+      <translation>결합용 원기둥 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="106"/>
       <source>Subtractive Sphere Parameters</source>
-      <translation type="unfinished">Subtractive Sphere Parameters</translation>
+      <translation>제거용 구체 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="107"/>
       <source>Additive Sphere Parameters</source>
-      <translation type="unfinished">Additive Sphere Parameters</translation>
+      <translation>결합용 구체 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="109"/>
       <source>Subtractive Cone Parameters</source>
-      <translation type="unfinished">Subtractive Cone Parameters</translation>
+      <translation>제거용 원뿔 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="110"/>
       <source>Additive Cone Parameters</source>
-      <translation type="unfinished">Additive Cone Parameters</translation>
+      <translation>결합용 원뿔 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="112"/>
       <source>Subtractive Ellipsoid Parameters</source>
-      <translation type="unfinished">Subtractive Ellipsoid Parameters</translation>
+      <translation>제거용 타원체 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="113"/>
       <source>Additive Ellipsoid Parameters</source>
-      <translation type="unfinished">Additive Ellipsoid Parameters</translation>
+      <translation>결합용 타원체 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="115"/>
       <source>Subtractive Torus Parameters</source>
-      <translation type="unfinished">Subtractive Torus Parameters</translation>
+      <translation>제거용 원환체 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="116"/>
       <source>Additive Torus Parameters</source>
-      <translation type="unfinished">Additive Torus Parameters</translation>
+      <translation>결합용 원환체 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="118"/>
       <source>Subtractive Prism Parameters</source>
-      <translation type="unfinished">Subtractive Prism Parameters</translation>
+      <translation>제거용 각기둥 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="119"/>
       <source>Additive Prism Parameters</source>
-      <translation type="unfinished">Additive Prism Parameters</translation>
+      <translation>결합용 각기둥 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="121"/>
       <source>Subtractive Wedge Parameters</source>
-      <translation type="unfinished">Subtractive Wedge Parameters</translation>
+      <translation>제거용 쐐기 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="122"/>
       <source>Additive Wedge Parameters</source>
-      <translation type="unfinished">Additive Wedge Parameters</translation>
+      <translation>결합용 쐐기 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="125"/>
       <source>Subtractive Primitive Parameters</source>
-      <translation type="unfinished">Subtractive Primitive Parameters</translation>
+      <translation>제거용 기본도형 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="126"/>
       <source>Additive Primitive Parameters</source>
-      <translation type="unfinished">Additive Primitive Parameters</translation>
+      <translation>결합용 기본도형 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="1045"/>
@@ -1589,12 +1589,12 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="1150"/>
       <source>%1 fine dragging</source>
-      <translation>%1 미세 드래그</translation>
+      <translation>%1 미세 끌기</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="1153"/>
       <source>%1 coarse dragging</source>
-      <translation>%1 대략적 드래그</translation>
+      <translation>%1 대략적 끌기</translation>
     </message>
   </context>
   <context>
@@ -1818,12 +1818,12 @@ If zero, it is equal to Radius2</source>
       <location filename="../../TaskExtrudeParameters.cpp" line="226"/>
       <location filename="../../TaskExtrudeParameters.cpp" line="1180"/>
       <source>No start reference selected</source>
-      <translation type="unfinished">No start reference selected</translation>
+      <translation>선택된 시작 참조 없음</translation>
     </message>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="69"/>
       <source>Offset from the profile or selected start reference</source>
-      <translation type="unfinished">Offset from the profile or selected start reference</translation>
+      <translation>프로파일 또는 선택한 시작 참조로부터의 오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="773"/>
@@ -1849,7 +1849,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="1175"/>
       <source>Select face, plane...</source>
-      <translation type="unfinished">Select face, plane...</translation>
+      <translation>면, 평면 선택...</translation>
     </message>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="1179"/>
@@ -1879,7 +1879,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="1475"/>
       <source>Face selection active</source>
-      <translation type="unfinished">Face selection active</translation>
+      <translation>면 선택 활성화됨</translation>
     </message>
   </context>
   <context>
@@ -2122,7 +2122,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskHelixParameters.ui" line="285"/>
       <source>Subtraction</source>
-      <translation type="unfinished">Subtraction</translation>
+      <translation>빼기</translation>
     </message>
     <message>
       <location filename="../../TaskHelixParameters.ui" line="290"/>
@@ -2142,17 +2142,17 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskHelixParameters.ui" line="265"/>
       <source>Reversed</source>
-      <translation type="unfinished">Reversed</translation>
+      <translation>반전된</translation>
     </message>
     <message>
       <location filename="../../TaskHelixParameters.cpp" line="71"/>
       <source>Subtractive Helix Parameters</source>
-      <translation type="unfinished">Subtractive Helix Parameters</translation>
+      <translation>제거용 나선 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskHelixParameters.cpp" line="72"/>
       <source>Additive Helix Parameters</source>
-      <translation type="unfinished">Additive Helix Parameters</translation>
+      <translation>결합용 나선 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskHelixParameters.cpp" line="245"/>
@@ -2255,7 +2255,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="203"/>
       <source>Offset from the profile or selected start reference</source>
-      <translation type="unfinished">Offset from the profile or selected start reference</translation>
+      <translation>프로파일 또는 선택한 시작 참조로부터의 오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="711"/>
@@ -2265,7 +2265,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="712"/>
       <source>Select face, plane...</source>
-      <translation type="unfinished">Select face, plane...</translation>
+      <translation>면, 평면 선택...</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="717"/>
@@ -2276,7 +2276,7 @@ If zero, it is equal to Radius2</source>
       <location filename="../../TaskHoleParameters.cpp" line="718"/>
       <location filename="../../TaskHoleParameters.cpp" line="1139"/>
       <source>No start reference selected</source>
-      <translation type="unfinished">No start reference selected</translation>
+      <translation>선택된 시작 참조 없음</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="781"/>
@@ -2378,7 +2378,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskLoftParameters.ui" line="126"/>
       <source>Subtraction</source>
-      <translation type="unfinished">Subtraction</translation>
+      <translation>빼기</translation>
     </message>
     <message>
       <location filename="../../TaskLoftParameters.ui" line="131"/>
@@ -2393,12 +2393,12 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskLoftParameters.cpp" line="65"/>
       <source>Subtractive Loft Parameters</source>
-      <translation type="unfinished">Subtractive Loft Parameters</translation>
+      <translation>제거용 로프트 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskLoftParameters.cpp" line="66"/>
       <source>Additive Loft Parameters</source>
-      <translation type="unfinished">Additive Loft Parameters</translation>
+      <translation>결합용 로프트 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskLoftParameters.cpp" line="96"/>
@@ -2454,17 +2454,17 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="96"/>
       <source>Add Circular Pattern</source>
-      <translation type="unfinished">Add Circular Pattern</translation>
+      <translation>동심원 패턴 추가</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="104"/>
       <source>Add Path Pattern</source>
-      <translation type="unfinished">Add Path Pattern</translation>
+      <translation>경로 패턴 추가</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="112"/>
       <source>Add Point Pattern</source>
-      <translation type="unfinished">Add Point Pattern</translation>
+      <translation>점 패턴 추가</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="120"/>
@@ -2563,7 +2563,7 @@ If zero, it is equal to Radius2</source>
       <location filename="../../TaskPadPocketParameters.ui" line="183"/>
       <location filename="../../TaskPadPocketParameters.ui" line="412"/>
       <source>Offset to face</source>
-      <translation>면으로부터 편위</translation>
+      <translation>면으로부터 오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="274"/>
@@ -2641,13 +2641,13 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="30"/>
       <source>Profile plane</source>
-      <translation type="unfinished">Profile plane</translation>
+      <translation>프로파일 평면</translation>
     </message>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="35"/>
       <location filename="../../TaskPadPocketParameters.ui" line="87"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="40"/>
@@ -2742,7 +2742,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="773"/>
       <source>Subtraction</source>
-      <translation type="unfinished">Subtraction</translation>
+      <translation>빼기</translation>
     </message>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="778"/>
@@ -2835,12 +2835,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="83"/>
       <source>Subtractive Pipe Section Orientation</source>
-      <translation type="unfinished">Subtractive Pipe Section Orientation</translation>
+      <translation>제거용 파이프 단면 방향</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="84"/>
       <source>Additive Pipe Section Orientation</source>
-      <translation type="unfinished">Additive Pipe Section Orientation</translation>
+      <translation>결합용 파이프 단면 방향</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="666"/>
@@ -2899,7 +2899,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="169"/>
       <source>Subtraction</source>
-      <translation type="unfinished">Subtraction</translation>
+      <translation>빼기</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.ui" line="174"/>
@@ -2914,12 +2914,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="77"/>
       <source>Subtractive Pipe Parameters</source>
-      <translation type="unfinished">Subtractive Pipe Parameters</translation>
+      <translation>제거용 파이프 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="78"/>
       <source>Additive Pipe Parameters</source>
-      <translation type="unfinished">Additive Pipe Parameters</translation>
+      <translation>결합용 파이프 매개변수</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="113"/>
@@ -2978,12 +2978,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="89"/>
       <source>Subtractive Pipe Section Transformation</source>
-      <translation type="unfinished">Subtractive Pipe Section Transformation</translation>
+      <translation>제거용 파이프 단면 변환</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="90"/>
       <source>Additive Pipe Section Transformation</source>
-      <translation type="unfinished">Additive Pipe Section Transformation</translation>
+      <translation>결합용 파이프 단면 변환</translation>
     </message>
     <message>
       <location filename="../../TaskPipeParameters.cpp" line="956"/>
@@ -3061,13 +3061,13 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="30"/>
       <source>Profile plane</source>
-      <translation type="unfinished">Profile plane</translation>
+      <translation>프로파일 평면</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="35"/>
       <location filename="../../TaskRevolutionParameters.ui" line="87"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="40"/>
@@ -3132,12 +3132,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="374"/>
       <source>Projects the selected axis onto the profile plane if the profile is planar. When unchecked, uses the axis in its original position and direction.</source>
-      <translation type="unfinished">Projects the selected axis onto the profile plane if the profile is planar. When unchecked, uses the axis in its original position and direction.</translation>
+      <translation>프로파일이 평면인 경우 선택한 축을 프로파일 평면에 투영합니다. 선택하지 않으면 축의 원래 위치와 방향을 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="377"/>
       <source>Project selected axis to profile plane</source>
-      <translation type="unfinished">Project selected axis to profile plane</translation>
+      <translation>선택한 축을 프로파일 평면에 투영</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="384"/>
@@ -3152,7 +3152,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="404"/>
       <source>Subtraction</source>
-      <translation type="unfinished">Subtraction</translation>
+      <translation>빼기</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="409"/>
@@ -3193,12 +3193,12 @@ measured along the specified direction</source>
       <location filename="../../TaskRevolutionParameters.cpp" line="182"/>
       <location filename="../../TaskRevolutionParameters.cpp" line="498"/>
       <source>No start reference selected</source>
-      <translation type="unfinished">No start reference selected</translation>
+      <translation>선택된 시작 참조 없음</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="147"/>
       <source>Angular offset from the profile or selected start reference</source>
-      <translation type="unfinished">Angular offset from the profile or selected start reference</translation>
+      <translation>프로파일 또는 선택한 시작 참조로부터의 각도 오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="260"/>
@@ -3243,12 +3243,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="507"/>
       <source>Select face, plane...</source>
-      <translation type="unfinished">Select face, plane...</translation>
+      <translation>면, 평면 선택...</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="651"/>
       <source>Face selection active</source>
-      <translation type="unfinished">Face selection active</translation>
+      <translation>면 선택 활성화됨</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="246"/>
@@ -3375,12 +3375,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskThicknessParameters.cpp" line="216"/>
       <source>Recto verso applies the thickness equally to both sides</source>
-      <translation type="unfinished">Recto verso applies the thickness equally to both sides</translation>
+      <translation>양면은 두께를 양쪽에 균등하게 적용합니다</translation>
     </message>
     <message>
       <location filename="../../TaskThicknessParameters.cpp" line="219"/>
       <source>Total wall thickness; half is applied to each side</source>
-      <translation type="unfinished">Total wall thickness; half is applied to each side</translation>
+      <translation>전체 벽 두께이며, 절반씩 각 면에 적용됩니다</translation>
     </message>
     <message>
       <location filename="../../TaskThicknessParameters.cpp" line="293"/>
@@ -3411,7 +3411,7 @@ measured along the specified direction</source>
       <location filename="../../TaskTransformedParameters.cpp" line="423"/>
       <location filename="../../TaskTransformedParameters.cpp" line="509"/>
       <source>No reference</source>
-      <translation type="unfinished">No reference</translation>
+      <translation>참조 없음</translation>
     </message>
     <message>
       <location filename="../../TaskTransformedParameters.cpp" line="433"/>
@@ -3639,28 +3639,28 @@ measured along the specified direction</source>
     <message>
       <location filename="../../Command.cpp" line="2086"/>
       <source>Select faces from a single body</source>
-      <translation type="unfinished">Select faces from a single body</translation>
+      <translation>단일 바디에서 면을 선택하세요</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2093"/>
       <source>Selection Outside Active Body</source>
-      <translation type="unfinished">Selection Outside Active Body</translation>
+      <translation>활성 바디 외부 선택</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2094"/>
       <source>Select faces from the active body</source>
-      <translation type="unfinished">Select faces from the active body</translation>
+      <translation>활성 바디에서 면을 선택하세요</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2102"/>
       <source>Wrong Object Type</source>
-      <translation type="unfinished">Wrong Object Type</translation>
+      <translation>잘못된 객체 유형</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2103"/>
       <location filename="../../Command.cpp" line="2114"/>
       <source>Defeaturing works only on faces</source>
-      <translation type="unfinished">Defeaturing works only on faces</translation>
+      <translation>특징형상 제거는 면에서만 작동합니다</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2336"/>
@@ -3797,7 +3797,7 @@ This may lead to unexpected results.</source>
     <message>
       <location filename="../../CommandBody.cpp" line="616"/>
       <source>Edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</source>
-      <translation type="unfinished">Edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</translation>
+      <translation>'%1'을(를) 편집하여 기준 평면 또는 기준면을 스케치 평면으로 사용하도록 다시 정의하세요.</translation>
     </message>
     <message>
       <location filename="../../CommandBody.cpp" line="691"/>
@@ -4160,7 +4160,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../ViewProviderDefeaturing.cpp" line="39"/>
       <source>Edit Defeaturing</source>
-      <translation type="unfinished">Edit Defeaturing</translation>
+      <translation>특징형상 제거 편집</translation>
     </message>
   </context>
   <context>
@@ -4506,7 +4506,7 @@ Only available for holes without thread</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="38"/>
       <source>Profile and Placement</source>
-      <translation type="unfinished">Profile and Placement</translation>
+      <translation>프로파일 및 배치</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="52"/>
@@ -4536,13 +4536,13 @@ Only available for holes without thread</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="86"/>
       <source>Profile plane</source>
-      <translation type="unfinished">Profile plane</translation>
+      <translation>프로파일 평면</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="91"/>
       <location filename="../../TaskHoleParameters.ui" line="131"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="96"/>
@@ -4601,7 +4601,7 @@ Only available for holes without thread</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1221"/>
       <source>Subtraction</source>
-      <translation type="unfinished">Subtraction</translation>
+      <translation>빼기</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1226"/>
@@ -4616,12 +4616,12 @@ Only available for holes without thread</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1000"/>
       <source>&amp;Right hand</source>
-      <translation>&amp;오른나사</translation>
+      <translation>오른나사(&amp;R)</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1016"/>
       <source>&amp;Left hand</source>
-      <translation>&amp;왼나사</translation>
+      <translation>왼나사(&amp;L)</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1065"/>
@@ -5108,12 +5108,12 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="849"/>
       <source>Cannot project the axis because the profile is not planar</source>
-      <translation type="unfinished">Cannot project the axis because the profile is not planar</translation>
+      <translation>프로파일이 평면이 아니므로 축을 투영할 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="860"/>
       <source>Cannot project an axis perpendicular to the profile plane</source>
-      <translation type="unfinished">Cannot project an axis perpendicular to the profile plane</translation>
+      <translation>프로파일 평면에 수직인 축은 투영할 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="208"/>
@@ -5574,12 +5574,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../../App/FeatureDefeaturing.cpp" line="75"/>
       <source>Defeaturing failed: result is null</source>
-      <translation type="unfinished">Defeaturing failed: result is null</translation>
+      <translation>특징형상 제거 실패: 결과가 null입니다</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureDefeaturing.cpp" line="84"/>
       <source>Defeaturing did not produce a single solid</source>
-      <translation type="unfinished">Defeaturing did not produce a single solid</translation>
+      <translation>특징형상 제거 결과가 단일 솔리드가 아닙니다</translation>
     </message>
   </context>
   <context>
@@ -5904,12 +5904,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../TaskPatternParameters.cpp" line="474"/>
       <source>Select a sketch or shape containing the pattern points</source>
-      <translation type="unfinished">Select a sketch or shape containing the pattern points</translation>
+      <translation>패턴 점을 포함하는 스케치 또는 형상을 선택하십시오</translation>
     </message>
     <message>
       <location filename="../../TaskPatternParameters.cpp" line="480"/>
       <source>Select a sketch, Sub-Shape Binder, or path edge</source>
-      <translation type="unfinished">Select a sketch, Sub-Shape Binder, or path edge</translation>
+      <translation>스케치, 하위 형상 바인더 또는 경로 모서리를 선택하십시오</translation>
     </message>
     <message>
       <location filename="../../TaskPatternParameters.cpp" line="489"/>
@@ -5919,12 +5919,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../TaskPatternParameters.cpp" line="553"/>
       <source>Invalid selection. Select a sketch or shape containing points.</source>
-      <translation type="unfinished">Invalid selection. Select a sketch or shape containing points.</translation>
+      <translation>잘못된 선택입니다. 점을 포함하는 스케치 또는 형상을 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../TaskPatternParameters.cpp" line="556"/>
       <source>Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</source>
-      <translation type="unfinished">Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</translation>
+      <translation>잘못된 선택입니다. 스케치, 하위 형상 바인더 또는 경로 모서리를 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../TaskPatternParameters.cpp" line="558"/>
@@ -5937,7 +5937,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../TaskDefeaturingParameters.ui" line="20"/>
       <source>Toggles selection mode</source>
-      <translation type="unfinished">Toggles selection mode</translation>
+      <translation>선택 모드를 전환합니다</translation>
     </message>
     <message>
       <location filename="../../TaskDefeaturingParameters.ui" line="23"/>
@@ -5947,12 +5947,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../TaskDefeaturingParameters.ui" line="33"/>
       <source>Select an item in the 3D view to highlight it</source>
-      <translation type="unfinished">Select an item in the 3D view to highlight it</translation>
+      <translation>3D 보기에서 항목을 선택하면 강조 표시됩니다</translation>
     </message>
     <message>
       <location filename="../../TaskDefeaturingParameters.cpp" line="118"/>
       <source>Empty defeaturing created</source>
-      <translation type="unfinished">Empty defeaturing created</translation>
+      <translation>빈 특징형상 제거가 생성됨</translation>
     </message>
   </context>
   <context>
@@ -5960,12 +5960,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderCircularPattern.h" line="18"/>
       <source>Circular Pattern Parameters</source>
-      <translation type="unfinished">Circular Pattern Parameters</translation>
+      <translation>동심원 패턴 매개변수</translation>
     </message>
     <message>
       <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
       <source>Edit Circular Pattern</source>
-      <translation type="unfinished">Edit Circular Pattern</translation>
+      <translation>동심원 패턴 편집</translation>
     </message>
   </context>
   <context>
@@ -5973,7 +5973,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderDefeaturing.h" line="40"/>
       <source>Defeaturing Parameters</source>
-      <translation type="unfinished">Defeaturing Parameters</translation>
+      <translation>특징형상 제거 매개변수</translation>
     </message>
   </context>
   <context>
@@ -5981,12 +5981,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderPathPattern.h" line="18"/>
       <source>Path Pattern Parameters</source>
-      <translation type="unfinished">Path Pattern Parameters</translation>
+      <translation>경로 패턴 매개변수</translation>
     </message>
     <message>
       <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
       <source>Edit Path Pattern</source>
-      <translation type="unfinished">Edit Path Pattern</translation>
+      <translation>경로 패턴 편집</translation>
     </message>
   </context>
   <context>
@@ -6004,7 +6004,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../Command.cpp" line="2134"/>
       <source>Removes selected faces from a solid</source>
-      <translation type="unfinished">Removes selected faces from a solid</translation>
+      <translation>솔리드에서 선택한 면을 제거합니다</translation>
     </message>
   </context>
   <context>
@@ -6017,12 +6017,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../Command.cpp" line="2490"/>
       <source>Circular Pattern</source>
-      <translation type="unfinished">Circular Pattern</translation>
+      <translation>원형 패턴</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2491"/>
       <source>Duplicates the selected features or the active body in concentric circular patterns</source>
-      <translation type="unfinished">Duplicates the selected features or the active body in concentric circular patterns</translation>
+      <translation>선택한 특징형상 또는 활성 바디를 동심 원형 패턴으로 복제합니다</translation>
     </message>
   </context>
   <context>
@@ -6035,12 +6035,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../Command.cpp" line="2557"/>
       <source>Path Pattern</source>
-      <translation type="unfinished">Path Pattern</translation>
+      <translation>경로 패턴</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2558"/>
       <source>Duplicates the selected features or the active body along a path</source>
-      <translation type="unfinished">Duplicates the selected features or the active body along a path</translation>
+      <translation>선택한 특징형상 또는 활성 바디를 경로를 따라 복제합니다</translation>
     </message>
   </context>
   <context>
@@ -6053,12 +6053,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../Command.cpp" line="2597"/>
       <source>Point Pattern</source>
-      <translation type="unfinished">Point Pattern</translation>
+      <translation>점 패턴</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2598"/>
       <source>Duplicates the selected features or the active body at points from a shape</source>
-      <translation type="unfinished">Duplicates the selected features or the active body at points from a shape</translation>
+      <translation>선택한 특징형상 또는 활성 바디를 형상의 점 위치에 복제합니다</translation>
     </message>
   </context>
   <context>
@@ -6066,12 +6066,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderPointPattern.h" line="18"/>
       <source>Point Pattern Parameters</source>
-      <translation type="unfinished">Point Pattern Parameters</translation>
+      <translation>점 패턴 매개변수</translation>
     </message>
     <message>
       <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
       <source>Edit Point Pattern</source>
-      <translation type="unfinished">Edit Point Pattern</translation>
+      <translation>점 패턴 편집</translation>
     </message>
   </context>
   <context>
@@ -6079,7 +6079,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../TaskBooleanParameters.cpp" line="83"/>
       <source>The result Body cannot be used as a Boolean tool.</source>
-      <translation type="unfinished">The result Body cannot be used as a Boolean tool.</translation>
+      <translation>결과 바디는 부울 도구로 사용할 수 없습니다.</translation>
     </message>
   </context>
   <context>
