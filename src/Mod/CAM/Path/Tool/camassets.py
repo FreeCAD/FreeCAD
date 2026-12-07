@@ -1,33 +1,36 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2025 Samuel Abels
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2025 Samuel Abels <knipknap@gmail.com>                  *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
+
 import json
 import pathlib
+import shutil
 from typing import Optional, Union, Sequence
 import Path
 from Path import Preferences
 from Path.Preferences import addToolPreferenceObserver
 from .assets import AssetManager, AssetUri, Asset, FileStore
 from .toolbit.migration import ParameterAccessor, migrate_parameters
+
+# the template for drawing a tool holder's outline, copied into the user's own tool holder folder
+TOOLHOLDER_TEMPLATE = "ToolHolderTemplate.FCStd"
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -160,6 +163,22 @@ def ensure_toolbitshape_assets_initialized(asset_manager: AssetManager, store_na
     shape_path.mkdir(parents=True, exist_ok=True)
 
 
+def ensure_toolholder_assets_initialized(asset_manager: AssetManager, store_name: str = "local"):
+    """
+    Ensures the store's folder for the user's own tool holders exists, with the template for
+    drawing a holder's outline in it. The built-in holders are not copied there: they are read
+    from where FreeCAD is installed. A store that is not a folder gets neither.
+    """
+    store = asset_manager.stores.get(store_name)
+    if not isinstance(store, FileStore):
+        return
+    holder_path = store._base_dir / "Tools" / "ToolHolder"
+    holder_path.mkdir(parents=True, exist_ok=True)
+    template = Preferences.getBuiltinAssetPath() / "ToolHolder" / TOOLHOLDER_TEMPLATE
+    if template.is_file() and not (holder_path / TOOLHOLDER_TEMPLATE).exists():
+        shutil.copyfile(template, holder_path / TOOLHOLDER_TEMPLATE)
+
+
 def ensure_assets_initialized(asset_manager: AssetManager, store="local"):
     """
     Ensures the given store is initialized with built-in assets.
@@ -167,6 +186,7 @@ def ensure_assets_initialized(asset_manager: AssetManager, store="local"):
     ensure_library_assets_initialized(asset_manager, store)
     ensure_toolbit_assets_initialized(asset_manager, store)
     ensure_toolbitshape_assets_initialized(asset_manager, store)
+    ensure_toolholder_assets_initialized(asset_manager, store)
 
 
 def _on_asset_path_changed(group, key, value):
@@ -182,6 +202,7 @@ asset_mapping = {
     "toolbitshape": "Tools/Shape/{asset_id}.fcstd",
     "toolbitshapesvg": "Tools/Shape/{asset_id}",  # Asset ID has ".svg" included
     "toolbitshapepng": "Tools/Shape/{asset_id}",  # Asset ID has ".png" included
+    "toolholder": "Tools/ToolHolder/{asset_id}.fcholder",
     "machine": "Machine/{asset_id}.fcm",
 }
 
@@ -192,6 +213,7 @@ builtin_asset_mapping = {
     "toolbitshape": "Shape/{asset_id}.fcstd",
     "toolbitshapesvg": "Shape/{asset_id}",  # Asset ID has ".svg" included
     "toolbitshapepng": "Shape/{asset_id}",  # Asset ID has ".png" included
+    "toolholder": "ToolHolder/{asset_id}.fcholder",
     "machine": "Machine/{asset_id}.fcm",
 }
 

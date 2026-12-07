@@ -1,9 +1,15 @@
 /** \page makingdocs Building this source documentation
 
 After running cmake (as per build instructions on the
-<a href="https://freecad.org/wiki/Main_Page">FreeCAD wiki</a>,
+<a href="https://wiki.freecad.org/Main_Page">FreeCAD wiki</a>,
 run 'make DevDoc' in your build directory.  HTML documentation
 will be built in doc/SourceDocu/html.
+
+For the web edition, save the
+<a href="https://www.coin3d.org/coin/Coin.tag">Coin tag file</a> as
+<code>src/Doc/Coin.tag</code> in the build directory before running CMake.
+Then build the <code>WebDoc</code> target to link Coin types and members
+to the published Coin reference.
 
 Tips:
  - If you have the "dot" tool from graphviz installed, before

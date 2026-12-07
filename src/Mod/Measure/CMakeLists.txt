@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+disable_occt8_deprecation_warnings()
 
 add_subdirectory(App)
 
@@ -7,7 +10,6 @@ set(Measure_Scripts
     MassProperties.py
     MassPropertiesGui.py
     UtilsMeasure.py
-    MeasureCOM.py
 )
 
 if(BUILD_GUI)

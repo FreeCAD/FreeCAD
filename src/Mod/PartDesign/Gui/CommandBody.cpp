@@ -30,6 +30,7 @@
 
 #include <App/Datums.h>
 #include <App/Document.h>
+#include <App/DocumentObserver.h>
 #include <App/GeoFeature.h>
 #include <App/GeoFeatureGroupExtension.h>
 #include <App/Origin.h>
@@ -323,19 +324,30 @@ void CmdPartDesignBody::activated(int iMsg)
                         return !features.empty();
                     };
 
-                    // Called by dialog when user hits "OK" and accepter returns true
-                    auto worker = [baseFeature](const std::vector<App::DocumentObject*>& features) {
+                    // Called by dialog when user hits "OK" and accepter returns true. The base
+                    // feature may have been deleted while the dialog was open, so look it up by
+                    // its ID, which unlike its name is never reused for another object.
+                    auto worker = [doc = App::DocumentT(baseFeature->getDocument()),
+                                   baseId = baseFeature->getID()](
+                                      const std::vector<App::DocumentObject*>& features
+                                  ) {
                         // may happen when the user switched to an empty document while the
                         // dialog is open
                         if (features.empty()) {
                             return;
                         }
+                        App::Document* baseDoc = doc.getDocument();
+                        App::DocumentObject* base = baseDoc ? baseDoc->getObjectByID(baseId)
+                                                            : nullptr;
+                        if (!base) {
+                            return;
+                        }
                         App::Plane* plane = static_cast<App::Plane*>(features.front());
                         std::string supportString = Gui::Command::getObjectCmd(plane, "(", ", [''])");
 
-                        FCMD_OBJ_CMD(baseFeature, "AttachmentSupport = " << supportString);
+                        FCMD_OBJ_CMD(base, "AttachmentSupport = " << supportString);
                         FCMD_OBJ_CMD(
-                            baseFeature,
+                            base,
                             "MapMode = '"
                                 << Attacher::AttachEngine::getModeName(Attacher::mmFlatFace) << "'"
                         );
@@ -717,7 +729,7 @@ void CmdPartDesignMoveTip::activated(int iMsg)
 
     App::DocumentObject* oldTip = body->Tip.getValue();
     if (oldTip == selFeature) {  // it's not generally an error, so print only a console message
-        Base::Console().message("%s is already the tip of the body\n", selFeature->getNameInDocument());
+        Base::Console().message("{} is already the tip of the body\n", selFeature->getNameInDocument());
         return;
     }
 
@@ -994,7 +1006,7 @@ void CmdPartDesignMoveFeature::activated(int iMsg)
             } catch (Base::Exception &) {
                 QMessageBox::warning( Gui::getMainWindow(), QObject::tr("Sketch plane cannot be
     migrated"), QObject::tr("Please edit '%1' and redefine it to use a Base or Datum plane as the
-    sketch plane."). arg( QString::fromLatin1( sketch->Label.getValue () ) ) );
+    sketch plane."). arg( QString::fromUtf8( sketch->Label.getValue () ) ) );
             }
         }
 

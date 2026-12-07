@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2022 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2022 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """This is the main NativeIFC module"""
 
@@ -181,8 +178,8 @@ def setup_project(proj, filename, shapemode, silent):
     if "Schema" not in proj.PropertiesList:
         proj.addProperty("App::PropertyEnumeration", "Schema", "Base", locked=True)
     # bug in FreeCAD - to avoid a crash, pre-populate the enum with one value
-    proj.Schema = [ifcfile.wrapped_data.schema_name()]
-    proj.Schema = ifcfile.wrapped_data.schema_name()
+    proj.Schema = [ifcfile.schema_identifier]
+    proj.Schema = ifcfile.schema_identifier
     proj.Schema = ifcopenshell.ifcopenshell_wrapper.schema_names()
     return ifcfile, project, full
 
@@ -351,7 +348,8 @@ def create_children(
         result.extend(create_child(obj, child))
     assign_groups(children)
     # TEST: mark new objects to recompute
-    QtCore.QTimer.singleShot(0, lambda: recompute([get_object(c) for c in children]))
+    objs = [get_object(c) for c in children]
+    QtCore.QTimer.singleShot(0, lambda: recompute(objs))
     return result
 
 
@@ -624,7 +622,8 @@ def add_properties(obj, ifcfile=None, ifcentity=None, links=False, shapemode=0, 
             obj.setPropertyStatus("ShapeMode", "Hidden")
     if ifcentity.is_a("IfcProduct"):
         obj.addProperty("App::PropertyLink", "Type", "IFC", locked=True)
-    attr_defs = ifcentity.wrapped_data.declaration().as_entity().all_attributes()
+    schema = ifcopenshell.ifcopenshell_wrapper.schema_by_name(ifcentity.is_a(True).split(".")[0])
+    attr_defs = schema.declaration_by_name(ifcentity.is_a()).as_entity().all_attributes()
     try:
         info_ifcentity = ifcentity.get_info()
     except:
@@ -828,7 +827,7 @@ def add_properties(obj, ifcfile=None, ifcentity=None, links=False, shapemode=0, 
     elif ifcentity.is_a("IfcControl"):
         ifc_psets.show_psets(obj)
 
-    restore_spatial_data(obj, ifcentity, ifcfile)
+    restore_storey_data(obj, ifcentity, ifcfile)
 
     # link Label2 and Description
     if "Description" in obj.PropertiesList and hasattr(obj, "setExpression"):
@@ -844,7 +843,7 @@ def get_quantity_value(ifcentity, quantity_name):
         pset = rel.RelatingPropertyDefinition
         if not pset or not pset.is_a("IfcElementQuantity"):
             continue
-        for quantity in getattr(pset, "Quantities", []) or []:
+        for quantity in getattr(pset, "Quantities", []):
             if quantity.Name != quantity_name:
                 continue
             for attr in (
@@ -869,7 +868,7 @@ def restore_freecad_property(obj, ifcentity, property_name, ifcfile, pset=None, 
         pset = ifc_psets.get_pset("FreeCADPropertySet", ifcentity)
     if not pset:
         return False
-    for prop in getattr(pset, "HasProperties", []) or []:
+    for prop in getattr(pset, "HasProperties", []):
         if prop.Name != f"FreeCAD_{property_name}" or not getattr(prop, "NominalValue", None):
             continue
         value = prop.NominalValue.wrappedValue
@@ -885,32 +884,31 @@ def restore_freecad_property(obj, ifcentity, property_name, ifcfile, pset=None, 
     return False
 
 
-def restore_spatial_data(obj, ifcentity, ifcfile):
-    """Restores placement and level metadata not covered by geometry import."""
+def restore_storey_data(obj, ifcentity, ifcfile):
+    """Restores storey level metadata not covered by geometry import."""
 
-    if ifcentity.is_a("IfcAnnotation"):
+    if not ifcentity.is_a("IfcBuildingStorey"):
         return
-    placement = getattr(ifcentity, "ObjectPlacement", None)
-    if placement and ("Placement" in obj.PropertiesList):
-        obj.Placement = ifc_export.get_placement(placement, ifcfile)
-    if ifcentity.is_a("IfcBuildingStorey"):
-        elevation = getattr(ifcentity, "Elevation", None)
-        if (not placement) and ("Placement" in obj.PropertiesList) and (elevation is not None):
-            restored = FreeCAD.Placement(obj.Placement)
-            restored.Base.z = elevation * (1 / get_scale(ifcfile))
-            obj.Placement = restored
-        if "LevelOffset" in obj.PropertiesList:
-            restore_freecad_property(obj, ifcentity, "LevelOffset", ifcfile)
-        if ("Height" in obj.PropertiesList) and not restore_freecad_property(
-            obj, ifcentity, "Height", ifcfile
-        ):
-            quantity = get_quantity_value(ifcentity, "Height")
-            if quantity is not None:
-                obj.Height = quantity * (1 / get_scale(ifcfile))
-        if ("Elevation" in obj.PropertiesList) and ("Placement" in obj.PropertiesList):
-            obj.setExpression("Elevation", "Placement.Base.z")
-        if ("RefElevation" in obj.PropertiesList) and ("Elevation" in obj.PropertiesList):
-            obj.setExpression("RefElevation", "Elevation.Value")
+
+    elevation = getattr(ifcentity, "Elevation", None)
+    if elevation is not None and "Placement" in obj.PropertiesList:
+        obj.Placement.Base.z = elevation * (1 / get_scale(ifcfile))
+
+    if "LevelOffset" in obj.PropertiesList:
+        restore_freecad_property(obj, ifcentity, "LevelOffset", ifcfile)
+
+    if ("Height" in obj.PropertiesList) and not restore_freecad_property(
+        obj, ifcentity, "Height", ifcfile
+    ):
+        quantity = get_quantity_value(ifcentity, "Height")
+        if quantity is not None:
+            obj.Height = quantity * (1 / get_scale(ifcfile))
+
+    if ("Elevation" in obj.PropertiesList) and ("Placement" in obj.PropertiesList):
+        obj.setExpression("Elevation", "Placement.Base.z")
+
+    if ("RefElevation" in obj.PropertiesList) and ("Elevation" in obj.PropertiesList):
+        obj.setExpression("RefElevation", "Elevation.Value")
 
 
 def remove_unused_properties(obj):
@@ -965,7 +963,7 @@ def get_ifc_classes(obj, baseclass):
     if not ifcfile:
         return [baseclass]
     classes = []
-    schema = ifcfile.wrapped_data.schema_name()
+    schema = ifcfile.schema_identifier
     schema = ifcopenshell.ifcopenshell_wrapper.schema_by_name(schema)
     try:
         declaration = schema.declaration_by_name(baseclass)
@@ -1439,7 +1437,7 @@ def get_ifctype(obj):
     if hasattr(obj, "IfcType") and obj.IfcType != "Undefined":
         return "Ifc" + obj.IfcType.replace(" ", "")
     dtype = Draft.getType(obj)
-    if dtype in ["App::Part", "Part::Compound", "Array"]:
+    if dtype in ["App::Part", "Array"]:
         return "IfcElementAssembly"
     if dtype in ["App::DocumentObjectGroup"]:
         return "IfcGroup"
@@ -1808,7 +1806,10 @@ def recompute(children):
     doc = None
     for c in children:
         if c:
-            c.touch()
+            try:
+                c.touch()
+            except ReferenceError:
+                continue
             doc = c.Document
     if doc:
         doc.recompute()

@@ -1,26 +1,24 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2019 sliptonic
+# SPDX-FileCopyrightText: 2025 Samuel Abels
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2019 sliptonic <shopinthewoods@gmail.com>               *
-# *                 2025 Samuel Abels <knipknap@gmail.com>                  *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import Path
@@ -31,15 +29,24 @@ import pathlib
 from abc import ABC
 from itertools import chain
 from lazy_loader.lazy_loader import LazyLoader
-from typing import Any, List, Optional, Tuple, Type, Union, Mapping, cast
+from typing import Any, List, Optional, Tuple, Type, Union, Mapping
 from PySide.QtCore import QT_TRANSLATE_NOOP
 from Path.Base.Generator import toolchange
 from ...docobject import DetachedDocumentObject
 from ...assets.asset import Asset
-from ...camassets import cam_assets
 from ...shape import ToolBitShape, ToolBitShapeCustom, ToolBitShapeIcon
 from ..util import to_json, format_value
 from ..migration import ParameterAccessor, migrate_parameters
+
+# the ToolHolder value of a bit that is in no holder
+NoHolder = "None"
+# where a bit in a document keeps a copy of its tool holder's outline, so the document keeps its
+# holder on a computer without that holder's file; not saved with a library's tool bit
+HolderCopyProperty = "ToolHolderOutline"
+HolderCopyGroup = "ToolHolder"
+# the holder ids listed last, and the document being opened they were listed for, whose other
+# bits offer them without reading every holder file again
+_listed_holders = [None, []]
 
 ToolBitView = LazyLoader("Path.Tool.toolbit.ui.view", globals(), "Path.Tool.toolbit.ui.view")
 
@@ -161,11 +168,10 @@ class ToolBit(Asset, ABC):
 
         # Create a ToolBitShape instance.
         if not shallow:  # Shallow means: skip loading of child assets
-            shape_asset_uri = ToolBitShape.resolve_name(shape_id)
             try:
-                tool_bit_shape = cast(ToolBitShape, cam_assets.get(shape_asset_uri))
+                tool_bit_shape = ToolBitShape.resolve_asset(shape_id)
             except FileNotFoundError:
-                Path.Log.debug(f"ToolBit.from_dict: Shape asset {shape_asset_uri} not found.")
+                Path.Log.debug(f"ToolBit.from_dict: Shape asset '{shape_id}' not found.")
                 # Rely on the fallback below
             else:
                 toolbit = cls.from_shape(tool_bit_shape, attrs, id=attrs.get("id"))
@@ -201,6 +207,13 @@ class ToolBit(Asset, ABC):
         params = attrs.get("parameter", {})
         attr = attrs.get("attribute", {})
 
+        # Add parameters the file predates, before derived ones overwrite their sources.
+        # A new bit has none and keeps the shape's defaults.
+        if params and isinstance(params, dict):
+            migrating = {"name": attrs.get("name"), "shape-type": tool_bit_shape.name}
+            migrating["parameter"] = params = dict(params)
+            migrate_parameters(ParameterAccessor(migrating))
+
         # Filter parameters if method exists
         if (
             hasattr(tool_bit_shape.__class__, "filter_parameters")
@@ -212,7 +225,9 @@ class ToolBit(Asset, ABC):
         # Update parameters.
         for param_name, param_value in params.items():
             tool_bit_shape.set_parameter(param_name, param_value)
-            if hasattr(toolbit.obj, param_name):
+            if param_name == "ToolHolder":
+                toolbit.set_holder_id(param_value)
+            elif hasattr(toolbit.obj, param_name):
                 PathUtil.setProperty(toolbit.obj, param_name, param_value)
 
         # Update attributes; the separation between parameters and attributes
@@ -221,7 +236,9 @@ class ToolBit(Asset, ABC):
         # Discussion: https://github.com/FreeCAD/FreeCAD/issues/21722
         for attr_name, attr_value in attr.items():
             tool_bit_shape.set_parameter(attr_name, attr_value)
-            if hasattr(toolbit.obj, attr_name):
+            if attr_name == "ToolHolder":
+                toolbit.set_holder_id(attr_value)
+            elif hasattr(toolbit.obj, attr_name):
                 PathUtil.setProperty(toolbit.obj, attr_name, attr_value)
             else:
                 Path.Log.debug(
@@ -374,6 +391,32 @@ class ToolBit(Asset, ABC):
             )
             self.obj.Material = ["HSS", "Carbide"]
             self.obj.Material = "HSS"  # Default value
+        if not hasattr(self.obj, "ToolHolder"):
+            self.obj.addProperty(
+                "App::PropertyEnumeration",
+                "ToolHolder",
+                "Attributes",
+                QT_TRANSLATE_NOOP("App::Property", "The holder or collet nut the tool is set in"),
+            )
+            self.obj.ToolHolder = [NoHolder]
+            self.obj.ToolHolder = NoHolder
+        if not hasattr(self.obj, "Stickout"):
+            self.obj.addProperty(
+                "App::PropertyLength",
+                "Stickout",
+                "Attributes",
+                QT_TRANSLATE_NOOP("App::Property", "How far the tool sticks out of its holder"),
+            )
+        if not isinstance(self.obj, DetachedDocumentObject) and not hasattr(
+            self.obj, HolderCopyProperty
+        ):
+            self.obj.addProperty(
+                "App::PropertyString",
+                HolderCopyProperty,
+                HolderCopyGroup,
+                QT_TRANSLATE_NOOP("App::Property", "A copy of the tool holder's outline"),
+            )
+            self.obj.setEditorMode(HolderCopyProperty, 2)  # hidden
 
     def get_id(self) -> str:
         """Returns the unique ID of the tool bit."""
@@ -527,17 +570,24 @@ class ToolBit(Asset, ABC):
         # as well.
         self._create_base_properties()
         self._promote_toolbit()
+        self.refresh_holder_choices()
 
-        # Get the shape instance based on the ShapeType. We try two approaches
-        # to find the shape and shape class:
-        #   1. If the asset with the given type exists, use that.
+        # Get the shape instance based on ShapeID/ShapeType. We try two
+        # approaches to find the shape and shape class:
+        #   1. If the asset with the given ID exists, use that.
         #   2. Otherwise create a new empty instance
-        shape_uri = ToolBitShape.resolve_name(self.obj.ShapeType)
         try:
             # Best case: we directly find the shape file in our assets.
-            self._tool_bit_shape = cast(ToolBitShape, cam_assets.get(shape_uri))
+            # ShapeID is the real asset id (e.g. "thread-mill"), unlike
+            # ShapeType which is always the shape class name (e.g.
+            # "ThreadMill") and doesn't necessarily match the asset
+            # filename.
+            self._tool_bit_shape = ToolBitShape.resolve_asset(self.obj.ShapeID)
         except FileNotFoundError:
             # Otherwise, try to at least identify the type of the shape.
+            # A custom shape's ShapeID is an embedded filename with no
+            # matching class, so identify the class from ShapeType instead.
+            shape_uri = ToolBitShape.resolve_name(self.obj.ShapeType)
             shape_class = ToolBitShape.get_subclass_by_name(shape_uri.asset_id)
             if not shape_class:
                 raise ValueError(
@@ -632,6 +682,8 @@ class ToolBit(Asset, ABC):
 
         # Ensure label is set
         self.obj.Label = label or self.label or self._tool_bit_shape.label
+        self.refresh_holder_choices()
+        self.keep_holder_copy()
 
         # Update the visual representation now that it's attached
         self._update_tool_properties()
@@ -645,6 +697,13 @@ class ToolBit(Asset, ABC):
             return
 
         if getattr(self, "_suppress_visual_update", False):
+            return
+
+        if prop == "ToolHolder":
+            # another holder picked: copy its outline as its file has it now; an undo or redo
+            # brings back the copy it had
+            if not getattr(self, "_offering_holders", False) and not obj.Document.Transacting:
+                self.keep_holder_copy()
             return
 
         if hasattr(self, "_in_update") and self._in_update:
@@ -663,6 +722,7 @@ class ToolBit(Asset, ABC):
                 f"Queuing visual representation update."
             )
             self._tool_bit_shape.set_parameter(prop, new_value)
+            self._apply_derived_parameters()
             self._queue_visual_update()
         finally:
             self._in_update = False
@@ -749,7 +809,7 @@ class ToolBit(Asset, ABC):
             return png_data
         icon = self.get_icon()
         if icon:
-            return icon.get_png()
+            return icon.get_png(dimensions=False)
         return None
 
     def _remove_properties(self, group, prop_names):
@@ -763,6 +823,20 @@ class ToolBit(Asset, ABC):
                         Path.Log.error(f"Failed removing property '{group}.{name}': {e}")
             else:
                 Path.Log.warning(f"'{group}.{name}' failed to remove property, not found")
+
+    def _apply_derived_parameters(self):
+        """
+        Recompute the shape's derived parameters and push them onto the object.
+
+        They are not editable, so nothing else keeps them in step: without this
+        a derived value keeps whatever it was last saved with and quietly
+        disagrees with the shape the operations are cutting.
+        """
+        if not self._tool_bit_shape:
+            return
+        for name, value in self._tool_bit_shape.apply_derived_parameters().items():
+            if hasattr(self.obj, name):
+                PathUtil.setProperty(self.obj, name, value)
 
     def _update_tool_properties(self):
         """
@@ -882,6 +956,13 @@ class ToolBit(Asset, ABC):
         if material_value in ("HSS", "Carbide") and self.obj.Material != material_value:
             PathUtil.setProperty(self.obj, "Material", material_value)
 
+        # Derived parameters are computed, never typed in: keep them current and
+        # read-only in FreeCAD's property view.
+        for name in self._tool_bit_shape.derived_parameters():
+            if hasattr(self.obj, name):
+                self.obj.setEditorMode(name, 1)
+        self._apply_derived_parameters()
+
     def _queue_visual_update(self):
         """Queue a visual update to be processed after document recompute is complete."""
         if not hasattr(self, "_visual_update_queued"):
@@ -990,13 +1071,21 @@ class ToolBit(Asset, ABC):
                     f"(type {type(value).__name__ if value is not None else 'None'}, value {value})"
                 )
             try:
-                serialized_value = to_json(value)
+                serialized_value = to_json(value, units=getattr(self.obj, "Units", None))
                 attrs["parameter"][name] = serialized_value
             except (TypeError, ValueError) as e:
                 Path.Log.warning(
                     f"Excluding property '{name}' from serialization "
                     f"(type {type(value).__name__}, value {value}): {e}"
                 )
+
+        # A bit in no holder, or with no stickout, saves as it did before holders existed.
+        if attrs["parameter"].get("ToolHolder") == NoHolder:
+            del attrs["parameter"]["ToolHolder"]
+        stickout = getattr(self.obj, "Stickout", None)
+        no_stickout = isinstance(stickout, FreeCAD.Units.Quantity) and stickout.Value == 0
+        if no_stickout and "Stickout" not in param_names:
+            attrs["parameter"].pop("Stickout", None)
 
         # Merge unrecognised keys back so they aren't dropped on save.
         extra = getattr(self, "_extra_attrs", {})
@@ -1012,6 +1101,12 @@ class ToolBit(Asset, ABC):
             presets = _get_presets(self.obj)
             if presets:
                 attrs["presets"] = presets
+            else:
+                # _extra_attrs snapshots every key of the source .fctb,
+                # "presets" included, and the merge above reinstates it.
+                # Dropping the last preset has to survive that, or the
+                # stale list is written straight back out.
+                attrs.pop("presets", None)
         except Exception as e:
             Path.Log.warning(
                 f"ToolBit.to_dict: failed to serialize presets for "
@@ -1043,7 +1138,7 @@ class ToolBit(Asset, ABC):
             "id": self._tool_bit_shape.get_id(),
             "name": self._tool_bit_shape.name,
             "parameters": {
-                name: to_json(getattr(self.obj, name, None))
+                name: to_json(getattr(self.obj, name, None), units=getattr(self.obj, "Units", None))
                 for name in self._tool_bit_shape.get_parameters()
                 if not isinstance(getattr(self.obj, name, None), FreeCAD.DocumentObject)
             },
@@ -1080,6 +1175,120 @@ class ToolBit(Asset, ABC):
 
         # Default to keeping spindle off.
         return toolchange.SpindleDirection.OFF
+
+    def get_holder_id(self) -> Optional[str]:
+        """Return the id of the bit's tool holder, or None if it is in none."""
+        holder_id = getattr(self.obj, "ToolHolder", NoHolder)
+        return None if not holder_id or holder_id == NoHolder else holder_id
+
+    def set_holder_id(self, holder_id: Optional[str]):
+        """Set the bit's tool holder by id, or none for None. An id not among the choices is added,
+        so a bit set up on another computer keeps its tool holder."""
+        holder_id = holder_id or NoHolder
+        choices = self.obj.getEnumerationsOfProperty("ToolHolder")
+        if holder_id not in choices:
+            self._offer_holder_choices(choices + [holder_id])
+        self.obj.ToolHolder = holder_id
+
+    def refresh_holder_choices(self):
+        """Offer every available tool holder as a ToolHolder choice, keeping the current one, so a
+        bit in a document (opened or just added) can be set in any of them, not only in the tool
+        editor. If they cannot be read, the choices stay as they are."""
+        from ...holder import available_holders
+
+        doc = getattr(self.obj, "Document", None)
+        opening = doc if getattr(doc, "Restoring", False) else None
+        try:
+            if opening is None or _listed_holders[0] is not opening:
+                _listed_holders[:] = [opening, sorted(available_holders())]
+        except Exception as e:
+            Path.Log.debug(f"No holder choices for {self.obj.Label}: {e}")
+            return
+        current = self.obj.ToolHolder
+        choices = [NoHolder] + _listed_holders[1]
+        if current not in choices:
+            choices.append(current)
+        if self.obj.getEnumerationsOfProperty("ToolHolder") != choices:
+            self._offer_holder_choices(choices)
+
+    def _offer_holder_choices(self, choices):
+        """Offer choices as the ToolHolder choices, keeping the current holder: the same holder
+        offered again, not another one picked, so its copy stays as it is."""
+        self._offering_holders = True
+        try:
+            self.obj.ToolHolder = choices
+        finally:
+            self._offering_holders = False
+
+    def keep_holder_copy(self, asset_manager=None):
+        """Copy the tool holder's outline, as its file has it now, onto a bit in a document, so the
+        document keeps it on any computer. A bit in no holder keeps no copy; a holder whose file
+        is not found keeps the copy it had."""
+        if not hasattr(self.obj, HolderCopyProperty):  # a detached bit keeps no copy
+            return
+        text = ""
+        if self.get_holder_id() is not None:
+            holder = self.holder_from_file(asset_manager)
+            if holder is None:
+                Path.Log.warning(
+                    f"Tool holder '{self.get_holder_id()}' of '{self.obj.Label}' was not found"
+                )
+                return
+            text = json.dumps({"id": holder.get_id(), **holder.to_dict()})
+        if getattr(self.obj, HolderCopyProperty) != text:
+            setattr(self.obj, HolderCopyProperty, text)
+
+    def get_holder_copy(self):
+        """Return the copy of the tool holder's outline this bit keeps, or None if it keeps none
+        for its holder."""
+        from ...holder import ToolHolderOutline
+
+        holder_id = self.get_holder_id()
+        text = getattr(self.obj, HolderCopyProperty, "") or ""
+        if holder_id is None or not text:
+            return None
+        try:
+            data = json.loads(text)
+            if data.get("id") != holder_id:
+                return None
+            return ToolHolderOutline.from_dict(holder_id, data)
+        except (ValueError, KeyError, TypeError) as e:
+            Path.Log.warning(f"The tool holder copy of '{self.obj.Label}' cannot be read: {e}")
+            return None
+
+    def get_holder(self, asset_manager=None):
+        """Return the bit's tool holder, or None if it is in none or it is not found: the copy a
+        bit in a document keeps, else the holder's file."""
+        return self.get_holder_copy() or self.holder_from_file(asset_manager)
+
+    def holder_from_file(self, asset_manager=None):
+        """Return the bit's tool holder as its file has it now, or None if it is in none or the
+        file is not found or cannot be read."""
+        holder_id = self.get_holder_id()
+        if holder_id is None:
+            return None
+        if asset_manager is None:
+            from ...camassets import cam_assets as asset_manager
+
+        try:
+            return asset_manager.get_or_none(f"toolholder://{holder_id}")
+        except Exception as e:
+            Path.Log.warning(
+                f"Tool holder '{holder_id}' of '{self.obj.Label}' could not be read: {e}"
+            )
+            return None
+
+    def get_stickout(self) -> FreeCAD.Units.Quantity:
+        """Return the stickout, from the tool holder's exit face to the tip; zero if unknown."""
+        stickout = getattr(self.obj, "Stickout", None)
+        if isinstance(stickout, str):  # stored as text by bits from before it was an attribute
+            try:
+                stickout = FreeCAD.Units.Quantity(stickout)
+            except Exception:
+                stickout = None
+        if not isinstance(stickout, FreeCAD.Units.Quantity):
+            return FreeCAD.Units.Quantity(0, "mm")
+        return stickout
 
     def can_rotate(self) -> bool:
         """

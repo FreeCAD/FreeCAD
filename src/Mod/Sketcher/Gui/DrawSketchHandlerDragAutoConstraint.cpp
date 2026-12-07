@@ -1,29 +1,28 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2026 Turan Furkan Topak
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2026 Turan Furkan Topak <furkan1795@gmail.com>          *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <limits>
 #include <memory>
 #include <numbers>
@@ -33,6 +32,8 @@
 
 #include <App/Application.h>
 #include <Precision.hxx>
+#include <Base/Console.h>
+#include <Base/Exception.h>
 #include <Base/Vector3D.h>
 #include <Mod/Part/App/Geometry.h>
 #include <Mod/Sketcher/App/Sketch.h>
@@ -49,6 +50,7 @@ namespace
 {
 constexpr double DragAutoConstraintSnapDistanceFactor = 0.25;
 constexpr int DefaultDragAutoConstraintDelay = 400;
+constexpr int MaximumDragAutoConstraintDelay = 5000;
 
 int getDragAutoConstraintDelay()
 {
@@ -56,15 +58,15 @@ int getDragAutoConstraintDelay()
         "User parameter:BaseApp/Preferences/Mod/Sketcher/General"
     );
     const auto delay = hGrp->GetInt("DragAutoConstraintDelay", DefaultDragAutoConstraintDelay);
-    return static_cast<int>(std::clamp(delay, 0L, static_cast<long>(std::numeric_limits<int>::max())));
+    return static_cast<int>(std::clamp(delay, 0L, static_cast<long>(MaximumDragAutoConstraintDelay)));
 }
 }  // namespace
 
 DrawSketchHandlerDragAutoConstraint::DrawSketchHandlerDragAutoConstraint()
-    : dwellTimerContext(std::make_unique<QObject>())
-{}
-
-DrawSketchHandlerDragAutoConstraint::~DrawSketchHandlerDragAutoConstraint() = default;
+{
+    dwellTimer.setSingleShot(true);
+    QObject::connect(&dwellTimer, &QTimer::timeout, &dwellTimer, [this]() { onDwellTimerTimeout(); });
+}
 
 bool DrawSketchHandlerDragAutoConstraint::canSuggestFor(const std::vector<GeoElementId>& dragged) const
 {
@@ -86,6 +88,8 @@ void DrawSketchHandlerDragAutoConstraint::initDragging(const std::vector<GeoElem
     }
 
     updateCursor();
+    // Restore the previous cursor, keeping the initialized pixmap for auto-constraint hints.
+    unsetCursor();
     startPos = toVector2d(obj->getPoint(dragged.front().GeoId, dragged.front().Pos));
 }
 
@@ -100,7 +104,7 @@ void DrawSketchHandlerDragAutoConstraint::addAutoConstraint(ConstraintType type,
 
 void DrawSketchHandlerDragAutoConstraint::clear()
 {
-    ++dwellTimerGeneration;
+    dwellTimer.stop();
     suggestedConstraints.clear();
     draggedElements.clear();
     unsetCursor();
@@ -218,7 +222,7 @@ void DrawSketchHandlerDragAutoConstraint::update(
     const Base::Vector2d& /*pos*/
 )
 {
-    const auto timerGeneration = ++dwellTimerGeneration;
+    dwellTimer.stop();
     suggestedConstraints.clear();
     unsetCursor();
 
@@ -228,11 +232,26 @@ void DrawSketchHandlerDragAutoConstraint::update(
         return;
     }
 
-    QTimer::singleShot(getDragAutoConstraintDelay(), dwellTimerContext.get(), [this, timerGeneration]() {
-        if (timerGeneration == dwellTimerGeneration) {
-            updateSuggestions();
-        }
-    });
+    dwellTimer.start(getDragAutoConstraintDelay());
+}
+
+void DrawSketchHandlerDragAutoConstraint::onDwellTimerTimeout()
+{
+    try {
+        updateSuggestions();
+    }
+    catch (const Base::Exception& e) {
+        clear();
+        Base::Console().error("Failed to update drag auto-constraints: {}\n", e.what());
+    }
+    catch (const std::exception& e) {
+        clear();
+        Base::Console().error("C++ exception while updating drag auto-constraints: {}\n", e.what());
+    }
+    catch (...) {
+        clear();
+        Base::Console().error("Unknown exception while updating drag auto-constraints\n");
+    }
 }
 
 void DrawSketchHandlerDragAutoConstraint::updateSuggestions()
@@ -315,7 +334,7 @@ void DrawSketchHandlerDragAutoConstraint::updateSuggestions()
         CurveCandidate bestCurve;
 
         auto considerCurve = [&](int geoId, double distance, bool lineCenter = false) {
-            if (geoId == dragged.GeoId || distance >= snapDistance || distance >= bestCurve.distance) {
+            if (distance >= snapDistance || distance >= bestCurve.distance) {
                 return;
             }
 
@@ -326,7 +345,7 @@ void DrawSketchHandlerDragAutoConstraint::updateSuggestions()
 
         for (int geoId = 0; geoId <= obj->getHighestCurveIndex(); ++geoId) {
             const Part::Geometry* geo = getSolvedGeometry(geoId);
-            if (!geo) {
+            if (!geo || geoId == dragged.GeoId) {
                 continue;
             }
 
@@ -355,9 +374,16 @@ void DrawSketchHandlerDragAutoConstraint::updateSuggestions()
                 const auto* curve = static_cast<const Part::GeomCurve*>(geo);
                 double parameter;
 
-                if (curve->closestParameter(toVector3d(actualPos), parameter)) {
-                    const Base::Vector2d closestPoint = toVector2d(curve->pointAtParameter(parameter));
-                    considerCurve(geoId, (actualPos - closestPoint).Length());
+                try {
+                    if (curve->closestParameter(toVector3d(actualPos), parameter)) {
+                        const Base::Vector2d closestPoint = toVector2d(
+                            curve->pointAtParameter(parameter)
+                        );
+                        considerCurve(geoId, (actualPos - closestPoint).Length());
+                    }
+                }
+                catch (const Base::CADKernelError&) {
+                    continue;
                 }
             }
         }

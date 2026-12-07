@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LGPL-2.1-or-later
+
 /***************************************************************************
  *   Copyright (c) 2008 Werner Mayer <werner.wm.mayer@gmx.de>              *
  *                                                                         *
@@ -161,9 +163,6 @@ private:
         edit->open(fileName);
         edit->resize(400, 300);
         Gui::getMainWindow()->addWindow(edit);
-
-        QFont font = editor->font();
-        font.setFamily(QStringLiteral("Arial"));
 
         return Py::None();
     }

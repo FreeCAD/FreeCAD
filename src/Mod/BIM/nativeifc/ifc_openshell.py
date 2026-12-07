@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2024 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2024 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """Utilities to help people verify and update their version of ifcopenshell"""
 
@@ -50,7 +47,14 @@ class IFC_UpdateIOS:
     def Activated(self):
         """Shows the updater UI"""
 
-        version = self.get_current_version()
+        version, path = self.get_current_version_and_path()
+
+        # If ifcopenshell is in the home path (included with FreeCAD) it cannot be updated:
+        home_path = FreeCAD.getHomePath().strip("/\\")  # v27.1 Linux: path ends in double slash.
+        if home_path in path:
+            self.show_dialog("updateimpossible")
+            return
+
         avail = self.get_avail_version()
         if avail:
             if version:
@@ -76,7 +80,12 @@ class IFC_UpdateIOS:
             "BIM",
             "The update is installed in your FreeCAD's user directory and will not affect the rest of your system.",
         )
-        if mode == "update":
+        if mode == "updateimpossible":
+            text = translate("BIM", "Your version of IfcOpenShell is included with FreeCAD.")
+            text += " "
+            text += translate("BIM", "It cannot be updated.")
+            buttons = QtGui.QMessageBox.Ok
+        elif mode == "update":
             text = translate("BIM", "An update to your installed IfcOpenShell version is available")
             text += ": " + version + ". "
             text += translate("BIM", "Would you like to install that update?")
@@ -155,8 +164,8 @@ class IFC_UpdateIOS:
             FreeCAD.Console.PrintError(f"{text} {str(e)}\n")
         return result
 
-    def get_current_version(self):
-        """Retrieves the current ifcopenshell version"""
+    def get_current_version_and_path(self):
+        """Retrieves the current ifcopenshell version and path"""
 
         import addonmanager_utilities as utils
         from packaging.version import InvalidVersion
@@ -165,6 +174,7 @@ class IFC_UpdateIOS:
             import ifcopenshell
 
             version = ifcopenshell.version
+            path = ifcopenshell.__file__
             try:
                 Version(version)
             except InvalidVersion:
@@ -172,8 +182,9 @@ class IFC_UpdateIOS:
                 version = ""
         except:
             version = ""
+            path = ""
 
-        return version
+        return version, path
 
     def get_avail_version(self):
         """Retrieves an available ifcopenshell version"""
