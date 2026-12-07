@@ -87,6 +87,7 @@ SET(PathPythonDressupGui_SRCS
     Path/Dressup/Gui/RampEntry.py
     Path/Dressup/Gui/Tags.py
     Path/Dressup/Gui/TagPreferences.py
+    Path/Dressup/Gui/Transform.py
     Path/Dressup/Gui/ZCorrect.py
 )
 

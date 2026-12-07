@@ -49,6 +49,7 @@ def Startup():
         from Path.Dressup.Gui import PlungeMilling
         from Path.Dressup.Gui import RampEntry
         from Path.Dressup.Gui import Tags
+        from Path.Dressup.Gui import Transform
         from Path.Dressup.Gui import ZCorrect
 
         from Path.Main.Gui import Fixture
