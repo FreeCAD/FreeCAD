@@ -1217,7 +1217,6 @@ def getContents(filename, tag, stringmode=False):
     if stringmode:
         contents = filename
     else:
-        # Use the native Python open which was saved as `pyopen`
         f = pyopen(filename)
         contents = f.read()
         f.close()
@@ -1392,7 +1391,6 @@ def export(exportList, filename):
     sizey = maxy - miny
     miny += margin
 
-    # Use the native Python open which was saved as `pyopen`
     svg = pyopen(filename, "w")
 
     # Write header.
