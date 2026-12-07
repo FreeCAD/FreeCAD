@@ -74,6 +74,7 @@ class CosmeticVertex;
 class CosmeticEdge;
 class CenterLine;
 class GeomFormat;
+class DrawAuxiliaryView;
 }// namespace TechDraw
 
 namespace TechDraw
@@ -151,6 +152,7 @@ public:
     std::vector<TechDraw::DrawViewBalloon*> getBalloons() const;
     virtual std::vector<DrawViewSection*> getSectionRefs() const;
     virtual std::vector<DrawViewDetail*> getDetailRefs() const;
+    virtual std::vector<DrawAuxiliaryView*> getAuxiliaryViews() const;
 
     const std::vector<TechDraw::VertexPtr> getVertexGeometry() const;
     const BaseGeomPtrVector getEdgeGeometry() const;
@@ -182,7 +184,7 @@ public:
     double getBoxX() const;
     double getBoxY() const;
     QRectF getRect() const override;
-    double getSizeAlongVector(Base::Vector3d alignmentVector);
+    double getSizeAlongVector(Base::Vector3d alignmentVector, bool unscaleResult = true) const;
 
     // ancillary projection routines
     virtual Base::Vector3d projectPoint(const Base::Vector3d& pt, bool invert = true) const;
