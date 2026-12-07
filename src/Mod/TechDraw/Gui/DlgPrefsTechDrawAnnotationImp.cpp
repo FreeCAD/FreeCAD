@@ -128,6 +128,13 @@ void DlgPrefsTechDrawAnnotationImp::saveSettings()
     ui->pcbBreakType->onSave();
     ui->pcbBreakStyle->onSave();
     ui->cbISODates->onSave();
+
+    ui->psbTailLength->onSave();
+    ui->psbArrowheadSize->onSave();
+    ui->psbSymbolTextSize->onSave();
+    ui->psbWhiteSpace->onSave();
+    ui->ckbAutoPos->onSave();
+    ui->psbSeparation->onSave();
 }
 
 void DlgPrefsTechDrawAnnotationImp::loadSettings()
@@ -188,6 +195,13 @@ void DlgPrefsTechDrawAnnotationImp::loadSettings()
 
     ui->pcbBreakType->onRestore();
     ui->cbISODates->onRestore();
+
+    ui->psbTailLength->onRestore();
+    ui->psbArrowheadSize->onRestore();
+    ui->psbSymbolTextSize->onRestore();
+    ui->psbWhiteSpace->onRestore();
+    ui->ckbAutoPos->onRestore();
+    ui->psbSeparation->onRestore();
 }
 
 /**
