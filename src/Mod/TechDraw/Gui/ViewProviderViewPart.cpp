@@ -217,7 +217,6 @@ void ViewProviderViewPart::onChanged(const App::Property* prop)
 
 void ViewProviderViewPart::attach(App::DocumentObject *pcFeat)
 {
-//    Base::Console().message("VPVP::attach({})\n", pcFeat->getNameInDocument());
     auto* dvm = dynamic_cast<TechDraw::DrawViewMulti*>(pcFeat);
     auto* dvd = dynamic_cast<TechDraw::DrawViewDetail*>(pcFeat);
     if (dvm) {
@@ -302,6 +301,7 @@ bool ViewProviderViewPart::setEdit(int ModNum)
     Gui::Selection().clearSelection();
 
     TechDraw::DrawViewPart* dvp = getViewObject();
+    // DrawViewDetail does not have its own viewprovider
     auto* dvd = dynamic_cast<TechDraw::DrawViewDetail*>(dvp);
     if (dvd) {
         if (!dvd->BaseView.getValue()) {
