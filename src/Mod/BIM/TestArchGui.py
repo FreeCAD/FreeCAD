@@ -29,7 +29,9 @@ from bimtests.TestArchStairsGui import TestArchStairsGui
 from bimtests.TestArchReportGui import TestArchReportGui
 from bimtests.TestArchSiteGui import TestArchSiteGui
 from bimtests.TestArchWallGui import TestArchWallGui
+from bimtests.TestArchStructureGui import TestArchStructureGui
 from bimtests.TestArchWindowGui import TestArchWindowGui
 from bimtests.TestWebGLExportGui import TestWebGLExportGui
 from bimtests.TestArchCoveringGui import TestArchCoveringGui
+from bimtests.TestBimNudgeGui import TestBimNudgeGui
 from bimtests.TestNativeIfcGui import TestNativeIfcGui

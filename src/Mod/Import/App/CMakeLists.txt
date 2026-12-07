@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 set(Import_LIBS
     Part
@@ -17,8 +18,6 @@ SET(Import_SRCS
     ImportOCAF.h
     ImportOCAF2.cpp
     ImportOCAF2.h
-    #ImportOCAFAssembly.cpp
-    #ImportOCAFAssembly.h
     ReaderGltf.cpp
     ReaderGltf.h
     ReaderIges.cpp

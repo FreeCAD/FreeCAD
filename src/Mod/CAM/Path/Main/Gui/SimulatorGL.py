@@ -1,25 +1,24 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2017 Shai Seger <shaise at gmail>
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2017 Shai Seger <shaise at gmail>                       *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
+
 """
 Command and task window handler for the OpenGL based CAM simulator
 """
@@ -27,18 +26,17 @@ Command and task window handler for the OpenGL based CAM simulator
 import math
 import os
 import FreeCAD
+import Part
+import Path
 import Path.Base.Util as PathUtil
 import Path.Dressup.Utils as PathDressup
+from Machine.models.machine import AxisRole
+from Path.Base.Generator import rotation
+from Path.Post import Utils as PostUtils
 from PathScripts import PathUtils
 import CAMSimulator
 
 from FreeCAD import Vector, Placement, Rotation
-
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
-
-Mesh = LazyLoader("Mesh", globals(), "Mesh")
-Part = LazyLoader("Part", globals(), "Part")
 
 if FreeCAD.GuiUp:
     import FreeCADGui
@@ -78,6 +76,63 @@ class CAMSimTaskUi:
         FreeCADGui.Control.closeDialog()
 
 
+def TablePose(machine, placement, current=None):
+    """TablePose(machine, placement, current=None) ... Return (rotation, positions): how the
+    machine's rotary table turns the part to cut on placement's work plane, and the rotary axis
+    positions that give it, solved the way the post solves them. current holds the previous
+    operation's positions, which the solver stays nearest to.
+
+    The simulator turns the part by the rotation, so on a trunnion the tool stays vertical and
+    the part tilts under it; a tilting head leaves the part alone. Without a machine that
+    reaches the plane, the part is turned the shortest way that makes the tool axis vertical and
+    positions is None."""
+    z = Vector(0, 0, 1)
+    axis = placement.Rotation.multVec(z)
+    rotary = machine is not None and machine.has_rotary_axes
+    chain = rotation.build_kinematic_chain(machine) if rotary else []
+    if axis.isEqual(z, 1e-6):
+        return Rotation(), {ax.name: 0.0 for ax in chain} if rotary else None
+    if rotary:
+        result = rotation.solve_orientation(machine, axis, current_state=current)
+        if result.success:
+            table = [ax for ax in chain if ax.role == AxisRole.TABLE_ROTARY]
+            return rotation.compute_rotation_matrix(table, result.angles), result.angles
+    return Rotation(axis, z), None
+
+
+def RotaryAxes(machine):
+    """Return the machine's (table, head) rotary axes, in the order compute_rotation_matrix
+    applies them: each one's axes from the one nearest the part or tool out to the one on the
+    machine, as they are mounted on each other; mounted on neither, a table's azimuth (about Z)
+    first and a head's tilt first."""
+    if machine is None or not machine.has_rotary_axes:
+        return [], []
+
+    def applied(axes, table):
+        if all(axes[i].parent == axes[i - 1].name for i in range(1, len(axes))):
+            return axes[::-1]
+        return sorted(axes, key=lambda ax: (abs(ax.rotation_vector.z) > 0.9) != table)
+
+    chain = rotation.build_kinematic_chain(machine)
+    table = [ax for ax in chain if ax.role == AxisRole.TABLE_ROTARY]
+    head = [ax for ax in chain if ax.role == AxisRole.HEAD_ROTARY]
+    return applied(table, True), applied(head, False)
+
+
+def LastRotaryPositions(op, axes):
+    """LastRotaryPositions(op, axes) ... Return {axis name: position} for each axis op's path
+    moves, as the path leaves it. Used for operations that turn the rotaries themselves, such
+    as a 4th-axis surface."""
+    positions = {}
+    commands = op.Path.Commands if op.Path else []
+    for ax in axes:
+        for cmd in reversed(commands):
+            if ax.name in cmd.Parameters:
+                positions[ax.name] = float(cmd.Parameters[ax.name])
+                break
+    return positions
+
+
 def TSError(msg):
     """Display error message"""
     QtGui.QMessageBox.information(None, "Path Simulation", msg)
@@ -87,24 +142,13 @@ class CAMSimulation:
     """Handles and prepares CAM jobs for simulation"""
 
     def __init__(self):
-        self.debug = False
-        self.stdrot = FreeCAD.Rotation(Vector(0, 0, 1), 0)
-        self.iprogress = 0
-        self.numCommands = 0
-        self.simperiod = 20
         self.quality = 10
-        self.resetSimulation = False
         self.jobs = []
-        self.initdone = False
         self.taskForm = None
-        self.disableAnim = False
-        self.firstDrill = True
         self.millSim = None
         self.job = None
         self.activeOps = []
-        self.ioperation = 0
         self.stock = None
-        self.busy = False
         self.operations = []
         self.baseShape = None
 
@@ -209,7 +253,6 @@ class CAMSimulation:
 
     def Activate(self):
         """Invoke the simulator task panel"""
-        self.initdone = False
         self.taskForm = CAMSimTaskUi(self)
         form = self.taskForm.form
         self.Connect(form.toolButtonPlay, self.SimPlay)
@@ -226,10 +269,7 @@ class CAMSimulation:
         self.onJobChange()
         form.listOperations.itemChanged.connect(self.onOperationItemChange)
         FreeCADGui.Control.showDialog(self.taskForm)
-        self.disableAnim = False
-        self.firstDrill = True
         self.millSim = CAMSimulator.PathSim()
-        self.initdone = True
         self.job = self.jobs[self.taskForm.form.comboJobs.currentIndex()]
         # self.SetupSimulation()
 
@@ -267,16 +307,11 @@ class CAMSimulation:
         """Prepare all selected job operations for simulation"""
         form = self.taskForm.form
         self.activeOps = []
-        self.numCommands = 0
-        self.ioperation = 0
         for i in range(form.listOperations.count()):
             if form.listOperations.item(i).checkState() == QtCore.Qt.CheckState.Checked:
-                self.firstDrill = True
                 self.activeOps.append(self.operations[i])
-                self.numCommands += len(self.operations[i].Path.Commands)
 
         self.stock = self.job.Stock.Shape
-        self.busy = False
 
     def onJobChange(self):
         """When a new job is selected from the drop-down, update job operation list"""
@@ -338,14 +373,56 @@ class CAMSimulation:
         """Activate the simulation"""
         self.SetupSimulation()
         self.millSim.ResetSimulation(FreeCADGui.getDocument(self.job.Document))
+        machine = self.job.Proxy.getMachine()
+        # each axis turns at its own rate and in the machine's sequence: the table's turn the
+        # part, the head's tilt the tool
+        table, head = RotaryAxes(machine)
+        axes = table + head
+        # degrees per second the rotaries turn to a new pose; the slowest axis sets the pace
+        indexRate = min((ax.max_velocity for ax in axes), default=0.0) / 60.0
+        self.millSim.SetRotaryAxes(
+            [
+                (ax.name, ax.rotation_vector, ax.max_velocity / 60.0, ax.sequence, ax in head)
+                for ax in axes
+            ]
+        )
+        positions = None
         for op in self.activeOps:
-            tool = PathDressup.toolController(op).Tool
-            toolNumber = PathDressup.toolController(op).ToolNumber
-            toolProfile = self.GetToolProfile(tool, 0.5)
+            self.millSim.BeginOperation(op.Label)
+            tc = PathDressup.toolController(op)
+            tool = tc.Tool
+            toolNumber = tc.ToolNumber
+            # arcs in the profile become chords: finer at high quality, where the cut surface
+            # is fine enough to show them
+            toolProfile = self.GetToolProfile(tool, 0.25 if self.quality >= 9 else 0.5)
             self.millSim.AddTool(toolProfile, toolNumber, tool.Diameter, 1)
-            opCommands = PathUtils.getPathWithPlacement(op).Commands
+            # The simulation runs at the programmed feeds. As in the cycle time estimate, a G0
+            # without F moves at the tool controller's rapid rate (its feed if none is set) and a
+            # feed move without F at its horizontal feed; a G0 or G1 with only F sets them.
+            hFeed = tc.HorizFeed.Value
+            rapid = tc.HorizRapid.Value or hFeed
+            if rapid > 0:
+                self.millSim.AddCommand(Path.Command("G0", {"F": rapid}))
+            if hFeed > 0:
+                self.millSim.AddCommand(Path.Command("G1", {"F": hFeed}))
+            # An operation's path is stored in its work plane's frame, the tool along the
+            # frame's Z, and its Placement positions it. The simulator takes path and frame as
+            # they are, so a tilted operation cuts with a tilted tool and its arcs stay arcs.
+            # The table pose turns the part the way the machine does.
+            frame = getattr(op, "Placement", Placement())
+            pose, solved = TablePose(machine, frame, positions)
+            positions = solved or positions
+            angles = [float(solved[ax.name]) for ax in axes] if solved else []
+            self.millSim.SetFrame(frame, pose, indexRate, angles)
+            # the drill cycles' G98, G99 and G80 as the post writes them
+            opCommands = PostUtils.cannedCycleTerminator(op.Path).Commands
             for cmd in opCommands:
                 self.millSim.AddCommand(cmd)
+            # an operation that turns the rotaries itself leaves them where it ends; solve the
+            # next operation's pose from there
+            ended = LastRotaryPositions(op, axes)
+            if ended:
+                positions = dict(positions or {}, **ended)
         self.millSim.BeginSimulation(self.stock, self.quality)
         if self.baseShape is not None:
             self.millSim.SetBaseShape(self.baseShape, 1)

@@ -252,6 +252,7 @@ SET(bimtests_SRCS
     bimtests/TestArchStairs.py
     bimtests/TestArchStructure.py
     bimtests/test_structure_column_flip_v1_0_v1_1.FCStd
+    bimtests/TestArchStructureGui.py
     bimtests/TestArchPipe.py
     bimtests/TestArchCurtainWall.py
     bimtests/TestArchProfile.py
@@ -275,6 +276,7 @@ SET(bimtests_SRCS
     bimtests/TestArchStairsGui.py
     bimtests/TestArchReport.py
     bimtests/TestArchReportGui.py
+    bimtests/TestBimNudgeGui.py
 )
 
 set(bimtests_FIXTURES

@@ -22,6 +22,7 @@
 
 
 #include <QApplication>
+#include <QFontDatabase>
 #include <QKeyEvent>
 #include <QPainter>
 #include <QMouseEvent>
@@ -510,15 +511,12 @@ void TextEditor::OnChange(Base::Subject<const char*>& rCaller, const char* sReas
 #else
         int fontSize = hPrefGrp->GetInt("FontSize", 10);
 #endif
-        QFont font;
-        auto fontName = hPrefGrp->GetASCII("Font");
-        if (fontName.empty()) {
-            font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-            font.setPointSize(fontSize);
+        QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+        const auto family = QString::fromStdString(hPrefGrp->GetASCII("Font"));
+        if (QFontDatabase::hasFamily(family)) {
+            font.setFamily(family);
         }
-        else {
-            font = QFont(QString::fromStdString(fontName), fontSize);
-        }
+        font.setPointSize(fontSize);
         setFont(font);
         lineNumberArea->setFont(font);
     }

@@ -138,8 +138,6 @@ class DynapathPost(PostProcessor):
                 )
             elif name == "supported_commands":
                 prop["default"] = "\n".join(prop["default"].split("\n") + EXTRA_SUPPORTED)
-            elif name == "spindle_decimals":
-                prop["default"] = 0
             elif name == "parameter_order":
                 prop["default"] = PARAMETER_ORDER
 
@@ -300,8 +298,9 @@ class DynapathPost(PostProcessor):
         full XYZ move.
         """
         second_plane = self.values.get("SECOND_REFERENCE_PLANE", True)
-        xyz_after_change = self.values.get("XYZ_MOVE_AFTER_TOOL_CHANGE", True) and self.values.get(
-            "TOOL_CHANGE", True
+        xyz_after_change = (
+            self.values.get("XYZ_MOVE_AFTER_TOOL_CHANGE", True)
+            and self._tool_change_format() != Constants.ToolChangeFormat.NO_TOOL_CHANGE
         )
         for section_name, sublist in postables:
             xyz_pending = False
