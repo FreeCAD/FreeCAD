@@ -71,7 +71,7 @@ set(TechDrawGui_UIC_SRCS
     TaskComplexSection.ui
     TaskDimRepair.ui
     TaskCosmeticCircle.ui
-
+    TaskAuxiliary.ui
 )
 
 SET(MRTE_SRCS
@@ -233,6 +233,9 @@ SET(TechDrawGui_SRCS
     Widgets/VectorEditWidget.h
     PATPathMaker.cpp
     PATPathMaker.h
+    TaskAuxiliary.ui
+    TaskAuxiliary.cpp
+    TaskAuxiliary.h
 )
 
 SET(TechDrawGuiView_SRCS
@@ -453,6 +456,7 @@ SET(TechDrawGuiTaskDlgs_SRCS
     TaskProjection.ui
     TaskComplexSection.ui
     TaskDimRepair.ui
+    TaskAuxiliary.ui
 )
 
 SOURCE_GROUP("MRTE" FILES ${MRTE_SRCS})

@@ -44,6 +44,7 @@
 #include <Gui/Selection/Selection.h>
 #include <Gui/Tools.h>
 #include <Gui/ViewProvider.h>
+#include <Mod/TechDraw/App/DrawAuxiliaryView.h>
 #include <Mod/TechDraw/App/DrawPage.h>
 #include <Mod/TechDraw/App/DrawProjGroup.h>
 #include <Mod/TechDraw/App/DrawProjGroupItem.h>
@@ -711,6 +712,14 @@ void QGIView::prepareCaption()
     m_caption->setFont(m_font);
 
     if (m_caption->m_isEditing) {
+        return;
+    }
+
+    auto dav = dynamic_cast<TechDraw::DrawAuxiliaryView*>(getViewObject());
+    if (dav) {
+        std::string displayText = dav->makeDisplayCaption();
+        QString displayStr = QString::fromUtf8(displayText.c_str());
+        m_caption->setPlainText(displayStr);
         return;
     }
 
