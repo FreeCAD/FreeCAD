@@ -965,7 +965,6 @@ def style_0711(t, L, W, D):
     for panel, layer in zip(panels, (1, 0, 1, 0)):
         blank.flap(panel.edge("left"), W / 2, 90.0, offset=layer * t)
     depth = 0.75 * W
-    allowance = blank.allowance(90.0)
     for panel, layer in ((panels[0], 0), (panels[2], 1)):
         flap = blank.flap(panel.edge("right"), depth, 90.0, offset=layer * t)
         # On the edge "right", the first end is at the side of the next panel. The score goes

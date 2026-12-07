@@ -27,6 +27,7 @@ name as the widget. Thus a new value needs only a property on the feature and a 
 that name in the .ui file.
 """
 
+import importlib
 import os
 
 import FreeCAD
@@ -34,7 +35,7 @@ import FreeCADGui
 
 # The icons and the .ui files are in the resource of this library. A document can open when
 # a different workbench is active, thus this module loads the library itself.
-import SheetDesignGui  # noqa: F401
+importlib.import_module("SheetDesignGui")
 from PySide import QtCore, QtGui
 
 translate = FreeCAD.Qt.translate
@@ -93,8 +94,6 @@ class TaskPanel:
         if not self.created:
             self.doc.openTransaction(translate("SheetDesign", "Edit {}").format(self.title))
         self.connect_properties()
-        self.setup()
-        self.update()
 
     # ------------------------------------------------------------- widgets and properties
 
@@ -774,4 +773,10 @@ PANELS = {
 def panel_for(obj):
     """Return a new task panel for the feature, or None if the type has no panel."""
     panel_class = PANELS.get(obj.TypeId)
-    return panel_class(obj) if panel_class else None
+    if panel_class is None:
+        return None
+    # A subclass changes setup and update. Call them after the constructor of the subclass.
+    panel = panel_class(obj)
+    panel.setup()
+    panel.update()
+    return panel

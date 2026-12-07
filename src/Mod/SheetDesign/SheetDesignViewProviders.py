@@ -25,11 +25,13 @@ The features use a Python-capable view provider. The proxy class here gives each
 icon and opens its task panel for an edit.
 """
 
+import importlib
+
 import FreeCADGui
 
 # The icons and the .ui files are in the resource of this library. A document can open when
 # a different workbench is active, thus this module loads the library itself.
-import SheetDesignGui  # noqa: F401
+importlib.import_module("SheetDesignGui")
 
 ICONS = {
     "SheetDesign::Convert": "SheetDesign_Convert",

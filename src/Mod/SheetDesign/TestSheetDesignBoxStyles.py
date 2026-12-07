@@ -24,7 +24,6 @@
 import unittest
 
 import FreeCAD
-import SheetDesign  # noqa: F401  Registers the document object types.
 import SheetDesignBoxStyles
 
 

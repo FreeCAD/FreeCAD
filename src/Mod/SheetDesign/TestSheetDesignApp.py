@@ -609,9 +609,9 @@ class TestSheetDesign(unittest.TestCase):
             for side in ("T", "B"):
                 self.assertIn(f"{name}_{role}_{side}", edges)
         faces = self.names(flange, "Face")
-        self.assertTrue({"Base_Top", "Base_Bottom", f"{name}_Top", f"{name}_Bottom"} <= faces)
+        self.assertLessEqual({"Base_Top", "Base_Bottom", f"{name}_Top", f"{name}_Bottom"}, faces)
         # The names of the base panel stay the same after the flange.
-        self.assertTrue({"Base_E1_T", "Base_E3_T", "Base_E4_T"} <= edges)
+        self.assertLessEqual({"Base_E1_T", "Base_E3_T", "Base_E4_T"}, edges)
 
     def test_flat_pattern_names(self):
         flange = self.add_end_flange(self.add_base())
@@ -631,10 +631,10 @@ class TestSheetDesign(unittest.TestCase):
         x = self.LENGTH + allowance / 2
         folded = self.add_fold_blank(face, [Part.makeLine(V(x, 0, 0), V(x, 50, 0))], [90.0])
         faces = self.names(folded, "Face")
-        self.assertTrue({f"{folded.Name}_Root_Top", f"{folded.Name}_L1_Top"} <= faces)
+        self.assertLessEqual({f"{folded.Name}_Root_Top", f"{folded.Name}_L1_Top"}, faces)
         converted = self.add_unfold(self.part_bracket(), 1.0)
         faces = self.names(converted, "Face")
-        self.assertTrue({f"{converted.Name}_P1_Top", f"{converted.Name}_P2_Top"} <= faces)
+        self.assertLessEqual({f"{converted.Name}_P1_Top", f"{converted.Name}_P2_Top"}, faces)
 
     def box_from_flanges(self):
         """A tube of four panels with a flap on each panel, as a chain of flanges."""
@@ -941,7 +941,7 @@ class TestSheetDesign(unittest.TestCase):
 
     def test_sheet_feature_after_a_partdesign_feature_needs_unfold(self):
         body, base = self.body_with_base()
-        flange = self.body_flange(
+        self.body_flange(
             body, base, V(self.LENGTH, 0, self.T), V(self.LENGTH, self.WIDTH, self.T), Length=20.0
         )
         pocket = self.pocket_after(body)
@@ -1529,7 +1529,7 @@ class TestSheetDesign(unittest.TestCase):
         section = Part.makePolygon([V(100, 25, self.T), V(100, 25, 22), V(115, 25, 22)])
         flange = self.add_end_flange(self.add_base(), Profile=self.add_shape(section, "Section"))
         faces = self.names(flange, "Face")
-        self.assertTrue({f"{flange.Name}_Top", f"{flange.Name}_S2_Top"} <= faces)
+        self.assertLessEqual({f"{flange.Name}_Top", f"{flange.Name}_S2_Top"}, faces)
         more = self.add_flange(flange, V(0, 0, self.T), V(0, self.WIDTH, self.T), Length=10.0)
         self.assertSolid(more)
 

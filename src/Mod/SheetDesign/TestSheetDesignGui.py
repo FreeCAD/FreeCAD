@@ -34,7 +34,6 @@ import Part
 from PySide import QtCore
 
 import SheetDesign
-import SheetDesignGui  # noqa: F401  Loads the resources.
 import SheetDesignTaskPanels
 import SheetDesignViewProviders
 
