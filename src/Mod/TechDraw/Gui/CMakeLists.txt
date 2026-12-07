@@ -420,6 +420,8 @@ SET(TechDrawGuiViewProvider_SRCS
     ViewProviderWeld.h
     ViewProviderCosmeticExtension.cpp
     ViewProviderCosmeticExtension.h
+    ViewProviderAuxiliaryView.cpp
+    ViewProviderAuxiliaryView.h
 )
 
 SET(TechDrawGuiTaskDlgs_SRCS
