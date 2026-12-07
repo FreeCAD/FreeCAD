@@ -46,6 +46,7 @@ if(BUILD_GUI)
           SketcherTests/TestViewSectionGui.py
           SketcherTests/TestConvertToNURBSGui.py
           SketcherTests/TestAttachmentSupport.py
+          SketcherTests/TestSketchClipboardGui.py
     )
 endif(BUILD_GUI)
 
