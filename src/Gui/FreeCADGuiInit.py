@@ -35,6 +35,9 @@
 # | >>>> | FreeCADGuiInit   | only if Gui is up           |
 # +------+------------------+-----------------------------+
 
+# When FreeCADGui is used as a library these globals are the caller's, see the cleanup at the end
+_globals_before_gui_init = dict(globals())
+
 from enum import IntEnum, Enum
 from dataclasses import dataclass
 import traceback
@@ -581,3 +584,9 @@ if not typing.TYPE_CHECKING:
     del StandardWorkbench
     del App.__ModCache__, ModGui, DirModGui, ExtModGui
     del typing, re, Path, importlib
+
+    # Give back what was removed but existed before this script
+    globals().update(
+        (name, value) for name, value in _globals_before_gui_init.items() if name not in globals()
+    )
+    del _globals_before_gui_init
