@@ -221,6 +221,7 @@
         <file>translations/Arch_es-CO.qm</file>
         <file>translations/Arch_en-GB.qm</file>
         <file>translations/Arch_fa.qm</file>
+        <file>translations/Arch_az.qm</file>
         <file>ui/ArchMaterial.ui</file>
         <file>ui/ArchMultiMaterial.ui</file>
         <file>ui/ArchNest.ui</file>

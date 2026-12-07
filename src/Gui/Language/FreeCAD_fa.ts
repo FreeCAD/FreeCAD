@@ -29,7 +29,7 @@
       <location filename="../propertyeditor/PropertyItem.cpp" line="3014"/>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="376"/>
       <source>Enum</source>
-      <translation type="unfinished">Enum</translation>
+      <translation>افزایشی</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyModel.cpp" line="274"/>
@@ -1046,7 +1046,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../Dialogs/DlgCheckableMessageBox.ui" line="45"/>
       <source>TextLabel</source>
-      <translation type="unfinished">TextLabel</translation>
+      <translation>برچسب متن</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgCheckableMessageBox.ui" line="69"/>
@@ -2535,7 +2535,7 @@ Specify another directory.</source>
     <message>
       <location filename="../Dialogs/DlgRunExternal.ui" line="38"/>
       <source>TextLabel</source>
-      <translation type="unfinished">TextLabel</translation>
+      <translation>برچسب متن</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgRunExternal.ui" line="58"/>
@@ -3462,7 +3462,7 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</source>
     <message>
       <location filename="../Dialogs/DlgProjectInformationImp.cpp" line="43"/>
       <source>Creative Commons Attribution</source>
-      <translation type="unfinished">Creative Commons Attribution</translation>
+      <translation>ویژگی همگانی ابتکاری</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformationImp.cpp" line="44"/>
@@ -3477,7 +3477,7 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</source>
     <message>
       <location filename="../Dialogs/DlgProjectInformationImp.cpp" line="46"/>
       <source>Creative Commons Attribution-NonCommercial</source>
-      <translation type="unfinished">Creative Commons Attribution-NonCommercial</translation>
+      <translation>ویژگی همگانی ابتکاری-غیر تجاری</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectInformationImp.cpp" line="47"/>
@@ -7035,7 +7035,7 @@ Specify another directory?</source>
     <message>
       <location filename="../TaskElementColors.ui" line="22"/>
       <source>TextLabel</source>
-      <translation type="unfinished">TextLabel</translation>
+      <translation>برچسب متن</translation>
     </message>
     <message>
       <location filename="../TaskElementColors.ui" line="40"/>
@@ -7438,7 +7438,7 @@ Specify another directory?</source>
     <message>
       <location filename="Translator.cpp" line="280"/>
       <source>Persian</source>
-      <translation type="unfinished">Persian</translation>
+      <translation>فارسی</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="239"/>
@@ -9163,7 +9163,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderPart.cpp" line="99"/>
       <source>Active Object</source>
-      <translation type="unfinished">Active Object</translation>
+      <translation>شیء فعال</translation>
     </message>
     <message>
       <location filename="../ViewProviderPart.cpp" line="105"/>
@@ -12092,7 +12092,7 @@ the region are non-opaque.</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="14"/>
       <source>UI</source>
-      <translation type="unfinished">UI</translation>
+      <translation>رابط کاربری</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsUI.ui" line="38"/>
@@ -14686,7 +14686,7 @@ This makes the docked panel stay transparent at all times.</source>
       <location filename="../Dialogs/DlgVersionMigrator.ui" line="26"/>
       <location filename="../Dialogs/DlgVersionMigrator.ui" line="62"/>
       <source>TextLabel</source>
-      <translation type="unfinished">TextLabel</translation>
+      <translation>برچسب متن</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgVersionMigrator.ui" line="36"/>

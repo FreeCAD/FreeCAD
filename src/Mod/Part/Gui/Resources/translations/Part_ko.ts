@@ -582,13 +582,13 @@
       <location filename="../../AttacherTexts.cpp" line="364"/>
       <source>Midplane between faces</source>
       <comment>AttachmentPlane mode caption</comment>
-      <translation type="unfinished">Midplane between faces</translation>
+      <translation>면 사이의 중간 평면</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="365"/>
       <source>Plane origin is midway between two planar faces and its orientation equally bisects their angle. For non-parallel faces the plane contains their intersection line.</source>
       <comment>AttachmentPlane mode tooltip</comment>
-      <translation type="unfinished">Plane origin is midway between two planar faces and its orientation equally bisects their angle. For non-parallel faces the plane contains their intersection line.</translation>
+      <translation>평면의 원점은 두 평면형 면의 중간에 위치하며, 방향은 두 면 사이의 각을 이등분합니다. 평행하지 않은 면의 경우 평면은 두 면의 교선을 포함합니다.</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="375"/>
@@ -895,13 +895,13 @@
       <location filename="../../AttacherTexts.cpp" line="111"/>
       <source>Midplane between faces</source>
       <comment>Attachment3D mode caption</comment>
-      <translation type="unfinished">Midplane between faces</translation>
+      <translation>면 사이의 중간 평면</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="112"/>
       <source>Plane origin is midway between two planar faces and its orientation equally bisects their angle. For non-parallel faces the plane contains their intersection line.</source>
       <comment>Attachment3D mode tooltip</comment>
-      <translation type="unfinished">Plane origin is midway between two planar faces and its orientation equally bisects their angle. For non-parallel faces the plane contains their intersection line.</translation>
+      <translation>평면의 원점은 두 평면형 면의 중간에 위치하며, 방향은 두 면 사이의 각을 이등분합니다. 평행하지 않은 면의 경우 평면은 두 면의 교선을 포함합니다.</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="200"/>
@@ -1143,7 +1143,7 @@
     <message>
       <location filename="../../DlgBlock.ui" line="135"/>
       <source>Selection</source>
-      <translation>선택</translation>
+      <translation>선택항목</translation>
     </message>
     <message>
       <location filename="../../DlgBlock.ui" line="181"/>
@@ -1269,7 +1269,7 @@
     <message>
       <location filename="../../Command.cpp" line="1403"/>
       <source>Applies a boolean operation with the selected shapes</source>
-      <translation type="unfinished">Applies a boolean operation with the selected shapes</translation>
+      <translation>선택한 형상으로 부울 연산을 적용합니다</translation>
     </message>
   </context>
   <context>
@@ -1427,12 +1427,12 @@
     <message>
       <location filename="../../Command.cpp" line="1922"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1923"/>
       <source>Tools to offset shapes (construct parallel shapes)</source>
-      <translation>형상 편위 도구(평행 형상을 생성)</translation>
+      <translation>형상 오프셋 도구(평행 형상을 생성)</translation>
     </message>
   </context>
   <context>
@@ -1753,7 +1753,7 @@
     <message>
       <location filename="../../Command.cpp" line="1634"/>
       <source>Mirror</source>
-      <translation>대칭복사</translation>
+      <translation>대칭</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1635"/>
@@ -1771,12 +1771,12 @@
     <message>
       <location filename="../../Command.cpp" line="1789"/>
       <source>3D Offset</source>
-      <translation>3D 편위</translation>
+      <translation>3D 오프셋</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1790"/>
       <source>Offsets shapes in 3D</source>
-      <translation>3D에서 형상을 편위시킵니다</translation>
+      <translation>3D에서 형상을 오프셋합니다</translation>
     </message>
   </context>
   <context>
@@ -1789,12 +1789,12 @@
     <message>
       <location filename="../../Command.cpp" line="1856"/>
       <source>2D Offset</source>
-      <translation>2D 편차</translation>
+      <translation>2D 오프셋</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1857"/>
       <source>Offsets planar shapes in 2D</source>
-      <translation>2차원에서 평면 형상을 편위시킵니다</translation>
+      <translation>2차원에서 평면 형상을 오프셋합니다</translation>
     </message>
   </context>
   <context>
@@ -2069,7 +2069,7 @@ of the projection.</source>
     <message>
       <location filename="../../Command.cpp" line="2023"/>
       <source>Removes the selected faces and offsets the remaining shape outward to add thickness</source>
-      <translation>선택한 면을 제거하고 남은 형상을 바깥쪽으로 편위시키면서 두께를 만듭니다</translation>
+      <translation>선택한 면을 제거하고 남은 형상을 바깥쪽으로 오프셋하면서 두께를 만듭니다</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2082"/>
@@ -2175,7 +2175,7 @@ of the projection.</source>
     <message>
       <location filename="../../Command.cpp" line="1815"/>
       <source>Make Offset</source>
-      <translation>편위 만들기</translation>
+      <translation>오프셋 만들기</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1883"/>
@@ -2195,7 +2195,7 @@ of the projection.</source>
     <message>
       <location filename="../../Command.cpp" line="2643"/>
       <source>Circular Link Array</source>
-      <translation type="unfinished">Circular Link Array</translation>
+      <translation>원형 링크 배열</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2678"/>
@@ -2210,12 +2210,12 @@ of the projection.</source>
     <message>
       <location filename="../../Command.cpp" line="2748"/>
       <source>Linear Link Array</source>
-      <translation type="unfinished">Linear Link Array</translation>
+      <translation>선형 링크 배열</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2783"/>
       <source>Polar Link Array</source>
-      <translation type="unfinished">Polar Link Array</translation>
+      <translation>극좌표 링크 배열</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2811"/>
@@ -2349,7 +2349,7 @@ of the projection.</source>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.ui" line="124"/>
       <source>Attachment Offset in its Local Coordinate System</source>
-      <translation>대상체의 지역 좌표계 안에서 부착편위</translation>
+      <translation>대상체의 지역 좌표계 안에서 부착오프셋</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.ui" line="235"/>
@@ -2872,8 +2872,8 @@ If both lengths are zero, magnitude of direction is used.</source>
       <location filename="../../DlgExtrusion.cpp" line="598"/>
       <source>Creating extrusion failed.
 No shape could be extruded.</source>
-      <translation type="unfinished">Creating extrusion failed.
-No shape could be extruded.</translation>
+      <translation>돌출 생성에 실패했습니다.
+돌출할 수 있는 형상이 없습니다.</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.cpp" line="627"/>
@@ -4376,12 +4376,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="139"/>
       <source>Applies these tessellation settings to all objects in currently open documents</source>
-      <translation type="unfinished">Applies these tessellation settings to all objects in currently open documents</translation>
+      <translation>현재 열려 있는 문서의 모든 객체에 이 테셀레이션 설정을 적용합니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="142"/>
       <source>Apply to Open Documents</source>
-      <translation type="unfinished">Apply to Open Documents</translation>
+      <translation>열린 문서에 적용</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPartImp.cpp" line="94"/>
@@ -4554,7 +4554,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="427"/>
       <source>Enables larger snapping increments while  manipulating draggers</source>
-      <translation type="unfinished">Enables larger snapping increments while  manipulating draggers</translation>
+      <translation>드래거 조작 시 더 큰 스냅 증분을 활성화합니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="445"/>
@@ -4564,7 +4564,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="452"/>
       <source>Defines the modifier key used for fine snapping while dragging</source>
-      <translation type="unfinished">Defines the modifier key used for fine snapping while dragging</translation>
+      <translation>드래그 중 세밀 스냅에 사용할 수정자 키를 정의합니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="472"/>
@@ -4584,7 +4584,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="515"/>
       <source>Multiplies the base movement increment when coarse snapping is active</source>
-      <translation type="unfinished">Multiplies the base movement increment when coarse snapping is active</translation>
+      <translation>거친 스냅이 활성화되었을 때 기본 이동 증분에 곱할 배율입니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="532"/>
@@ -4594,7 +4594,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="548"/>
       <source>Sets the rotation step in degrees applied when coarse snapping is active</source>
-      <translation type="unfinished">Sets the rotation step in degrees applied when coarse snapping is active</translation>
+      <translation>거친 스냅이 활성화되었을 때 적용되는 회전 단계(도)를 설정합니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="233"/>
@@ -4609,22 +4609,22 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="55"/>
       <source>Automatic refinement of Part Boolean results</source>
-      <translation type="unfinished">Automatic refinement of Part Boolean results</translation>
+      <translation>Part 부울 결과 자동 정제</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="58"/>
       <source>Refines Part Boolean results by removing redundant edges and merging adjacent faces</source>
-      <translation type="unfinished">Refines Part Boolean results by removing redundant edges and merging adjacent faces</translation>
+      <translation>중복 모서리를 제거하고 인접한 면을 병합하여 Part 부울 결과를 정제합니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="80"/>
       <source>Automatic refinement of Part Design features</source>
-      <translation type="unfinished">Automatic refinement of Part Design features</translation>
+      <translation>파트디자인 특징형상 자동 정제</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="83"/>
       <source>Refines Part Design features after creation by removing unnecessary edges</source>
-      <translation type="unfinished">Refines Part Design features after creation by removing unnecessary edges</translation>
+      <translation>생성 후 불필요한 모서리를 제거하여 파트디자인 특징형상을 정제합니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="108"/>
@@ -5118,7 +5118,7 @@ the sketch plane's normal vector will be used</source>
       <location filename="../../SectionCutting.ui" line="118"/>
       <location filename="../../SectionCutting.ui" line="186"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="71"/>
@@ -5420,7 +5420,7 @@ only created cuts will be visible</source>
     <message>
       <location filename="../../TaskAttacher.ui" line="124"/>
       <source>Attachment Offset in its Local Coordinate System</source>
-      <translation>대상체의 지역 좌표계 안에서 부착편위</translation>
+      <translation>대상체의 지역 좌표계 안에서 부착오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="155"/>
@@ -5428,7 +5428,7 @@ only created cuts will be visible</source>
       <location filename="../../TaskAttacher.ui" line="227"/>
       <source>The offset is expressed in the local coordinate system
 of the object being attached</source>
-      <translation>편위는 부착되는 대체의 지역 좌표계 안에서 표현됩니다</translation>
+      <translation>오프셋은 부착되는 대상체의 지역 좌표계 안에서 표현됩니다</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="136"/>
@@ -5470,7 +5470,7 @@ of the object being attached.</source>
       <location filename="../../TaskAttacher.ui" line="296"/>
       <source>Rotation around the local Y-axis. The offset is expressed in the local coordinate system
 of the object being attached.</source>
-      <translation>지역좌표의 Y축 기준 회전입니다. 편위는 부착되는 대상체의 지역좌표계 안에서 표현됩니다.</translation>
+      <translation>지역좌표의 Y축 기준 회전입니다. 오프셋은 부착되는 대상체의 지역좌표계 안에서 표현됩니다.</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="322"/>
@@ -5481,12 +5481,12 @@ of the object being attached.</source>
       <location filename="../../TaskAttacher.ui" line="335"/>
       <source>Rotation around the local Z-axis. The offset is expressed in the local coordinate system
 of the object being attached.</source>
-      <translation>지역좌표의 Z축 기준 회전입니다. 편위는 부착되는 대상체의 지역좌표계 안에서 표현됩니다.</translation>
+      <translation>지역좌표의 Z축 기준 회전입니다. 오프셋은 부착되는 대상체의 지역좌표계 안에서 표현됩니다.</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="358"/>
       <source>Flip side of attachment and offset</source>
-      <translation>부착 방향과 편위 뒤집기</translation>
+      <translation>부착 방향과 오프셋 뒤집기</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="361"/>
@@ -5531,12 +5531,12 @@ of the object being attached.</source>
     <message>
       <location filename="../../TaskAttacher.cpp" line="444"/>
       <source>Attachment Offset (in its local coordinate system):</source>
-      <translation>부착 편위(대상체의 지역 좌표계 내):</translation>
+      <translation>부착 오프셋(대상체의 지역 좌표계 내):</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="445"/>
       <source>Attachment Offset (inactive - not attached):</source>
-      <translation>부착 편위(비활성 - 부착되지 않음):</translation>
+      <translation>부착 오프셋(비활성 - 부착되지 않음):</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="990"/>
@@ -5880,7 +5880,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1570"/>
       <source>%1 select and confirm</source>
-      <translation type="unfinished">%1 select and confirm</translation>
+      <translation>%1 선택 후 확인</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1731"/>
@@ -5917,7 +5917,7 @@ Individual boolean operation checks:</source>
       <location filename="../../TaskOffset.ui" line="14"/>
       <location filename="../../TaskOffset.ui" line="20"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../TaskOffset.ui" line="34"/>
@@ -5968,7 +5968,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskOffset.ui" line="100"/>
       <source>Fill offset</source>
-      <translation>편위 채우기</translation>
+      <translation>오프셋 채우기</translation>
     </message>
     <message>
       <location filename="../../TaskOffset.ui" line="114"/>
@@ -6224,12 +6224,12 @@ Continue?</source>
     <message>
       <location filename="../../Command.cpp" line="2545"/>
       <source>Select at most one object to array.</source>
-      <translation type="unfinished">Select at most one object to array.</translation>
+      <translation>배열할 객체를 최대 하나만 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2555"/>
       <source>Select one object from the active document.</source>
-      <translation type="unfinished">Select one object from the active document.</translation>
+      <translation>활성 문서에서 객체 하나를 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2274"/>
@@ -6550,7 +6550,7 @@ Continue?</source>
     <message>
       <location filename="../../ViewProviderMirror.cpp" line="568"/>
       <source>Edit offset</source>
-      <translation>편위 수정</translation>
+      <translation>오프셋 편집</translation>
     </message>
     <message>
       <location filename="../../ViewProviderMirror.cpp" line="658"/>
@@ -6967,12 +6967,12 @@ for collision or distance filtering.</source>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="762"/>
       <source>Attachment Offset (in local coordinates):</source>
-      <translation>부착 편위(대상체의 지역 좌표계 내):</translation>
+      <translation>부착 오프셋(대상체의 지역 좌표계 내):</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="767"/>
       <source>Attachment Offset (inactive - not attached):</source>
-      <translation>부착 편위(비활성 - 부착되지 않음):</translation>
+      <translation>부착 오프셋(비활성 - 부착되지 않음):</translation>
     </message>
   </context>
   <context>
@@ -7770,7 +7770,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternParametersWidget.ui" line="158"/>
       <source>Occurrences</source>
-      <translation>반복 횟수</translation>
+      <translation>개수</translation>
     </message>
     <message>
       <location filename="../../PatternParametersWidget.cpp" line="79"/>
@@ -7811,12 +7811,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="161"/>
       <source>Preview requires a Part-based view provider; none found for %1.</source>
-      <translation type="unfinished">Preview requires a Part-based view provider; none found for %1.</translation>
+      <translation>미리보기에는 Part 기반 뷰 프로바이더가 필요하지만 %1에서 찾을 수 없습니다.</translation>
     </message>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="162"/>
       <source>unknown object</source>
-      <translation type="unfinished">unknown object</translation>
+      <translation>알 수 없는 객체</translation>
     </message>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="306"/>
@@ -7838,12 +7838,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
       <source>Linked object</source>
-      <translation type="unfinished">Linked object</translation>
+      <translation>링크된 객체</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
       <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
+      <translation>객체 선택</translation>
     </message>
   </context>
   <context>
@@ -7851,7 +7851,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
       <source>Circular Pattern</source>
-      <translation type="unfinished">Circular Pattern</translation>
+      <translation>원형 패턴</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
@@ -7871,7 +7871,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
       <source>Concentric circles</source>
-      <translation type="unfinished">Concentric circles</translation>
+      <translation>동심원</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
@@ -7881,17 +7881,17 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
       <source>Start at selected shape</source>
-      <translation type="unfinished">Start at selected shape</translation>
+      <translation>선택한 형상에서 시작</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
       <source>Binormal axis</source>
-      <translation type="unfinished">Binormal axis</translation>
+      <translation>종법선 축</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
       <source>Flip binormal direction</source>
-      <translation type="unfinished">Flip binormal direction</translation>
+      <translation>종법선 방향 뒤집기</translation>
     </message>
   </context>
   <context>
@@ -7899,23 +7899,23 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="19"/>
       <source>Point object</source>
-      <translation type="unfinished">Point object</translation>
+      <translation>점 객체</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="29"/>
       <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
       <source>Select Point Object</source>
-      <translation type="unfinished">Select Point Object</translation>
+      <translation>점 객체 선택</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="36"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>첫 번째 기준 상대</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="46"/>
       <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
+      <translation>원점 인덱스</translation>
     </message>
   </context>
   <context>
@@ -7929,12 +7929,12 @@ Overlapping volumes of the shapes will be removed.</source>
       <location filename="../../PatternPathParametersWidget.ui" line="24"/>
       <location filename="../../PatternPathParametersWidget.cpp" line="240"/>
       <source>Select Path</source>
-      <translation type="unfinished">Select Path</translation>
+      <translation>경로 선택</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="31"/>
       <source>Spacing mode</source>
-      <translation type="unfinished">Spacing mode</translation>
+      <translation>간격 모드</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="41"/>
@@ -7949,77 +7949,77 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="65"/>
       <source>Start offset</source>
-      <translation type="unfinished">Start offset</translation>
+      <translation>시작 오프셋</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="79"/>
       <source>End offset</source>
-      <translation type="unfinished">End offset</translation>
+      <translation>끝 오프셋</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="93"/>
       <source>Reverse path</source>
-      <translation type="unfinished">Reverse path</translation>
+      <translation>경로 반전</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="100"/>
       <source>Align to path</source>
-      <translation type="unfinished">Align to path</translation>
+      <translation>경로에 정렬</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="107"/>
       <source>Tangent Axis</source>
-      <translation type="unfinished">Tangent Axis</translation>
+      <translation>접선 축</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="117"/>
       <source>Flip tangent axis</source>
-      <translation type="unfinished">Flip tangent axis</translation>
+      <translation>접선 축 뒤집기</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="124"/>
       <source>Vertical axis</source>
-      <translation type="unfinished">Vertical axis</translation>
+      <translation>수직 축</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="134"/>
       <source>Flip vertical axis</source>
-      <translation type="unfinished">Flip vertical axis</translation>
+      <translation>수직 축 뒤집기</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="141"/>
       <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
+      <translation>원점 인덱스</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="151"/>
       <source>Total offset</source>
-      <translation type="unfinished">Total offset</translation>
+      <translation>전체 오프셋</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="161"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>첫 번째 기준 상대</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
       <source>Fixed count</source>
-      <translation type="unfinished">Fixed count</translation>
+      <translation>고정 개수</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
       <source>Fixed spacing</source>
-      <translation type="unfinished">Fixed spacing</translation>
+      <translation>고정 간격</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
       <source>Fixed count and spacing</source>
-      <translation type="unfinished">Fixed count and spacing</translation>
+      <translation>고정 개수 및 간격</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="252"/>
       <source>(+%1)</source>
-      <translation type="unfinished">(+%1)</translation>
+      <translation>(+%1)</translation>
     </message>
   </context>
   <context>
@@ -8040,12 +8040,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
       <source>Unified facemaker</source>
-      <translation type="unfinished">Unified facemaker</translation>
+      <translation>Unified 페이스메이커</translation>
     </message>
     <message>
       <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
       <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
-      <translation type="unfinished">Unified: handles nested holes, overlapping wires, and curved surfaces</translation>
+      <translation>Unified: 중첩된 구멍, 겹치는 와이어, 곡면을 처리합니다</translation>
     </message>
   </context>
   <context>
@@ -8053,12 +8053,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="226"/>
       <source>Restores this instance</source>
-      <translation type="unfinished">Restores this instance</translation>
+      <translation>이 인스턴스를 복원합니다</translation>
     </message>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="231"/>
       <source>Suppresses this instance</source>
-      <translation type="unfinished">Suppresses this instance</translation>
+      <translation>이 인스턴스를 억제합니다</translation>
     </message>
   </context>
   <context>
@@ -8071,12 +8071,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2629"/>
       <source>Circular Link Array</source>
-      <translation type="unfinished">Circular Link Array</translation>
+      <translation>원형 링크 배열</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2630"/>
       <source>Creates a concentric circular array of linked objects</source>
-      <translation type="unfinished">Creates a concentric circular array of linked objects</translation>
+      <translation>링크된 객체의 동심 원형 배열을 만듭니다</translation>
     </message>
   </context>
   <context>
@@ -8094,7 +8094,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2665"/>
       <source>Creates an array of linked objects along a path</source>
-      <translation type="unfinished">Creates an array of linked objects along a path</translation>
+      <translation>경로를 따라 링크된 객체의 배열을 만듭니다</translation>
     </message>
   </context>
   <context>
@@ -8112,7 +8112,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2700"/>
       <source>Creates an array of linked objects at each point of a sketch or shape</source>
-      <translation type="unfinished">Creates an array of linked objects at each point of a sketch or shape</translation>
+      <translation>스케치 또는 형상의 각 점에 링크된 객체의 배열을 만듭니다</translation>
     </message>
   </context>
   <context>
@@ -8125,12 +8125,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2734"/>
       <source>Linear Link Array</source>
-      <translation type="unfinished">Linear Link Array</translation>
+      <translation>선형 링크 배열</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2735"/>
       <source>Creates a linear array of linked objects</source>
-      <translation type="unfinished">Creates a linear array of linked objects</translation>
+      <translation>링크된 객체의 선형 배열을 만듭니다</translation>
     </message>
   </context>
   <context>
@@ -8143,12 +8143,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2769"/>
       <source>Polar Link Array</source>
-      <translation type="unfinished">Polar Link Array</translation>
+      <translation>극좌표 링크 배열</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2770"/>
       <source>Creates a polar array of linked objects</source>
-      <translation type="unfinished">Creates a polar array of linked objects</translation>
+      <translation>링크된 객체의 극좌표 배열을 만듭니다</translation>
     </message>
   </context>
   <context>
@@ -8161,12 +8161,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2942"/>
       <source>Link Arrays</source>
-      <translation type="unfinished">Link Arrays</translation>
+      <translation>링크 배열</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2943"/>
       <source>Creates link arrays</source>
-      <translation type="unfinished">Creates link arrays</translation>
+      <translation>링크 배열을 만듭니다</translation>
     </message>
   </context>
   <context>
@@ -8174,7 +8174,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="165"/>
       <source>Circular Link Array</source>
-      <translation type="unfinished">Circular Link Array</translation>
+      <translation>원형 링크 배열</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="168"/>
@@ -8189,12 +8189,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="175"/>
       <source>Polar Link Array</source>
-      <translation type="unfinished">Polar Link Array</translation>
+      <translation>극좌표 링크 배열</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="178"/>
       <source>Linear Link Array</source>
-      <translation type="unfinished">Linear Link Array</translation>
+      <translation>선형 링크 배열</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="321"/>
@@ -8204,7 +8204,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="327"/>
       <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
+      <translation>객체 선택</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="345"/>
@@ -8214,28 +8214,28 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="571"/>
       <source>No reference</source>
-      <translation type="unfinished">No reference</translation>
+      <translation>참조 없음</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="577"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="595"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="610"/>
       <source>Object X-axis</source>
-      <translation type="unfinished">Object X-axis</translation>
+      <translation>객체 X축</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="581"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="598"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="616"/>
       <source>Object Y-axis</source>
-      <translation type="unfinished">Object Y-axis</translation>
+      <translation>객체 Y축</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="587"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="619"/>
       <source>Object Z-axis</source>
-      <translation type="unfinished">Object Z-axis</translation>
+      <translation>객체 Z축</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
@@ -8245,22 +8245,22 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="754"/>
       <source>Select connected path edges</source>
-      <translation type="unfinished">Select connected path edges</translation>
+      <translation>연결된 경로 모서리 선택</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="757"/>
       <source>Select a sketch or shape containing points</source>
-      <translation type="unfinished">Select a sketch or shape containing points</translation>
+      <translation>점을 포함하는 스케치 또는 형상 선택</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="761"/>
       <source>Select a rotation axis</source>
-      <translation type="unfinished">Select a rotation axis</translation>
+      <translation>회전축 선택</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="763"/>
       <source>Select a direction reference</source>
-      <translation type="unfinished">Select a direction reference</translation>
+      <translation>방향 참조 선택</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
@@ -8271,7 +8271,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
       <source>Select an object to link.</source>
-      <translation type="unfinished">Select an object to link.</translation>
+      <translation>링크할 객체를 선택하십시오.</translation>
     </message>
   </context>
   <context>

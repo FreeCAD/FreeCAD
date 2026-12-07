@@ -1770,7 +1770,7 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../Commands.cpp" line="268"/>
       <source>Select Components With DoFs</source>
-      <translation>Выберите компоненты со степенями свободы</translation>
+      <translation>Выбрать компоненты со степенями свободы</translation>
     </message>
     <message>
       <location filename="../../Commands.cpp" line="269"/>

@@ -1906,7 +1906,7 @@ activées seront en violet et les extensions non activées en jaune.</translatio
       <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
       <source>Finishing one step down</source>
-      <translation>Terminer un niveau en dessous</translation>
+      <translation>Terminer un pas de descente</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
@@ -4675,7 +4675,7 @@ Par défaut : OpFinalDepth</translation>
       <source>Expression set as the StepDown of a newly created operation.
 
 Default: OpToolDiameter</source>
-      <translation>Expression définie comme le pas de descente d'une opération venant d'être créée.
+      <translation>Expression définie comme le pas de descente d'une opération venant d'être créée
 
 Par défaut : OpToolDiameter</translation>
     </message>
@@ -13137,7 +13137,7 @@ Grand diamètre</translation>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="179"/>
       <source>Feed rate for ramp and helical entry moves</source>
-      <translation type="unfinished">Feed rate for ramp and helical entry moves</translation>
+      <translation>Vitesse d'avance des mouvements de la rampe et de l'entrée hélicoïdale</translation>
     </message>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="201"/>

@@ -13118,7 +13118,7 @@ Número de herramienta para {}:</translation>
     <message>
       <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
       <source>CAM Simulator</source>
-      <translation type="unfinished">CAM Simulator</translation>
+      <translation>Simulador CAM</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
@@ -13131,7 +13131,7 @@ Número de herramienta para {}:</translation>
     <message>
       <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
       <source>Quick Validate</source>
-      <translation type="unfinished">Quick Validate</translation>
+      <translation>Validación rápida</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
@@ -13638,7 +13638,7 @@ Puede activar la función Close Open Path</translation>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
       <source>Selects the start point</source>
-      <translation type="unfinished">Selects the start point</translation>
+      <translation>Selecciona el punto de inicio</translation>
     </message>
   </context>
   <context>
@@ -14126,7 +14126,7 @@ Puede activar la función Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
       <source>Main Options</source>
-      <translation type="unfinished">Main Options</translation>
+      <translation>Opciones principales</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
@@ -14197,7 +14197,7 @@ Puede activar la función Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
       <source>Processing Options</source>
-      <translation type="unfinished">Processing Options</translation>
+      <translation>Opciones de procesamiento</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>

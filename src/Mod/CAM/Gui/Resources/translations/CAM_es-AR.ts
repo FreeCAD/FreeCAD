@@ -10725,7 +10725,7 @@ Spindle_Control: los comandos M3/M5 se emiten tal cual.</translation>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="132"/>
       <source>Program Number</source>
-      <translation type="unfinished">Program Number</translation>
+      <translation>Número del programa</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="141"/>
@@ -12043,7 +12043,7 @@ Several operations can be used with identical tool controller and coolant mode</
       <location filename="../../../Path/Main/Gui/Job.py" line="1542"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="176"/>
       <source>(Legacy post-processor)</source>
-      <translation type="unfinished">(Legacy post-processor)</translation>
+      <translation>(Posprocesador legado)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3415"/>
@@ -13107,7 +13107,7 @@ Número de herramienta para {}:</translation>
     <message>
       <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
       <source>CAM Simulator</source>
-      <translation type="unfinished">CAM Simulator</translation>
+      <translation>Simulador CAM</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
@@ -13120,7 +13120,7 @@ Número de herramienta para {}:</translation>
     <message>
       <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
       <source>Quick Validate</source>
-      <translation type="unfinished">Quick Validate</translation>
+      <translation>Validación rápida</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
@@ -13485,12 +13485,12 @@ Tipos de herramienta compatibles: plana, de punta redondeada (bull-nose) y en V.
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="222"/>
       <source>Spiral Circular</source>
-      <translation type="unfinished">Spiral Circular</translation>
+      <translation>Circular espiral</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="223"/>
       <source>Spiral Rectangular</source>
-      <translation type="unfinished">Spiral Rectangular</translation>
+      <translation>Rectangular espiral</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="443"/>
@@ -13627,7 +13627,7 @@ Puede activar la opción Cerrar trayectoria abierta (Close Open Path)</translati
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
       <source>Selects the start point</source>
-      <translation type="unfinished">Selects the start point</translation>
+      <translation>Selecciona el punto de inicio</translation>
     </message>
   </context>
   <context>
@@ -14115,7 +14115,7 @@ Puede activar la opción Cerrar trayectoria abierta (Close Open Path)</translati
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
       <source>Main Options</source>
-      <translation type="unfinished">Main Options</translation>
+      <translation>Opciones principales</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
@@ -14186,7 +14186,7 @@ Puede activar la opción Cerrar trayectoria abierta (Close Open Path)</translati
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
       <source>Processing Options</source>
-      <translation type="unfinished">Processing Options</translation>
+      <translation>Opciones de procesamiento</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
@@ -14460,7 +14460,7 @@ Puede activar la opción Cerrar trayectoria abierta (Close Open Path)</translati
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
       <source>Rotation Strategy</source>
-      <translation type="unfinished">Rotation Strategy</translation>
+      <translation>Estrategia de rotación</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
@@ -14678,7 +14678,7 @@ Puede activar la opción Cerrar trayectoria abierta (Close Open Path)</translati
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
       <source>Not declared</source>
-      <translation type="unfinished">Not declared</translation>
+      <translation>Sin declarar</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1179"/>

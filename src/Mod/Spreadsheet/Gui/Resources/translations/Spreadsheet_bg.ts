@@ -11,12 +11,12 @@
     <message>
       <location filename="../../Command.cpp" line="968"/>
       <source>&amp;New Spreadsheet</source>
-      <translation type="unfinished">&amp;New Spreadsheet</translation>
+      <translation>Нова електронна таблица</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="969"/>
       <source>Creates a new spreadsheet</source>
-      <translation type="unfinished">Creates a new spreadsheet</translation>
+      <translation>Създава нова електронна таблица</translation>
     </message>
   </context>
   <context>
@@ -29,12 +29,12 @@
     <message>
       <location filename="../../Command.cpp" line="522"/>
       <source>Align &amp;Bottom</source>
-      <translation type="unfinished">Align &amp;Bottom</translation>
+      <translation>Подравняване надолу</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="523"/>
       <source>Aligns cell contents to the bottom</source>
-      <translation type="unfinished">Aligns cell contents to the bottom</translation>
+      <translation>Подравнява съдържанието на клетката надолу</translation>
     </message>
   </context>
   <context>
@@ -47,12 +47,12 @@
     <message>
       <location filename="../../Command.cpp" line="348"/>
       <source>Align Horizontal &amp;Center</source>
-      <translation type="unfinished">Align Horizontal &amp;Center</translation>
+      <translation>Подравняване в средата по хоризонтала</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="349"/>
       <source>Aligns cell contents to the horizontal center</source>
-      <translation type="unfinished">Aligns cell contents to the horizontal center</translation>
+      <translation>Подравнява съдържанието на клетките в средата по хоризонтала</translation>
     </message>
   </context>
   <context>
@@ -65,12 +65,12 @@
     <message>
       <location filename="../../Command.cpp" line="290"/>
       <source>Align &amp;Left</source>
-      <translation type="unfinished">Align &amp;Left</translation>
+      <translation>Подравняване наляво</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="291"/>
       <source>Aligns cell contents to the left</source>
-      <translation type="unfinished">Aligns cell contents to the left</translation>
+      <translation>Подравнява съдържанието на клетката в ляво</translation>
     </message>
   </context>
   <context>
@@ -83,12 +83,12 @@
     <message>
       <location filename="../../Command.cpp" line="406"/>
       <source>Align &amp;Right</source>
-      <translation type="unfinished">Align &amp;Right</translation>
+      <translation>Подравняване надясно</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="407"/>
       <source>Aligns cell contents to the right</source>
-      <translation type="unfinished">Aligns cell contents to the right</translation>
+      <translation>Подравнява съдържанието на клетката в дясно</translation>
     </message>
   </context>
   <context>
@@ -101,12 +101,12 @@
     <message>
       <location filename="../../Command.cpp" line="464"/>
       <source>Align &amp;Top</source>
-      <translation type="unfinished">Align &amp;Top</translation>
+      <translation>Подравняване нагоре</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="465"/>
       <source>Aligns cell contents to the top</source>
-      <translation type="unfinished">Aligns cell contents to the top</translation>
+      <translation>Подравнява съдържанието на клетката нагоре</translation>
     </message>
   </context>
   <context>
@@ -119,12 +119,12 @@
     <message>
       <location filename="../../Command.cpp" line="580"/>
       <source>Align &amp;Vertical Center</source>
-      <translation type="unfinished">Align &amp;Vertical Center</translation>
+      <translation>Подравняване в средата по вертикала</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="581"/>
       <source>Aligns cell contents to the vertical center</source>
-      <translation type="unfinished">Aligns cell contents to the vertical center</translation>
+      <translation>Подравнява съдържанието на клетките в средата по вертикала</translation>
     </message>
   </context>
   <context>
@@ -137,12 +137,12 @@
     <message>
       <location filename="../../Command.cpp" line="244"/>
       <source>&amp;Export Spreadsheet</source>
-      <translation type="unfinished">&amp;Export Spreadsheet</translation>
+      <translation>Експортиране на електронна таблица</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="245"/>
       <source>Exports the spreadsheet to a CSV file</source>
-      <translation type="unfinished">Exports the spreadsheet to a CSV file</translation>
+      <translation>Експортира електронната таблица в CSV файл</translation>
     </message>
   </context>
   <context>
@@ -155,12 +155,12 @@
     <message>
       <location filename="../../Command.cpp" line="189"/>
       <source>&amp;Import Spreadsheet</source>
-      <translation type="unfinished">&amp;Import Spreadsheet</translation>
+      <translation>Импортиране на електронна таблица</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="190"/>
       <source>Imports a CSV file into a new spreadsheet</source>
-      <translation type="unfinished">Imports a CSV file into a new spreadsheet</translation>
+      <translation>Импортира CSV файл в нова електронна таблица</translation>
     </message>
   </context>
   <context>
@@ -173,12 +173,12 @@
     <message>
       <location filename="../../Command.cpp" line="62"/>
       <source>&amp;Merge Cells</source>
-      <translation type="unfinished">&amp;Merge Cells</translation>
+      <translation>Обединяване на клетки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="63"/>
       <source>Merges the selected cells</source>
-      <translation type="unfinished">Merges the selected cells</translation>
+      <translation>Обединява избраните клетки</translation>
     </message>
   </context>
   <context>
@@ -191,12 +191,12 @@
     <message>
       <location filename="../../Command.cpp" line="896"/>
       <source>Set Alias</source>
-      <translation type="unfinished">Set Alias</translation>
+      <translation>Задаване на псевдоним</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="897"/>
       <source>Sets an alias for the selected cell</source>
-      <translation type="unfinished">Sets an alias for the selected cell</translation>
+      <translation>Задава псевдоним за избраната клетка</translation>
     </message>
   </context>
   <context>
@@ -209,12 +209,12 @@
     <message>
       <location filename="../../Command.cpp" line="124"/>
       <source>Sp&amp;lit Cell</source>
-      <translation type="unfinished">Sp&amp;lit Cell</translation>
+      <translation>Разделяне на клетка</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="125"/>
       <source>Splits a previously merged cell</source>
-      <translation type="unfinished">Splits a previously merged cell</translation>
+      <translation>Разделя обединена преди това клетка</translation>
     </message>
   </context>
   <context>
@@ -227,12 +227,12 @@
     <message>
       <location filename="../../Command.cpp" line="638"/>
       <source>&amp;Bold Text</source>
-      <translation type="unfinished">&amp;Bold Text</translation>
+      <translation>Получер текст</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="639"/>
       <source>Sets the text in the selected cells bold</source>
-      <translation type="unfinished">Sets the text in the selected cells bold</translation>
+      <translation>Задава получер текст в избраните клетки</translation>
     </message>
   </context>
   <context>
@@ -245,12 +245,12 @@
     <message>
       <location filename="../../Command.cpp" line="724"/>
       <source>&amp;Italic Text</source>
-      <translation type="unfinished">&amp;Italic Text</translation>
+      <translation>Курсивен текст</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="725"/>
       <source>Sets the text in the selected cells italic</source>
-      <translation type="unfinished">Sets the text in the selected cells italic</translation>
+      <translation>Задава курсивен текст в избраните клетки</translation>
     </message>
   </context>
   <context>
@@ -263,12 +263,12 @@
     <message>
       <location filename="../../Command.cpp" line="810"/>
       <source>&amp;Underline Text</source>
-      <translation type="unfinished">&amp;Underline Text</translation>
+      <translation>Подчертан текст</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="811"/>
       <source>Underlines the text in the selected cells</source>
-      <translation type="unfinished">Underlines the text in the selected cells</translation>
+      <translation>Подчертава текста в избраните клетки</translation>
     </message>
   </context>
   <context>
@@ -334,7 +334,7 @@
     <message>
       <location filename="../../Command.cpp" line="678"/>
       <source>Set bold text</source>
-      <translation>Удебели текста</translation>
+      <translation>Задаване на получер текст</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="764"/>
@@ -364,7 +364,7 @@
     <message>
       <location filename="../../Workbench.cpp" line="166"/>
       <source>Set text color</source>
-      <translation type="unfinished">Set text color</translation>
+      <translation>Задаване на цвят на текста</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="206"/>
@@ -640,7 +640,7 @@ switch the design configuration. The property will be created if not exist.</tra
     <message>
       <location filename="../../PropertiesDialog.ui" line="14"/>
       <source>Cell Properties</source>
-      <translation type="unfinished">Cell Properties</translation>
+      <translation>Свойства на клетките</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.ui" line="27"/>
@@ -716,17 +716,17 @@ switch the design configuration. The property will be created if not exist.</tra
     <message>
       <location filename="../../PropertiesDialog.ui" line="210"/>
       <source>Underline</source>
-      <translation>Подчертаване</translation>
+      <translation>Подчертан</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.ui" line="233"/>
       <source>&amp;Display unit</source>
-      <translation>&amp;Показване на мерната единица</translation>
+      <translation>&amp;Мерна единица</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.ui" line="239"/>
       <source>Text for the unit</source>
-      <translation type="unfinished">Text for the unit</translation>
+      <translation>Означение за мерна единица</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.ui" line="263"/>
@@ -742,8 +742,8 @@ switch the design configuration. The property will be created if not exist.</tra
       <location filename="../../PropertiesDialog.cpp" line="47"/>
       <source>Allows referring to a cell by an alias name, for example
 Spreadsheet.my_alias_name instead of Spreadsheet.B1</source>
-      <translation type="unfinished">Allows referring to a cell by an alias name, for example
-Spreadsheet.my_alias_name instead of Spreadsheet.B1</translation>
+      <translation>Позволява да се посочва клетка с псевдоним, например
+Spreadsheet.my_alias_name вместо Spreadsheet.B1</translation>
     </message>
   </context>
   <context>
@@ -773,7 +773,7 @@ Spreadsheet.Псевдоним вместо Spreadsheet.B1</translation>
     <message>
       <location filename="../../ViewProviderSpreadsheet.cpp" line="108"/>
       <source>Export File</source>
-      <translation type="unfinished">Export File</translation>
+      <translation>Експортиране на файл</translation>
     </message>
     <message>
       <location filename="../../ViewProviderSpreadsheet.cpp" line="133"/>
@@ -783,24 +783,24 @@ Spreadsheet.Псевдоним вместо Spreadsheet.B1</translation>
     <message>
       <location filename="../../Workbench.cpp" line="104"/>
       <source>Sets the text color of cells</source>
-      <translation type="unfinished">Sets the text color of cells</translation>
+      <translation>Задава цвят на текста на клетките</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="105"/>
       <location filename="../../Workbench.cpp" line="106"/>
       <source>Sets the text color of spreadsheet cells</source>
-      <translation type="unfinished">Sets the text color of spreadsheet cells</translation>
+      <translation>Задава цвета на текста на клетките на електронната таблица</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="132"/>
       <location filename="../../Workbench.cpp" line="134"/>
       <source>Sets the background color of cells</source>
-      <translation type="unfinished">Sets the background color of cells</translation>
+      <translation>Задава цвета на фона на клетките</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="133"/>
       <source>Sets the spreadsheet cells background color</source>
-      <translation type="unfinished">Sets the spreadsheet cells background color</translation>
+      <translation>Задава цвета на фона на клетките на електронната таблица</translation>
     </message>
     <message>
       <location filename="../../SheetTableView.cpp" line="720"/>
@@ -912,12 +912,12 @@ Spreadsheet.Псевдоним вместо Spreadsheet.B1</translation>
     <message>
       <location filename="../../Sheet.ui" line="22"/>
       <source>&amp;Content</source>
-      <translation type="unfinished">&amp;Content</translation>
+      <translation>Съдържание</translation>
     </message>
     <message>
       <location filename="../../Sheet.ui" line="39"/>
       <source>&amp;Alias</source>
-      <translation type="unfinished">&amp;Alias</translation>
+      <translation>Псевдоним</translation>
     </message>
     <message>
       <location filename="../../Sheet.ui" line="52"/>
@@ -1006,22 +1006,22 @@ Continue?</translation>
     <message>
       <location filename="../../DlgSettings.ui" line="191"/>
       <source>Displays the cell alias using the custom format.</source>
-      <translation type="unfinished">Displays the cell alias using the custom format.</translation>
+      <translation>Показва псевдонима на клетката, като използва потребителския формат.</translation>
     </message>
     <message>
       <location filename="../../DlgSettings.ui" line="194"/>
       <source>Show alias in cell with format</source>
-      <translation type="unfinished">Show alias in cell with format</translation>
+      <translation>Показване в клетка на псевдоним с формат</translation>
     </message>
     <message>
       <location filename="../../DlgSettings.ui" line="207"/>
       <source>Sets the table view zoom level from 60% to 160%.</source>
-      <translation type="unfinished">Sets the table view zoom level from 60% to 160%.</translation>
+      <translation>Задава нивото на мащабиране на показване на таблицата от 60% до 160%.</translation>
     </message>
     <message>
       <location filename="../../DlgSettings.ui" line="210"/>
       <source>%</source>
-      <translation type="unfinished">%</translation>
+      <translation>%</translation>
     </message>
     <message>
       <location filename="../../DlgSettings.ui" line="242"/>
@@ -1030,16 +1030,16 @@ Defaults to: %V = %A
 
 %A - alias name
 %V - cell value</source>
-      <translation type="unfinished">The format of the custom cell string presentation.
-Defaults to: %V = %A
+      <translation>Форматът на персонализирания изглед на низа в клетката.
+По подразбиране: %V = %A
 
-%A - alias name
-%V - cell value</translation>
+%A - псевдоним
+%V - стойност на клетката</translation>
     </message>
     <message>
       <location filename="../../DlgSettings.ui" line="26"/>
       <source>Import/Export Settings</source>
-      <translation type="unfinished">Import/Export Settings</translation>
+      <translation>Настройки за импортиране/експортиране</translation>
     </message>
     <message>
       <location filename="../../DlgSettings.ui" line="235"/>
@@ -1131,7 +1131,7 @@ Defaults to: %V = %A
       <location filename="../../SheetTableView.cpp" line="194"/>
       <location filename="../../SheetTableView.cpp" line="566"/>
       <source>Merge Cells</source>
-      <translation type="unfinished">Merge Cells</translation>
+      <translation>Обединяване на клетки</translation>
     </message>
     <message numerus="yes">
       <location filename="../../SheetTableView.cpp" line="143"/>
@@ -1184,7 +1184,7 @@ Defaults to: %V = %A
       <location filename="../../SheetTableView.cpp" line="199"/>
       <location filename="../../SheetTableView.cpp" line="567"/>
       <source>Split Cell</source>
-      <translation type="unfinished">Split Cell</translation>
+      <translation>Разделяне на клетка</translation>
     </message>
     <message>
       <location filename="../../SheetTableView.cpp" line="203"/>
@@ -1282,7 +1282,7 @@ Defaults to: %V = %A
     <message>
       <location filename="../../PropertiesDialog.cpp" line="342"/>
       <source>Alias conflicts with a reserved unit token used by expressions</source>
-      <translation type="unfinished">Alias conflicts with a reserved unit token used by expressions</translation>
+      <translation>Псевдонимът противоречи на запазено означение на единица, използвана от изрази</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="343"/>
@@ -1292,7 +1292,7 @@ Defaults to: %V = %A
     <message>
       <location filename="../../PropertiesDialog.cpp" line="346"/>
       <source>Alias conflicts with a reserved constant token used by expressions</source>
-      <translation type="unfinished">Alias conflicts with a reserved constant token used by expressions</translation>
+      <translation>Псевдонимът противоречи на запазена константа, използвана от изрази</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="347"/>
@@ -1302,27 +1302,27 @@ Defaults to: %V = %A
     <message>
       <location filename="../../PropertiesDialog.cpp" line="350"/>
       <source>Alias already defined</source>
-      <translation type="unfinished">Alias already defined</translation>
+      <translation>Псевдонимът вече е дефиниран</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="351"/>
       <source>Invalid: alias already exists</source>
-      <translation type="unfinished">Invalid: alias already exists</translation>
+      <translation>Невалидно: псевдонимът вече съществува</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="354"/>
       <source>Alias cannot look like a cell address such as A1 or C12</source>
-      <translation type="unfinished">Alias cannot look like a cell address such as A1 or C12</translation>
+      <translation>Псевдоним не може да изглежда като адрес като A1 или C12</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="355"/>
       <source>Invalid: alias matches cell address pattern</source>
-      <translation type="unfinished">Invalid: alias matches cell address pattern</translation>
+      <translation>Невалидно: псевдонимът съвпада с модела на адреса на клетката</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="358"/>
       <source>Alias conflicts with an existing spreadsheet property name</source>
-      <translation type="unfinished">Alias conflicts with an existing spreadsheet property name</translation>
+      <translation>Псевдонимът противоречи на съществуващо име на свойство на електронна таблица</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="359"/>
@@ -1332,12 +1332,12 @@ Defaults to: %V = %A
     <message>
       <location filename="../../PropertiesDialog.cpp" line="362"/>
       <source>Alias must start with a letter and contain only letters, digits, and '_'</source>
-      <translation type="unfinished">Alias must start with a letter and contain only letters, digits, and '_'</translation>
+      <translation>Псевдонимите трябва да започват с буква и да съдържат само букви, цифри и '_'</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="363"/>
       <source>Invalid: bad alias syntax</source>
-      <translation type="unfinished">Invalid: bad alias syntax</translation>
+      <translation>Невалидно: лош синтаксис за псевдоним</translation>
     </message>
   </context>
 </TS>

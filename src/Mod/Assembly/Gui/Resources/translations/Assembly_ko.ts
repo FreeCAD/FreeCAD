@@ -177,7 +177,7 @@
     <message>
       <location filename="../../../JointObject.py" line="1249"/>
       <source>Edit Joint</source>
-      <translation type="unfinished">Edit Joint</translation>
+      <translation>연결부 편집</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="1431"/>
@@ -570,7 +570,7 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../../../CommandCreateView.py" line="396"/>
       <source>Radial Translation</source>
-      <translation type="unfinished">Radial Translation</translation>
+      <translation>방사형 이동</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="399"/>
@@ -585,17 +585,17 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../../../CommandCreateView.py" line="990"/>
       <source>Angle of this exploded-view move</source>
-      <translation type="unfinished">Angle of this exploded-view move</translation>
+      <translation>이 분해도 이동의 각도입니다</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="1000"/>
       <source>Distance of this exploded-view move</source>
-      <translation type="unfinished">Distance of this exploded-view move</translation>
+      <translation>이 분해도 이동의 거리입니다</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="1040"/>
       <source>Edit placement</source>
-      <translation type="unfinished">Edit placement</translation>
+      <translation>배치 편집</translation>
     </message>
   </context>
   <context>
@@ -720,7 +720,7 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../../../JointObject.py" line="1295"/>
       <source>List of references to compnents to group together</source>
-      <translation type="unfinished">List of references to compnents to group together</translation>
+      <translation>함께 그룹화할 구성요소에 대한 참조 목록입니다</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="1454"/>
@@ -791,22 +791,22 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="113"/>
       <source>List of components captured in this snapshot.</source>
-      <translation type="unfinished">List of components captured in this snapshot.</translation>
+      <translation>이 스냅샷에 캡처된 구성요소 목록입니다.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="124"/>
       <source>List of corresponding placements for the components.</source>
-      <translation type="unfinished">List of corresponding placements for the components.</translation>
+      <translation>구성요소에 대응하는 배치 목록입니다.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="135"/>
       <source>List of visibility states for the components.</source>
-      <translation type="unfinished">List of visibility states for the components.</translation>
+      <translation>구성요소의 가시성 상태 목록입니다.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="146"/>
       <source>If true, applying the snapshot will solve the assembly after restoring the placements.</source>
-      <translation type="unfinished">If true, applying the snapshot will solve the assembly after restoring the placements.</translation>
+      <translation>참이면 스냅샷을 적용할 때 배치를 복원한 후 어셈블리를 해석합니다.</translation>
     </message>
   </context>
   <context>
@@ -824,7 +824,7 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="127"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="151"/>
@@ -834,17 +834,17 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="175"/>
       <source>Offset1</source>
-      <translation>편위1</translation>
+      <translation>오프셋1</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="196"/>
       <source>Offset2</source>
-      <translation>편위2</translation>
+      <translation>오프셋2</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="215"/>
       <source>Show advanced offsets</source>
-      <translation>고급 편위 보기</translation>
+      <translation>고급 오프셋 보기</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="14"/>
@@ -864,12 +864,12 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="182"/>
       <source>Sets the attachment offset of the joint’s first marker (coordinate system)</source>
-      <translation>연결부의 첫 번째 표식(좌표계)의 부착 편위를 설정합니다</translation>
+      <translation>연결부의 첫 번째 표식(좌표계)의 부착 오프셋을 설정합니다</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="203"/>
       <source>Sets the attachment offset of the second marker (coordinate system) of the joint</source>
-      <translation>연결부의 두 번째 표식(좌표계)의 부착 편위를 지정합니다</translation>
+      <translation>연결부의 두 번째 표식(좌표계)의 부착 오프셋을 지정합니다</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="237"/>
@@ -884,7 +884,7 @@ SLOPE는 시간 T1과 T2를 기준으로 0에서 H1, 그리고 H2에서 0으로�
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="257"/>
       <source>Rotate the joint 90 degrees</source>
-      <translation type="unfinished">Rotate the joint 90 degrees</translation>
+      <translation>연결부를 90도 회전합니다</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateJoint.ui" line="260"/>
@@ -1622,14 +1622,14 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
       <source>The assembly has unconstrained components giving rise to those Degrees Of Freedom.
 Selects these unconstrained components.
 Note: Currently this selects only unconnected parts, not constrained parts that still have free DoF.</source>
-      <translation type="unfinished">The assembly has unconstrained components giving rise to those Degrees Of Freedom.
-Selects these unconstrained components.
-Note: Currently this selects only unconnected parts, not constrained parts that still have free DoF.</translation>
+      <translation>어셈블리에 이러한 자유도를 발생시키는 미구속 구성요소가 있습니다.
+이 미구속 구성요소를 선택합니다.
+참고: 현재는 연결되지 않은 부품만 선택하며, 구속되었지만 여전히 자유도가 남아 있는 부품은 선택하지 않습니다.</translation>
     </message>
     <message>
       <location filename="../../TaskAssemblyMessages.cpp" line="70"/>
       <source>Selects these malformed joints</source>
-      <translation type="unfinished">Selects these malformed joints</translation>
+      <translation>형식이 잘못된 이 연결부를 선택합니다</translation>
     </message>
   </context>
   <context>
@@ -1637,17 +1637,17 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="413"/>
       <source>Select at least 2 components to create a rigid group</source>
-      <translation type="unfinished">Select at least 2 components to create a rigid group</translation>
+      <translation>강체 그룹을 만들려면 구성요소를 2개 이상 선택하십시오</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="536"/>
       <source>Create Rigid Group</source>
-      <translation type="unfinished">Create Rigid Group</translation>
+      <translation>강체 그룹 만들기</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="542"/>
       <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;강체 그룹을 만듭니다.&lt;/p&gt;&lt;p&gt;선택한 구성요소를 영구적으로 함께 고정하는 강체 그룹을 만듭니다.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1655,12 +1655,12 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="49"/>
       <source>Snapshot</source>
-      <translation type="unfinished">Snapshot</translation>
+      <translation>스냅샷</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="53"/>
       <source>Captures the current assembly state (placements and visibility). Double-clicking the Snapshot object restores the assembly to that state.</source>
-      <translation type="unfinished">Captures the current assembly state (placements and visibility). Double-clicking the Snapshot object restores the assembly to that state.</translation>
+      <translation>현재 어셈블리 상태(배치 및 가시성)를 캡처합니다. 스냅샷 객체를 더블 클릭하면 어셈블리가 해당 상태로 복원됩니다.</translation>
     </message>
   </context>
   <context>
@@ -1668,12 +1668,12 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="70"/>
       <source>Create Snapshot</source>
-      <translation type="unfinished">Create Snapshot</translation>
+      <translation>스냅샷 만들기</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSnapshot.py" line="249"/>
       <source>Restore Snapshot</source>
-      <translation type="unfinished">Restore Snapshot</translation>
+      <translation>스냅샷 복원</translation>
     </message>
   </context>
   <context>
@@ -1686,7 +1686,7 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../Commands.cpp" line="102"/>
       <source>Go to Linked Assembly</source>
-      <translation type="unfinished">Go to Linked Assembly</translation>
+      <translation>연결된 어셈블리로 이동</translation>
     </message>
     <message>
       <location filename="../../Commands.cpp" line="103"/>
@@ -1758,7 +1758,7 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../Commands.cpp" line="268"/>
       <source>Select Components With DoFs</source>
-      <translation type="unfinished">Select Components With DoFs</translation>
+      <translation>자유도가 있는 구성요소 선택</translation>
     </message>
     <message>
       <location filename="../../Commands.cpp" line="269"/>
@@ -1776,7 +1776,7 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../Commands.cpp" line="311"/>
       <source>Select Component Joints</source>
-      <translation type="unfinished">Select Component Joints</translation>
+      <translation>구성요소 연결부 선택</translation>
     </message>
     <message>
       <location filename="../../Commands.cpp" line="312"/>

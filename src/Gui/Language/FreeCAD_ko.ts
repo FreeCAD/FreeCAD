@@ -47,7 +47,7 @@
     <message>
       <location filename="../CommandTest.cpp" line="706"/>
       <source>Runs test cases to verify console messages</source>
-      <translation type="unfinished">Runs test cases to verify console messages</translation>
+      <translation>콘솔 메시지를 검증하는 테스트 케이스를 실행합니다</translation>
     </message>
   </context>
   <context>
@@ -164,7 +164,7 @@
     <message>
       <location filename="../CommandFeat.cpp" line="259"/>
       <source>Toggle suppress</source>
-      <translation type="unfinished">Toggle suppress</translation>
+      <translation>억제 전환</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="390"/>
@@ -350,7 +350,7 @@ The property of this object will refer to the property of the Variable Set.</sou
     <message>
       <location filename="../Dialogs/DlgExpressionInput.ui" line="187"/>
       <source>Store in Variable Set…</source>
-      <translation type="unfinished">Store in Variable Set…</translation>
+      <translation>변수 집합에 저장…</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.ui" line="260"/>
@@ -802,7 +802,7 @@ while doing a left or right click and move the mouse up or down</source>
       <location filename="../Clipping.ui" line="122"/>
       <location filename="../Clipping.ui" line="167"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../Clipping.ui" line="55"/>
@@ -1930,7 +1930,7 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="129"/>
       <source>Defines the color and intensity of the bright, mirror-like highlights that appear on shiny or reflective surfaces when light hits them directly. Set to bright colors for shiny objects.</source>
-      <translation>빛이 광택이 나거나 반사되는 표면에 직접 닿을 때 나타나는 밝고 거울처럼 반사되는 하이라이트의 색상과 강도를 정의합니다. 광택이 있는 물체에는 밝은 색상으로 설정하세요.</translation>
+      <translation>빛이 광택이 나거나 반사되는 표면에 직접 닿을 때 나타나는 밝고 거울처럼 반사되는 하이라이트의 색상과 강도를 정의합니다. 광택이 있는 물체에는 밝은 색상으로 설정하십시오.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="146"/>
@@ -2227,7 +2227,7 @@ Specify another directory.</source>
     <message>
       <location filename="../Dialogs/DlgPreferences.ui" line="233"/>
       <source>Search preferences…</source>
-      <translation type="unfinished">Search preferences…</translation>
+      <translation>환경설정 검색…</translation>
     </message>
     <message>
       <source/>
@@ -2831,7 +2831,7 @@ bounding box size of the 3D object that is currently displayed.</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="545"/>
       <source>Maximum frame rate</source>
-      <translation type="unfinished">Maximum frame rate</translation>
+      <translation>최대 프레임 속도</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="558"/>
@@ -2839,10 +2839,10 @@ bounding box size of the 3D object that is currently displayed.</source>
 'Automatic' follows the refresh rate of the display, since drawing
 faster than the display can show only wastes graphics card work.
 Set to 0 to redraw as fast as the graphics driver allows.</source>
-      <translation type="unfinished">Upper limit on how often the 3D view is redrawn.
-'Automatic' follows the refresh rate of the display, since drawing
-faster than the display can show only wastes graphics card work.
-Set to 0 to redraw as fast as the graphics driver allows.</translation>
+      <translation>3D 보기를 다시 그리는 빈도의 상한입니다.
+'자동'은 디스플레이의 주사율을 따릅니다. 디스플레이가 표시할 수 있는 것보다
+빠르게 그리면 그래픽 카드의 작업만 낭비되기 때문입니다.
+0으로 설정하면 그래픽 드라이버가 허용하는 최대 속도로 다시 그립니다.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="564"/>
@@ -2852,7 +2852,7 @@ Set to 0 to redraw as fast as the graphics driver allows.</translation>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="567"/>
       <source> FPS</source>
-      <translation type="unfinished"> FPS</translation>
+      <translation> FPS</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="594"/>
@@ -4179,12 +4179,12 @@ Trackball Classic: moving the mouse will rotate the part allowing precession.
 Free Turntable: the part will be rotated around the Z-axis.
 Turntable: the part will be rotated around the Z-axis (with constrained axes).
          </source>
-      <translation type="unfinished">Rotation orbit style.
-Rounded Arcball: moving the mouse in the corners of the screen will only roll the part.
-Trackball: moving the mouse horizontally will rotate the part around the Y-axis.
-Trackball Classic: moving the mouse will rotate the part allowing precession.
-Free Turntable: the part will be rotated around the Z-axis.
-Turntable: the part will be rotated around the Z-axis (with constrained axes).
+      <translation>회전 궤도 스타일입니다.
+둥근 아크볼: 화면 모서리에서 마우스를 움직이면 부품이 롤 회전만 합니다.
+트랙볼: 마우스를 수평으로 움직이면 부품이 Y축을 중심으로 회전합니다.
+기본 트랙볼: 마우스를 움직이면 세차 운동을 허용하며 부품이 회전합니다.
+자유 회전반: 부품이 Z축을 중심으로 회전합니다.
+턴테이블: 부품이 Z축을 중심으로 회전합니다(축 구속 있음).
          </translation>
     </message>
     <message>
@@ -4218,8 +4218,8 @@ Zoom step of '1' means a factor of 7.5 for every zoom step.</source>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="719"/>
       <source>Prevents view tilting when pinch-zooming.
 Mouse tilting is not disabled by this setting.</source>
-      <translation type="unfinished">Prevents view tilting when pinch-zooming.
-Mouse tilting is not disabled by this setting.</translation>
+      <translation>핀치 확대/축소 시 보기가 기울어지지 않도록 합니다.
+마우스로 기울이는 동작은 이 설정으로 비활성화되지 않습니다.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNavigation.ui" line="723"/>
@@ -4613,7 +4613,7 @@ A larger value makes it easier to select elements, but may prevent selection of 
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.cpp" line="151"/>
       <source>Midway</source>
-      <translation type="unfinished">Midway</translation>
+      <translation>중간</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsViewColor.cpp" line="152"/>
@@ -5847,17 +5847,17 @@ Save all changes?</source>
     <message>
       <location filename="../EditorView.cpp" line="709"/>
       <source>%1 auto-complete</source>
-      <translation type="unfinished">%1 auto-complete</translation>
+      <translation>%1 자동 완성</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="719"/>
       <source>%1 next result</source>
-      <translation type="unfinished">%1 next result</translation>
+      <translation>%1 다음 결과</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="722"/>
       <source>%1 close search</source>
-      <translation type="unfinished">%1 close search</translation>
+      <translation>%1 검색 닫기</translation>
     </message>
   </context>
   <context>
@@ -6178,7 +6178,7 @@ Save all changes?</source>
       <location filename="../MainWindow.cpp" line="575"/>
       <source>Notifications</source>
       <extracomment>A context menu action used to show or hide the 'notificationArea' toolbar widget</extracomment>
-      <translation type="unfinished">Notifications</translation>
+      <translation>알림</translation>
     </message>
     <message>
       <location filename="../MainWindow.cpp" line="629"/>
@@ -6474,7 +6474,7 @@ How do you want to proceed?</source>
       <location filename="../ProgressBar.cpp" line="448"/>
       <source>Progress Indicator</source>
       <extracomment>A context menu action used to show or hide the progress indicator in the status bar</extracomment>
-      <translation type="unfinished">Progress Indicator</translation>
+      <translation>진행률 표시기</translation>
     </message>
     <message>
       <location filename="../ProgressBar.cpp" line="559"/>
@@ -6569,21 +6569,21 @@ How do you want to proceed?</source>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="977"/>
       <source>object %1 (%2):
 </source>
-      <translation type="unfinished">object %1 (%2):
+      <translation>객체 %1 (%2):
 </translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="984"/>
       <source>property %1
 </source>
-      <translation type="unfinished">property %1
+      <translation>속성 %1
 </translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="996"/>
       <source>document %1:
 </source>
-      <translation type="unfinished">document %1:
+      <translation>문서 %1:
 </translation>
     </message>
     <message>
@@ -6594,13 +6594,13 @@ How do you want to proceed?</source>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1037"/>
       <source>(No references found.)</source>
-      <translation type="unfinished">(No references found.)</translation>
+      <translation>(참조를 찾을 수 없습니다.)</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1055"/>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1143"/>
       <source>Property Uses</source>
-      <translation type="unfinished">Property Uses</translation>
+      <translation>속성 사용처</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1085"/>
@@ -6643,7 +6643,7 @@ How do you want to proceed?</source>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1153"/>
       <source>Move Property</source>
-      <translation type="unfinished">Move Property</translation>
+      <translation>속성 이동</translation>
     </message>
     <message>
       <location filename="../propertyeditor/PropertyEditor.cpp" line="1324"/>
@@ -6898,7 +6898,7 @@ Exit without saving all data?</source>
     <message>
       <location filename="../EditorView.cpp" line="809"/>
       <source>Find in document...</source>
-      <translation type="unfinished">Find in document...</translation>
+      <translation>문서에서 찾기...</translation>
     </message>
     <message>
       <location filename="../EditorView.cpp" line="875"/>
@@ -6923,7 +6923,7 @@ Exit without saving all data?</source>
     <message>
       <location filename="../EditorView.cpp" line="970"/>
       <source>No results</source>
-      <translation type="unfinished">No results</translation>
+      <translation>결과 없음</translation>
     </message>
   </context>
   <context>
@@ -7417,17 +7417,17 @@ Specify another directory?</source>
     <message>
       <location filename="Translator.cpp" line="276"/>
       <source>Lao</source>
-      <translation type="unfinished">Lao</translation>
+      <translation>라오어</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="277"/>
       <source>Hebrew</source>
-      <translation type="unfinished">Hebrew</translation>
+      <translation>히브리어</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="280"/>
       <source>Persian</source>
-      <translation type="unfinished">Persian</translation>
+      <translation>페르시아어</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="239"/>
@@ -9053,7 +9053,7 @@ the current copy will be lost.
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="423"/>
       <source>Left panel hint offset</source>
-      <translation>왼쪽 패널안내 편위</translation>
+      <translation>왼쪽 패널안내 오프셋</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="428"/>
@@ -9063,7 +9063,7 @@ the current copy will be lost.
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="433"/>
       <source>Right panel hint offset</source>
-      <translation>오른쪽 패널안내 편위</translation>
+      <translation>오른쪽 패널안내 오프셋</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="438"/>
@@ -9073,7 +9073,7 @@ the current copy will be lost.
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="443"/>
       <source>Top panel hint offset</source>
-      <translation>상단 패널안내 편위</translation>
+      <translation>상단 패널안내 오프셋</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="448"/>
@@ -9083,7 +9083,7 @@ the current copy will be lost.
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="453"/>
       <source>Bottom panel hint offset</source>
-      <translation>하단 패널 힌트 오프셋</translation>
+      <translation>하단 패널안내 오프셋</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsAdvanced.cpp" line="458"/>
@@ -9154,7 +9154,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderPart.cpp" line="105"/>
       <source>Override colors…</source>
-      <translation type="unfinished">Override colors…</translation>
+      <translation>색상 덮어쓰기…</translation>
     </message>
     <message>
       <location filename="../ViewProviderTextDocument.cpp" line="107"/>
@@ -9179,7 +9179,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="243"/>
       <source>The group '%1' contains %2 object(s). Delete them as well?</source>
-      <translation type="unfinished">The group '%1' contains %2 object(s). Delete them as well?</translation>
+      <translation>그룹 '%1'에 객체 %2개가 포함되어 있습니다. 이 객체들도 삭제하시겠습니까?</translation>
     </message>
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="249"/>
@@ -9189,12 +9189,12 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="260"/>
       <source>Delete Group Contents Recursively?</source>
-      <translation type="unfinished">Delete Group Contents Recursively?</translation>
+      <translation>그룹 내용을 재귀적으로 삭제하시겠습니까?</translation>
     </message>
     <message>
       <location filename="../ViewProviderGroupExtension.cpp" line="270"/>
       <source>Apply to all selected objects (%1) and their children</source>
-      <translation type="unfinished">Apply to all selected objects (%1) and their children</translation>
+      <translation>선택한 모든 객체(%1)와 그 하위 항목에 적용</translation>
     </message>
     <message>
       <location filename="../FileDialog.cpp" line="301"/>
@@ -9214,7 +9214,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderImagePlane.cpp" line="252"/>
       <source>Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</source>
-      <translation type="unfinished">Cannot load image file %1. The decoded image requires at least %2 MiB, exceeding the %3 MiB limit. Reduce its dimensions before loading it.</translation>
+      <translation>이미지 파일 %1을(를) 불러올 수 없습니다. 디코딩된 이미지에 최소 %2 MiB가 필요하여 %3 MiB 제한을 초과합니다. 불러오기 전에 이미지 크기를 줄이십시오.</translation>
     </message>
   </context>
   <context>
@@ -9468,7 +9468,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandStd.cpp" line="768"/>
       <source>Opens the FreeCAD forum to find help from other users</source>
-      <translation type="unfinished">Opens the FreeCAD forum to find help from other users</translation>
+      <translation>다른 사용자의 도움을 받을 수 있는 FreeCAD 포럼을 엽니다</translation>
     </message>
   </context>
   <context>
@@ -9705,7 +9705,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandFeat.cpp" line="300"/>
       <source>Sends the selected objects to the Python console</source>
-      <translation type="unfinished">Sends the selected objects to the Python console</translation>
+      <translation>선택한 객체를 파이썬 명령창으로 보냅니다</translation>
     </message>
   </context>
   <context>
@@ -10415,7 +10415,7 @@ Save the document now?</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="32"/>
       <source>Enables non-intrusive pop-up notifications above the notification area. Pop-up notifications can be dismissed manually by clicking on them, or automatically after a set duration.</source>
-      <translation type="unfinished">Enables non-intrusive pop-up notifications above the notification area. Pop-up notifications can be dismissed manually by clicking on them, or automatically after a set duration.</translation>
+      <translation>알림 영역 위에 방해하지 않는 팝업 알림을 활성화합니다. 팝업 알림은 클릭하여 수동으로 닫거나, 설정된 시간이 지나면 자동으로 닫힙니다.</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="64"/>
@@ -10661,7 +10661,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskOrientation.ui" line="81"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskOrientation.ui" line="53"/>
@@ -10709,7 +10709,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="80"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="100"/>
@@ -10764,22 +10764,22 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="260"/>
       <source>Snap rotation to line</source>
-      <translation type="unfinished">Snap rotation to line</translation>
+      <translation>선에 맞춰 회전 스냅</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="263"/>
       <source>Rotate the image to align the drawn line to the nearest 45 degree angle</source>
-      <translation type="unfinished">Rotate the image to align the drawn line to the nearest 45 degree angle</translation>
+      <translation>그린 선이 가장 가까운 45도 각도에 맞춰지도록 이미지를 회전합니다</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="273"/>
       <source>Center on midpoint</source>
-      <translation type="unfinished">Center on midpoint</translation>
+      <translation>중점에 중심 맞추기</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="276"/>
       <source>Center the image on the midpoint of the drawn line</source>
-      <translation type="unfinished">Center the image on the midpoint of the drawn line</translation>
+      <translation>그린 선의 중점에 이미지 중심을 맞춥니다</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="288"/>
@@ -10794,22 +10794,22 @@ after FreeCAD launches</source>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="215"/>
       <source>%1 snap angle</source>
-      <translation type="unfinished">%1 snap angle</translation>
+      <translation>%1 각도 스냅</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="216"/>
       <source>%1 toggle centering</source>
-      <translation type="unfinished">%1 toggle centering</translation>
+      <translation>%1 중심 맞추기 전환</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="217"/>
       <source>%1 toggle rotating to line</source>
-      <translation type="unfinished">%1 toggle rotating to line</translation>
+      <translation>%1 선에 맞춰 회전 전환</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="218"/>
       <source>%1 accept distance</source>
-      <translation type="unfinished">%1 accept distance</translation>
+      <translation>%1 거리 확정</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.cpp" line="224"/>
@@ -10990,7 +10990,7 @@ after FreeCAD launches</source>
     <message>
       <location filename="../NaviCube.cpp" line="1383"/>
       <source>Drags and places the NaviCube</source>
-      <translation type="unfinished">Drags and places the NaviCube</translation>
+      <translation>NaviCube를 끌어서 배치합니다</translation>
     </message>
   </context>
   <context>
@@ -11430,23 +11430,23 @@ display the splash screen.</source>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="363"/>
       <source>Prevent the mouse wheel from changing the value of combo boxes,
 and spin boxes with hover focus</source>
-      <translation type="unfinished">Prevent the mouse wheel from changing the value of combo boxes,
-and spin boxes with hover focus</translation>
+      <translation>마우스를 올려 포커스된 콤보 박스와 스핀 박스의
+값이 마우스 휠로 바뀌지 않도록 합니다</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="367"/>
       <source>Ignore mouse wheel on hover focused input fields</source>
-      <translation type="unfinished">Ignore mouse wheel on hover focused input fields</translation>
+      <translation>마우스를 올려 포커스된 입력 필드에서 마우스 휠 무시</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="383"/>
       <source>Activate fine-grained recomputation of documents</source>
-      <translation type="unfinished">Activate fine-grained recomputation of documents</translation>
+      <translation>문서의 세분화된 재계산을 활성화합니다</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="386"/>
       <source>Fine-grained recompute (experimental)</source>
-      <translation type="unfinished">Fine-grained recompute (experimental)</translation>
+      <translation>세분화된 재계산(실험적)</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsGeneral.ui" line="405"/>
@@ -11882,42 +11882,42 @@ the region are non-opaque.</source>
     <message>
       <location filename="../OverlayParams.cpp" line="740"/>
       <source>Auto hide hint visual display length for left panel. Set to zero to fill the space.</source>
-      <translation>자동 숨김 힌트 시각적 표시 길이 왼쪽 패널. 설정 0 채우기 공간.</translation>
+      <translation>왼쪽 패널의 자동 숨김 힌트 표시 길이입니다. 0으로 설정하면 공간 전체를 채웁니다.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="775"/>
       <source>Auto hide hint visual display length for right panel. Set to zero to fill the space.</source>
-      <translation>자동 숨김 힌트 시각적 표시 길이 오른쪽 패널. 설정 0 채우기 공간.</translation>
+      <translation>오른쪽 패널의 자동 숨김 힌트 표시 길이입니다. 0으로 설정하면 공간 전체를 채웁니다.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="810"/>
       <source>Auto hide hint visual display length for top panel. Set to zero to fill the space.</source>
-      <translation>자동 숨김 힌트 시각적 표시 길이 상단 패널. 설정 0 채우기 공간.</translation>
+      <translation>상단 패널의 자동 숨김 힌트 표시 길이입니다. 0으로 설정하면 공간 전체를 채웁니다.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="845"/>
       <source>Auto hide hint visual display length for bottom panel. Set to zero to fill the space.</source>
-      <translation>자동 숨김 힌트 시각적 표시 길이 하단 패널. 설정 0 채우기 공간.</translation>
+      <translation>하단 패널의 자동 숨김 힌트 표시 길이입니다. 0으로 설정하면 공간 전체를 채웁니다.</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="880"/>
       <source>Auto hide hint visual display offset for left panel</source>
-      <translation>자동 숨김 힌트 시각적 표시 오프셋 왼쪽 패널</translation>
+      <translation>왼쪽 패널의 자동 숨김 힌트 표시 오프셋</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="912"/>
       <source>Auto hide hint visual display offset for right panel</source>
-      <translation>자동 숨김 힌트 시각적 표시 오프셋 오른쪽 패널</translation>
+      <translation>오른쪽 패널의 자동 숨김 힌트 표시 오프셋</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="944"/>
       <source>Auto hide hint visual display offset for top panel</source>
-      <translation>자동 숨김 힌트 시각적 표시 오프셋 상단 패널</translation>
+      <translation>상단 패널의 자동 숨김 힌트 표시 오프셋</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="976"/>
       <source>Auto hide hint visual display offset for bottom panel</source>
-      <translation>자동 숨김 힌트 시각적 표시 오프셋 하단 패널</translation>
+      <translation>하단 패널의 자동 숨김 힌트 표시 오프셋</translation>
     </message>
     <message>
       <location filename="../OverlayParams.cpp" line="1008"/>
@@ -12663,7 +12663,7 @@ the region are non-opaque.</source>
       <location filename="../TaskTransform.cpp" line="450"/>
       <location filename="../TaskTransform.cpp" line="465"/>
       <source>Select object, face, edge…</source>
-      <translation type="unfinished">Select object, face, edge…</translation>
+      <translation>객체, 면, 모서리 선택…</translation>
     </message>
     <message>
       <location filename="../TaskTransform.cpp" line="451"/>
@@ -13509,7 +13509,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStd.cpp" line="641"/>
       <source>Opens the FreeCAD donation page</source>
-      <translation type="unfinished">Opens the FreeCAD donation page</translation>
+      <translation>FreeCAD 후원 페이지를 엽니다</translation>
     </message>
   </context>
   <context>
@@ -13522,7 +13522,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandStd.cpp" line="673"/>
       <source>Opens the FreeCAD developers handbook</source>
-      <translation type="unfinished">Opens the FreeCAD developers handbook</translation>
+      <translation>FreeCAD 개발자 핸드북을 엽니다</translation>
     </message>
   </context>
   <context>
@@ -14185,7 +14185,7 @@ Proceed?</source>
     <message>
       <location filename="../CommandView.cpp" line="3579"/>
       <source>Toggles overlay mode for all docked panels</source>
-      <translation type="unfinished">Toggles overlay mode for all docked panels</translation>
+      <translation>모든 도킹 패널의 오버레이 모드를 전환합니다</translation>
     </message>
   </context>
   <context>
@@ -14518,12 +14518,12 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.cpp" line="138"/>
       <source>Linear Gradient</source>
-      <translation type="unfinished">Linear Gradient</translation>
+      <translation>선형 그라데이션</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.cpp" line="140"/>
       <source>Radial Gradient</source>
-      <translation type="unfinished">Radial Gradient</translation>
+      <translation>방사형 그라데이션</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.cpp" line="142"/>
@@ -14627,7 +14627,7 @@ This makes the docked panel stay transparent at all times.</source>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="391"/>
       <source>Not a Number</source>
-      <translation type="unfinished">Not a Number</translation>
+      <translation>숫자가 아님</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgExpressionInput.cpp" line="399"/>
@@ -14911,7 +14911,7 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../CommandStd.cpp" line="323"/>
       <source>Opens the documentation corresponding to the selection</source>
-      <translation type="unfinished">Opens the documentation corresponding to the selection</translation>
+      <translation>선택 항목에 해당하는 문서를 엽니다</translation>
     </message>
   </context>
   <context>
@@ -14937,12 +14937,12 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../CommandFeat.cpp" line="240"/>
       <source>Toggle Suppressed</source>
-      <translation type="unfinished">Toggle Suppressed</translation>
+      <translation>억제 전환</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="242"/>
       <source>Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</source>
-      <translation type="unfinished">Toggles suppressed state of the selected objects. A suppressed object behaves like it was deleted.</translation>
+      <translation>선택한 객체의 억제 상태를 전환합니다. 억제된 객체는 삭제된 것처럼 동작합니다.</translation>
     </message>
   </context>
   <context>
@@ -14982,17 +14982,17 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../Command.cpp" line="1073"/>
       <source>EXPERIMENTAL: this command may change.</source>
-      <translation type="unfinished">EXPERIMENTAL: this command may change.</translation>
+      <translation>실험적: 이 명령은 변경될 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../Command.cpp" line="1077"/>
       <source>Development preview</source>
-      <translation type="unfinished">Development preview</translation>
+      <translation>개발 미리보기</translation>
     </message>
     <message>
       <location filename="../Command.cpp" line="1078"/>
       <source>DEVELOPMENT PREVIEW: this command may change or be removed.</source>
-      <translation type="unfinished">DEVELOPMENT PREVIEW: this command may change or be removed.</translation>
+      <translation>개발 미리보기: 이 명령은 변경되거나 제거될 수 있습니다.</translation>
     </message>
   </context>
   <context>
@@ -15000,37 +15000,37 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../NumericLocale.cpp" line="86"/>
       <source>Incomplete number</source>
-      <translation type="unfinished">Incomplete number</translation>
+      <translation>불완전한 숫자</translation>
     </message>
     <message>
       <location filename="../NumericLocale.cpp" line="88"/>
       <source>Malformed grouping separator placement</source>
-      <translation type="unfinished">Malformed grouping separator placement</translation>
+      <translation>자릿수 구분 기호의 위치가 잘못됨</translation>
     </message>
     <message>
       <location filename="../NumericLocale.cpp" line="90"/>
       <source>Invalid number</source>
-      <translation type="unfinished">Invalid number</translation>
+      <translation>유효하지 않은 숫자</translation>
     </message>
     <message>
       <location filename="../NumericLocale.cpp" line="92"/>
       <source>Invalid expression</source>
-      <translation type="unfinished">Invalid expression</translation>
+      <translation>유효하지 않은 수식</translation>
     </message>
     <message>
       <location filename="../NumericLocale.cpp" line="94"/>
       <source>Expression could not be evaluated</source>
-      <translation type="unfinished">Expression could not be evaluated</translation>
+      <translation>수식을 계산할 수 없음</translation>
     </message>
     <message>
       <location filename="../NumericLocale.cpp" line="96"/>
       <source>Incompatible unit</source>
-      <translation type="unfinished">Incompatible unit</translation>
+      <translation>호환되지 않는 단위</translation>
     </message>
     <message>
       <location filename="../NumericLocale.cpp" line="98"/>
       <source>Value is outside the allowed range</source>
-      <translation type="unfinished">Value is outside the allowed range</translation>
+      <translation>값이 허용 범위를 벗어남</translation>
     </message>
   </context>
   <context>
@@ -15151,7 +15151,7 @@ treated as shortcut key sequence 'F, F'.</source>
     <message>
       <location filename="../Dialogs/DlgThemeEditor.cpp" line="402"/>
       <source>New parameter…</source>
-      <translation type="unfinished">New parameter…</translation>
+      <translation>새 매개변수…</translation>
     </message>
   </context>
 </TS>

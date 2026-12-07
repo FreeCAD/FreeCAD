@@ -13007,7 +13007,7 @@ Tool number for {}:</source>
     <message>
       <location filename="../../../Path/Tool/library/ui/properties.py" line="80"/>
       <source>Library Properties - {current_name or self.library.label}</source>
-      <translation>ライブラリー・プロパティ - {current_name または self.library.label}</translation>
+      <translation>ライブラリー・プロパティ - {current_name or self.library.label}</translation>
     </message>
   </context>
   <context>

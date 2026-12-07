@@ -90,12 +90,12 @@
     <message>
       <location filename="../CommandLink.cpp" line="706"/>
       <source>Import links</source>
-      <translation>Вмъкни връзки</translation>
+      <translation>Импортиране на връзки</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="754"/>
       <source>Import all links</source>
-      <translation>Вмъкни всички връзки</translation>
+      <translation>Импортиране на всички връзки</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="839"/>
@@ -154,7 +154,7 @@
     <message>
       <location filename="../CommandFeat.cpp" line="157"/>
       <source>Set Random Color</source>
-      <translation type="unfinished">Set Random Color</translation>
+      <translation>Задаване на случаен цвят</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="209"/>
@@ -1568,7 +1568,7 @@ while doing a left or right click and move the mouse up or down</translation>
     <message>
       <location filename="../Dialogs/DlgMacroExecute.ui" line="231"/>
       <source>Create</source>
-      <translation>Създай</translation>
+      <translation>Създаване</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMacroExecute.ui" line="241"/>
@@ -1868,12 +1868,12 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="179"/>
       <source>Defines how much light passes through an object, making it partially or fully see-through</source>
-      <translation type="unfinished">Defines how much light passes through an object, making it partially or fully see-through</translation>
+      <translation>Определя колко светлина преминава през даден обект, което го прави частично или напълно прозрачен</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="192"/>
       <source>%</source>
-      <translation type="unfinished">%</translation>
+      <translation>%</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="77"/>
@@ -1883,17 +1883,17 @@ Perhaps a file permission error?</source>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="14"/>
       <source>Material Properties</source>
-      <translation type="unfinished">Material Properties</translation>
+      <translation>Свойства на материал</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="47"/>
       <source>Diffuse color</source>
-      <translation type="unfinished">Diffuse color</translation>
+      <translation>Дифузен цвят</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="50"/>
       <source>Defines the base color of a surface when illuminated by light. It represents how the object scatters light evenly in all directions, independent of the viewer’s angle. This property will influence the material color the most.</source>
-      <translation type="unfinished">Defines the base color of a surface when illuminated by light. It represents how the object scatters light evenly in all directions, independent of the viewer’s angle. This property will influence the material color the most.</translation>
+      <translation>Определя основния цвят на повърхността, когато е осветена от светлина. Той представя как обектът разпръсква светлината равномерно във всички посоки, независимо от ъгъла на зрителя. Това свойство ще повлияе най-много на цвета на материала.</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgMaterialProperties.ui" line="57"/>
@@ -2237,22 +2237,22 @@ Specify another directory.</translation>
     <message>
       <location filename="../Dialogs/DlgPreferencesImp.cpp" line="788"/>
       <source>Reset Page '%1'</source>
-      <translation type="unfinished">Reset Page '%1'</translation>
+      <translation>Нулиране на страница '%1'</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgPreferencesImp.cpp" line="791"/>
       <source>Resets the user settings for the page '%1'</source>
-      <translation type="unfinished">Resets the user settings for the page '%1'</translation>
+      <translation>Нулира потребителските настройки за страница '%1'</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgPreferencesImp.cpp" line="795"/>
       <source>Reset Group '%1'</source>
-      <translation type="unfinished">Reset Group '%1'</translation>
+      <translation>Нулиране на група '%1'</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgPreferencesImp.cpp" line="803"/>
       <source>Reset All</source>
-      <translation type="unfinished">Reset All</translation>
+      <translation>Нулиране на всичко</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgPreferencesImp.cpp" line="821"/>
@@ -2297,12 +2297,12 @@ Specify another directory.</translation>
     <message>
       <location filename="../Dialogs/DlgPreferencesImp.cpp" line="800"/>
       <source>Resets the user settings for the group '%1'</source>
-      <translation type="unfinished">Resets the user settings for the group '%1'</translation>
+      <translation>Нулира потребителските настройки за групата '%1'</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgPreferencesImp.cpp" line="805"/>
       <source>Resets the user settings entirely</source>
-      <translation type="unfinished">Resets the user settings entirely</translation>
+      <translation>Нулира изцяло потребителските настройки</translation>
     </message>
   </context>
   <context>
@@ -2439,7 +2439,7 @@ Specify another directory.</translation>
     <message>
       <location filename="../Dialogs/DlgProjectUtility.ui" line="115"/>
       <source>Create</source>
-      <translation>Създай</translation>
+      <translation>Създаване</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgProjectUtility.cpp" line="49"/>
@@ -2821,7 +2821,7 @@ bounding box size of the 3D object that is currently displayed.</source>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="517"/>
       <source>%</source>
-      <translation type="unfinished">%</translation>
+      <translation>%</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettings3DView.ui" line="545"/>
@@ -3411,9 +3411,9 @@ icon in the tree view to fully reload it.</translation>
       <source>All documents that will be created will get the specified author name.
 Keep blank for anonymous.
 You can also use the form: John Doe &lt;john@doe.com&gt;</source>
-      <translation>All documents that will be created will get the specified author name.
-Keep blank for anonymous.
-You can also use the form: John Doe &lt;john@doe.com&gt;</translation>
+      <translation>Всички документи, които ще бъдат създадени, ще получат посоченото име на автор.
+Дръжте празно за анонимни.
+Можете също да използвате формата: John Doe &lt;john@doe.com&gt;</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsDocument.ui" line="666"/>
@@ -3731,7 +3731,7 @@ You can also use the form: John Doe &lt;john@doe.com&gt;</translation>
     <message>
       <location filename="../PreferencePages/DlgSettingsMacro.ui" line="26"/>
       <source>Variables defined by macros are created as local variables</source>
-      <translation>Variables defined by macros are created as local variables</translation>
+      <translation>Променливите, дефинирани от макросите, се създават като локални променливи</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsMacro.ui" line="29"/>
@@ -5412,7 +5412,7 @@ The 'Status' column shows whether the document could be recovered.</translation>
     <message>
       <location filename="../TextureMapping.ui" line="20"/>
       <source>Texture Mapping</source>
-      <translation type="unfinished">Texture Mapping</translation>
+      <translation>Покриване с текстура</translation>
     </message>
     <message>
       <location filename="../TextureMapping.ui" line="26"/>
@@ -5442,12 +5442,12 @@ The 'Status' column shows whether the document could be recovered.</translation>
     <message>
       <location filename="../TextureMapping.cpp" line="167"/>
       <source>No 3D View</source>
-      <translation type="unfinished">No 3D View</translation>
+      <translation>Няма 3d изглед</translation>
     </message>
     <message>
       <location filename="../TextureMapping.cpp" line="167"/>
       <source>No active 3D view found.</source>
-      <translation type="unfinished">No active 3D view found.</translation>
+      <translation>Няма намерен активен 3Д изглед.</translation>
     </message>
   </context>
   <context>
@@ -5960,7 +5960,7 @@ Save all changes?</source>
     <message>
       <location filename="../GraphvizView.cpp" line="373"/>
       <source>Graphviz failed to create an image file</source>
-      <translation>Graphviz failed to create an image file</translation>
+      <translation>Graphviz не успя да създаде файл с изображение</translation>
     </message>
     <message>
       <location filename="../GraphvizView.cpp" line="398"/>
@@ -7750,7 +7750,7 @@ Specify another directory?</translation>
     <message>
       <location filename="../Action.cpp" line="776"/>
       <source>Select the '%1' workbench</source>
-      <translation>Select the '%1' workbench</translation>
+      <translation>Избиране на работна маса '%1'</translation>
     </message>
   </context>
   <context>
@@ -7986,7 +7986,7 @@ Specify another directory?</translation>
     <message>
       <location filename="../resource.cpp" line="89"/>
       <source>Workbenches</source>
-      <translation>Workbenches</translation>
+      <translation>Работни маси</translation>
     </message>
     <message>
       <location filename="../resource.cpp" line="90"/>
@@ -8052,7 +8052,7 @@ Check the report view for more details.</translation>
     <message>
       <location filename="../Application.cpp" line="2004"/>
       <source>Workbench failure</source>
-      <translation>Workbench failure</translation>
+      <translation>Неуспех с работна маса</translation>
     </message>
     <message>
       <location filename="../Application.cpp" line="2005"/>
@@ -8157,7 +8157,7 @@ Check the report view for more details.</translation>
     <message>
       <location filename="../CommandDoc.cpp" line="606"/>
       <source>Export File</source>
-      <translation type="unfinished">Export File</translation>
+      <translation>Експортиране на файл</translation>
     </message>
     <message>
       <location filename="../CommandDoc.cpp" line="674"/>
@@ -8236,7 +8236,7 @@ Check the report view for more details.</translation>
     <message>
       <location filename="../CommandStd.cpp" line="107"/>
       <source>Cannot load workbench</source>
-      <translation>Cannot load workbench</translation>
+      <translation>Не може да се зареди работна маса</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="112"/>
@@ -8589,7 +8589,7 @@ Use 'Save As…' to preserve the original file.
     <message>
       <location filename="../Document.cpp" line="1625"/>
       <source>Do not show this warning again</source>
-      <translation type="unfinished">Do not show this warning again</translation>
+      <translation>Да не се показва отново това съобщение</translation>
     </message>
     <message>
       <location filename="../Document.cpp" line="1691"/>
@@ -8852,22 +8852,22 @@ Choose 'Abort' to abort</translation>
     <message>
       <location filename="../CommandLink.cpp" line="244"/>
       <source>Create link group failed</source>
-      <translation>Create link group failed</translation>
+      <translation>Неуспешно създаване на група от връзки</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="322"/>
       <source>Create link failed</source>
-      <translation>Create link failed</translation>
+      <translation>Неуспешно създаване на връзка</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="427"/>
       <source>Failed to create relative link</source>
-      <translation>Failed to create relative link</translation>
+      <translation>Неуспешно създаване на относителна връзка</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="577"/>
       <source>Unlink failed</source>
-      <translation>Unlink failed</translation>
+      <translation>Отмененето на връзка неуспешно</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="577"/>
@@ -8877,12 +8877,12 @@ Choose 'Abort' to abort</translation>
     <message>
       <location filename="../CommandLink.cpp" line="723"/>
       <source>Failed to import links</source>
-      <translation>Failed to import links</translation>
+      <translation>Импортирането на връзки неуспешно</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="769"/>
       <source>Failed to import all links</source>
-      <translation>Failed to import all links</translation>
+      <translation>Импортирането на всички връзки неуспешно</translation>
     </message>
     <message>
       <location filename="../Dialogs/DlgAddProperty.cpp" line="984"/>
@@ -9162,7 +9162,7 @@ the current copy will be lost.
     <message>
       <location filename="../ViewProviderTextDocument.cpp" line="107"/>
       <source>Edit Text</source>
-      <translation type="unfinished">Edit Text</translation>
+      <translation>Редактиране на текста</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskDialog.cpp" line="97"/>
@@ -9518,12 +9518,12 @@ the current copy will be lost.
     <message>
       <location filename="../CommandLink.cpp" line="638"/>
       <source>Unlink</source>
-      <translation>Unlink</translation>
+      <translation>Отменяне на връзка</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="639"/>
       <source>Unlinks the object by placing it directly in the container</source>
-      <translation type="unfinished">Unlinks the object by placing it directly in the container</translation>
+      <translation>Отменя врзката към обекта, като го поставя директно в контейнера</translation>
     </message>
   </context>
   <context>
@@ -10072,7 +10072,7 @@ the current copy will be lost.
     <message>
       <location filename="../CommandView.cpp" line="2084"/>
       <source>Creates a screenshot of the active view</source>
-      <translation>Creates a screenshot of the active view</translation>
+      <translation>Създава екранна снимка на активния изглед</translation>
     </message>
   </context>
   <context>
@@ -10297,7 +10297,7 @@ Save the document now?</source>
     <message>
       <location filename="../Workbench.cpp" line="593"/>
       <source>Workbench</source>
-      <translation>Workbench</translation>
+      <translation>Работна маса</translation>
     </message>
     <message>
       <location filename="../Workbench.cpp" line="594"/>
@@ -10494,7 +10494,7 @@ Save the document now?</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="188"/>
       <source>Do not show when window is inactive</source>
-      <translation type="unfinished">Do not show when window is inactive</translation>
+      <translation>Не се показвайте, когато прозорецът е неактивен</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsNotificationArea.ui" line="207"/>
@@ -10572,7 +10572,7 @@ Save the document now?</source>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="20"/>
       <source>Workbenches</source>
-      <translation>Workbenches</translation>
+      <translation>Работни маси</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsWorkbenches.ui" line="38"/>
@@ -10669,7 +10669,7 @@ after FreeCAD launches</translation>
     <message>
       <location filename="../TaskView/TaskOrientation.ui" line="53"/>
       <source>Reverse direction</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратна посока</translation>
     </message>
   </context>
   <context>
@@ -10682,7 +10682,7 @@ after FreeCAD launches</translation>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="73"/>
       <source>Reverse direction</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратна посока</translation>
     </message>
     <message>
       <location filename="../TaskView/TaskImage.ui" line="234"/>
@@ -11810,7 +11810,7 @@ from Python console to Report view panel</source>
       <location filename="../PreferencePages/DlgSettingsLightSources.ui" line="320"/>
       <location filename="../PreferencePages/DlgSettingsLightSources.ui" line="355"/>
       <source>%</source>
-      <translation type="unfinished">%</translation>
+      <translation>%</translation>
     </message>
     <message>
       <location filename="../PreferencePages/DlgSettingsLightSources.ui" line="374"/>
@@ -13232,12 +13232,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandFeat.cpp" line="110"/>
       <source>Random &amp;Color</source>
-      <translation type="unfinished">Random &amp;Color</translation>
+      <translation>Случаен &amp;цвят</translation>
     </message>
     <message>
       <location filename="../CommandFeat.cpp" line="111"/>
       <source>Assigns random diffuse colors for the selected objects</source>
-      <translation type="unfinished">Assigns random diffuse colors for the selected objects</translation>
+      <translation>Присвоява произволни дифузни цветове за избраните обекти</translation>
     </message>
   </context>
   <context>
@@ -13297,12 +13297,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandLink.cpp" line="612"/>
       <source>Replace With Link</source>
-      <translation type="unfinished">Replace With Link</translation>
+      <translation>Заместване с връзка</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="613"/>
       <source>Replaces the selected objects with links</source>
-      <translation type="unfinished">Replaces the selected objects with links</translation>
+      <translation>Замества избраните обекти с връзки</translation>
     </message>
   </context>
   <context>
@@ -13310,12 +13310,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandLink.cpp" line="664"/>
       <source>Import Links</source>
-      <translation type="unfinished">Import Links</translation>
+      <translation>Импортиране на връзки</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="665"/>
       <source>Imports selected external links</source>
-      <translation type="unfinished">Imports selected external links</translation>
+      <translation>Импортира избраните външни връзки</translation>
     </message>
   </context>
   <context>
@@ -13323,12 +13323,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandLink.cpp" line="738"/>
       <source>Import All Links</source>
-      <translation type="unfinished">Import All Links</translation>
+      <translation>Импортиране на всички връзки</translation>
     </message>
     <message>
       <location filename="../CommandLink.cpp" line="739"/>
       <source>Imports all links of the active document</source>
-      <translation type="unfinished">Imports all links of the active document</translation>
+      <translation>Импортира всички връзки на активния документ</translation>
     </message>
   </context>
   <context>
@@ -13531,12 +13531,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandStd.cpp" line="827"/>
       <source>Te&amp;xt Document</source>
-      <translation type="unfinished">Te&amp;xt Document</translation>
+      <translation>Текстов документ</translation>
     </message>
     <message>
       <location filename="../CommandStd.cpp" line="828"/>
       <source>Adds a text document to the active document</source>
-      <translation type="unfinished">Adds a text document to the active document</translation>
+      <translation>Добавя текстов документ към активния документ</translation>
     </message>
   </context>
   <context>
@@ -13635,7 +13635,7 @@ Proceed?</translation>
     <message>
       <location filename="../CommandView.cpp" line="677"/>
       <source>Clippin&amp;g View</source>
-      <translation>Изрязан изглед</translation>
+      <translation>&amp;Изрязян изглед</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="678"/>
@@ -13674,7 +13674,7 @@ Proceed?</translation>
     <message>
       <location filename="../CommandView.cpp" line="1004"/>
       <source>Toggle Transparenc&amp;y</source>
-      <translation type="unfinished">Toggle Transparenc&amp;y</translation>
+      <translation>Превключване на прозрачността</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1006"/>
@@ -13687,12 +13687,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandView.cpp" line="1117"/>
       <source>Toggle Se&amp;lectability</source>
-      <translation type="unfinished">Toggle Se&amp;lectability</translation>
+      <translation>Превключване на и&amp;збираемостта</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="1118"/>
       <source>Toggles the property of the objects to get selected in the 3D view</source>
-      <translation type="unfinished">Toggles the property of the objects to get selected in the 3D view</translation>
+      <translation>Превключва свойството Selectable на обектите, което определя да бъдат избрани в 3D изгледа</translation>
     </message>
   </context>
   <context>
@@ -13856,12 +13856,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandView.cpp" line="2357"/>
       <source>Toggle Navigation/&amp;Edit Mode</source>
-      <translation type="unfinished">Toggle Navigation/&amp;Edit Mode</translation>
+      <translation>Превключване режим Навигация/Редактиране</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="2358"/>
       <source>Toggles between navigation and edit mode</source>
-      <translation type="unfinished">Toggles between navigation and edit mode</translation>
+      <translation>Превключва между режим Навигация и Редактиране</translation>
     </message>
   </context>
   <context>
@@ -14012,12 +14012,12 @@ Proceed?</translation>
     <message>
       <location filename="../CommandView.cpp" line="3130"/>
       <source>Text&amp;ure Mapping</source>
-      <translation type="unfinished">Text&amp;ure Mapping</translation>
+      <translation>Покриване с т&amp;екстура</translation>
     </message>
     <message>
       <location filename="../CommandView.cpp" line="3131"/>
       <source>Maps textures to shapes</source>
-      <translation type="unfinished">Maps textures to shapes</translation>
+      <translation>Покрива фигури с текстура</translation>
     </message>
   </context>
   <context>

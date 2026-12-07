@@ -7437,7 +7437,7 @@ Specify another directory?</source>
     <message>
       <location filename="Translator.cpp" line="280"/>
       <source>Persian</source>
-      <translation type="unfinished">Persian</translation>
+      <translation>Persa</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="239"/>

@@ -48,5 +48,6 @@
         <file>translations/Inspection_fa.qm</file>
         <file>translations/Inspection_sk.qm</file>
         <file>translations/Inspection_bg.qm</file>
+        <file>translations/Inspection_az.qm</file>
     </qresource>
 </RCC>

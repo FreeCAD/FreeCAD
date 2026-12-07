@@ -47,5 +47,6 @@
         <file>translations/Help_fa.qm</file>
         <file>translations/Help_sk.qm</file>
         <file>translations/Help_bg.qm</file>
+        <file>translations/Help_az.qm</file>
     </qresource>
 </RCC>

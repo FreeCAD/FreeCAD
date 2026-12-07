@@ -10371,7 +10371,7 @@ hay un diálogo de tareas abierto.</translation>
     <message>
       <location filename="../../../TechDrawTools/CommandPositionSectionView.py" line="57"/>
       <source>Aligns the selected section view with its source view orthogonally or the selected edge in the section view to the selected vertex in the base view</source>
-      <translation type="unfinished">Aligns the selected section view with its source view orthogonally or the selected edge in the section view to the selected vertex in the base view</translation>
+      <translation>Alinea la vista de sección seleccionada con su vista de origen ortogonalmente o el borde seleccionado en la vista de sección con el vértice seleccionado en la vista base</translation>
     </message>
   </context>
   <context>
@@ -10384,7 +10384,7 @@ hay un diálogo de tareas abierto.</translation>
     <message>
       <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="65"/>
       <source>Adds cosmetic vertices at the intersectionss of selected edges</source>
-      <translation type="unfinished">Adds cosmetic vertices at the intersectionss of selected edges</translation>
+      <translation>Añade vértices cosméticos en las intersecciones de las aristas seleccionadas</translation>
     </message>
   </context>
   <context>
@@ -10397,7 +10397,7 @@ hay un diálogo de tareas abierto.</translation>
     <message>
       <location filename="../../../TechDrawTools/CommandVertexCreations.py" line="86"/>
       <source>Creates an offset from one selected vertex</source>
-      <translation type="unfinished">Creates an offset from one selected vertex</translation>
+      <translation>Crea un desplazamiento desde un vértice seleccionado</translation>
     </message>
   </context>
   <context>

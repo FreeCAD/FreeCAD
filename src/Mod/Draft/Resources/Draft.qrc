@@ -186,6 +186,7 @@
         <file>translations/Draft_es-CO.qm</file>
         <file>translations/Draft_en-GB.qm</file>
         <file>translations/Draft_fa.qm</file>
+        <file>translations/Draft_az.qm</file>
         <file>ui/preferences-draft.ui</file>
         <file>ui/preferences-draftinterface.ui</file>
         <file>ui/preferences-draftsnap.ui</file>

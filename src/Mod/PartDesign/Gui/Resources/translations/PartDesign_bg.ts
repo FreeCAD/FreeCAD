@@ -5302,7 +5302,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed for m
     <message>
       <location filename="../../../App/FeatureLoft.cpp" line="439"/>
       <source>Loft: A fatal error occurred when making the loft</source>
-      <translation type="unfinished">Loft: A fatal error occurred when making the loft</translation>
+      <translation>Преливане Фатална грешка е възникнала при правенето на преливане</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureLoft.cpp" line="293"/>
@@ -5385,7 +5385,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</tra
     <message>
       <location filename="../../../App/FeaturePipe.cpp" line="586"/>
       <source>A fatal error occurred when making the pipe</source>
-      <translation type="unfinished">A fatal error occurred when making the pipe</translation>
+      <translation>Фатална грешка е възникнала при направата на тръбата</translation>
     </message>
     <message>
       <location filename="../../../App/FeaturePipe.cpp" line="713"/>

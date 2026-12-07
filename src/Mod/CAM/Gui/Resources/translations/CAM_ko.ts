@@ -131,12 +131,12 @@
     <message>
       <location filename="../panels/DlgJobCreate.ui" line="82"/>
       <source>Velocity per minute (mm/min, in/min) is required for safe G-code feed rates. Schemas marked in red express velocity per second and may produce unsafe output.</source>
-      <translation type="unfinished">Velocity per minute (mm/min, in/min) is required for safe G-code feed rates. Schemas marked in red express velocity per second and may produce unsafe output.</translation>
+      <translation>안전한 G-code 피드 속도를 위해서는 분당 속도(mm/min, in/min)가 필요합니다. 빨간색으로 표시된 단위계는 속도를 초당으로 표현하며 안전하지 않은 출력을 생성할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../panels/DlgJobCreate.ui" line="94"/>
       <source>Unit schema for this document. Green-shaded entries express velocity per minute (recommended). Red-shaded entries express velocity per second and are unsafe for G-code feed rates.</source>
-      <translation type="unfinished">Unit schema for this document. Green-shaded entries express velocity per minute (recommended). Red-shaded entries express velocity per second and are unsafe for G-code feed rates.</translation>
+      <translation>이 문서의 단위계입니다. 초록색 항목은 분당 속도를 나타냅니다(권장). 빨간색 항목은 초당 속도를 나타내며, G-code 피드 속도에 쓰기에 안전하지 않습니다.</translation>
     </message>
     <message>
       <location filename="../panels/DlgJobModelSelect.ui" line="14"/>
@@ -186,7 +186,7 @@
     <message>
       <location filename="../panels/DlgJobTemplateExport.ui" line="20"/>
       <source>Description is shown in the tooltip when selecting a template during job creation</source>
-      <translation type="unfinished">Description is shown in the tooltip when selecting a template during job creation</translation>
+      <translation>설명은 작업 생성 시 템플릿을 선택할 때 도구 설명에 표시됩니다</translation>
     </message>
     <message>
       <location filename="../panels/DlgJobTemplateExport.ui" line="23"/>
@@ -196,7 +196,7 @@
     <message>
       <location filename="../panels/DlgJobTemplateExport.ui" line="29"/>
       <source>Optional. e.g. &quot;Metric defaults for 3-axis router with 600x900 work area&quot;</source>
-      <translation type="unfinished">Optional. e.g. &quot;Metric defaults for 3-axis router with 600x900 work area&quot;</translation>
+      <translation>선택 사항. 예: "600x900 작업 영역을 가진 3축 라우터용 미터법 기본값"</translation>
     </message>
     <message>
       <location filename="../panels/DlgJobTemplateExport.ui" line="57"/>
@@ -278,7 +278,7 @@ Note that this option is disabled if a stock object from an existing solid is us
     <message>
       <location filename="../panels/DlgJobTemplateExport.ui" line="169"/>
       <source>Stock</source>
-      <translation>소재</translation>
+      <translation>스톡</translation>
     </message>
     <message>
       <location filename="../panels/DlgJobTemplateExport.ui" line="178"/>
@@ -381,7 +381,7 @@ For stock from the base object&apos;s bounding box it means the extra material i
     <message>
       <location filename="../panels/PropertyCreate.ui" line="65"/>
       <source>val1,val2,val3,…</source>
-      <translation type="unfinished">val1,val2,val3,…</translation>
+      <translation>val1,val2,val3,…</translation>
     </message>
     <message>
       <location filename="../panels/PropertyCreate.ui" line="72"/>
@@ -761,7 +761,7 @@ Reset deletes all current items from the list and fills the list with all circul
     <message>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="119"/>
       <source>#</source>
-      <translation type="unfinished">#</translation>
+      <translation>#</translation>
     </message>
     <message>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="124"/>
@@ -891,12 +891,12 @@ Reset deletes all current items from the list and fills the list with all circul
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="26"/>
       <source>Work plane</source>
-      <translation type="unfinished">Work plane</translation>
+      <translation>작업 평면</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="33"/>
       <source>The frame this operation works in. Heights and depths are measured in it, so changing it makes manually entered values stale.</source>
-      <translation type="unfinished">The frame this operation works in. Heights and depths are measured in it, so changing it makes manually entered values stale.</translation>
+      <translation>이 작업이 수행되는 좌표계입니다. 높이와 깊이는 이 좌표계에서 측정되므로, 변경하면 수동으로 입력한 값이 더 이상 유효하지 않게 됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="144"/>
@@ -906,12 +906,12 @@ Reset deletes all current items from the list and fills the list with all circul
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="151"/>
       <source>Start height of the operation. The highest point in Z-axis the operation needs to process.</source>
-      <translation type="unfinished">Start height of the operation. The highest point in Z-axis the operation needs to process.</translation>
+      <translation>작업의 시작 높이입니다. 작업이 처리해야 하는 Z축의 가장 높은 지점입니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="164"/>
       <source>Transfer the Z value of the selected feature as the start height for the operation</source>
-      <translation type="unfinished">Transfer the Z value of the selected feature as the start height for the operation</translation>
+      <translation>선택한 특징형상의 Z 값을 작업의 시작 높이로 전달합니다</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="190"/>
@@ -935,42 +935,42 @@ Reset deletes all current items from the list and fills the list with all circul
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="229"/>
       <source>Height of the final cut of the operation. Can be used to produce a cleaner finish.</source>
-      <translation type="unfinished">Height of the final cut of the operation. Can be used to produce a cleaner finish.</translation>
+      <translation>작업의 마지막 절삭 높이입니다. 더 깨끗한 마무리를 얻는 데 사용할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="254"/>
       <source>Final</source>
-      <translation type="unfinished">Final</translation>
+      <translation>최종</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="261"/>
       <source>The height of the operation which corresponds to the lowest value in Z-axis the operation needs to process.</source>
-      <translation type="unfinished">The height of the operation which corresponds to the lowest value in Z-axis the operation needs to process.</translation>
+      <translation>작업이 처리해야 하는 Z축의 가장 낮은 값에 해당하는 작업 높이입니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="274"/>
       <source>Transfer the Z value of the selected feature as the final height for the operation</source>
-      <translation type="unfinished">Transfer the Z value of the selected feature as the final height for the operation</translation>
+      <translation>선택한 특징형상의 Z 값을 작업의 최종 높이로 전달합니다</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="320"/>
       <source>Recompute all heights and depths from this operation&apos;s work plane, stock and model. Discards manual edits to these fields.</source>
-      <translation type="unfinished">Recompute all heights and depths from this operation&apos;s work plane, stock and model. Discards manual edits to these fields.</translation>
+      <translation>이 작업의 작업 평면, 스톡 및 모델로부터 모든 높이와 깊이를 다시 계산합니다. 이 필드에 대한 수동 편집 내용은 삭제됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="323"/>
       <source>Reset to defaults</source>
-      <translation type="unfinished">Reset to defaults</translation>
+      <translation>기본값으로 재설정</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="332"/>
       <source>Linking</source>
-      <translation type="unfinished">Linking</translation>
+      <translation>연결 이동</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="338"/>
       <source>Collision Avoidance Strategy</source>
-      <translation type="unfinished">Collision Avoidance Strategy</translation>
+      <translation>충돌 회피 전략</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="345"/>
@@ -982,24 +982,24 @@ Line of Sight: fastest - checks the path centerline.
 Tool Diameter: balanced - checks clearance using the tool diameter.
 Tool Shape: safest - checks clearance using the cross section of the tool shape
           </source>
-      <translation type="unfinished">How collision detection is performed when the tool moves between features.
+      <translation>툴이 특징형상 사이를 이동할 때 충돌 감지를 수행하는 방식입니다.
 
-Retract Height: No collision detection, uses retract height for rapid moves between areas
-Clearance Height: No collision detection, uses clearance height for rapid moves between areas
-Line of Sight: fastest - checks the path centerline.
-Tool Diameter: balanced - checks clearance using the tool diameter.
-Tool Shape: safest - checks clearance using the cross section of the tool shape
+리트렉트 높이: 충돌 감지 없음, 영역 간 급속 이동에 리트렉트 높이를 사용합니다
+클리어런스 높이: 충돌 감지 없음, 영역 간 급속 이동에 클리어런스 높이를 사용합니다
+가시선: 가장 빠름 - 경로 중심선을 검사합니다.
+툴 직경: 균형 - 툴 직경을 사용하여 여유를 검사합니다.
+툴 형상: 가장 안전 - 툴 형상의 단면을 사용하여 여유를 검사합니다
           </translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="359"/>
       <source>Collision Clearance</source>
-      <translation type="unfinished">Collision Clearance</translation>
+      <translation>충돌 여유 거리</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="366"/>
       <source>Minimum clearance distance between the tool and any solid during linking moves. Applies to all linking modes.</source>
-      <translation type="unfinished">Minimum clearance distance between the tool and any solid during linking moves. Applies to all linking modes.</translation>
+      <translation>연결 이동 중 툴과 모든 고체 사이의 최소 여유 거리입니다. 모든 연결 모드에 적용됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageDepthsEdit.ui" line="170"/>
@@ -1094,32 +1094,32 @@ Larger values (further to the right) will calculate faster; smaller values (furt
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="103"/>
       <source>Step over (percent)</source>
-      <translation type="unfinished">Step over (percent)</translation>
+      <translation>스탭오버 (백분율)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="110"/>
       <source>The sideways distance the cutting tool moves between successive passes, as percentage of the tool&apos;s diameter.</source>
-      <translation type="unfinished">The sideways distance the cutting tool moves between successive passes, as percentage of the tool&apos;s diameter.</translation>
+      <translation>절삭 툴이 연속된 패스 사이에서 옆으로 이동하는 거리이며, 툴 직경에 대한 백분율입니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="135"/>
       <source>Step over (distance)</source>
-      <translation type="unfinished">Step over (distance)</translation>
+      <translation>스탭오버 (거리)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="142"/>
       <source>The sideways distance the cutting tool moves between successive passes.</source>
-      <translation type="unfinished">The sideways distance the cutting tool moves between successive passes.</translation>
+      <translation>절삭 툴이 연속된 패스 사이에서 옆으로 이동하는 거리입니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="189"/>
       <source>Toggle keep tool down ratio between 0 and tool diameter</source>
-      <translation type="unfinished">Toggle keep tool down ratio between 0 and tool diameter</translation>
+      <translation>툴 다운 유지 비율을 0과 툴 직경 사이에서 전환합니다</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="204"/>
       <source>How much stock to leave on the walls for this operation</source>
-      <translation type="unfinished">How much stock to leave on the walls for this operation</translation>
+      <translation>이 작업에서 벽면에 남길 스톡의 양입니다</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="227"/>
@@ -1184,19 +1184,19 @@ Larger values (further to the right) will calculate faster; smaller values (furt
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="49"/>
       <source>Cut pattern Z-Level</source>
-      <translation type="unfinished">Cut pattern Z-Level</translation>
+      <translation>절삭 패턴 Z-레벨</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="72"/>
       <source>Performance and Accuracy</source>
-      <translation type="unfinished">Performance and Accuracy</translation>
+      <translation>성능 및 정확도</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="84"/>
       <source>Controls the smoothness of the mesh generated from the solid model.
 Does not affect the toolpath point spacing (Sample Interval).</source>
-      <translation type="unfinished">Controls the smoothness of the mesh generated from the solid model.
-Does not affect the toolpath point spacing (Sample Interval).</translation>
+      <translation>고체 모델에서 생성되는 메시의 매끄러움을 제어합니다.
+툴패스 점 간격(Sample Interval)에는 영향을 주지 않습니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="109"/>
@@ -1207,112 +1207,112 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="116"/>
       <source>Adjust mesh quality vs processing speed: 1=Fastest (coarse), 7=Ultra (fine)</source>
-      <translation type="unfinished">Adjust mesh quality vs processing speed: 1=Fastest (coarse), 7=Ultra (fine)</translation>
+      <translation>메시 품질과 처리 속도를 조정합니다: 1=가장 빠름 (거침), 7=최고 (세밀함)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="141"/>
       <source>Description of current mesh accuracy level</source>
-      <translation type="unfinished">Description of current mesh accuracy level</translation>
+      <translation>현재 메시 정확도 수준에 대한 설명</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="144"/>
       <source>Balanced - Good compromise with solid results</source>
-      <translation type="unfinished">Balanced - Good compromise with solid results</translation>
+      <translation>균형 - 안정적인 결과를 내는 적절한 절충</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="174"/>
       <source>Adaptive sampling</source>
-      <translation type="unfinished">Adaptive sampling</translation>
+      <translation>적응형 샘플링</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="181"/>
       <source>Min sample interval</source>
-      <translation type="unfinished">Min sample interval</translation>
+      <translation>최소 샘플 간격</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="204"/>
       <source>Boundary Control</source>
-      <translation type="unfinished">Boundary Control</translation>
+      <translation>경계 제어</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="216"/>
       <source>Boundary box</source>
-      <translation type="unfinished">Boundary box</translation>
+      <translation>경계 상자</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="246"/>
       <source>Stock to leave (XY)</source>
-      <translation type="unfinished">Stock to leave (XY)</translation>
+      <translation>남길 스톡(XY)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="266"/>
       <source>Depth offset (Z)</source>
-      <translation type="unfinished">Depth offset (Z)</translation>
+      <translation>깊이 오프셋(Z)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="296"/>
       <source>Avoid faces overlap</source>
-      <translation type="unfinished">Avoid faces overlap</translation>
+      <translation>면 겹침 회피</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="319"/>
       <source>Clearing Options</source>
-      <translation type="unfinished">Clearing Options</translation>
+      <translation>클리어링 옵션</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="367"/>
       <source>Pattern angle</source>
-      <translation type="unfinished">Pattern angle</translation>
+      <translation>패턴 각도</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="387"/>
       <source>Reverse cut pattern</source>
-      <translation type="unfinished">Reverse cut pattern</translation>
+      <translation>절삭 패턴 반전</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="394"/>
       <source>Clear planar only</source>
-      <translation type="unfinished">Clear planar only</translation>
+      <translation>평면만 클리어링</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="401"/>
       <source>Ignore Outer</source>
-      <translation type="unfinished">Ignore Outer</translation>
+      <translation>외곽 무시</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="408"/>
       <source>Fill selected holes</source>
-      <translation type="unfinished">Fill selected holes</translation>
+      <translation>선택한 홀 채우기</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="425"/>
       <source>Optimization</source>
-      <translation type="unfinished">Optimization</translation>
+      <translation>최적화</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="470"/>
       <source>Adaptive Pattern Settings</source>
-      <translation type="unfinished">Adaptive Pattern Settings</translation>
+      <translation>적응형 패턴 설정</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="506"/>
       <source>Keep tool down threshold</source>
-      <translation type="unfinished">Keep tool down threshold</translation>
+      <translation>툴 다운 유지 임계값</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="526"/>
       <source>Helix max ramp angle</source>
-      <translation type="unfinished">Helix max ramp angle</translation>
+      <translation>나선 최대 램프 각도</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="572"/>
       <source>Force inside-out</source>
-      <translation type="unfinished">Force inside-out</translation>
+      <translation>안쪽에서 바깥쪽으로 강제</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="579"/>
       <source>Finishing profile</source>
-      <translation type="unfinished">Finishing profile</translation>
+      <translation>마무리 프로파일</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="234"/>
@@ -1338,7 +1338,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="546"/>
       <source>Helix max diameter</source>
-      <translation type="unfinished">Helix max diameter</translation>
+      <translation>나선 최대 지름</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="382"/>
@@ -1381,42 +1381,42 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="37"/>
       <source>Reverse the cut direction (enters at the deep end)</source>
-      <translation type="unfinished">Reverse the cut direction (enters at the deep end)</translation>
+      <translation>절삭 방향을 반전합니다(깊은 쪽 끝에서 진입)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="40"/>
       <source>Reverse Direction</source>
-      <translation type="unfinished">Reverse Direction</translation>
+      <translation>방향 반전</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="48"/>
       <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
-      <translation type="unfinished">Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</translation>
+      <translation>플루트가 깊이에서 끝날 때(막힌 끝) 경로 끝을 툴 반지름만큼 뒤로 당깁니다. 경로가 스톡 표면까지 램프로 다시 올라가는 경우에는 효과가 없습니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="51"/>
       <source>Blind End Compensation</source>
-      <translation type="unfinished">Blind End Compensation</translation>
+      <translation>막힌 끝 보정</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="59"/>
       <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</source>
-      <translation type="unfinished">Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</translation>
+      <translation>접선 연속으로 만나는 연결된 모서리(동일 직선상의 선 또는 매끄럽게 이어진 곡선)를 하나의 플루트 경로로 병합합니다. 선택한 각 모서리를 독립된 플루트 경로로 유지하려면 선택을 해제합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="62"/>
       <source>Combine Tangent Segments</source>
-      <translation type="unfinished">Combine Tangent Segments</translation>
+      <translation>접선 세그먼트 결합</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="70"/>
       <source>Axial Stock to Leave</source>
-      <translation type="unfinished">Axial Stock to Leave</translation>
+      <translation>축 방향 남길 스톡</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="77"/>
       <source>Stock to leave in the axial (depth) direction</source>
-      <translation type="unfinished">Stock to leave in the axial (depth) direction</translation>
+      <translation>축 방향(깊이 방향)으로 남길 스톡입니다</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="80"/>
@@ -1438,62 +1438,62 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="107"/>
       <source>2D Fluting (flat wire selected)</source>
-      <translation type="unfinished">2D Fluting (flat wire selected)</translation>
+      <translation>2D 플루팅(평평한 와이어 선택됨)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="110"/>
       <source>font-weight: bold;</source>
-      <translation type="unfinished">font-weight: bold;</translation>
+      <translation>font-weight: bold;</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="118"/>
       <source>Fluting Type</source>
-      <translation type="unfinished">Fluting Type</translation>
+      <translation>플루팅 유형</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="125"/>
       <source>Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</source>
-      <translation type="unfinished">Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</translation>
+      <translation>평평한(2D) 와이어의 Z 프로파일입니다. RampFull은 전체 길이에 걸쳐 램프하고, RampStart는 진입부만 램프하며, RampStartEnd는 진입부와 진출부를 램프합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="133"/>
       <source>Ramp Type</source>
-      <translation type="unfinished">Ramp Type</translation>
+      <translation>램프 유형</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="140"/>
       <source>Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</source>
-      <translation type="unfinished">Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</translation>
+      <translation>Z 램프의 형상입니다. Linear는 일정한 속도로 플런지하고, S-Curve는 양 끝을 부드럽게 완화하며(smoothstep), Smooth는 경사 진입 후 바닥에 접하고, Fillet은 바닥으로 접선 방향으로 말려 들어가 둥근 바닥을 만듭니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="148"/>
       <source>Ramp Length Type</source>
-      <translation type="unfinished">Ramp Length Type</translation>
+      <translation>램프 길이 유형</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="155"/>
       <source>Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</source>
-      <translation type="unfinished">Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</translation>
+      <translation>램프 크기를 램프 길이와 램프 % 중 무엇으로 정할지 지정합니다. 두 값은 서로 독립적이며, 선택한 하나만 사용되고 선택한 모든 와이어에 적용됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="163"/>
       <source>Ramp Length</source>
-      <translation type="unfinished">Ramp Length</translation>
+      <translation>램프 길이</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="170"/>
       <source>Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</source>
-      <translation type="unfinished">Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</translation>
+      <translation>각 램프 세그먼트의 길이(mm)입니다. 램프 길이 유형이 길이로 설정된 경우에 사용됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="181"/>
       <source>Ramp %</source>
-      <translation type="unfinished">Ramp %</translation>
+      <translation>램프 %</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="188"/>
       <source>Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</source>
-      <translation type="unfinished">Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</translation>
+      <translation>각 와이어 자체 길이에 대한 백분율로 나타낸 램프 크기입니다. 램프 길이 유형이 백분율로 설정된 경우에 사용되며, 선택한 모든 와이어에 개별적으로 적용됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="197"/>
@@ -1503,12 +1503,12 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="205"/>
       <source>Reverse which end of the flat wire is the ramp entry point.</source>
-      <translation type="unfinished">Reverse which end of the flat wire is the ramp entry point.</translation>
+      <translation>평평한 와이어의 어느 끝을 램프 진입점으로 할지 반전합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpFluteEdit.ui" line="208"/>
       <source>Flip Start</source>
-      <translation type="unfinished">Flip Start</translation>
+      <translation>시작 뒤집기</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDeburrEdit.ui" line="113"/>
@@ -1549,22 +1549,22 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="105"/>
       <source>Tool tip</source>
-      <translation type="unfinished">Tool tip</translation>
+      <translation>툴 팁</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="110"/>
       <source>2x tool tip</source>
-      <translation type="unfinished">2x tool tip</translation>
+      <translation>툴 팁 2배</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="135"/>
       <source>Peck depth</source>
-      <translation type="unfinished">Peck depth</translation>
+      <translation>펙 깊이</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="145"/>
       <source>Peck retract</source>
-      <translation type="unfinished">Peck retract</translation>
+      <translation>펙 리트렉트</translation>
     </message>
     <message>
       <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
@@ -1575,7 +1575,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="112"/>
       <source>Retract</source>
-      <translation type="unfinished">Retract</translation>
+      <translation>리트렉트</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
@@ -1650,47 +1650,47 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="140"/>
       <source>Radial stock to leave (outer)</source>
-      <translation type="unfinished">Radial stock to leave (outer)</translation>
+      <translation>반경 방향 남길 스톡(외측)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="150"/>
       <source>Radial stock to leave (inner)</source>
-      <translation type="unfinished">Radial stock to leave (inner)</translation>
+      <translation>반경 방향 남길 스톡(내측)</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="173"/>
       <source>Define cone angle if all base geometry is Part.Cone and all surfaces has identical angle</source>
-      <translation type="unfinished">Define cone angle if all base geometry is Part.Cone and all surfaces has identical angle</translation>
+      <translation>모든 기본 지오메트리가 Part.Cone이고 모든 표면의 각도가 동일한 경우 원뿔 각도를 정의합니다</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="185"/>
       <source>Starting angle</source>
-      <translation type="unfinished">Starting angle</translation>
+      <translation>시작 각도</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="195"/>
       <source>Spiral mill</source>
-      <translation type="unfinished">Spiral mill</translation>
+      <translation>나선형 밀링</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="202"/>
       <source>Single helix</source>
-      <translation type="unfinished">Single helix</translation>
+      <translation>단일 나선</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="209"/>
       <source>Override arc feed rate</source>
-      <translation type="unfinished">Override arc feed rate</translation>
+      <translation>호 피드 속도 재정의</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="216"/>
       <source>Start from bottom</source>
-      <translation type="unfinished">Start from bottom</translation>
+      <translation>바닥에서 시작</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="223"/>
       <source>Retract from wall</source>
-      <translation type="unfinished">Retract from wall</translation>
+      <translation>벽에서 리트렉트</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketExtEdit.ui" line="58"/>
@@ -1798,7 +1798,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageToolControllerEdit.ui" line="54"/>
       <source>The coolant mode to be used for this operation</source>
-      <translation type="unfinished">The coolant mode to be used for this operation</translation>
+      <translation>이 작업에 사용할 쿨런트 모드입니다</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="79"/>
@@ -1810,7 +1810,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
       <source>Start at</source>
-      <translation type="unfinished">Start at</translation>
+      <translation>시작 위치</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
@@ -1843,13 +1843,13 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
       <source>Finishing passes</source>
-      <translation type="unfinished">Finishing passes</translation>
+      <translation>마무리 패스</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
       <source>Finishing offset</source>
-      <translation type="unfinished">Finishing offset</translation>
+      <translation>마무리 오프셋</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
@@ -1857,20 +1857,20 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
       <source>Radial stock to leave</source>
-      <translation type="unfinished">Radial stock to leave</translation>
+      <translation>반경 방향 남길 스톡</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
       <source>Retract threshold</source>
-      <translation type="unfinished">Retract threshold</translation>
+      <translation>리트렉트 임계값</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
       <source>Finishing one step down</source>
-      <translation type="unfinished">Finishing one step down</translation>
+      <translation>마무리 한 단계 아래</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
@@ -1920,12 +1920,12 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpProbeEdit.ui" line="69"/>
       <source>X offset</source>
-      <translation>X 편위</translation>
+      <translation>X 오프셋</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProbeEdit.ui" line="83"/>
       <source>Y offset</source>
-      <translation>Y 편위</translation>
+      <translation>Y 오프셋</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProbeEdit.ui" line="106"/>
@@ -1980,7 +1980,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="87"/>
       <source>Toggle retract threshold between 0 and tool diameter</source>
-      <translation type="unfinished">Toggle retract threshold between 0 and tool diameter</translation>
+      <translation>리트렉트 임계값을 0과 툴 직경 사이에서 전환합니다</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="176"/>
@@ -1995,7 +1995,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="197"/>
       <source>Use longest edge</source>
-      <translation type="unfinished">Use longest edge</translation>
+      <translation>가장 긴 모서리 사용</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="88"/>
@@ -2214,7 +2214,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="86"/>
       <source>Approximation</source>
-      <translation type="unfinished">Approximation</translation>
+      <translation>근사</translation>
     </message>
     <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
@@ -2272,7 +2272,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
       <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
-      <translation type="unfinished">The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</translation>
+      <translation>연속된 패스 사이에서 절삭 툴이 옆으로 이동하는 거리*입니다(*툴 직경에 대한 백분율).</translation>
     </message>
     <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
@@ -2337,7 +2337,7 @@ Does not affect the toolpath point spacing (Sample Interval).</translation>
     <message>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="158"/>
       <source>Depth offset</source>
-      <translation>깊이 편위</translation>
+      <translation>깊이 오프셋</translation>
     </message>
     <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
@@ -2421,7 +2421,7 @@ Default: OpToolDiameter</source>
     <message>
       <location filename="../panels/SetupGlobal.ui" line="103"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="80"/>
@@ -2660,7 +2660,7 @@ Default: 3 mm</source>
     <message>
       <location filename="../panels/ToolEditor.ui" line="67"/>
       <source>Length offset</source>
-      <translation>길이 편위</translation>
+      <translation>길이 오프셋</translation>
     </message>
     <message>
       <location filename="../panels/ToolEditor.ui" line="103"/>
@@ -2788,72 +2788,72 @@ If the radius is bigger than that which the tag shape itself supports, the resul
     <message>
       <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
       <source>Axial stock to leave</source>
-      <translation type="unfinished">Axial stock to leave</translation>
+      <translation>축 방향 남길 스톡</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
       <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
-      <translation type="unfinished">Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</translation>
+      <translation>클라이밍: 회전축이 양의 방향으로 전진합니다. 컨벤셔널: 회전축이 음의 방향으로 전진합니다. 절삭 이동에서 A의 부호에 영향을 주므로, 장비에서 커터가 재료에 물리는 방식에 맞게 선택합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
       <source>Cut Pattern</source>
-      <translation type="unfinished">Cut Pattern</translation>
+      <translation>절삭 패턴</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
       <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
-      <translation type="unfinished">Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</translation>
+      <translation>Spiral: 연속 나선형 스윕으로, 가장 빠르고 표면 연속성이 가장 좋습니다. Parallel: 각도 방향으로 스탭오버하는 축 방향 지그재그 패스입니다. Rings: 축 방향으로 스탭오버하는 완전 회전 링입니다. 세 가지 모두 연속 4축 XYZA 동작을 생성합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
       <source>Feed Mode</source>
-      <translation type="unfinished">Feed Mode</translation>
+      <translation>피드 모드</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
       <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
-      <translation type="unfinished">How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</translation>
+      <translation>툴 컨트롤러의 HorizFeed를 해석하는 방식입니다. Axial Only: 모든 절삭 이동에 F=HorizFeed를 출력하며, 회전축이 따라가는 방식은 컨트롤러 자체의 피드 계산이 결정합니다. G-code의 F 값은 일정합니다. Surface Speed: 커터 접점이 표면을 따라 HorizFeed(mm/min)를 유지하도록 이동마다 F를 조정합니다. F = HorizFeed × 360 / (2π·r). F는 반지름에 따라 달라지며 최대 피드로 제한됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
       <source>Start X</source>
-      <translation type="unfinished">Start X</translation>
+      <translation>시작 X</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
       <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
-      <translation type="unfinished">Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</translation>
+      <translation>회전축을 따른 축 방향 시작 위치(mm)입니다. 표면 가공 영역의 아래쪽 끝을 정의합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
       <source>Stop X</source>
-      <translation type="unfinished">Stop X</translation>
+      <translation>정지 X</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
       <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
-      <translation type="unfinished">Axial stop position along the rotary axis (mm). Must be greater than Start X.</translation>
+      <translation>회전축을 따른 축 방향 정지 위치(mm)입니다. 시작 X보다 커야 합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
       <source>Start Angle</source>
-      <translation type="unfinished">Start Angle</translation>
+      <translation>시작 각도</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
       <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
-      <translation type="unfinished">Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</translation>
+      <translation>각도 시작 위치(도, 누적 각도)입니다. 회전축이 시작하는 위치이며, 일부 회전 구간만 표면 가공할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
       <source>Stop Angle</source>
-      <translation type="unfinished">Stop Angle</translation>
+      <translation>정지 각도</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
       <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
-      <translation type="unfinished">Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</translation>
+      <translation>각도 정지 위치(도, 누적 각도)입니다. 360이면 한 바퀴 전체를 가공합니다. 장비의 회전축 한계를 초과하면 실행 시 경고합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
@@ -2863,47 +2863,47 @@ If the radius is bigger than that which the tag shape itself supports, the resul
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
       <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
-      <translation type="unfinished">Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</translation>
+      <translation>한 바퀴 회전당 축 방향 전진량(mm)입니다. Spiral: 피치입니다. Rings: 링 사이의 거리입니다. Parallel: 각도 스탭오버도 결정하며, StepOver / max_radius로 계산됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
       <source>Angular Resolution</source>
-      <translation type="unfinished">Angular Resolution</translation>
+      <translation>각도 해상도</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
       <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
-      <translation type="unfinished">Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</translation>
+      <translation>절삭 방향을 따른 각도 샘플 밀도(도)입니다. 작을수록 표면은 매끄러워지지만 G-code가 늘어납니다. 일반적으로 5–15°입니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
       <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
-      <translation type="unfinished">How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</translation>
+      <translation>이 작업에서 벽면에 남길 스톡의 양입니다. 마무리 여유로는 작은 양수 값을 사용하며, 0이면 표면까지 바로 절삭합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
       <source>Max Feed</source>
-      <translation type="unfinished">Max Feed</translation>
+      <translation>최대 피드</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
       <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
-      <translation type="unfinished">Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</translation>
+      <translation>절삭 이동에서 출력되는 유효 회전 피드 속도의 상한입니다(mm/min). 절삭이 중심선에 가까워질 때 회전축이 임의로 빠르게 회전하도록 요구받지 않게 합니다. 0 = 설정 안 함이며, 이 경우 max(HorizRapid, VertRapid, 1000)을 사용합니다. 피드 모드 = Surface Speed일 때는 회전축이 이 상한에 머물도록 표면 피드를 낮추며, 제한된 경우는 경로 끝에서 로그에 요약됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
       <source>Restrict to Selected Faces</source>
-      <translation type="unfinished">Restrict to Selected Faces</translation>
+      <translation>선택한 면으로 제한</translation>
     </message>
     <message>
       <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
       <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
-      <translation type="unfinished">When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</translation>
+      <translation>선택하면 툴패스를 부품에서 선택한 면이 투영된 (축 방향, 각도) 영역으로 제한합니다. 선택하지 않으면 툴패스가 시작 X…정지 X / 시작 각도…정지 각도 범위 전체를 가공합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="20"/>
       <source>Post Process Output</source>
-      <translation type="unfinished">Post Process Output</translation>
+      <translation>출력 후처리</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="23"/>
@@ -2915,24 +2915,24 @@ and converting feed rate from an internal system to the current units.
 Post processing the commands is useful for freecad macros and using similar code on multiple machines.
 Use ! at the start of the line to individually disable post processing on a given line. Eg.
 !#101 = 2</source>
-      <translation type="unfinished">Post processing can reformat G-code added in custom operations.
-This includes reordering parameters, stripping unsupported parameters,
-changing the number of decimals behind numbers
-and converting feed rate from an internal system to the current units.
+      <translation>후처리는 사용자 정의 작업에 추가된 G-code의 형식을 다시 지정할 수 있습니다.
+여기에는 매개변수 재정렬, 지원되지 않는 매개변수 제거,
+숫자의 소수점 자릿수 변경,
+내부 단위계의 피드 속도를 현재 단위로 변환하는 작업이 포함됩니다.
 
-Post processing the commands is useful for freecad macros and using similar code on multiple machines.
-Use ! at the start of the line to individually disable post processing on a given line. Eg.
+명령 후처리는 FreeCAD 매크로나 여러 장비에서 비슷한 코드를 사용할 때 유용합니다.
+특정 줄의 후처리를 개별적으로 비활성화하려면 줄 맨 앞에 !를 사용합니다. 예:
 !#101 = 2</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="40"/>
       <source>G-code source</source>
-      <translation type="unfinished">G-code source</translation>
+      <translation>G-code 소스</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="47"/>
       <source>Select source of the G-code</source>
-      <translation type="unfinished">Select source of the G-code</translation>
+      <translation>G-code의 소스를 선택합니다</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="51"/>
@@ -2947,7 +2947,7 @@ Use ! at the start of the line to individually disable post processing on a give
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="86"/>
       <source>Enter the filename containing the G-code</source>
-      <translation type="unfinished">Enter the filename containing the G-code</translation>
+      <translation>G-code가 들어 있는 파일명을 입력합니다</translation>
     </message>
   </context>
   <context>
@@ -3090,7 +3090,7 @@ See the file save policy below on how to deal with name conflicts.</source>
     <message>
       <location filename="../preferences/PathJob.ui" line="61"/>
       <source>Sanity report output file</source>
-      <translation type="unfinished">Sanity report output file</translation>
+      <translation>정합성 보고서 출력 파일</translation>
     </message>
     <message>
       <location filename="../preferences/PathJob.ui" line="96"/>
@@ -3248,47 +3248,47 @@ See the file save policy below on how to deal with name conflicts.</source>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="36"/>
       <source>Tool Bit Shape Drawing</source>
-      <translation type="unfinished">Tool Bit Shape Drawing</translation>
+      <translation>툴비트 형상 그리기</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="48"/>
       <source>Dimension color (light theme)</source>
-      <translation type="unfinished">Dimension color (light theme)</translation>
+      <translation>치수 색상(밝은 테마)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="55"/>
       <source>Color of the dimension lines and labels on a light theme</source>
-      <translation type="unfinished">Color of the dimension lines and labels on a light theme</translation>
+      <translation>밝은 테마에서 치수선과 레이블의 색상입니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="81"/>
       <source>Dimension color (dark theme)</source>
-      <translation type="unfinished">Dimension color (dark theme)</translation>
+      <translation>치수 색상(어두운 테마)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="88"/>
       <source>Color of the dimension lines and labels on a dark theme</source>
-      <translation type="unfinished">Color of the dimension lines and labels on a dark theme</translation>
+      <translation>어두운 테마에서 치수선과 레이블의 색상입니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="114"/>
       <source>Dimension highlight color</source>
-      <translation type="unfinished">Dimension highlight color</translation>
+      <translation>치수 강조 색상</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="121"/>
       <source>Color of the dimension the mouse is pointing at</source>
-      <translation type="unfinished">Color of the dimension the mouse is pointing at</translation>
+      <translation>마우스가 가리키는 치수의 색상입니다</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="147"/>
       <source>Tool artwork brightness (dark theme)</source>
-      <translation type="unfinished">Tool artwork brightness (dark theme)</translation>
+      <translation>툴 그림 밝기(어두운 테마)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="154"/>
       <source>How brightly the tool itself is drawn on a dark theme. The artwork is drawn for a white page, so it is dimmed to keep it from glaring.</source>
-      <translation type="unfinished">How brightly the tool itself is drawn on a dark theme. The artwork is drawn for a white page, so it is dimmed to keep it from glaring.</translation>
+      <translation>어두운 테마에서 툴 자체를 얼마나 밝게 그릴지 지정합니다. 그림은 흰 페이지를 기준으로 그려지므로 눈부시지 않도록 어둡게 표시됩니다.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="216"/>
@@ -3373,16 +3373,16 @@ See the file save policy below on how to deal with name conflicts.</source>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="582"/>
       <source>Maximum lines of G-code to use highlighter</source>
-      <translation type="unfinished">Maximum lines of G-code to use highlighter</translation>
+      <translation>강조 표시를 사용할 G-code 최대 줄 수</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="589"/>
       <source>Limits lines of G-code which will allow to use highlighter.
 Decrease value if gets perfomance problem in Inspect or export G-code windows.
 Set to zero to disable G-code highlighter.</source>
-      <translation type="unfinished">Limits lines of G-code which will allow to use highlighter.
-Decrease value if gets perfomance problem in Inspect or export G-code windows.
-Set to zero to disable G-code highlighter.</translation>
+      <translation>강조 표시를 사용할 수 있는 G-code 줄 수를 제한합니다.
+검사 또는 G-code 내보내기 창에서 성능 문제가 생기면 값을 줄입니다.
+G-code 강조 표시를 비활성화하려면 0으로 설정합니다.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsPathColor.ui" line="188"/>
@@ -3573,7 +3573,7 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/DogboneEdit.ui" line="48"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select desired style of the bone dressup:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Dogbone&lt;/span&gt; … take the shortest path to cover the corner,&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;T-bone&lt;/span&gt; … extend a certain direction until corner is covered&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select desired style of the bone dressup:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Dogbone&lt;/span&gt; … take the shortest path to cover the corner,&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;T-bone&lt;/span&gt; … extend a certain direction until corner is covered&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;본 드레스업의 원하는 스타일을 선택합니다:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;Dogbone&lt;/span&gt; … 코너를 덮는 가장 짧은 경로를 택합니다,&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;T-bone&lt;/span&gt; … 코너가 덮일 때까지 특정 방향으로 연장합니다&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../panels/DogboneEdit.ui" line="52"/>
@@ -3628,7 +3628,7 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/DogboneEdit.ui" line="114"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Determines the incision length of the bone to be inserted into the profile.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;adaptive&lt;/span&gt; … the length is adapted to cover the corner based on the angle of its edges, taking the current tool radius into account (default)&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;fixed&lt;/span&gt; … is the same as adaptive for straight angles. For T-bones it&apos;s the radius of the tool (R) and for dogbones it&apos;s R * (2/√2 - 1).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;custom&lt;/span&gt; … lets you specify a custom (fixed) length below&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Determines the incision length of the bone to be inserted into the profile.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;adaptive&lt;/span&gt; … the length is adapted to cover the corner based on the angle of its edges, taking the current tool radius into account (default)&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;fixed&lt;/span&gt; … is the same as adaptive for straight angles. For T-bones it&apos;s the radius of the tool (R) and for dogbones it&apos;s R * (2/√2 - 1).&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;custom&lt;/span&gt; … lets you specify a custom (fixed) length below&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;프로파일에 삽입할 본의 절입 길이를 결정합니다.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;adaptive&lt;/span&gt; … 현재 툴 반지름을 고려하여 모서리 각도에 따라 코너를 덮도록 길이를 조정합니다(기본값)&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;fixed&lt;/span&gt; … 직각에서는 adaptive와 같습니다. T-bone에서는 툴 반지름(R)이고 dogbone에서는 R * (2/√2 - 1)입니다.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600; font-style:italic;"&gt;custom&lt;/span&gt; … 아래에 사용자 정의 (고정) 길이를 지정할 수 있습니다&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../panels/DogboneEdit.ui" line="121"/>
@@ -3678,7 +3678,7 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/DragKnifeEdit.ui" line="37"/>
       <source>Offset distance</source>
-      <translation>편위 거리</translation>
+      <translation>오프셋 거리</translation>
     </message>
     <message>
       <location filename="../panels/DragKnifeEdit.ui" line="44"/>
@@ -3733,7 +3733,7 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="101"/>
       <source>Remove all tags from list</source>
-      <translation type="unfinished">Remove all tags from list</translation>
+      <translation>목록에서 모든 태그를 제거합니다</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="104"/>
@@ -3743,7 +3743,7 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="111"/>
       <source>Remove selected tag from list</source>
-      <translation type="unfinished">Remove selected tag from list</translation>
+      <translation>목록에서 선택한 태그를 제거합니다</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="114"/>
@@ -3753,12 +3753,12 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="121"/>
       <source>Edit position of selected tag</source>
-      <translation type="unfinished">Edit position of selected tag</translation>
+      <translation>선택한 태그의 위치를 편집합니다</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="131"/>
       <source>Replace all tags by tags from another DressupTag</source>
-      <translation type="unfinished">Replace all tags by tags from another DressupTag</translation>
+      <translation>모든 태그를 다른 DressupTag의 태그로 바꿉니다</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="134"/>
@@ -3768,17 +3768,17 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="141"/>
       <source>Enable/disable all tags</source>
-      <translation type="unfinished">Enable/disable all tags</translation>
+      <translation>모든 태그를 활성화/비활성화합니다</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="144"/>
       <source>Enable All</source>
-      <translation type="unfinished">Enable All</translation>
+      <translation>모두 활성화</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="177"/>
       <source>Add new tags</source>
-      <translation type="unfinished">Add new tags</translation>
+      <translation>새 태그 추가</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="180"/>
@@ -3808,7 +3808,7 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="325"/>
       <source>Minimum number of tags per short wire</source>
-      <translation type="unfinished">Minimum number of tags per short wire</translation>
+      <translation>짧은 와이어당 최소 태그 수</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="335"/>
@@ -3818,17 +3818,17 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="348"/>
       <source>Maximum number of tags per long wire</source>
-      <translation type="unfinished">Maximum number of tags per long wire</translation>
+      <translation>긴 와이어당 최대 태그 수</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="358"/>
       <source>Create the specified number of tags for each bottom wire</source>
-      <translation type="unfinished">Create the specified number of tags for each bottom wire</translation>
+      <translation>각 바닥 와이어에 지정한 수만큼 태그를 만듭니다</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="361"/>
       <source>Replace Existing Tags</source>
-      <translation type="unfinished">Replace Existing Tags</translation>
+      <translation>기존 태그 바꾸기</translation>
     </message>
     <message>
       <location filename="../panels/HoldingTagsEdit.ui" line="34"/>
@@ -3937,7 +3937,7 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/TaskPathSimulator.ui" line="300"/>
       <source>* Note: Volumetric simulation, inaccuracies are inherent</source>
-      <translation type="unfinished">* Note: Volumetric simulation, inaccuracies are inherent</translation>
+      <translation>* 참고: 체적 시뮬레이션이므로 부정확성이 내재되어 있습니다</translation>
     </message>
     <message>
       <location filename="../panels/TaskPathSimulator.ui" line="118"/>
@@ -3967,12 +3967,12 @@ Set to zero to disable G-code highlighter.</translation>
     <message>
       <location filename="../panels/TaskCAMSimulator.ui" line="127"/>
       <source>Set default state in accordance with operations visibility</source>
-      <translation type="unfinished">Set default state in accordance with operations visibility</translation>
+      <translation>작업의 표시 여부에 따라 기본 상태를 설정합니다</translation>
     </message>
     <message>
       <location filename="../panels/TaskCAMSimulator.ui" line="130"/>
       <source>Follow operations visibility</source>
-      <translation type="unfinished">Follow operations visibility</translation>
+      <translation>작업 표시 여부 따르기</translation>
     </message>
   </context>
   <context>
@@ -4355,12 +4355,12 @@ If &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; is se
     <message>
       <location filename="../panels/PathEdit.ui" line="62"/>
       <source>Sets the stock creation method: box (explicit dimensions), cylinder, bounding box extension of the model (default), or an existing solid from the document.</source>
-      <translation type="unfinished">Sets the stock creation method: box (explicit dimensions), cylinder, bounding box extension of the model (default), or an existing solid from the document.</translation>
+      <translation>스톡 생성 방식을 설정합니다: 박스(명시적 치수), 원통, 모델의 바운딩 박스 확장(기본값) 또는 문서의 기존 솔리드.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="95"/>
       <source>Recreates the stock from the current settings. Useful after changing the model bounding box or stock parameters.</source>
-      <translation type="unfinished">Recreates the stock from the current settings. Useful after changing the model bounding box or stock parameters.</translation>
+      <translation>현재 설정으로 스톡을 다시 만듭니다. 모델 바운딩 박스나 스톡 매개변수를 변경한 후에 유용합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="222"/>
@@ -4370,37 +4370,37 @@ If &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; is se
     <message>
       <location filename="../panels/PathEdit.ui" line="302"/>
       <source>Assign Material</source>
-      <translation type="unfinished">Assign Material</translation>
+      <translation>재질 지정</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="333"/>
       <source>Stock material currently assigned. Click the material button to change.</source>
-      <translation type="unfinished">Stock material currently assigned. Click the material button to change.</translation>
+      <translation>현재 지정된 스톡 재질입니다. 변경하려면 재질 버튼을 클릭합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="351"/>
       <source>Selection Target</source>
-      <translation type="unfinished">Selection Target</translation>
+      <translation>선택 대상</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="360"/>
       <source>Set selection target to Model; stock becomes unselectable</source>
-      <translation type="unfinished">Set selection target to Model; stock becomes unselectable</translation>
+      <translation>선택 대상을 모델로 설정합니다. 스톡은 선택할 수 없게 됩니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="381"/>
       <source>Set selection target to Stock; model becomes unselectable</source>
-      <translation type="unfinished">Set selection target to Stock; model becomes unselectable</translation>
+      <translation>선택 대상을 스톡으로 설정합니다. 모델은 선택할 수 없게 됩니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="412"/>
       <source>Origin &amp;&amp; Alignment</source>
-      <translation type="unfinished">Origin &amp;&amp; Alignment</translation>
+      <translation>원점 &amp;&amp; 정렬</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="421"/>
       <source>Moves the selection to the origin point</source>
-      <translation type="unfinished">Moves the selection to the origin point</translation>
+      <translation>선택 항목을 원점으로 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="442"/>
@@ -4408,60 +4408,60 @@ If &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; is se
 of an edge (or arc center), or the center of the selected face.
 The Selection Target buttons control whether the selection comes
 from the model or the stock.</source>
-      <translation type="unfinished">Sets the origin point to a selected point: a vertex, the center
-of an edge (or arc center), or the center of the selected face.
-The Selection Target buttons control whether the selection comes
-from the model or the stock.</translation>
+      <translation>원점을 선택한 점으로 설정합니다: 꼭짓점, 모서리의 중심(또는 호 중심),
+또는 선택한 면의 중심.
+선택 대상 버튼으로 선택 항목을 모델에서 가져올지
+스톡에서 가져올지 지정합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="463"/>
       <source>Center XYZ in Stock</source>
-      <translation type="unfinished">Center XYZ in Stock</translation>
+      <translation>스톡에서 XYZ 중앙 배치</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="466"/>
       <source>Centers the model in the stock in X, Y and Z</source>
-      <translation type="unfinished">Centers the model in the stock in X, Y and Z</translation>
+      <translation>모델을 스톡의 X, Y, Z 방향 중앙에 배치합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="484"/>
       <source>Center XY in Stock</source>
-      <translation type="unfinished">Center XY in Stock</translation>
+      <translation>스톡에서 XY 중앙 배치</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="487"/>
       <source>Centers the model in the stock in X and Y; Z is unchanged</source>
-      <translation type="unfinished">Centers the model in the stock in X and Y; Z is unchanged</translation>
+      <translation>모델을 스톡의 X, Y 방향 중앙에 배치합니다. Z는 변경되지 않습니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="508"/>
       <source>Rotates the model so a picked edge becomes the X-axis</source>
-      <translation type="unfinished">Rotates the model so a picked edge becomes the X-axis</translation>
+      <translation>선택한 모서리가 X축이 되도록 모델을 회전합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="529"/>
       <source>Rotates the model so a picked edge becomes the Y-axis</source>
-      <translation type="unfinished">Rotates the model so a picked edge becomes the Y-axis</translation>
+      <translation>선택한 모서리가 Y축이 되도록 모델을 회전합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="550"/>
       <source>Rotates the model so a picked edge becomes the Z-axis</source>
-      <translation type="unfinished">Rotates the model so a picked edge becomes the Z-axis</translation>
+      <translation>선택한 모서리가 Z축이 되도록 모델을 회전합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="571"/>
       <source>Translates the model so the picked vertex has X = 0</source>
-      <translation type="unfinished">Translates the model so the picked vertex has X = 0</translation>
+      <translation>선택한 꼭짓점이 X = 0이 되도록 모델을 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="581"/>
       <source>Translates the model so the picked vertex has Y = 0</source>
-      <translation type="unfinished">Translates the model so the picked vertex has Y = 0</translation>
+      <translation>선택한 꼭짓점이 Y = 0이 되도록 모델을 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="591"/>
       <source>Translates the model so the picked vertex has Z = 0</source>
-      <translation type="unfinished">Translates the model so the picked vertex has Z = 0</translation>
+      <translation>선택한 꼭짓점이 Z = 0이 되도록 모델을 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="598"/>
@@ -4473,9 +4473,9 @@ from the model or the stock.</translation>
       <source>When checked, stock follows model translations and rotations
 performed in this dialog. When unchecked, stock can be
 positioned independently of the model.</source>
-      <translation type="unfinished">When checked, stock follows model translations and rotations
-performed in this dialog. When unchecked, stock can be
-positioned independently of the model.</translation>
+      <translation>선택하면 스톡이 이 다이얼로그에서 수행한 모델 이동 및 회전을
+따라갑니다. 선택하지 않으면 스톡을 모델과
+독립적으로 배치할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="613"/>
@@ -4485,7 +4485,7 @@ positioned independently of the model.</translation>
     <message>
       <location filename="../panels/PathEdit.ui" line="668"/>
       <source>X/Y</source>
-      <translation type="unfinished">X/Y</translation>
+      <translation>X/Y</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="675"/>
@@ -4495,37 +4495,37 @@ positioned independently of the model.</translation>
     <message>
       <location filename="../panels/PathEdit.ui" line="712"/>
       <source>Moves the selection along the +Z axis by the step distance</source>
-      <translation type="unfinished">Moves the selection along the +Z axis by the step distance</translation>
+      <translation>선택 항목을 +Z축을 따라 스텝 거리만큼 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="745"/>
       <source>Moves the selection along the -Z axis by the step distance</source>
-      <translation type="unfinished">Moves the selection along the -Z axis by the step distance</translation>
+      <translation>선택 항목을 -Z축을 따라 스텝 거리만큼 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="793"/>
       <source>Moves the selection along the +Y axis by the step distance</source>
-      <translation type="unfinished">Moves the selection along the +Y axis by the step distance</translation>
+      <translation>선택 항목을 +Y축을 따라 스텝 거리만큼 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="826"/>
       <source>Moves the selection along the -X axis by the step distance</source>
-      <translation type="unfinished">Moves the selection along the -X axis by the step distance</translation>
+      <translation>선택 항목을 -X축을 따라 스텝 거리만큼 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="853"/>
       <source>Step distance for model move buttons (in document units)</source>
-      <translation type="unfinished">Step distance for model move buttons (in document units)</translation>
+      <translation>모델 이동 버튼의 스텝 거리(문서 단위)</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="872"/>
       <source>Moves the selection along the +X axis by the step distance</source>
-      <translation type="unfinished">Moves the selection along the +X axis by the step distance</translation>
+      <translation>선택 항목을 +X축을 따라 스텝 거리만큼 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="905"/>
       <source>Moves the selection along the -Y axis by the step distance</source>
-      <translation type="unfinished">Moves the selection along the -Y axis by the step distance</translation>
+      <translation>선택 항목을 -Y축을 따라 스텝 거리만큼 이동합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="944"/>
@@ -4535,12 +4535,12 @@ positioned independently of the model.</translation>
     <message>
       <location filename="../panels/PathEdit.ui" line="974"/>
       <source>Rotates the selection counter-clockwise around the selected axis</source>
-      <translation type="unfinished">Rotates the selection counter-clockwise around the selected axis</translation>
+      <translation>선택 항목을 선택한 축을 중심으로 반시계 방향으로 회전합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1007"/>
       <source>Axis the model is rotated around</source>
-      <translation type="unfinished">Axis the model is rotated around</translation>
+      <translation>모델 회전의 기준이 되는 축</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1011"/>
@@ -4550,17 +4550,17 @@ positioned independently of the model.</translation>
     <message>
       <location filename="../panels/PathEdit.ui" line="1016"/>
       <source>Y Axis</source>
-      <translation type="unfinished">Y Axis</translation>
+      <translation>Y축</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1021"/>
       <source>Z Axis</source>
-      <translation type="unfinished">Z Axis</translation>
+      <translation>Z축</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1038"/>
       <source>Rotation angle applied by each press of the rotate buttons</source>
-      <translation type="unfinished">Rotation angle applied by each press of the rotate buttons</translation>
+      <translation>회전 버튼을 한 번 누를 때마다 적용되는 회전 각도</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1041"/>
@@ -4570,7 +4570,7 @@ positioned independently of the model.</translation>
     <message>
       <location filename="../panels/PathEdit.ui" line="1069"/>
       <source>Rotates the selection clockwise around the selected axis</source>
-      <translation type="unfinished">Rotates the selection clockwise around the selected axis</translation>
+      <translation>선택 항목을 선택한 축을 중심으로 시계 방향으로 회전합니다</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1093"/>
@@ -4578,10 +4578,10 @@ positioned independently of the model.</translation>
 When checked, all selected objects rotate together around
 the center of their combined bounding box. When unchecked,
 each object rotates around its own center.</source>
-      <translation type="unfinished">Only has an effect when more than one object is selected.
-When checked, all selected objects rotate together around
-the center of their combined bounding box. When unchecked,
-each object rotates around its own center.</translation>
+      <translation>둘 이상의 객체를 선택한 경우에만 적용됩니다.
+선택하면 선택한 모든 객체가 전체 바운딩 박스의
+중심을 기준으로 함께 회전합니다. 선택하지 않으면
+각 객체가 자신의 중심을 기준으로 회전합니다.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1169"/>
@@ -4623,7 +4623,7 @@ Default: OpToolDiameter</source>
     <message>
       <location filename="../panels/PathEdit.ui" line="1229"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1239"/>
@@ -4658,17 +4658,17 @@ Default: 3 mm</source>
     <message>
       <location filename="../panels/PathEdit.ui" line="1441"/>
       <source>Machine configuration for this job, drawn from machines available in the asset path. New machines can be added with the New Machine button.</source>
-      <translation type="unfinished">Machine configuration for this job, drawn from machines available in the asset path. New machines can be added with the New Machine button.</translation>
+      <translation>이 작업의 장비 구성으로, 에셋 경로에서 사용 가능한 장비 중에서 가져옵니다. 새 장비는 새 장비 버튼으로 추가할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1448"/>
       <source>New Machine</source>
-      <translation type="unfinished">New Machine</translation>
+      <translation>새 장비</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1451"/>
       <source>Opens the Machine Editor to create a new machine. The new machine will be available for selection once saved.</source>
-      <translation type="unfinished">Opens the Machine Editor to create a new machine. The new machine will be available for selection once saved.</translation>
+      <translation>새 장비를 만들기 위해 장비 편집기를 엽니다. 새 장비는 저장한 후 선택할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1757"/>
@@ -4750,7 +4750,7 @@ Default: 3 mm</source>
     <message>
       <location filename="../panels/PathEdit.ui" line="1985"/>
       <source>#</source>
-      <translation type="unfinished">#</translation>
+      <translation>#</translation>
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="1990"/>
@@ -4785,7 +4785,7 @@ Default: 3 mm</source>
     <message>
       <location filename="../panels/PathEdit.ui" line="2135"/>
       <source>Operation Defaults</source>
-      <translation type="unfinished">Operation Defaults</translation>
+      <translation>작업 기본값</translation>
     </message>
   </context>
   <context>
@@ -4906,7 +4906,7 @@ Default: 3 mm</source>
     <message>
       <location filename="../../../Path/Op/Util.py" line="732"/>
       <source>Selected tool has no TipAngle, treating as 0</source>
-      <translation type="unfinished">Selected tool has no TipAngle, treating as 0</translation>
+      <translation>선택한 툴에 TipAngle이 없어 0으로 처리합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Util.py" line="739"/>
@@ -4969,7 +4969,7 @@ Default: 3 mm</source>
     <message>
       <location filename="../../../Path/Geom.py" line="938"/>
       <source>combineHorizontalFaces: Zero working area to process</source>
-      <translation type="unfinished">combineHorizontalFaces: Zero working area to process</translation>
+      <translation>combineHorizontalFaces: 처리할 작업 영역이 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Geom.py" line="961"/>
@@ -5047,7 +5047,7 @@ Default: 3 mm</source>
       <location filename="../../../Path/Base/SetupSheet.py" line="222"/>
       <location filename="../../../Path/Base/SetupSheet.py" line="435"/>
       <source>Default collision avoidance strategy for new operations.</source>
-      <translation type="unfinished">Default collision avoidance strategy for new operations.</translation>
+      <translation>새 작업의 기본 충돌 회피 전략입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Boundary.py" line="63"/>
@@ -5076,7 +5076,7 @@ Default: 3 mm</source>
       <location filename="../../../Path/Dressup/Boundary.py" line="112"/>
       <location filename="../../../Path/Dressup/Boundary.py" line="169"/>
       <source>Apply offset to stock shape.</source>
-      <translation type="unfinished">Apply offset to stock shape.</translation>
+      <translation>스톡 형상에 오프셋을 적용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/DogboneII.py" line="203"/>
@@ -5182,8 +5182,8 @@ Can be useful for multi profile operations, e.g. Pocket with ZigZagOffset patter
       <location filename="../../../Path/Dressup/Gui/AxisMap.py" line="142"/>
       <source>The centre of rotation.
 Affects only to Path repesentation in 3d view.</source>
-      <translation type="unfinished">The centre of rotation.
-Affects only to Path repesentation in 3d view.</translation>
+      <translation>회전 중심입니다.
+3D 보기의 경로 표시에만 영향을 줍니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="43"/>
@@ -5275,12 +5275,12 @@ Only for styles: Arc, Line, Perpendicular and Tangent</source>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="120"/>
       <source>Angle of the Lead-In</source>
-      <translation type="unfinished">Angle of the Lead-In</translation>
+      <translation>리드 인의 각도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="126"/>
       <source>Angle of the Lead-Out</source>
-      <translation type="unfinished">Angle of the Lead-Out</translation>
+      <translation>리드 아웃의 각도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="138"/>
@@ -5331,26 +5331,26 @@ Ramp Method 1: Ramp down at rampangle along the path and move backwards to the o
 Ramp Method 2: Travel at start depth along the path and Ramp backwards at rampangle along the path to the original plunge end point.
 Ramp Method 3: Ramp down along the path until traveled half of the Z distance, change direction and ramp backwards to the original plunge end point.
 Ramp Method 4: Ramp down at rampangle along the path, continue with the original path, extend and close the path on the final loop</source>
-      <translation type="unfinished">Select ramping method.
+      <translation>램프 방식을 선택합니다.
 
-Ramp Method 0: Helix like path.
-Ramp Method 1: Ramp down at rampangle along the path and move backwards to the original plunge end point.
-Ramp Method 2: Travel at start depth along the path and Ramp backwards at rampangle along the path to the original plunge end point.
-Ramp Method 3: Ramp down along the path until traveled half of the Z distance, change direction and ramp backwards to the original plunge end point.
-Ramp Method 4: Ramp down at rampangle along the path, continue with the original path, extend and close the path on the final loop</translation>
+램프 방식 0: 나선형 경로입니다.
+램프 방식 1: 경로를 따라 램프 각도로 내려간 후 원래 플런지 끝점까지 뒤로 이동합니다.
+램프 방식 2: 경로를 따라 시작 깊이에서 이동한 후 경로를 따라 램프 각도로 원래 플런지 끝점까지 뒤로 램프합니다.
+램프 방식 3: Z 거리의 절반을 이동할 때까지 경로를 따라 램프로 내려간 후 방향을 바꿔 원래 플런지 끝점까지 뒤로 램프합니다.
+램프 방식 4: 경로를 따라 램프 각도로 내려간 후 원래 경로를 계속 따라가며, 마지막 루프에서 경로를 연장하여 닫습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="93"/>
       <source>The depth where the ramp dressup is enabled.
 Above this depth ramps are not generated, but motion commands are passed through as is.</source>
-      <translation type="unfinished">The depth where the ramp dressup is enabled.
-Above this depth ramps are not generated, but motion commands are passed through as is.</translation>
+      <translation>램프 드레스업이 활성화되는 깊이입니다.
+이 깊이보다 위에서는 램프가 생성되지 않으며, 이동 명령이 그대로 전달됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="99"/>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="185"/>
       <source>Calculate ramp angle from vertical plane</source>
-      <translation type="unfinished">Calculate ramp angle from vertical plane</translation>
+      <translation>수직 평면을 기준으로 램프 각도를 계산합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="82"/>
@@ -5458,7 +5458,7 @@ Above this depth ramps are not generated, but motion commands are passed through
     <message>
       <location filename="../../../Path/Main/Job.py" line="508"/>
       <source>Group of named work planes the Operations can share</source>
-      <translation type="unfinished">Group of named work planes the Operations can share</translation>
+      <translation>작업들이 공유할 수 있는 이름 있는 작업 평면의 그룹입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Job.py" line="544"/>
@@ -5478,7 +5478,7 @@ Above this depth ramps are not generated, but motion commands are passed through
     <message>
       <location filename="../../../Path/Main/Job.py" line="653"/>
       <source>The links to models taken out of the Job, for when they are added back</source>
-      <translation type="unfinished">The links to models taken out of the Job, for when they are added back</translation>
+      <translation>작업에서 빼낸 모델에 대한 링크로, 다시 추가할 때 사용됩니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Job.py" line="811"/>
@@ -5556,7 +5556,7 @@ Above this depth ramps are not generated, but motion commands are passed through
       <location filename="../../../Path/Main/Stock.py" line="330"/>
       <location filename="../../../Path/Main/Stock.py" line="374"/>
       <source>Axis of this stock cylinder</source>
-      <translation type="unfinished">Axis of this stock cylinder</translation>
+      <translation>이 원통 스톡의 축입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Stock.py" line="387"/>
@@ -5587,7 +5587,7 @@ Above this depth ramps are not generated, but motion commands are passed through
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1660"/>
       <source>Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</source>
-      <translation type="unfinished">Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.</translation>
+      <translation>작업에서 바닥에 남길 스톡의 양을 설정합니다. 이 속성은 ModelAwareExperiment가 활성화된 경우에만 사용됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1763"/>
@@ -5609,7 +5609,7 @@ Above this depth ramps are not generated, but motion commands are passed through
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
       <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
-      <translation type="unfinished">The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</translation>
+      <translation>나선의 한 회전에서 허용되는 최대 하강량입니다. 0으로 설정하면 피치 제한이 비활성화됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="171"/>
@@ -5681,7 +5681,7 @@ Larger values (further to the right) will calculate faster; smaller values (furt
     <message>
       <location filename="../../../Path/Op/PocketShape.py" line="90"/>
       <source>Close open area formed by edges or vertical faces by straight line.</source>
-      <translation type="unfinished">Close open area formed by edges or vertical faces by straight line.</translation>
+      <translation>모서리 또는 수직 면으로 형성된 열린 영역을 직선으로 닫습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1909"/>
@@ -5734,13 +5734,13 @@ Retract Height: no collision detection, uses safe height for rapid moves between
 Line of Sight: fastest - checks the path centerline
 Tool Diameter: balanced - checks clearance using the tool diameter
 Tool Shape: safest - checks clearance using the cross section of the tool shape</source>
-      <translation type="unfinished">Method collision detection to create optimal path between areas
+      <translation>영역 사이의 최적 경로를 만들기 위한 충돌 감지 방법입니다
 
-Clearance Height: no collision detection, uses clearance height for rapid moves between areas
-Retract Height: no collision detection, uses safe height for rapid moves between areas
-Line of Sight: fastest - checks the path centerline
-Tool Diameter: balanced - checks clearance using the tool diameter
-Tool Shape: safest - checks clearance using the cross section of the tool shape</translation>
+클리어런스 높이: 충돌 감지 없음, 영역 사이의 급송 이동에 클리어런스 높이를 사용합니다
+리트렉트 높이: 충돌 감지 없음, 영역 사이의 급송 이동에 안전 높이를 사용합니다
+가시선: 가장 빠름 - 경로 중심선을 검사합니다
+툴 직경: 균형 - 툴 직경을 사용하여 여유 공간을 검사합니다
+툴 형상: 가장 안전함 - 툴 형상의 단면을 사용하여 여유 공간을 검사합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="275"/>
@@ -5824,7 +5824,7 @@ Tool Shape: safest - checks clearance using the cross section of the tool shape<
     <message>
       <location filename="../../../Path/Op/Base.py" line="538"/>
       <source>The named work plane this operation works in, shared with other operations of the Job. Its local +Z is the tool axis. Empty means the Job&apos;s own XY, which is ordinary Z-up milling.</source>
-      <translation type="unfinished">The named work plane this operation works in, shared with other operations of the Job. Its local +Z is the tool axis. Empty means the Job&apos;s own XY, which is ordinary Z-up milling.</translation>
+      <translation>이 작업이 수행되는 이름 있는 작업 평면으로, 작업(Job)의 다른 작업들과 공유됩니다. 로컬 +Z가 툴 축입니다. 비어 있으면 작업(Job) 자체의 XY를 의미하며, 일반적인 Z-up 밀링입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
@@ -5889,7 +5889,7 @@ Tool Shape: safest - checks clearance using the cross section of the tool shape<
       <location filename="../../../Path/Op/Custom.py" line="112"/>
       <location filename="../../../Path/Op/Custom.py" line="151"/>
       <source>Pass Custom G-code through Post Processor</source>
-      <translation type="unfinished">Pass Custom G-code through Post Processor</translation>
+      <translation>사용자 정의 G-code를 후처리기로 그대로 전달합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Deburr.py" line="127"/>
@@ -5931,7 +5931,7 @@ Tool Shape: safest - checks clearance using the cross section of the tool shape<
       <location filename="../../../Path/Op/Drilling.py" line="148"/>
       <location filename="../../../Path/Op/Drilling.py" line="288"/>
       <source>G73: small retracts to break the chip, instead of G83&apos;s full retract to clear it</source>
-      <translation type="unfinished">G73: small retracts to break the chip, instead of G83&apos;s full retract to clear it</translation>
+      <translation>G73: G83처럼 완전히 리트렉트하여 칩을 제거하는 대신, 작게 리트렉트하여 칩을 끊습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="158"/>
@@ -5944,8 +5944,8 @@ Tool Shape: safest - checks clearance using the cross section of the tool shape<
       <location filename="../../../Path/Op/Drilling.py" line="316"/>
       <source>R value: height the tool retracts to between pecks and at the end of each canned cycle.
 Not the same as the job&apos;s Retract Height.</source>
-      <translation type="unfinished">R value: height the tool retracts to between pecks and at the end of each canned cycle.
-Not the same as the job&apos;s Retract Height.</translation>
+      <translation>R 값: 펙 사이와 각 고정 사이클 끝에서 툴이 리트렉트하는 높이입니다.
+작업(Job)의 리트렉트 높이와는 다릅니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="206"/>
@@ -5955,38 +5955,38 @@ Not the same as the job&apos;s Retract Height.</translation>
 instead of fully retracting like G98.
 With Clearance Height or Retract Height collision avoidance, a Peck Retract
 below Retract Height is overridden by a climb to Retract Height.</source>
-      <translation type="unfinished">G99: Between holes, retract only to Peck Retract
-(or the operation Retract Height if not pecking)
-instead of fully retracting like G98.
-With Clearance Height or Retract Height collision avoidance, a Peck Retract
-below Retract Height is overridden by a climb to Retract Height.</translation>
+      <translation>G99: 홀 사이에서 G98처럼 완전히 리트렉트하는 대신
+펙 리트렉트(펙을 하지 않으면 작업의 리트렉트 높이)까지만
+리트렉트합니다.
+클리어런스 높이 또는 리트렉트 높이 충돌 회피를 사용하는 경우, 리트렉트 높이보다
+낮은 펙 리트렉트는 리트렉트 높이까지 상승하는 것으로 대체됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="268"/>
       <source>Q value: incremental drill depth per peck before retracting to clear chips</source>
-      <translation type="unfinished">Q value: incremental drill depth per peck before retracting to clear chips</translation>
+      <translation>Q 값: 칩을 제거하기 위해 리트렉트하기 전 펙당 증분 드릴 깊이입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="278"/>
       <source>G73/G83: retract partially between passes to clear chips,
 instead of drilling the full depth in one pass</source>
-      <translation type="unfinished">G73/G83: retract partially between passes to clear chips,
-instead of drilling the full depth in one pass</translation>
+      <translation>G73/G83: 한 번의 패스로 전체 깊이를 드릴링하는 대신,
+패스 사이에 부분적으로 리트렉트하여 칩을 제거합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="297"/>
       <source>P paramter: how long to pause at the bottom of each hole</source>
-      <translation type="unfinished">P paramter: how long to pause at the bottom of each hole</translation>
+      <translation>P 매개변수: 각 홀 바닥에서 일시 정지하는 시간입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="306"/>
       <source>G82: pause at the bottom of each hole before retracting</source>
-      <translation type="unfinished">G82: pause at the bottom of each hole before retracting</translation>
+      <translation>G82: 리트렉트하기 전에 각 홀 바닥에서 일시 정지합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="326"/>
       <source>How far past Final Depth to extend the cut, to fully clear the drill/tap tip&apos;s cone at the target depth</source>
-      <translation type="unfinished">How far past Final Depth to extend the cut, to fully clear the drill/tap tip&apos;s cone at the target depth</translation>
+      <translation>목표 깊이에서 드릴/탭 팁의 원뿔부를 완전히 가공하기 위해 최종 깊이를 지나 절삭을 연장할 거리입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Tapping.py" line="110"/>
@@ -6025,7 +6025,7 @@ instead of drilling the full depth in one pass</translation>
       <location filename="../../../Path/Op/Engrave.py" line="137"/>
       <location filename="../../../Path/Op/Engrave.py" line="201"/>
       <source>Approximate complex curves to arcs and lines</source>
-      <translation type="unfinished">Approximate complex curves to arcs and lines</translation>
+      <translation>복잡한 곡선을 호와 선으로 근사합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Engrave.py" line="148"/>
@@ -6034,28 +6034,28 @@ instead of drilling the full depth in one pass</translation>
 
 Manual - Using order from selection without sorting
 Automatic - Sorting wires by the nearest neighbour method, further improved with 2-opt</source>
-      <translation type="unfinished">Order processing of the wires
+      <translation>와이어의 처리 순서입니다
 
-Manual - Using order from selection without sorting
-Automatic - Sorting wires by the nearest neighbour method, further improved with 2-opt</translation>
+수동(Manual) - 정렬 없이 선택 순서를 사용합니다
+자동(Automatic) - 최근접 이웃 방법으로 와이어를 정렬하고 2-opt로 추가 개선합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Engrave.py" line="155"/>
       <location filename="../../../Path/Op/Engrave.py" line="221"/>
       <source>The start point for sorting</source>
-      <translation type="unfinished">The start point for sorting</translation>
+      <translation>정렬의 시작점입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Engrave.py" line="161"/>
       <location filename="../../../Path/Op/Engrave.py" line="229"/>
       <source>The end point for sorting</source>
-      <translation type="unfinished">The end point for sorting</translation>
+      <translation>정렬의 끝점입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Engrave.py" line="167"/>
       <location filename="../../../Path/Op/Engrave.py" line="237"/>
       <source>Use end point for sorting</source>
-      <translation type="unfinished">Use end point for sorting</translation>
+      <translation>정렬에 끝점을 사용합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/FeatureExtension.py" line="478"/>
@@ -6093,15 +6093,15 @@ Automatic - Sorting wires by the nearest neighbour method, further improved with
       <source>Set how much stock to leave on the inner wall for the operation.
 Default inner radius for Internal profile is Tool radius, and can not be less than (-ToolRadius)
 For External profile - profile radius</source>
-      <translation type="unfinished">Set how much stock to leave on the inner wall for the operation.
-Default inner radius for Internal profile is Tool radius, and can not be less than (-ToolRadius)
-For External profile - profile radius</translation>
+      <translation>작업에서 안쪽 벽에 남길 스톡의 양을 설정합니다.
+내부 프로파일의 기본 내부 반지름은 툴 반지름이며, (-ToolRadius)보다 작을 수 없습니다
+외부 프로파일의 경우 - 프로파일 반지름</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="183"/>
       <location filename="../../../Path/Op/Helix.py" line="422"/>
       <source>Set how much stock to leave on the outer wall for the operation.</source>
-      <translation type="unfinished">Set how much stock to leave on the outer wall for the operation.</translation>
+      <translation>작업에서 바깥쪽 벽에 남길 스톡의 양을 설정합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="192"/>
@@ -6190,16 +6190,16 @@ Set to zero to disable limitation by ramp angle</source>
       <location filename="../../../Path/Op/Helix.py" line="305"/>
       <location filename="../../../Path/Op/Helix.py" line="591"/>
       <source>Allows to process cone helix from bottom to top</source>
-      <translation type="unfinished">Allows to process cone helix from bottom to top</translation>
+      <translation>원뿔 나선을 아래에서 위로 가공할 수 있게 합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="409"/>
       <source>Set how much stock to leave on the inner wall for the operation.
 Default inner radius is Tool radius and can not be less than (-ToolRadius)
 For External profile - profile radius</source>
-      <translation type="unfinished">Set how much stock to leave on the inner wall for the operation.
-Default inner radius is Tool radius and can not be less than (-ToolRadius)
-For External profile - profile radius</translation>
+      <translation>작업에서 안쪽 벽에 남길 스톡의 양을 설정합니다.
+기본 내부 반지름은 툴 반지름이며, (-ToolRadius)보다 작을 수 없습니다
+외부 프로파일의 경우 - 프로파일 반지름</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFace.py" line="108"/>
@@ -6285,20 +6285,20 @@ Manual: uses order of shapes selection</source>
       <location filename="../../../Path/Op/PocketBase.py" line="385"/>
       <location filename="../../../Path/Op/Profile.py" line="222"/>
       <source>Distance between roughing and finishing passes</source>
-      <translation type="unfinished">Distance between roughing and finishing passes</translation>
+      <translation>황삭 패스와 마무리 패스 사이의 거리입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="240"/>
       <location filename="../../../Path/Op/PocketBase.py" line="408"/>
       <location filename="../../../Path/Op/Profile.py" line="250"/>
       <source>Adds an additional finishing pass that clears the stock left over from tool deflection</source>
-      <translation type="unfinished">Adds an additional finishing pass that clears the stock left over from tool deflection</translation>
+      <translation>툴 휨으로 남은 스톡을 제거하는 마무리 패스를 추가합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="249"/>
       <location filename="../../../Path/Op/PocketBase.py" line="397"/>
       <source>Finishing pass will processing with one step down at final depth</source>
-      <translation type="unfinished">Finishing pass will processing with one step down at final depth</translation>
+      <translation>마무리 패스를 최종 깊이에서 한 번의 스텝다운으로 수행합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="183"/>
@@ -6342,7 +6342,7 @@ Manual: uses order of shapes selection</source>
       <location filename="../../../Path/Op/Probe.py" line="90"/>
       <location filename="../../../Path/Op/Probe.py" line="102"/>
       <source>Limit probe area by shape. Point should be inside shape at final depth</source>
-      <translation type="unfinished">Limit probe area by shape. Point should be inside shape at final depth</translation>
+      <translation>형상으로 탐침 영역을 제한합니다. 점은 최종 깊이에서 형상 안쪽에 있어야 합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="148"/>
@@ -6355,28 +6355,28 @@ Manual: uses order of shapes selection</source>
       <location filename="../../../Path/Op/RotarySurface.py" line="172"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1651"/>
       <source>Set how much stock to leave on the walls for the operation.</source>
-      <translation type="unfinished">Set how much stock to leave on the walls for the operation.</translation>
+      <translation>작업에서 벽에 남길 스톡의 양을 설정합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="132"/>
       <source>Profile holes as well as the outline.
 Only with horizontal faces.</source>
-      <translation type="unfinished">Profile holes as well as the outline.
-Only with horizontal faces.</translation>
+      <translation>윤곽뿐만 아니라 홀도 프로파일 가공합니다.
+수평 면에서만 가능합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="141"/>
       <source>Profile the outline.
 Only with horizontal faces.</source>
-      <translation type="unfinished">Profile the outline.
-Only with horizontal faces.</translation>
+      <translation>윤곽을 프로파일 가공합니다.
+수평 면에서만 가능합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="150"/>
       <source>Profile round holes.
 Only with horizontal faces.</source>
-      <translation type="unfinished">Profile round holes.
-Only with horizontal faces.</translation>
+      <translation>원형 홀을 프로파일 가공합니다.
+수평 면에서만 가능합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="156"/>
@@ -6408,12 +6408,12 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
     <message>
       <location filename="../../../Path/Op/Profile.py" line="231"/>
       <source>Finish pass will processing with one step down at final depth</source>
-      <translation type="unfinished">Finish pass will processing with one step down at final depth</translation>
+      <translation>마무리 패스를 최종 깊이에서 한 번의 스텝다운으로 수행합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="240"/>
       <source>Start multiple profile from edge or out of edge</source>
-      <translation type="unfinished">Start multiple profile from edge or out of edge</translation>
+      <translation>모서리에서 또는 모서리 바깥에서 다중 프로파일을 시작합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="205"/>
@@ -6657,27 +6657,27 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
       <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
-      <translation type="unfinished">Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</translation>
+      <translation>3D 표면 가공 전략을 선택합니다: 투영 기반 정삭에는 Surface Scan, 일정 Z 등고선에는 Waterline, OCL을 사용하지 않는 대체 방식에는 Z-Level Hybrid를 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
       <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
-      <translation type="unfinished">Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</translation>
+      <translation>메시 단순화 수준(1-7): 1=감소 없음, 7=가장 빠른 처리. 평평한 표면의 삼각형 수를 적극적으로 줄여 계산 속도를 높이면서도 벽, 모깎기, 날카로운 모서리는 안전하게 보존합니다. (참고: 'pyvista' Python 라이브러리가 설치되어 있어야 합니다).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
       <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
-      <translation type="unfinished">Set the minimum sampling resolution for Adaptive Sampling.</translation>
+      <translation>적응형 샘플링의 최소 샘플링 해상도를 설정합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
       <source>Dynamically adjusts sampling density in high-curvature areas.</source>
-      <translation type="unfinished">Dynamically adjusts sampling density in high-curvature areas.</translation>
+      <translation>곡률이 큰 영역에서 샘플링 밀도를 동적으로 조정합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
       <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
-      <translation type="unfinished">Allows the tool to overlap into the avoided area (For positive values only).</translation>
+      <translation>툴이 회피 영역 안으로 겹쳐 들어갈 수 있게 합니다(양수 값만 해당).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
@@ -6689,37 +6689,37 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
       <source>Choose the center point for radial patterns.</source>
-      <translation type="unfinished">Choose the center point for radial patterns.</translation>
+      <translation>방사형 패턴의 중심점을 선택합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
       <source>A custom center point for radial patterns.</source>
-      <translation type="unfinished">A custom center point for radial patterns.</translation>
+      <translation>방사형 패턴의 사용자 정의 중심점입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
       <source>Number of sub-slices for 3D tool compensation.</source>
-      <translation type="unfinished">Number of sub-slices for 3D tool compensation.</translation>
+      <translation>3D 툴 보정을 위한 하위 슬라이스 수입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
       <source>Material to leave on the part in the XY plane.</source>
-      <translation type="unfinished">Material to leave on the part in the XY plane.</translation>
+      <translation>XY 평면에서 부품에 남길 재료입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
       <source>Clears only detected horizontal floors.</source>
-      <translation type="unfinished">Clears only detected horizontal floors.</translation>
+      <translation>감지된 수평 바닥만 가공합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
       <source>Ignore outer waterlines.</source>
-      <translation type="unfinished">Ignore outer waterlines.</translation>
+      <translation>바깥쪽 워터라인을 무시합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
       <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
-      <translation type="unfinished">Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</translation>
+      <translation>'기본 지오메트리'에서 선택한 수직 면을 채우거나 막습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
@@ -6731,49 +6731,49 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
       <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
-      <translation type="unfinished">Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</translation>
+      <translation>특정 조건에 따라 처리 시간을 5%에서 150%까지 크게 줄일 수 있습니다. 아직 베타 단계이므로 문제가 발생하면 비활성화하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
       <source>Keep tool down during short transitions instead of retracting to safe height.</source>
-      <translation type="unfinished">Keep tool down during short transitions instead of retracting to safe height.</translation>
+      <translation>짧은 전환 이동 중 안전 높이로 리트렉트하는 대신 툴을 내린 상태로 유지합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
       <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
-      <translation type="unfinished">Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</translation>
+      <translation>툴을 내린 상태로 유지할 최대 전환 길이로, 툴 직경의 배수로 지정합니다(예: 2.0 = 툴 직경의 두 배).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
       <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
-      <translation type="unfinished">Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</translation>
+      <translation>Surface Scan 전략에 스마트 리드 인 및 리드 아웃 이동을 활성화합니다. 활성화되면 툴 다운 유지(Keep Tool Down)가 자동으로 비활성화됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
       <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
-      <translation type="unfinished">Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</translation>
+      <translation>수평 피드 속도에 대한 백분율로 나타낸 리드 인 및 리드 아웃 피드 속도입니다. 100%는 전체 피드 속도를 의미합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
       <source>Vertical lift distance applied to the lead-in / lead-out.</source>
-      <translation type="unfinished">Vertical lift distance applied to the lead-in / lead-out.</translation>
+      <translation>리드 인/리드 아웃에 적용되는 수직 인상 거리입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
       <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
-      <translation type="unfinished">Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</translation>
+      <translation>절삭 상단에서 수평 피드 속도를 백분율만큼 증가시킵니다(0%는 증가를 비활성화합니다).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
       <source>Influences calculation performance vs stability and accuracy.
 Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
-      <translation type="unfinished">Influences calculation performance vs stability and accuracy.
-Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</translation>
+      <translation>계산 성능 대 안정성 및 정확도에 영향을 줍니다.
+값이 클수록 계산이 빠르고, 값이 작을수록 더 정확한 툴패스가 생성됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
       <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
-      <translation type="unfinished">Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</translation>
+      <translation>툴 다운 유지 연결 경로의 최대 길이로, 끝점 사이 직선 거리의 배수로 지정합니다(예: 3.0). 툴 직경과는 관련이 없습니다. 이보다 긴 연결은 클리어런스 높이로 리트렉트합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
@@ -6793,7 +6793,7 @@ Set to zero to disable limitation by ramp angle</source>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
       <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
-      <translation type="unfinished">WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</translation>
+      <translation>경고: 이 옵션을 비활성화하면 Adaptive2d 알고리즘이 열린 포켓에서 스톡 경계 밖으로 벗어날 수 있습니다. 이로 인해 불규칙한 플런지, 예측할 수 없는 툴패스, 장비 충돌이 발생할 수 있습니다! 각별히 주의하여 진행하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="430"/>
@@ -6961,19 +6961,19 @@ Set to zero to disable limitation by ramp angle</source>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="109"/>
       <source>Percent of copies to randomly offset</source>
-      <translation>무작위로 편위시킬 복사본의 백분율입니다</translation>
+      <translation>무작위로 오프셋할 복사본의 백분율입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
       <location filename="../../../Path/Dressup/Array.py" line="115"/>
       <source>Maximum random offset of copies</source>
-      <translation>복사본의 최대 무작위 편위입니다</translation>
+      <translation>복사본의 최대 무작위 오프셋입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
       <source>Use randomly offset</source>
-      <translation>무작위 편위 사용</translation>
+      <translation>무작위 오프셋 사용</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
@@ -7014,7 +7014,7 @@ Should be identical for all base operations</source>
       <location filename="../../../Path/Op/Gui/Array.py" line="141"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="301"/>
       <source>Start from farthest repeat</source>
-      <translation type="unfinished">Start from farthest repeat</translation>
+      <translation>가장 먼 반복부터 시작합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="153"/>
@@ -7024,23 +7024,23 @@ Should be identical for all base operations</source>
 If selection without sub elements:
 - shape contains only vertexes: create repeats for each vertex
 - shape contains edges: create only one repeat (useful for imported nesting shapes)</source>
-      <translation type="unfinished">Define the offsets and angle of rotation for repeats from selected shapes
+      <translation>선택한 형상으로부터 반복의 오프셋과 회전 각도를 정의합니다
 
-If selection without sub elements:
-- shape contains only vertexes: create repeats for each vertex
-- shape contains edges: create only one repeat (useful for imported nesting shapes)</translation>
+하위 요소 없이 선택한 경우:
+- 형상에 꼭짓점만 있으면: 각 꼭짓점마다 반복을 만듭니다
+- 형상에 모서리가 있으면: 반복을 하나만 만듭니다(가져온 네스팅 형상에 유용)</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="162"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="329"/>
       <source>Define the base offsets and angle of rotation from selected shape</source>
-      <translation type="unfinished">Define the base offsets and angle of rotation from selected shape</translation>
+      <translation>선택한 형상으로부터 기준 오프셋과 회전 각도를 정의합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="168"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="337"/>
       <source>Sorting mode</source>
-      <translation type="unfinished">Sorting mode</translation>
+      <translation>정렬 모드</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="194"/>
@@ -7067,7 +7067,7 @@ If selection without sub elements:
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="62"/>
       <source>Make &apos;False&apos; to prevent operation from generating code</source>
-      <translation type="unfinished">Make &apos;False&apos; to prevent operation from generating code</translation>
+      <translation>작업이 코드를 생성하지 않게 하려면 'False'로 설정하십시오</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="80"/>
@@ -7079,27 +7079,27 @@ If selection without sub elements:
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="104"/>
       <source>Normal move feed rate</source>
-      <translation type="unfinished">Normal move feed rate</translation>
+      <translation>일반 이동 피드 속도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="110"/>
       <source>Vertical only (step down) move feed rate</source>
-      <translation type="unfinished">Vertical only (step down) move feed rate</translation>
+      <translation>수직 전용(스텝다운) 이동 피드 속도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="118"/>
       <source>Feed start position</source>
-      <translation type="unfinished">Feed start position</translation>
+      <translation>피드 시작 위치입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="124"/>
       <source>Enable feed start position</source>
-      <translation type="unfinished">Enable feed start position</translation>
+      <translation>피드 시작 위치를 활성화합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="132"/>
       <source>Use absolute arc center mode (G90.1)</source>
-      <translation type="unfinished">Use absolute arc center mode (G90.1)</translation>
+      <translation>절대 호 중심 모드(G90.1)를 사용합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="148"/>
@@ -7113,25 +7113,25 @@ If the found plane does not align to any GCode plane, XY plane is used.
 
 &apos;Variable&apos; means the arc plane can be changed during operation
 to align to the arc encountered.</source>
-      <translation type="unfinished">Arc drawing plane, corresponding to G17, G18 and G19.
+      <translation>G17, G18, G19에 대응하는 호 그리기 평면입니다.
 
-If not &apos;None&apos;, the output wires will be transformed to align with the selected plane,
-and the corresponding GCode will be inserted.
+'None'이 아니면 출력 와이어가 선택한 평면에 맞게 변환되고,
+해당 GCode가 삽입됩니다.
 
-&apos;Auto&apos; means the plane is determined by the first encountered arc plane.
-If the found plane does not align to any GCode plane, XY plane is used.
+'Auto'는 처음 만나는 호의 평면으로 평면을 결정합니다.
+찾은 평면이 어떤 GCode 평면과도 맞지 않으면 XY 평면을 사용합니다.
 
-&apos;Variable&apos; means the arc plane can be changed during operation
-to align to the arc encountered.</translation>
+'Variable'은 작업 중에 만나는 호에 맞게
+호 평면이 바뀔 수 있음을 의미합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="159"/>
       <source>Break long curves into segments of this length.
 One use case is for PCB autolevel,
 so that more correction points can be inserted.</source>
-      <translation type="unfinished">Break long curves into segments of this length.
-One use case is for PCB autolevel,
-so that more correction points can be inserted.</translation>
+      <translation>긴 곡선을 이 길이의 세그먼트로 나눕니다.
+한 가지 사용 사례는 PCB 자동 레벨링으로,
+더 많은 보정점을 삽입할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="170"/>
@@ -7139,10 +7139,10 @@ so that more correction points can be inserted.</translation>
 
 It also also used for discretizing circular wires,
 when you &apos;Explode&apos; the shape for wire operations</source>
-      <translation type="unfinished">Deflection for non circular curve discretization.
+      <translation>비원형 곡선 이산화를 위한 편차입니다.
 
-It also also used for discretizing circular wires,
-when you &apos;Explode&apos; the shape for wire operations</translation>
+와이어 작업을 위해 형상을 'Explode'할 때
+원형 와이어를 이산화하는 데에도 사용됩니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="181"/>
@@ -7150,10 +7150,10 @@ when you &apos;Explode&apos; the shape for wire operations</translation>
 Wires maybe broken if the algorithm see fits.
 
 Set zero to disable wire breaking.</source>
-      <translation type="unfinished">Minimum distance for the generated new wires.
-Wires maybe broken if the algorithm see fits.
+      <translation>새로 생성되는 와이어의 최소 거리입니다.
+알고리즘이 적합하다고 판단하면 와이어가 끊어질 수 있습니다.
 
-Set zero to disable wire breaking.</translation>
+와이어 끊기를 비활성화하려면 0으로 설정하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="195"/>
@@ -7163,53 +7163,53 @@ Set zero to disable wire breaking.</translation>
 the positive axis direction and CW for inner wires.
 
 &apos;Reversed&apos; means the other way round.</source>
-      <translation type="unfinished">Enforce loop orientation.
+      <translation>루프 방향을 강제합니다.
 
-&apos;Normal&apos; means CCW for outer wires when looking against
-the positive axis direction and CW for inner wires.
+'Normal'은 양의 축 방향을 마주 보고 볼 때
+외부 와이어는 반시계 방향, 내부 와이어는 시계 방향임을 의미합니다.
 
-&apos;Reversed&apos; means the other way round.</translation>
+'Reversed'는 그 반대를 의미합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="201"/>
       <source>Enforce open path direction</source>
-      <translation type="unfinished">Enforce open path direction</translation>
+      <translation>열린 경로의 방향을 강제합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="211"/>
       <source>Invert direction on each step down.
 Only if &apos;HandleMultipleFeatures&apos; is &apos;Individually&apos;.</source>
-      <translation type="unfinished">Invert direction on each step down.
-Only if &apos;HandleMultipleFeatures&apos; is &apos;Individually&apos;.</translation>
+      <translation>각 스텝다운마다 방향을 반전합니다.
+'HandleMultipleFeatures'가 'Individually'인 경우에만 해당됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="222"/>
       <source>If two wire&apos;s end points are separated within this threshold,
 they are consider as connected.
 You may want to set this to the tool diameter to keep the tool down.</source>
-      <translation type="unfinished">If two wire&apos;s end points are separated within this threshold,
-they are consider as connected.
-You may want to set this to the tool diameter to keep the tool down.</translation>
+      <translation>두 와이어의 끝점이 이 임계값 이내로 떨어져 있으면
+연결된 것으로 간주합니다.
+툴을 내린 상태로 유지하려면 이 값을 툴 직경으로 설정할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="228"/>
       <source>Add move to Clearanc Height Out in the end</source>
-      <translation type="unfinished">Add move to Clearanc Height Out in the end</translation>
+      <translation>마지막에 클리어런스 높이로 나가는 이동을 추가합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="234"/>
       <source>Tool retraction axis</source>
-      <translation type="unfinished">Tool retraction axis</translation>
+      <translation>툴 리트렉트 축입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="242"/>
       <source>Choose how to process multiple Base Geometry features</source>
-      <translation type="unfinished">Choose how to process multiple Base Geometry features</translation>
+      <translation>여러 기본 지오메트리 특징형상을 처리하는 방법을 선택합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="248"/>
       <source>Parameters of Path.fromShapes(**params)</source>
-      <translation type="unfinished">Parameters of Path.fromShapes(**params)</translation>
+      <translation>Path.fromShapes(**params)의 매개변수입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="268"/>
@@ -7223,33 +7223,33 @@ The algorithm will then sort within the plane and then move on to the next neare
 
 &apos;Greedy&apos; like &apos;2D5&apos; but will try to minimize travel by searching for nearest path below the current milling layer.
 The path in lower layer is only selected if the moving distance is within the value given in &apos;threshold&apos;.</source>
-      <translation type="unfinished">Wire sorting mode to optimize travel distance.
+      <translation>이동 거리를 최적화하기 위한 와이어 정렬 모드입니다.
 
-&apos;2D5&apos; explode shapes into wires, and groups the shapes by its plane.
-The &apos;start&apos; position chooses the first plane to start.
-The algorithm will then sort within the plane and then move on to the next nearest plane.
+'2D5'는 형상을 와이어로 분해하고 형상을 평면별로 그룹화합니다.
+'start' 위치가 시작할 첫 번째 평면을 선택합니다.
+알고리즘은 평면 안에서 정렬한 후 가장 가까운 다음 평면으로 이동합니다.
 
-&apos;3D&apos; makes no assumption of planarity. The sorting is done across 3D space.
+'3D'는 평면성을 가정하지 않습니다. 정렬은 3D 공간 전체에서 수행됩니다.
 
-&apos;Greedy&apos; like &apos;2D5&apos; but will try to minimize travel by searching for nearest path below the current milling layer.
-The path in lower layer is only selected if the moving distance is within the value given in &apos;threshold&apos;.</translation>
+'Greedy'는 '2D5'와 비슷하지만 현재 밀링 층 아래에서 가장 가까운 경로를 찾아 이동을 최소화하려고 합니다.
+아래 층의 경로는 이동 거리가 'threshold'에 지정된 값 이내일 때만 선택됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="278"/>
       <source>Controls vertex sampling on wire for nearest point searching.
 The sampling is dong using OCC GCPnts_UniformAbscissa.</source>
-      <translation type="unfinished">Controls vertex sampling on wire for nearest point searching.
-The sampling is dong using OCC GCPnts_UniformAbscissa.</translation>
+      <translation>와이어에서 최근접점 검색을 위한 꼭짓점 샘플링을 제어합니다.
+샘플링은 OCC GCPnts_UniformAbscissa를 사용하여 수행됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="286"/>
       <source>Nearest k sampling vertices are considered during sorting</source>
-      <translation type="unfinished">Nearest k sampling vertices are considered during sorting</translation>
+      <translation>정렬 시 가장 가까운 k개의 샘플링 꼭짓점을 고려합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="297"/>
       <source>If true, each motion GCode will contain full coordinate and feedrate</source>
-      <translation type="unfinished">If true, each motion GCode will contain full coordinate and feedrate</translation>
+      <translation>참이면 각 이동 GCode에 전체 좌표와 피드 속도가 포함됩니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="309"/>
@@ -7257,34 +7257,34 @@ The sampling is dong using OCC GCPnts_UniformAbscissa.</translation>
 
 Note that emitting preambles between moves breaks some dressups
 and prevents path optimization on some controllers</source>
-      <translation type="unfinished">Emit preambles G90.1 G17 G18 G19
+      <translation>프리앰블 G90.1 G17 G18 G19를 출력합니다
 
-Note that emitting preambles between moves breaks some dressups
-and prevents path optimization on some controllers</translation>
+이동 사이에 프리앰블을 출력하면 일부 드레스업이 깨지고
+일부 컨트롤러에서 경로 최적화가 불가능해집니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="317"/>
       <source>Start depth with step depth.</source>
-      <translation type="unfinished">Start depth with step depth.</translation>
+      <translation>스텝 깊이를 포함한 시작 깊이입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="323"/>
       <source>Incremental Step Down of Tool.</source>
-      <translation type="unfinished">Incremental Step Down of Tool.</translation>
+      <translation>툴의 증분 스텝다운입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="332"/>
       <source>Retraction
 
 Tool retraction absolute coordinate along retraction axis</source>
-      <translation type="unfinished">Retraction
+      <translation>리트렉트
 
-Tool retraction absolute coordinate along retraction axis</translation>
+리트렉트 축을 따른 툴 리트렉트 절대 좌표입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="341"/>
       <source>Clearance height in the end</source>
-      <translation type="unfinished">Clearance height in the end</translation>
+      <translation>종료 시 클리어런스 높이입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="352"/>
@@ -7292,10 +7292,10 @@ Tool retraction absolute coordinate along retraction axis</translation>
 
 When return from last retraction,
 this gives the pause of the next move</source>
-      <translation type="unfinished">Resume Height
+      <translation>재개 높이
 
-When return from last retraction,
-this gives the pause of the next move</translation>
+마지막 리트렉트에서 복귀할 때
+다음 이동의 일시 정지 위치를 지정합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Comment.py" line="42"/>
@@ -7386,7 +7386,7 @@ this gives the pause of the next move</translation>
       <location filename="../../../Path/Tool/Controller.py" line="200"/>
       <location filename="../../../Path/Tool/Controller.py" line="319"/>
       <source>Feed rate used when the tool is not engaged in material, but is also not retracted</source>
-      <translation type="unfinished">Feed rate used when the tool is not engaged in material, but is also not retracted</translation>
+      <translation>툴이 소재에 맞물려 있지 않지만 리트렉트되지도 않았을 때 사용하는 피드 속도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Controller.py" line="207"/>
@@ -7448,67 +7448,67 @@ this gives the pause of the next move</translation>
     <message>
       <location filename="../../../Path/Main/Workplane.py" line="180"/>
       <source>Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</source>
-      <translation type="unfinished">Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</translation>
+      <translation>이 평면의 작업이 실행되는 동안 선택되는 공작물 좌표계(G54-G59.9, G54.1 Pn)입니다. 비어 있으면 작업 자체의 픽스처를 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1438"/>
       <source>Reverse the cut direction (enters at the deep end).</source>
-      <translation type="unfinished">Reverse the cut direction (enters at the deep end).</translation>
+      <translation>절삭 방향을 반전합니다(깊은 쪽 끝에서 진입).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1447"/>
       <source>Set the stock to leave in the axial (depth) direction.</source>
-      <translation type="unfinished">Set the stock to leave in the axial (depth) direction.</translation>
+      <translation>축 방향(깊이)으로 남길 스톡을 설정합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1458"/>
       <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
-      <translation type="unfinished">Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</translation>
+      <translation>플루트가 깊이에서 끝날 때(막힌 끝) 경로 끝을 툴 반지름만큼 뒤로 당깁니다. 경로가 스톡 표면까지 램프로 다시 올라가는 경우에는 효과가 없습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1470"/>
       <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. When off, every selected edge is its own independent flute path regardless of tangency.</source>
-      <translation type="unfinished">Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. When off, every selected edge is its own independent flute path regardless of tangency.</translation>
+      <translation>접선 연속으로 만나는 연결된 모서리(동일선상의 선 또는 매끄럽게 이어진 곡선)를 하나의 플루트 경로로 병합합니다. 끄면 접선 여부와 관계없이 선택한 각 모서리가 독립된 플루트 경로가 됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1483"/>
       <source>Base geometry entries (stored as &apos;ObjectName.SubName&apos;) whose individual edge direction is force-reversed before path generation, regardless of how it was drawn. Set from the checkboxes on the Base Geometry list. Independent of FlipStart2D, which reverses the whole result at the end.</source>
-      <translation type="unfinished">Base geometry entries (stored as &apos;ObjectName.SubName&apos;) whose individual edge direction is force-reversed before path generation, regardless of how it was drawn. Set from the checkboxes on the Base Geometry list. Independent of FlipStart2D, which reverses the whole result at the end.</translation>
+      <translation>그려진 방식과 관계없이 경로 생성 전에 개별 모서리 방향을 강제로 반전할 기본 지오메트리 항목('ObjectName.SubName' 형식으로 저장)입니다. 기본 지오메트리 목록의 체크박스로 설정합니다. 마지막에 전체 결과를 반전하는 FlipStart2D와는 별개입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1494"/>
       <source>Z profile applied when a flat (2D) wire is selected: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps both entry and exit.</source>
-      <translation type="unfinished">Z profile applied when a flat (2D) wire is selected: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps both entry and exit.</translation>
+      <translation>평평한(2D) 와이어를 선택했을 때 적용되는 Z 프로파일입니다. RampFull은 전체 길이에 램프를 적용하고, RampStart는 진입부에만, RampStartEnd는 진입부와 출구 모두에 램프를 적용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1507"/>
       <source>Shape of the Z ramp on 2D wires: Linear is a straight plunge; S-Curve eases at both ends; Smooth is tangent to the floor with an angled entry; Fillet rounds tangentially into the floor.</source>
-      <translation type="unfinished">Shape of the Z ramp on 2D wires: Linear is a straight plunge; S-Curve eases at both ends; Smooth is tangent to the floor with an angled entry; Fillet rounds tangentially into the floor.</translation>
+      <translation>2D 와이어의 Z 램프 형상입니다. Linear는 직선 플런지, S-Curve는 양 끝에서 완만하게 변하고, Smooth는 바닥에 접하며 각진 진입을 하고, Fillet은 바닥으로 접선 방향으로 둥글게 이어집니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1518"/>
       <source>Reverse which end of the flat wire is treated as the entry point for the 2D ramp profile.</source>
-      <translation type="unfinished">Reverse which end of the flat wire is treated as the entry point for the 2D ramp profile.</translation>
+      <translation>평평한 와이어의 어느 끝을 2D 램프 프로파일의 진입점으로 간주할지 반전합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1529"/>
       <source>Whether Ramp Length or Ramp % defines the ramp size on 2D wires. Only the selected one is used; they are independent (not converted into each other).</source>
-      <translation type="unfinished">Whether Ramp Length or Ramp % defines the ramp size on 2D wires. Only the selected one is used; they are independent (not converted into each other).</translation>
+      <translation>2D 와이어에서 램프 크기를 램프 길이와 램프 % 중 무엇으로 정의할지 지정합니다. 선택한 하나만 사용되며, 두 값은 서로 독립적입니다(서로 변환되지 않음).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1541"/>
       <source>Length of each ramp segment in mm (2D wires only). Used when Ramp Length Type is Length.</source>
-      <translation type="unfinished">Length of each ramp segment in mm (2D wires only). Used when Ramp Length Type is Length.</translation>
+      <translation>각 램프 구간의 길이(mm)입니다(2D 와이어 전용). 램프 길이 유형이 Length일 때 사용됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1554"/>
       <source>Ramp size as a percentage of each wire&apos;s own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap.</source>
-      <translation type="unfinished">Ramp size as a percentage of each wire&apos;s own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap.</translation>
+      <translation>각 와이어 자체 길이에 대한 백분율로 나타낸 램프 크기입니다(2D 와이어 전용). 램프 길이 유형이 Percent일 때 사용되며, 선택한 각 와이어에 독립적으로 적용됩니다. Ramp Start End에서는 각 쪽이 이미 그 비율만큼 독립적으로 램프되므로 50%로 제한됩니다. 50%를 넘으면 두 램프가 겹칩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1568"/>
       <source>How roughing passes are distributed across step-down depths. Constant Angle: same ramp slope every pass — entry point walks, path shortens (lower peak chip load). Variable Angle: full path length every pass — angle steepens each depth (uniform XY engagement, longer cycle time).</source>
-      <translation type="unfinished">How roughing passes are distributed across step-down depths. Constant Angle: same ramp slope every pass — entry point walks, path shortens (lower peak chip load). Variable Angle: full path length every pass — angle steepens each depth (uniform XY engagement, longer cycle time).</translation>
+      <translation>황삭 패스를 스텝다운 깊이에 걸쳐 분배하는 방식입니다. Constant Angle: 매 패스마다 램프 기울기가 같고, 진입점이 이동하며 경로가 짧아집니다(최대 칩로드 감소). Variable Angle: 매 패스마다 전체 경로 길이를 사용하고, 깊이마다 각도가 가팔라집니다(균일한 XY 맞물림, 사이클 시간 증가).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="134"/>
@@ -7534,7 +7534,7 @@ this gives the pause of the next move</translation>
       <location filename="../../../Path/Op/MillFacing.py" line="170"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
       <source>Set how much stock to leave on the floor for the operation.</source>
-      <translation type="unfinished">Set how much stock to leave on the floor for the operation.</translation>
+      <translation>이 작업에서 바닥에 남길 스톡의 양을 설정합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="179"/>
@@ -7554,67 +7554,67 @@ this gives the pause of the next move</translation>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="126"/>
       <source>Axial start position along the rotary axis.</source>
-      <translation type="unfinished">Axial start position along the rotary axis.</translation>
+      <translation>회전축을 따른 축 방향 시작 위치입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="134"/>
       <source>Axial stop position along the rotary axis.</source>
-      <translation type="unfinished">Axial stop position along the rotary axis.</translation>
+      <translation>회전축을 따른 축 방향 정지 위치입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="140"/>
       <source>Angular start position (degrees).</source>
-      <translation type="unfinished">Angular start position (degrees).</translation>
+      <translation>각도 방향 시작 위치(도)입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="146"/>
       <source>Angular stop position (degrees).</source>
-      <translation type="unfinished">Angular stop position (degrees).</translation>
+      <translation>각도 방향 정지 위치(도)입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="155"/>
       <source>Axial advance per full revolution of the rotary axis (spiral pitch).</source>
-      <translation type="unfinished">Axial advance per full revolution of the rotary axis (spiral pitch).</translation>
+      <translation>회전축 1회전당 축 방향 이송량(나선 피치)입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="164"/>
       <source>Angular spacing between sampled toolpath points (degrees).</source>
-      <translation type="unfinished">Angular spacing between sampled toolpath points (degrees).</translation>
+      <translation>샘플링된 툴경로 점 사이의 각도 간격(도)입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="180"/>
       <source>Climb or Conventional cutting direction.</source>
-      <translation type="unfinished">Climb or Conventional cutting direction.</translation>
+      <translation>클라이밍 또는 컨벤셔널 절삭 방향입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="189"/>
       <source>Toolpath pattern. Supports Spiral, Parallel, Rings.</source>
-      <translation type="unfinished">Toolpath pattern. Supports Spiral, Parallel, Rings.</translation>
+      <translation>툴경로 패턴입니다. Spiral, Parallel, Rings를 지원합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="195"/>
       <source>Feed-rate strategy.</source>
-      <translation type="unfinished">Feed-rate strategy.</translation>
+      <translation>피드 속도 전략입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="206"/>
       <source>Effective feed clamp (mm/min); used to handle the centerline singularity as r approaches zero. 0 means fall back to the tool controller rapid rate.</source>
-      <translation type="unfinished">Effective feed clamp (mm/min); used to handle the centerline singularity as r approaches zero. 0 means fall back to the tool controller rapid rate.</translation>
+      <translation>유효 피드 제한값(mm/min)입니다. r이 0에 가까워질 때 중심선 특이점을 처리하는 데 사용됩니다. 0이면 툴 컨트롤러의 급송 속도를 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="216"/>
       <source>If true and Base is populated, restrict the toolpath to the projected (axial, angular) extents of selected faces.</source>
-      <translation type="unfinished">If true and Base is populated, restrict the toolpath to the projected (axial, angular) extents of selected faces.</translation>
+      <translation>참이고 Base가 채워져 있으면 툴경로를 선택한 면의 투영된 (축 방향, 각도 방향) 범위로 제한합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="225"/>
       <source>Tessellation linear deflection. Smaller = finer mesh.</source>
-      <translation type="unfinished">Tessellation linear deflection. Smaller = finer mesh.</translation>
+      <translation>테셀레이션 선형 편차입니다. 작을수록 메시가 세밀해집니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="234"/>
       <source>Tessellation angular deflection. Smaller = finer mesh.</source>
-      <translation type="unfinished">Tessellation angular deflection. Smaller = finer mesh.</translation>
+      <translation>테셀레이션 각도 편차입니다. 작을수록 메시가 세밀해집니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Drilling.py" line="244"/>
@@ -7624,17 +7624,17 @@ this gives the pause of the next move</translation>
     <message>
       <location filename="../../../Path/Tool/FeedsSpeeds/presets.py" line="104"/>
       <source>JSON-encoded list of feeds &amp; speeds presets</source>
-      <translation type="unfinished">JSON-encoded list of feeds &amp; speeds presets</translation>
+      <translation>JSON으로 인코딩된 피드 및 속도 프리셋 목록입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="74"/>
       <source>Hint indicating which op category this TC is intended for</source>
-      <translation type="unfinished">Hint indicating which op category this TC is intended for</translation>
+      <translation>이 툴 컨트롤러가 어떤 작업 범주용인지 나타내는 힌트입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="86"/>
       <source>Per-field provenance: which source set HorizFeed/VertFeed/SpindleSpeed</source>
-      <translation type="unfinished">Per-field provenance: which source set HorizFeed/VertFeed/SpindleSpeed</translation>
+      <translation>필드별 출처: HorizFeed/VertFeed/SpindleSpeed를 설정한 소스입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
@@ -7664,72 +7664,72 @@ this gives the pause of the next move</translation>
     <message>
       <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
       <source>Center point of selected shape defines offset</source>
-      <translation type="unfinished">Center point of selected shape defines offset</translation>
+      <translation>선택한 형상의 중심점이 오프셋을 정의합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
       <source>Shape to limit toolpath</source>
-      <translation type="unfinished">Shape to limit toolpath</translation>
+      <translation>툴경로를 제한할 형상입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
       <source>Keep path inside or outside the shape</source>
-      <translation type="unfinished">Keep path inside or outside the shape</translation>
+      <translation>경로를 형상 안쪽 또는 바깥쪽에 유지합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
       <source>Apply boundary to Rest Machining
 Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
-      <translation type="unfinished">Apply boundary to Rest Machining
-Does not affects to current path, but can be used by other operations with Rest Machining feature</translation>
+      <translation>잔삭 가공에 경계를 적용합니다
+현재 경로에는 영향을 주지 않지만, 잔삭 가공 기능이 있는 다른 작업에서 사용할 수 있습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
       <source>Apply offset to boundary shape</source>
-      <translation type="unfinished">Apply offset to boundary shape</translation>
+      <translation>경계 형상에 오프셋을 적용합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
       <source>The base path</source>
-      <translation type="unfinished">The base path</translation>
+      <translation>기준 경로입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
       <source>Distance between passes</source>
-      <translation type="unfinished">Distance between passes</translation>
+      <translation>패스 사이의 거리입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
       <source>Use drilling cycles instead of G1 moves</source>
-      <translation type="unfinished">Use drilling cycles instead of G1 moves</translation>
+      <translation>G1 이동 대신 드릴링 사이클을 사용합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
       <source>Use chipbreaking
 Can be used only if Peck Depth not a zero</source>
-      <translation type="unfinished">Use chipbreaking
-Can be used only if Peck Depth not a zero</translation>
+      <translation>칩브레이크를 사용합니다
+펙 깊이가 0이 아닐 때만 사용할 수 있습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
       <source>Incremental Drill depth before retracting to clear chips
 Set 0 to disable pecking</source>
-      <translation type="unfinished">Incremental Drill depth before retracting to clear chips
-Set 0 to disable pecking</translation>
+      <translation>칩 제거를 위해 리트렉트하기 전의 증분 드릴 깊이입니다
+0으로 설정하면 펙킹을 비활성화합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
       <source>R value: height the tool retracts between pecks</source>
-      <translation type="unfinished">R value: height the tool retracts between pecks</translation>
+      <translation>R 값: 펙 사이에 툴이 리트렉트하는 높이입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
       <source>The time to dwell between peck cycles
 Set 0 to disable dwell
 Can be used only if Peck Depth is zero</source>
-      <translation type="unfinished">The time to dwell between peck cycles
-Set 0 to disable dwell
-Can be used only if Peck Depth is zero</translation>
+      <translation>펙 사이클 사이의 드웰 시간입니다
+0으로 설정하면 드웰을 비활성화합니다
+펙 깊이가 0일 때만 사용할 수 있습니다</translation>
     </message>
   </context>
   <context>
@@ -7760,17 +7760,17 @@ Can be used only if Peck Depth is zero</translation>
     <message>
       <location filename="../../../Path/Main/Stock.py" line="223"/>
       <source>Stock length can not be zero or negative. Used length %s mm</source>
-      <translation type="unfinished">Stock length can not be zero or negative. Used length %s mm</translation>
+      <translation>스톡 길이는 0 이하일 수 없습니다. 사용된 길이 %s mm</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Stock.py" line="233"/>
       <source>Stock width can not be zero or negative. Used width %s mm</source>
-      <translation type="unfinished">Stock width can not be zero or negative. Used width %s mm</translation>
+      <translation>스톡 너비는 0 이하일 수 없습니다. 사용된 너비 %s mm</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Stock.py" line="243"/>
       <source>Stock height can not be zero or negative. Used height %s mm</source>
-      <translation type="unfinished">Stock height can not be zero or negative. Used height %s mm</translation>
+      <translation>스톡 높이는 0 이하일 수 없습니다. 사용된 높이 %s mm</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Stock.py" line="673"/>
@@ -7861,7 +7861,7 @@ Can be used only if Peck Depth is zero</translation>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="284"/>
       <source>Out of edge</source>
-      <translation type="unfinished">Out of edge</translation>
+      <translation>모서리 바깥</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Profile.py" line="285"/>
@@ -8092,7 +8092,7 @@ Can be used only if Peck Depth is zero</translation>
       <location filename="../../../Path/Op/Waterline.py" line="116"/>
       <location filename="../../../Path/Op/Waterline.py" line="129"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="117"/>
@@ -8232,7 +8232,7 @@ Can be used only if Peck Depth is zero</translation>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="215"/>
       <source>Operation Deleted</source>
-      <translation type="unfinished">Operation Deleted</translation>
+      <translation>작업 삭제됨</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="320"/>
@@ -8242,27 +8242,27 @@ Can be used only if Peck Depth is zero</translation>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="324"/>
       <source>Set Work Plane from Face</source>
-      <translation type="unfinished">Set Work Plane from Face</translation>
+      <translation>면에서 작업 평면 설정</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="351"/>
       <source>Select a planar face to set a work plane from.</source>
-      <translation type="unfinished">Select a planar face to set a work plane from.</translation>
+      <translation>작업 평면을 설정할 평면 면을 선택합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="365"/>
       <source>Set %s to work plane %s</source>
-      <translation type="unfinished">Set %s to work plane %s</translation>
+      <translation>%s을(를) 작업 평면 %s(으)로 설정</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="378"/>
       <source>Click on a planar face to set the work plane for %s</source>
-      <translation type="unfinished">Click on a planar face to set the work plane for %s</translation>
+      <translation>%s의 작업 평면을 설정할 평면 면을 클릭합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="402"/>
       <source>u26a0 Deprecated: {}</source>
-      <translation type="unfinished">u26a0 Deprecated: {}</translation>
+      <translation>u26a0 사용 중단 예정: {}</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="853"/>
@@ -8331,22 +8331,22 @@ Aborting op creation</source>
     <message>
       <location filename="../../../Path/Op/Base.py" line="75"/>
       <source>{} has been deleted and no longer generates a toolpath. It is replaced by {}.</source>
-      <translation type="unfinished">{} has been deleted and no longer generates a toolpath. It is replaced by {}.</translation>
+      <translation>{}은(는) 삭제되어 더 이상 툴패스를 생성하지 않습니다. {}(으)로 대체되었습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="81"/>
       <source>{} is deprecated and will be deleted in the next release. It is replaced by {}. Existing operations still work, but new ones cannot be created.</source>
-      <translation type="unfinished">{} is deprecated and will be deleted in the next release. It is replaced by {}. Existing operations still work, but new ones cannot be created.</translation>
+      <translation>{}은(는) 사용 중단 예정이며 다음 릴리스에서 삭제됩니다. {}(으)로 대체되었습니다. 기존 작업은 계속 동작하지만 새로 만들 수는 없습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="86"/>
       <source>{} is deprecated and will be hidden in the next release. It is replaced by {}.</source>
-      <translation type="unfinished">{} is deprecated and will be hidden in the next release. It is replaced by {}.</translation>
+      <translation>{}은(는) 사용 중단 예정이며 다음 릴리스에서 숨겨집니다. {}(으)로 대체되었습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1585"/>
       <source>This operation has been deleted and no longer generates a toolpath.</source>
-      <translation type="unfinished">This operation has been deleted and no longer generates a toolpath.</translation>
+      <translation>이 작업은 삭제되어 더 이상 툴패스를 생성하지 않습니다.</translation>
     </message>
   </context>
   <context>
@@ -8395,22 +8395,22 @@ Aborting op creation</source>
     <message>
       <location filename="../../../Path/Op/Custom.py" line="189"/>
       <source>Can not parse expression from line %s: %s</source>
-      <translation type="unfinished">Can not parse expression from line %s: %s</translation>
+      <translation>%s 줄에서 수식을 해석할 수 없습니다: %s</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Custom.py" line="228"/>
       <source>Pass Custom G-code through Post Processor should be enabled for legacy post processor</source>
-      <translation type="unfinished">Pass Custom G-code through Post Processor should be enabled for legacy post processor</translation>
+      <translation>레거시 후처리기에서는 사용자 정의 G-code를 후처리기로 전달하는 옵션을 활성화해야 합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Custom.py" line="245"/>
       <source>Total invalid lines in Custom G-code: %s</source>
-      <translation type="unfinished">Total invalid lines in Custom G-code: %s</translation>
+      <translation>사용자 정의 G-code의 잘못된 줄 총수: %s</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Custom.py" line="249"/>
       <source>Check lines: %s</source>
-      <translation type="unfinished">Check lines: %s</translation>
+      <translation>확인할 줄: %s</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Custom.py" line="235"/>
@@ -8473,24 +8473,24 @@ Edge selection:
 
 Without sub selection:
     Select all edges, faces (ALT) or vertexes (CTRL) of the model.</source>
-      <translation type="unfinished">Completes the selection of edges or faces that forms a loop.
-Works in described sequence, but can be forced by modifier key.
+      <translation>루프를 이루는 모서리 또는 면의 선택을 완성합니다.
+설명된 순서대로 동작하지만 보조 키로 강제할 수 있습니다.
 
-Face selection:
-    Vertical face: searching loops faces which forms the walls
-        or vertical faces with same center height (SHIFT).
-    Horizontal face: searching inner edges of the face (CTRL),
-        outer edges of the face (CTRL + ALT)
-        or horizontal faces at the same height (SHIFT).
-    Otherwise select all edges of the face (ALT).
+면 선택:
+    수직 면: 벽을 이루는 루프 면
+        또는 중심 높이가 같은 수직 면(SHIFT)을 검색합니다.
+    수평 면: 면의 안쪽 모서리(CTRL),
+        면의 바깥쪽 모서리(CTRL + ALT)
+        또는 같은 높이의 수평 면(SHIFT)을 검색합니다.
+    그 외에는 면의 모든 모서리를 선택합니다(ALT).
 
-Edge selection:
-    One edge: searching loop edges in horizontal plane.
-    Two edges: searching loop edges in wires of the shape or tangent edges (CTRL).
-    Otherwise searching horizontal wires which contain selected edges (ALT).
+모서리 선택:
+    모서리 1개: 수평 평면에서 루프 모서리를 검색합니다.
+    모서리 2개: 형상의 와이어에서 루프 모서리 또는 접선 모서리(CTRL)를 검색합니다.
+    그 외에는 선택한 모서리를 포함하는 수평 와이어를 검색합니다(ALT).
 
-Without sub selection:
-    Select all edges, faces (ALT) or vertexes (CTRL) of the model.</translation>
+하위 선택 없음:
+    모델의 모든 모서리, 면(ALT) 또는 꼭짓점(CTRL)을 선택합니다.</translation>
     </message>
   </context>
   <context>
@@ -8522,12 +8522,12 @@ Without sub selection:
       <location filename="../panels/DressUpLeadInOutEdit.ui" line="80"/>
       <location filename="../panels/DressUpLeadInOutEdit.ui" line="166"/>
       <source>Extend</source>
-      <translation type="unfinished">Extend</translation>
+      <translation>연장</translation>
     </message>
     <message>
       <location filename="../panels/DressUpLeadInOutEdit.ui" line="90"/>
       <source>Offset Entrance Location</source>
-      <translation>입구 위치 편위</translation>
+      <translation>입구 위치 오프셋</translation>
     </message>
     <message>
       <location filename="../panels/DressUpLeadInOutEdit.ui" line="100"/>
@@ -8543,7 +8543,7 @@ Without sub selection:
     <message>
       <location filename="../panels/DressUpLeadInOutEdit.ui" line="176"/>
       <source>Offset Exit Location</source>
-      <translation>출구 위치 편위</translation>
+      <translation>출구 위치 오프셋</translation>
     </message>
     <message>
       <location filename="../panels/DressUpLeadInOutEdit.ui" line="209"/>
@@ -8633,7 +8633,7 @@ Without sub selection:
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="556"/>
       <source>Can not get parameters from base operation and path</source>
-      <translation type="unfinished">Can not get parameters from base operation and path</translation>
+      <translation>기본 작업과 경로에서 매개변수를 가져올 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="835"/>
@@ -8721,7 +8721,7 @@ Without sub selection:
       <location filename="../../../Path/Dressup/Utils.py" line="38"/>
       <source>Select one toolpath object
 </source>
-      <translation type="unfinished">Select one toolpath object
+      <translation>툴패스 객체를 하나 선택하십시오
 </translation>
     </message>
     <message>
@@ -8793,7 +8793,7 @@ Without sub selection:
     <message>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="129"/>
       <source>RampMethod4</source>
-      <translation type="unfinished">RampMethod4</translation>
+      <translation>램프방법4</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="327"/>
@@ -8831,7 +8831,7 @@ Without sub selection:
     <message>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="352"/>
       <source>All Files (*)</source>
-      <translation type="unfinished">All Files (*)</translation>
+      <translation>모든 파일 (*)</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Probe.py" line="114"/>
@@ -8879,7 +8879,7 @@ Without sub selection:
     <message>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="210"/>
       <source>Z correction needs a work plane parallel to the table; path left unchanged</source>
-      <translation type="unfinished">Z correction needs a work plane parallel to the table; path left unchanged</translation>
+      <translation>Z 보정에는 테이블과 평행한 작업 평면이 필요합니다. 경로를 변경하지 않았습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="263"/>
@@ -8945,12 +8945,12 @@ Without sub selection:
       <location filename="../../../Path/Main/Gui/Job.py" line="372"/>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="346"/>
       <source>Update Tools from Library</source>
-      <translation type="unfinished">Update Tools from Library</translation>
+      <translation>라이브러리에서 툴 업데이트</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="388"/>
       <source>Assign Stock Material</source>
-      <translation type="unfinished">Assign Stock Material</translation>
+      <translation>스톡 재질 할당</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="693"/>
@@ -8960,7 +8960,7 @@ Without sub selection:
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="929"/>
       <source>(none assigned)</source>
-      <translation type="unfinished">(none assigned)</translation>
+      <translation>(할당되지 않음)</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1222"/>
@@ -8970,27 +8970,27 @@ Without sub selection:
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1224"/>
       <source>All Files (*)</source>
-      <translation type="unfinished">All Files (*)</translation>
+      <translation>모든 파일 (*)</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1361"/>
       <source>Tool Number In Use</source>
-      <translation type="unfinished">Tool Number In Use</translation>
+      <translation>사용 중인 툴 번호</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1362"/>
       <source>Tool number {} is already used by {}.</source>
-      <translation type="unfinished">Tool number {} is already used by {}.</translation>
+      <translation>툴 번호 {}은(는) 이미 {}에서 사용 중입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1664"/>
       <source>The models did not move together, so the operations&apos; points and heights were left where they were. Check them.</source>
-      <translation type="unfinished">The models did not move together, so the operations&apos; points and heights were left where they were. Check them.</translation>
+      <translation>모델이 함께 이동하지 않아 작업의 점과 높이는 원래 위치에 그대로 남아 있습니다. 확인하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="2121"/>
       <source>Add one.</source>
-      <translation type="unfinished">Add one.</translation>
+      <translation>하나를 추가하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1755"/>
@@ -9012,14 +9012,14 @@ Without sub selection:
       <source>Taking {model} out of the Job unlinks what is made from it: the base geometry of {ops} operations, the attachments of {planes} work planes and {others} other links. They are linked again if {model} is added back to this Job.
 
 Take it out?</source>
-      <translation type="unfinished">Taking {model} out of the Job unlinks what is made from it: the base geometry of {ops} operations, the attachments of {planes} work planes and {others} other links. They are linked again if {model} is added back to this Job.
+      <translation>{model}을(를) 작업에서 빼면 이 모델로부터 만들어진 항목의 연결이 해제됩니다: {ops}개 작업의 기준 도형, {planes}개 작업 평면의 부착, 그리고 {others}개의 기타 링크입니다. {model}을(를) 이 작업에 다시 추가하면 다시 연결됩니다.
 
-Take it out?</translation>
+빼시겠습니까?</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1912"/>
       <source>Take the model out</source>
-      <translation type="unfinished">Take the model out</translation>
+      <translation>모델 빼기</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="2120"/>
@@ -9069,12 +9069,12 @@ Take it out?</translation>
     <message>
       <location filename="../../../Path/Main/Gui/JobDlg.py" line="131"/>
       <source>Velocity expressed per minute (recommended for G-code)</source>
-      <translation type="unfinished">Velocity expressed per minute (recommended for G-code)</translation>
+      <translation>분당 속도로 표현 (G-code에 권장)</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/JobDlg.py" line="137"/>
       <source>Velocity expressed per second. Unsafe for G-code feed rates.</source>
-      <translation type="unfinished">Velocity expressed per second. Unsafe for G-code feed rates.</translation>
+      <translation>초당 속도로 표현. G-code 피드 속도에 안전하지 않습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/JobDlg.py" line="391"/>
@@ -9110,7 +9110,7 @@ Take it out?</translation>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="58"/>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="78"/>
       <source>Presets</source>
-      <translation type="unfinished">Presets</translation>
+      <translation>프리셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="60"/>
@@ -9120,32 +9120,32 @@ Take it out?</translation>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="120"/>
       <source>Tool Updates Available</source>
-      <translation type="unfinished">Tool Updates Available</translation>
+      <translation>툴 업데이트 사용 가능</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="144"/>
       <source>&apos;{}&apos; has tools that differ from the library (newer presets, changed dimensions - e.g. a regrind - or both). Updating replaces the whole tool with the current library version and recomputes the document - expand a row to review before applying.</source>
-      <translation type="unfinished">&apos;{}&apos; has tools that differ from the library (newer presets, changed dimensions - e.g. a regrind - or both). Updating replaces the whole tool with the current library version and recomputes the document - expand a row to review before applying.</translation>
+      <translation>'{}'에 라이브러리와 다른 툴이 있습니다(새 프리셋, 변경된 치수 - 예: 재연삭 - 또는 둘 다). 업데이트하면 툴 전체가 현재 라이브러리 버전으로 교체되고 문서가 다시 계산됩니다 - 적용하기 전에 행을 펼쳐 검토하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="155"/>
       <source>Job</source>
-      <translation type="unfinished">Job</translation>
+      <translation>작업</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="156"/>
       <source>Tool #</source>
-      <translation type="unfinished">Tool #</translation>
+      <translation>툴 #</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="158"/>
       <source>Changes</source>
-      <translation type="unfinished">Changes</translation>
+      <translation>변경 사항</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="206"/>
       <source>Select all</source>
-      <translation type="unfinished">Select all</translation>
+      <translation>모두 선택</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="225"/>
@@ -9155,7 +9155,7 @@ Take it out?</translation>
     <message>
       <location filename="../../../Path/Tool/Gui/UpdateDocumentToolsDlg.py" line="347"/>
       <source>This job has no tool updates available.</source>
-      <translation type="unfinished">This job has no tool updates available.</translation>
+      <translation>이 작업에는 사용 가능한 툴 업데이트가 없습니다.</translation>
     </message>
   </context>
   <context>
@@ -9176,35 +9176,35 @@ Take it out?</translation>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="120"/>
       <source>Raw</source>
-      <translation type="unfinished">Raw</translation>
+      <translation>원본</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="130"/>
       <source>Raw shows the commands exactly as the operation stored them: no rounding, no unit conversion, and no Placement applied. An operation on a work plane stores its path in the plane&apos;s own frame.</source>
-      <translation type="unfinished">Raw shows the commands exactly as the operation stored them: no rounding, no unit conversion, and no Placement applied. An operation on a work plane stores its path in the plane&apos;s own frame.</translation>
+      <translation>원본(Raw)은 작업이 저장한 명령을 그대로 표시합니다. 반올림, 단위 변환, Placement 적용이 모두 없습니다. 작업 평면 위의 작업은 해당 평면 자체의 좌표계로 경로를 저장합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="137"/>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="184"/>
       <source>Show tool: %s</source>
-      <translation type="unfinished">Show tool: %s</translation>
+      <translation>툴 표시: %s</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="143"/>
       <source>Show tool shape
 G-code under the cursor defines tool shape placement</source>
-      <translation type="unfinished">Show tool shape
-G-code under the cursor defines tool shape placement</translation>
+      <translation>툴 형상 표시
+커서 아래의 G-code가 툴 형상의 배치를 정의합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="326"/>
       <source>&lt;b&gt;Caution&lt;/b&gt;: This windows shows commands generated by operation.&lt;br&gt;The final G-code will be created by post processor.&lt;br&gt;&lt;b&gt;Current units&lt;/b&gt;: %slength - &lt;b&gt;%s&lt;/b&gt;, feed - &lt;b&gt;%s/%s&lt;/b&gt;.</source>
-      <translation type="unfinished">&lt;b&gt;Caution&lt;/b&gt;: This windows shows commands generated by operation.&lt;br&gt;The final G-code will be created by post processor.&lt;br&gt;&lt;b&gt;Current units&lt;/b&gt;: %slength - &lt;b&gt;%s&lt;/b&gt;, feed - &lt;b&gt;%s/%s&lt;/b&gt;.</translation>
+      <translation>&lt;b&gt;주의&lt;/b&gt;: 이 창은 작업이 생성한 명령을 표시합니다.&lt;br&gt;최종 G-code는 후처리기가 생성합니다.&lt;br&gt;&lt;b&gt;현재 단위&lt;/b&gt;: %s길이 - &lt;b&gt;%s&lt;/b&gt;, 피드 - &lt;b&gt;%s/%s&lt;/b&gt;.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="339"/>
       <source>&lt;br&gt;&lt;b&gt;Raw&lt;/b&gt;: as stored, in the operation&apos;s own frame; the frame&apos;s origin (%.3f, %.3f, %.3f) and rotation are not applied.</source>
-      <translation type="unfinished">&lt;br&gt;&lt;b&gt;Raw&lt;/b&gt;: as stored, in the operation&apos;s own frame; the frame&apos;s origin (%.3f, %.3f, %.3f) and rotation are not applied.</translation>
+      <translation>&lt;br&gt;&lt;b&gt;원본(Raw)&lt;/b&gt;: 저장된 그대로이며 작업 자체의 좌표계 기준입니다. 좌표계의 원점 (%.3f, %.3f, %.3f)과 회전은 적용되지 않습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/Inspect.py" line="368"/>
@@ -9434,7 +9434,7 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Main/Sanity/ReportGenerator.py" line="87"/>
       <source>Work Offsets</source>
-      <translation>작업 편위</translation>
+      <translation>작업 오프셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Sanity/ReportGenerator.py" line="90"/>
@@ -9514,12 +9514,12 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Main/Sanity/Sanity.py" line="310"/>
       <source>Operation &apos;{}&apos; is missing from the output: {}</source>
-      <translation type="unfinished">Operation &apos;{}&apos; is missing from the output: {}</translation>
+      <translation>작업 '{}'이(가) 출력에서 누락되었습니다: {}</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Sanity/Sanity.py" line="318"/>
       <source>Operation &apos;{}&apos; is deprecated: {}</source>
-      <translation type="unfinished">Operation &apos;{}&apos; is deprecated: {}</translation>
+      <translation>작업 '{}'은(는) 사용 중단되었습니다: {}</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Sanity/Sanity.py" line="456"/>
@@ -9571,7 +9571,7 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Main/Sanity/Sanity.py" line="204"/>
       <source>Document unit schema &apos;{}&apos; expresses velocity per second. Feed rates will not match what the G-code emits. Use a schema with velocity per minute.</source>
-      <translation type="unfinished">Document unit schema &apos;{}&apos; expresses velocity per second. Feed rates will not match what the G-code emits. Use a schema with velocity per minute.</translation>
+      <translation>문서 단위계 '{}'는 속도를 초당으로 표현합니다. 피드 속도가 G-code 출력과 일치하지 않습니다. 분당 속도를 사용하는 단위계를 사용하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Sanity/Sanity.py" line="260"/>
@@ -9691,37 +9691,37 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1031"/>
       <source>No parent job found for operation</source>
-      <translation type="unfinished">No parent job found for operation</translation>
+      <translation>작업의 상위 작업(Job)을 찾을 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1037"/>
       <source>Parent job %s doesn&apos;t have a base object</source>
-      <translation type="unfinished">Parent job %s doesn&apos;t have a base object</translation>
+      <translation>상위 작업 %s에 기준 객체가 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1181"/>
       <source>%s: Final depth is above start depth</source>
-      <translation type="unfinished">%s: Final depth is above start depth</translation>
+      <translation>%s: 최종 깊이가 시작 깊이보다 높습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1190"/>
       <source>%s: Start depth is above safe height</source>
-      <translation type="unfinished">%s: Start depth is above safe height</translation>
+      <translation>%s: 시작 깊이가 안전 높이보다 높습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1197"/>
       <source>%s: Safe height is above clearance height</source>
-      <translation type="unfinished">%s: Safe height is above clearance height</translation>
+      <translation>%s: 안전 높이가 클리어런스 높이보다 높습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1528"/>
       <source>Base object %s.%s already in the list</source>
-      <translation type="unfinished">Base object %s.%s already in the list</translation>
+      <translation>기준 객체 %s.%s이(가) 이미 목록에 있습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1538"/>
       <source>Base object %s.%s rejected by operation</source>
-      <translation type="unfinished">Base object %s.%s rejected by operation</translation>
+      <translation>기준 객체 %s.%s이(가) 작업에서 거부되었습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="657"/>
@@ -9736,7 +9736,7 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="709"/>
       <source>This tool controller is used by 1 other operation.</source>
-      <translation type="unfinished">This tool controller is used by 1 other operation.</translation>
+      <translation>이 툴 컨트롤러는 다른 작업 1개에서 사용 중입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="712"/>
@@ -9746,7 +9746,7 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="1246"/>
       <source>None (Job XY)</source>
-      <translation type="unfinished">None (Job XY)</translation>
+      <translation>없음 (작업 XY)</translation>
     </message>
   </context>
   <context>
@@ -9754,7 +9754,7 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1023"/>
       <source>%s: FinalDepth (%.3f) is outside the stock in this work plane (%.3f to %.3f). Heights and depths set before the work plane was assigned do not carry over - use Reset to defaults on the Heights page.</source>
-      <translation type="unfinished">%s: FinalDepth (%.3f) is outside the stock in this work plane (%.3f to %.3f). Heights and depths set before the work plane was assigned do not carry over - use Reset to defaults on the Heights page.</translation>
+      <translation>%s: FinalDepth(%.3f)가 이 작업 평면에서 스톡 밖에 있습니다(%.3f ~ %.3f). 작업 평면을 지정하기 전에 설정한 높이와 깊이는 이어지지 않습니다. 높이 페이지에서 '기본값으로 재설정'을 사용하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Base.py" line="1370"/>
@@ -9973,7 +9973,7 @@ G-code under the cursor defines tool shape placement</translation>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/editor.py" line="436"/>
       <source>Feeds &amp;&amp; Speeds</source>
-      <translation type="unfinished">Feeds &amp;&amp; Speeds</translation>
+      <translation>피드 &amp;&amp; 속도</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/editor.py" line="96"/>
@@ -10065,17 +10065,17 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="577"/>
       <source>Select a library first.</source>
-      <translation type="unfinished">Select a library first.</translation>
+      <translation>먼저 라이브러리를 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="652"/>
       <source>Select a toolbit to export.</source>
-      <translation type="unfinished">Select a toolbit to export.</translation>
+      <translation>내보낼 툴비트를 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="661"/>
       <source>Select only one toolbit to export.</source>
-      <translation type="unfinished">Select only one toolbit to export.</translation>
+      <translation>내보낼 툴비트를 하나만 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/editor.py" line="640"/>
@@ -10130,12 +10130,12 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="106"/>
       <source>No Job found to add a work plane to.</source>
-      <translation type="unfinished">No Job found to add a work plane to.</translation>
+      <translation>작업 평면을 추가할 작업을 찾을 수 없습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="137"/>
       <source>Created %s at the Job origin. Select a planar face before the command to derive one from the model.</source>
-      <translation type="unfinished">Created %s at the Job origin. Select a planar face before the command to derive one from the model.</translation>
+      <translation>작업 원점에 %s을(를) 만들었습니다. 모델에서 작업 평면을 얻으려면 명령 실행 전에 평면 면을 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="419"/>
@@ -10181,12 +10181,12 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="474"/>
       <source>Ignore G-code Commands</source>
-      <translation type="unfinished">Ignore G-code Commands</translation>
+      <translation>G-code 명령 무시</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="481"/>
       <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
-      <translation type="unfinished">List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</translation>
+      <translation>이 후처리기가 허용하지만 무시하는 G-code 명령 목록입니다(한 줄에 하나씩). 이 목록의 명령은 걸러집니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="487"/>
@@ -10196,7 +10196,7 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="494"/>
       <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
-      <translation type="unfinished">List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</translation>
+      <translation>G0/G1 이동으로 변환할 드릴 사이클 명령 목록입니다(한 줄에 하나씩). 표준 드릴 사이클: {', '.join(Constants.EXPANDABLE_DRILL_CYCLES)}. 후처리기가 드릴 사이클을 기본 지원하면 비워 두십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="500"/>
@@ -10231,42 +10231,42 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="529"/>
       <source>Pre-Job</source>
-      <translation type="unfinished">Pre-Job</translation>
+      <translation>작업 전</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="531"/>
       <source>G-code commands inserted before each Job.</source>
-      <translation type="unfinished">G-code commands inserted before each Job.</translation>
+      <translation>각 작업 전에 삽입되는 G-code 명령입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="537"/>
       <source>Post-Job</source>
-      <translation type="unfinished">Post-Job</translation>
+      <translation>작업 후</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="539"/>
       <source>G-code commands inserted after each Job.</source>
-      <translation type="unfinished">G-code commands inserted after each Job.</translation>
+      <translation>각 작업 후에 삽입되는 G-code 명령입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="545"/>
       <source>Pre-Fixture</source>
-      <translation type="unfinished">Pre-Fixture</translation>
+      <translation>픽스처 전</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="547"/>
       <source>G-code commands inserted before fixture change.</source>
-      <translation type="unfinished">G-code commands inserted before fixture change.</translation>
+      <translation>픽스처 변경 전에 삽입되는 G-code 명령입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="553"/>
       <source>Post-Fixture</source>
-      <translation type="unfinished">Post-Fixture</translation>
+      <translation>픽스처 후</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="555"/>
       <source>G-code commands inserted after fixture change.</source>
-      <translation type="unfinished">G-code commands inserted after fixture change.</translation>
+      <translation>픽스처 변경 후에 삽입되는 G-code 명령입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="561"/>
@@ -10306,17 +10306,17 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="590"/>
       <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
-      <translation type="unfinished">G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</translation>
+      <translation>툴 교환(M6) 직후, 스핀들이 켜지기 전에 실행할 G-code입니다. 사용자 정의 툴 길이 오프셋 루틴, 사용자 정의 커터 보정 또는 스핀들 시작 전 복귀 이동에 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="596"/>
       <source>Tool Return after tool changes</source>
-      <translation type="unfinished">Tool Return after tool changes</translation>
+      <translation>툴 교환 후 툴 복귀</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="601"/>
       <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
-      <translation type="unfinished">G-code to execute immediately after the spindle is turned on after a tool change.</translation>
+      <translation>툴 교환 후 스핀들이 켜진 직후에 실행할 G-code입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="607"/>
@@ -10326,7 +10326,7 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="617"/>
       <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
-      <translation type="unfinished">G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</translation>
+      <translation>회전축이 이동하기 전에 삽입되는 G-code 명령입니다. 회전 위치 결정 이동 전, 그리고 컨트롤러가 축을 직접 위치시키는 경우 경사 작업 평면을 선언하기 전에 삽입됩니다. 툴을 부품에서 떨어뜨리는 이동을 기계 좌표(예: G53 G0 Z0)로 여기에 넣으십시오. 작업의 클리어런스 높이는 해당 작업 평면 기준으로 측정되므로 테이블이 회전하는 동안의 툴 위치와는 무관합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="623"/>
@@ -10336,47 +10336,47 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="629"/>
       <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
-      <translation type="unfinished">G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</translation>
+      <translation>회전축이 이동한 후, 그리고 경사 작업 평면이 선언되고 정렬된 후에 삽입되는 G-code 명령입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="635"/>
       <source>Tilted work plane: control positions the rotaries</source>
-      <translation type="unfinished">Tilted work plane: control positions the rotaries</translation>
+      <translation>경사 작업 평면: 컨트롤러가 회전축 위치 결정</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="641"/>
       <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
-      <translation type="unfinished">The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</translation>
+      <translation>평면 명령이 회전축을 직접 위치시킵니다(G53.1, TURN). 끄면 프로그램이 평면을 선언하기 전에 회전 이동으로 회전축을 지령합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="647"/>
       <source>Tilted work plane: declare</source>
-      <translation type="unfinished">Tilted work plane: declare</translation>
+      <translation>경사 작업 평면: 선언</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="654"/>
       <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
-      <translation type="unfinished">The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</translation>
+      <translation>경사 작업 평면을 선언하는 줄입니다. {x} {y} {z}는 평면의 원점, {a1} {a2} {a3}은 평면 명령의 각도입니다. 비워 두면 평면 명령의 기본 형식을 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="660"/>
       <source>Tilted work plane: align</source>
-      <translation type="unfinished">Tilted work plane: align</translation>
+      <translation>경사 작업 평면: 정렬</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="666"/>
       <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
-      <translation type="unfinished">The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</translation>
+      <translation>컨트롤러가 회전축을 직접 위치시킬 때 선언된 평면을 따라 툴을 향하게 하는 줄입니다. 비워 두면 평면 명령의 기본 형식을 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="672"/>
       <source>Tilted work plane: cancel</source>
-      <translation type="unfinished">Tilted work plane: cancel</translation>
+      <translation>경사 작업 평면: 취소</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="678"/>
       <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
-      <translation type="unfinished">The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</translation>
+      <translation>선언된 평면을 취소하는 줄입니다. 비워 두면 평면 명령의 기본 형식을 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="684"/>
@@ -10391,152 +10391,152 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="696"/>
       <source>Generated Parameter Order for GCode</source>
-      <translation type="unfinished">Generated Parameter Order for GCode</translation>
+      <translation>GCode에 대해 생성되는 매개변수 순서</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="698"/>
       <source>Generated Parameter Order for GCode for output</source>
-      <translation type="unfinished">Generated Parameter Order for GCode for output</translation>
+      <translation>출력용 GCode에 대해 생성되는 매개변수 순서입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="704"/>
       <source>TLO after tool-change</source>
-      <translation type="unfinished">TLO after tool-change</translation>
+      <translation>툴 교환 후 TLO</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="709"/>
       <source>Output a G43 TLO after tool-change</source>
-      <translation type="unfinished">Output a G43 TLO after tool-change</translation>
+      <translation>툴 교환 후 G43 TLO를 출력합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="715"/>
       <source>Axis precision in output</source>
-      <translation type="unfinished">Axis precision in output</translation>
+      <translation>출력 시 축 정밀도</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="720"/>
       <source>Decimals of precision for axis motion</source>
-      <translation type="unfinished">Decimals of precision for axis motion</translation>
+      <translation>축 이동의 소수점 정밀도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="726"/>
       <source>Feedrate precision in output</source>
-      <translation type="unfinished">Feedrate precision in output</translation>
+      <translation>출력 시 피드 속도 정밀도</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="731"/>
       <source>Decimals of precision for feedrate (F)</source>
-      <translation type="unfinished">Decimals of precision for feedrate (F)</translation>
+      <translation>피드 속도(F)의 소수점 정밀도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="737"/>
       <source>Spindle-speed precision in output</source>
-      <translation type="unfinished">Spindle-speed precision in output</translation>
+      <translation>출력 시 스핀들 속도 정밀도</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="742"/>
       <source>Decimals of precision for spindle-speed</source>
-      <translation type="unfinished">Decimals of precision for spindle-speed</translation>
+      <translation>스핀들 속도의 소수점 정밀도입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="748"/>
       <source>Output F parameter for G0 (rapid)</source>
-      <translation type="unfinished">Output F parameter for G0 (rapid)</translation>
+      <translation>G0(급송)에 F 매개변수 출력</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="753"/>
       <source>Whether to output the F parameter for G0 (rapid moves)</source>
-      <translation type="unfinished">Whether to output the F parameter for G0 (rapid moves)</translation>
+      <translation>G0(급송 이동)에 F 매개변수를 출력할지 여부입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="761"/>
       <source>Output non-engaging moves at the no-engagement feed rate</source>
-      <translation type="unfinished">Output non-engaging moves at the no-engagement feed rate</translation>
+      <translation>비절삭 이동을 비맞물림 피드 속도로 출력</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="766"/>
       <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
-      <translation type="unfinished">Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</translation>
+      <translation>No-Engagement Feedrate가 있는 작업에서는 일부 G0이 G1이 됩니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="2125"/>
       <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
-      <translation type="unfinished">{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</translation>
+      <translation>{op}이(가) 경사 작업 평면에 있지만 {machine}에는 툴을 그 평면에 맞출 회전축이 없습니다. 회전축이 없으면 작업 평면은 테이블과 평행해야 합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="2127"/>
       <source>the Job</source>
-      <translation type="unfinished">the Job</translation>
+      <translation>작업</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="2146"/>
       <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
-      <translation type="unfinished">{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</translation>
+      <translation>{op}이(가) 경사 작업 평면에 있지만 장비 '{machine}'에 회전 처리 방식이 지정되어 있지 않습니다. 장비 편집기에서 회전 전략을 설정하십시오. 동적 작업 오프셋을 지원하는 컨트롤러는 DWO, 경사 작업 평면 명령을 지원하는 컨트롤러는 TWP입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="2156"/>
       <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation type="unfinished">{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</translation>
+      <translation>{op}이(가) 경사 작업 평면에 있지만 장비 '{machine}'이(가) 아직 지원되지 않는 후변환 전략을 선언하고 있습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="2166"/>
       <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
-      <translation type="unfinished">{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</translation>
+      <translation>{op}이(가) 경사 작업 평면에 있지만 이 후처리기는 장비 '{machine}'이(가) 선언한 {strategy} 전략을 출력할 수 없습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="2329"/>
       <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
-      <translation type="unfinished">{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</translation>
+      <translation>{op}이(가) 작업 평면 '{plane}'에 있지만 장비 '{machine}'은(는) 그 평면으로 인덱싱할 수 없습니다: {reason}. 회전 한계는 {limits}입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="2372"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
-      <translation type="unfinished">Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</translation>
+      <translation>작업 평면 '{plane}'이(가) '{fixture}'을(를) 픽스처로 지정하고 있지만, 이는 공작물 좌표계(G54-G59.9 또는 G54.1 Pn)가 아닙니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3509"/>
       <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
-      <translation type="unfinished">The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</translation>
+      <translation>작업 사이에 회전축이 이동하지만 장비 '{machine}'의 Pre-Rotary Move 속성이 비어 있습니다. 툴을 부품에서 떨어뜨리는 이동을 기계 좌표(예: G53 G0 Z0)로 그곳에 넣으십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3538"/>
       <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
-      <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
+      <translation>'T# M6' 툴 교환과 조기 툴 준비가 모두 활성화되어 있습니다. 장비에 따라 잘못된 툴이 장착될 수 있습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3551"/>
       <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
-      <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
+      <translation>장비 '{machine}'이(가) 조기 툴 준비 없이 툴 준비 확인(Assert Tool Prep)을 사용합니다. 툴 준비 명령이 출력되지 않습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3578"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
-      <translation type="unfinished">Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</translation>
+      <translation>작업 평면 '{plane}'이(가) '{fixture}'을(를) 픽스처로 지정하고 있지만, 이는 공작물 좌표계(G54-G59.9 또는 G54.1 Pn)가 아닙니다. 후처리기가 이를 거부합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3590"/>
       <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
-      <translation type="unfinished">Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</translation>
+      <translation>작업 평면 '{plane}'이(가) {fixture}을(를) 선택하는데, 이는 작업이 프로그램을 반복하는 픽스처 중 하나이기도 합니다. 각 반복 내에서는 평면의 선택이 우선합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3735"/>
       <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
-      <translation type="unfinished"> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</translation>
+      <translation> (Custom 작업에서 Post Process Output을 선택 해제하거나, 특정 명령 앞에 '!'를 붙이십시오)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="4083"/>
       <source>S parameter is required for a tapping operation</source>
-      <translation type="unfinished">S parameter is required for a tapping operation</translation>
+      <translation>태핑 작업에는 S 매개변수가 필요합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="4091"/>
       <source>S parameter must be &gt; 0 for a tapping operation</source>
-      <translation type="unfinished">S parameter must be &gt; 0 for a tapping operation</translation>
+      <translation>태핑 작업의 S 매개변수는 0보다 커야 합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="4322"/>
       <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
-      <translation type="unfinished">{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</translation>
+      <translation>{op}이(가) 경사 작업 평면에 있습니다. 레거시 후처리기 '{post}'은(는) 회전 장비의 위치를 결정할 수 없습니다. 현재 방식의 후처리기를 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="221"/>
@@ -10592,16 +10592,16 @@ This will not delete the toolbits contained within it.</source>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="143"/>
       <source>Control Method For Cutter</source>
-      <translation type="unfinished">Control Method For Cutter</translation>
+      <translation>커터 제어 방식</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="151"/>
       <source>Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
 G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
 Spindle_Control: Any M3/M5 commands are output as-is.</source>
-      <translation type="unfinished">Z_Control: Torch ignites (M3) on Z- movement and extinguishes (M5) on Z+ movement.
-G0_Control: Torch ignites (M3) on change from G0 to G1 and extinguishes (M5) on G1 to G0.
-Spindle_Control: Any M3/M5 commands are output as-is.</translation>
+      <translation>Z_Control: Z- 이동 시 토치가 점화(M3)되고 Z+ 이동 시 소화(M5)됩니다.
+G0_Control: G0에서 G1로 바뀔 때 토치가 점화(M3)되고 G1에서 G0으로 바뀔 때 소화(M5)됩니다.
+Spindle_Control: 모든 M3/M5 명령을 그대로 출력합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="157"/>
@@ -10626,206 +10626,206 @@ Spindle_Control: Any M3/M5 commands are output as-is.</translation>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="180"/>
       <source>Strip Z Parameters</source>
-      <translation type="unfinished">Strip Z Parameters</translation>
+      <translation>Z 매개변수 제거</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="184"/>
       <source>Skips Z parameters from output should the machine not support them</source>
-      <translation type="unfinished">Skips Z parameters from output should the machine not support them</translation>
+      <translation>장비가 Z 매개변수를 지원하지 않는 경우 출력에서 제외합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="189"/>
       <source>Strip F Parameters</source>
-      <translation type="unfinished">Strip F Parameters</translation>
+      <translation>F 매개변수 제거</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="193"/>
       <source>Skips F parameters from output should the machine not support them</source>
-      <translation type="unfinished">Skips F parameters from output should the machine not support them</translation>
+      <translation>장비가 F 매개변수를 지원하지 않는 경우 출력에서 제외합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
       <source>Generic Sheet Cutting post processor</source>
-      <translation type="unfinished">Generic Sheet Cutting post processor</translation>
+      <translation>일반 판재 절단 후처리기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
       <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
+      <translation>회전축이 이동하기 전, G255 전, 그리고 G253으로 특징형상 좌표계를 정렬하기 전에 삽입되는 G-code입니다. 툴을 부품에서 떨어뜨리는 이동을 기계 좌표로 여기에 넣으십시오. G53 G0 Z0은 툴을 기계 Z 원점으로 들어 올립니다. 여기에 G28은 사용하지 마십시오. 컨트롤러가 G28에 대해서는 동적 작업 오프셋을 무시합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
+      <translation>회전축이 이동한 후에 삽입되는 G-code입니다. DWO 회전 전략에서는 후처리기가 이 블록 앞에 G254를 직접 기록합니다. 보통 비워 둡니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
       <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
-      <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
+      <translation>선언된 특징형상 좌표계를 따라 스핀들 방향을 맞추는 줄입니다. 비어 있으면 G253이며, G268로 선언된 평면에 맞게 회전축을 이동합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
       <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
-      <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
+      <translation>앞쪽 % 표시 다음에 기록되는 O 번호로, 5자리로 0을 채웁니다. 0이면 O 줄을 기록하지 않습니다. 컨트롤러는 프로그램을 불러올 때 이 번호로 저장합니다. O09000부터 O09999까지는 컨트롤러가 예약한 번호입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
+      <translation>G4 및 드웰 고정 사이클의 P 워드를 밀리초 단위의 정수로 기록합니다. Haas는 소수점이 없는 P를 밀리초로, 소수점이 있는 P를 초로 읽습니다. 끄면 P가 소수점이 있는 초 단위로 기록됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
       <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
+      <translation>모든 G84 또는 G74 블록 바로 앞에 S&lt;rpm&gt;을 별도의 블록으로 기록하여 컨트롤러가 스핀들과 이송을 동기화하도록 합니다. Haas에는 리지드 태핑 모드 워드가 없습니다. 끄면 속도가 사이클 블록에 기록됩니다. 어느 경우든 이송은 피치에 스핀들 속도를 곱한 값입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
       <source>Haas post processor</source>
-      <translation type="unfinished">Haas post processor</translation>
+      <translation>Haas 후처리기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
       <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
-      <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
+      <translation>{cmd}에는 1부터 {max}까지의 오프셋 번호 P가 필요합니다. Haas에는 G154 P1부터 P{max}까지 있습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
       <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
-      <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
+      <translation>장비가 경사 작업 평면 전략을 선언했지만 프로그램에 툴 길이 오프셋이 기록되지 않았습니다. Haas는 G268 전에 G43이 활성화되어 있어야 합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="126"/>
       <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero; G91 G28 Z0 followed by G90 references it. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero; G91 G28 Z0 followed by G90 references it. Left empty, nothing clears the part before the table turns, and the sanity check says so.</translation>
+      <translation>회전축이 이동하기 전, 그리고 G53.1로 경사 작업 평면에 정렬하기 전에 삽입되는 G-code입니다. 툴을 부품에서 떨어뜨리는 이동을 기계 좌표로 여기에 넣으십시오. G53 G0 Z0은 툴을 기계 Z 영점까지 올리고, G91 G28 Z0 다음에 G90을 쓰면 원점 복귀합니다. 비워 두면 테이블이 회전하기 전에 아무것도 부품에서 떨어지지 않으며, 정합성 검사에서 이를 알립니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="134"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the control&apos;s dynamic fixture offset is selected: G54.2 P1 on a Fanuc with that option. Under TWP the plane command handles the rotation and this block is usually empty.</source>
-      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the control&apos;s dynamic fixture offset is selected: G54.2 P1 on a Fanuc with that option. Under TWP the plane command handles the rotation and this block is usually empty.</translation>
+      <translation>회전축이 이동한 후에 삽입되는 G-code입니다. DWO 회전 전략에서는 여기에서 컨트롤러의 동적 픽스쳐 오프셋을 선택합니다. 해당 옵션이 있는 Fanuc에서는 G54.2 P1입니다. TWP에서는 평면 명령이 회전을 처리하므로 이 블록은 보통 비워 둡니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="143"/>
       <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which positions the rotary axes for the plane declared by G68.2. 30i-class controls with the option accept G53.6 to keep the tool tip in place while the rotaries move.</source>
-      <translation type="unfinished">The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which positions the rotary axes for the plane declared by G68.2. 30i-class controls with the option accept G53.6 to keep the tool tip in place while the rotaries move.</translation>
+      <translation>선언된 평면의 법선을 따라 툴 방향을 맞추는 줄입니다. 비어 있으면 G53.1이며, G68.2로 선언된 평면에 맞게 회전축을 위치시킵니다. 해당 옵션이 있는 30i 계열 컨트롤러는 회전축이 움직이는 동안 툴 끝을 제자리에 유지하는 G53.6을 지원합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="159"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds, the Fanuc default (parameter DWL = 0). Off, P is written in seconds with decimals, for a control set to read it that way.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds, the Fanuc default (parameter DWL = 0). Off, P is written in seconds with decimals, for a control set to read it that way.</translation>
+      <translation>G4 및 드웰 고정 사이클의 P 워드를 밀리초 단위의 정수로 기록합니다. 이는 Fanuc 기본값(매개변수 DWL = 0)입니다. 끄면 P가 소수점이 있는 초 단위로 기록되며, 이렇게 읽도록 설정된 컨트롤러용입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="161"/>
       <source>Rigid Tapping (M29)</source>
-      <translation type="unfinished">Rigid Tapping (M29)</translation>
+      <translation>리지드 태핑 (M29)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="169"/>
       <source>Write M29 S&lt;rpm&gt; immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. Off, the cycle runs with a floating tap holder. The feed is pitch times spindle speed in either case.</source>
-      <translation type="unfinished">Write M29 S&lt;rpm&gt; immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. Off, the cycle runs with a floating tap holder. The feed is pitch times spindle speed in either case.</translation>
+      <translation>모든 G84 또는 G74 블록 바로 앞에 M29 S&lt;rpm&gt;을 기록하여 컨트롤러가 스핀들과 이송을 동기화하도록 합니다. 끄면 플로팅 탭 홀더로 사이클이 실행됩니다. 어느 경우든 이송은 피치에 스핀들 속도를 곱한 값입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="178"/>
       <source>Fanuc post processor</source>
-      <translation type="unfinished">Fanuc post processor</translation>
+      <translation>Fanuc 후처리기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="132"/>
       <source>Program Number</source>
-      <translation type="unfinished">Program Number</translation>
+      <translation>프로그램 번호</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="141"/>
       <source>The O number written after the leading % mark, zero-padded to four digits. 0 writes no O line. The control files the program under this number when it is loaded.</source>
-      <translation type="unfinished">The O number written after the leading % mark, zero-padded to four digits. 0 writes no O line. The control files the program under this number when it is loaded.</translation>
+      <translation>앞쪽 % 표시 다음에 기록되는 O 번호로, 4자리로 0을 채웁니다. 0이면 O 줄을 기록하지 않습니다. 컨트롤러는 프로그램을 불러올 때 이 번호로 저장합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="147"/>
       <source>Tape Marks (%)</source>
-      <translation type="unfinished">Tape Marks (%)</translation>
+      <translation>테이프 표시 (%)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="152"/>
       <source>Write % as the first and last line, as tape-format DNC expects.</source>
-      <translation type="unfinished">Write % as the first and last line, as tape-format DNC expects.</translation>
+      <translation>테이프 형식 DNC에서 요구하는 대로 첫 줄과 마지막 줄에 %를 기록합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="158"/>
       <source>Upper-Case Output</source>
-      <translation type="unfinished">Upper-Case Output</translation>
+      <translation>대문자 출력</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="164"/>
       <source>Write the whole program in upper case, comments included. Older controls read nothing else.</source>
-      <translation type="unfinished">Write the whole program in upper case, comments included. Older controls read nothing else.</translation>
+      <translation>주석을 포함한 프로그램 전체를 대문자로 기록합니다. 오래된 컨트롤러는 대문자만 읽습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="170"/>
       <source>Dwell in Milliseconds</source>
-      <translation type="unfinished">Dwell in Milliseconds</translation>
+      <translation>밀리초 단위 드웰</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="177"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. Off, P is written in seconds with decimals, for a control set to read it that way.</source>
-      <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. Off, P is written in seconds with decimals, for a control set to read it that way.</translation>
+      <translation>G4 및 드웰 고정 사이클의 P 워드를 밀리초 단위의 정수로 기록합니다. 끄면 P가 소수점이 있는 초 단위로 기록되며, 이렇게 읽도록 설정된 컨트롤러용입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="183"/>
       <source>Rigid Tapping</source>
-      <translation type="unfinished">Rigid Tapping</translation>
+      <translation>리지드 태핑</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="191"/>
       <source>Write S&lt;rpm&gt; immediately before every G84 or G74 block, so the control synchronises the spindle with the feed.
 Off, the cycle runs with a floating tap holder.
 The feed is pitch times spindle speed in either case</source>
-      <translation type="unfinished">Write S&lt;rpm&gt; immediately before every G84 or G74 block, so the control synchronises the spindle with the feed.
-Off, the cycle runs with a floating tap holder.
-The feed is pitch times spindle speed in either case</translation>
+      <translation>모든 G84 또는 G74 블록 바로 앞에 S&lt;rpm&gt;을 기록하여 컨트롤러가 스핀들과 이송을 동기화하도록 합니다.
+끄면 플로팅 탭 홀더로 사이클이 실행됩니다.
+어느 경우든 이송은 피치에 스핀들 속도를 곱한 값입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="197"/>
       <source>Parametric Tool Length Offset</source>
-      <translation type="unfinished">Parametric Tool Length Offset</translation>
+      <translation>매개변수식 툴 길이 오프셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="204"/>
       <source>After a tool change write G91 G0 G43 G54 Z-[#[2000+#4120]] H#4120 and G90 instead of G43 H&lt;n&gt;. For shops whose offset table keeps the negated length of tool n in #[2000+n]; #4120 is the active T code.</source>
-      <translation type="unfinished">After a tool change write G91 G0 G43 G54 Z-[#[2000+#4120]] H#4120 and G90 instead of G43 H&lt;n&gt;. For shops whose offset table keeps the negated length of tool n in #[2000+n]; #4120 is the active T code.</translation>
+      <translation>툴 교환 후 G43 H&lt;n&gt; 대신 G91 G0 G43 G54 Z-[#[2000+#4120]] H#4120 및 G90을 기록합니다. 오프셋 테이블에서 툴 n의 길이를 음수로 #[2000+n]에 보관하는 현장용입니다. #4120은 현재 T 코드입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="210"/>
       <source>Park Empty Spindle at End</source>
-      <translation type="unfinished">Park Empty Spindle at End</translation>
+      <translation>종료 시 빈 스핀들 대기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="217"/>
       <source>Before the postamble stop the spindle, retract, and write M6 T0 so the last tool goes back to the magazine. Not every control accepts T0; leave this off unless yours does.</source>
-      <translation type="unfinished">Before the postamble stop the spindle, retract, and write M6 T0 so the last tool goes back to the magazine. Not every control accepts T0; leave this off unless yours does.</translation>
+      <translation>포스트앰블 전에 스핀들을 정지하고 후퇴한 후 M6 T0을 기록하여 마지막 툴을 매거진으로 되돌립니다. 모든 컨트롤러가 T0을 지원하지는 않으므로, 사용하는 컨트롤러가 지원하지 않으면 끈 상태로 두십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="223"/>
       <source>Empty-Spindle Retract</source>
-      <translation type="unfinished">Empty-Spindle Retract</translation>
+      <translation>빈 스핀들 후퇴</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="229"/>
       <source>The retract written between M05 and M6 T0 when the empty-spindle park is on.</source>
-      <translation type="unfinished">The retract written between M05 and M6 T0 when the empty-spindle park is on.</translation>
+      <translation>빈 스핀들 대기가 켜져 있을 때 M05와 M6 T0 사이에 기록되는 후퇴 명령입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="240"/>
       <source>Generic multi axis industrial post processor</source>
-      <translation type="unfinished">Generic multi axis industrial post processor</translation>
+      <translation>범용 다축 산업용 후처리기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="315"/>
       <source>Rigid tapping needs a spindle speed: {op} taps with {cmd} and no S has been commanded</source>
-      <translation type="unfinished">Rigid tapping needs a spindle speed: {op} taps with {cmd} and no S has been commanded</translation>
+      <translation>리지드 태핑에는 스핀들 속도가 필요합니다: {op}이(가) {cmd}(으)로 태핑하지만 S가 지령되지 않았습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="489"/>
       <source>&apos;{op}&apos; taps with {cmd} but commands no spindle speed; rigid tapping{mode} needs one</source>
-      <translation type="unfinished">&apos;{op}&apos; taps with {cmd} but commands no spindle speed; rigid tapping{mode} needs one</translation>
+      <translation>'{op}'이(가) {cmd}(으)로 태핑하지만 스핀들 속도를 지령하지 않습니다. 리지드 태핑{mode}에는 스핀들 속도가 필요합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
@@ -10855,17 +10855,17 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
       <source>Use Alternative Tool Change</source>
-      <translation type="unfinished">Use Alternative Tool Change</translation>
+      <translation>대체 툴 교환 사용</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/estlcam_post.py" line="83"/>
       <source>Use M0 instead of M6 for tool changes</source>
-      <translation type="unfinished">Use M0 instead of M6 for tool changes</translation>
+      <translation>툴 교환에 M6 대신 M0을 사용합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
       <source>Estlcam post processor</source>
-      <translation type="unfinished">Estlcam post processor</translation>
+      <translation>Estlcam 후처리기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
@@ -10906,177 +10906,177 @@ The feed is pitch times spindle speed in either case</translation>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="180"/>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="156"/>
       <source>Program Name</source>
-      <translation type="unfinished">Program Name</translation>
+      <translation>프로그램 이름</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="187"/>
       <source>Name written in the BEGIN PGM and END PGM blocks. Leave empty to derive it from the job label. Characters other than letters, digits and underscore are replaced.</source>
-      <translation type="unfinished">Name written in the BEGIN PGM and END PGM blocks. Leave empty to derive it from the job label. Characters other than letters, digits and underscore are replaced.</translation>
+      <translation>BEGIN PGM 및 END PGM 블록에 기록되는 이름입니다. 비워 두면 작업 레이블에서 가져옵니다. 문자, 숫자, 밑줄 이외의 문자는 치환됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="193"/>
       <source>Tool Axis</source>
-      <translation type="unfinished">Tool Axis</translation>
+      <translation>툴 축</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="200"/>
       <source>Spindle axis written in TOOL CALL and BLK FORM. Arcs are always output in the XY plane.</source>
-      <translation type="unfinished">Spindle axis written in TOOL CALL and BLK FORM. Arcs are always output in the XY plane.</translation>
+      <translation>TOOL CALL 및 BLK FORM에 기록되는 스핀들 축입니다. 호는 항상 XY 평면으로 출력됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="206"/>
       <source>Rapid Feed Rate (0 = FMAX)</source>
-      <translation type="unfinished">Rapid Feed Rate (0 = FMAX)</translation>
+      <translation>급송 피드 속도 (0 = FMAX)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="215"/>
       <source>Feed rate in mm/min written on rapid blocks instead of FMAX. Older controls do not accept FMAX. 0 writes FMAX.</source>
-      <translation type="unfinished">Feed rate in mm/min written on rapid blocks instead of FMAX. Older controls do not accept FMAX. 0 writes FMAX.</translation>
+      <translation>급송 블록에 FMAX 대신 기록되는 피드 속도(mm/min)입니다. 오래된 컨트롤러는 FMAX를 지원하지 않습니다. 0이면 FMAX를 기록합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="221"/>
       <source>Drill Cycle Format</source>
-      <translation type="unfinished">Drill Cycle Format</translation>
+      <translation>드릴 사이클 형식</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="230"/>
       <source>q_parameter: CYCL DEF 200/202/203/207 with Q parameters (TNC 4xx and newer). legacy: CYCL DEF 1.x PECKING and 17.x RIGID TAPPING for controls without Q-parameter cycles.</source>
-      <translation type="unfinished">q_parameter: CYCL DEF 200/202/203/207 with Q parameters (TNC 4xx and newer). legacy: CYCL DEF 1.x PECKING and 17.x RIGID TAPPING for controls without Q-parameter cycles.</translation>
+      <translation>q_parameter: Q 매개변수를 사용하는 CYCL DEF 200/202/203/207 (TNC 4xx 이상). legacy: Q 매개변수 사이클이 없는 컨트롤러용 CYCL DEF 1.x PECKING 및 17.x RIGID TAPPING.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="236"/>
       <source>Drill Cycle Set-Up Clearance</source>
-      <translation type="unfinished">Drill Cycle Set-Up Clearance</translation>
+      <translation>드릴 사이클 안전 거리</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="246"/>
       <source>Set-up clearance (Q200) in mm. The cycle&apos;s surface coordinate is placed this far below the operation&apos;s retract height so that feed motion starts at the retract height, as in the G-code cycle.</source>
-      <translation type="unfinished">Set-up clearance (Q200) in mm. The cycle&apos;s surface coordinate is placed this far below the operation&apos;s retract height so that feed motion starts at the retract height, as in the G-code cycle.</translation>
+      <translation>안전 거리(Q200, mm)입니다. 사이클의 표면 좌표를 작업의 리트렉트 높이보다 이만큼 아래에 두어, G-code 사이클에서와 같이 이송 동작이 리트렉트 높이에서 시작되도록 합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="252"/>
       <source>Chip Breaking Retract</source>
-      <translation type="unfinished">Chip Breaking Retract</translation>
+      <translation>칩 브레이킹 후퇴</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="261"/>
       <source>Retraction distance (Q256) in mm used for G73 chip breaking in CYCL DEF 203.</source>
-      <translation type="unfinished">Retraction distance (Q256) in mm used for G73 chip breaking in CYCL DEF 203.</translation>
+      <translation>CYCL DEF 203에서 G73 칩 브레이킹에 사용되는 후퇴 거리(Q256, mm)입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="267"/>
       <source>Fixture Output</source>
-      <translation type="unfinished">Fixture Output</translation>
+      <translation>픽스쳐 출력</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="275"/>
       <source>preset: CYCL DEF 247 PRESETTING selects a preset table entry. datum: CYCL DEF 7 DATUM SHIFT selects a datum table entry. none: fixture commands are not output.</source>
-      <translation type="unfinished">preset: CYCL DEF 247 PRESETTING selects a preset table entry. datum: CYCL DEF 7 DATUM SHIFT selects a datum table entry. none: fixture commands are not output.</translation>
+      <translation>preset: CYCL DEF 247 PRESETTING으로 프리셋 테이블 항목을 선택합니다. datum: CYCL DEF 7 DATUM SHIFT로 데이텀 테이블 항목을 선택합니다. none: 픽스쳐 명령을 출력하지 않습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="281"/>
       <source>Fixture Number for G54</source>
-      <translation type="unfinished">Fixture Number for G54</translation>
+      <translation>G54용 픽스쳐 번호</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="288"/>
       <source>Preset or datum number selected for G54. G55 selects the next one, and so on.</source>
-      <translation type="unfinished">Preset or datum number selected for G54. G55 selects the next one, and so on.</translation>
+      <translation>G54에 대해 선택되는 프리셋 또는 데이텀 번호입니다. G55는 그다음 번호를 선택하며, 이후도 같은 방식입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="294"/>
       <source>Output BLK FORM</source>
-      <translation type="unfinished">Output BLK FORM</translation>
+      <translation>BLK FORM 출력</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="300"/>
       <source>Write the stock bounding box as BLK FORM 0.1 / 0.2 blocks after BEGIN PGM for graphic simulation on the control.</source>
-      <translation type="unfinished">Write the stock bounding box as BLK FORM 0.1 / 0.2 blocks after BEGIN PGM for graphic simulation on the control.</translation>
+      <translation>컨트롤러에서 그래픽 시뮬레이션을 할 수 있도록 BEGIN PGM 다음에 스톡 바운딩 박스를 BLK FORM 0.1 / 0.2 블록으로 기록합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="311"/>
       <source>Heidenhain Klartext post processor</source>
-      <translation type="unfinished">Heidenhain Klartext post processor</translation>
+      <translation>Heidenhain Klartext 후처리기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="139"/>
       <source>Write G43 H&lt;tool&gt; after every tool change. A Delta applies the tool table&apos;s length with the T word; enable this only on a control set up for separate T and H codes.</source>
-      <translation type="unfinished">Write G43 H&lt;tool&gt; after every tool change. A Delta applies the tool table&apos;s length with the T word; enable this only on a control set up for separate T and H codes.</translation>
+      <translation>모든 툴 교환 후에 G43 H&lt;tool&gt;을 기록합니다. Delta는 T 워드로 툴 테이블의 길이를 적용하므로, T 코드와 H 코드를 분리하도록 설정된 컨트롤러에서만 활성화하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="163"/>
       <source>The name written in parentheses on the first line, which the control files the program under. Eight characters at most, letters and digits; empty takes the document&apos;s name.</source>
-      <translation type="unfinished">The name written in parentheses on the first line, which the control files the program under. Eight characters at most, letters and digits; empty takes the document&apos;s name.</translation>
+      <translation>첫 줄의 괄호 안에 기록되는 이름으로, 컨트롤러는 이 이름으로 프로그램을 저장합니다. 문자와 숫자로 최대 8자이며, 비워 두면 문서 이름을 사용합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="169"/>
       <source>Upper-Case Comments</source>
-      <translation type="unfinished">Upper-Case Comments</translation>
+      <translation>대문자 주석</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="175"/>
       <source>Write the program name and every text event in upper case, as the control displays them.</source>
-      <translation type="unfinished">Write the program name and every text event in upper case, as the control displays them.</translation>
+      <translation>컨트롤러가 표시하는 방식대로 프로그램 이름과 모든 텍스트 이벤트를 대문자로 기록합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="181"/>
       <source>Absolute Arc Centers</source>
-      <translation type="unfinished">Absolute Arc Centers</translation>
+      <translation>절대 호 중심</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="187"/>
       <source>Write I and J as the absolute coordinates of the arc center, which is how a Delta reads them. Off, I and J are offsets from the start point.</source>
-      <translation type="unfinished">Write I and J as the absolute coordinates of the arc center, which is how a Delta reads them. Off, I and J are offsets from the start point.</translation>
+      <translation>Delta가 읽는 방식대로 I와 J를 호 중심의 절대 좌표로 기록합니다. 끄면 I와 J는 시작점으로부터의 오프셋입니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="193"/>
       <source>Second Reference Plane (O)</source>
-      <translation type="unfinished">Second Reference Plane (O)</translation>
+      <translation>두 번째 기준 평면 (O)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="201"/>
       <source>Write the operation&apos;s clearance height as the O word of every quill cycle: the absolute Z the tool returns to before the rapid to the next hole, so it clears a clamp the R plane would not. Off, the cycle retracts to R between holes.</source>
-      <translation type="unfinished">Write the operation&apos;s clearance height as the O word of every quill cycle: the absolute Z the tool returns to before the rapid to the next hole, so it clears a clamp the R plane would not. Off, the cycle retracts to R between holes.</translation>
+      <translation>작업의 클리어런스 높이를 모든 퀼 사이클의 O 워드로 기록합니다. 이는 다음 구멍으로 급송하기 전에 툴이 복귀하는 절대 Z로, R 평면으로는 피할 수 없는 클램프를 피하게 합니다. 끄면 사이클은 구멍 사이에서 R까지 후퇴합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="207"/>
       <source>XYZ Move After Tool Change</source>
-      <translation type="unfinished">XYZ Move After Tool Change</translation>
+      <translation>툴 교환 후 XYZ 이동</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="214"/>
       <source>A Delta refuses a program whose first move after M6 does not command all three axes. The first rapid with a Z after a tool change gets X0 Y0 when it carries no XY of its own.</source>
-      <translation type="unfinished">A Delta refuses a program whose first move after M6 does not command all three axes. The first rapid with a Z after a tool change gets X0 Y0 when it carries no XY of its own.</translation>
+      <translation>Delta는 M6 후 첫 이동이 세 축을 모두 지령하지 않는 프로그램을 거부합니다. 툴 교환 후 Z가 있는 첫 급송 이동에 자체 XY가 없으면 X0 Y0이 추가됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="220"/>
       <source>End-of-File Marker (E)</source>
-      <translation type="unfinished">End-of-File Marker (E)</translation>
+      <translation>파일 끝 표시 (E)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="226"/>
       <source>Write E on the last line. The control reads it as end of file when loading from external media and strips it from the stored program.</source>
-      <translation type="unfinished">Write E on the last line. The control reads it as end of file when loading from external media and strips it from the stored program.</translation>
+      <translation>마지막 줄에 E를 기록합니다. 컨트롤러는 외부 매체에서 불러올 때 이를 파일 끝으로 읽고 저장된 프로그램에서는 제거합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="237"/>
       <source>Dynapath post processor</source>
-      <translation type="unfinished">Dynapath post processor</translation>
+      <translation>Dynapath 후처리기</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="543"/>
       <source>Sequence numbers would reach N{last}; a Dynapath stops at N{max}. Turn line numbers off, lower the increment, or split the output.</source>
-      <translation type="unfinished">Sequence numbers would reach N{last}; a Dynapath stops at N{max}. Turn line numbers off, lower the increment, or split the output.</translation>
+      <translation>시퀀스 번호가 N{last}에 도달하지만 Dynapath는 N{max}에서 멈춥니다. 줄 번호를 끄거나, 증분을 줄이거나, 출력을 분할하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
       <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
-      <translation type="unfinished">G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</translation>
+      <translation>회전축이 이동하기 전, 그리고 G53.1로 경사 작업 평면에 정렬하기 전에 삽입되는 G-code입니다. 툴을 부품에서 떨어뜨리는 이동을 기계 좌표로 여기에 넣으십시오. G53 G0 Z0은 툴 끝을 기계 Z 영점까지 올립니다. LinuxCNC 풀 리퀘스트 #4374의 키네마틱스에서는 G53.5 G0 Z0이 헤드 상태와 관계없이 Z 슬라이드를 대기 위치로 보냅니다. 비워 두면 테이블이 회전하기 전에 아무것도 부품에서 떨어지지 않으며, 정합성 검사에서 이를 알립니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
       <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
-      <translation type="unfinished">The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</translation>
+      <translation>선언된 평면의 법선을 따라 툴 방향을 맞추는 줄입니다. 비어 있으면 G53.1이며, 회전축만 움직이고 툴 끝은 따라 회전하게 둡니다. G53.1 P1 또는 P2는 두 자세 중 어느 것인지 지정하고, Q1은 테이블도 함께 움직이게 합니다. 대신 G53.6은 툴 중심점을 현재 위치에 유지합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
@@ -11101,12 +11101,12 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
       <source>Tilted work plane: kinematics select</source>
-      <translation type="unfinished">Tilted work plane: kinematics select</translation>
+      <translation>경사 작업 평면: 키네마틱스 선택</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
       <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
-      <translation type="unfinished">A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</translation>
+      <translation>작업에 경사 작업 평면 위의 작업이 있을 때 프리앰블 다음에 출력되는 줄입니다. G53.1에는 프레임이 기계를 기술하는 키네마틱스 유형이 필요합니다. 항등 키네마틱스로 시작하는 전환형 모듈에서는 여기에 G12.1 P1을 넣습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
@@ -11139,12 +11139,12 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="73"/>
       <source>Tool Tip</source>
-      <translation type="unfinished">Tool Tip</translation>
+      <translation>툴 팁</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="74"/>
       <source>2x Tool Tip</source>
-      <translation type="unfinished">2x Tool Tip</translation>
+      <translation>2x 툴 팁</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Drilling.py" line="587"/>
@@ -11220,17 +11220,17 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="334"/>
       <source>Faces Cone angle is not identical</source>
-      <translation type="unfinished">Faces Cone angle is not identical</translation>
+      <translation>면의 콘 각도가 동일하지 않습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="341"/>
       <source>Automatic cone angle definition allowed only for cone faces</source>
-      <translation type="unfinished">Automatic cone angle definition allowed only for cone faces</translation>
+      <translation>자동 콘 각도 정의는 원뿔 면에만 허용됩니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Helix.py" line="787"/>
       <source>Skipped hole at position %s</source>
-      <translation type="unfinished">Skipped hole at position %s</translation>
+      <translation>%s 위치의 홀을 건너뛰었습니다</translation>
     </message>
   </context>
   <context>
@@ -11293,12 +11293,12 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="72"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="75"/>
       <source>No clearing</source>
-      <translation type="unfinished">No clearing</translation>
+      <translation>클리어링 없음</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="78"/>
@@ -11436,7 +11436,7 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="642"/>
       <source>Only one or two shapes should be selected.</source>
-      <translation type="unfinished">Only one or two shapes should be selected.</translation>
+      <translation>형상은 하나 또는 두 개만 선택해야 합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="674"/>
@@ -11463,17 +11463,17 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="824"/>
       <source>Shapes should be parallel to create slot between them.</source>
-      <translation type="unfinished">Shapes should be parallel to create slot between them.</translation>
+      <translation>형상 사이에 슬롯을 만들려면 형상이 평행해야 합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="917"/>
       <source>Points not defined.</source>
-      <translation type="unfinished">Points not defined.</translation>
+      <translation>점이 정의되지 않았습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="932"/>
       <source>Only one vertex selected. Add another feature to the Base Geometry.</source>
-      <translation type="unfinished">Only one vertex selected. Add another feature to the Base Geometry.</translation>
+      <translation>꼭짓점이 하나만 선택되었습니다. 기준 도형에 다른 특징형상을 추가하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="963"/>
@@ -11483,24 +11483,24 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="1128"/>
       <source>Can not create slot from this circle</source>
-      <translation type="unfinished">Can not create slot from this circle</translation>
+      <translation>이 원으로는 슬롯을 만들 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="1132"/>
       <source>Can not create slot from not horizontal circle</source>
-      <translation type="unfinished">Can not create slot from not horizontal circle</translation>
+      <translation>수평이 아닌 원으로는 슬롯을 만들 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="1150"/>
       <location filename="../../../Path/Op/Slot.py" line="1168"/>
       <location filename="../../../Path/Op/Slot.py" line="1177"/>
       <source>Can not create slot from this edge</source>
-      <translation type="unfinished">Can not create slot from this edge</translation>
+      <translation>이 모서리로는 슬롯을 만들 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="1160"/>
       <source>Can not create slot from too small circle</source>
-      <translation type="unfinished">Can not create slot from too small circle</translation>
+      <translation>너무 작은 원으로는 슬롯을 만들 수 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Slot.py" line="1022"/>
@@ -11541,7 +11541,7 @@ The feed is pitch times spindle speed in either case</translation>
       <location filename="../../../Path/Op/Slot.py" line="1665"/>
       <location filename="../../../Path/Op/Slot.py" line="1673"/>
       <source>Current offset value produces negative radius.</source>
-      <translation>현재 편위 값은 음수 반지름을 생성합니다.</translation>
+      <translation>현재 오프셋 값은 음수 반지름을 생성합니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Slot.py" line="274"/>
@@ -11628,7 +11628,7 @@ Allowed selection only from one model:
     <message>
       <location filename="../../../Path/Op/Surface.py" line="453"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Surface.py" line="454"/>
@@ -11705,12 +11705,12 @@ Allowed selection only from one model:
     <message>
       <location filename="../../../Path/Op/Surface.py" line="591"/>
       <source>The Rotational scan type</source>
-      <translation type="unfinished">The Rotational scan type</translation>
+      <translation>회전(Rotational) 스캔 유형</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Surface.py" line="592"/>
       <source>the Rotary Surface operation</source>
-      <translation type="unfinished">the Rotary Surface operation</translation>
+      <translation>회전 표면 작업</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Surface.py" line="269"/>
@@ -11873,7 +11873,7 @@ Allowed selection only from one model:
     <message>
       <location filename="../../../Path/Op/Gui/Custom.py" line="139"/>
       <source>Select file containing the gcode</source>
-      <translation type="unfinished">Select file containing the gcode</translation>
+      <translation>G-code가 들어 있는 파일 선택</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Custom.py" line="154"/>
@@ -11949,12 +11949,12 @@ Allowed selection only from one model:
     <message>
       <location filename="../../../Path/Op/MillFace.py" line="96"/>
       <source>The Face operation</source>
-      <translation type="unfinished">The Face operation</translation>
+      <translation>페이스 작업</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFace.py" line="97"/>
       <source>the Mill Facing operation</source>
-      <translation type="unfinished">the Mill Facing operation</translation>
+      <translation>밀 페이싱 작업</translation>
     </message>
   </context>
   <context>
@@ -12026,12 +12026,12 @@ Several operations can be used with identical tool controller and coolant mode</
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="582"/>
       <source>The Waterline operation</source>
-      <translation type="unfinished">The Waterline operation</translation>
+      <translation>워터라인 작업</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="585"/>
       <source>the Planar Surface operation with Strategy set to &apos;Waterline&apos;</source>
-      <translation type="unfinished">the Planar Surface operation with Strategy set to &apos;Waterline&apos;</translation>
+      <translation>전략이 '워터라인'으로 설정된 평면 표면 작업</translation>
     </message>
   </context>
   <context>
@@ -12050,28 +12050,28 @@ Several operations can be used with identical tool controller and coolant mode</
       <location filename="../../../Path/Main/Gui/Job.py" line="1542"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="176"/>
       <source>(Legacy post-processor)</source>
-      <translation type="unfinished">(Legacy post-processor)</translation>
+      <translation>(레거시 후처리기)</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3415"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
-      <translation type="unfinished">&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</translation>
+      <translation>'{}'이(가) 스핀들 속도 {} rpm을 지령하며, 이는 장비 최소값 {} rpm보다 낮습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3427"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
-      <translation type="unfinished">&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</translation>
+      <translation>'{}'이(가) 스핀들 속도 {} rpm을 지령하며, 이는 장비 최대값 {} rpm보다 높습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Processor.py" line="3451"/>
       <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
-      <translation type="unfinished">Machine defines {} toolheads; spindle speed was not checked against their limits</translation>
+      <translation>장비에 툴헤드가 {}개 정의되어 있어 스핀들 속도를 각 한계값과 비교하지 않았습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="197"/>
       <source>The %T, %t, %W and %O substitutions name the section of a split output. The job is not splitting its output, so they are ignored.
 </source>
-      <translation type="unfinished">The %T, %t, %W and %O substitutions name the section of a split output. The job is not splitting its output, so they are ignored.
+      <translation>%T, %t, %W, %O 치환자는 분할 출력의 구간 이름을 지정합니다. 이 작업은 출력을 분할하지 않으므로 무시됩니다.
 </translation>
     </message>
     <message>
@@ -12224,17 +12224,17 @@ Several operations can be used with identical tool controller and coolant mode</
     <message>
       <location filename="../../../Path/Tool/Gui/Controller.py" line="259"/>
       <source>Feeds and Speeds Wizard</source>
-      <translation type="unfinished">Feeds and Speeds Wizard</translation>
+      <translation>피드 및 속도 마법사</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/Controller.py" line="364"/>
       <source>Tool Number In Use</source>
-      <translation type="unfinished">Tool Number In Use</translation>
+      <translation>사용 중인 툴 번호</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/Controller.py" line="365"/>
       <source>Tool number {} is already used by {}.</source>
-      <translation type="unfinished">Tool number {} is already used by {}.</translation>
+      <translation>툴 번호 {}은(는) 이미 {}에서 사용 중입니다.</translation>
     </message>
   </context>
   <context>
@@ -12293,14 +12293,14 @@ Several operations can be used with identical tool controller and coolant mode</
     <message>
       <location filename="../../../Path/Tool/library/ui/dock.py" line="180"/>
       <source>Tool number for {}:</source>
-      <translation type="unfinished">Tool number for {}:</translation>
+      <translation>{}의 툴 번호:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/dock.py" line="184"/>
       <source>Tool number {} is already used by {}.
 Tool number for {}:</source>
-      <translation type="unfinished">Tool number {} is already used by {}.
-Tool number for {}:</translation>
+      <translation>툴 번호 {}은(는) 이미 {}에서 사용 중입니다.
+{}의 툴 번호:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/dock.py" line="188"/>
@@ -12315,7 +12315,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Tool/library/ui/dock.py" line="226"/>
       <source>Create a Job first.</source>
-      <translation type="unfinished">Create a Job first.</translation>
+      <translation>먼저 작업을 생성하십시오.</translation>
     </message>
   </context>
   <context>
@@ -12387,12 +12387,12 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/Tapping.py" line="297"/>
       <source>The Tapping operation</source>
-      <translation type="unfinished">The Tapping operation</translation>
+      <translation>태핑 작업</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Tapping.py" line="298"/>
       <source>the Drilling operation with Strategy set to &apos;Tapping&apos;</source>
-      <translation type="unfinished">the Drilling operation with Strategy set to &apos;Tapping&apos;</translation>
+      <translation>전략이 '태핑'으로 설정된 드릴링 작업</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Tapping.py" line="172"/>
@@ -12539,12 +12539,12 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Tool/assets/ui/preferences.py" line="97"/>
       <source>Import...</source>
-      <translation type="unfinished">Import...</translation>
+      <translation>가져오기...</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/assets/ui/preferences.py" line="103"/>
       <source>Create a machine from the probe document of an MTConnect agent</source>
-      <translation type="unfinished">Create a machine from the probe document of an MTConnect agent</translation>
+      <translation>MTConnect 에이전트의 프로브 문서로부터 장비를 생성합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/assets/ui/preferences.py" line="104"/>
@@ -12559,7 +12559,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Tool/assets/ui/preferences.py" line="122"/>
       <source>Check for tool updates from the library when opening a document</source>
-      <translation type="unfinished">Check for tool updates from the library when opening a document</translation>
+      <translation>문서를 열 때 라이브러리에서 툴 업데이트를 확인합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/assets/ui/preferences.py" line="143"/>
@@ -12956,12 +12956,12 @@ Tool number for {}:</translation>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="179"/>
       <source>Feed rate for ramp and helical entry moves</source>
-      <translation type="unfinished">Feed rate for ramp and helical entry moves</translation>
+      <translation>램프 및 나선 진입 이동의 피드 속도입니다</translation>
     </message>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="201"/>
       <source>No-Engagement feed</source>
-      <translation type="unfinished">No-Engagement feed</translation>
+      <translation>비절삭 피드</translation>
     </message>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="227"/>
@@ -13115,7 +13115,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
       <source>CAM Simulator</source>
-      <translation type="unfinished">CAM Simulator</translation>
+      <translation>CAM 시뮬레이터</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
@@ -13128,12 +13128,12 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
       <source>Quick Validate</source>
-      <translation type="unfinished">Quick Validate</translation>
+      <translation>빠른 검증</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
       <source>Validates the CAM job for common issues without generating a full report</source>
-      <translation type="unfinished">Validates the CAM job for common issues without generating a full report</translation>
+      <translation>전체 보고서를 생성하지 않고 CAM 작업의 일반적인 문제를 검증합니다</translation>
     </message>
   </context>
   <context>
@@ -13142,12 +13142,12 @@ Tool number for {}:</translation>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
       <source>Work Plane</source>
-      <translation type="unfinished">Work Plane</translation>
+      <translation>작업 평면</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
       <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
-      <translation type="unfinished">Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</translation>
+      <translation>선택한 평면 면에서 또는 작업 원점에 이름이 지정된 작업 평면을 작업에 생성합니다. 여러 작업이 하나의 작업 평면을 공유할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
@@ -13165,22 +13165,22 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
       <source>Surface Scan</source>
-      <translation type="unfinished">Surface Scan</translation>
+      <translation>표면 스캔</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
       <source>Waterline</source>
-      <translation type="unfinished">Waterline</translation>
+      <translation>워터라인</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
       <source>Z-Level Hybrid</source>
-      <translation type="unfinished">Z-Level Hybrid</translation>
+      <translation>Z-레벨 하이브리드</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
       <source>BaseBoundBox</source>
-      <translation type="unfinished">BaseBoundBox</translation>
+      <translation>BaseBoundBox</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
@@ -13190,7 +13190,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
       <source>Center of Boundary</source>
-      <translation type="unfinished">Center of Boundary</translation>
+      <translation>경계 중심</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
@@ -13200,12 +13200,12 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
       <source>Conventional</source>
-      <translation type="unfinished">Conventional</translation>
+      <translation>컨벤셔널</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
       <source>Climb</source>
-      <translation type="unfinished">Climb</translation>
+      <translation>클라이밍</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
@@ -13238,7 +13238,7 @@ Tool number for {}:</translation>
       <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
       <source>Offset</source>
-      <translation>편위</translation>
+      <translation>오프셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
@@ -13264,7 +13264,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
       <source>Multi-pass</source>
-      <translation type="unfinished">Multi-pass</translation>
+      <translation>다중 패스</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
@@ -13282,12 +13282,12 @@ Tool number for {}:</translation>
       <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
       <source>Very High</source>
-      <translation type="unfinished">Very High</translation>
+      <translation>매우 높음</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
       <source>Ultra</source>
-      <translation type="unfinished">Ultra</translation>
+      <translation>최고</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
@@ -13317,7 +13317,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
       <source>Very Low</source>
-      <translation type="unfinished">Very Low</translation>
+      <translation>매우 낮음</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
@@ -13327,7 +13327,7 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
       <source>Mesh base objects are not supported with a rotated Workplane.</source>
-      <translation type="unfinished">Mesh base objects are not supported with a rotated Workplane.</translation>
+      <translation>회전된 작업 평면에서는 메시 기준 객체가 지원되지 않습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
@@ -13337,17 +13337,17 @@ Tool number for {}:</translation>
     <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
       <source>Error creating OCL cutter from tool parameters.</source>
-      <translation type="unfinished">Error creating OCL cutter from tool parameters.</translation>
+      <translation>툴 매개변수로 OCL 커터를 생성하는 중 오류가 발생했습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
       <source>Planar Surface</source>
-      <translation type="unfinished">Planar Surface</translation>
+      <translation>평면 표면</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
       <source>Creates a Planar Surface operation from a model</source>
-      <translation type="unfinished">Creates a Planar Surface operation from a model</translation>
+      <translation>모델에서 평면 표면 작업을 생성합니다</translation>
     </message>
   </context>
   <context>
@@ -13356,28 +13356,28 @@ Tool number for {}:</translation>
       <location filename="../../../Path/Op/Flute.py" line="293"/>
       <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
 </source>
-      <translation type="unfinished">Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
+      <translation>면이 V 홈의 한쪽 벽으로 보입니다(중심선이 면의 모서리와 일치합니다). 홈의 양쪽 벽을 모두 선택하거나, 골짜기 모서리를 직접 선택하십시오.
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="601"/>
       <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
 </source>
-      <translation type="unfinished">CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
+      <translation>CAM_Flute: 툴 직경({})이 홈 너비({})를 초과합니다 - 경로가 과절삭될 수 있습니다.
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="630"/>
       <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
 </source>
-      <translation type="unfinished">CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
+      <translation>CAM_Flute: V 비트 반각({:.1f}°)이 홈 반각({:.1f}°)을 초과합니다 - 깊이에 도달하기 전에 측면이 벽에 닿을 수 있습니다.
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="950"/>
       <source>Selected edges do not form a single connected wire.
 </source>
-      <translation type="unfinished">Selected edges do not form a single connected wire.
+      <translation>선택한 모서리가 하나로 연결된 와이어를 이루지 않습니다.
 </translation>
     </message>
     <message>
@@ -13385,53 +13385,53 @@ Tool number for {}:</translation>
       <location filename="../../../Path/Op/Flute.py" line="1853"/>
       <source>No depth to cut for: {}
 </source>
-      <translation type="unfinished">No depth to cut for: {}
+      <translation>절삭할 깊이가 없습니다: {}
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1790"/>
       <source>No passes computed for: {}
 </source>
-      <translation type="unfinished">No passes computed for: {}
+      <translation>계산된 패스가 없습니다: {}
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="1998"/>
       <source>No base geometry selected for Flute operation.
 </source>
-      <translation type="unfinished">No base geometry selected for Flute operation.
+      <translation>플루트 작업에 선택된 기본 지오메트리가 없습니다.
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="2005"/>
       <source>StepDown must be greater than zero.
 </source>
-      <translation type="unfinished">StepDown must be greater than zero.
+      <translation>StepDown은 0보다 커야 합니다.
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="2038"/>
       <source>No valid faces or edges found in base geometry.
 </source>
-      <translation type="unfinished">No valid faces or edges found in base geometry.
+      <translation>기본 지오메트리에서 유효한 면이나 모서리를 찾을 수 없습니다.
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Flute.py" line="2127"/>
       <source>Could not determine centerline for: {}
 </source>
-      <translation type="unfinished">Could not determine centerline for: {}
+      <translation>중심선을 결정할 수 없습니다: {}
 </translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
       <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
-      <translation type="unfinished">Force-reverse this segment&apos;s direction (2D wires only).</translation>
+      <translation>이 세그먼트의 방향을 강제로 반전합니다(2D 와이어만 해당).</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
       <source>Flute</source>
-      <translation type="unfinished">Flute</translation>
+      <translation>플루트</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
@@ -13443,14 +13443,14 @@ itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
 Both cases step down in multiple passes to final depth.
 
 Supported tool types: flat, bull-nose, V-bit.</source>
-      <translation type="unfinished">Create a ramping flute toolpath from a selected bottom face or flat wire.
+      <translation>선택한 바닥 면 또는 평평한 와이어에서 램핑 플루트 툴패스를 생성합니다.
 
-For a 3D face (or pair of faces forming a V-bottom), the path follows
-the face centerline.  For a flat (2D) wire, the path follows the wire
-itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
-Both cases step down in multiple passes to final depth.
+3D 면(또는 V자 바닥을 이루는 한 쌍의 면)의 경우 경로가
+면 중심선을 따릅니다.  평평한(2D) 와이어의 경우 경로가 와이어
+자체를 따르며, Z 램프 형태는 플루팅/램프 유형 설정에 따라 정해집니다.
+두 경우 모두 여러 패스에 걸쳐 최종 깊이까지 스텝다운합니다.
 
-Supported tool types: flat, bull-nose, V-bit.</translation>
+지원되는 툴 유형: 평 엔드밀, 불노즈, V 비트.</translation>
     </message>
   </context>
   <context>
@@ -13493,17 +13493,17 @@ Supported tool types: flat, bull-nose, V-bit.</translation>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="222"/>
       <source>Spiral Circular</source>
-      <translation type="unfinished">Spiral Circular</translation>
+      <translation>원형 나선</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="223"/>
       <source>Spiral Rectangular</source>
-      <translation type="unfinished">Spiral Rectangular</translation>
+      <translation>사각 나선</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/MillFacing.py" line="443"/>
       <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
-      <translation type="unfinished">%s: Generating empty toolpath. Take attention to extensions and tool diameter.</translation>
+      <translation>%s: 빈 툴패스를 생성합니다. 확장과 툴 직경에 주의하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
@@ -13530,20 +13530,20 @@ Supported tool types: flat, bull-nose, V-bit.</translation>
       <location filename="../../../Path/Op/PocketShape.py" line="161"/>
       <source>Pocket_Shape can not process open wire.
 You can enable feature Close Open Path</source>
-      <translation type="unfinished">Pocket_Shape can not process open wire.
-You can enable feature Close Open Path</translation>
+      <translation>Pocket_Shape는 열린 와이어를 처리할 수 없습니다.
+열린 경로 닫기 기능을 활성화할 수 있습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketShape.py" line="342"/>
       <source>Processing vertical faces was failed</source>
-      <translation type="unfinished">Processing vertical faces was failed</translation>
+      <translation>수직 면 처리에 실패했습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketShape.py" line="350"/>
       <source>Processing vertical faces was failed.
 You can enable feature Close Open Path</source>
-      <translation type="unfinished">Processing vertical faces was failed.
-You can enable feature Close Open Path</translation>
+      <translation>수직 면 처리에 실패했습니다.
+열린 경로 닫기 기능을 활성화할 수 있습니다</translation>
     </message>
   </context>
   <context>
@@ -13561,12 +13561,12 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
       <source>Climb</source>
-      <translation type="unfinished">Climb</translation>
+      <translation>클라이밍</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
       <source>Conventional</source>
-      <translation type="unfinished">Conventional</translation>
+      <translation>컨벤셔널</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
@@ -13581,27 +13581,27 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
       <source>Rings</source>
-      <translation type="unfinished">Rings</translation>
+      <translation>링</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
       <source>Surface Speed</source>
-      <translation type="unfinished">Surface Speed</translation>
+      <translation>표면 속도</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
       <source>Axial Only</source>
-      <translation type="unfinished">Axial Only</translation>
+      <translation>축 방향만</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
       <source>Rotary Surface</source>
-      <translation type="unfinished">Rotary Surface</translation>
+      <translation>회전 표면</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
       <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
-      <translation type="unfinished">Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</translation>
+      <translation>단일 회전축에 장착된 부품에 대한 연속 4축 회전 표면 가공입니다.</translation>
     </message>
   </context>
   <context>
@@ -13609,7 +13609,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
       <source>Tool controller not selected for operation %s</source>
-      <translation type="unfinished">Tool controller not selected for operation %s</translation>
+      <translation>작업 %s에 툴 컨트롤러가 선택되지 않았습니다</translation>
     </message>
   </context>
   <context>
@@ -13617,12 +13617,12 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
       <source>Path from Shape</source>
-      <translation type="unfinished">Path from Shape</translation>
+      <translation>형상에서 경로 생성</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
       <source>Creates path from selected shapes with tool controller</source>
-      <translation type="unfinished">Creates path from selected shapes with tool controller</translation>
+      <translation>툴 컨트롤러를 사용하여 선택한 형상에서 경로를 만듭니다</translation>
     </message>
   </context>
   <context>
@@ -13630,12 +13630,12 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
       <source>Start Point Selection</source>
-      <translation type="unfinished">Start Point Selection</translation>
+      <translation>시작점 선택</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
       <source>Selects the start point</source>
-      <translation type="unfinished">Selects the start point</translation>
+      <translation>시작점을 선택합니다</translation>
     </message>
   </context>
   <context>
@@ -13643,12 +13643,12 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
       <source>Add Toolbit…</source>
-      <translation type="unfinished">Add Toolbit…</translation>
+      <translation>툴비트 추가…</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
       <source>Opens the toolbit selection dialog</source>
-      <translation type="unfinished">Opens the toolbit selection dialog</translation>
+      <translation>툴비트 선택 다이얼로그를 엽니다</translation>
     </message>
   </context>
   <context>
@@ -13656,59 +13656,59 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
       <source>Suggest Feeds &amp; Speeds</source>
-      <translation type="unfinished">Suggest Feeds &amp; Speeds</translation>
+      <translation>피드 및 속도 제안</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
       <source>(no tool)</source>
-      <translation type="unfinished">(no tool)</translation>
+      <translation>(툴 없음)</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
       <source>Tool:</source>
-      <translation type="unfinished">Tool:</translation>
+      <translation>툴:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
       <source>(none — generic resolution)</source>
-      <translation type="unfinished">(none — generic resolution)</translation>
+      <translation>(없음 — 일반 해석)</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
       <source>Material:</source>
-      <translation type="unfinished">Material:</translation>
+      <translation>재질:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
       <source>(any)</source>
-      <translation type="unfinished">(any)</translation>
+      <translation>(모두)</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
       <source>Op type:</source>
-      <translation type="unfinished">Op type:</translation>
+      <translation>작업 유형:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
       <source>Apply preset:</source>
-      <translation type="unfinished">Apply preset:</translation>
+      <translation>프리셋 적용:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
       <source>Suggestion</source>
-      <translation type="unfinished">Suggestion</translation>
+      <translation>제안</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
       <source>Source:</source>
-      <translation type="unfinished">Source:</translation>
+      <translation>출처:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
       <source>Confidence:</source>
-      <translation type="unfinished">Confidence:</translation>
+      <translation>신뢰도:</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
@@ -13718,37 +13718,37 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
       <source>Suggested</source>
-      <translation type="unfinished">Suggested</translation>
+      <translation>제안값</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
       <source>Δ</source>
-      <translation type="unfinished">Δ</translation>
+      <translation>Δ</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
       <source>Auto (use resolver)</source>
-      <translation type="unfinished">Auto (use resolver)</translation>
+      <translation>자동 (리졸버 사용)</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
       <source>No suggestion available</source>
-      <translation type="unfinished">No suggestion available</translation>
+      <translation>사용 가능한 제안 없음</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
       <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
-      <translation type="unfinished">No matching preset on this tool. Open the tool from the library to add presets.</translation>
+      <translation>이 툴에 일치하는 프리셋이 없습니다. 프리셋을 추가하려면 라이브러리에서 툴을 여십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
       <source>Choose material</source>
-      <translation type="unfinished">Choose material</translation>
+      <translation>재질 선택</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
       <source>e.g. &apos;Aluminum aggressive&apos;</source>
-      <translation type="unfinished">e.g. &apos;Aluminum aggressive&apos;</translation>
+      <translation>예: '알루미늄 고속'</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
@@ -13758,22 +13758,22 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
       <source>Name required</source>
-      <translation type="unfinished">Name required</translation>
+      <translation>이름 필요</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
       <source>Give the preset a name.</source>
-      <translation type="unfinished">Give the preset a name.</translation>
+      <translation>프리셋 이름을 입력하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
       <source>Duplicate preset</source>
-      <translation type="unfinished">Duplicate preset</translation>
+      <translation>중복 프리셋</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
       <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
-      <translation type="unfinished">This tool already has a preset named &apos;%s&apos; for this material and op type.</translation>
+      <translation>이 툴에는 이 재질과 작업 유형에 대해 '%s'(이)라는 프리셋이 이미 있습니다.</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
@@ -13788,17 +13788,17 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
       <source>Op type</source>
-      <translation type="unfinished">Op type</translation>
+      <translation>작업 유형</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
       <source>Surface speed</source>
-      <translation type="unfinished">Surface speed</translation>
+      <translation>표면 속도</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
       <source>Chipload</source>
-      <translation type="unfinished">Chipload</translation>
+      <translation>칩로드</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
@@ -13808,7 +13808,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
       <source>Add preset</source>
-      <translation type="unfinished">Add preset</translation>
+      <translation>프리셋 추가</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
@@ -13828,7 +13828,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
       <source>(any material)</source>
-      <translation type="unfinished">(any material)</translation>
+      <translation>(모든 재질)</translation>
     </message>
   </context>
   <context>
@@ -13836,12 +13836,12 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Post/Command.py" line="356"/>
       <source>Post Process Selected</source>
-      <translation type="unfinished">Post Process Selected</translation>
+      <translation>선택 항목 후처리</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Command.py" line="360"/>
       <source>Post Processes the selected operations</source>
-      <translation type="unfinished">Post Processes the selected operations</translation>
+      <translation>선택한 작업을 후처리합니다</translation>
     </message>
   </context>
   <context>
@@ -13890,22 +13890,22 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
       <source>Boundary model missing</source>
-      <translation type="unfinished">Boundary model missing</translation>
+      <translation>경계 모델이 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
       <source>Boundary has no shape</source>
-      <translation type="unfinished">Boundary has no shape</translation>
+      <translation>경계에 형상이 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
       <source>Boundary shape is not a solid</source>
-      <translation type="unfinished">Boundary shape is not a solid</translation>
+      <translation>경계 형상이 솔리드가 아닙니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
       <source>No path with such boundary</source>
-      <translation type="unfinished">No path with such boundary</translation>
+      <translation>해당 경계를 가진 경로가 없습니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
@@ -13920,7 +13920,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
       <source>Boundary2</source>
-      <translation type="unfinished">Boundary2</translation>
+      <translation>경계2</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
@@ -13948,17 +13948,17 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
       <source>Negative or zero stepover</source>
-      <translation type="unfinished">Negative or zero stepover</translation>
+      <translation>스탭오버가 음수이거나 0입니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
       <source>Plunge Milling</source>
-      <translation type="unfinished">Plunge Milling</translation>
+      <translation>플런지 밀링</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
       <source>Creates plunge milling for a selected path</source>
-      <translation type="unfinished">Creates plunge milling for a selected path</translation>
+      <translation>선택한 경로에 대한 플런지 밀링을 생성합니다</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
@@ -13976,102 +13976,102 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
       <source>Imported:</source>
-      <translation type="unfinished">Imported:</translation>
+      <translation>가져옴:</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
       <source>Assumed (please review):</source>
-      <translation type="unfinished">Assumed (please review):</translation>
+      <translation>가정됨 (검토하십시오):</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
       <source>Not imported:</source>
-      <translation type="unfinished">Not imported:</translation>
+      <translation>가져오지 않음:</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
       <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
-      <translation type="unfinished">Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</translation>
+      <translation>회전축이 {label} 구성으로 연결되었습니다. 프로브는 회전축 장착 방식을 기술하지 않습니다. 역할과 체인 순서를 검토하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
       <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
-      <translation type="unfinished">Rotary axis {letter} assumed to be a table rotary. Review its role.</translation>
+      <translation>회전축 {letter}을(를) 테이블 회전축으로 가정했습니다. 역할을 검토하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
       <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
-      <translation type="unfinished">Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</translation>
+      <translation>회전축 {letters}에 기본 체인 연결이 없습니다. 편집기에서 역할과 상위 항목을 지정하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
       <source>Imported from MTConnect probe</source>
-      <translation type="unfinished">Imported from MTConnect probe</translation>
+      <translation>MTConnect 프로브에서 가져옴</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
       <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
-      <translation type="unfinished">Linear component &apos;{name}&apos; is not a recognized axis.</translation>
+      <translation>선형 구성요소 '{name}'은(는) 인식된 축이 아닙니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
       <source>Linear axis {letter}{detail}</source>
-      <translation type="unfinished">Linear axis {letter}{detail}</translation>
+      <translation>선형 축 {letter}{detail}</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
       <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
-      <translation type="unfinished">Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</translation>
+      <translation>회전 구성요소 '{name}'은(는) A/B/C 축도 스핀들도 아닙니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
       <source>Rotary axis {letter}{detail}</source>
-      <translation type="unfinished">Rotary axis {letter}{detail}</translation>
+      <translation>회전축 {letter}{detail}</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
       <source>Spindle{detail}</source>
-      <translation type="unfinished">Spindle{detail}</translation>
+      <translation>스핀들{detail}</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
       <source>Additional spindles found; only the first was imported.</source>
-      <translation type="unfinished">Additional spindles found; only the first was imported.</translation>
+      <translation>추가 스핀들이 발견되었습니다. 첫 번째 스핀들만 가져왔습니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
       <source>No spindle described by the probe; a default rotary toolhead was added.</source>
-      <translation type="unfinished">No spindle described by the probe; a default rotary toolhead was added.</translation>
+      <translation>프로브에 기술된 스핀들이 없어 기본 회전 툴헤드를 추가했습니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
       <source>Axis velocities are not published by this machine; defaults were used.</source>
-      <translation type="unfinished">Axis velocities are not published by this machine; defaults were used.</translation>
+      <translation>이 장비는 축 속도를 제공하지 않으므로 기본값을 사용했습니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
       <source>Import assumptions:</source>
-      <translation type="unfinished">Import assumptions:</translation>
+      <translation>가져오기 가정 사항:</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
       <source>Only http and https URLs are supported.</source>
-      <translation type="unfinished">Only http and https URLs are supported.</translation>
+      <translation>http 및 https URL만 지원됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
       <source>Import Machine from MTConnect</source>
-      <translation type="unfinished">Import Machine from MTConnect</translation>
+      <translation>MTConnect에서 장비 가져오기</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
       <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
-      <translation type="unfinished">Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</translation>
+      <translation>장비의 MTConnect 에이전트 URL(예: http://machine:5000/probe)을 입력하거나 저장된 프로브 XML 파일을 선택하십시오.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
       <source>Select a probe XML file</source>
-      <translation type="unfinished">Select a probe XML file</translation>
+      <translation>프로브 XML 파일 선택</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
@@ -14081,39 +14081,39 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
       <source>Select Probe XML File</source>
-      <translation type="unfinished">Select Probe XML File</translation>
+      <translation>프로브 XML 파일 선택</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
       <source>XML files (*.xml);;All files (*)</source>
-      <translation type="unfinished">XML files (*.xml);;All files (*)</translation>
+      <translation>XML 파일 (*.xml);;모든 파일 (*)</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
       <source>Select Device</source>
-      <translation type="unfinished">Select Device</translation>
+      <translation>장치 선택</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
       <source>This agent describes several machines:</source>
-      <translation type="unfinished">This agent describes several machines:</translation>
+      <translation>이 에이전트는 여러 장비를 기술합니다:</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
       <source>Import Failed</source>
-      <translation type="unfinished">Import Failed</translation>
+      <translation>가져오기 실패</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
       <source>Machine Imported</source>
-      <translation type="unfinished">Machine Imported</translation>
+      <translation>장비 가져옴</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
       <source>The machine was imported. Review it in the editor.
 
 {summary}</source>
-      <translation type="unfinished">The machine was imported. Review it in the editor.
+      <translation>장비를 가져왔습니다. 편집기에서 검토하십시오.
 
 {summary}</translation>
     </message>
@@ -14123,7 +14123,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
       <source>Main Options</source>
-      <translation type="unfinished">Main Options</translation>
+      <translation>주요 옵션</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
@@ -14194,7 +14194,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
       <source>Processing Options</source>
-      <translation type="unfinished">Processing Options</translation>
+      <translation>처리 옵션</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
@@ -14320,7 +14320,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
       <source>Use Tool Length Offset</source>
-      <translation>도구 길이 편위 사용</translation>
+      <translation>도구 길이 오프셋 사용</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
@@ -14468,7 +14468,7 @@ You can enable feature Close Open Path</translation>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
       <source>Rotation Strategy</source>
-      <translation type="unfinished">Rotation Strategy</translation>
+      <translation>회전 전략</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
@@ -14522,7 +14522,7 @@ You can enable feature Close Open Path</translation>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
       <source>Wrap Strategy</source>
-      <translation type="unfinished">Wrap Strategy</translation>
+      <translation>래핑 전략</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="395"/>
@@ -14594,12 +14594,12 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="528"/>
       <source>Validate</source>
-      <translation type="unfinished">Validate</translation>
+      <translation>검증</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="535"/>
       <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
-      <translation type="unfinished">Check this machine for problems that would stop it loading or would silently drop settings</translation>
+      <translation>이 장비에 불러오기를 막거나 설정을 조용히 누락시킬 문제가 있는지 확인합니다</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="545"/>
@@ -14631,7 +14631,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="958"/>
       <source>Community-maintained machine definitions are available in the Machines addon.</source>
-      <translation type="unfinished">Community-maintained machine definitions are available in the Machines addon.</translation>
+      <translation>커뮤니티에서 관리하는 장비 정의는 Machines 애드온에서 사용할 수 있습니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="959"/>
@@ -14686,27 +14686,27 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
       <source>Not declared</source>
-      <translation type="unfinished">Not declared</translation>
+      <translation>선언되지 않음</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1179"/>
       <source>Dynamic work offset (DWO)</source>
-      <translation type="unfinished">Dynamic work offset (DWO)</translation>
+      <translation>동적 작업 오프셋 (DWO)</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1180"/>
       <source>Tilted work plane (TWP)</source>
-      <translation type="unfinished">Tilted work plane (TWP)</translation>
+      <translation>기울어진 작업 평면 (TWP)</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
       <source>Post transform (not available yet)</source>
-      <translation type="unfinished">Post transform (not available yet)</translation>
+      <translation>후처리 변환 (아직 사용할 수 없음)</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
       <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
+      <translation>기울어진 작업 평면에서 컨트롤러가 작업을 실행하는 방식입니다. DWO: 후처리기가 회전축을 지령하고 컨트롤러가 피벗 오프셋을 적용합니다. TWP: 후처리기가 평면을 선언하고 컨트롤러가 회전축을 위치시킵니다. 회전축이 있지만 전략이 없는 장비는 이러한 작업을 후처리할 수 없습니다. 평면을 선언하는 명령은 후처리기에서 제공됩니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
@@ -14824,27 +14824,27 @@ You can enable feature Close Open Path</translation>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
       <source>Validation</source>
-      <translation type="unfinished">Validation</translation>
+      <translation>검증</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
       <source>This machine does not load: {}</source>
-      <translation type="unfinished">This machine does not load: {}</translation>
+      <translation>이 장비를 불러올 수 없습니다: {}</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
       <source>No problems found.</source>
-      <translation type="unfinished">No problems found.</translation>
+      <translation>문제가 발견되지 않았습니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
       <source>{} error(s) and {} warning(s) found.</source>
-      <translation type="unfinished">{} error(s) and {} warning(s) found.</translation>
+      <translation>오류 {}개와 경고 {}개가 발견되었습니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
       <source>{} warning(s) found.</source>
-      <translation type="unfinished">{} warning(s) found.</translation>
+      <translation>경고 {}개가 발견되었습니다.</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
@@ -14867,17 +14867,17 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="14"/>
       <source>Edit preset</source>
-      <translation type="unfinished">Edit preset</translation>
+      <translation>프리셋 편집</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="22"/>
       <source>Name:</source>
-      <translation type="unfinished">Name:</translation>
+      <translation>이름:</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="32"/>
       <source>Material:</source>
-      <translation type="unfinished">Material:</translation>
+      <translation>재질:</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="41"/>
@@ -14887,47 +14887,47 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="48"/>
       <source>Browse…</source>
-      <translation type="unfinished">Browse…</translation>
+      <translation>찾아보기…</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="55"/>
       <source>Generic (any material)</source>
-      <translation type="unfinished">Generic (any material)</translation>
+      <translation>일반 (모든 재질)</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="64"/>
       <source>Op type:</source>
-      <translation type="unfinished">Op type:</translation>
+      <translation>작업 유형:</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="74"/>
       <source>Surface speed:</source>
-      <translation type="unfinished">Surface speed:</translation>
+      <translation>표면 속도:</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="91"/>
       <source>Chipload (per tooth):</source>
-      <translation type="unfinished">Chipload (per tooth):</translation>
+      <translation>칩로드 (날당):</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="111"/>
       <source>Vert feed ratio:</source>
-      <translation type="unfinished">Vert feed ratio:</translation>
+      <translation>수직 피드 비율:</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="136"/>
       <source>Direct feed and speed</source>
-      <translation type="unfinished">Direct feed and speed</translation>
+      <translation>직접 피드 및 속도</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="142"/>
       <source>Horiz feed:</source>
-      <translation type="unfinished">Horiz feed:</translation>
+      <translation>수평 피드:</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="162"/>
       <source>Spindle speed:</source>
-      <translation type="unfinished">Spindle speed:</translation>
+      <translation>스핀들 속도:</translation>
     </message>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="185"/>
@@ -14937,7 +14937,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../panels/FeedsSpeedsPresetEdit.ui" line="201"/>
       <source>Tool diameter and/or flute count missing — surface speed and chipload won&apos;t auto-sync with direct feed/speed.</source>
-      <translation type="unfinished">Tool diameter and/or flute count missing — surface speed and chipload won&apos;t auto-sync with direct feed/speed.</translation>
+      <translation>툴 직경 및/또는 날 수가 없습니다 — 표면 속도와 칩로드가 직접 피드/속도와 자동으로 동기화되지 않습니다.</translation>
     </message>
   </context>
   <context>
@@ -15048,7 +15048,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="232"/>
       <source>#</source>
-      <translation type="unfinished">#</translation>
+      <translation>#</translation>
     </message>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="237"/>
@@ -15108,7 +15108,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="373"/>
       <source>Output folder</source>
-      <translation type="unfinished">Output folder</translation>
+      <translation>출력 폴더</translation>
     </message>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="380"/>
@@ -15123,19 +15123,19 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="396"/>
       <source>Browse…</source>
-      <translation type="unfinished">Browse…</translation>
+      <translation>찾아보기…</translation>
     </message>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="407"/>
       <source>Filename template</source>
-      <translation type="unfinished">Filename template</translation>
+      <translation>파일명 템플릿</translation>
     </message>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="414"/>
       <source>Filename template. Substitutions: %j=job name, %d=document, %S=sequence number.
 %T=tool number, %t=tool controller, %W=fixture and %O=operation name a section of a split output and are ignored when the output is not split.</source>
-      <translation type="unfinished">Filename template. Substitutions: %j=job name, %d=document, %S=sequence number.
-%T=tool number, %t=tool controller, %W=fixture and %O=operation name a section of a split output and are ignored when the output is not split.</translation>
+      <translation>파일명 템플릿. 치환자: %j=작업 이름, %d=문서, %S=시퀀스 번호.
+%T=툴 번호, %t=툴 컨트롤러, %W=픽스처, %O=작업 이름은 분할 출력의 구간 이름을 지정하며, 출력이 분할되지 않으면 무시됩니다.</translation>
     </message>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="418"/>
@@ -15180,7 +15180,7 @@ You can enable feature Close Open Path</translation>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="525"/>
       <source>No issues found</source>
-      <translation type="unfinished">No issues found</translation>
+      <translation>문제가 발견되지 않았습니다</translation>
     </message>
     <message>
       <location filename="../panels/DlgPostProcess.ui" line="535"/>

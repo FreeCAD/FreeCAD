@@ -534,7 +534,7 @@ SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about
     <message>
       <location filename="../../../InitGui.py" line="170"/>
       <source>Create</source>
-      <translation>Създай</translation>
+      <translation>Създаване</translation>
     </message>
     <message>
       <location filename="../../../InitGui.py" line="186"/>

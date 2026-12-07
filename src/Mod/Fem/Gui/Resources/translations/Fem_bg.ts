@@ -4924,7 +4924,7 @@ For possible variables, see the description box below.</translation>
     <message>
       <location filename="../../TaskFemConstraint.ui" line="149"/>
       <source>Reverse direction</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратна посока</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraint.ui" line="158"/>
@@ -5260,7 +5260,7 @@ normal vector of the face is used as direction</translation>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="298"/>
       <source>Reverse direction</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратна посока</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="306"/>
@@ -5345,7 +5345,7 @@ normal vector of the face is used as direction</translation>
     <message>
       <location filename="../../TaskFemConstraintForce.ui" line="137"/>
       <source>Reverse direction</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратна посока</translation>
     </message>
   </context>
   <context>
@@ -5453,7 +5453,7 @@ normal vector of the face is used as direction</translation>
     <message>
       <location filename="../../TaskFemConstraintPressure.ui" line="87"/>
       <source>Reverse direction</source>
-      <translation>Обърни посока</translation>
+      <translation>Обратна посока</translation>
     </message>
   </context>
   <context>
@@ -5597,7 +5597,7 @@ normal vector of the face is used as direction</translation>
     <message>
       <location filename="../../TaskPostClip.ui" line="31"/>
       <source>Create</source>
-      <translation>Създай</translation>
+      <translation>Създаване</translation>
     </message>
     <message>
       <location filename="../../TaskPostClip.ui" line="73"/>
@@ -5615,7 +5615,7 @@ normal vector of the face is used as direction</translation>
     <message>
       <location filename="../../TaskPostCut.ui" line="31"/>
       <source>Create</source>
-      <translation>Създай</translation>
+      <translation>Създаване</translation>
     </message>
   </context>
   <context>
@@ -6181,7 +6181,7 @@ normal vector of the face is used as direction</translation>
     <message>
       <location filename="../../../femcommands/commands.py" line="575"/>
       <source>Material Editor</source>
-      <translation type="unfinished">Material Editor</translation>
+      <translation>Редактор на материали</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="578"/>

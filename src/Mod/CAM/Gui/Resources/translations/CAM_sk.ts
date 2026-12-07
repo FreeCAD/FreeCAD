@@ -10825,7 +10825,7 @@ The feed is pitch times spindle speed in either case</translation>
     <message>
       <location filename="../../../Path/Post/scripts/generic_multi_axis_industrial_post.py" line="489"/>
       <source>&apos;{op}&apos; taps with {cmd} but commands no spindle speed; rigid tapping{mode} needs one</source>
-      <translation type="unfinished">&apos;{op}&apos; taps with {cmd} but commands no spindle speed; rigid tapping{mode} needs one</translation>
+      <translation>„“ vykonáva závitovanie pomocou príkazu, ale príkaz neobsahuje otáčky vretena. Pevné závitovanie v režime vyžaduje nastavenie otáčok vretena</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
@@ -12956,7 +12956,7 @@ Tool number for {}:</source>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="179"/>
       <source>Feed rate for ramp and helical entry moves</source>
-      <translation type="unfinished">Feed rate for ramp and helical entry moves</translation>
+      <translation>Posuv pri šikmom a špirálovom nájazde nástroja</translation>
     </message>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="201"/>

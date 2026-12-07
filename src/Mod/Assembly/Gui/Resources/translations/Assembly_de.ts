@@ -664,7 +664,7 @@ SLOPE definiert die Steilheit des Übergangs zwischen 0 und H1 und H2 auf 0 übe
     <message>
       <location filename="../../../JointObject.py" line="391"/>
       <source>This is the angle of the joint. It is used only by the Angle joint.</source>
-      <translation>Dies ist der Winkel der Verbindung. Er wird nur durch die Winkelverbindung genutzt.</translation>
+      <translation>Dies ist der Winkel der Verbindung. Er wird nur durch die Winkelausrichtung genutzt.</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="427"/>

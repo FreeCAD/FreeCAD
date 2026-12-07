@@ -276,6 +276,7 @@ Translator::Translator()
     d->mapLanguageTopLevelDomain[QT_TR_NOOP("Lao")] = "lo";
     d->mapLanguageTopLevelDomain[QT_TR_NOOP("Hebrew")] = "he";
     d->mapLanguageTopLevelDomain[QT_TR_NOOP("Persian")] = "fa";
+    d->mapLanguageTopLevelDomain[QT_TR_NOOP("Azerbaijani")] = "az";
 
     auto hGrp = App::GetApplication().GetParameterGroupByPath("User parameter:BaseApp/Preferences/General");
     auto entries = hGrp->GetASCII("AdditionalLanguageDomainEntries", "");
