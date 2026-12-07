@@ -164,6 +164,7 @@ class CAMWorkbench(Workbench):
             "CAM_DressupPlungeMilling",
             "CAM_DressupRampEntry",
             "CAM_DressupTag",
+            "CAM_DressupTransform",
             "CAM_DressupZCorrect",
         ]
         extracmdlist = []
