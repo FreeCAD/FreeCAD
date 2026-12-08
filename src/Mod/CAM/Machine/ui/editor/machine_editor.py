@@ -209,6 +209,18 @@ class DataclassGUIGenerator:
         "wrap_strategy": translate("CAM_MachineEditor", "Wrap Strategy"),
     }
 
+    # Field tooltips, shown on the field and its label
+    FIELD_TOOLTIPS = {
+        "xy_before_z_after_tool_change": translate(
+            "CAM_MachineEditor",
+            "After a tool change, the first XY rapid goes before the Z rapids, so the tool moves "
+            "over the part before it comes down. Only rapids are reordered.\n\n"
+            "This assumes the tool change leaves the tool at a safe height. Leave it off if it "
+            "does not, such as a manual change that only pauses the program (M0), or a machine "
+            "that homes Z at the bottom.",
+        ),
+    }
+
     @staticmethod
     def get_field_label(field_name: str) -> str:
         """Get a human-readable label for a field name."""
@@ -365,6 +377,12 @@ class DataclassGUIGenerator:
 
             label = DataclassGUIGenerator.get_field_label(field.name)
             layout.addRow(label, widget)
+            tooltip = DataclassGUIGenerator.FIELD_TOOLTIPS.get(field.name)
+            if tooltip:
+                # Rich text so Qt wraps it
+                tooltip = QtGui.Qt.convertFromPlainText(tooltip, QtCore.Qt.WhiteSpaceNormal)
+                widget.setToolTip(tooltip)
+                layout.labelForField(widget).setToolTip(tooltip)
             widgets[field.name] = widget
 
         return group, widgets
