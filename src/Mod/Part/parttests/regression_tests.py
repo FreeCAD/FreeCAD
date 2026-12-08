@@ -13,6 +13,44 @@ if "BUILD_SKETCHER" in FreeCAD.__cmake__:
 import unittest
 
 
+def oriented_endpoints(edge):
+    "(start, end) of an edge in the direction it is traversed, honoring its Orientation"
+    start = edge.valueAt(edge.FirstParameter)
+    end = edge.valueAt(edge.LastParameter)
+    return (end, start) if edge.Orientation == "Reversed" else (start, end)
+
+
+def make_line_edge_with_end_gap(start, end, end_gap):
+    """Line edge from start to end whose curve overshoots the end vertex by end_gap.
+
+    Both vertices keep a 1e-7 tolerance, so any larger end_gap leaves the edge BRepCheck-invalid.
+    """
+    direction = (end - start).normalize()
+    curve_length = start.distanceToPoint(end) + end_gap
+    brep = "\n".join(
+        [
+            "CASCADE Topology V1, (c) Matra-Datavision",
+            "Locations 0",
+            "Curve2ds 0",
+            "Curves 1",
+            f"1 {start.x} {start.y} {start.z} {direction.x} {direction.y} {direction.z}",
+            "Polygon3D 0",
+            "PolygonOnTriangulations 0",
+            "Surfaces 0",
+            "Triangulations 0",
+            "TShapes 3",
+            f"Ve 1e-07 {start.x} {start.y} {start.z} 0 0 0101101 *",
+            f"Ve 1e-07 {end.x} {end.y} {end.z} 0 0 0101101 *",
+            f"Ed 1e-07 1 1 0 1 1 0 0 {curve_length} 0 1101000",
+            "+3 0 -2 0 *",
+            "+1 0",
+        ]
+    )
+    shape = Part.Shape()
+    shape.importBrepFromString(brep)
+    return shape.Edges[0]
+
+
 class RegressionTests(unittest.TestCase):
 
     # pylint: disable=attribute-defined-outside-init
@@ -350,6 +388,20 @@ class RegressionTests(unittest.TestCase):
         self.assertEqual(
             [kind(e) for e in Part.__sortEdges__(edges)], [("Forward", "start")] * len(edges)
         )
+
+    def test_sortEdgesKeepsDirectionOfLoneReversedEdge(self):
+        "Part.__sortEdges__ keeps the traversal direction of a single Reversed edge"
+        edge = Part.makeLine(Vector(0, 0, 0), Vector(0, 0, 3)).reversed()
+        (sorted_edge,) = Part.__sortEdges__([edge])
+        self.assertEqual(oriented_endpoints(sorted_edge), oriented_endpoints(edge))
+
+    def test_sortEdgesReversesEdgeWithVertexOutsideTolerance(self):
+        "Part.__sortEdges__ returns every edge when one to be reversed has a vertex off its curve"
+        p = [Vector(0, 0, 0), Vector(10, 0, 0), Vector(10, 10, 0)]
+        loose_edge = make_line_edge_with_end_gap(p[2], p[1], end_gap=1e-4)
+        self.assertFalse(loose_edge.isValid())
+        edges = [Part.makeLine(p[0], p[1]), loose_edge]
+        self.assertEqual(len(Part.__sortEdges__(edges)), len(edges))
 
     def tearDown(self):
         """Clean up our test, optionally preserving the test document"""
