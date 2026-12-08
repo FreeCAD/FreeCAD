@@ -611,27 +611,15 @@
        id="path1076-5"
        inkscape:connector-curvature="0"
        sodipodi:nodetypes="ccccc" />
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:98.04522705px;line-height:114.8967514px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans';font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:0px;word-spacing:0px;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;opacity:1;vector-effect:none;fill:#00f300;fill-opacity:1;stroke:#069f00;stroke-width:2.18303847;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-       x="7.5377159"
-       y="56.501991"
-       id="text1002"><tspan
-         sodipodi:role="line"
-         id="tspan1000"
-         x="7.5377159"
-         y="56.501991"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:98.04522705px;line-height:114.8967514px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans';font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:0px;word-spacing:0px;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;vector-effect:none;fill:#00f300;fill-opacity:1;stroke:#069f00;stroke-width:2.18303847;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1">+</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:122.45476532px;line-height:143.50167847px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans';font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:0px;word-spacing:0px;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;opacity:1;vector-effect:none;fill:#f30006;fill-opacity:1;stroke:#9f0010;stroke-width:2.72653198;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
-       x="7.3253646"
-       y="90.328339"
-       id="text1002-3"><tspan
-         sodipodi:role="line"
-         id="tspan1000-5"
-         x="7.3253646"
-         y="90.328339"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:122.45476532px;line-height:143.50167847px;font-family:'Fira Sans';-inkscape-font-specification:'Fira Sans';font-variant-ligatures:normal;font-variant-position:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-alternates:normal;font-feature-settings:normal;text-indent:0;text-align:start;text-decoration:none;text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#000000;letter-spacing:0px;word-spacing:0px;text-transform:none;writing-mode:lr-tb;direction:ltr;text-orientation:mixed;dominant-baseline:auto;baseline-shift:baseline;text-anchor:start;white-space:normal;shape-padding:0;vector-effect:none;fill:#f30006;fill-opacity:1;stroke:#9f0010;stroke-width:2.72653198;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1">-</tspan></text>
+    <path
+       style="baseline-shift:baseline;fill:#00f300;stroke:#069f00;stroke-width:2.18304"
+       d="M 52.634676,-4.9677511 V 21.697861 h 26.665613 v 8.138518 H 52.634676 v 26.665612 h -8.04277 V 29.836379 H 17.926294 V 21.697861 H 44.591906 V -4.9677511 Z"
+       id="text1002"
+       aria-label="+" />
+    <path
+       style="baseline-shift:baseline;fill:#f30006;stroke:#9f0010;stroke-width:2.72653"
+       d="M 13.304613,51.881773 H 45.53276 V 61.68774 H 13.304613 Z"
+       id="text1002-3"
+       aria-label="-" />
   </g>
 </svg>

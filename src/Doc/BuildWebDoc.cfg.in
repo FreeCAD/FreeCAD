@@ -975,7 +975,8 @@ WARN_LOGFILE           =
 # spaces. See also FILE_PATTERNS and EXTENSION_MAPPING
 # Note: If this tag is empty the current directory is searched.
 
-INPUT                  = @DOXYGEN_INPUT_LIST@
+# Doxygen uses the first main page it finds, including those in bundled libraries.
+INPUT                  = "@CMAKE_CURRENT_BINARY_DIR@/mainpage.dox" @DOXYGEN_INPUT_LIST@
 
 # This tag can be used to specify the character encoding of the source files
 # that Doxygen parses. Internally Doxygen uses the UTF-8 encoding. Doxygen uses
@@ -1039,6 +1040,8 @@ RECURSIVE              = YES
 # run.
 
 EXCLUDE                = @DOXYGEN_EXCLUDE_LIST@
+# Coin publishes its own API documentation.
+EXCLUDE               += "@CMAKE_SOURCE_DIR@/src/3rdParty/coin"
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or
 # directories that are symbolic links (a Unix file system feature) are excluded
@@ -2610,7 +2613,7 @@ SKIP_FUNCTION_MACROS   = YES
 # the path). If a tag file is not located in the directory in which Doxygen is
 # run, you must also specify the path to the tagfile here.
 
-TAGFILES               = @DOXYGEN_TAGFILES@
+TAGFILES               = @DOXYGEN_WEB_TAGFILES@
 
 # When a file name is specified after GENERATE_TAGFILE, Doxygen will create a
 # tag file that is based on the input files it reads. See section "Linking to
