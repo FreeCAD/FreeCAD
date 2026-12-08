@@ -66,6 +66,11 @@ TaskAuxiliary::TaskAuxiliary(TechDraw::DrawViewPart* baseView,
     m_btnCancel(nullptr),
     m_saved(false),
     m_doc(nullptr),
+    m_saveScaleType(Preferences::scaleType()),
+    m_saveScale(1.0),
+    m_saveProjectionType(Preferences::projectionAngle()),
+    m_saveArrowStandard(Preferences::sectionLineConvention()),
+
     m_mode(CREATEMODE),
     m_created(false)
 {
@@ -119,6 +124,10 @@ TaskAuxiliary::TaskAuxiliary(TechDraw::DrawAuxiliaryView* auxView) :
     m_btnCancel(nullptr),
     m_saved(false),
     m_doc(nullptr),
+    m_saveScaleType(Preferences::scaleType()),
+    m_saveScale(1.0),
+    m_saveProjectionType(Preferences::projectionAngle()),
+    m_saveArrowStandard(Preferences::sectionLineConvention()),
     m_mode(EDITMODE),
     m_created(false)
 {
@@ -334,12 +343,12 @@ void TaskAuxiliary::createAuxiliary()
     m_auxiliaryName = m_doc->getUniqueObjectName(objectName);
     // std::string generatedSuffix {m_auxiliaryName.substr(objectName.length())};
 
-//NOLINT BEGIN  c-style vararg
+//NOLINTBEGIN  c-style vararg
     Gui::Command::doCommand(Command::Doc, "App.activeDocument().addObject('TechDraw::DrawAuxiliaryView', '%s')",
                             m_auxiliaryName.c_str());
     Gui::Command::doCommand(Command::Doc, "App.activeDocument().%s.translateLabel('DrawAuxiliaryView', 'Auxiliary', '%s')",
               m_auxiliaryName.c_str(), m_auxiliaryName.c_str());
-//NOLINT END
+//NOLINTEND
 
 
     App::DocumentObject *docObj = m_baseFeat->getDocument()->getObject(m_auxiliaryName.c_str());
@@ -466,6 +475,7 @@ DrawAuxiliaryView* TaskAuxiliary::getAuxiliaryFeat()
 
 bool TaskAuxiliary::accept()
 {
+    // document closed (deleted?) with task active?
     Gui::Document* doc = Gui::Application::Instance->getDocument(m_basePage->getDocument());
     if (!doc) {
         return false;
@@ -558,6 +568,7 @@ void TaskDlgAuxiliary::open()
 
 void TaskDlgAuxiliary::clicked(int param)
 {
+    Q_UNUSED(param)
 }
 
 bool TaskDlgAuxiliary::accept()
@@ -572,4 +583,5 @@ bool TaskDlgAuxiliary::reject()
     return true;
 }
 
+//NOLINTNEXTLINE  suspicious include
 #include <Mod/TechDraw/Gui/moc_TaskAuxiliary.cpp>
