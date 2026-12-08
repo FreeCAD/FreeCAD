@@ -90,10 +90,14 @@ class GCodeHighlighter(QtGui.QSyntaxHighlighter):
                 index = expression.match(text, index.capturedStart() + length)
 
 
-def create_code_editor(parent):
+def create_code_editor(parent=None):
     import FreeCADGui
 
-    editor = FreeCADGui.UiLoader().createWidget("Gui::TextEditor", parent)
+    loader = FreeCADGui.UiLoader()
+    if parent is None:
+        editor = loader.createWidget("Gui::TextEditor")
+    else:
+        editor = loader.createWidget("Gui::TextEditor", parent)
     editor._gcode_highlighter = GCodeHighlighter(editor.document())
 
     @deprecated(deprecated_in="27.1", removed_in="27.3", replacement="setPlainText()")
@@ -102,3 +106,8 @@ def create_code_editor(parent):
 
     editor.setText = setText
     return editor
+
+
+@deprecated(deprecated_in="27.1", removed_in="27.3", replacement="create_code_editor()")
+def CodeEditor(parent=None):
+    return create_code_editor(parent)

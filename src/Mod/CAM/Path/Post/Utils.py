@@ -25,6 +25,7 @@ These are common functions and classes for creating custom post processors.
 """
 
 from Path.Base.MachineState import MachineState
+from Path.Main.Gui.Editor import CodeEditor as CodeEditor
 from Path.Main.Gui.Editor import create_code_editor
 from Path.Geom import CmdMoveDrill
 from Constants import ANNOT_RIGID_TAP_SPEED, GCODE_DRILL_EXTENDED, GCODE_MOVE_TAP
