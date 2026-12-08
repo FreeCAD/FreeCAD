@@ -301,8 +301,7 @@ def export(objectslist, filename, argstring):
     gcode += "E\n"
 
     if FreeCAD.GuiUp and SHOW_EDITOR:
-        dia = PostUtils.GCodeEditorDialog()
-        dia.editor.setText(gcode)
+        dia = PostUtils.GCodeEditorDialog(gcode)
         result = dia.exec_()
         if result:
             final = dia.editor.toPlainText()

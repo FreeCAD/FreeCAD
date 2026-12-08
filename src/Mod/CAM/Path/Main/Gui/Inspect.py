@@ -27,7 +27,7 @@ from Machine.models.machine import MachineFactory
 from PySide.QtCore import QT_TRANSLATE_NOOP
 from PathScripts import PathUtils
 from Path.Base.Util import toolControllerForOp
-from Path.Main.Gui.Editor import CodeEditor
+from Path.Main.Gui.Editor import create_code_editor
 
 translate = FreeCAD.Qt.translate
 
@@ -98,7 +98,7 @@ class GCodeEditorDialog(QtGui.QDialog):
         self.selectionobj.ViewObject.LineWidth = 4
         self.selectionobj.ViewObject.NormalColor = highlightcolor
 
-        self.editor = CodeEditor()
+        self.editor = create_code_editor(self)
         if readOnly:
             self.editor.setTextInteractionFlags(
                 QtGui.Qt.TextInteractionFlag.TextSelectableByMouse

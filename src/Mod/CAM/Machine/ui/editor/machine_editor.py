@@ -22,6 +22,7 @@
 
 from PySide import QtGui, QtCore
 import FreeCAD
+import FreeCADGui
 import Path
 import json
 from typing import Optional, Dict, Any, get_origin, get_args
@@ -38,7 +39,6 @@ from Machine.models.machine import (
     WrapStrategy,
     RotationStrategy,
 )
-from Path.Main.Gui.Editor import CodeEditor
 from Path.Post.Processor import (
     PostProcessorFactory,
     SCOPE_JOB,
@@ -507,7 +507,7 @@ class MachineEditorDialog(QtGui.QDialog):
             self.tabs.indexOf(self.output_tab), self.enable_machine_postprocessor
         )
         # Text editor (initially hidden)
-        self.text_editor = CodeEditor()
+        self.text_editor = FreeCADGui.UiLoader().createWidget("Gui::TextEditor", self)
 
         self.layout.addWidget(self.text_editor)
         self.text_editor.hide()

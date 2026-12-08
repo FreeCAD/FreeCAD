@@ -33,7 +33,7 @@ import FreeCAD
 import FreeCADGui
 import Path
 import Path.Preferences as PathPref
-from Path.Main.Gui.Editor import CodeEditor
+from Path.Main.Gui.Editor import create_code_editor
 from PySide import QtCore, QtGui
 import os
 from datetime import datetime
@@ -148,7 +148,7 @@ class PostProcessDialog:
         )
         dlg.buttonSaveOutput.clicked.connect(self._save_output_files)
 
-        self.gcodeEditor = CodeEditor()
+        self.gcodeEditor = create_code_editor(dlg)
         self.gcodeEditor.setToolTip(dlg.plainTextEditGcode.toolTip())
         dlg.plainTextEditGcode.hide()
         dlg.splitterOutput.addWidget(self.gcodeEditor)
@@ -822,12 +822,10 @@ class PostProcessDialog:
         layout = QtGui.QVBoxLayout(dlg)
 
         # Add text display
-        text_edit = QtGui.QTextEdit()
-        text_edit.setPlainText(workplan_text)
+        text_edit = FreeCADGui.UiLoader().createWidget("Gui::TextEditor", dlg)
+        text_edit.setProperty("lineNumbersVisible", False)
         text_edit.setReadOnly(True)
-        font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.FixedFont)
-        font.setPointSize(9)
-        text_edit.setFont(font)
+        text_edit.setPlainText(workplan_text)
         layout.addWidget(text_edit)
 
         # Add close button
