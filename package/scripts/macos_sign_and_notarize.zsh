@@ -206,12 +206,6 @@ fi
 # Finally, sign the app itself (must be done last)
 run_codesign "${CONTAINING_FOLDER}/${APP_NAME}"
 
-# Create a disk image from the folder
-echo "Creating disk image ${DMG_NAME}"
-dmgbuild -s ${DMG_SETTINGS} -Dcontaining_folder="${CONTAINING_FOLDER}" -Dapp_name="${APP_NAME}" "${VOLUME_NAME}" "${DMG_NAME}"
-
-ID_FILE="${DMG_NAME}.notarization_id"
-
 # Total wall-clock budget for Apple to finish processing a submission. Individual "notarytool wait"
 # calls have their own shorter timeout and are retried until this budget is exhausted.
 NOTARIZATION_TIMEOUT_SECONDS="${NOTARIZATION_TIMEOUT_SECONDS:-3600}"
@@ -221,8 +215,8 @@ NOTARIZATION_TIMEOUT_SECONDS="${NOTARIZATION_TIMEOUT_SECONDS:-3600}"
 # already generous, there's no benefit to keep hammering on this for hours.
 STAPLE_MAX_ATTEMPTS="${STAPLE_MAX_ATTEMPTS:-20}"
 
-# Set to 1 to ship a notarized-but-unstapled disk image instead of failing. An unstapled image still
-# passes Gatekeeper, but only if the user is online the first time they open it, so this is a
+# Set to 1 to ship a notarized-but-unstapled app or disk image instead of failing. Unstapled code
+# still passes Gatekeeper, but only if the user is online the first time they open it, so this is a
 # reasonable trade for weekly builds and a bad one for tagged releases.
 ALLOW_UNSTAPLED="${ALLOW_UNSTAPLED:-0}"
 
@@ -230,13 +224,15 @@ ALLOW_UNSTAPLED="${ALLOW_UNSTAPLED:-0}"
 # This is a *very slow* process, and occasionally the GitHub runners lose the internet connection for a short time
 # during the run. So in order to be fault-tolerant, this script polls, instead of using --wait
 submit_notarization_request() {
-  if [[ -s "${ID_FILE}" ]]; then
-    cat "${ID_FILE}"
+  local submission="$1"
+  local id_file="$2"
+  if [[ -s "${id_file}" ]]; then
+    cat "${id_file}"
     return
   fi
   local out
   if ! out=$(xcrun notarytool submit --keychain-profile "${KEYCHAIN_PROFILE}" \
-                --output-format json --no-progress "${DMG_NAME}" 2>&1); then
+                --output-format json --no-progress "${submission}" 2>&1); then
       print -r -- "$out" >&2
       return 1
   fi
@@ -247,7 +243,7 @@ submit_notarization_request() {
     /usr/bin/python3 -c 'import sys, json; print(json.load(sys.stdin).get("id",""))'
   )
   [[ -n "$id" ]] || { print -r -- "Could not parse submission id" >&2; return 1; }
-  print -r -- "$id" > "${ID_FILE}"
+  print -r -- "$id" > "${id_file}"
   print -r -- "$id"  # ID is a string here, not an integer, so I can't just return it
 }
 
@@ -301,16 +297,6 @@ wait_for_notarization_result() {
   done
 }
 
-if ! id="$(submit_notarization_request)"; then
-  print -r -- "❌ Failed to submit notarization request" >&2
-  exit 1
-fi
-if [[ -z "$id" ]]; then
-  print -r -- "❌ Submission succeeded but no ID was returned" >&2
-  exit 1
-fi
-print "Notarization submission ID: $id"
-
 # We are getting occasional (well, really somewhat frequent) failures of the "staple" action
 # from Apple's server. I don't know if this is because of a flaky GitHub connection, or flaky
 # Apple server, or what, but we should be quite flexible in detecting and handling these failures.
@@ -360,32 +346,63 @@ staple_with_retry() {
   done
 }
 
-wait_for_notarization_result "$id"
-rc=$?
-if (( rc != 0 )); then
-  print "❌ Notarization failed (code $rc)." >&2
-  # Drop the cached id so that a re-run submits afresh instead of re-querying a dead submission.
-  rm -f "${ID_FILE}"
-  exit "$rc"
-fi
+# Notarizes <submission> and staples the resulting ticket to <target>, which is the submission itself
+# unless the submission is an archive of the target.
+notarize_and_staple() {
+  local submission="$1"
+  local target="$2"
+  local id_file="${submission}.notarization_id"
+  local id rc
 
-print "✅ Apple accepted the submission. Stapling..."
-if staple_with_retry "${DMG_NAME}"; then
-  print "Stapled: ${DMG_NAME}"
-  rm -f "${ID_FILE}"
-  exit 0
-fi
+  if ! id="$(submit_notarization_request "${submission}" "${id_file}")"; then
+    print -r -- "Failed to submit ${submission} for notarization" >&2
+    return 1
+  fi
+  if [[ -z "$id" ]]; then
+    print -r -- "Submission of ${submission} succeeded but no ID was returned" >&2
+    return 1
+  fi
+  print "Notarization submission ID for ${submission}: $id"
 
-# Reaching here means Apple accepted the submission but never published a ticket we can attach, which
-# is a fault on Apple's side rather than anything wrong with the disk image.
-print "❌ Failed to staple ${DMG_NAME} (submission ${id} was Accepted, but no ticket was issued)." >&2
-# The cached id describes the disk image built by *this* run. A re-run rebuilds the image from
-# scratch, and a ticket for the previous image can never be stapled to the new one, so the id has to
-# go or the retry is guaranteed to fail the same way.
-rm -f "${ID_FILE}"
-if [[ "${ALLOW_UNSTAPLED}" == "1" ]]; then
-  print "⚠️  Shipping an unstapled disk image. It is notarized, so Gatekeeper will accept it, but only" >&2
-  print "⚠️  for users who are online the first time they open it." >&2
-  exit 0
-fi
-exit 1
+  wait_for_notarization_result "$id"
+  rc=$?
+  if (( rc != 0 )); then
+    print "Notarization of ${submission} failed (code $rc)." >&2
+    # Drop the cached id so that a re-run submits afresh instead of re-querying a dead submission.
+    rm -f "${id_file}"
+    return "$rc"
+  fi
+
+  print "Apple accepted ${submission}. Stapling ${target}..."
+  if staple_with_retry "${target}"; then
+    print "Stapled: ${target}"
+    rm -f "${id_file}"
+    return 0
+  fi
+
+  # Reaching here means Apple accepted the submission but never published a ticket we can attach,
+  # which is a fault on Apple's side rather than anything wrong with the submission.
+  print "Failed to staple ${target} (submission ${id} was Accepted, but no ticket was issued)." >&2
+  # The cached id describes the code built by *this* run. A re-run rebuilds and re-signs it from
+  # scratch, and a ticket for the previous build can never be stapled to the new one, so the id has
+  # to go or the retry is guaranteed to fail the same way.
+  rm -f "${id_file}"
+  if [[ "${ALLOW_UNSTAPLED}" == "1" ]]; then
+    print "Shipping an unstapled ${target}. It is notarized, so Gatekeeper will accept it, but only" >&2
+    print "for users who are online the first time they open it." >&2
+    return 0
+  fi
+  return 1
+}
+
+# Staple the app itself, not just the disk image: a ticket stapled to the image stays behind when the
+# app is copied out of it, leaving Gatekeeper to look the app up online the first time it is opened.
+APP_ARCHIVE="${DMG_NAME:r}-app.zip"
+echo "Archiving ${APP_NAME} for notarization"
+ditto -c -k --keepParent "${CONTAINING_FOLDER}/${APP_NAME}" "${APP_ARCHIVE}"
+notarize_and_staple "${APP_ARCHIVE}" "${CONTAINING_FOLDER}/${APP_NAME}" || exit $?
+rm -f "${APP_ARCHIVE}"
+
+echo "Creating disk image ${DMG_NAME}"
+dmgbuild -s ${DMG_SETTINGS} -Dcontaining_folder="${CONTAINING_FOLDER}" -Dapp_name="${APP_NAME}" "${VOLUME_NAME}" "${DMG_NAME}"
+notarize_and_staple "${DMG_NAME}" "${DMG_NAME}" || exit $?
