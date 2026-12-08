@@ -20,9 +20,11 @@
  *                                                                          *
  ****************************************************************************/
 
+#include <cstring>
 #include <sstream>
 
 #include <Base/PlacementPy.h>
+#include <App/PropertyStandard.h>
 
 // generated out of ViewProviderLink.pyi
 #include "ViewProviderLinkPy.h"
@@ -61,12 +63,63 @@ Py::Object ViewProviderLinkPy::getLinkView() const
     return Py::Object(getViewProviderLinkPtr()->getPyLinkView(), true);
 }
 
-PyObject* ViewProviderLinkPy::getCustomAttributes(const char* /*attr*/) const
+static bool warnDeprecatedAttribute(const char* qualifiedName, const char* replacement)
 {
+    return Base::warnDeprecatedPythonApi(
+        "Attribute",
+        qualifiedName,
+        Base::PythonApiDeprecation {
+            .deprecatedIn = "26.3",
+            .removedIn = "27.2",
+            .replacement = replacement,
+        }
+    );
+}
+
+PyObject* ViewProviderLinkPy::getCustomAttributes(const char* attr) const
+{
+    if (strcmp(attr, "ShapeColor") == 0) {
+        if (!warnDeprecatedAttribute("ViewObject.ShapeColor", "ShapeAppearance[0].DiffuseColor")) {
+            return nullptr;
+        }
+
+        App::PropertyColor prop;
+        prop.setValue(getViewProviderLinkPtr()->ShapeAppearance.getDiffuseColor());
+        return prop.getPyObject();
+    }
+    if (strcmp(attr, "ShapeMaterial") == 0) {
+        if (!warnDeprecatedAttribute("ViewObject.ShapeMaterial", "ShapeAppearance[0]")) {
+            return nullptr;
+        }
+
+        App::PropertyMaterial prop;
+        prop.setValue(getViewProviderLinkPtr()->ShapeAppearance[0]);
+        return prop.getPyObject();
+    }
     return nullptr;
 }
 
-int ViewProviderLinkPy::setCustomAttributes(const char* /*attr*/, PyObject* /*obj*/)
+int ViewProviderLinkPy::setCustomAttributes(const char* attr, PyObject* obj)
 {
+    if (strcmp(attr, "ShapeColor") == 0) {
+        if (!warnDeprecatedAttribute("ViewObject.ShapeColor", "ShapeAppearance[0].DiffuseColor")) {
+            return 0;
+        }
+
+        App::PropertyColor prop;
+        prop.setPyObject(obj);
+        getViewProviderLinkPtr()->ShapeAppearance.setDiffuseColor(prop.getValue());
+        return 1;
+    }
+    if (strcmp(attr, "ShapeMaterial") == 0) {
+        if (!warnDeprecatedAttribute("ViewObject.ShapeMaterial", "ShapeAppearance[0]")) {
+            return 0;
+        }
+
+        App::PropertyMaterial prop;
+        prop.setPyObject(obj);
+        getViewProviderLinkPtr()->ShapeAppearance.setValue(prop.getValue());
+        return 1;
+    }
     return 0;
 }
