@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2026 David kaufman <davidgilkaufman@gmail.com>
+# SPDX-FileCopyrightText: 2026 David kaufman
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
