@@ -346,6 +346,7 @@ bool copySelectionToClipboard(Sketcher::SketchObject* obj)
     std::vector<size_t> sourceConstraintIds;
     std::string namesAsStr;
     std::string expressionsAsStr;
+    const std::string& documentUid = obj->getDocument()->Uid.getValueStr();
     const auto& constraints = obj->Constraints.getValues();
     for (size_t constraintId = 0; constraintId < constraints.size(); ++constraintId) {
         const auto constr = constraints[constraintId];
@@ -407,16 +408,16 @@ bool copySelectionToClipboard(Sketcher::SketchObject* obj)
                     + Base::Tools::escapeEncodeString(visitor.unresolvedConstraint) + "')\n";
             }
             if (!visitor.unpastedConstraint.empty()) {
-                expressionsAsStr += "    if (objectStr.Document.Name, objectStr.Name) != ('"
-                    + Base::Tools::escapeEncodeString(obj->getDocument()->getName()) + "', '"
+                expressionsAsStr += "    if (objectStr.Document.Uid, objectStr.Name) != ('"
+                    + Base::Tools::escapeEncodeString(documentUid) + "', '"
                     + Base::Tools::escapeEncodeString(obj->getNameInDocument())
                     + "'):\n"
                       "        raise ValueError('Reference to unpasted constraint "
                     + Base::Tools::escapeEncodeString(visitor.unpastedConstraint) + "')\n";
             }
             if (!visitor.externalReference.empty()) {
-                expressionsAsStr += "    if objectStr.Document.Name != '"
-                    + Base::Tools::escapeEncodeString(obj->getDocument()->getName())
+                expressionsAsStr += "    if objectStr.Document.Uid != '"
+                    + Base::Tools::escapeEncodeString(documentUid)
                     + "':\n"
                       "        raise ValueError('Reference outside source document "
                     + Base::Tools::escapeEncodeString(visitor.externalReference) + "')\n";
