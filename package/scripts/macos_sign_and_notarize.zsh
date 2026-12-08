@@ -219,6 +219,7 @@ STAPLE_MAX_ATTEMPTS="${STAPLE_MAX_ATTEMPTS:-20}"
 # still passes Gatekeeper, but only if the user is online the first time they open it, so this is a
 # reasonable trade for weekly builds and a bad one for tagged releases.
 ALLOW_UNSTAPLED="${ALLOW_UNSTAPLED:-0}"
+UNSTAPLED_TARGETS=()
 
 # Submit it for notarization (requires that an App Store API Key has been set up in the notarytool)
 # This is a *very slow* process, and occasionally the GitHub runners lose the internet connection for a short time
@@ -388,6 +389,7 @@ notarize_and_staple() {
   # to go or the retry is guaranteed to fail the same way.
   rm -f "${id_file}"
   if [[ "${ALLOW_UNSTAPLED}" == "1" ]]; then
+    UNSTAPLED_TARGETS+=("${target}")
     print "Shipping an unstapled ${target}. It is notarized, so Gatekeeper will accept it, but only" >&2
     print "for users who are online the first time they open it." >&2
     return 0
@@ -411,3 +413,37 @@ if ! codesign_with_retry "${DMG_NAME}"; then
     exit 1
 fi
 notarize_and_staple "${DMG_NAME}" "${DMG_NAME}" || exit $?
+
+only_missing_ticket() {
+  syspolicy_check distribution --json "$1" 2>/dev/null |
+    /usr/bin/python3 -c 'import sys, json
+findings = {f.get("SyspolicyCheckShortError") for f in json.load(sys.stdin).get("output", [])}
+sys.exit(findings != {"Notary Ticket Missing"})'
+}
+
+# Runs the checks macOS applies when deciding whether an app may launch, on the app exactly as users
+# get it: from inside the finished disk image.
+check_distribution_readiness() {
+  local mount_point
+  mount_point="$(mktemp -d)"
+  if ! hdiutil attach -quiet -nobrowse -readonly -noverify -mountpoint "${mount_point}" "${DMG_NAME}"; then
+    print -r -- "Could not mount ${DMG_NAME} to check it" >&2
+    return 1
+  fi
+  local app="${mount_point}/${APP_NAME}"
+  local rc=0
+  syspolicy_check distribution "${app}" || rc=$?
+  if (( rc != 0 && ${UNSTAPLED_TARGETS[(Ie)${CONTAINING_FOLDER}/${APP_NAME}]} )) \
+      && only_missing_ticket "${app}"; then
+    print "The app was shipped unstapled (ALLOW_UNSTAPLED=1), so its missing ticket is expected" >&2
+    rc=0
+  fi
+  hdiutil detach -quiet "${mount_point}" || hdiutil detach -quiet -force "${mount_point}"
+  return "$rc"
+}
+
+echo "Checking ${APP_NAME} in ${DMG_NAME} for distribution"
+if ! check_distribution_readiness; then
+  print -r -- "${APP_NAME} in ${DMG_NAME} fails the macOS distribution checks above" >&2
+  exit 1
+fi
