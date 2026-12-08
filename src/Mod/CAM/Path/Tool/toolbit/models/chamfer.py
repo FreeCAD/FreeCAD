@@ -43,6 +43,6 @@ class ToolBitChamfer(ToolBit, CuttingToolMixin, RotaryToolBitMixin):
         flutes = self.get_property("Flutes")
         cutting_edge_angle = self.get_property_str("CuttingEdgeAngle", "?", precision=3)
 
-        return FreeCAD.Qt.translate(
-            "CAM", f"{diameter} {cutting_edge_angle} chamfer bit, {flutes}-flute"
+        return FreeCAD.Qt.translate("CAM", "{0} {1} chamfer bit, {2}-flute").format(
+            diameter, cutting_edge_angle, flutes
         )

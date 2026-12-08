@@ -48,6 +48,5 @@ class ToolBitTaperedBallNose(ToolBit, CuttingToolMixin, RotaryToolBitMixin):
         taper_angle = self.get_property_str("TaperAngle", "?", precision=1)
 
         return FreeCAD.Qt.translate(
-            "CAM",
-            f"{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge",
-        )
+            "CAM", "{0} tip, {1} taper, {2}-flute tapered ball nose, {3} cutting edge"
+        ).format(diameter, taper_angle, flutes, cutting_edge_height)

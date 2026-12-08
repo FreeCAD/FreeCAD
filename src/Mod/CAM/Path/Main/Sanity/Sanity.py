@@ -65,9 +65,8 @@ class CAMSanity:
         # set the filelocation to the parent of the output filename
         if not os.path.isdir(self.filelocation):
             raise ValueError(
-                translate(
-                    "CAM_Sanity",
-                    "output location {} doesn't exist".format(os.path.dirname(output_file)),
+                translate("CAM_Sanity", "output location {0} doesn't exist").format(
+                    os.path.dirname(output_file)
                 )
             )
 

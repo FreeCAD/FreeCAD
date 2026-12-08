@@ -43,4 +43,6 @@ class ToolBitVBit(ToolBit, CuttingToolMixin, RotaryToolBitMixin):
         cutting_edge_angle = self.get_property_str("CuttingEdgeAngle", "?", precision=3)
         flutes = self.get_property("Flutes")
 
-        return FreeCAD.Qt.translate("CAM", f"{diameter} {cutting_edge_angle} v-bit, {flutes}-flute")
+        return FreeCAD.Qt.translate("CAM", "{0} {1} v-bit, {2}-flute").format(
+            diameter, cutting_edge_angle, flutes
+        )

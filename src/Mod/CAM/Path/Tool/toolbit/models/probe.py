@@ -43,8 +43,8 @@ class ToolBitProbe(ToolBit):
         length = self.get_property_str("Length", "?", precision=3)
         shaft_diameter = self.get_property_str("ShaftDiameter", "?", precision=3)
 
-        return FreeCAD.Qt.translate(
-            "CAM", f"{diameter} probe, {length} length, {shaft_diameter} shaft"
+        return FreeCAD.Qt.translate("CAM", "{0} probe, {1} length, {2} shaft").format(
+            diameter, length, shaft_diameter
         )
 
     def can_rotate(self) -> bool:
