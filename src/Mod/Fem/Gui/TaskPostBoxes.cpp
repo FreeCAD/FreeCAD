@@ -28,6 +28,7 @@
 #include <Inventor/nodes/SoCoordinate3.h>
 #include <Inventor/nodes/SoMarkerSet.h>
 
+#include <algorithm>
 #include <sstream>
 #include <limits>
 #include <QApplication>
@@ -36,7 +37,9 @@
 #include <QToolTip>
 
 #include <App/Document.h>
+#include <App/PropertyPythonObject.h>
 #include <Base/Console.h>
+#include <Base/Interpreter.h>
 #include <Base/UnitsApi.h>
 #include <Gui/Action.h>
 #include <Gui/Application.h>
@@ -49,7 +52,9 @@
 #include <Gui/View3DInventorViewer.h>
 #include <Mod/Fem/App/FemPostFilter.h>
 #include <Mod/Fem/App/FemPostBranchFilter.h>
+#include <Mod/Fem/App/FemPostGroupExtension.h>
 #include <Mod/Fem/App/FemPostPipeline.h>
+#include <Mod/Fem/App/FemSolverObject.h>
 
 #include "ui_TaskPostCalculator.h"
 #include "ui_TaskPostClip.h"
@@ -1330,19 +1335,92 @@ void TaskPostDataAtPoint::pointCallback(void* ud, SoEventCallback* n)
     }
 }
 
+namespace
+{
+
+bool isRefactoredCalculiXPipeline(const App::DocumentObject* obj)
+{
+    const App::DocumentObject* current = obj;
+    while (current && !current->isDerivedFrom<Fem::FemPostPipeline>()) {
+        current = Fem::FemPostGroupExtension::getGroupOfObject(current);
+    }
+    if (!current) {
+        return false;
+    }
+
+    for (const auto* inObj : current->getInList()) {
+        const auto* solver = freecad_cast<const Fem::FemSolverObject*>(inObj);
+        if (!solver) {
+            continue;
+        }
+        const auto& results = solver->Results.getValues();
+        if (std::ranges::find(results, current) == results.end()) {
+            continue;
+        }
+        const auto* proxyProp = freecad_cast<const App::PropertyPythonObject*>(
+            solver->getPropertyByName("Proxy")
+        );
+        if (!proxyProp) {
+            continue;
+        }
+        Base::PyGILStateLocker lock;
+        Py::Object proxy = proxyProp->getValue();
+        if (!proxy.isNone() && proxy.hasAttr("Type")
+            && proxy.getAttr("Type").as_string() == "Fem::SolverCalculiX") {
+            return true;
+        }
+    }
+    return false;
+}
+
+const char* refactoredCalculiXFieldUnit(const std::string& fieldName)
+{
+    if ((fieldName == "Stress") || (fieldName == "von Mises Stress")
+        || (fieldName == "Tresca Stress") || (fieldName == "Major Principal Stress")
+        || (fieldName == "Intermediate Principal Stress") || (fieldName == "Minor Principal Stress")
+        || (fieldName == "Maximum Absolute Principal Stress")) {
+        return "MPa";
+    }
+    if ((fieldName == "Displacement") || (fieldName == "Contact Displacement")) {
+        return "mm";
+    }
+    if (fieldName == "Temperature") {
+        return "K";
+    }
+    if (fieldName == "Heat Flux") {
+        return "mW/mm^2";
+    }
+    if (fieldName == "Potential") {
+        return "mV";
+    }
+    if (fieldName == "Electric Flux Density") {
+        return "C/mm^2";
+    }
+    return "";
+}
+
+}  // namespace
+
 void TaskPostDataAtPoint::onFieldActivated(int i)
 {
     getTypedView<ViewProviderFemPostObject>()->Field.setValue(i);
     std::string FieldName = ui->Field->currentText().toStdString();
+    auto* filter = getObject<Fem::FemPostDataAtPointFilter>();
     // there is no "None" for the FieldName property, thus return here
     if (FieldName == "None") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("");
+        filter->Unit.setValue("");
         ui->ValueAtPoint->clear();
         return;
     }
-    getObject<Fem::FemPostDataAtPointFilter>()->FieldName.setValue(FieldName);
+    filter->FieldName.setValue(FieldName);
 
     // Set the unit for the different known result types.
+    if (isRefactoredCalculiXPipeline(filter)) {
+        filter->Unit.setValue(refactoredCalculiXFieldUnit(FieldName));
+        auto pointValue = filter->PointData[0];
+        showValue(pointValue, filter->Unit.getValue());
+        return;
+    }
 
     //  CCX names
     if ((FieldName == "von Mises Stress") || (FieldName == "Tresca Stress")
