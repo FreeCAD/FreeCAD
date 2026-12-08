@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2025 sliptonic sliptonic@freecad.org
+# SPDX-FileCopyrightText: 2025 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
