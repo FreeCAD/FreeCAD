@@ -588,14 +588,13 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
             for w in wires:
                 pWire = _getPartEdges(obj, w, geom)
                 if pWire:
-                    first = not any("X" in c.Parameters for c in pathlist)
-                    pathlist.extend(_cutWire(pWire, positionHistory, first))
+                    pathlist.extend(_cutWire(pWire, positionHistory))
 
                     # movement optimization only works if we provide head position history
                     if optimizeMovements:
                         positionHistory = getPositionHistory(pWire)
 
-        def _cutWire(wire, positionHistory=None, first=False):
+        def _cutWire(wire, positionHistory=None):
             path = []
 
             backtrack_edges = []
@@ -617,11 +616,12 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
             # check if we can smart-skip using G0 repositioning which is slow
             if not canSkipRepositioning(positionHistory, pos, obj.Tolerance):
                 safe = obj.SafeHeight.Value
-                if first:  # come in at Clearance Height
+                if self.isFirstRapid:  # come to first wire at Clearance Height
+                    self.isFirstRapid = False
                     path.append(Path.Command("G0", {"Z": obj.ClearanceHeight.Value}))
                     path.append(Path.Command("G0", {"X": pos.x, "Y": pos.y}))
                     path.append(Path.Command("G0", {"Z": safe}))
-                else:
+                else:  # others rapid moves at Safe height
                     path.append(Path.Command("G0", {"Z": safe}))
                     path.append(Path.Command("G0", {"X": pos.x, "Y": pos.y, "Z": safe}))
                 path.append(Path.Command("G1", {"X": pos.x, "Y": pos.y, "Z": pos.z, "F": vSpeed}))
@@ -636,6 +636,7 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
 
             return path
 
+        self.isFirstRapid = True  # flag for first rapid move
         pathlist = []
         pathlist.append(Path.Command("(starting)"))
 
