@@ -615,8 +615,15 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
 
             # check if we can smart-skip using G0 repositioning which is slow
             if not canSkipRepositioning(positionHistory, pos, obj.Tolerance):
-                path.append(Path.Command("G0", {"Z": obj.SafeHeight.Value}))
-                path.append(Path.Command("G0", {"X": pos.x, "Y": pos.y, "Z": obj.SafeHeight.Value}))
+                safe = obj.SafeHeight.Value
+                if self.isFirstRapid:  # come to first wire at Clearance Height
+                    self.isFirstRapid = False
+                    path.append(Path.Command("G0", {"Z": obj.ClearanceHeight.Value}))
+                    path.append(Path.Command("G0", {"X": pos.x, "Y": pos.y}))
+                    path.append(Path.Command("G0", {"Z": safe}))
+                else:  # others rapid moves at Safe height
+                    path.append(Path.Command("G0", {"Z": safe}))
+                    path.append(Path.Command("G0", {"X": pos.x, "Y": pos.y, "Z": safe}))
                 path.append(Path.Command("G1", {"X": pos.x, "Y": pos.y, "Z": pos.z, "F": vSpeed}))
             else:  # skip repositioning
                 # technically hSpeed + vSpeed should be properly recalculated into F parameter
@@ -629,6 +636,7 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
 
             return path
 
+        self.isFirstRapid = True  # flag for first rapid move
         pathlist = []
         pathlist.append(Path.Command("(starting)"))
 
