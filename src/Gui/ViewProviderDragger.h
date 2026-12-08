@@ -24,6 +24,8 @@
 #pragma once
 
 #include "ViewProviderDocumentObject.h"
+#include <QPointer>
+#include <fastsignals/signal.h>
 #include <Base/Placement.h>
 #include <App/PropertyGeo.h>
 #include <Base/Bitmask.h>
@@ -135,6 +137,8 @@ protected:
 
     CoinPtr<SoTransformDragger> transformDragger;
     ViewProvider* forwardedViewProvider = nullptr;
+    /// the Transform panel this edit opened; none when another task panel was already open
+    QPointer<TaskView::TaskDialog> transformDialog;
 
     CoinPtr<SoSwitch> pcPlacement;
 
@@ -144,6 +148,11 @@ private:
     static void dragMotionCallback(void* data, SoDragger* d);
 
     void updateDraggerPosition();
+    void openCommandIfNone();
+
+    /// connected while the dragger is shown inside another task panel
+    fastsignals::scoped_connection undoConnection;
+    fastsignals::scoped_connection redoConnection;
 
     Base::Placement draggerPlacement {};
 
