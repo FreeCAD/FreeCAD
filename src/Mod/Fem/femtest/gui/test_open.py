@@ -28,10 +28,8 @@ __author__ = "Bernd Hahnebach"
 __url__ = "https://www.freecad.org"
 
 import importlib.util
-import tempfile
 import unittest
 from os.path import join
-from os import remove
 
 import FreeCAD
 
@@ -100,7 +98,10 @@ class TestObjectOpen(unittest.TestCase):
         self.document = create_all_fem_objects_doc(self.document)
 
         # save and load the document
-        file_path = join(tempfile.gettempdir(), "all_objects_head.FCStd")
+        file_path = join(
+            testtools.create_fem_test_tmp_dir(self, "objects_open_head_gui"),
+            "all_objects_head.FCStd",
+        )
         self.document.saveAs(file_path)
         FreeCAD.closeDocument(self.document.Name)
         self.document = FreeCAD.open(file_path)
@@ -111,7 +112,6 @@ class TestObjectOpen(unittest.TestCase):
         # standard name changed
         from femsolver.elmer.equations.flux import ViewProxy
 
-        remove(file_path)
         self.assertEqual(ViewProxy, self.document.Flux.ViewObject.Proxy.__class__)
 
     # ********************************************************************************************

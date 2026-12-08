@@ -22,13 +22,17 @@
 
 #include "FCGlobal.h"
 
+#include <QApplication>
+#include <QCheckBox>
+#include <QClipboard>
 #include <QFontMetrics>
 #include <QMessageBox>
-#include <QClipboard>
-#include <QApplication>
+#include <QShowEvent>
+#include <QSignalBlocker>
 
-
+#include <App/Application.h>
 #include <Base/Interpreter.h>
+#include <Base/Parameter.h>
 #include <Gui/MainWindow.h>
 
 #include "UnitTestImp.h"
@@ -36,6 +40,12 @@
 
 
 using namespace TestGui;
+
+namespace
+{
+constexpr const char* TestParamPath = "User parameter:BaseApp/Preferences/Mod/Test";
+constexpr const char* KeepTempFilesKey = "KeepTempFiles";
+}  // namespace
 
 /* TRANSLATOR TestGui::UnitTestDialog */
 
@@ -85,6 +95,7 @@ UnitTestDialog::UnitTestDialog(QWidget* parent, Qt::WindowFlags f)
     , ui(new Ui_UnitTest)
 {
     ui->setupUi(this);
+    syncKeepTempFilesCheckBox();
     setupConnections();
 
     setProgressColor(QColor(40, 210, 43));  // a darker green
@@ -101,6 +112,12 @@ UnitTestDialog::UnitTestDialog(QWidget* parent, Qt::WindowFlags f)
  */
 UnitTestDialog::~UnitTestDialog() = default;
 
+void UnitTestDialog::showEvent(QShowEvent* event)
+{
+    syncKeepTempFilesCheckBox();
+    QDialog::showEvent(event);
+}
+
 void UnitTestDialog::setupConnections()
 {
     connect(
@@ -113,6 +130,20 @@ void UnitTestDialog::setupConnections()
     connect(ui->aboutButton, &QPushButton::clicked, this, &UnitTestDialog::onAboutButtonClicked);
     connect(ui->copyButton, &QPushButton::clicked, this, &UnitTestDialog::onCopyButtonClicked);
     connect(ui->startButton, &QPushButton::clicked, this, &UnitTestDialog::onStartButtonClicked);
+    connect(ui->keepTempFilesCheckBox, &QCheckBox::toggled, this, &UnitTestDialog::onKeepTempFilesToggled);
+}
+
+void UnitTestDialog::onKeepTempFilesToggled(bool checked)
+{
+    ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(TestParamPath);
+    hGrp->SetBool(KeepTempFilesKey, checked);
+}
+
+void UnitTestDialog::syncKeepTempFilesCheckBox()
+{
+    ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(TestParamPath);
+    QSignalBlocker blocker(ui->keepTempFilesCheckBox);
+    ui->keepTempFilesCheckBox->setChecked(hGrp->GetBool(KeepTempFilesKey, false));
 }
 
 /**

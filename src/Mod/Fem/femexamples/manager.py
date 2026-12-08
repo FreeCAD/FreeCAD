@@ -135,7 +135,10 @@ def setup_all():
     run_example("gmsh_adaptive")
 
 
-def run_mesh_generation(doc, analysis=None):
+def run_mesh_generation(doc, analysis=None, working_dir=""):
+
+    from os import makedirs
+    from os.path import join
 
     # find all mesh generation objects
     from femtools.femutils import is_derived_from
@@ -165,6 +168,11 @@ def run_mesh_generation(doc, analysis=None):
             # only mesh unmehsed generators
             continue
 
+        if working_dir and not gmsh.WorkingDirectory:
+            mesh_dir = join(working_dir, gmsh.Name)
+            makedirs(mesh_dir, exist_ok=True)
+            gmsh.WorkingDirectory = mesh_dir
+
         tool = gmshtools.GmshTools(gmsh)
         tool.create_mesh()
 
@@ -177,6 +185,11 @@ def run_mesh_generation(doc, analysis=None):
         if netgen.FemMesh.NodeCount > 0:
             # only mesh unmehsed generators
             continue
+
+        if working_dir and not netgen.WorkingDirectory:
+            mesh_dir = join(working_dir, netgen.Name)
+            makedirs(mesh_dir, exist_ok=True)
+            netgen.WorkingDirectory = mesh_dir
 
         tool = netgentools.NetgenTools(netgen)
         tool.compute()
@@ -199,14 +212,15 @@ def run_analysis(doc, base_name, analysis=None, filepath="", run_solver=False,  
     # recompute
     doc.recompute()
 
-    # check if we need to generate the mesh
-    run_mesh_generation(doc, analysis=analysis)
-
     # filepath
+    mesh_working_dir = filepath
     if filepath == "":
         filepath = join(gettmp(), "FEM_examples")
     if not exists(filepath):
         makedirs(filepath)
+
+    # check if we need to generate the mesh
+    run_mesh_generation(doc, analysis=analysis, working_dir=mesh_working_dir)
 
     # find the first solver
     # thus ATM only one solver per analysis is supported
@@ -241,7 +255,9 @@ def run_analysis(doc, base_name, analysis=None, filepath="", run_solver=False,  
     doc.save()
 
 
-def run_example(example, solver=None, base_name=None, run_solver=False, blocking=True, doc=None):
+def run_example(
+    example, solver=None, base_name=None, run_solver=False, blocking=True, doc=None, filepath=""
+):
 
     from importlib import import_module
 
@@ -272,11 +288,18 @@ def run_example(example, solver=None, base_name=None, run_solver=False, blocking
 
     if not analysis:
         # run all mesh generators in the document!
-        run_mesh_generation(doc)
+        run_mesh_generation(doc, working_dir=filepath)
     else:
         # run each analysis
         for ana in analysis:
-            run_analysis(doc, base_name, analysis=ana, run_solver=run_solver, blocking=blocking)
+            run_analysis(
+                doc,
+                base_name,
+                analysis=ana,
+                filepath=filepath,
+                run_solver=run_solver,
+                blocking=blocking,
+            )
 
     doc.recompute()
 

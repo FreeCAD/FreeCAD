@@ -28,6 +28,7 @@
 
 #include <Base/PyObjectBase.h>
 
+class QShowEvent;
 class QTreeWidgetItem;
 
 namespace TestGui
@@ -63,6 +64,7 @@ public:
 protected:
     explicit UnitTestDialog(QWidget* parent = nullptr, Qt::WindowFlags f = Qt::WindowFlags());
     ~UnitTestDialog() override;
+    void showEvent(QShowEvent* event) override;
     void setProgressColor(const QColor& col);
 
 private:
@@ -71,6 +73,8 @@ private:
     void onAboutButtonClicked();
     void onCopyButtonClicked();
     void onStartButtonClicked();
+    void onKeepTempFilesToggled(bool checked);
+    void syncKeepTempFilesCheckBox();
     void setupConnections();
 
 private:

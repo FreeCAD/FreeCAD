@@ -29,6 +29,7 @@ __url__ = "https://www.freecad.org"
 
 import math
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -55,6 +56,52 @@ def get_fem_test_tmp_dir(dirname=None):
     if not os.path.exists(temp_dir):
         os.makedirs(temp_dir)
     return temp_dir
+
+
+def remove_fem_test_tmp_dir(temp_dir):
+    if not temp_dir:
+        return
+    if os.path.exists(temp_dir):
+        shutil.rmtree(temp_dir, ignore_errors=True)
+    fem_unittests_dir = os.path.normpath(
+        os.path.abspath(join(tempfile.gettempdir(), "FEM_unittests"))
+    )
+    if os.path.dirname(os.path.normpath(os.path.abspath(temp_dir))) == fem_unittests_dir:
+        try:
+            os.rmdir(fem_unittests_dir)
+        except OSError:
+            pass
+
+
+TEST_PARAM_PATH = "User parameter:BaseApp/Preferences/Mod/Test"
+KEEP_TEMP_FILES_PARAM = "KeepTempFiles"
+
+
+def keep_test_tmp_files():
+    return FreeCAD.ParamGet(TEST_PARAM_PATH).GetBool(KEEP_TEMP_FILES_PARAM, False)
+
+
+def create_fem_test_tmp_dir(test_case, dirname=None):
+    temp_dir = get_fem_test_tmp_dir(dirname)
+    if not keep_test_tmp_files():
+        test_case.addCleanup(remove_fem_test_tmp_dir, temp_dir)
+    return temp_dir
+
+
+def cleanup_document_temp_working_dirs(test_case, document):
+    if document is None or keep_test_tmp_files():
+        return
+    temp_root = os.path.realpath(tempfile.gettempdir())
+    for obj in document.Objects:
+        working_dir = getattr(obj, "WorkingDirectory", "")
+        if not working_dir:
+            continue
+        real_dir = os.path.realpath(working_dir)
+        try:
+            if real_dir != temp_root and os.path.commonpath([real_dir, temp_root]) == temp_root:
+                test_case.addCleanup(remove_fem_test_tmp_dir, working_dir)
+        except ValueError:
+            pass
 
 
 def get_unit_test_tmp_dir(temp_dir, unittestdir):

@@ -88,6 +88,7 @@ class TestGMSHBase(unittest.TestCase):
     # ********************************************************************************************
     def tearDown(self):
         # tearDown is executed after every test
+        testtools.cleanup_document_temp_working_dirs(self, self.document)
         FreeCAD.closeDocument(self.document.Name)
 
     # ********************************************************************************************
@@ -103,7 +104,10 @@ class TestGMSHBase(unittest.TestCase):
 
     def load_and_run_example_file(self, name):
         # opens and runs example file to process for testing
-        self.doc = manager.run_example(name, run_solver=True, doc=self.document)
+        example_dir = testtools.create_fem_test_tmp_dir(self, f"gmsh_{name}")
+        self.doc = manager.run_example(
+            name, run_solver=True, doc=self.document, filepath=example_dir
+        )
 
         if FreeCAD.GuiUp:
             import FreeCADGui
@@ -119,6 +123,7 @@ class TestGMSHBase(unittest.TestCase):
         return result
 
     def execute_gmsh(self, obj):
+        obj.WorkingDirectory = testtools.create_fem_test_tmp_dir(self, f"gmsh_{obj.Name}")
         tool = gmshtools.GmshTools(obj)
         tool.create_mesh()
 

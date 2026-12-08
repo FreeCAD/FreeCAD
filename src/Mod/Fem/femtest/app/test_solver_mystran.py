@@ -63,6 +63,7 @@ class TestSolverMystran(unittest.TestCase):
     # ********************************************************************************************
     def tearDown(self):
         # tearDown is executed after every test
+        testtools.cleanup_document_temp_working_dirs(self, self.document)
         FreeCAD.closeDocument(self.document.Name)
 
     # ********************************************************************************************
@@ -132,7 +133,7 @@ class TestSolverMystran(unittest.TestCase):
         self.document.recompute()
 
         # get analysis working directory and save FreeCAD file
-        working_dir = testtools.get_fem_test_tmp_dir(self.pre_dir_name + base_name)
+        working_dir = testtools.create_fem_test_tmp_dir(self, self.pre_dir_name + base_name)
         save_fc_file = join(working_dir, base_name + ".FCStd")
         # fcc_print("Save FreeCAD file to {} ...".format(save_fc_file))
         self.document.saveAs(save_fc_file)
