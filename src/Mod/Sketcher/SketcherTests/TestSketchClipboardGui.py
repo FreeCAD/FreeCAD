@@ -179,6 +179,74 @@ class TestSketchClipboardGui(SketcherGuiTestCase):
         other.recompute()
         self.assertAlmostEqual(target.getDatum(count + 3).Value, 24.0)
 
+    def test_same_name_document_external_expression_warns_once(self):
+        self.cleanup_gui_document(self.doc)
+        self.doc = None
+        source = App.newDocument("PasteUidSrc")
+        self.doc = source
+        source.UndoMode = 1
+        sheet = source.addObject("Spreadsheet::Sheet", "Spreadsheet")
+        sheet.set("A1", "12 mm")
+        sheet.setAlias("A1", "Radius")
+        self.sketch = source.addObject("Sketcher::SketchObject", "Sketch")
+        circle = self.sketch.addGeometry(Part.Circle(App.Vector(), App.Vector(0, 0, 1), 12), False)
+        radius = self.sketch.addConstraint(Sketcher.Constraint("Radius", circle, 12.0))
+        self.sketch.setExpression(f"Constraints[{radius}]", "Spreadsheet.Radius")
+        source.recompute()
+        self.copy(("Edge1",))
+        Gui.activeDocument().resetEdit()
+        self.cleanup_gui_document(source)
+        self.doc = None
+        target_document = App.newDocument("PasteUidSrc")
+        self.doc = target_document
+        target_document.UndoMode = 1
+        sheet = target_document.addObject("Spreadsheet::Sheet", "Spreadsheet")
+        sheet.set("A1", "99 mm")
+        sheet.setAlias("A1", "Radius")
+        target = target_document.addObject("Sketcher::SketchObject", "Sketch")
+        target_document.recompute()
+        self.sketch = target
+        self.edit_target(target)
+        with patch.object(App.Console, "PrintWarning") as warning:
+            count = self.paste(target)
+        warning.assert_called_once()
+        self.assertIn("Spreadsheet.Radius", warning.call_args.args[0])
+        self.assertEqual(target.ExpressionEngine, [])
+        self.assert_expression(target, count, None)
+        self.assertAlmostEqual(target.getDatum(count).Value, 12.0)
+
+    def test_same_name_document_unpasted_expression_warns_once(self):
+        self.cleanup_gui_document(self.doc)
+        self.doc = None
+        source = App.newDocument("PasteUidSrc")
+        self.doc = source
+        source.UndoMode = 1
+        self.sketch = self.make_sketch(document=source)
+        driver = self.sketch.addConstraint(Sketcher.Constraint("Distance", 0, 12.0))
+        self.sketch.renameConstraint(driver, "Driver")
+        self.sketch.setExpression("Constraints[1]", f"Constraints[{driver}]")
+        source.recompute()
+        self.copy(("Edge2",))
+        Gui.activeDocument().resetEdit()
+        self.cleanup_gui_document(source)
+        self.doc = None
+        target_document = App.newDocument("PasteUidSrc")
+        self.doc = target_document
+        target_document.UndoMode = 1
+        target = self.make_sketch(document=target_document)
+        target.renameConstraint(1, "Driver")
+        target.setDatum(1, App.Units.Quantity("99 mm"))
+        target_document.recompute()
+        self.sketch = target
+        self.edit_target(target)
+        with patch.object(App.Console, "PrintWarning") as warning:
+            count = self.paste(target)
+        warning.assert_called_once()
+        self.assertIn("Reference to unpasted constraint", warning.call_args.args[0])
+        self.assertEqual(target.ExpressionEngine, [])
+        self.assert_expression(target, count, None)
+        self.assertAlmostEqual(target.getDatum(count).Value, 12.0)
+
     def test_cut_keeps_expression_on_paste(self):
         self.sketch.renameConstraint(1, "Width")
         self.sketch.setExpression("Constraints[1]", "12 mm")
