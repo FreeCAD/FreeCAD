@@ -236,6 +236,7 @@ std::unique_ptr<XMLElement> ParseXMLFile(const fs::path& path)
 #endif
 
         XercesDOMParser parser;
+        parser.setDisableDefaultEntityResolution(true);
         DOMTreeErrorReporter errReporter {};
         parser.setErrorHandler(&errReporter);
         parser.parse(inputSource);
