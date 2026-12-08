@@ -30,6 +30,7 @@
 #include <Inventor/nodes/SoSwitch.h>
 #include <Inventor/nodes/SoTransform.h>
 
+#include <App/Document.h>
 #include <App/GeoFeature.h>
 #include <App/DocumentObjectGroup.h>
 #include <Base/Tools.h>
@@ -196,6 +197,8 @@ bool ViewProviderDragger::forwardToLink()
 
 bool ViewProviderDragger::setEdit(int ModNum)
 {
+    Q_UNUSED(ModNum);
+
     if (forwardToLink()) {
         return true;
     }
@@ -214,9 +217,15 @@ bool ViewProviderDragger::setEdit(int ModNum)
     transformDragger->addFinishCallback(dragFinishCallback, this);
     transformDragger->addMotionCallback(dragMotionCallback, this);
 
-    // TransformNoDialog: the dragger alone, the caller's own task panel left open
-    if (ModNum != TransformNoDialog) {
-        Gui::Control().showDialog(getTransformDialog(), getDocument()->getDocument());
+    // a task panel already open owns this edit: the dragger alone, inside it
+    auto doc = getDocument()->getDocument();
+    if (!Gui::Control().activeDialog(doc)) {
+        transformDialog = getTransformDialog();
+        Gui::Control().showDialog(transformDialog, doc);
+    }
+    else if (doc->getBookedTransactionID() == 0) {
+        // that panel has no transaction of its own: the move is its own undo step
+        getDocument()->openCommand(QT_TRANSLATE_NOOP("Command", "Transform"));
     }
 
     updateDraggerPosition();
@@ -226,12 +235,16 @@ bool ViewProviderDragger::setEdit(int ModNum)
 
 void ViewProviderDragger::unsetEdit(int ModNum)
 {
+    Q_UNUSED(ModNum);
+
     transformDragger.reset();
 
-    // TransformNoDialog: no task panel of its own to close
-    if (ModNum != TransformNoDialog) {
-        Gui::Control().closeDialog(getDocument()->getDocument());
+    // close only the panel this edit opened
+    auto doc = getDocument()->getDocument();
+    if (transformDialog && Gui::Control().activeDialog(doc) == transformDialog) {
+        Gui::Control().closeDialog(doc);
     }
+    transformDialog = nullptr;
 }
 
 void ViewProviderDragger::setEditViewer(Gui::View3DInventorViewer* viewer, int ModNum)

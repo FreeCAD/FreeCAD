@@ -24,6 +24,7 @@
 #pragma once
 
 #include "ViewProviderDocumentObject.h"
+#include <QPointer>
 #include <Base/Placement.h>
 #include <App/PropertyGeo.h>
 #include <Base/Bitmask.h>
@@ -135,6 +136,8 @@ protected:
 
     CoinPtr<SoTransformDragger> transformDragger;
     ViewProvider* forwardedViewProvider = nullptr;
+    /// the Transform panel this edit opened; none when another task panel was already open
+    QPointer<TaskView::TaskDialog> transformDialog;
 
     CoinPtr<SoSwitch> pcPlacement;
 
