@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>835</width>
-    <height>956</height>
+    <height>1020</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -455,7 +455,7 @@
          </widget>
         </item>
         <item row="9" column="2">
-         <widget class="Gui::PrefUnitSpinBox" name="pdsbBalloonKink" native="true">
+         <widget class="Gui::PrefUnitSpinBox" name="pdsbBalloonKink">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
             <horstretch>0</horstretch>
@@ -465,7 +465,7 @@
           <property name="toolTip">
            <string>Length of balloon leader line kink</string>
           </property>
-          <property name="value" stdset="0">
+          <property name="value">
            <double>5.000000000000000</double>
           </property>
           <property name="prefEntry" stdset="0">
@@ -844,13 +844,22 @@ for using drawings as a 1:1 cutting guide.
      </property>
      <layout class="QVBoxLayout" name="verticalLayout_2">
       <item>
-       <layout class="QGridLayout" name="gridLayout" columnstretch="1,0,2" columnminimumwidth="0,0,0">
+       <layout class="QGridLayout" name="gridLayout" columnstretch="2,0,1" columnminimumwidth="0,0,0">
         <item row="2" column="2">
-         <widget class="Gui::PrefUnitSpinBox" name="psbTailLength" native="true">
+         <widget class="Gui::PrefUnitSpinBox" name="psbTailLength">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
           <property name="toolTip">
            <string extracomment="The length of the direction arrow (ISO) or arrows (ANSI)."/>
           </property>
-          <property name="value" stdset="0">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing</set>
+          </property>
+          <property name="value">
            <double>10.000000000000000</double>
           </property>
           <property name="prefEntry" stdset="0">
@@ -888,11 +897,14 @@ for using drawings as a 1:1 cutting guide.
          </widget>
         </item>
         <item row="4" column="2">
-         <widget class="Gui::PrefUnitSpinBox" name="psbSymbolTextSize" native="true">
+         <widget class="Gui::PrefUnitSpinBox" name="psbSymbolTextSize">
           <property name="toolTip">
            <string extracomment="Size of Symbol text in mm."/>
           </property>
-          <property name="value" stdset="0">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing</set>
+          </property>
+          <property name="value">
            <double>3.500000000000000</double>
           </property>
           <property name="prefEntry" stdset="0">
@@ -904,11 +916,14 @@ for using drawings as a 1:1 cutting guide.
          </widget>
         </item>
         <item row="5" column="2">
-         <widget class="Gui::PrefUnitSpinBox" name="psbWhiteSpace" native="true">
+         <widget class="Gui::PrefUnitSpinBox" name="psbWhiteSpace">
           <property name="toolTip">
            <string extracomment="Controls the spacing between Symbol text and arrow/line."/>
           </property>
-          <property name="value" stdset="0">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing</set>
+          </property>
+          <property name="value">
            <double>1.000000000000000</double>
           </property>
           <property name="prefEntry" stdset="0">
@@ -947,11 +962,14 @@ for using drawings as a 1:1 cutting guide.
          </spacer>
         </item>
         <item row="3" column="2">
-         <widget class="Gui::PrefUnitSpinBox" name="psbArrowheadSize" native="true">
+         <widget class="Gui::PrefUnitSpinBox" name="psbArrowheadSize">
           <property name="toolTip">
            <string extracomment="Size in mm of the arrowheads in line/arrow."/>
           </property>
-          <property name="value" stdset="0">
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignBottom|Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing</set>
+          </property>
+          <property name="value">
            <double>3.500000000000000</double>
           </property>
           <property name="prefEntry" stdset="0">
@@ -1024,7 +1042,7 @@ for using drawings as a 1:1 cutting guide.
  <customwidgets>
   <customwidget>
    <class>Gui::QuantitySpinBox</class>
-   <extends>QWidget</extends>
+   <extends>QAbstractSpinBox</extends>
    <header>Gui/QuantitySpinBox.h</header>
   </customwidget>
   <customwidget>
