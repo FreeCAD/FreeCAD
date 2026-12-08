@@ -137,8 +137,14 @@ if [ -d "${conda_env}/PlugIns" ]; then
 fi
 
 if [[ "${MACOS_SIGN_RELEASE}" == "true" ]]; then
+    entitlements="entitlements.plist"
+    if [[ "${MACOS_ALLOW_DEBUGGER}" == "true" ]]; then
+        entitlements="$(mktemp)"
+        cp entitlements.plist "${entitlements}"
+        /usr/libexec/PlistBuddy -c "Add :com.apple.security.get-task-allow bool true" "${entitlements}"
+    fi
     # create the signed dmg
-    ../../scripts/macos_sign_and_notarize.zsh -p "FreeCAD" -k ${MACOS_SIGNING_KEY_ID} -o "${version_name}.dmg"
+    ../../scripts/macos_sign_and_notarize.zsh -p "FreeCAD" -k ${MACOS_SIGNING_KEY_ID} -e "${entitlements}" -o "${version_name}.dmg"
 else
     # Ad-hoc sign for local builds (required for QuickLook extensions to register)
     if [ -d "FreeCAD.app/Contents/PlugIns" ]; then

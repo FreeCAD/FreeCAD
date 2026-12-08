@@ -10,13 +10,14 @@ APP_NAME="FreeCAD.app"
 VOLUME_NAME="FreeCAD"
 DMG_NAME="FreeCAD-macOS-$(uname -m).dmg"
 DMG_SETTINGS="dmg_settings.py"
+ENTITLEMENTS="entitlements.plist"
 
 # Function to display usage information
 function usage {
     echo "Usage: $0 [-k|--key-id <signing_key_id>] [-p|--keychain-profile <keychain_profile>]"
     echo "                [-d|--dir <containing_folder>] [-n|--app-name <app_name.app>]"
     echo "                [-v|--volume-name <volume_name>] [-o|--output <image_name.dmg>]"
-    echo "                [-s|--dmg-settings <dmg_settings.py>]"
+    echo "                [-s|--dmg-settings <dmg_settings.py>] [-e|--entitlements <entitlements.plist>]"
     echo
     echo "This script signs and notarizes a FreeCAD.app bundle. It expects that the bundle is in a folder"
     echo "by itself (that folder will be used as the basis for the created disk image file, so anything"
@@ -63,6 +64,10 @@ while [[ "$#" -gt 0 ]]; do
             ;;
         -s|--dmg-settings)
             DMG_SETTINGS="$2"
+            shift 2
+            ;;
+        -e|--entitlements)
+            ENTITLEMENTS="$2"
             shift 2
             ;;
         -h|--help)
@@ -127,7 +132,7 @@ codesign_with_retry() {
 # of useful diagnostic information.
 function run_codesign {
     echo "Signing $1"
-    if ! codesign_with_retry "$1" entitlements.plist; then
+    if ! codesign_with_retry "$1" "${ENTITLEMENTS}"; then
         print -r -- "❌ codesign failed for $1" >&2
         exit 1
     fi
