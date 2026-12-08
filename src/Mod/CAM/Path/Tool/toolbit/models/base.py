@@ -391,6 +391,15 @@ class ToolBit(Asset, ABC):
             )
             self.obj.Material = ["HSS", "Carbide"]
             self.obj.Material = "HSS"  # Default value
+        # a bit saved before they were attributes has them as text passed through from its shape
+        passed = {}
+        for name in ("ToolHolder", "Stickout"):
+            if (
+                hasattr(self.obj, name)
+                and self.obj.getTypeIdOfProperty(name) == "App::PropertyString"
+            ):
+                passed[name] = getattr(self.obj, name)
+                self.obj.removeProperty(name)
         if not hasattr(self.obj, "ToolHolder"):
             self.obj.addProperty(
                 "App::PropertyEnumeration",
@@ -407,6 +416,18 @@ class ToolBit(Asset, ABC):
                 "Attributes",
                 QT_TRANSLATE_NOOP("App::Property", "How far the tool sticks out of its holder"),
             )
+        if passed.get("ToolHolder"):
+            self._offer_holder_choices(list(dict.fromkeys([NoHolder, passed["ToolHolder"]])))
+            self._offering_holders = True
+            try:
+                self.obj.ToolHolder = passed["ToolHolder"]
+            finally:
+                self._offering_holders = False
+        try:
+            if passed.get("Stickout"):
+                self.obj.Stickout = FreeCAD.Units.Quantity(passed["Stickout"])
+        except ValueError:
+            Path.Log.warning(f"{self.obj.Label}: stickout '{passed['Stickout']}' is not a length")
         if not isinstance(self.obj, DetachedDocumentObject) and not hasattr(
             self.obj, HolderCopyProperty
         ):
