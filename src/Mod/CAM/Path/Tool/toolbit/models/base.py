@@ -631,8 +631,11 @@ class ToolBit(Asset, ABC):
                 except Exception as e:
                     Path.Log.error(f"Failed to remove FlatRadius for {self.obj.Label}: {e}")
 
-        # Copy properties from the restored object to the ToolBitShape.
-        for name, item in self._tool_bit_shape.schema().items():
+        # Copy properties from the restored object to the ToolBitShape: those of its schema, and
+        # those its file adds (a Forstner's PointLength), or the file's defaults would overwrite
+        # what was saved.
+        names = set(self._tool_bit_shape.schema()) | set(self._tool_bit_shape.get_parameters())
+        for name in names:
             if name in self.obj.PropertiesList:
                 value = self.obj.getPropertyByName(name)
                 self._tool_bit_shape.set_parameter(name, value)
