@@ -515,13 +515,16 @@ class SH3DImporter:
             if self.preferences["DEBUG_GEOMETRY"]:
                 _log(
                     translate(
-                        "BIM",
-                        f"Merging imported element '{id}' with existing element of type '{type(fc_object)}'",
-                    )
+                        "BIM", "Merging imported element '{0}' with existing element of type '{1}'"
+                    ).format(id, type(fc_object))
                 )
             return fc_object
         if self.preferences["DEBUG_GEOMETRY"]:
-            _log(translate("BIM", f"No element found with id '{id}' and type '{sh_type}'"))
+            _log(
+                translate("BIM", "No element found with id '{0}' and type '{1}'").format(
+                    id, sh_type
+                )
+            )
         return None
 
     def add_floor(self, floor):
@@ -3246,8 +3249,8 @@ class CameraHandler(BaseHandler):
         attribute = elm.get("attribute")
         if attribute != "storedCamera":
             _log(
-                translate(
-                    "BIM", f"Type of <{elm.tag}> #{i} is not supported: '{attribute}'. Skipping!"
+                translate("BIM", "Type of <{0}> #{1} is not supported: '{2}'. Skipping!").format(
+                    elm.tag, i, attribute
                 )
             )
             return

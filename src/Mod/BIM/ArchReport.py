@@ -1506,8 +1506,8 @@ class ReportTaskPanel:
         """Creates a new statement, adds it to the report, and optionally starts editing it."""
         # Create the new statement object and add it to the live list.
         new_statement = ReportStatement(
-            description=translate(
-                "Arch", f"New Statement {len(self.obj.Proxy.live_statements) + 1}"
+            description=translate("Arch", "New Statement {0}").format(
+                len(self.obj.Proxy.live_statements) + 1
             )
         )
         self.obj.Proxy.live_statements.append(new_statement)
@@ -1538,8 +1538,8 @@ class ReportTaskPanel:
             QtWidgets.QMessageBox.question(
                 None,
                 translate("Arch", "Remove Statement"),
-                translate(
-                    "Arch", f"Are you sure you want to remove statement '{description_to_remove}'?"
+                translate("Arch", "Are you sure you want to remove statement '{0}'?").format(
+                    description_to_remove
                 ),
                 QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
             )
@@ -1561,7 +1561,7 @@ class ReportTaskPanel:
 
         duplicated = ReportStatement()
         duplicated.loads(original.dumps())
-        duplicated.description = translate("Arch", f"Copy of {original.description}")
+        duplicated.description = translate("Arch", "Copy of {0}").format(original.description)
 
         self.obj.Proxy.live_statements.insert(row_to_duplicate + 1, duplicated)
         self._set_dirty(True)
@@ -1790,7 +1790,7 @@ class ReportTaskPanel:
             ]
             source_objects = ArchSql._execute_pipeline_for_objects(preceding_statements)
             input_count = len(source_objects)
-            input_count_str = translate("Arch", f" (from {input_count} in pipeline)")
+            input_count_str = translate("Arch", " (from {0} in pipeline)").format(input_count)
 
         count, error = ArchSql.count(current_query, source_objects=source_objects)
 
@@ -2191,7 +2191,7 @@ if FreeCAD.GuiUp:
         def __init__(self, mode, parent=None):
             super().__init__(parent)
             self.mode = mode  # 'query' or 'report'
-            self.setWindowTitle(translate("Arch", f"Manage {mode.capitalize()} Presets"))
+            self.setWindowTitle(translate("Arch", "Manage {0} Presets").format(mode.capitalize()))
             self.setMinimumSize(500, 400)
 
             # --- UI Layout ---
@@ -2310,8 +2310,8 @@ if FreeCAD.GuiUp:
                 self,
                 translate("Arch", "Delete Preset"),
                 translate(
-                    "Arch", f"Are you sure you want to permanently delete the preset '{name}'?"
-                ),
+                    "Arch", "Are you sure you want to permanently delete the preset '{0}'?"
+                ).format(name),
                 QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
                 QtWidgets.QMessageBox.No,
             )
@@ -2331,7 +2331,7 @@ if FreeCAD.GuiUp:
                 QtWidgets.QMessageBox.critical(
                     self,
                     translate("Arch", "File Not Found"),
-                    translate("Arch", f"Could not find the preset file at:\n{file_path}"),
+                    translate("Arch", "Could not find the preset file at:\n{0}").format(file_path),
                 )
                 return
 
