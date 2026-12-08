@@ -163,17 +163,24 @@ int vtkFemFrameSourceAlgorithm::RequestData(
         auto time = outInfo->Get(vtkStreamingDemandDrivenPipeline::UPDATE_TIME_STEP());
         auto frames = getFrameValues();
 
-        // we have float values, so be aware of rounding errors. lets subtract the searched time and
-        // then use the smallest value
-        for (auto& frame : frames) {
-            frame = std::abs(frame - time);
-        }
+        if (!frames.empty()) {
+            // we have float values, so be aware of rounding errors. lets subtract the searched time
+            // and then use the smallest value
+            for (auto& frame : frames) {
+                frame = std::abs(frame - time);
+            }
 
-        auto it = std::ranges::min_element(frames);
-        idx = std::distance(frames.begin(), it);
+            auto it = std::ranges::min_element(frames);
+            idx = std::distance(frames.begin(), it);
+        }
     }
 
-    auto block = multiblock->GetBlock(idx);
+    auto* block = multiblock->GetBlock(idx);
+    if (!block) {
+        output->Initialize();
+        return 1;
+    }
+
     output->ShallowCopy(block);
     return 1;
 }

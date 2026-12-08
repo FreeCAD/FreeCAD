@@ -25,6 +25,7 @@
 
 #include <Python.h>
 #include <vtkCompositeDataSet.h>
+#include <vtkErrorCode.h>
 #include <vtkMultiBlockDataSet.h>
 #include <vtkMultiPieceDataSet.h>
 #include <vtkPolyData.h>
@@ -555,35 +556,52 @@ void PropertyPostDataObject::RestoreDocFile(Base::Reader& reader)
         }
 
         if (xmlReader) {
-            xmlReader->SetFileName(fi.filePath().c_str());
-            xmlReader->Update();
-
-            if (!xmlReader->GetOutputDataObject(0)) {
-                // Note: Do NOT throw an exception here because if the tmp. created file could
-                // not be read it's NOT an indication for an invalid input stream 'reader'.
-                // We only print an error message but continue reading the next files from the
-                // stream...
+            if (!fi.exists()) {
                 App::PropertyContainer* father = this->getContainer();
                 if (father && father->isDerivedFrom<App::DocumentObject>()) {
-                    App::DocumentObject* obj = static_cast<App::DocumentObject*>(father);
+                    auto* obj = static_cast<App::DocumentObject*>(father);
                     Base::Console().error(
-                        "Dataset file '{}' with data of '{}' seems to be empty\n",
+                        "Dataset file '{}' with data of '{}' does not exist\n",
                         fi.filePath(),
                         obj->Label.getValue()
                     );
                 }
                 else {
-                    Base::Console().warning(
-                        "Loaded Dataset file '{}' seems to be empty\n",
-                        fi.filePath()
-                    );
+                    Base::Console().error("Dataset file '{}' does not exist\n", fi.filePath());
                 }
             }
             else {
-                aboutToSetValue();
-                createDataObjectByExternalType(xmlReader->GetOutputDataObject(0));
-                m_dataObject->DeepCopy(xmlReader->GetOutputDataObject(0));
-                hasSetValue();
+                xmlReader->SetFileName(fi.filePath().c_str());
+                xmlReader->Update();
+
+                if (xmlReader->GetErrorCode() != vtkErrorCode::NoError
+                    || !xmlReader->GetOutputDataObject(0)) {
+                    // Note: Do NOT throw an exception here because if the tmp. created file could
+                    // not be read it's NOT an indication for an invalid input stream 'reader'.
+                    // We only print an error message but continue reading the next files from the
+                    // stream...
+                    App::PropertyContainer* father = this->getContainer();
+                    if (father && father->isDerivedFrom<App::DocumentObject>()) {
+                        auto* obj = static_cast<App::DocumentObject*>(father);
+                        Base::Console().error(
+                            "Dataset file '{}' with data of '{}' seems to be empty\n",
+                            fi.filePath(),
+                            obj->Label.getValue()
+                        );
+                    }
+                    else {
+                        Base::Console().warning(
+                            "Loaded Dataset file '{}' seems to be empty\n",
+                            fi.filePath()
+                        );
+                    }
+                }
+                else {
+                    aboutToSetValue();
+                    createDataObjectByExternalType(xmlReader->GetOutputDataObject(0));
+                    m_dataObject->DeepCopy(xmlReader->GetOutputDataObject(0));
+                    hasSetValue();
+                }
             }
         }
         else {

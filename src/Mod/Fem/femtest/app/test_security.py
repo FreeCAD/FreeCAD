@@ -59,6 +59,12 @@ MALICIOUS_DOCUMENT_XML = b"""<?xml version='1.0' encoding='utf-8'?>
 </Document>"""
 
 PAYLOAD = b"this file should never have been written\n"
+MINIMAL_MULTIBLOCK_VTM = (
+    b'<?xml version="1.0"?>\n'
+    b'<VTKFile type="vtkMultiBlockDataSet" version="1.0" byte_order="LittleEndian">\n'
+    b"  <vtkMultiBlockDataSet/>\n"
+    b"</VTKFile>\n"
+)
 
 
 class TestPostDataObjectSecurity(unittest.TestCase):
@@ -79,6 +85,16 @@ class TestPostDataObjectSecurity(unittest.TestCase):
         self.working_dir = tempfile.mkdtemp(prefix="fem_post_security_")
         self.document = None
         self.escape_targets = []
+        self._vtk_output = None
+        try:
+            from vtkmodules.vtkCommonCore import vtkOutputWindow, vtkStringOutputWindow
+        except ImportError:
+            pass
+        else:
+            prev_output = vtkOutputWindow.GetInstance()
+            self._vtk_output = vtkStringOutputWindow()
+            vtkOutputWindow.SetInstance(self._vtk_output)
+            self.addCleanup(vtkOutputWindow.SetInstance, prev_output)
 
     def tearDown(self):
         if self.document is not None:
@@ -104,14 +120,15 @@ class TestPostDataObjectSecurity(unittest.TestCase):
         with zipfile.ZipFile(inner, "w", zipfile.ZIP_DEFLATED) as archive:
             # The reader preloads the first entry, so a real file always has a leading dummy
             archive.writestr("dummy", b"")
-            for name in entry_names:
+            for item in entry_names:
+                name, data = item if isinstance(item, tuple) else (item, PAYLOAD)
                 # ZipInfo rewrites os.sep into "/" when it is built from a name, which would
                 # turn the backslash cases below into forward slash ones on Windows. Assigning
                 # the name afterwards stores the bytes an attacker would actually put there.
                 entry = zipfile.ZipInfo("entry")
                 entry.filename = name
                 entry.compress_type = zipfile.ZIP_DEFLATED
-                archive.writestr(entry, PAYLOAD)
+                archive.writestr(entry, data)
 
         path = os.path.join(self.working_dir, "malicious.FCStd")
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as outer:
@@ -128,6 +145,8 @@ class TestPostDataObjectSecurity(unittest.TestCase):
         # regardless of whether the entry names are checked.
         self.assertEqual(len(self.document.Objects), 1)
         self.assertEqual(self.document.Objects[0].TypeId, "Fem::FemPostPipeline")
+        if self._vtk_output is not None:
+            self.assertEqual(self._vtk_output.GetOutput(), "")
 
     def test_forward_slash_traversal_is_rejected(self):
         target = self.set_escape_target("zipslip_forward_escape.txt")
@@ -156,7 +175,9 @@ class TestPostDataObjectSecurity(unittest.TestCase):
 
     def test_mixed_entries_document_still_opens(self):
         target = self.set_escape_target("zipslip_mixed_escape.txt")
-        self.open_malicious_document(["/../zipslip_mixed_escape.txt", "/datafile.vtm"])
+        self.open_malicious_document(
+            ["/../zipslip_mixed_escape.txt", ("/datafile.vtm", MINIMAL_MULTIBLOCK_VTM)]
+        )
         self.assertFalse(os.path.exists(target))
 
     def test_legitimate_dataset_survives_a_round_trip(self):
@@ -196,3 +217,5 @@ class TestPostDataObjectSecurity(unittest.TestCase):
         restored = self.document.getObject("Pipeline").Data
         self.assertEqual(restored.GetNumberOfBlocks(), 1)
         self.assertEqual(restored.GetBlock(0).GetNumberOfPoints(), 3)
+        if self._vtk_output is not None:
+            self.assertEqual(self._vtk_output.GetOutput(), "")
