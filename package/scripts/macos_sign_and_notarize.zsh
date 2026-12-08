@@ -102,15 +102,15 @@ fi
 CODESIGN_MAX_ATTEMPTS="${CODESIGN_MAX_ATTEMPTS:-8}"
 CODESIGN_MAX_BACKOFF="${CODESIGN_MAX_BACKOFF:-120}"
 
+# Usage: codesign_with_retry <target> [extra codesign options...]
 codesign_with_retry() {
     local target="$1"
-    local entitlements_file="$2"
+    shift
     local attempt=0
     local out
     while :; do
         (( attempt++ ))
-        if out=$(/usr/bin/codesign --options runtime -f -s ${SIGNING_KEY_ID} --timestamp \
-                    --entitlements "${entitlements_file}" "${target}" 2>&1); then
+        if out=$(/usr/bin/codesign -f -s ${SIGNING_KEY_ID} --timestamp "$@" "${target}" 2>&1); then
             [[ -n "$out" ]] && print -r -- "$out"
             return 0
         fi
@@ -132,7 +132,7 @@ codesign_with_retry() {
 # of useful diagnostic information.
 function run_codesign {
     echo "Signing $1"
-    if ! codesign_with_retry "$1" "${ENTITLEMENTS}"; then
+    if ! codesign_with_retry "$1" --options runtime --entitlements "${ENTITLEMENTS}"; then
         print -r -- "❌ codesign failed for $1" >&2
         exit 1
     fi
@@ -142,7 +142,7 @@ function run_codesign_extension {
     local target="$1"
     local entitlements_file="$2"
     echo "Signing extension $target with entitlements $entitlements_file"
-    if ! codesign_with_retry "$target" "$entitlements_file"; then
+    if ! codesign_with_retry "$target" --options runtime --entitlements "$entitlements_file"; then
         print -r -- "❌ codesign failed for extension $target" >&2
         exit 1
     fi
@@ -405,4 +405,9 @@ rm -f "${APP_ARCHIVE}"
 
 echo "Creating disk image ${DMG_NAME}"
 dmgbuild -s ${DMG_SETTINGS} -Dcontaining_folder="${CONTAINING_FOLDER}" -Dapp_name="${APP_NAME}" "${VOLUME_NAME}" "${DMG_NAME}"
+echo "Signing disk image ${DMG_NAME}"
+if ! codesign_with_retry "${DMG_NAME}"; then
+    print -r -- "codesign failed for disk image ${DMG_NAME}" >&2
+    exit 1
+fi
 notarize_and_staple "${DMG_NAME}" "${DMG_NAME}" || exit $?
