@@ -66,13 +66,6 @@ constexpr const char* UINT_TAG = "FCUInt";
 constexpr const char* TEXT_TAG = "FCText";
 constexpr const char* FLOAT_TAG = "FCFloat";
 
-template<typename Value>
-void sortByName(std::vector<std::pair<std::string, Value>>& values)
-{
-    std::sort(values.begin(), values.end(), [](const auto& left, const auto& right) {
-        return left.first < right.first;
-    });
-}
 }  // namespace
 
 ParameterGrp::ParameterGrp()
@@ -516,7 +509,6 @@ std::vector<std::pair<std::string, std::string>> ParameterGrp::GetAttributeMap(
             }
         }
     }
-    sortByName(res);
     return res;
 }
 
@@ -608,7 +600,6 @@ std::vector<std::pair<std::string, bool>> ParameterGrp::GetBoolMap(const char* s
         }
     }
 
-    sortByName(vrValues);
     return vrValues;
 }
 
@@ -649,7 +640,6 @@ std::vector<std::pair<std::string, long>> ParameterGrp::GetIntMap(const char* sF
         }
     }
 
-    sortByName(vrValues);
     return vrValues;
 }
 
@@ -690,7 +680,6 @@ std::vector<std::pair<std::string, unsigned long>> ParameterGrp::GetUnsignedMap(
         }
     }
 
-    sortByName(vrValues);
     return vrValues;
 }
 
@@ -733,7 +722,6 @@ std::vector<std::pair<std::string, double>> ParameterGrp::GetFloatMap(const char
         }
     }
 
-    sortByName(vrValues);
     return vrValues;
 }
 
@@ -785,7 +773,6 @@ std::vector<std::pair<std::string, std::string>> ParameterGrp::GetASCIIMap(const
             vrValues.emplace_back(name, group->content);
         }
     }
-    sortByName(vrValues);
     return vrValues;
 }
 
@@ -908,7 +895,6 @@ std::vector<std::pair<std::string, Base::Color>> ParameterGrp::GetColorMap(const
     for (const auto& color : GetUnsignedMap(sFilter)) {
         result.emplace_back(color.first, Color(static_cast<uint32_t>(color.second)));
     }
-    sortByName(result);
     return result;
 }
 
