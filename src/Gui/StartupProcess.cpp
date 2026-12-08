@@ -29,6 +29,8 @@
 #endif
 
 #include <QApplication>
+#include <QDir>
+#include <QFontDatabase>
 #include <QImageReader>
 #include <QLabel>
 #include <QOpenGLContext>
@@ -110,8 +112,21 @@ void StartupProcess::setupApplication()
     QCoreApplication::setAttribute(Qt::AA_CompressTabletEvents);
 }
 
+static void loadFonts()
+{
+    const QDir fontDir(QString::fromStdString(App::Application::getResourceDir() + "fonts"));
+    const auto fontFiles = fontDir.entryList({QStringLiteral("*.ttf")}, QDir::Files);
+    for (const auto& file : fontFiles) {
+        const auto path = fontDir.filePath(file);
+        if (QFontDatabase::addApplicationFont(path) < 0) {
+            Base::Console().warning("Failed to load bundled font: {}\n", path.toStdString());
+        }
+    }
+}
+
 void StartupProcess::execute()
 {
+    loadFonts();
     setLibraryPath();
     setStyleSheetPaths();
     setImagePaths();
