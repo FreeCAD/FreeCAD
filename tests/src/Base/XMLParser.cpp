@@ -75,8 +75,9 @@ TEST_F(XMLParserTest, TestDoesNotLoadExternalDTD)
 {
     const fs::path dtdFile = writeXMLFile(R"(<!ATTLIST FCParameters injected CDATA "external">)");
     const fs::path xmlFile = writeXMLFile(
-        "<!DOCTYPE FCParameters SYSTEM \"" + dtdFile.generic_string() + "\">"
-        "<FCParameters/>"
+        "<!DOCTYPE FCParameters SYSTEM \"" + dtdFile.generic_string()
+        + "\">"
+          "<FCParameters/>"
     );
 
     EXPECT_THROW(Base::ParseXMLFile(xmlFile), Base::XMLBaseException);
