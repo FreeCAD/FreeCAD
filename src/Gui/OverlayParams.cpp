@@ -21,6 +21,7 @@
  ****************************************************************************/
 
 
+#include "DockWindowManager.h"
 #include "OverlayManager.h"
 
 /*[[[cog
@@ -1247,20 +1248,28 @@ const std::vector<QString> OverlayParams::AnimationCurveTypes = {
 
 void OverlayParams::onDockOverlayAutoViewChanged()
 {
-    OverlayManager::instance()->refresh();
+    if (DockWindowManager::instance()->isOverlayActivated()) {
+        OverlayManager::instance()->refresh();
+    }
 }
 
 void OverlayParams::onDockOverlayCheckNaviCubeChanged()
 {
-    OverlayManager::instance()->refresh();
+    if (DockWindowManager::instance()->isOverlayActivated()) {
+        OverlayManager::instance()->refresh();
+    }
 }
 
 void OverlayParams::onDockOverlayHideTabBarChanged()
 {
-    OverlayManager::instance()->refresh(nullptr, true);
+    if (DockWindowManager::instance()->isOverlayActivated()) {
+        OverlayManager::instance()->refresh(nullptr, true);
+    }
 }
 
 void OverlayParams::onDockOverlayMinimumSizeChanged()
 {
-    OverlayManager::instance()->refresh();
+    if (DockWindowManager::instance()->isOverlayActivated()) {
+        OverlayManager::instance()->refresh();
+    }
 }

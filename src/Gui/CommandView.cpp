@@ -78,6 +78,7 @@
 #include "MainWindow.h"
 #include "Navigation/NavigationStyle.h"
 #include "OverlayParams.h"
+#include "DockWindowManager.h"
 #include "OverlayManager.h"
 #include "SceneInspector.h"
 #include "Selection.h"
@@ -3569,7 +3570,7 @@ Action* StdCmdSelBoundingBox::createAction()
 // Std_DockOverlayAll
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayAll)
+DEF_STD_CMD_A(StdCmdDockOverlayAll)
 
 StdCmdDockOverlayAll::StdCmdDockOverlayAll()
     : Command("Std_DockOverlayAll")
@@ -3585,14 +3586,22 @@ StdCmdDockOverlayAll::StdCmdDockOverlayAll()
 void StdCmdDockOverlayAll::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleAll);
+}
+
+bool StdCmdDockOverlayAll::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
 // Std_DockOverlayTransparentAll
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayTransparentAll)
+DEF_STD_CMD_A(StdCmdDockOverlayTransparentAll)
 
 StdCmdDockOverlayTransparentAll::StdCmdDockOverlayTransparentAll()
     : Command("Std_DockOverlayTransparentAll")
@@ -3611,14 +3620,22 @@ StdCmdDockOverlayTransparentAll::StdCmdDockOverlayTransparentAll()
 void StdCmdDockOverlayTransparentAll::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleTransparentAll);
+}
+
+bool StdCmdDockOverlayTransparentAll::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
 // Std_DockOverlayToggle
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayToggle)
+DEF_STD_CMD_A(StdCmdDockOverlayToggle)
 
 StdCmdDockOverlayToggle::StdCmdDockOverlayToggle()
     : Command("Std_DockOverlayToggle")
@@ -3634,14 +3651,22 @@ StdCmdDockOverlayToggle::StdCmdDockOverlayToggle()
 void StdCmdDockOverlayToggle::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleActive);
+}
+
+bool StdCmdDockOverlayToggle::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
 // Std_DockOverlayToggleTransparent
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayToggleTransparent)
+DEF_STD_CMD_A(StdCmdDockOverlayToggleTransparent)
 
 StdCmdDockOverlayToggleTransparent::StdCmdDockOverlayToggleTransparent()
     : Command("Std_DockOverlayToggleTransparent")
@@ -3660,14 +3685,22 @@ StdCmdDockOverlayToggleTransparent::StdCmdDockOverlayToggleTransparent()
 void StdCmdDockOverlayToggleTransparent::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleTransparent);
+}
+
+bool StdCmdDockOverlayToggleTransparent::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
 // Std_DockOverlayToggleLeft
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayToggleLeft)
+DEF_STD_CMD_A(StdCmdDockOverlayToggleLeft)
 
 StdCmdDockOverlayToggleLeft::StdCmdDockOverlayToggleLeft()
     : Command("Std_DockOverlayToggleLeft")
@@ -3685,14 +3718,22 @@ StdCmdDockOverlayToggleLeft::StdCmdDockOverlayToggleLeft()
 void StdCmdDockOverlayToggleLeft::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleLeft);
+}
+
+bool StdCmdDockOverlayToggleLeft::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
 // Std_DockOverlayToggleRight
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayToggleRight)
+DEF_STD_CMD_A(StdCmdDockOverlayToggleRight)
 
 StdCmdDockOverlayToggleRight::StdCmdDockOverlayToggleRight()
     : Command("Std_DockOverlayToggleRight")
@@ -3710,14 +3751,22 @@ StdCmdDockOverlayToggleRight::StdCmdDockOverlayToggleRight()
 void StdCmdDockOverlayToggleRight::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleRight);
+}
+
+bool StdCmdDockOverlayToggleRight::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
 // Std_DockOverlayToggleTop
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayToggleTop)
+DEF_STD_CMD_A(StdCmdDockOverlayToggleTop)
 
 StdCmdDockOverlayToggleTop::StdCmdDockOverlayToggleTop()
     : Command("Std_DockOverlayToggleTop")
@@ -3735,14 +3784,22 @@ StdCmdDockOverlayToggleTop::StdCmdDockOverlayToggleTop()
 void StdCmdDockOverlayToggleTop::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleTop);
+}
+
+bool StdCmdDockOverlayToggleTop::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
 // Std_DockOverlayToggleBottom
 //===========================================================================
 
-DEF_STD_CMD(StdCmdDockOverlayToggleBottom)
+DEF_STD_CMD_A(StdCmdDockOverlayToggleBottom)
 
 StdCmdDockOverlayToggleBottom::StdCmdDockOverlayToggleBottom()
     : Command("Std_DockOverlayToggleBottom")
@@ -3760,7 +3817,15 @@ StdCmdDockOverlayToggleBottom::StdCmdDockOverlayToggleBottom()
 void StdCmdDockOverlayToggleBottom::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     OverlayManager::instance()->setOverlayMode(OverlayManager::OverlayMode::ToggleBottom);
+}
+
+bool StdCmdDockOverlayToggleBottom::isActive()
+{
+    return DockWindowManager::instance()->isOverlayActivated();
 }
 
 //===========================================================================
@@ -3784,6 +3849,9 @@ StdCmdDockOverlayMouseTransparent::StdCmdDockOverlayMouseTransparent()
 void StdCmdDockOverlayMouseTransparent::activated(int iMsg)
 {
     (void)iMsg;
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return;
+    }
     bool checked = !OverlayManager::instance()->isMouseTransparent();
     OverlayManager::instance()->setMouseTransparent(checked);
     if (_pcAction) {
@@ -3803,6 +3871,9 @@ Action* StdCmdDockOverlayMouseTransparent::createAction()
 
 bool StdCmdDockOverlayMouseTransparent::isActive()
 {
+    if (!DockWindowManager::instance()->isOverlayActivated()) {
+        return false;
+    }
     bool checked = OverlayManager::instance()->isMouseTransparent();
     if (_pcAction && _pcAction->isChecked() != checked) {
         _pcAction->setBlockedChecked(checked);
@@ -3839,7 +3910,11 @@ public:
         addCommand(new StdCmdDockOverlayToggleTop());
         addCommand(new StdCmdDockOverlayToggleBottom());
     };
-    virtual const char* className() const
+    bool isActive() override
+    {
+        return DockWindowManager::instance()->isOverlayActivated();
+    }
+    const char* className() const override
     {
         return "StdCmdDockOverlay";
     }

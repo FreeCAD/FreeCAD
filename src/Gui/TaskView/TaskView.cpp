@@ -41,6 +41,7 @@
 #include <Gui/Document.h>
 #include <Gui/MainWindow.h>
 #include <Gui/ViewProviderDocumentObject.h>
+#include <Gui/DockWindowManager.h>
 #include <Gui/OverlayManager.h>
 
 #include "TaskView.h"
@@ -695,7 +696,9 @@ bool TaskView::showDialog(TaskDialog* dlg, App::Document* doc)
 
     Q_EMIT taskUpdate();
 
-    OverlayManager::instance()->refresh();
+    if (DockWindowManager::instance()->isOverlayActivated()) {
+        OverlayManager::instance()->refresh();
+    }
 
     return true;
 }
@@ -747,7 +750,9 @@ void TaskView::removeDialog(std::vector<TaskInfo>::iterator infoIt)
     tryRestoreWidth();
     triggerMinimumSizeHint();
 
-    OverlayManager::instance()->refresh();
+    if (DockWindowManager::instance()->isOverlayActivated()) {
+        OverlayManager::instance()->refresh();
+    }
 }
 void TaskView::setShowTaskWatcher(bool show)
 {

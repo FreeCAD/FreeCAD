@@ -157,6 +157,7 @@
 #include "QtWidgets.h"
 
 #include <FreeCADStyle.h>
+#include "DockWindowManager.h"
 #include <OverlayManager.h>
 #include <ParamHandler.h>
 #include <Base/ServiceProvider.h>
@@ -467,7 +468,9 @@ void Application::initStyleParameterManager()
             bool tiledBG = hGrp->GetBool("TiledBackground", false);
 
             setStyleSheet(QString::fromStdString(sheet), tiledBG);
-            OverlayManager::instance()->refresh(nullptr, true);
+            if (DockWindowManager::instance()->isOverlayActivated()) {
+                OverlayManager::instance()->refresh(nullptr, true);
+            }
         }
     );
 
@@ -2906,7 +2909,9 @@ void Application::reloadStyleSheet()
     d->styleParameterManager->reload();
 
     setStyleSheet(qssFile, tiledBackground);
-    OverlayManager::instance()->refresh(nullptr, true);
+    if (DockWindowManager::instance()->isOverlayActivated()) {
+        OverlayManager::instance()->refresh(nullptr, true);
+    }
 }
 
 QString Application::replaceVariablesInQss(const QString& qssText)

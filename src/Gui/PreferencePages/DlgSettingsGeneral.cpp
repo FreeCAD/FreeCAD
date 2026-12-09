@@ -45,6 +45,7 @@
 #include <Gui/Dialogs/DlgPreferencePackManagementImp.h>
 #include <Gui/Dialogs/DlgRevertToBackupConfigImp.h>
 #include <Gui/MainWindow.h>
+#include <Gui/DockWindowManager.h>
 #include <Gui/OverlayManager.h>
 #include <Gui/ParamHandler.h>
 #include <Gui/PreferencePackManager.h>
@@ -859,14 +860,18 @@ class ApplyDockWidget: public ParamHandler
 public:
     bool onChange(const ParamKey*) override
     {
-        OverlayManager::instance()->reload(OverlayManager::ReloadMode::ReloadPause);
+        if (DockWindowManager::instance()->isOverlayActivated()) {
+            OverlayManager::instance()->reload(OverlayManager::ReloadMode::ReloadPause);
+        }
         return true;
     }
 
     void onTimer() override
     {
         getMainWindow()->initDockWindows(true);
-        OverlayManager::instance()->reload(OverlayManager::ReloadMode::ReloadResume);
+        if (DockWindowManager::instance()->isOverlayActivated()) {
+            OverlayManager::instance()->reload(OverlayManager::ReloadMode::ReloadResume);
+        }
     }
 };
 
