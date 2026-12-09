@@ -22,10 +22,14 @@
 # ***************************************************************************
 
 import CAMTests.PathTestUtils as PathTestUtils
+import FreeCAD
+import Part
+import Path
 import math
 
+from types import SimpleNamespace
 from FreeCAD import Vector
-from Path.Dressup.Tags import Tag
+from Path.Dressup.Tags import Create, MapWireToTag, PathData, Tag
 
 
 class TestHoldingTags(PathTestUtils.PathTestBase):
@@ -68,3 +72,99 @@ class TestHoldingTags(PathTestUtils.PathTestBase):
         h = 2.5 * math.tan((60 / 180.0) * math.pi) * 1.01
         print(h)
         self.assertConeAt(tag.solid, Vector(0, 0, -h * 0.01), 2.5, 0, h)
+
+
+class TestHoldingTagsFeed(PathTestUtils.PathTestBase):
+    """Tags keep the feed rate of the moves they leave alone."""
+
+    def setUp(self):
+        import Path.Main.Job as PathJob
+
+        self.doc = FreeCAD.newDocument("TestHoldingTagsFeed")
+        box = self.doc.addObject("Part::Box", "Box")
+        box.Length, box.Width, box.Height = 100, 60, 10
+        self.doc.recompute()
+        self.job = PathJob.Create("Job", [box], None)
+
+    def tearDown(self):
+        FreeCAD.closeDocument(self.doc.Name)
+
+    def test00(self):
+        """Ramps under the tags keep the tool controller's ramp feed."""
+        import Path.Dressup.Gui.RampEntry as PathRampEntry
+        import Path.Op.Custom as PathCustom
+
+        tc = self.job.Tools.Group[0]
+        tc.HorizFeed = 2900 / 60
+        tc.VertFeed = 500 / 60
+        tc.setExpression("RampFeed", None)
+        tc.RampFeed = 1400 / 60
+
+        op = PathCustom.Create("Custom", parentJob=self.job)
+        op.Gcode = [
+            "G0 X0 Y0 Z5",
+            "G1 Z-3",
+            "G1 X100",
+            "G1 Y60",
+            "G1 X0",
+            "G1 Y0",
+            "G1 Z-6",
+            "G1 X100",
+            "G1 Y60",
+            "G1 X0",
+            "G1 Y0",
+            "G0 Z5",
+        ]
+        ramp = self.doc.addObject("Path::FeaturePython", "DressupRampEntry")
+        proxy = PathRampEntry.ObjectDressup(ramp, op)
+        self.job.Proxy.addOperation(ramp, op)
+        proxy.setup(ramp)
+        ramp.Angle = 3
+        self.doc.recompute()
+
+        tags = Create(ramp)
+        self.doc.recompute()
+        self.assertTrue(tags.Positions)
+
+        def feedMoves(path):
+            """{(start, end): F} of every feed move."""
+            moves = {}
+            pos = (0, 0, 0)
+            for cmd in path.Commands:
+                end = tuple(round(cmd.Parameters.get(k, p), 3) for k, p in zip("XYZ", pos))
+                if cmd.Name in ("G1", "G2", "G3"):
+                    moves[(pos, end)] = cmd.Parameters.get("F")
+                pos = end
+            return moves
+
+        rampFeed = tc.RampFeed.Value
+        before = feedMoves(ramp.Path)
+        self.assertIn(rampFeed, before.values())
+        kept = {move: f for move, f in feedMoves(tags.Path).items() if move in before}
+        self.assertIn(rampFeed, kept.values())
+        for move, f in kept.items():
+            self.assertRoughly(f, before[move])
+
+    def test01(self):
+        """The part of a move before a tag keeps the move's feed rate."""
+        tag = Tag(0, 50, 0, 10, 5, 90, 0, True)
+        tag.createSolidsAt(0, 0)
+        edge = Part.Edge(Part.LineSegment(Vector(0, 0, 1), Vector(100, 0, 1)))
+        i = tag.intersects(edge, edge.FirstParameter)
+        mapper = MapWireToTag(edge, tag, i, 5, hSpeed=40, vSpeed=8, tolerance=0.01, feed=12)
+        self.assertTrue(mapper.commands)
+        for cmd in mapper.commands:
+            self.assertRoughly(cmd.Parameters["F"], 12)
+
+    def test02(self):
+        """A command that only sets F sets the feed rate of the moves after it."""
+        path = Path.Path(
+            [
+                Path.Command("G0", {"Z": 5}),
+                Path.Command("G1", {"Z": -3, "F": 1000}),
+                Path.Command("G1", {"F": 300}),
+                Path.Command("G1", {"X": 100}),
+            ]
+        )
+        obj = SimpleNamespace(Base=SimpleNamespace(Name="Base", Path=path))
+        self.assertEqual(PathData(obj).feeds, [None, 1000, 300])

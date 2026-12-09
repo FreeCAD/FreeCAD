@@ -4031,8 +4031,10 @@ class PostProcessor:
         # (a helix carries its pitch in the axis word), and LinuxCNC and Fanuc
         # refuse it. The plane follows G17 G18 G19 in the path and in the
         # text blocks the post emits as written; the default is G17.
+        # An arc that lost its repeated G2 word is still an arc.
         normal_word = None
-        if command_name in Constants.GCODE_MOVE_ARC:
+        motion = command_name or (self.machine_state.Motion if self.machine_state else None)
+        if motion in Constants.GCODE_MOVE_ARC:
             plane = self.machine_state.Plane if self.machine_state else "G17"
             normal_word = Constants.ARC_CENTER_WORD_NORMAL_TO_PLANE.get(plane)
 
