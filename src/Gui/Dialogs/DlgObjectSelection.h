@@ -94,6 +94,14 @@ public:
     /// Get the selected objects
     std::vector<App::DocumentObject*> getSelections(SelectionOptions options = SelectionOptions()) const;
 
+    /** Return dependent objects that are only reachable via App::Link source properties
+     *
+     * Objects directly in @p objs or reachable through non-link dependencies are kept.
+     */
+    static std::vector<App::DocumentObject*> getLinkSourceExcludes(
+        const std::vector<App::DocumentObject*>& objs
+    );
+
     bool eventFilter(QObject* o, QEvent* e) override;
 
     /// Add a user defined checkbox at the bottom of the dialog

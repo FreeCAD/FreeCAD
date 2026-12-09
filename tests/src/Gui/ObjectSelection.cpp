@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+#include <algorithm>
 #include <QTest>
 #include <QTreeWidget>
 
 #include <App/Application.h>
 #include <App/Document.h>
+#include <App/Link.h>
+#include <App/Part.h>
 #include <App/PropertyLinks.h>
 #include <src/App/InitApplication.h>
 
@@ -105,6 +108,91 @@ private Q_SLOTS:
 
         assertAllHaveState(firstItems, Qt::Unchecked);
         assertAllHaveState(secondItems, Qt::Checked);
+    }
+
+    void testLinkSourceNotPreselectedOnCopy()
+    {
+        createLinkedPair();
+        auto* link = doc->addObject<App::Link>("Link");
+        link->LinkedObject.setValue(dependent);
+        doc->recompute();
+
+        auto excludes = Gui::DlgObjectSelection::getLinkSourceExcludes({link});
+        Gui::DlgObjectSelection dialog({link}, excludes);
+
+        auto* tree = dialog.findChild<QTreeWidget*>(QStringLiteral("treeWidget"));
+        QVERIFY(tree);
+        QCOMPARE(tree->topLevelItem(0)->checkState(0), Qt::PartiallyChecked);
+
+        assertAllHaveState(instancesOf(dialog, dependency), Qt::Unchecked);
+        assertAllHaveState(instancesOf(dialog, dependent), Qt::Unchecked);
+        assertAllHaveState(instancesOf(dialog, link), Qt::PartiallyChecked);
+
+        auto selections = dialog.getSelections();
+        QCOMPARE(selections.size(), std::size_t {1});
+        QCOMPARE(selections.front(), link);
+    }
+
+    void testPartWithLinkExcludesExternalSourceOnly()
+    {
+        auto* externalSource = doc->addObject("App::FeaturePython", "ExternalSource");
+        auto* localObj = doc->addObject("App::FeaturePython", "LocalObj");
+        auto* link = doc->addObject<App::Link>("Link");
+        link->LinkedObject.setValue(externalSource);
+        auto* part = doc->addObject<App::Part>("Assembly");
+        part->addObject(localObj);
+        part->addObject(link);
+        doc->recompute();
+
+        auto excludes = Gui::DlgObjectSelection::getLinkSourceExcludes({part});
+        Gui::DlgObjectSelection dialog({part}, excludes);
+
+        assertAllHaveState(instancesOf(dialog, externalSource), Qt::Unchecked);
+
+        auto selections = dialog.getSelections();
+        QVERIFY(std::ranges::find(selections, part) != selections.end());
+        QVERIFY(std::ranges::find(selections, localObj) != selections.end());
+        QVERIFY(std::ranges::find(selections, link) != selections.end());
+        QVERIFY(std::ranges::find(selections, externalSource) == selections.end());
+    }
+
+    void testExplicitlySelectedLinkSourceStaysPreselected()
+    {
+        auto* source = doc->addObject("App::FeaturePython", "Source");
+        auto* link = doc->addObject<App::Link>("Link");
+        link->LinkedObject.setValue(source);
+        doc->recompute();
+
+        auto excludes = Gui::DlgObjectSelection::getLinkSourceExcludes({link, source});
+        QVERIFY(excludes.empty());
+
+        Gui::DlgObjectSelection dialog({link, source}, excludes);
+        auto* tree = dialog.findChild<QTreeWidget*>(QStringLiteral("treeWidget"));
+        QVERIFY(tree);
+        QCOMPARE(tree->topLevelItem(0)->checkState(0), Qt::Checked);
+        assertAllHaveState(instancesOf(dialog, source), Qt::Checked);
+        assertAllHaveState(instancesOf(dialog, link), Qt::Checked);
+    }
+
+    void testLinkArrayKeepsElementsExcludesSource()
+    {
+        auto* source = doc->addObject("App::FeaturePython", "Source");
+        auto* link = doc->addObject<App::Link>("LinkArray");
+        link->LinkedObject.setValue(source);
+        link->ElementCount.setValue(2);
+        doc->recompute();
+
+        auto excludes = Gui::DlgObjectSelection::getLinkSourceExcludes({link});
+        Gui::DlgObjectSelection dialog({link}, excludes);
+
+        assertAllHaveState(instancesOf(dialog, source), Qt::Unchecked);
+
+        auto selections = dialog.getSelections();
+        QVERIFY(std::ranges::find(selections, link) != selections.end());
+        QVERIFY(std::ranges::find(selections, source) == selections.end());
+        for (auto* elem : link->ElementList.getValues()) {
+            QVERIFY(std::ranges::find(selections, elem) != selections.end());
+        }
     }
 
 private:

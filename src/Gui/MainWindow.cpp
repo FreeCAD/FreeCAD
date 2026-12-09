@@ -2358,7 +2358,8 @@ QMimeData* MainWindow::createMimeDataFromSelection() const
 
     auto all = App::Document::getDependencyList(sel);
     if (all.size() > sel.size()) {
-        DlgObjectSelection dlg(sel, getMainWindow());
+        auto excludes = DlgObjectSelection::getLinkSourceExcludes(sel);
+        DlgObjectSelection dlg(sel, excludes, getMainWindow());
         if (dlg.exec() != QDialog::Accepted) {
             return nullptr;
         }

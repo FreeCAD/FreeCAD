@@ -28,6 +28,8 @@
 
 #include <App/Document.h>
 #include <App/DocumentObject.h>
+#include <App/Link.h>
+#include <App/PropertyLinks.h>
 
 #include "Dialogs/DlgObjectSelection.h"
 #include "ui_DlgObjectSelection.h"
@@ -160,6 +162,7 @@ void DlgObjectSelection::init(
             setItemState(obj, Qt::Unchecked);
         }
     }
+    updateAllItemState();
     onItemSelectionChanged();
 
     /**
@@ -316,6 +319,9 @@ void DlgObjectSelection::updateAllItemState()
     }
     else if (!count) {
         allItem->setCheckState(0, Qt::Unchecked);
+    }
+    else {
+        allItem->setCheckState(0, Qt::PartiallyChecked);
     }
 }
 
@@ -474,6 +480,63 @@ std::vector<App::DocumentObject*> DlgObjectSelection::getSelections(SelectionOpt
         std::sort(res.begin(), res.end());
     }
     return res;
+}
+
+std::vector<App::DocumentObject*> DlgObjectSelection::getLinkSourceExcludes(
+    const std::vector<App::DocumentObject*>& objs
+)
+{
+    std::set<App::DocumentObject*> keep;
+    std::vector<App::DocumentObject*> queue;
+    for (auto* obj : objs) {
+        if (obj && keep.insert(obj).second) {
+            queue.push_back(obj);
+        }
+    }
+
+    for (size_t idx = 0; idx < queue.size(); ++idx) {
+        App::DocumentObject* obj = queue[idx];
+        std::vector<App::DocumentObject*> nextObjs;
+        auto* linkExt = obj->getExtension<App::LinkBaseExtension>();
+        if (linkExt && linkExt->getLinkedObjectProperty()) {
+            bool ownedCopy = linkExt->getLinkCopyOnChangeValue()
+                == App::LinkBaseExtension::CopyOnChangeOwned;
+            App::Property* linkedObjProp = ownedCopy ? nullptr : linkExt->getLinkedObjectProperty();
+            App::Property* copySrcProp = linkExt->getLinkCopyOnChangeSourceProperty();
+            App::Property* coloredProp = ownedCopy ? nullptr : linkExt->getColoredElementsProperty();
+            App::Property* childCacheProp = ownedCopy ? nullptr : &linkExt->_ChildCache;
+
+            std::vector<App::Property*> props;
+            obj->getPropertyList(props);
+            for (auto* prop : props) {
+                if (prop == linkedObjProp || prop == copySrcProp || prop == coloredProp
+                    || prop == childCacheProp) {
+                    continue;
+                }
+                if (auto* linkProp = freecad_cast<App::PropertyLinkBase*>(prop)) {
+                    linkProp->getLinks(nextObjs);
+                }
+            }
+            obj->ExpressionEngine.getLinks(nextObjs);
+        }
+        else {
+            nextObjs = obj->getOutList();
+        }
+
+        for (auto* dep : nextObjs) {
+            if (dep && keep.insert(dep).second) {
+                queue.push_back(dep);
+            }
+        }
+    }
+
+    std::vector<App::DocumentObject*> excludes;
+    for (auto* dep : App::Document::getDependencyList(objs)) {
+        if (dep && !keep.contains(dep)) {
+            excludes.push_back(dep);
+        }
+    }
+    return excludes;
 }
 
 void DlgObjectSelection::onDepItemChanged(QTreeWidgetItem* depItem, int column)
