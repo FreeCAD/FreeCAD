@@ -3873,12 +3873,11 @@ void StdCmdToggleBottomPanels::activated(int iMsg)
 
     // Collect all currently visible bottom panels
     for (auto* panel : mainWindow->findChildren<QDockWidget*>()) {
-        if (mainWindow->dockWidgetArea(panel) == Qt::BottomDockWidgetArea && panel->isVisible()) {
+        if (mainWindow->dockWidgetArea(panel) == Qt::BottomDockWidgetArea && !panel->isFloating()
+            && panel->isVisibleTo(mainWindow)) {
             panelsToHide.append(panel);
         }
     }
-
-    bool panelsNowVisible = false;
 
     if (panelsToHide.isEmpty()) {
         // No visible bottom panels: restore the previously hidden ones. The default covers a fresh
@@ -3892,13 +3891,11 @@ void StdCmdToggleBottomPanels::activated(int iMsg)
             if (panelName.isEmpty()) {
                 continue;
             }
-            auto* panel = mainWindow->findChild<QWidget*>(panelName);
+            auto* panel = mainWindow->findChild<QDockWidget*>(panelName);
             if (panel) {
                 panel->show();
             }
         }
-
-        panelsNowVisible = true;
     }
     else {
         // Hide all visible bottom panels and save their names so they can be restored when the
@@ -3913,12 +3910,21 @@ void StdCmdToggleBottomPanels::activated(int iMsg)
         hGrp->SetASCII("HiddenBottomWidgets", panelNamesToSave.join(QStringLiteral(";;")).toStdString());
     }
 
+    bool panelsNowVisible = false;
+    for (auto* panel : mainWindow->findChildren<QDockWidget*>()) {
+        if (mainWindow->dockWidgetArea(panel) == Qt::BottomDockWidgetArea && !panel->isFloating()
+            && panel->isVisibleTo(mainWindow)) {
+            panelsNowVisible = true;
+            break;
+        }
+    }
+
     // Sync the checked state of the menu action
     if (_pcAction) {
         _pcAction->setBlockedChecked(panelsNowVisible);
     }
 
-    // Sync the checked state of the the status bar button.
+    // Sync the checked state of the status bar button.
     auto* toggleButton = mainWindow->findChild<QToolButton*>(
         QStringLiteral("toggleBottomPanelsButton")
     );
@@ -3935,6 +3941,17 @@ Action* StdCmdToggleBottomPanels::createAction()
     _pcAction = Command::createAction();
     // Checkable so the action reflects panel visibility when placed in a toolbar or menu
     _pcAction->setCheckable(true);
+    if (auto* mainWindow = getMainWindow()) {
+        bool anyVisible = false;
+        for (auto* panel : mainWindow->findChildren<QDockWidget*>()) {
+            if (mainWindow->dockWidgetArea(panel) == Qt::BottomDockWidgetArea
+                && !panel->isFloating() && panel->isVisibleTo(mainWindow)) {
+                anyVisible = true;
+                break;
+            }
+        }
+        _pcAction->setBlockedChecked(anyVisible);
+    }
     return _pcAction;
 }
 

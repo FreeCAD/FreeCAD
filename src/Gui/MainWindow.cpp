@@ -25,6 +25,7 @@
 #include <QApplication>
 #include <QByteArray>
 #include <QCheckBox>
+#include <QChildEvent>
 #include <QClipboard>
 #include <QCloseEvent>
 #include <QContextMenuEvent>
@@ -45,12 +46,14 @@
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
 #include <QScreen>
+#include <QSet>
 #include <QSettings>
 #include <QSignalMapper>
 #include <QStatusBar>
 #include <QThread>
 #include <QTimer>
 #include <QToolBar>
+#include <QToolButton>
 #include <QUrlQuery>
 #include <QWhatsThis>
 #include <QWindow>
@@ -349,8 +352,77 @@ struct MainWindowP
     ParameterGrp::handle hGrp;
     bool _restoring = false;
     QTime _showNormal;
+    QPointer<QToolButton> toggleBottomPanelsButton;
+    QSet<QObject*> observedDockWidgets;
+    // Declared after observedDockWidgets and toggleBottomPanelsButton so it is destroyed first
+    // in ~MainWindowP(), disconnecting all dock lambdas before MainWindow tears down children.
+    QObject bottomDockObserver;
     void restoreWindowState(const QByteArray&);
+    void observeDockWidget(MainWindow* mw, QDockWidget* dock);
+    void syncBottomPanelsToggleState(MainWindow* mw, const QObject* ignore = nullptr);
 };
+
+void MainWindowP::observeDockWidget(MainWindow* mw, QDockWidget* dock)
+{
+    if (!dock || observedDockWidgets.contains(dock)) {
+        return;
+    }
+    observedDockWidgets.insert(dock);
+    QObject::connect(dock, &QDockWidget::visibilityChanged, &bottomDockObserver, [this, mw](bool) {
+        syncBottomPanelsToggleState(mw);
+    });
+    QObject::connect(
+        dock,
+        &QDockWidget::dockLocationChanged,
+        &bottomDockObserver,
+        [this, mw](Qt::DockWidgetArea) { syncBottomPanelsToggleState(mw); }
+    );
+    QObject::connect(dock, &QDockWidget::topLevelChanged, &bottomDockObserver, [this, mw](bool) {
+        syncBottomPanelsToggleState(mw);
+    });
+    if (auto* toggleAction = dock->toggleViewAction()) {
+        QObject::connect(toggleAction, &QAction::toggled, &bottomDockObserver, [this, mw](bool) {
+            syncBottomPanelsToggleState(mw);
+        });
+    }
+    QObject::connect(dock, &QObject::destroyed, &bottomDockObserver, [this, mw](QObject* obj) {
+        observedDockWidgets.remove(obj);
+        syncBottomPanelsToggleState(mw, obj);
+    });
+}
+
+void MainWindowP::syncBottomPanelsToggleState(MainWindow* mw, const QObject* ignore)
+{
+    if (!mw) {
+        return;
+    }
+
+    bool anyVisible = false;
+    for (auto* panel : mw->findChildren<QDockWidget*>()) {
+        if (panel == ignore) {
+            continue;
+        }
+        if (mw->dockWidgetArea(panel) == Qt::BottomDockWidgetArea && !panel->isFloating()
+            && panel->isVisibleTo(mw)) {
+            anyVisible = true;
+            break;
+        }
+    }
+
+    if (toggleBottomPanelsButton) {
+        QSignalBlocker blocker(toggleBottomPanelsButton);
+        toggleBottomPanelsButton->setChecked(anyVisible);
+    }
+
+    if (Application::Instance) {
+        if (auto* cmd
+            = Application::Instance->commandManager().getCommandByName("Std_ToggleBottomPanels")) {
+            if (auto* action = cmd->getAction()) {
+                action->setBlockedChecked(anyVisible);
+            }
+        }
+    }
+}
 
 }  // namespace Gui
 
@@ -535,13 +607,10 @@ MainWindow::MainWindow(QWidget* parent, Qt::WindowFlags f)
     );
 
     auto* toggleBottomPanelsButton = new QToolButton(statusBar());
+    d->toggleBottomPanelsButton = toggleBottomPanelsButton;
     toggleBottomPanelsButton->setIconSize(QSize(16, 16));
     toggleBottomPanelsButton->setIcon(BitmapFactory().pixmap("Std_ToggleBottomPanels"));
     toggleBottomPanelsButton->setCheckable(true);
-    // Starts checked because FreeCAD shows bottom panels by default on first launch. On subsequent
-    // launches the command restores the persisted state, but that happens after this point, so
-    // the button state is always an approximation until the first toggle.
-    toggleBottomPanelsButton->setChecked(true);
     //: Tooltip for the status bar button that toggles bottom dock panels
     toggleBottomPanelsButton->setToolTip(tr("Toggles the bottom dock panels"));
     toggleBottomPanelsButton->setAutoRaise(true);
@@ -622,6 +691,10 @@ MainWindow::MainWindow(QWidget* parent, Qt::WindowFlags f)
     connect(d->mdiArea, &QMdiArea::subWindowActivated, this, &MainWindow::onWindowActivated);
 
     setupDockWindows();
+    for (auto* dock : findChildren<QDockWidget*>()) {
+        d->observeDockWidget(this, dock);
+    }
+    d->syncBottomPanelsToggleState(this);
 
     // accept drops on the window, get handled in dropEvent, dragEnterEvent
     setAcceptDrops(true);
@@ -1303,6 +1376,14 @@ bool MainWindow::event(QEvent* e)
             qApp->sendEvent(view, &anotherEvent);
         }
         return true;
+    }
+    else if (e->type() == QEvent::ChildAdded || e->type() == QEvent::ChildPolished) {
+        if (auto* childEvent = static_cast<QChildEvent*>(e)) {
+            if (auto* dock = qobject_cast<QDockWidget*>(childEvent->child())) {
+                d->observeDockWidget(this, dock);
+                d->syncBottomPanelsToggleState(this);
+            }
+        }
     }
     else if (e->type() == QEvent::StatusTip) {
         // make sure warning and error message don't get blocked by tooltips
@@ -2219,6 +2300,11 @@ void MainWindow::loadWindowSettings()
     std::clog << "Toolbars restored" << std::endl;
 
     OverlayManager::instance()->restore();
+
+    for (auto* dock : findChildren<QDockWidget*>()) {
+        d->observeDockWidget(this, dock);
+    }
+    d->syncBottomPanelsToggleState(this);
 }
 
 bool MainWindow::isRestoringWindowState() const
@@ -2243,6 +2329,8 @@ void MainWindowP::restoreWindowState(const QByteArray& windowState)
     else {
         getMainWindow()->restoreState(windowState);
     }
+
+    syncBottomPanelsToggleState(getMainWindow());
 
     fastsignals::shared_connection_block blocker(connParam);
     // as a notification for user code on window state restore
