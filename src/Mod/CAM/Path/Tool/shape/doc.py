@@ -160,6 +160,16 @@ def restore_doc_state(state):
             FreeCADGui.Selection.addSelection(doc_name, sel.Name)
 
 
+def close_temporary_doc(doc, schema):
+    """
+    Closes doc, a document opened for a moment, with the unit schema from
+    before it opened back in effect: opening it switched to its own units, and
+    closing it shows the task panel underneath again in the units in effect.
+    """
+    FreeCAD.Units.setSchema(schema)
+    FreeCAD.closeDocument(doc.Name)
+
+
 class ShapeDocFromBytes:
     """
     Context manager to create and manage a temporary FreeCAD document,
@@ -184,6 +194,7 @@ class ShapeDocFromBytes:
         # is a hidden one.
         # So we need to restore the active document state at the end.
         self._old_state = get_doc_state()
+        self._schema = FreeCAD.Units.getSchema()
 
         # Open the document from the temporary file
         # Use a specific name to avoid clashes if multiple docs are open
@@ -198,7 +209,7 @@ class ShapeDocFromBytes:
         if self._doc:
             # Note that .closeDocument() is extremely slow; it takes
             # almost 400ms per document - much longer than opening!
-            FreeCAD.closeDocument(self._doc.Name)
+            close_temporary_doc(self._doc, self._schema)
             self._doc = None
 
         # Restore the original active document
