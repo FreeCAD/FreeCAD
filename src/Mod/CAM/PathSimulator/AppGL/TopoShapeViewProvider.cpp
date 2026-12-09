@@ -24,6 +24,7 @@
 #include <Inventor/nodes/SoSeparator.h>
 #include <Inventor/nodes/SoSwitch.h>
 #include <Mod/Part/App/TopoShape.h>
+#include <BRepTools.hxx>
 
 namespace CAMSimulator
 {
@@ -66,8 +67,14 @@ void TopoShapeViewProvider::setShape(const Part::TopoShape& shape)
 
     // create SoNode from TopoShape
 
+    // meshed as a copy, so the fine mesh is not left on the document's shape, where the next
+    // simulation would find it (see getMeshData)
+    Part::TopoShape fresh(shape.makeElementCopy());
+    if (!fresh.isNull()) {
+        BRepTools::Clean(fresh.getShape());
+    }
     std::stringstream s;
-    shape.exportFaceSet(0.1f, 0.0f, {}, s);
+    fresh.exportFaceSet(0.1f, 0.0f, {}, s);
 
     const auto str = s.str();
     SoInput in;

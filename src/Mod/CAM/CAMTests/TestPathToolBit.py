@@ -77,6 +77,28 @@ class TestPathToolBit(PathTestWithAssets):
         self.assertEqual(bullnose_bit.obj.Diameter, FreeCAD.Units.Quantity("5.0 mm"))
         self.assertEqual(bullnose_bit.obj.CornerRadius, FreeCAD.Units.Quantity("1.5 mm"))
 
+    def testShapeFileParameterKeptOnRestore(self):
+        """A parameter the shape file adds keeps its saved value when the bit is restored"""
+        from unittest.mock import patch
+        from Path.Tool.shape import ToolBitShape
+
+        def endmill():
+            """The endmill shape, with a parameter its file adds beyond the schema."""
+            shape = ToolBitShape.from_file(SHAPE_DIR / "endmill.fcstd")
+            shape._params["PointLength"] = FreeCAD.Units.Quantity("1 mm")
+            shape._param_types["PointLength"] = "App::PropertyLength"
+            return shape
+
+        doc = FreeCAD.newDocument("TestToolBitRestore")
+        self.addCleanup(FreeCAD.closeDocument, doc.Name)
+        obj = ToolBitEndmill(endmill(), id="own").attach_to_doc(doc)
+        obj.PointLength = FreeCAD.Units.Quantity("3 mm")
+        with patch.object(ToolBitShape, "resolve_asset", side_effect=lambda _: endmill()):
+            obj.Proxy.onDocumentRestored(obj)
+        self.assertAlmostEqual(obj.PointLength.Value, 3.0)
+        shape = obj.Proxy._tool_bit_shape
+        self.assertAlmostEqual(shape.get_parameters()["PointLength"].Value, 3.0)
+
     def testToolBitPickle(self):
         """Test if ToolBit is picklable"""
         import pickle

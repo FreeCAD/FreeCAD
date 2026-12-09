@@ -2577,7 +2577,7 @@ void parseProgramOptions(int ac, char ** av, const std::string& exe, boost::prog
     if (vm.contains("help")) {
         std::stringstream str;
         str << exe << '\n' << '\n';
-        str << "For a detailed description see https://www.freecad.org/wiki/Start_up_and_Configuration" << '\n'<<'\n';
+        str << "For a detailed description see https://wiki.freecad.org/Start_up_and_Configuration" << '\n'<<'\n';
         str << "Usage: " << exe << " [options] File1 File2 ..." << '\n' << '\n';
         str << visible << '\n';
         throw Base::ProgramInformation(str.str());
@@ -2848,6 +2848,19 @@ void Application::initConfig(int argc, char ** argv)
         // init python
         PyImport_AppendInittab ("FreeCAD", init_freecad_module);
         PyImport_AppendInittab ("__FreeCADBase__", init_freecad_base_module);
+
+        // Keep bytecode out of the installation, it breaks the signature of a macOS app bundle
+        const auto pycachePrefix = _appDirs->getUserCachePath() / "pycache";
+#   ifdef FC_OS_WIN32
+        if (!_wgetenv(L"PYTHONPYCACHEPREFIX")) {
+            _wputenv_s(L"PYTHONPYCACHEPREFIX", pycachePrefix.c_str());
+        }
+#   else
+        // An AppImage is mounted at a new path on every start, so its cache would never be reused
+        if (!getenv("APPIMAGE")) {
+            setenv("PYTHONPYCACHEPREFIX", pycachePrefix.c_str(), 0);
+        }
+#   endif
     }
     else {
         // "import FreeCAD" in a normal Python 3.12 interpreter would raise

@@ -398,6 +398,13 @@ class TestHaasTiltedWorkPlane(PathTestUtils.PathTestBase):
         self.assertNotIn("G269", lines)
         self.assertNotIn("G1 X10.000 Y0.000 Z-2.000 F600.000", lines, "the path is rotated")
 
+    def test_dwo_needs_no_post_rotary_move(self):
+        """The post writes G254 itself: an empty Post-Rotary Move is no fault."""
+        self._op("Tilted", self._plane())
+        post, _ = self._export(_machine_bc(RotationStrategy.DWO))
+        squawks = post.get_sanity_checks(self.job)
+        self.assertFalse(any("Post-Rotary Move" in s["Note"] for s in squawks), squawks)
+
     def test_dwo_is_cancelled_before_the_postamble(self):
         self._op("Tilted", self._plane())
         _, lines = self._export(_machine_bc(RotationStrategy.DWO))
