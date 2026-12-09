@@ -442,6 +442,135 @@ class TestCcxTools(unittest.TestCase):
 
         fcc_print(f"--------------- End of {base_name} -------------------")
 
+    # ********************************************************************************************
+    def test_frd_close_frequencies_unique_pipeline_frames(self):
+        from unittest import mock
+
+        import ObjectsFem
+        from feminout import importCcxFrdResults
+
+        analysis = ObjectsFem.makeAnalysis(self.document, "Analysis")
+        frequencies = (0.00352355, 0.00429031, 0.0043374, 0.00608384)
+        mock_frd = {
+            "Nodes": {
+                1: FreeCAD.Vector(0.0, 0.0, 0.0),
+                2: FreeCAD.Vector(1.0, 0.0, 0.0),
+                3: FreeCAD.Vector(0.0, 1.0, 0.0),
+                4: FreeCAD.Vector(0.0, 0.0, 1.0),
+            },
+            "Seg2Elem": {},
+            "Seg3Elem": {},
+            "Tria3Elem": {},
+            "Tria6Elem": {},
+            "Quad4Elem": {},
+            "Quad8Elem": {},
+            "Tetra4Elem": {1: (1, 2, 3, 4)},
+            "Tetra10Elem": {},
+            "Hexa8Elem": {},
+            "Hexa20Elem": {},
+            "Penta6Elem": {},
+            "Penta15Elem": {},
+            "Results": [
+                {
+                    "number": idx,
+                    "time": freq,
+                    "disp": {
+                        1: FreeCAD.Vector(0.0, 0.0, 0.0),
+                        2: FreeCAD.Vector(0.1 * idx, 0.0, 0.0),
+                        3: FreeCAD.Vector(0.0, 0.1 * idx, 0.0),
+                        4: FreeCAD.Vector(0.0, 0.0, 0.1 * idx),
+                    },
+                }
+                for idx, freq in enumerate(frequencies, start=1)
+            ],
+        }
+
+        with mock.patch.object(importCcxFrdResults, "read_frd_result", return_value=mock_frd):
+            importCcxFrdResults.importFrd(
+                "mock_free_free.frd",
+                analysis=analysis,
+                result_name_prefix="CCX_",
+                result_analysis_type="frequency",
+            )
+
+        results = analysis.getObjectsOfType("Fem::FemResultObject")
+        self.assertEqual(len(results), len(frequencies))
+
+        if "BUILD_FEM_VTK" in FreeCAD.__cmake__:
+            pipelines = analysis.getObjectsOfType("Fem::FemPostPipeline")
+            self.assertEqual(len(pipelines), 1)
+            self.assertEqual(
+                len(pipelines[0].getEnumerationsOfProperty("Frame")),
+                len(frequencies),
+            )
+
+    def test_frd_sub_centisecond_timesteps_preserve_result_time(self):
+        from unittest import mock
+
+        import ObjectsFem
+        from feminout import importCcxFrdResults
+
+        analysis = ObjectsFem.makeAnalysis(self.document, "Analysis")
+        timesteps = [0.00125, 0.0025, 0.00375]
+        mock_frd = {
+            "Nodes": {
+                1: FreeCAD.Vector(0.0, 0.0, 0.0),
+                2: FreeCAD.Vector(1.0, 0.0, 0.0),
+                3: FreeCAD.Vector(0.0, 1.0, 0.0),
+                4: FreeCAD.Vector(0.0, 0.0, 1.0),
+            },
+            "Seg2Elem": {},
+            "Seg3Elem": {},
+            "Tria3Elem": {},
+            "Tria6Elem": {},
+            "Quad4Elem": {},
+            "Quad8Elem": {},
+            "Tetra4Elem": {1: (1, 2, 3, 4)},
+            "Tetra10Elem": {},
+            "Hexa8Elem": {},
+            "Hexa20Elem": {},
+            "Penta6Elem": {},
+            "Penta15Elem": {},
+            "Results": [
+                {
+                    "time": t,
+                    "temp": {1: 300.0 + idx, 2: 300.0 + idx, 3: 300.0 + idx, 4: 300.0 + idx},
+                }
+                for idx, t in enumerate(timesteps, start=1)
+            ],
+        }
+
+        with mock.patch.object(importCcxFrdResults, "read_frd_result", return_value=mock_frd):
+            importCcxFrdResults.importFrd(
+                "mock_thermomech.frd",
+                analysis=analysis,
+                result_name_prefix="CCX_",
+                result_analysis_type="thermomech",
+            )
+
+        results = analysis.getObjectsOfType("Fem::FemResultObject")
+        self.assertEqual(len(results), len(timesteps))
+        for res_obj, expected_time in zip(results, timesteps):
+            self.assertAlmostEqual(res_obj.Time, expected_time)
+
+        if "BUILD_FEM_VTK" in FreeCAD.__cmake__:
+            pipelines = analysis.getObjectsOfType("Fem::FemPostPipeline")
+            self.assertEqual(len(pipelines), 1)
+            self.assertEqual(
+                len(pipelines[0].getEnumerationsOfProperty("Frame")),
+                len(timesteps),
+            )
+
+        # Non-finite time falls back to 0 without raising
+        from feminout import importToolsFem
+
+        nan_res = ObjectsFem.makeResultMechanical(self.document, "NanTimeResult")
+        importToolsFem.fill_femresult_mechanical(
+            nan_res,
+            {"time": float("nan"), "temp": {1: 300.0}},
+        )
+        self.assertEqual(nan_res.Time, 0.0)
+
 
 # ************************************************************************************************
 def create_test_results():

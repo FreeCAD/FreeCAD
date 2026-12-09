@@ -31,6 +31,8 @@ __url__ = "https://www.freecad.org"
 #  \ingroup FEM
 #  \brief FreeCAD FEM import tools
 
+import math
+
 import FreeCAD
 from FreeCAD import Console
 
@@ -361,9 +363,11 @@ def fill_femresult_mechanical(res_obj, result_set):
     else:
         eigenmode_number = 0
 
+    step_time = 0
     if "time" in result_set:
         step_time = result_set["time"]
-        step_time = round(step_time, 2)
+        if not math.isfinite(step_time):
+            step_time = 0
 
     disp = None
     # if disp exists, fill res_obj.NodeNumbers and
