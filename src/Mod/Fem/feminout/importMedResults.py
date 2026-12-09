@@ -36,14 +36,12 @@ import numpy as np
 
 # we need to import FreeCAD before the non FreeCAD library because of the print
 try:
-    import sys
-
-    param_group = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Fem/CodeAster")
-    mcPath = param_group.GetString("medcouplingPath")
-    sys.path.append(mcPath)
     import medcoupling as mc
+
 except Exception:
-    FreeCAD.Console.PrintError("Module medcoupling not found. Cannot load med file.\n")
+    FreeCAD.Console.PrintError(
+        "Module medcoupling not found. Cannot load med file.\n Install medcoupling via Tools>Addon Manager>Settings(gear icon)>Open Python Dependencies>Add package>medcoupling"
+    )
 
 from vtkmodules.util import numpy_support as vtk_np
 from vtkmodules.vtkCommonDataModel import VTK_TRIANGLE
