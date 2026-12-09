@@ -29,6 +29,7 @@
 #include "PathPy.cpp"
 
 #include "Area.h"
+#include "AnnotationPy.h"
 #include "AreaPy.h"
 #include "CommandPy.h"
 
@@ -120,6 +121,57 @@ Py::Object PathPy::getCenter() const
 void PathPy::setCenter(Py::Object obj)
 {
     getToolpathPtr()->setCenter(Py::Vector(obj).toVector());
+}
+
+// Annotations attribute get/set
+
+namespace
+{
+void addAnnotationsFromDict(Path::Toolpath& path, PyObject* dict)
+{
+    // Convert all items first: a refused item must not leave the path half changed.
+    const Path::AnnotationMap items = Path::AnnotationPy::fromDict(dict);
+    for (const auto& [ckey, cvalue] : items) {
+        if (const std::string* text = std::get_if<std::string>(&cvalue)) {
+            path.setAnnotation(ckey, *text);
+        }
+        else {
+            path.setAnnotation(ckey, std::get<double>(cvalue));
+        }
+    }
+}
+}  // namespace
+
+Py::Dict PathPy::getAnnotations() const
+{
+    Py::Dict dict;
+    for (const auto& [key, value] : getToolpathPtr()->getAnnotations()) {
+        if (const std::string* text = std::get_if<std::string>(&value)) {
+            dict.setItem(key, Py::String(*text));
+        }
+        else {
+            dict.setItem(key, Py::Float(std::get<double>(value)));
+        }
+    }
+    return dict;
+}
+
+void PathPy::setAnnotations(Py::Dict arg)
+{
+    Path::Toolpath scratch;
+    addAnnotationsFromDict(scratch, arg.ptr());
+    getToolpathPtr()->setAnnotations(scratch.getAnnotations());
+}
+
+PyObject* PathPy::addAnnotations(PyObject* args)
+{
+    PyObject* dict = nullptr;
+    if (!PyArg_ParseTuple(args, "O!", &PyDict_Type, &dict)) {
+        throw Py::TypeError("Argument must be a dictionary");
+    }
+    addAnnotationsFromDict(*getToolpathPtr(), dict);
+    Py_INCREF(this);
+    return this;
 }
 
 // read-only attributes
