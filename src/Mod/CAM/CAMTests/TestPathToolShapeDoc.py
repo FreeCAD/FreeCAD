@@ -3,6 +3,7 @@
 # Unit tests for the Path.Tool.Shape module and its document utilities.
 import unittest
 from unittest.mock import patch, MagicMock, call
+import FreeCAD
 from Path.Tool.shape import doc
 import os
 
@@ -186,6 +187,31 @@ class TestPathToolShapeDoc(unittest.TestCase):
             # Assert removal only if temp_file_path was set
             if temp_file_path:
                 self.assertFalse(os.path.exists(temp_file_path))
+
+    @patch("FreeCAD.openDocument")
+    @patch("FreeCAD.closeDocument")
+    def test_ShapeDocFromBytes_closes_in_entry_schema(self, mock_close_doc, mock_open_doc):
+        """Test ShapeDocFromBytes closes the document in the unit schema it found.
+
+        In the GUI, opening the document switches to its unit system, and
+        closing it shows the task panel underneath again, in the schema in
+        effect at that moment."""
+        entry = FreeCAD.Units.getSchema()
+        other = (entry + 1) % len(FreeCAD.Units.listSchemas())
+
+        def open_doc(*args, **kwargs):
+            FreeCAD.Units.setSchema(other)
+            return mock_doc
+
+        mock_open_doc.side_effect = open_doc
+        at_close = []
+        mock_close_doc.side_effect = lambda name: at_close.append(FreeCAD.Units.getSchema())
+        try:
+            with doc.ShapeDocFromBytes(content=b"fake_content_schema"):
+                self.assertEqual(FreeCAD.Units.getSchema(), other)
+            self.assertEqual(at_close, [entry])
+        finally:
+            FreeCAD.Units.setSchema(entry)
 
     @patch("FreeCAD.openDocument")
     @patch("FreeCAD.getDocument")

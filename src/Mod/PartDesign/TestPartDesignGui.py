@@ -313,6 +313,29 @@ class PartDesignTransformed(unittest.TestCase):
         App.closeDocument("PartDesignTransformed")
 
 
+class TestTransformOutsideBody(unittest.TestCase):
+    def setUp(self):
+        self.Doc = App.newDocument("TestTransformOutsideBody")
+        self.Body = self.Doc.addObject("PartDesign::Body", "Body")
+        self.Inside = self.Body.newObject("PartDesign::AdditiveBox", "Inside")
+        self.Outside = self.Doc.addObject("PartDesign::AdditiveBox", "Outside")
+        self.Doc.recompute()
+
+    def tearDown(self):
+        Gui.getDocument(self.Doc.Name).resetEdit()
+        App.closeDocument(self.Doc.Name)
+
+    def testTransformFeatureOutsideBody(self):
+        guiDoc = Gui.getDocument(self.Doc.Name)
+        self.assertTrue(guiDoc.setEdit(self.Outside.Name, 1))
+        self.assertEqual(guiDoc.getInEdit().Object, self.Outside)
+
+    def testTransformFeatureInsideBodyMovesBody(self):
+        guiDoc = Gui.getDocument(self.Doc.Name)
+        self.assertTrue(guiDoc.setEdit(self.Inside.Name, 1))
+        self.assertEqual(guiDoc.getInEdit().Object, self.Body)
+
+
 class CreateSketch(unittest.TestCase):
 
     def testPDCreateSketch(self):

@@ -271,6 +271,8 @@ jobs:
             macOS)
               export MACOS_SIGN_RELEASE="${{ steps.macos_get_cert.outputs.has_cert }}"
               export MACOS_SIGNING_KEY_ID="${{ secrets.SIGNING_KEY_ID }}"
+              # Development builds stay attachable by a debugger, published releases do not
+              export MACOS_ALLOW_DEBUGGER="${{ github.event_name != 'release' }}"
               export MACOS_DEPLOYMENT_TARGET="${{ matrix.deploy_target }}"
               ;;
           esac
@@ -306,8 +308,8 @@ jobs:
             runner: windows-11-arm
             cmakeArchitecture: ARM64
             makeInstaller: "false"
-            libpackDownloadUrl: https://github.com/FreeCAD/FreeCAD-LibPack/releases/download/3.5.6/LibPack-26.3.0-v3.5.6-ARM64-Release.7z
-            libpackName: LibPack-26.3.0-v3.5.6-ARM64-Release
+            libpackDownloadUrl: https://github.com/FreeCAD/FreeCAD-LibPack/releases/download/3.5.7/LibPack-26.3.0-v3.5.7-ARM64-Release.7z
+            libpackName: LibPack-26.3.0-v3.5.7-ARM64-Release
     uses: ./.github/workflows/sub_releaseWindowsLibpack.yml
     with:
       build_tag: ${{ needs.upload_src.outputs.build_tag }}
