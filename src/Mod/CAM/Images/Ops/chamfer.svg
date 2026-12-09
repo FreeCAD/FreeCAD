@@ -106,27 +106,17 @@
        id="path2412"
        d="m 65.055337,128.1048 v 56.68801"
        style="fill:none;stroke:#000000;stroke-width:0.99999994;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:8.00000007, 2.00000002, 1.00000001, 2.00000002;stroke-dashoffset:0;stroke-opacity:1" />
-    <text
-       transform="scale(0.9939385,1.0060985)"
+    <path
+       d="m 34.919442,140.50621 v -0.46461 h -3.776789 v 0.46461 c 0.839286,0.0899 1.5287,0.22481 1.154019,1.46875 l -2.008293,6.2347 -2.18814,-6.66933 c -0.284758,-0.65944 0.149873,-0.92921 1.034121,-1.03412 v -0.46461 h -4.106509 v 0.46461 c 0.98916,0.22481 1.363841,0.64445 1.75351,2.02328 l -1.783484,5.71014 -2.18814,-6.59439 c -0.284758,-0.79433 0.07494,-1.07908 0.989159,-1.13903 v -0.46461 h -4.076534 v 0.46461 c 1.034121,0.25478 1.139032,0.35969 1.603637,1.6486 l 2.817604,8.09311 h 0.884248 l 2.18814,-6.54943 2.203127,6.54943 h 0.884248 l 2.907528,-8.09311 c 0.479593,-1.31888 0.749363,-1.58865 1.708548,-1.6486 z"
        id="text2446"
-       y="150.24792"
-       x="20.17198"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.98725796px;line-height:1.25;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.36568213"
-       xml:space="preserve"><tspan
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.98725796px;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.36568213"
-         y="150.24792"
-         x="20.17198"
-         id="tspan2444">W</tspan></text>
-    <text
+       style="stroke-width:0.365682"
        transform="scale(0.9939385,1.0060985)"
+       aria-label="W" />
+    <path
+       d="m 82.740658,197.62198 v -0.44962 l -0.374681,-0.03 c -0.65944,-0.0749 -0.92921,-0.41965 -0.92921,-1.24395 v -3.53699 c 0,-0.67443 0,-2.14318 -2.353,-2.14318 -1.034121,0 -1.963331,0.38967 -2.95249,1.24395 v -4.58611 h -0.59949 c -0.76435,0.29975 -1.109057,0.38967 -2.128191,0.50957 v 0.46461 l 0.32972,0.03 c 0.809312,0.0749 0.974172,0.34471 0.974172,1.67857 v 6.33961 c 0,0.8243 -0.269771,1.16901 -0.92921,1.24395 l -0.374682,0.03 v 0.44962 h 4.031573 v -0.44962 l -0.374682,-0.03 c -0.659439,-0.0749 -0.92921,-0.41965 -0.92921,-1.24395 v -3.73182 c 0.884249,-0.83929 1.723535,-1.22896 2.592796,-1.22896 0.854274,0 1.288904,0.50957 1.288904,1.51371 v 3.44707 c 0,0.8243 -0.26977,1.16901 -0.92921,1.24395 l -0.374681,0.03 v 0.44962 z"
        id="text2473"
-       y="197.62198"
-       x="73.103851"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.98725796px;line-height:1.25;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.36568213"
-       xml:space="preserve"><tspan
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:14.98725796px;font-family:'URW Bookman L';-inkscape-font-specification:'URW Bookman L, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-feature-settings:normal;text-align:start;writing-mode:lr-tb;text-anchor:start;stroke-width:0.36568213"
-         y="197.62198"
-         x="73.103851"
-         id="tspan2471">h</tspan></text>
+       style="stroke-width:0.365682"
+       transform="scale(0.9939385,1.0060985)"
+       aria-label="h" />
   </g>
 </svg>

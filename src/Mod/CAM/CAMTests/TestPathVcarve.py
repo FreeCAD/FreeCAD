@@ -89,6 +89,30 @@ class TestPathVcarve(PathTestWithAssets):
 
         self.assertRoughly(min_z_with_finish - min_z_no_finish, finishing_offset, 1.0)
 
+    def testStartsAtClearanceHeight(self):
+        """Up to ClearanceHeight, over to the first cut, then down to SafeHeight"""
+        self.doc = FreeCAD.newDocument()
+        part1 = self.doc.addObject("Part::Feature", "TestShape")
+        part2 = self.doc.addObject("Part::Feature", "TestShape")
+        part1.Shape = Part.makeBox(100, 100, 10)
+        rect = Part.makePolygon(
+            [(20, 20, 10), (25, 20, 10), (25, 30, 10), (20, 30, 10), (20, 20, 10)]
+        )
+        part2.Shape = Part.makeFace(rect, "Part::FaceMakerSimple")
+        job = PathJob.Create("Job", [part1, part2])
+        toolbit = self.assets.get("toolbit://60degree_Vbit")
+        job.Tools.Group[0].Tool = toolbit.attach_to_doc(doc=job.Document)
+
+        op = PathVcarve.Create("TestVCarve")
+        op.BaseShapes = job.Model.Group[1]
+        op.Proxy.execute(op)
+
+        moves = [cmd for cmd in op.Path.Commands if cmd.Name in ("G0", "G1")]
+        self.assertEqual([cmd.Name for cmd in moves[:4]], ["G0", "G0", "G0", "G1"])
+        self.assertEqual(moves[0].Parameters, {"Z": op.ClearanceHeight.Value})
+        self.assertEqual(sorted(moves[1].Parameters), ["X", "Y"])
+        self.assertEqual(moves[2].Parameters, {"Z": op.SafeHeight.Value})
+
     def test00(self):
         """Verify 90 deg depth calculation"""
         tool = VbitTool(10, 90, 0)

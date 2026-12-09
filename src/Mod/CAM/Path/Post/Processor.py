@@ -55,7 +55,12 @@ from Path.Post.CAMErrors import CAMError, CAMValueError, CAMAttributeError, CAMN
 from Path.Base.MachineState import MachineState
 import Path.Base.FeedRate as PathFeedRate
 import Path.Base.Util as PathUtil
-from Machine.models.machine import MachineFactory, OutputUnits, ToolheadType
+from Machine.models.machine import (
+    MachineFactory,
+    OutputUnits,
+    PrecisionOptions,
+    ToolheadType,
+)
 
 translate = FreeCAD.Qt.translate
 
@@ -716,39 +721,6 @@ class PostProcessor:
                 ),
             },
             {
-                "name": "axis_precision",
-                "scope": SCOPE_MACHINE,
-                "type": "int",
-                "label": translate("CAM", "Axis precision in output"),
-                "default": 2,  # degrees
-                "help": translate(
-                    "CAM",
-                    "Decimals of precision for axis motion",
-                ),
-            },
-            {
-                "name": "feed_precision",
-                "scope": SCOPE_MACHINE,
-                "type": "int",
-                "label": translate("CAM", "Feedrate precision in output"),
-                "default": 3,
-                "help": translate(
-                    "CAM",
-                    "Decimals of precision for feedrate (F)",
-                ),
-            },
-            {
-                "name": "spindle_decimals",
-                "scope": SCOPE_MACHINE,
-                "type": "int",
-                "label": translate("CAM", "Spindle-speed precision in output"),
-                "default": 1,  # rpm
-                "help": translate(
-                    "CAM",
-                    "Decimals of precision for spindle-speed",
-                ),
-            },
-            {
                 "name": "f_for_rapid_moves",
                 "scope": SCOPE_MACHINE,
                 "type": "bool",
@@ -1200,6 +1172,13 @@ class PostProcessor:
                     Path.Log.warning(
                         f"Invalid spindle precision value: {precision.spindle}. Must be non-negative. Using default."
                     )
+
+        # No post-processor property supplies these, so an invalid or missing
+        # machine value falls back to the PrecisionOptions defaults.
+        default_precision = PrecisionOptions()
+        self.values.setdefault("AXIS_PRECISION", default_precision.axis)
+        self.values.setdefault("FEED_PRECISION", default_precision.feed)
+        self.values.setdefault("SPINDLE_DECIMALS", default_precision.spindle)
 
         # Duplicate options
         duplicates = getattr(output_options, "duplicates", object())
@@ -4052,8 +4031,10 @@ class PostProcessor:
         # (a helix carries its pitch in the axis word), and LinuxCNC and Fanuc
         # refuse it. The plane follows G17 G18 G19 in the path and in the
         # text blocks the post emits as written; the default is G17.
+        # An arc that lost its repeated G2 word is still an arc.
         normal_word = None
-        if command_name in Constants.GCODE_MOVE_ARC:
+        motion = command_name or (self.machine_state.Motion if self.machine_state else None)
+        if motion in Constants.GCODE_MOVE_ARC:
             plane = self.machine_state.Plane if self.machine_state else "G17"
             normal_word = Constants.ARC_CENTER_WORD_NORMAL_TO_PLANE.get(plane)
 

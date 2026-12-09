@@ -410,6 +410,20 @@ class TestPathToolBitHolderCopy(PathTestWithAssets):
             if hasattr(obj, "ToolHolder"):
                 self.assertIn("Generic", obj.getEnumerationsOfProperty("ToolHolder"))
 
+    def test_passed_through_text_opens_as_attributes(self):
+        """A bit saved where ToolHolder and Stickout were text passed through from its shape opens
+        with them as the attributes, keeping their values."""
+        obj = self._bit_in_document()
+        for name, value in (("ToolHolder", "Generic"), ("Stickout", "1.125 in")):
+            obj.removeProperty(name)
+            obj.addProperty("App::PropertyString", name, "Shape")
+            setattr(obj, name, value)
+        obj.Proxy.onDocumentRestored(obj)
+        self.assertEqual(obj.getTypeIdOfProperty("ToolHolder"), "App::PropertyEnumeration")
+        self.assertEqual(obj.ToolHolder, "Generic")
+        self.assertEqual(obj.getTypeIdOfProperty("Stickout"), "App::PropertyLength")
+        self.assertAlmostEqual(obj.Stickout.Value, 28.575)
+
     def test_copy_not_saved_in_the_library_file(self):
         """The copy stays in the document: the bit's library file names its holder only."""
         obj = self._bit_in_document()
