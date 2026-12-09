@@ -63,15 +63,9 @@ class ShapeSelector:
             button.clicked.connect(cb)
 
     def update_shapes(self):
-        # Retrieve each shape asset
-        builtin = cam_assets.fetch(asset_type="toolbitshape", store="builtin")
-        builtin = {c.id: c for c in builtin}
-        custom = cam_assets.fetch(asset_type="toolbitshape", store="local")
-        for shape in custom:
-            builtin.pop(shape.id, None)
-
-        # Combine all shapes into a single list
-        all_shapes = list(builtin.values()) + list(custom)
+        # The configured store search order includes "builtin", and a custom
+        # shape shadows the stock shape of the same id. Each shape loads once.
+        all_shapes = cam_assets.fetch(asset_type="toolbitshape")
         self._add_shapes(self.form.toolsContainer, all_shapes)
 
     def on_shape_button_clicked(self, shape):
