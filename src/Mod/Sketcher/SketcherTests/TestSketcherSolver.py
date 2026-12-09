@@ -20,7 +20,7 @@
 ################################################################################
 
 
-import os, re, tempfile, unittest, zipfile
+import math, os, re, tempfile, unittest, zipfile
 import FreeCAD, Part, Sketcher
 from Part import Precision
 
@@ -390,6 +390,72 @@ class TestSketcherSolver(unittest.TestCase):
         self.Doc2.recompute()
         self.assertTrue(len(values) == 0)
         FreeCAD.closeDocument("Issue3245")
+
+    def _openSolverRegressionFixture(self, filename):
+        location = os.path.dirname(os.path.realpath(__file__))
+        return FreeCAD.openDocument(os.path.join(location, filename), True)
+
+    def testIssue10411MoveGeometryAfterRadiusSetDatum(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        radius = 901000.0
+        circle = Part.Circle(vec(0, 0), xy_normal, 10.0)
+        sketch.addGeometry(Part.ArcOfCircle(circle, 0.0, 1.0), False)
+        sketch.addConstraint(Sketcher.Constraint("DistanceX", 0, 3, 0.0))
+        sketch.addConstraint(Sketcher.Constraint("DistanceY", 0, 3, 0.0))
+        radius_constraint = sketch.addConstraint(Sketcher.Constraint("Radius", 0, 10.0))
+        self.Doc.recompute()
+        sketch.setDatum(radius_constraint, radius)
+
+        # Drag immediately, using the solver state left by the radius edit.
+        target = vec(radius * math.cos(0.5), radius * math.sin(0.5))
+        sketch.moveGeometry(0, 1, target)
+        self.assertVectorAlmostEqual(sketch.Geometry[0].StartPoint, target)
+
+    def testIssue31234LineAngleSetDatum(self):
+        doc = self._openSolverRegressionFixture(
+            "TestSketcherSolverIssue31234LineAngle.FCStd"
+        )
+        try:
+            sketch = next(obj for obj in doc.Objects if obj.TypeId == "Sketcher::SketchObject")
+            self.assertEqual(sketch.Constraints[30].Type, "Angle")
+            self.assertAlmostEqual(sketch.Constraints[30].Value, math.radians(100.0), places=6)
+
+            # Regression for issue #31234: shrinking the angle between two lines
+            # used to make setDatum report "Invalid constraint index: 30".
+            sketch.setDatum(30, math.radians(50.0))
+            self.assertAlmostEqual(sketch.Constraints[30].Value, math.radians(50.0), places=6)
+            self.assertSuccessfulSolve(sketch)
+        finally:
+            FreeCAD.closeDocument(doc.Name)
+
+    def testIssue31234ArcAngleSetDatum(self):
+        doc = self._openSolverRegressionFixture(
+            "TestSketcherSolverIssue31234ArcAngle.FCStd"
+        )
+        try:
+            sketch = next(obj for obj in doc.Objects if obj.TypeId == "Sketcher::SketchObject")
+            self.assertEqual(sketch.Constraints[3].Type, "Angle")
+            self.assertAlmostEqual(sketch.Constraints[3].Value, 0.8726646259971648, places=6)
+
+            # Large edits of the angle of a 6700 mm radius arc used to fail.
+            for target in (1.2, 0.2):
+                with self.subTest(target=target):
+                    sketch.setDatum(3, target)
+                    self.assertAlmostEqual(sketch.Constraints[3].Value, target, places=6)
+                    self.assertSuccessfulSolve(sketch)
+        finally:
+            FreeCAD.closeDocument(doc.Name)
+
+    def testArcAngleConstraintErrorIgnoresSolverScaling(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        circle = Part.Circle(vec(0, 0), xy_normal, 100.0)
+        sketch.addGeometry(Part.ArcOfCircle(circle, 0.0, 1.0), False)
+        constraint = sketch.addConstraint(Sketcher.Constraint("Angle", 0, 1.0))
+        self.Doc.recompute()
+
+        # Change the geometry without solving to leave a measurable angle error.
+        sketch.Geometry = [Part.ArcOfCircle(circle, 0.0, 1.2)]
+        self.assertAlmostEqual(sketch.calculateConstraintError(constraint), 0.2)
 
     def testPointGeometryExtension(self):
         """Reading point geometry must preserve extensions and return a copy (#15545)."""

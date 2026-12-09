@@ -1339,6 +1339,11 @@ ConstraintType ConstraintL2LAngle::getTypeId()
 
 double ConstraintL2LAngle::error()
 {
+    return scale * unscaledError();
+}
+
+double ConstraintL2LAngle::unscaledError()
+{
     double dx1 = (*l1p2x() - *l1p1x());
     double dy1 = (*l1p2y() - *l1p1y());
     double dx2 = (*l2p2x() - *l2p1x());
@@ -1348,7 +1353,7 @@ double ConstraintL2LAngle::error()
     double sa = sin(a);
     double x2 = dx2 * ca + dy2 * sa;
     double y2 = -dx2 * sa + dy2 * ca;
-    return scale * atan2(y2, x2);
+    return atan2(y2, x2);
 }
 
 double ConstraintL2LAngle::grad(double* param)

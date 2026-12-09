@@ -187,6 +187,11 @@ public:
         errorgrad(&err, nullptr, nullptr);
         return scale * err;
     };
+    // Constraints with solver-specific weighting override this for public error queries.
+    virtual double unscaledError()
+    {
+        return error();
+    };
     virtual double grad(double* param)
     {
         if (findParamInPvec(param) == -1) {
@@ -778,6 +783,7 @@ public:
 #endif
     ConstraintType getTypeId() override;
     double error() override;
+    double unscaledError() override;
     double grad(double*) override;
     double maxStep(MAP_pD_D& dir, double lim = 1.) override;
     void evaluate() override;

@@ -1692,7 +1692,7 @@ double System::calculateConstraintErrorByTag(int tagId)
 
     for (const auto& constr : clist) {
         if (constr->getTag() == tagId) {
-            err = constr->error();
+            err = constr->unscaledError();
             sqErr += err * err;
             cnt++;
         };
@@ -1952,6 +1952,8 @@ SolveStatus System::solve(SubSystem* subsys, Algorithm alg, bool isRedundantsolv
             return solve_LM(subsys, isRedundantsolving);
         case Algorithm::DogLeg:
             return solve_DL(subsys, isRedundantsolving);
+        case Algorithm::DogLegScaled:
+            return solve_DL(subsys, isRedundantsolving, true);
         default:
             std::unreachable();
     }
@@ -2262,7 +2264,7 @@ SolveStatus System::solve_LM(SubSystem* subsys, bool isRedundantsolving)
     return (stop == 1) ? SolveStatus::Success : SolveStatus::Failed;
 }
 
-SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
+SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving, bool useScaling)
 {
 #ifdef _GCS_EXTRACT_SOLVER_SUBSYSTEM_
     extractSubsystem(subsys, isRedundantsolving);
@@ -2288,6 +2290,11 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
         maxIterNumber = (sketchSizeMultiplierRedundant ? maxIterRedundant * xsize : maxIterRedundant);
     }
 
+    if (useScaling) {
+        constexpr int scaledMaxIter = 500;
+        maxIterNumber = std::max(maxIterNumber, scaledMaxIter);
+    }
+
     if (debugMode == IterationLevel) {
         std::stringstream stream;
         stream << "DL: tolg: " << tolg << ", tolx: " << tolx << ", tolf: " << tolf
@@ -2309,12 +2316,30 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
     Eigen::MatrixXd Jx(csize, xsize), Jx_new(csize, xsize);
     Eigen::VectorXd g(xsize), h_sd(xsize), h_gn(xsize), h_dl(xsize);
 
+    Eigen::VectorXd scal;
+    if (useScaling) {
+        scal = Eigen::VectorXd::Ones(xsize);
+    }
+    auto updateScale = [&]() {
+        if (!useScaling) {
+            return;
+        }
+        for (int i = 0; i < xsize; ++i) {
+            scal(i) = std::max(1.0, Jx.col(i).norm());
+        }
+    };
+    Eigen::VectorXd sinv;
+    Eigen::MatrixXd Jscaled;
+    Eigen::VectorXd gwScaled;
+    Eigen::VectorXd h_stepScaled;
+
     subsys->redirectParams();
 
     double err;
     subsys->getParams(x);
     subsys->calcResidual(fx, err);
     subsys->calcJacobi(Jx);
+    updateScale();
 
     g = Jx.transpose() * (-fx);
 
@@ -2353,26 +2378,34 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
             break;
         }
 
+        if (useScaling) {
+            sinv = scal.cwiseInverse();
+            Jscaled = Jx * sinv.asDiagonal();
+            gwScaled = g.cwiseProduct(sinv);
+        }
+        const Eigen::MatrixXd& Jw = useScaling ? Jscaled : Jx;
+        const Eigen::VectorXd& gw = useScaling ? gwScaled : g;
+
         // get the steepest descent direction
-        alpha = g.squaredNorm() / (Jx * g).squaredNorm();
-        h_sd = alpha * g;
+        alpha = gw.squaredNorm() / (Jw * gw).squaredNorm();
+        h_sd = alpha * gw;
 
         // get the gauss-newton step
         // https://forum.freecad.org/viewtopic.php?f=10&t=12769&start=50#p106220
         // https://forum.kde.org/viewtopic.php?f=74&t=129439#p346104
         switch (dogLegGaussStep) {
             case FullPivLU:
-                h_gn = Jx.fullPivLu().solve(-fx);
+                h_gn = Jw.fullPivLu().solve(-fx);
                 break;
             case LeastNormFullPivLU:
-                h_gn = Jx.adjoint() * (Jx * Jx.adjoint()).fullPivLu().solve(-fx);
+                h_gn = Jw.adjoint() * (Jw * Jw.adjoint()).fullPivLu().solve(-fx);
                 break;
             case LeastNormLdlt:
-                h_gn = Jx.adjoint() * (Jx * Jx.adjoint()).ldlt().solve(-fx);
+                h_gn = Jw.adjoint() * (Jw * Jw.adjoint()).ldlt().solve(-fx);
                 break;
         }
 
-        double rel_error = (Jx * h_gn + fx).norm() / fx.norm();
+        double rel_error = (Jw * h_gn + fx).norm() / fx.norm();
         if (rel_error > 1e15) {
             break;
         }
@@ -2385,8 +2418,8 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
                 break;
             }
         }
-        else if (alpha * g.norm() >= delta) {
-            h_dl = (delta / (alpha * g.norm())) * h_sd;
+        else if (alpha * gw.norm() >= delta) {
+            h_dl = (delta / (alpha * gw.norm())) * h_sd;
         }
         else {
             // compute beta
@@ -2407,15 +2440,20 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
             h_dl = h_sd + beta * b;
         }
 
+        if (useScaling) {
+            h_stepScaled = h_dl.cwiseProduct(sinv);
+        }
+        const Eigen::VectorXd& h_step = useScaling ? h_stepScaled : h_dl;
+
         // get the new values
         double err_new;
-        x_new = x + h_dl;
+        x_new = x + h_step;
         subsys->setParams(x_new);
         subsys->calcResidual(fx_new, err_new);
         subsys->calcJacobi(Jx_new);
 
         // calculate the linear model and the update ratio
-        double dL = err - 0.5 * (fx + Jx * h_dl).squaredNorm();
+        double dL = err - 0.5 * (fx + Jx * h_step).squaredNorm();
         double dF = err - err_new;
         double rho = dL / dF;
 
@@ -2424,6 +2462,7 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
             Jx = Jx_new;
             fx = fx_new;
             err = err_new;
+            updateScale();
 
             g = Jx.transpose() * (-fx);
 

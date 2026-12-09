@@ -61,6 +61,7 @@ enum Algorithm : uint8_t
     BFGS,
     LevenbergMarquardt,
     DogLeg,
+    DogLegScaled = 3,
 };
 
 enum DogLegGaussStep
@@ -146,7 +147,7 @@ private:
 
     SolveStatus solve_BFGS(SubSystem* subsys, bool isRedundantsolving = false);
     SolveStatus solve_LM(SubSystem* subsys, bool isRedundantsolving = false);
-    SolveStatus solve_DL(SubSystem* subsys, bool isRedundantsolving = false);
+    SolveStatus solve_DL(SubSystem* subsys, bool isRedundantsolving = false, bool useScaling = false);
 
     void makeReducedJacobian(
         Eigen::MatrixXd& J,
