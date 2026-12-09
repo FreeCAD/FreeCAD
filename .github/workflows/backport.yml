@@ -48,6 +48,61 @@ jobs:
           repository: ${{ github.event.pull_request.base.repo.full_name }}
           ref: ${{ github.event.pull_request.base.ref }}
 
+      - name: Configure EOL-preserving merge driver
+        run: |
+          mkdir -p .git/info
+          cat <<'EOF' > .git/eol-merge-driver.py
+          #!/usr/bin/env python3
+          """Merge driver that normalizes CRLF/BOM differences during backports."""
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          base, ours, theirs = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+          marker_size = sys.argv[4]
+          ob, ab, tb = base.read_bytes(), ours.read_bytes(), theirs.read_bytes()
+
+          if b"\0" in ab[:8000] or b"\0" in ob[:8000] or b"\0" in tb[:8000]:
+              sys.exit(1)
+
+          crlf_count = ab.count(b"\r\n")
+          lf_only_count = ab.count(b"\n") - crlf_count
+          ours_crlf = (
+              crlf_count > lf_only_count
+              and b"\r\n" not in ob
+              and b"\r\n" not in tb
+          )
+          ours_bom = (
+              ab.startswith(b"\xef\xbb\xbf")
+              and not ob.startswith(b"\xef\xbb\xbf")
+              and not tb.startswith(b"\xef\xbb\xbf")
+          )
+
+          if ours_crlf or ours_bom:
+              normalized = ab.removeprefix(b"\xef\xbb\xbf") if ours_bom else ab
+              if ours_crlf:
+                  normalized = normalized.replace(b"\r\n", b"\n")
+              ours.write_bytes(normalized)
+
+          rc = subprocess.run(
+              ["git", "merge-file", f"--marker-size={marker_size}", str(ours), str(base), str(theirs)],
+              check=False,
+          ).returncode
+
+          if ours_crlf or ours_bom:
+              merged = ours.read_bytes()
+              if ours_crlf:
+                  merged = merged.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+              if ours_bom:
+                  merged = b"\xef\xbb\xbf" + merged
+              ours.write_bytes(merged)
+
+          sys.exit(rc)
+          EOF
+          chmod +x .git/eol-merge-driver.py
+          git config merge.eol-preserving.driver "$GITHUB_WORKSPACE/.git/eol-merge-driver.py %O %A %B %L"
+          printf '\n* merge=eol-preserving\n' >> .git/info/attributes
+
       - name: Create backport pull requests
         uses: korthout/backport-action@0ebd44f9c79a4a0a171200dcdcceec3ed9ca732f # v4.7.1
         with:
