@@ -213,7 +213,6 @@ class ObjectDressup:
         obj.LeadIn = True
         obj.LeadOut = True
         obj.AngleIn = 45
-        obj.AngleOut = 45
         obj.InvertIn = False
         obj.InvertOut = False
         obj.RapidPlunge = False
@@ -228,7 +227,9 @@ class ObjectDressup:
             obj.setExpression("RadiusOut", expr)
         else:
             obj.RadiusIn = 10
-            obj.RadiusOut = 10
+
+        for prop in ("Angle", "Extend", "Offset", "Radius"):
+            obj.setExpression(prop + "Out", prop + "In")
 
     def onDocumentRestored(self, obj):
         """onDocumentRestored(obj) ... Called automatically when document is restored."""
@@ -663,7 +664,9 @@ class TaskDressupLeadInOut(SimpleEditPanel):
         self.threshold = QuantitySpinBox(
             self.form.dspThreshold, self.obj, "RetractThreshold", setToolTip=True
         )
+        self.updateQuantitySpinBoxes()
 
+    def updateQuantitySpinBoxes(self):
         self.radiusIn.updateWidget()
         self.radiusOut.updateWidget()
         self.angleIn.updateWidget()
@@ -719,6 +722,7 @@ class TaskDressupLeadInOut(SimpleEditPanel):
         self.offsetOut.updateProperty()
         self.threshold.updateProperty()
         self.getFields()
+        self.updateQuantitySpinBoxes()
 
     def pageRegisterSignalHandlers(self):
         self.form.cboMode.currentIndexChanged.connect(self.setGroupsEnabled)
