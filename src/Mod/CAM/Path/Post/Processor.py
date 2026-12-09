@@ -325,6 +325,90 @@ def _tool_axis_tilted(placement):
     return not placement.Rotation.multVec(z_up).isEqual(z_up, 1e-6)
 
 
+_CODE_WORD = re.compile(r"([GMT])\s*(\d+(?:\.\d+)?)", re.IGNORECASE)
+_BLOCK_WORD = re.compile(r"([A-Z])\s*([-+]?(?:\d+\.?\d*|\.\d+))", re.IGNORECASE)
+_BLOCK_COMMENT = re.compile(r"\([^)]*\)|;[^\n]*")
+# A retract to the top of Z travel in machine coordinates, as in G53 G0 Z0
+_BLOCK_RETRACT = re.compile(
+    r"^\s*(?:N\d+\s*)?(?:G0*0\s*)?G53\s*(?:G0*0\s*)?Z\s*\+?(?:0+\.?0*|\.0+)\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def _code(name):
+    """A G or M code in one spelling: G00 and G0 both give G0. A tool
+    selection such as T6 gives T."""
+    match = _CODE_WORD.fullmatch(name.strip())
+    if not match:
+        return name.upper()
+    if match[1].upper() == "T":
+        return Constants.GCODE_BARE_T[0]
+    return f"{match[1].upper()}{float(match[2]):g}"
+
+
+def _block_codes(text):
+    """The G and M codes and T words of a text block, and whether it holds nothing
+    else that could move the machine down or sideways: no axis word, expression,
+    call or unknown word. A line that retracts to machine Z0 (G53 G0 Z0) is let
+    through."""
+    text = _BLOCK_RETRACT.sub("", _BLOCK_COMMENT.sub(" ", text))
+    codes = []
+    only_codes = not _BLOCK_WORD.sub("", text).strip()
+    for letter, value in _BLOCK_WORD.findall(text):
+        letter = letter.upper()
+        if letter in ("G", "M", "T"):
+            codes.append(f"{letter}{float(value):g}")
+        elif letter not in ("S", "F", "H", "D", "P", "N"):
+            only_codes = False
+    return codes, only_codes
+
+
+# XY before Z after a tool change moves held Z rapids past these and nothing else:
+# they do not move the machine nor change where a Z rapid goes (T is a tool prep).
+# G90 is among them because nothing is held under G91.
+_XY_BEFORE_Z_CROSS = {
+    _code(name)
+    for name in Constants.GCODE_DWELL
+    + Constants.GCODE_PLANE
+    + Constants.GCODE_CYCLE_CANCEL
+    + Constants.GCODE_ABSOLUTE
+    + Constants.GCODE_FEED_UNITS_PER_MIN
+    + Constants.GCODE_RETURN_MODE
+    + Constants.MCODE_SPINDLE_ON
+    + Constants.MCODE_COOLANT_ON
+    + Constants.GCODE_BARE_T
+}
+
+# Before a Z rapid is held, these may also come between the tool change and the
+# operation's first move: they change modes but do not move the machine.
+_XY_BEFORE_Z_PASS = _XY_BEFORE_Z_CROSS | {
+    _code(name)
+    for name in Constants.GCODE_UNITS
+    + Constants.GCODE_FIXTURES
+    + ["G54.1", "G40"]
+    + Constants.GCODE_TOOL_LENGTH_OFFSET
+    + Constants.MCODE_SPINDLE_OFF
+    + Constants.MCODE_COOLANT_OFF
+}
+
+
+def _block_passes(text, allowed=_XY_BEFORE_Z_PASS):
+    """Whether a text block holds only comments and allowed codes."""
+    codes, only_codes = _block_codes(text or "")
+    return only_codes and {_code(code) for code in codes} <= allowed
+
+
+def _blocks_after(texts, allowed=_XY_BEFORE_Z_PASS):
+    """Whether the text blocks all hold only comments and allowed codes, and
+    the distance mode, G90 or G91, that they leave set, or None."""
+    mode = None
+    for text in texts:
+        for code in _block_codes(text or "")[0]:
+            if code in ("G90", "G91"):
+                mode = code
+    return all(_block_passes(text, allowed) for text in texts), mode
+
+
 class PostProcessorFactory:
     """Factory class for creating post processors."""
 
@@ -1736,94 +1820,210 @@ class PostProcessor:
             self.machine_state = None
 
     def _expand_xy_before_z(self, postables):
-        """Decompose first move after tool change into XY then Z.
+        """Move to XY before Z after a tool change.
 
-        When machine processing.xy_before_z_after_tool_change is True,
-        splits the first move command after a tool change into two moves:
-        first XY positioning, then Z plunge. This is a safety feature to
-        prevent plunging into the workpiece before positioning.
+        When machine processing.xy_before_z_after_tool_change is True, the
+        tool change is taken to leave the tool at a safe height, so the Z
+        rapids after it are moves down. They are held back until the first XY
+        rapid, which goes first. A rapid with Z and other axes is split: the
+        rest goes where it is, the Z part is held. Rotary axes move at the
+        safe height, with the XY rapid or on their own.
+
+        Wherever that is not certain, the order is kept: the held Z rapids go
+        out where they were and nothing more is moved until the next tool
+        change. That happens at
+        - a Z rapid that goes up from the one held before it,
+        - a feed move, a probe or any other move that is not a rapid,
+        - a command not in _XY_BEFORE_Z_CROSS once a Z rapid is held (G91,
+          G43, a fixture, ...), or not in _XY_BEFORE_Z_PASS before that
+          (G28, G53, M0, ...),
+        - a text block with anything in it but comments, a retract to machine
+          Z0 (G53 G0 Z0) and the codes of _XY_BEFORE_Z_PASS, including the
+          blocks the post adds later: post tool change and the tool length
+          offset after each M6, tool return, post fixture and post
+          operation, and pre/post rotary around each rapid with A, B or C
+          (to _XY_BEFORE_Z_CROSS when a held Z would cross them),
+        - a rapid with W, which runs along Z, or any rapid under G91.
+        A warning names the text blocks that keep the order.
+        An M6 for the tool already selected, a tool controller that only
+        changes the spindle, and the NO_TOOL_CHANGE format are not tool
+        changes; the first M6 of each output file is one. It runs before
+        _expand_translate_rapids, while rapids are still G0.
 
         Subclasses can override to customize post-tool-change move ordering.
         """
-        if not self.values["XY_BEFORE_Z_AFTER_TOOL_CHANGE"]:
+        if (
+            not self.values["XY_BEFORE_Z_AFTER_TOOL_CHANGE"]
+            or self._tool_change_format() == Constants.ToolChangeFormat.NO_TOOL_CHANGE
+        ):
             return
 
         Path.Log.debug("Processing XY before Z after tool change")
+
+        # What the post adds later: after each M6 (the post tool change block
+        # and the tool length offset, as _expand_tool_change puts them), after
+        # a tool controller, fixture or operation, and around each rapid with
+        # A, B or C
+        def after_m6(item, m6):
+            texts = [self.values.get("POST_TOOL_CHANGE")]
+            if self.values.get("OUTPUT_TOOL_LENGTH_OFFSET") and "T" in m6.Parameters:
+                texts += [
+                    cmd.Annotations.get(Constants.ANNOT_AS_IS) or cmd.toGCode()
+                    for cmd in self._expand_tool_length_offset_post_command(item, m6)
+                ]
+            return texts
+
+        after_item = {
+            "tool_controller": [self.values.get("TOOL_RETURN")],
+            "fixture": [self.values.get("POST_FIXTURE_CHANGE")],
+            "operation": [self.values.get("POST_OPERATION")],
+        }
+        rotary_blocks = [self.values.get("PRE_ROTARY_MOVE"), self.values.get("POST_ROTARY_MOVE")]
+        rotary_blocks_pass, rotary_mode = _blocks_after(rotary_blocks)
+        rotary_blocks_cross = _blocks_after(rotary_blocks, _XY_BEFORE_Z_CROSS)[0]
+        # What goes with the XY part of a split rapid; W runs along Z
+        level = ("X", "Y", "U", "V", "A", "B", "C")
+        warned = set()
+
+        def warn(text):
+            # Once for each set of codes: a work plane block, say, differs only in its numbers
+            codes = tuple(_block_codes(text)[0])
+            if codes not in warned:
+                warned.add(codes)
+                text = " ".join(text.split())
+                Path.Log.warning(
+                    f"XY Before Z After Tool Change: order kept, the post writes '{text}'"
+                    " before the first XY move"
+                )
+
+        def text_block(text):
+            """Follow the modes and tools a text block of the post sets, and keep
+            the order from a block that does not pass."""
+            nonlocal incremental, tool, prepped, tool_change_seen
+            for code in _block_codes(text or "")[0]:
+                if code in ("G90", "G91"):
+                    incremental = code == "G91"
+                elif code == "M6":
+                    tool = prepped = None
+                elif code.startswith("T"):
+                    prepped = float(code[1:])
+            if tool_change_seen and not _block_passes(text):
+                tool_change_seen = False
+                warn(text)
+
+        def tool_change(number):
+            nonlocal tool, prepped
+            new = number is None or number != tool
+            tool = prepped = number
+            return new
+
+        # A section is a file of its own when the output is split
         for section_name, sublist in postables:
-            # Track whether we just saw a tool change
+            tool = None
+            prepped = None
+            incremental = False
             tool_change_seen = False
 
-            for item in sublist:
-                if item.item_type == "tool_controller":
-                    tool_change_seen = True
-                    Path.Log.debug(f"Tool change detected: T{item.data['tool_number']}")
-                    continue
+            # An operation under several fixtures is one Postable, listed once for each:
+            # a changed path goes on a new Postable at this place in the list only
+            for index, item in enumerate(sublist):
+                if item.item_type == "str":
+                    text_block(item.data.get("str", ""))
 
-                if item.path:
+                elif item.path:
+                    commands = item.path.Commands
                     new_commands = []
-                    first_move_processed = False
+                    held_z = []
 
-                    for cmd in item.path.Commands:
-                        # Check if this is a tool change command (M6)
-                        if cmd.Name in Constants.MCODE_TOOL_CHANGE:
-                            new_commands.append(cmd)
-                            tool_change_seen = True
-                            first_move_processed = False
-                            Path.Log.debug("M6 tool change detected in operation")
-                            continue
+                    for cmd in commands:
+                        if cmd.Name in Constants.GCODE_DISTANCE_MODE:
+                            incremental = cmd.Name in Constants.GCODE_INCREMENTAL
+                        elif cmd.Name.startswith(Constants.GCODE_BARE_T[0]):
+                            word = _CODE_WORD.fullmatch(cmd.Name)
+                            prepped = float(word[2]) if word else None
+                        if rotary_mode and cmd.Parameters.keys() & {"A", "B", "C"}:
+                            incremental = rotary_mode == "G91"
 
-                        # Check if this is the first move after tool change
-                        if (
-                            tool_change_seen
-                            and not first_move_processed
-                            and cmd.Name in Constants.GCODE_MOVE_ALL
-                        ):
-                            # Check if this move has both XY and Z components
-                            has_xy = "X" in cmd.Parameters or "Y" in cmd.Parameters
-                            has_z = "Z" in cmd.Parameters
+                        if cmd.Name.startswith("("):
+                            pass
 
-                            if has_xy and has_z:
-                                Path.Log.debug(
-                                    f"Decomposing first move after tool change: {cmd.Name}"
-                                )
+                        elif cmd.Name in Constants.MCODE_TOOL_CHANGE:
+                            holding = bool(held_z)
+                            new_commands.extend(held_z)
+                            held_z = []
+                            if tool_change(cmd.Parameters.get("T", prepped)):
+                                tool_change_seen = True
+                            elif holding:
+                                tool_change_seen = False
+                            for text in after_m6(item, cmd):
+                                text_block(text)
 
-                                # Create XY-only move (first)
-                                xy_params = {}
-                                for param in ["X", "Y", "A", "B", "C"]:
-                                    if param in cmd.Parameters:
-                                        xy_params[param] = cmd.Parameters[param]
+                        elif not tool_change_seen:
+                            pass
 
-                                if xy_params:
-                                    xy_cmd = Path.Command(cmd.Name, xy_params)
-                                    new_commands.append(xy_cmd)
-                                    Path.Log.debug(f"  XY move: {cmd.Name} {xy_params}")
+                        elif cmd.Name in Constants.GCODE_MOVE_RAPID:
+                            params = cmd.Parameters
+                            z = params.get("Z")
+                            rotary_ok = not params.keys() & {"A", "B", "C"} or (
+                                rotary_blocks_cross
+                                if held_z or z is not None
+                                else rotary_blocks_pass
+                            )
+                            if (
+                                not incremental
+                                and "W" not in params
+                                and (z is None or not held_z or z <= held_z[-1].Parameters["Z"])
+                                and rotary_ok
+                            ):
+                                if z is not None:
+                                    rest = {k: v for k, v in params.items() if k != "Z"}
+                                    if rest.keys() & set(level):
+                                        new_commands.append(
+                                            Path.Command(cmd.Name, rest, cmd.Annotations)
+                                        )
+                                        z_params = {
+                                            k: v for k, v in params.items() if k not in level
+                                        }
+                                        cmd = Path.Command(cmd.Name, z_params, cmd.Annotations)
+                                    held_z.append(cmd)
+                                else:
+                                    new_commands.append(cmd)
+                                if "X" in params or "Y" in params:
+                                    new_commands.extend(held_z)
+                                    held_z = []
+                                    tool_change_seen = False
+                                continue
 
-                                # Create Z-only move (second)
-                                z_params = {"Z": cmd.Parameters["Z"]}
-                                # Preserve other non-XY parameters (like F, S, etc.)
-                                for param in cmd.Parameters:
-                                    if param not in ["X", "Y", "Z", "A", "B", "C"]:
-                                        z_params[param] = cmd.Parameters[param]
+                            if not rotary_ok:
+                                warn(" ".join(text for text in rotary_blocks if text))
+                            new_commands.extend(held_z)
+                            held_z = []
+                            tool_change_seen = False
 
-                                z_cmd = Path.Command(cmd.Name, z_params)
-                                new_commands.append(z_cmd)
-                                Path.Log.debug(f"  Z move: {cmd.Name} {z_params}")
+                        elif _code(cmd.Name) in (
+                            _XY_BEFORE_Z_CROSS if held_z else _XY_BEFORE_Z_PASS
+                        ) and not (cmd.Parameters.keys() & {*level, "Z", "W"}):
+                            pass
 
-                                first_move_processed = True
-                                tool_change_seen = False  # Reset after decomposing the move
-                            else:
-                                # Move doesn't have both XY and Z, just add it as-is
-                                new_commands.append(cmd)
-                                if has_xy or has_z:
-                                    first_move_processed = True
-                                    tool_change_seen = False  # Reset after processing any move
                         else:
-                            # Not the first move or not a move command
-                            new_commands.append(cmd)
+                            new_commands.extend(held_z)
+                            held_z = []
+                            tool_change_seen = False
 
-                    if len(new_commands) != len(item.path.Commands):
-                        item.path = Path.Path(new_commands)
+                        new_commands.append(cmd)
+
+                    if held_z:
+                        new_commands.extend(held_z)
+                        tool_change_seen = False
+
+                    if len(new_commands) != len(commands) or any(
+                        new is not old for new, old in zip(new_commands, commands)
+                    ):
+                        sublist[index] = replace(item, path=Path.Path(new_commands))
                         Path.Log.debug(f"Updated path for {item.label}")
+
+                for text in after_item.get(item.item_type, []):
+                    text_block(text)
 
     def _expand_bcnc_commands(self, postables):
         """Inject or remove bCNC block annotation commands.
@@ -1930,9 +2130,10 @@ class PostProcessor:
     def _expand_tool_length_offset_post_command(self, item, command):
         """override in a PP if your TLO is different.
         return a list of Path.Commands
+        _expand_xy_before_z also calls it, to see what will follow each M6:
+        return the commands and change nothing else.
         """
         tool_num = command.Parameters["T"]
-        Path.Log.debug(f"Added G43 H{tool_num} after M6 in operation {item.label}")
         return [Path.Command("G43", {"H": tool_num}, {Constants.ANNOT_ADDED_TLO: True})]
 
     def _expand_tool_change(self, postables):
@@ -3067,8 +3268,8 @@ class PostProcessor:
         self._expand_split_arcs(postables)
         self._expand_spindle_wait(postables)
         self._expand_coolant_delay(postables)
-        self._expand_translate_rapids(postables)
         self._expand_xy_before_z(postables)
+        self._expand_translate_rapids(postables)
         self._expand_tool_change(postables)
 
         postables = self._expand_post_item(postables)
