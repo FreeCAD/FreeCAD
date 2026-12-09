@@ -438,6 +438,80 @@ void fetchPythonErrorState()
     }
 }
 
+/// Set sys.executable to linked python interpreter.
+bool configSetSysExecutable(PyConfig& config)
+{
+    // Only sys.executable is overridden, keep program_name.
+    const auto python_exe = getPythonExecutablePath();
+    if (python_exe) {
+        const std::wstring python_exe_wide = python_exe->wstring();
+        PyStatus status = PyConfig_SetString(&config, &config.executable, python_exe_wide.c_str());
+        if (PyStatus_Exception(status)) {
+            throw Base::RuntimeError("Failed to set config");
+        }
+        return true;
+    }
+    return false;
+}
+
+void clearPySysExecutable()
+{
+    // CPython resolves an empty config.executable to the program name during path
+    // configuration; restore "no interpreter found" for Python code.
+    Py::Object emptyExecutable = Py::asObject(PyUnicode_FromString(""));
+    if (!emptyExecutable.isNull()) {
+        for (const char* name : {"executable", "_base_executable"}) {
+            if (PySys_SetObject(name, emptyExecutable.ptr()) < 0) {
+                PyErr_Clear();
+            }
+        }
+    }
+}
+
+/// Apply the bytecode cache location explicitly.
+void configSetPyCachePrefix(PyConfig& config)
+{
+#ifdef FC_OS_WIN32
+    const wchar_t* pycachePrefix = _wgetenv(L"PYTHONPYCACHEPREFIX");
+    if (pycachePrefix && *pycachePrefix) {
+        PyStatus status = PyConfig_SetString(&config, &config.pycache_prefix, pycachePrefix);
+#else
+    const char* pycachePrefix = getenv("PYTHONPYCACHEPREFIX");
+    if (pycachePrefix && *pycachePrefix) {
+        PyStatus status = PyConfig_SetBytesString(&config, &config.pycache_prefix, pycachePrefix);
+#endif
+        if (PyStatus_Exception(status)) {
+            throw Base::RuntimeError("Failed to set pycache prefix");
+        }
+    }
+}
+
+/// If FreeCAD was run from within a Python virtual environment, ensure that the site-packages
+/// directory from that environment is used.
+void configVirtualEnvironment()
+{
+#ifdef FC_OS_WIN32
+    const wchar_t* virtualenv = _wgetenv(L"VIRTUAL_ENV");
+    const fs::path libDir = fs::path("Lib");
+#else
+    const char* virtualenv = getenv("VIRTUAL_ENV");
+    const fs::path libDir = fs::path("lib")
+        / std::format("python{}.{}", PY_MAJOR_VERSION, PY_MINOR_VERSION);
+#endif
+    if (virtualenv && *virtualenv) {
+        const fs::path sitePackages = fs::path(virtualenv) / libDir / "site-packages";
+        const std::wstring location = sitePackages.wstring();
+        Py::Object venvLocation = Py::asObject(
+            PyUnicode_FromWideChar(location.c_str(), static_cast<Py_ssize_t>(location.size()))
+        );
+        PyObject* path = PySys_GetObject("path");
+        if (venvLocation.isNull() || path == nullptr) {
+            throw Base::RuntimeError("Failed to configure virtual environment");
+        }
+        Py::List(path).append(venvLocation);
+    }
+}
+
 }  // namespace
 
 // ---------------------------------------------------------
@@ -1026,67 +1100,18 @@ void initInterpreter(int argc, char* argv[])
         throw Base::RuntimeError("Failed to set config");
     }
 
-    const auto python_exe = getPythonExecutablePath();
-
-    // Only sys.executable is overridden, keep program_name.
-    if (python_exe) {
-        const std::wstring python_exe_wide = python_exe->wstring();
-        status = PyConfig_SetString(&config, &config.executable, python_exe_wide.c_str());
-        if (PyStatus_Exception(status)) {
-            throw Base::RuntimeError("Failed to set config");
-        }
-    }
-
-    // The isolated config ignores the environment, so apply the bytecode location explicitly
-# ifdef FC_OS_WIN32
-    const wchar_t* pycachePrefix = _wgetenv(L"PYTHONPYCACHEPREFIX");
-    if (pycachePrefix && *pycachePrefix) {
-        status = PyConfig_SetString(&config, &config.pycache_prefix, pycachePrefix);
-# else
-    const char* pycachePrefix = getenv("PYTHONPYCACHEPREFIX");
-    if (pycachePrefix && *pycachePrefix) {
-        status = PyConfig_SetBytesString(&config, &config.pycache_prefix, pycachePrefix);
-# endif
-        if (PyStatus_Exception(status)) {
-            throw Base::RuntimeError("Failed to set pycache prefix");
-        }
-    }
+    const auto sysExecutableFound = configSetSysExecutable(config);
+    configSetPyCachePrefix(config);
 
     status = Py_InitializeFromConfig(&config);
     if (PyStatus_Exception(status)) {
         throw Base::RuntimeError("Failed to init from config");
     }
 
-    // CPython resolves an empty config.executable to the program name during path
-    // configuration; restore "no interpreter found" for Python code.
-    if (!python_exe) {
-        Py::Object emptyExecutable = Py::asObject(PyUnicode_FromString(""));
-        if (!emptyExecutable.isNull()) {
-            for (const char* name : {"executable", "_base_executable"}) {
-                if (PySys_SetObject(name, emptyExecutable.ptr()) < 0) {
-                    PyErr_Clear();
-                }
-            }
-        }
+    if (!sysExecutableFound) {
+        clearPySysExecutable();
     }
-
-    // If FreeCAD was run from within a Python virtual environment, ensure that the site-packages
-    // directory from that environment is used.
-    const char* virtualenv = std::getenv("VIRTUAL_ENV");
-    if (virtualenv) {
-        PyConfig_Read(&config);
-        const fs::path sitePackages = fs::path(virtualenv) / "lib"
-            / std::format("python{}.{}", PY_MAJOR_VERSION, PY_MINOR_VERSION) / "site-packages";
-        const std::wstring location = sitePackages.wstring();
-        Py::Object venvLocation = Py::asObject(
-            PyUnicode_FromWideChar(location.c_str(), static_cast<Py_ssize_t>(location.size()))
-        );
-        PyObject* path = PySys_GetObject("path");
-        if (venvLocation.isNull() || path == nullptr) {
-            throw Base::RuntimeError("Failed to configure virtual environment");
-        }
-        Py::List(path).append(venvLocation);
-    }
+    configVirtualEnvironment();
 }
 }  // namespace
 
