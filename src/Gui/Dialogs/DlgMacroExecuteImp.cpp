@@ -539,6 +539,7 @@ void DlgMacroExecuteImp::onCreateButtonClicked()
             auto editor = new PythonEditor();
             editor->setWindowIcon(Gui::BitmapFactory().iconFromTheme("applications-python"));
             auto edit = new PythonEditorView(editor, getMainWindow());
+            edit->setDisplayName(PythonEditorView::FileName);
             edit->open(fi.absoluteFilePath());
             getMainWindow()->appendRecentMacro(fi.absoluteFilePath());
             edit->setWindowTitle(QStringLiteral("%1[*]").arg(fn));
