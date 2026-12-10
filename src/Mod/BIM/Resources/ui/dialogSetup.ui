@@ -507,32 +507,97 @@
            </property>
            <item>
             <property name="text">
-             <string>All rights reserved (no specific license)</string>
+             <string>All rights reserved</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string notr="true">CC-BY</string>
+             <string>Creative Commons Attribution 4.0</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string notr="true">CC-BY-SA</string>
+             <string>Creative Commons Attribution-ShareAlike 4.0</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string notr="true">CC-BY-NC</string>
+             <string>Creative Commons Attribution-NoDerivatives 4.0</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string notr="true">CC-BY-SA-NC</string>
+             <string>Creative Commons Attribution-NonCommercial 4.0</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string/>
+             <string>Creative Commons Attribution-NonCommercial-ShareAlike 4.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Creative Commons Attribution-NonCommercial-NoDerivatives 4.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Creative Commons Attribution 3.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Creative Commons Attribution-ShareAlike 3.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Creative Commons Attribution-NoDerivatives 3.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Creative Commons Attribution-NonCommercial 3.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Creative Commons Attribution-NonCommercial-ShareAlike 3.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Creative Commons Attribution-NonCommercial-NoDerivatives 3.0</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Public Domain</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>FreeArt</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>CERN Open Hardware Licence strongly-reciprocal</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>CERN Open Hardware Licence weakly-reciprocal</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>CERN Open Hardware Licence permissive</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>GNU General Public License 3.0 or later</string>
             </property>
            </item>
           </widget>
