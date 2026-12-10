@@ -212,13 +212,35 @@ class BIM_Setup:
             "prefAuthor", author
         )
         lic = self.form.settingLicense.currentIndex()
-        lic = [0, 1, 2, 4, 5][lic]  # less choices in our simplified dialog
+        # Same license list (and order) as Preferences > Document,
+        # see src/App/License.h
+        license_urls = [
+            "https://en.wikipedia.org/wiki/All_rights_reserved",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://creativecommons.org/licenses/by-sa/4.0/",
+            "https://creativecommons.org/licenses/by-nd/4.0/",
+            "https://creativecommons.org/licenses/by-nc/4.0/",
+            "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "https://creativecommons.org/licenses/by/3.0/",
+            "https://creativecommons.org/licenses/by-sa/3.0/",
+            "https://creativecommons.org/licenses/by-nd/3.0/",
+            "https://creativecommons.org/licenses/by-nc/3.0/",
+            "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+            "https://creativecommons.org/licenses/by-nc-nd/3.0/",
+            "https://en.wikipedia.org/wiki/Public_domain",
+            "https://artlibre.org/licence/lal",
+            "https://cern-ohl.web.cern.ch/",
+            "https://cern-ohl.web.cern.ch/",
+            "https://cern-ohl.web.cern.ch/",
+            "https://www.gnu.org/licenses/gpl-3.0.html",
+        ]
         FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Document").SetInt(
             "prefLicenseType", lic
         )
         FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Document").SetString(
-            "prefLicenseUrl", ""
-        )  # TODO - set correct license URL
+            "prefLicenseUrl", license_urls[lic] if 0 <= lic < len(license_urls) else ""
+        )
         newdoc = self.form.settingNewdocument.isChecked()
         FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Document").SetBool(
             "CreateNewDoc", newdoc
@@ -458,9 +480,9 @@ class BIM_Setup:
             lic = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Document").GetInt(
                 "prefLicenseType", 0
             )
-            lic = [0, 1, 2, 1, 3, 4, 1, 1, 2, 1, 3, 4, 1, 0, 0, 0, 0, 0, 0][
-                lic
-            ]  # less choices in our simplified dialog
+            # Same license list (and order) as Preferences > Document,
+            # see src/App/License.h; clamp values from older versions
+            lic = max(0, min(lic, 18))
             newdoc = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Document").GetBool(
                 "CreateNewDoc", False
             )
