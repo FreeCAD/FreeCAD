@@ -645,9 +645,7 @@ void Sketch::calculateDependentParametersElements()
             auto element = param2geoelement.find(groups[i][j]);
 
             if (element != param2geoelement.end()) {
-                pDependencyGroups[i].insert(
-                    std::pair(element->second.geoId, element->second.pos)
-                );
+                pDependencyGroups[i].insert(std::pair(element->second.geoId, element->second.pos));
             }
         }
     }
@@ -864,8 +862,8 @@ int Sketch::addGeometry(
 
 void Sketch::registerPointParameters(int geoId, PointPos pos, const GCS::Point& point, int index)
 {
-    param2geoelement.emplace(point.x, GeometryParameter{geoId, pos, index, 0});
-    param2geoelement.emplace(point.y, GeometryParameter{geoId, pos, index + 1, 1});
+    param2geoelement.emplace(point.x, GeometryParameter {geoId, pos, index, 0});
+    param2geoelement.emplace(point.y, GeometryParameter {geoId, pos, index + 1, 1});
 }
 
 int Sketch::addPoint(const Part::GeomPoint& point, bool fixed)
@@ -1037,9 +1035,9 @@ int Sketch::addArc(const Part::GeomArcOfCircle& circleSegment, bool fixed)
         registerPointParameters(geoId, PointPos::start, p1);
         registerPointParameters(geoId, PointPos::end, p2);
         registerPointParameters(geoId, PointPos::mid, p3);
-        param2geoelement.emplace(r, GeometryParameter{geoId, PointPos::none, 0});
-        param2geoelement.emplace(a1, GeometryParameter{geoId, PointPos::none, 1});
-        param2geoelement.emplace(a2, GeometryParameter{geoId, PointPos::none, 2});
+        param2geoelement.emplace(r, GeometryParameter {geoId, PointPos::none, 0});
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 1});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 2});
     }
 
     // return the position of the newly added geometry
@@ -1137,9 +1135,9 @@ int Sketch::addArcOfEllipse(const Part::GeomArcOfEllipse& ellipseSegment, bool f
         registerPointParameters(geoId, PointPos::end, p2);
         registerPointParameters(geoId, PointPos::mid, p3);
         registerPointParameters(geoId, PointPos::none, {f1X, f1Y});
-        param2geoelement.emplace(rmin, GeometryParameter{geoId, PointPos::none, 2});
-        param2geoelement.emplace(a1, GeometryParameter{geoId, PointPos::none, 3});
-        param2geoelement.emplace(a2, GeometryParameter{geoId, PointPos::none, 4});
+        param2geoelement.emplace(rmin, GeometryParameter {geoId, PointPos::none, 2});
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 3});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 4});
     }
 
     // return the position of the newly added geometry
@@ -1235,9 +1233,9 @@ int Sketch::addArcOfHyperbola(const Part::GeomArcOfHyperbola& hyperbolaSegment, 
         registerPointParameters(geoId, PointPos::end, p2);
         registerPointParameters(geoId, PointPos::mid, p3);
         registerPointParameters(geoId, PointPos::none, {f1X, f1Y});
-        param2geoelement.emplace(rmin, GeometryParameter{geoId, PointPos::none, 2});
-        param2geoelement.emplace(a1, GeometryParameter{geoId, PointPos::none, 3});
-        param2geoelement.emplace(a2, GeometryParameter{geoId, PointPos::none, 4});
+        param2geoelement.emplace(rmin, GeometryParameter {geoId, PointPos::none, 2});
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 3});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 4});
     }
 
 
@@ -1324,8 +1322,8 @@ int Sketch::addArcOfParabola(const Part::GeomArcOfParabola& parabolaSegment, boo
         registerPointParameters(geoId, PointPos::end, p2);
         registerPointParameters(geoId, PointPos::mid, p3);
         registerPointParameters(geoId, PointPos::none, p4);
-        param2geoelement.emplace(a1, GeometryParameter{geoId, PointPos::none, 2});
-        param2geoelement.emplace(a2, GeometryParameter{geoId, PointPos::none, 3});
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 2});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 3});
     }
 
     // return the position of the newly added geometry
@@ -1409,7 +1407,7 @@ int Sketch::addBSpline(const Part::GeomBSplineCurve& bspline, bool fixed)
         sweights.push_back(params[params.size() - 1]);
 
         if (!fixed) {
-            param2geoelement.emplace(r, GeometryParameter{int(Geoms.size()), PointPos::none, i++});
+            param2geoelement.emplace(r, GeometryParameter {int(Geoms.size()), PointPos::none, i++});
         }
     }
 
@@ -1546,7 +1544,7 @@ int Sketch::addCircle(const Part::GeomCircle& cir, bool fixed)
     if (!fixed) {
         const int geoId = int(Geoms.size()) - 1;
         registerPointParameters(geoId, PointPos::mid, p1);
-        param2geoelement.emplace(r, GeometryParameter{geoId, PointPos::none, 0});
+        param2geoelement.emplace(r, GeometryParameter {geoId, PointPos::none, 0});
     }
 
     // return the position of the newly added geometry
@@ -1610,7 +1608,7 @@ int Sketch::addEllipse(const Part::GeomEllipse& elip, bool fixed)
         const int geoId = int(Geoms.size()) - 1;
         registerPointParameters(geoId, PointPos::mid, c);
         registerPointParameters(geoId, PointPos::none, {f1X, f1Y});
-        param2geoelement.emplace(rmin, GeometryParameter{geoId, PointPos::none, 2});
+        param2geoelement.emplace(rmin, GeometryParameter {geoId, PointPos::none, 2});
     }
 
     // return the position of the newly added geometry
@@ -4504,8 +4502,7 @@ void Sketch::tryRigidTranslation(const std::vector<Constraint*>& constraints, in
     // Coincident endpoints move together. A point on a guide can slide freely.
     boost::disjoint_sets_with_storage<> components(internalCount);
     for (auto* c : constraints) {
-        if (c->isActive && c->isDriving
-            && (c->Type == Coincident || c->Type == InternalAlignment)
+        if (c->isActive && c->isDriving && (c->Type == Coincident || c->Type == InternalAlignment)
             && c->First >= 0 && c->First < internalCount && c->Second >= 0
             && c->Second < internalCount) {
             components.union_set(c->First, c->Second);
@@ -4607,14 +4604,20 @@ bool Sketch::hasNewlyDegenerateWire() const
     std::vector<bool> visited(Geoms.size(), false);
     std::vector<int> wire;
     std::vector<Vector3d> vertices;
-    enum class WireShape { Regular, Flat, MergedCorners };
+    enum class WireShape
+    {
+        Regular,
+        Flat,
+        MergedCorners
+    };
     auto wireShape = [&](bool original) {
         vertices.clear();
         for (int end : wire) {
             const int id = end / 2;
             const auto pos = end % 2 ? PointPos::end : PointPos::start;
-            vertices.push_back(original ? SketchGeometryType::getPoint(Geoms[id].geo, pos)
-                                        : getPoint(id, pos));
+            vertices.push_back(
+                original ? SketchGeometryType::getPoint(Geoms[id].geo, pos) : getPoint(id, pos)
+            );
         }
         const auto& origin = vertices.front();
         const auto farthest = std::ranges::max_element(vertices, {}, [&](const Vector3d& p) {
@@ -4622,8 +4625,8 @@ bool Sketch::hasNewlyDegenerateWire() const
         });
         const auto chord = *farthest - origin;
         const bool flat = chord.Sqr() == 0 || std::ranges::all_of(vertices, [&](const Vector3d& p) {
-            return p.DistanceToLine(origin, chord) <= Precision::Confusion();
-        });
+                              return p.DistanceToLine(origin, chord) <= Precision::Confusion();
+                          });
         if (hasCoincidentVertices(vertices)) {
             return WireShape::MergedCorners;
         }

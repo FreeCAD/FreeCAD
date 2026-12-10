@@ -286,7 +286,9 @@ class TestSketcherSolver(unittest.TestCase):
                     pos = 3
                 if subject == "circle with coincident point":
                     companion = sketch.addGeometry(Part.Point(vec(20, 0)))
-                    sketch.addConstraint(Sketcher.Constraint("Coincident", moving, pos, companion, 1))
+                    sketch.addConstraint(
+                        Sketcher.Constraint("Coincident", moving, pos, companion, 1)
+                    )
                 sketch.addConstraint(Sketcher.Constraint("PointOnObject", moving, pos, guide))
                 x = sketch.addConstraint(Sketcher.Constraint("DistanceX", moving, pos, 20.0))
                 self.Doc.recompute()
@@ -372,10 +374,14 @@ class TestSketcherSolver(unittest.TestCase):
                 if closed:
                     sketch.addGeometry(Part.LineSegment(tip, a))
                     sketch.addConstraint([c("Coincident", 1, 2, 2, 1), c("Coincident", 2, 2, 0, 1)])
-                sketch.addConstraint([
-                    c("Coincident", 0, 1, -1, 1), c("Horizontal", 0),
-                    c("Distance", 0, 10.0), c("DistanceX", 1, 2, 5.0),
-                ])
+                sketch.addConstraint(
+                    [
+                        c("Coincident", 0, 1, -1, 1),
+                        c("Horizontal", 0),
+                        c("Distance", 0, 10.0),
+                        c("DistanceX", 1, 2, 5.0),
+                    ]
+                )
                 height = sketch.addConstraint(c("DistanceY", 1, 2, 8.0))
                 self.Doc.recompute()
                 zero = App.Units.Quantity("0 mm")
@@ -396,15 +402,22 @@ class TestSketcherSolver(unittest.TestCase):
         sketch = self.Doc.addObject("Sketcher::SketchObject", "FourBar")
         base, arm = vec(10, 0), vec(4.8, 3.6)
         corners = [vec(0, 0), base, base + arm, arm]
-        sketch.addGeometry([Part.LineSegment(p, q) for p, q in zip(corners, corners[1:] + corners[:1])])
+        sketch.addGeometry(
+            [Part.LineSegment(p, q) for p, q in zip(corners, corners[1:] + corners[:1])]
+        )
         center = sketch.addGeometry(Part.Point((base + arm) * 0.5), True)
         c = Sketcher.Constraint
         sketch.addConstraint([c("Coincident", i, 2, (i + 1) % 4, 1) for i in range(4)])
-        sketch.addConstraint([
-            c("Coincident", 0, 1, -1, 1), c("Horizontal", 0),
-            c("Distance", 0, 10.0), c("Distance", 1, 6.0),
-            c("Symmetric", 0, 1, 2, 1, center, 1), c("Symmetric", 1, 1, 3, 1, center, 1),
-        ])
+        sketch.addConstraint(
+            [
+                c("Coincident", 0, 1, -1, 1),
+                c("Horizontal", 0),
+                c("Distance", 0, 10.0),
+                c("Distance", 1, 6.0),
+                c("Symmetric", 0, 1, 2, 1, center, 1),
+                c("Symmetric", 1, 1, 3, 1, center, 1),
+            ]
+        )
         angle = sketch.addConstraint(c("Angle", 1, atan2(arm.y, arm.x)))
         self.Doc.recompute()
         for degrees in (5, 0, -5, 0, 30):
