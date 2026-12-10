@@ -2042,11 +2042,18 @@ protected:
             return existingGeoId;
         }
 
+        bool openedHere = false;
         try {
-            openCommand(QT_TRANSLATE_NOOP("Command", "Add external geometry"));
+            // Keep the addition inside the tool's transaction. If the user
+            // cancels without applying a constraint, DrawSketchHandler::deactivate()
+            // aborts that transaction and the geometry goes with it. Committing
+            // here (as before) left the point behind on cancel, which is #34415.
+            if (!Gui::Command::hasPendingCommand()) {
+                openCommand(QT_TRANSLATE_NOOP("Command", "Add external geometry"));
+                openedHere = true;
+            }
             const int externalGeoId =
                 addProjectedExternalReference(sketchgui->getSketchObject(), source, subName);
-            commitCommand();
             if (externalGeoId != GeoEnum::GeoUndef) {
                 return externalGeoId;
             }
@@ -2055,7 +2062,9 @@ protected:
             Gui::NotifyError(sketchgui,
                              QT_TRANSLATE_NOOP("Notifications", "Error"),
                              QT_TRANSLATE_NOOP("Notifications", "Failed to add external geometry"));
-            abortCommand();
+            if (openedHere) {
+                abortCommand();
+            }
             return GeoEnum::GeoUndef;
         }
 
