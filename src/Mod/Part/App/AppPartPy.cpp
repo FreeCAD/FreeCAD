@@ -331,7 +331,7 @@ PartExport std::list<TopoDS_Edge> sort_Edges(double tol3d, std::list<TopoDS_Edge
     gp_Pnt chainStart = sorted.front().vStart;
     gp_Pnt chainEnd = sorted.back().vEnd;
 
-    while (!edge_points.empty() && chainEnd.SquareDistance(chainStart) > tol3d) {
+    while (!edge_points.empty()) {
         // search for adjacent edge
         std::list<EdgePoints>::iterator pEI;
         for (pEI = edge_points.begin(); pEI != edge_points.end(); ++pEI) {
@@ -363,6 +363,13 @@ PartExport std::list<TopoDS_Edge> sort_Edges(double tol3d, std::list<TopoDS_Edge
             break;
         }
         edge_points.erase(pEI);
+        if (chainEnd.SquareDistance(chainStart) <= tol3d) {
+            // Exit early if the polyline is closed.
+            // Note that this only applies for loops of > 1 edge. Also note it may not apply if the
+            // loop has a lead-in/out, depending on search order. Perhaps this behavior should be
+            // improved in a future PR
+            break;
+        }
     }
     const bool closed = chainEnd.SquareDistance(chainStart) <= tol3d;
 
