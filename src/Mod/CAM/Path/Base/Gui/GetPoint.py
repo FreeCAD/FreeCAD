@@ -68,6 +68,7 @@ class TaskPanel:
         self.pointCbClick = None
         self.pointCbMove = None
         self.pointWhenDone = None
+        self.frame = FreeCAD.Placement()
         self.escape = None
         self.view = None
 
@@ -100,15 +101,17 @@ class TaskPanel:
             self.formPoint.removeAction(self.escape)
             self.escape = None
 
-    def getPoint(self, whenDone, start=None):
-        """getPoint(whenDone, start=None) ... invoke Snapper and call whenDone when a point is entered or the user cancels the operation.
+    def getPoint(self, whenDone, start=None, frame=FreeCAD.Placement()):
+        """getPoint(whenDone, start=None, frame=Placement()) ... invoke Snapper and call whenDone when a point is entered or the user cancels the operation.
         whenDone(point, obj) is called either with a point and the object on which the point lies if the user set the point,
         or None and None if the user cancelled the operation.
         start is an optional Vector indicating from where to start Snapper. This is mostly used when editing existing points. Snapper also
         creates a dotted line indicating from where the original point started from.
         If start is specified the Snapper UI is closed on the first point the user enters. If start remains None, then Snapper is kept open
         until the user explicitly closes Snapper. This lets the user enter multiple points in quick succession.
+        The coordinates are shown and entered in frame; start and the point given to whenDone are in the document's.
         """
+        self.frame = frame
 
         # there's no get point without Snapper, if it's not loaded, need to do that explicitly
         if not hasattr(FreeCADGui, "Snapper"):
@@ -116,9 +119,10 @@ class TaskPanel:
 
         def displayPoint(p):
             self.point = p
-            self.formPoint.XGlobal.setProperty("rawValue", p.x)
-            self.formPoint.YGlobal.setProperty("rawValue", p.y)
-            self.formPoint.ZGlobal.setProperty("rawValue", p.z)
+            shown = frame.inverse().multVec(p)
+            self.formPoint.XGlobal.setProperty("rawValue", shown.x)
+            self.formPoint.YGlobal.setProperty("rawValue", shown.y)
+            self.formPoint.ZGlobal.setProperty("rawValue", shown.z)
             self.formPoint.XGlobal.setFocus()
             self.formPoint.XGlobal.selectAll()
 
@@ -176,7 +180,7 @@ class TaskPanel:
         if start:
             displayPoint(start)
         else:
-            displayPoint(FreeCAD.Vector(0, 0, 0))
+            displayPoint(frame.Base)
 
         self.view = Draft.get3DView()
         self.pointCbClick = self.view.addEventCallbackPivy(
@@ -249,4 +253,4 @@ class TaskPanel:
             x = FreeCAD.Units.Quantity(self.formPoint.XGlobal.text()).Value
             y = FreeCAD.Units.Quantity(self.formPoint.YGlobal.text()).Value
             z = FreeCAD.Units.Quantity(self.formPoint.ZGlobal.text()).Value
-            self.pt = FreeCAD.Vector(x, y, z)
+            self.pt = self.frame.multVec(FreeCAD.Vector(x, y, z))

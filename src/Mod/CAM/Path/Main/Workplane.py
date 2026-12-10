@@ -226,7 +226,10 @@ def workplanesOf(job):
     return list(getattr(group, "Group", []) or [])
 
 
-ZeroProperty = "Zero"
+# These live in Path.Base.Util, which workplaneForOp() reads them from
+ZeroProperty = PathUtil.ZeroProperty
+zeroOf = PathUtil.zeroOf
+zeroPlacement = PathUtil.zeroPlacement
 
 
 def setupZero(job):
@@ -277,20 +280,6 @@ def configureZeroView(zero):
         view = getattr(child, "ViewObject", None)
         if view is not None and view.Visibility:
             view.Visibility = False
-
-
-def zeroOf(job):
-    """zeroOf(job) ... the work plane that is job's zero, or None."""
-    return getattr(job, ZeroProperty, None) if job is not None else None
-
-
-def zeroPlacement(job):
-    """zeroPlacement(job) ... where job's program is measured from, in the
-    document: its zero's placement, or the document's origin without one."""
-    zero = zeroOf(job)
-    if zero is None:
-        return FreeCAD.Placement()
-    return FreeCAD.Placement(zero.Placement)
 
 
 def showFromZero(job):

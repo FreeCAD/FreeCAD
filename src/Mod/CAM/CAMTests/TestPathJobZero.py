@@ -40,6 +40,8 @@ import Path.Main.Job as PathJob
 import Path.Main.Stock as PathStock
 import Path.Main.Workplane as PathWorkplane
 import Path.Op.Custom as PathCustom
+import Path.Op.Drilling as PathDrilling
+import Path.Op.Profile as PathProfile
 import CAMTests.PathTestUtils as PathTestUtils
 
 from FreeCAD import Vector
@@ -186,14 +188,15 @@ class TestJobZeroPost(_Job):
         out = self.processor()._expand_workplane_frames([("Job", [item])])
         self.assertCoincide(self.point(out[0][1][0]), Vector(1, 2, -5))
 
-    def test_custom_gcode_on_no_plane_is_measured_from_the_zero(self):
-        """As the 3D view draws it: in the document."""
+    def test_custom_gcode_on_no_plane_is_written_as_typed(self):
+        """It is in the program's coordinates, and drawn from the zero."""
         self.moveZero(10, 20, 5)
         op = PathCustom.Create("Custom", parentJob=self.job)
         self.doc.recompute()
         item = _item(op, [("G1", {"X": 1, "Y": 2, "Z": -5})])
         out = self.processor()._expand_workplane_frames([("Job", [item])])
-        self.assertCoincide(self.point(out[0][1][0]), Vector(-9, -18, -10))
+        self.assertCoincide(self.point(out[0][1][0]), Vector(1, 2, -5))
+        self.assertCoincide(op.Placement.Base, Vector(10, 20, 5))
 
     def test_legacy_post_measures_from_the_zero(self):
         self.moveZero(10, 20, 5)
@@ -217,6 +220,87 @@ class TestJobZeroPost(_Job):
         item = _item(_Op(), [("G1", {"X": 1, "Y": 2, "Z": -5})])
         with self.assertRaises(CAMValueError):
             self.processor(machine)._expand_workplane_frames([("Job", [item])])
+
+
+class TestJobZeroOperations(_Job):
+    """An operation on no work plane works from the zero: it makes the path it would if the part
+    were moved to the document's origin instead."""
+
+    def profile(self):
+        op = PathProfile.Create("Profile", parentJob=self.job)
+        self.doc.recompute()
+        return op
+
+    def test_path_is_that_of_a_moved_part(self):
+        self.moveZero(10, 20, 5)
+        op = self.profile()
+        stored = [c.toGCode() for c in op.Path.Commands]
+        self.assertTrue(op.Placement.isSame(self.job.Zero.Placement, 1e-9))
+        self.assertGreater(len(stored), 10)
+
+        self.tearDown()
+        self.setUp()
+        move = Vector(-10, -20, -5)
+        for obj in self.job.Model.Group + [self.job.Stock]:
+            obj.Placement.move(move)
+        moved = self.profile()
+        self.assertEqual([c.toGCode() for c in moved.Path.Commands], stored)
+
+    def test_heights_are_measured_from_the_zero(self):
+        self.moveZero(0, 0, 20)
+        op = self.profile()
+        top = self.job.Stock.Shape.BoundBox.ZMax - 20
+        self.assertRoughly(op.StartDepth.Value, top)
+        bottom = self.job.Stock.Shape.BoundBox.ZMin - 20
+        self.assertRoughly(op.FinalDepth.Value, bottom)
+        self.assertRoughly(op.SafeHeight.Value, top + 3)
+
+    def test_what_was_typed_stays_on_the_part(self):
+        """Moving the zero leaves the depths and the locations where they are on the part; on a
+        work plane they are measured from it, as before."""
+        plane = PathWorkplane.createWorkplane(self.job)
+        for workplane, depth, x in ((None, -15, -8), (plane, 5, 2)):
+            op = PathDrilling.Create("Drilling", parentJob=self.job)
+            op.Workplane = workplane
+            op.Locations = [Vector(2, 3, 0)]
+            op.setExpression("FinalDepth", None)
+            op.FinalDepth = 5
+            self.moveZero(10, 0, 20)
+            PathJob.carryOperationsToZero(
+                self.job, FreeCAD.Placement(Vector(-10, 0, -20), FreeCAD.Rotation())
+            )
+            self.assertRoughly(op.FinalDepth.Value, depth)
+            self.assertCoincide(op.Locations[0], Vector(x, 3, 0))
+            self.doc.removeObject(op.Name)
+            self.moveZero(0, 0, 0)
+
+    def test_z_correction_is_looked_up_in_the_program(self):
+        """A probe file is in the coordinates the machine measured it in."""
+        import Path.Dressup.Gui.ZCorrect as PathZCorrect
+
+        self.moveZero(100, 200, 0)
+        op = PathCustom.Create("Op", parentJob=self.job)
+        op.Gcode = ["G0 X0 Y0 Z5", "G1 X0 Y0 Z0 F100", "G1 X10 Y0 Z0"]
+        dressup = self.doc.addObject("Path::FeaturePython", "ZCorrect")
+        PathZCorrect.ObjectDressup(dressup)
+        dressup.Base = op
+        self.job.Proxy.addOperation(dressup, op)
+        with tempfile.TemporaryDirectory() as folder:
+            dressup.probefile = os.path.join(folder, "probe.txt")
+            with open(dressup.probefile, "w") as file:
+                file.writelines(f"{x} {y} 1\n" for x in (-5, 5, 15) for y in (-5, 0, 5))
+            self.doc.recompute()
+        self.assertEqual([c.z for c in dressup.Path.Commands if c.Name == "G1"][-1], 1)
+
+    def test_sanity_reports_z_from_the_zero(self):
+        from Path.Main.Sanity.Sanity import CAMSanity
+
+        self.moveZero(0, 0, 20)
+        self.profile()
+        sanity = CAMSanity.__new__(CAMSanity)  # without its pictures
+        sanity.job = self.job
+        lowest = FreeCAD.Units.Quantity(sanity._runData()["jobMinZ"])
+        self.assertRoughly(lowest.Value, -21)
 
 
 class TestJobZeroFixtures(_Job):
@@ -270,7 +354,7 @@ class TestJobZeroHeights(_Job):
 
     def test_program_height_is_measured_from_the_zero(self):
         self.moveZero(10, 20, 5)
-        self.assertRoughly(PathWorkplane.programHeight(self.job, self.drill(), 18), 13)
+        self.assertRoughly(PathWorkplane.programHeight(self.job, self.drill(), 18), 18)
 
     def test_program_height_is_in_the_operation_frame(self):
         self.moveZero(10, 20, 5)

@@ -1778,7 +1778,9 @@ class TaskPanel:
             base.z if z is None else z,
         )
         if not placement.isSame(zero.Placement, 1e-9):
+            move = placement.inverse().multiply(zero.Placement)
             zero.Placement = placement
+            PathJob.carryOperationsToZero(self.obj, move)
             PathWorkplane.showFromZero(self.obj)
 
     def pickedPoint(self):

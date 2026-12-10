@@ -26,6 +26,7 @@ import Path
 import PathScripts.PathUtils as PathUtils
 import Path.Base.Util as PathUtil
 from Path.Dressup.Utils import toolController
+from Path.Main.Workplane import zeroPlacement
 from Path.Op.Util import getCycleTimeEstimate
 import tsp_solver
 
@@ -372,7 +373,7 @@ class ObjectArray:
             obj.CopiesX,
             obj.CopiesY,
             obj.Angle.Value,
-            obj.Centre,
+            zeroPlacement(PathUtils.findParentJob(obj)).multVec(obj.Centre),
             obj.SwapDirection,
             obj.ReverseDirection,
             jitterMagnitude,

@@ -1289,18 +1289,23 @@ def carryOperationPoints(job, move, withModel=()):
         inFrame = _moveInFrame(obj, move, withModel)
         if inFrame is None:
             continue
-        for name in FRAME_POINTS:
-            value = getattr(obj, name, None)
-            if isinstance(value, FreeCAD.Vector):
-                setattr(obj, name, inFrame.multVec(value))
-        for name in FRAME_POINT_LISTS:
-            values = getattr(obj, name, None)
-            if values and all(isinstance(v, FreeCAD.Vector) for v in values):
-                moved = []
-                for value in values:
-                    at = inFrame.multVec(value)
-                    moved.append(FreeCAD.Vector(at.x, at.y, value.z))
-                setattr(obj, name, moved)
+        _carryFramePoints(obj, inFrame)
+
+
+def _carryFramePoints(obj, move):
+    """Move the points obj keeps in its frame by move."""
+    for name in FRAME_POINTS:
+        value = getattr(obj, name, None)
+        if isinstance(value, FreeCAD.Vector):
+            setattr(obj, name, move.multVec(value))
+    for name in FRAME_POINT_LISTS:
+        values = getattr(obj, name, None)
+        if values and all(isinstance(v, FreeCAD.Vector) for v in values):
+            moved = []
+            for value in values:
+                at = move.multVec(value)
+                moved.append(FreeCAD.Vector(at.x, at.y, value.z))
+            setattr(obj, name, moved)
 
 
 def carryOperationHeights(job, move, withModel=()):
@@ -1315,17 +1320,32 @@ def carryOperationHeights(job, move, withModel=()):
     expression are left to be calculated again: every operation is marked to be recomputed."""
     for obj in _operationsOf(job):
         inFrame = _moveInFrame(obj, move, withModel)
-        dz = 0.0
         if inFrame is not None and inFrame.Rotation.isIdentity(1e-9):
-            dz = inFrame.Base.z
-        if abs(dz) > 1e-9:
-            calculated = {name for name, _ in obj.ExpressionEngine}
-            for name in MODEL_HEIGHTS:
-                if name in calculated or not hasattr(obj, name):
-                    continue
-                height = getattr(obj, name)
-                setattr(obj, name, getattr(height, "Value", height) + dz)
+            _carryHeights(obj, inFrame.Base.z)
         obj.touch()
+
+
+def _carryHeights(obj, dz):
+    """Raise the heights obj was given by hand by dz."""
+    if abs(dz) < 1e-9:
+        return
+    calculated = {name for name, _ in obj.ExpressionEngine}
+    for name in MODEL_HEIGHTS:
+        if name in calculated or not hasattr(obj, name):
+            continue
+        height = getattr(obj, name)
+        setattr(obj, name, getattr(height, "Value", height) + dz)
+
+
+def carryOperationsToZero(job, move):
+    """carryOperationsToZero(job, move) ... when the Job's zero is moved, keep the points and the
+    heights given by hand where they are on the part, for the operations and dressups on no work
+    plane, which measure them from the zero: moved by move, the old zero measured from the new."""
+    for obj in _operationsOf(job):
+        if PathUtil.workplaneObjectForOp(obj) is None:
+            _carryFramePoints(obj, move)
+            _carryHeights(obj, move.Base.z)
+            obj.touch()
 
 
 def Create(name, base, templateFile=None):

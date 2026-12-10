@@ -1008,7 +1008,7 @@ class ObjectOp:
         work plane is assigned they can name a depth that is nowhere near the
         stock. Without this the operation fails somewhere deep in a generator,
         or worse succeeds and cuts in the wrong place."""
-        if getattr(self, "_geom_transform_matrix", None) is None:
+        if PathUtil.workplaneObjectForOp(obj) is None:
             return True
         if not (FeatureDepths & self.opFeatures(obj)):
             return True

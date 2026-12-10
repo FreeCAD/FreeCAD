@@ -436,10 +436,12 @@
               <string>Set Origin</string>
              </property>
              <property name="toolTip">
-              <string>Sets the origin point to a selected point: a vertex, the center
+              <string>Sets the per-job origin point to a selected point: a vertex, the center
 of an edge (or arc center), or the center of the selected face.
 The Selection Target buttons control whether the selection comes
-from the model or the stock.</string>
+from the model or the stock.
+Used to arrange several Jobs on one table or fixture.
+Does not move the model, does not affect G10, G28, G30, G53 and G92.</string>
              </property>
              <property name="icon">
               <iconset resource="../Path.qrc">

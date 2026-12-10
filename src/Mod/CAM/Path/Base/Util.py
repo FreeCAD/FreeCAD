@@ -190,6 +190,65 @@ def baseOp(obj):
     return obj
 
 
+def findParentJob(obj):
+    """retrieves a parent job object for an operation or other Path object"""
+    Path.Log.track()
+
+    jobSubNames = ("Operations", "Model", "Stock", "SetupSheet", "Tools", "Workplanes")
+    jobModule = "Path.Main.Job"
+    if getattr(obj, "Proxy", None) and obj.Proxy.__module__ == jobModule:
+        return obj
+
+    # we need to traverse the document tree in reverse order:
+    #
+    #    Job <- Operations <- Dressup <- Operation
+    #        <- Model <- Body
+    #        <- Stock <- Body
+    #        <- SetupSheet
+    #        <- Tools <- ToolController
+    #        <- Workplanes <- Workplane
+
+    for i in obj.InList:
+        if (
+            getattr(i, "Proxy", None)
+            and i.Proxy.__module__ == jobModule
+            and any(obj == getattr(i, prop, None) for prop in jobSubNames)
+        ):
+            return i
+
+        if (
+            (i.isDerivedFrom("App::DocumentObjectGroup") and obj in i.Group)
+            or (i.isDerivedFrom("Path::Feature") and obj == getattr(i, "Base", None))
+            or (
+                i.isDerivedFrom("Path::Feature")
+                and getattr(i, "Proxy", None)
+                and "Path.Tool.Controller" in i.Proxy.__module__
+            )
+        ):
+            grandParent = findParentJob(i)
+            if grandParent is not None:
+                return grandParent
+
+    return None
+
+
+ZeroProperty = "Zero"
+
+
+def zeroOf(job):
+    """zeroOf(job) ... the work plane that is job's zero, or None."""
+    return getattr(job, ZeroProperty, None) if job is not None else None
+
+
+def zeroPlacement(job):
+    """zeroPlacement(job) ... where job's program is measured from, in the
+    document: its zero's placement, or the document's origin without one."""
+    zero = zeroOf(job)
+    if zero is None:
+        return FreeCAD.Placement()
+    return FreeCAD.Placement(zero.Placement)
+
+
 def workplaneForOp(op):
     """workplaneForOp(op) ... returns the effective Workplane of op as a Placement.
 
@@ -200,7 +259,7 @@ def workplaneForOp(op):
     scattered reads cannot.
 
     ``Workplane`` is a link to a named work plane held by the Job. No link
-    means the Job's own XY, which is ordinary Z-up milling. A document
+    means the Job's own XY, its zero's, which is ordinary Z-up milling. A document
     restored but not yet migrated may still carry the older vector or
     placement forms; those are read as they were.
 
@@ -208,9 +267,11 @@ def workplaneForOp(op):
     resolved here through the dressup chain every time and never stored on
     the dressup."""
     op = baseOp(op)
-    wp = getattr(op, "Workplane", None)
-    if wp is None:
+    if not hasattr(op, "Workplane"):
         return FreeCAD.Placement()
+    wp = op.Workplane
+    if wp is None:
+        return zeroPlacement(findParentJob(op))
     if isinstance(wp, FreeCAD.Vector):
         return placementFromToolAxis(wp)
     if isinstance(wp, FreeCAD.Placement):
