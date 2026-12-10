@@ -103,6 +103,7 @@ class DraftDXF(test_base.DraftTestCaseDoc):
         wasShowDialog = hGrp.GetBool("dxfShowDialog", True)
         wasUseLegacyImporter = hGrp.GetBool("dxfUseLegacyImporter", False)
         wasUseLayers = hGrp.GetBool("dxfUseDraftVisGroups", True)
+        wasImportAsDraft = hGrp.GetBool("dxfImportAsDraft", False)
         wasImportMode = hGrp.GetInt("DxfImportMode", 2)
 
         doc = None
@@ -110,8 +111,9 @@ class DraftDXF(test_base.DraftTestCaseDoc):
             hGrp.SetBool("dxfShowDialog", False)
             hGrp.SetBool("dxfUseLegacyImporter", False)
             hGrp.SetBool("dxfUseDraftVisGroups", False)
-            # Editable Draft objects
-            hGrp.SetInt("DxfImportMode", 0)
+            # Editable Draft objects. importDXF.readPreferences() derives DxfImportMode from
+            # this option at the start of every import.
+            hGrp.SetBool("dxfImportAsDraft", True)
             doc = importDXF.open(fixture_path("construction_lines_minsert.dxf"))
 
             group = doc.getObject("Draft_Construction")
@@ -127,6 +129,7 @@ class DraftDXF(test_base.DraftTestCaseDoc):
             hGrp.SetBool("dxfShowDialog", wasShowDialog)
             hGrp.SetBool("dxfUseLegacyImporter", wasUseLegacyImporter)
             hGrp.SetBool("dxfUseDraftVisGroups", wasUseLayers)
+            hGrp.SetBool("dxfImportAsDraft", wasImportAsDraft)
             hGrp.SetInt("DxfImportMode", wasImportMode)
             if doc:
                 App.closeDocument(doc.Name)
