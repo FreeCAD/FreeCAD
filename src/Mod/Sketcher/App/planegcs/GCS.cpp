@@ -1820,6 +1820,11 @@ void System::initSolution(Algorithm alg)
             reducedConstrs.insert(constr);
             double* p_kept = reducedParams[it1->second];
             double* p_replaced = reducedParams[it2->second];
+            // A parameter used only by this equality can take the other value
+            // without disturbing the starting configuration of any other constraint.
+            if (boost::degree(it1->second, g) == 1 && boost::degree(it2->second, g) > 1) {
+                std::swap(p_kept, p_replaced);
+            }
             std::ranges::replace(reducedParams, p_replaced, p_kept);
         }
         for (size_t i = 0; i < plist.size(); ++i) {
@@ -1873,6 +1878,17 @@ void System::initSolution(Algorithm alg)
     }
 
     isInit = true;
+}
+
+std::vector<int> System::unsatisfiedDrivingConstraintTags() const
+{
+    std::vector<int> tags;
+    for (auto* constraint : clist) {
+        if (constraint->isDriving() && !(std::abs(constraint->error()) <= DL_tolf)) {
+            tags.push_back(constraint->getTag());
+        }
+    }
+    return tags;
 }
 
 void System::saveReference()

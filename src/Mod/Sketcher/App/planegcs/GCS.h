@@ -606,6 +606,7 @@ public:
     void declareUnknowns(VEC_pD& params);
     void declareDrivenParams(VEC_pD& params);
     void initSolution(Algorithm alg = DogLeg);
+    std::vector<int> unsatisfiedDrivingConstraintTags() const;
 
     SolveStatus solve(Algorithm alg = DogLeg, bool isRedundantsolving = false);
     SolveStatus solve(VEC_pD& params, Algorithm alg = DogLeg, bool isRedundantsolving = false);
