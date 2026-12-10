@@ -54,8 +54,11 @@ import Path.Main.Stock as PathStock
 import Path.Main.Workplane as PathWorkplane
 import Path.Op.Custom as PathCustom
 import Path.Op.Engrave as PathEngrave
+import Path.Op.Flute as PathFlute
 import Path.Op.MillFace as PathMillFace
 import Path.Op.MillFacing as PathMillFacing
+import Path.Op.Pocket as PathPocket
+import Path.Op.Probe as PathProbe
 import Path.Op.Profile as PathProfile
 import Path.Op.Util as PathOpUtil
 import Path.Op.Vcarve as PathVcarve
@@ -288,6 +291,14 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
         self.assertAlmostEqual(
             min(p.z for p in _cutPoints(PathUtils.getPathWithPlacement(op))), 50.0, places=6
         )
+
+    def test_pocketOfTheWholeModelEndsAtItsBottom(self):
+        op = PathPocket.Create("Pocket", parentJob=self.job)
+        op.Workplane = PathWorkplane.createWorkplane(
+            self.job, placement=FreeCAD.Placement(Vector(0, 0, 50), FreeCAD.Rotation())
+        )
+        self.doc.recompute()
+        self.assertRoughly(op.FinalDepth.Value, -50)
 
     def test_depthEnteredRelativeToThePlaneFollowsThePlane(self):
         """3 below the plane stays 3 below the plane when the plane moves."""
@@ -663,9 +674,9 @@ class TestPlanePathIsThatOfAMovedPart(PathTestUtils.PathTestWithAssets):
         FreeCAD.Placement(Vector(5, 6, 7), FreeCAD.Rotation(Vector(1, 0, 0), 20)),
     )
 
-    def _cut(self, module, tool, placement, plane, face, **props):
-        """The cutting points of module's operation on the part at placement; face, the Z of the
-        face it is on, or None."""
+    def _cut(self, module, tool, placement, plane, base, **props):
+        """The cutting points of module's operation on the part at placement; base, the kind of
+        element it is on and the element's Z, or None."""
         doc = FreeCAD.newDocument("TestPlanePath")
         self.addCleanup(FreeCAD.closeDocument, doc.Name)
         shape = Part.makeBox(60, 40, 20).cut(Part.makeBox(20, 14, 8, Vector(6, 6, 12)))
@@ -683,17 +694,23 @@ class TestPlanePathIsThatOfAMovedPart(PathTestUtils.PathTestWithAssets):
             op.Workplane = PathWorkplane.createWorkplane(job, placement=plane)
         for name, value in props.items():
             setattr(op, name, value)
-        if face is not None:
-            zs = [(f.BoundBox.ZMin, f.BoundBox.ZMax) for f in shape.Faces]
-            op.Base = [(job.Model.Group[0], [f"Face{zs.index((face, face)) + 1}"])]
+        if base is not None:
+            kind, z = base
+            boxes = [element.BoundBox for element in getattr(shape, f"{kind}s")]
+            number = [(bb.ZMin, bb.ZMax) for bb in boxes].index((z, z)) + 1
+            op.Base = [(job.Model.Group[0], [f"{kind}{number}"])]
         doc.recompute()
-        return _cutPoints(op.Path)
+        # a probing move is a cutting one here
+        commands = [
+            Path.Command("G1", c.Parameters) if c.Name == "G38.2" else c for c in op.Path.Commands
+        ]
+        return _cutPoints(Path.Path(commands))
 
-    def _check(self, module, tool, face=None, **props):
+    def _check(self, module, tool, base=None, **props):
         for plane in self.Planes:
             with self.subTest(plane=plane):
-                moved = self._cut(module, tool, plane.inverse(), None, face, **props)
-                onPlane = self._cut(module, tool, FreeCAD.Placement(), plane, face, **props)
+                moved = self._cut(module, tool, plane.inverse(), None, base, **props)
+                onPlane = self._cut(module, tool, FreeCAD.Placement(), plane, base, **props)
                 self.assertTrue(moved, "nothing is cut")
                 self.assertEqual(len(onPlane), len(moved))
                 # Waterline does not always cut its loops in the same order
@@ -702,20 +719,26 @@ class TestPlanePathIsThatOfAMovedPart(PathTestUtils.PathTestWithAssets):
                         self.assertTrue(any(p.isEqual(q, 0.01) for q in others), p)
 
     def test_vcarve(self):
-        self._check(PathVcarve, "60degree_Vbit", face=12)
+        self._check(PathVcarve, "60degree_Vbit", base=("Face", 12))
 
     def test_millFace(self):
-        self._check(PathMillFace, "5mm_Endmill", face=20)
+        self._check(PathMillFace, "5mm_Endmill", base=("Face", 20))
 
     def test_millFaceOfTheStock(self):
-        self._check(PathMillFace, "5mm_Endmill", face=20, BoundaryShape="Stock")
+        self._check(PathMillFace, "5mm_Endmill", base=("Face", 20), BoundaryShape="Stock")
+
+    def test_flute(self):
+        self._check(PathFlute, "6mm_Ball_End", base=("Edge", 12), RampLength=5)
+
+    def test_probe(self):
+        self._check(PathProbe, "probe", PointCountX=3, PointCountY=2)
 
     @unittest.skipIf(ocl is None, "OpenCamLib not available")
     def test_surface(self):
         import Path.Op.Surface as PathSurface
 
         self._check(PathSurface, "6mm_Ball_End", SampleInterval=1)
-        self._check(PathSurface, "6mm_Ball_End", face=12, SampleInterval=1)
+        self._check(PathSurface, "6mm_Ball_End", base=("Face", 12), SampleInterval=1)
         self._check(PathSurface, "6mm_Ball_End", BoundBox="Stock", SampleInterval=1)
 
     @unittest.skipIf(ocl is None, "OpenCamLib not available")
