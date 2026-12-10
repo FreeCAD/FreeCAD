@@ -492,5 +492,7 @@ def applyPlacementToPath(placement, path):
 
         commands.append(t)
     newPath = Path.Path(commands)
+    # the operation-level annotations belong to the toolpath, not to a command: keep them
+    newPath.Annotations = path.Annotations
 
     return newPath

@@ -302,7 +302,14 @@ class LibraryEditor(QWidget):
             # Fetch library assets themselves, not their deep dependencies (toolbits).
             # depth=0 means "fetch this asset, but not its dependencies"
             # The 'fetch' method returns actual Asset objects.
-            libraries = cast(List[Library], cam_assets.fetch(asset_type="toolbitlibrary", depth=0))
+            libraries = cast(
+                List[Library],
+                cam_assets.fetch(
+                    asset_type="toolbitlibrary",
+                    store=cam_assets.get_default_browse_stores(),
+                    depth=0,
+                ),
+            )
         except Exception as e:
             Path.Log.error(f"Failed to fetch toolbit libraries: {e}")
             return
@@ -600,7 +607,7 @@ class LibraryEditor(QWidget):
         Path.Log.info(f"IMPORT CHECK: toolbit_uri={toolbit_uri}")
         existing_toolbit = None
         try:
-            existing_toolbit = cam_assets.get(toolbit_uri, store=["local", "builtin"], depth=0)
+            existing_toolbit = cam_assets.get(toolbit_uri, depth=0)
             Path.Log.info(
                 f"IMPORT CHECK: Toolbit {toolbit.id} already exists, using existing reference"
             )
