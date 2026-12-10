@@ -41,6 +41,7 @@ These tests pin the four things that have to be true for that to hold:
 """
 
 import math
+import unittest
 
 import FreeCAD
 import Part
@@ -49,16 +50,27 @@ import Path
 import Path.Base.Generator.rotation as rotation
 import Path.Base.Util as PathUtil
 import Path.Main.Job as PathJob
+import Path.Main.Stock as PathStock
 import Path.Main.Workplane as PathWorkplane
 import Path.Op.Custom as PathCustom
 import Path.Op.Engrave as PathEngrave
+import Path.Op.MillFace as PathMillFace
 import Path.Op.MillFacing as PathMillFacing
 import Path.Op.Profile as PathProfile
 import Path.Op.Util as PathOpUtil
+import Path.Op.Vcarve as PathVcarve
 import CAMTests.PathTestUtils as PathTestUtils
 import PathScripts.PathUtils as PathUtils
 
 from FreeCAD import Vector
+
+try:
+    import ocl
+except ImportError:
+    try:
+        import opencamlib as ocl
+    except ImportError:
+        ocl = None
 
 
 def _machineCA():
@@ -640,6 +652,80 @@ class TestGenerateInPlaneFrame(PathTestUtils.PathTestBase):
         self.assertRoughly(max(rapids(dressup.Path)), op.ClearanceHeight.Value, 1e-6)
         placed = PathUtils.getPathWithPlacement(dressup)
         self.assertRoughly(max(rapids(placed)), op.ClearanceHeight.Value + 50.0, 1e-6)
+
+
+class TestPlanePathIsThatOfAMovedPart(PathTestUtils.PathTestWithAssets):
+    """An operation on a work plane stores the path it makes on no plane when the part and the
+    stock are moved by the plane's inverse instead."""
+
+    Planes = (
+        FreeCAD.Placement(Vector(17, -9, 33), FreeCAD.Rotation()),
+        FreeCAD.Placement(Vector(5, 6, 7), FreeCAD.Rotation(Vector(1, 0, 0), 20)),
+    )
+
+    def _cut(self, module, tool, placement, plane, face, **props):
+        """The cutting points of module's operation on the part at placement; face, the Z of the
+        face it is on, or None."""
+        doc = FreeCAD.newDocument("TestPlanePath")
+        self.addCleanup(FreeCAD.closeDocument, doc.Name)
+        shape = Part.makeBox(60, 40, 20).cut(Part.makeBox(20, 14, 8, Vector(6, 6, 12)))
+        part = doc.addObject("Part::Feature", "Part")
+        part.Shape = shape
+        part.Placement = placement
+        job = PathJob.Create("Job", [part], None)
+        corner = FreeCAD.Placement(Vector(-2, -2, -2), FreeCAD.Rotation())
+        job.Stock = PathStock.CreateBox(job, Vector(64, 44, 26), placement.multiply(corner))
+        bit = self.assets.get(f"toolbit://{tool}").attach_to_doc(doc=doc)
+        job.Tools.Group[0].Tool = bit
+
+        op = module.Create("Op", parentJob=job)
+        if plane is not None:
+            op.Workplane = PathWorkplane.createWorkplane(job, placement=plane)
+        for name, value in props.items():
+            setattr(op, name, value)
+        if face is not None:
+            zs = [(f.BoundBox.ZMin, f.BoundBox.ZMax) for f in shape.Faces]
+            op.Base = [(job.Model.Group[0], [f"Face{zs.index((face, face)) + 1}"])]
+        doc.recompute()
+        return _cutPoints(op.Path)
+
+    def _check(self, module, tool, face=None, **props):
+        for plane in self.Planes:
+            with self.subTest(plane=plane):
+                moved = self._cut(module, tool, plane.inverse(), None, face, **props)
+                onPlane = self._cut(module, tool, FreeCAD.Placement(), plane, face, **props)
+                self.assertTrue(moved, "nothing is cut")
+                self.assertEqual(len(onPlane), len(moved))
+                # Waterline does not always cut its loops in the same order
+                for points, others in ((onPlane, moved), (moved, onPlane)):
+                    for p in points:
+                        self.assertTrue(any(p.isEqual(q, 0.01) for q in others), p)
+
+    def test_vcarve(self):
+        self._check(PathVcarve, "60degree_Vbit", face=12)
+
+    def test_millFace(self):
+        self._check(PathMillFace, "5mm_Endmill", face=20)
+
+    def test_millFaceOfTheStock(self):
+        self._check(PathMillFace, "5mm_Endmill", face=20, BoundaryShape="Stock")
+
+    @unittest.skipIf(ocl is None, "OpenCamLib not available")
+    def test_surface(self):
+        import Path.Op.Surface as PathSurface
+
+        self._check(PathSurface, "6mm_Ball_End", SampleInterval=1)
+        self._check(PathSurface, "6mm_Ball_End", face=12, SampleInterval=1)
+        self._check(PathSurface, "6mm_Ball_End", BoundBox="Stock", SampleInterval=1)
+
+    @unittest.skipIf(ocl is None, "OpenCamLib not available")
+    def test_waterline(self):
+        import Path.Op.Waterline as PathWaterline
+
+        for algorithm in ("OCL Dropcutter", "Experimental"):
+            props = {"Algorithm": algorithm, "LayerMode": "Multi-pass", "SampleInterval": 1}
+            with self.subTest(algorithm=algorithm):
+                self._check(PathWaterline, "6mm_Ball_End", **props)
 
 
 class TestPostWorkplaneFrames(PathTestUtils.PathTestBase):
