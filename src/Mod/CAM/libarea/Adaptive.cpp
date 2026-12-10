@@ -2511,7 +2511,7 @@ bool Adaptive2d::IsClearPath(const Path64& tp, ClearedArea& cleared, double safe
     Paths64 crossing = Difference(toolShape, cleared.GetCleared(), FillRule::EvenOdd);
     double collisionArea = 0;
     for (auto& p : crossing) {
-        collisionArea += fabs(Area(p));
+        collisionArea += Area(p);
     }
     Perf_IsClearPath.Stop();
     return collisionArea < 1.0;
@@ -4050,8 +4050,7 @@ void Adaptive2d::ProcessPolyNode(
             = Difference(cleared.GetCleared(), clearedBeforePass.GetCleared(), FillRule::EvenOdd);
         cumulativeCutArea = 0;
         for (Path64& a : newlyClearedAreas) {
-            int nesting = getPathNestingLevel(a, newlyClearedAreas);
-            cumulativeCutArea += (nesting % 2 == 1 ? 1 : -1) * fabs(Area(a));
+            cumulativeCutArea += Area(a);
         }
 
         if (cumulativeCutArea >= 1) {
@@ -4337,8 +4336,7 @@ void Adaptive2d::ProcessPolyNode(
     // First calculate initial cleared area
     double initialClearedArea = 0.0;
     for (const Path64& path : initialClearedPaths) {
-        int nesting = getPathNestingLevel(path, initialClearedPaths);
-        initialClearedArea += (nesting % 2 == 1 ? 1 : -1) * fabs(Area(path));
+        initialClearedArea += Area(path);
     }
 
     // Then calculate final cleared area
@@ -4346,8 +4344,7 @@ void Adaptive2d::ProcessPolyNode(
     svgInfo.allFinalClearedPaths.push_back(clearedPaths);
     double finalClearedArea = 0.0;
     for (const Path64& path : clearedPaths) {
-        int nesting = getPathNestingLevel(path, clearedPaths);
-        finalClearedArea += (nesting % 2 == 1 ? 1 : -1) * fabs(Area(path));
+        finalClearedArea += Area(path);
     }
 
     // Convert from scaled units to real units (scaleFactor is applied twice for area)
