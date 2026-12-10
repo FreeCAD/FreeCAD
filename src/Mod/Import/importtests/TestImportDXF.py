@@ -180,7 +180,8 @@ class TestImportDXF(TestImportBase):
         self.assertEqual(stats["entityCounts"]["DIMENSION"], 2)
         links = self._links()
         self.assertEqual(len(links), 1)
-        self.assertEqual(links[0].LinkedObject.Label, "DIMBLOCK2-Ebene 0")
+        # Block definitions are named "BLOCK_" + block name, made a valid object name.
+        self.assertEqual(links[0].LinkedObject.Name, "BLOCK_DIMBLOCK2_Ebene_0")
 
         # The block draws the dimension's arc around the corner, across the 35 degrees.
         corner = FreeCAD.Vector(12707.63433944608, 26108.14702507286, 0.0)
