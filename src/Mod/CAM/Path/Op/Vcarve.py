@@ -750,9 +750,12 @@ class ObjectVcarve(PathEngraveBase.ObjectOp):
         """opSetDefaultValues(obj) ... set depths for vcarving"""
         if PathOp.FeatureDepths & self.opFeatures(obj):
             if job and len(job.Model.Group) > 0:
-                bb = job.Proxy.modelBoundBox(job)
-                obj.OpStartDepth = bb.ZMax
-                obj.OpFinalDepth = job.Stock.Shape.BoundBox.ZMin
+                if getattr(self, "_geom_transform_matrix", None) is None:
+                    obj.OpStartDepth = job.Proxy.modelBoundBox(job).ZMax
+                else:
+                    shapes = [self.shapeToFrame(model.Shape) for model in job.Model.Group]
+                    obj.OpStartDepth = max(shape.BoundBox.ZMax for shape in shapes)
+                obj.OpFinalDepth = self.shapeToFrame(job.Stock.Shape).BoundBox.ZMin
             else:
                 obj.OpFinalDepth = -0.1
 
