@@ -31,6 +31,7 @@ import FreeCAD
 from PySide import QtCore
 
 import Path
+import Path.Base.Util as PathUtil
 import Path.Op.Base as PathOp
 import Path.Op.SurfaceSupport as SurfaceSupport
 import Path.Base.Generator.rotary_dropcutter as rotary_dropcutter
@@ -286,7 +287,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
 
         # Initialize axial extents from stock if cylindrical.
         stock = job.Stock if job else None
-        x_min, x_max = self._stock_axial_extents(stock)
+        x_min, x_max = self._stock_axial_extents(stock, PathUtil.workplaneForOp(obj))
         if x_min is not None and x_max is not None:
             obj.StartX = x_min
             obj.StopX = x_max
@@ -296,13 +297,13 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         obj.MaxFeed = 0.0  # 0 == unset; will fall back to tool-controller rapid
 
     @staticmethod
-    def _stock_axial_extents(stock):
-        """Best-effort axial bounds from a cylindrical stock object."""
+    def _stock_axial_extents(stock, frame):
+        """Best-effort axial bounds from a cylindrical stock object, in frame."""
         if stock is None:
             return None, None
         if not hasattr(stock, "Shape") or stock.Shape.isNull():
             return None, None
-        bb = stock.Shape.BoundBox
+        bb = stock.Shape.transformed(frame.inverse().toMatrix()).BoundBox
         # We don't know the rotary axis here — use whichever world span is
         # largest (stock cylinders are typically aligned with their
         # longest dimension).
@@ -473,7 +474,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
 
         # Validate stock.
         try:
-            self._validate_stock(job.Stock, axis_label)
+            self._validate_stock(self.stock, axis_label)
         except ValueError as e:
             Path.Log.error("Rotary Surface: {}".format(e))
             return
@@ -488,11 +489,10 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             )
 
         # Build STL from job.Model (after sanity-check we have at least one).
-        models = job.Model.Group if hasattr(job.Model, "Group") else []
-        if not models:
+        if not self.model:
             Path.Log.error("Rotary Surface: Job has no model objects.")
             return
-        model = models[0]
+        model = self.model[0]
 
         # Warn when the part centroid sits noticeably off the rotary
         # axis: rotary surfacing assumes the cutter follows a part
@@ -573,7 +573,9 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         # Optional restriction to user-selected faces. Tightens axial and
         # angular extents to the (axial, theta_grid) projection of Base.
         if getattr(obj, "BoundaryFromFaces", False) and getattr(obj, "Base", None):
-            bounds = self._face_bounds(obj.Base, axis_label, float(obj.LinearDeflection.Value))
+            bounds = self._face_bounds(
+                self.baseShapes(obj), axis_label, float(obj.LinearDeflection.Value)
+            )
             if bounds is None:
                 Path.Log.warning(
                     "Rotary Surface: BoundaryFromFaces is on but no faces "
