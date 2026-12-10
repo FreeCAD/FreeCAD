@@ -72,7 +72,7 @@ else:
 
 translate = FreeCAD.Qt.translate
 
-ADAPTIVE_GENERATOR_VERSION = "1.0.3"
+ADAPTIVE_GENERATOR_VERSION = "1.0.4"
 
 
 def convertTo2d(pathArray):
