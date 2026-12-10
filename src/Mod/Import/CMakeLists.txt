@@ -80,6 +80,9 @@ set(importtests_FIXTURES
     importtests/fixtures/__init__.py
     importtests/fixtures/README.md
     importtests/fixtures/rectangle_lines.dxf
+    importtests/fixtures/polyline_meshes.dxf
+    importtests/fixtures/construction_lines_minsert.dxf
+    importtests/fixtures/lines_w_dimension.dxf
 )
 
 

@@ -4560,6 +4560,8 @@ class DxfDraftPostProcessor:
         self.import_mode = import_mode
         self.all_originals_to_delete = set()
         self.newly_created_draft_objects = []
+        # Draft objects made from XLINE and RAY entities (DxfConstruction property)
+        self.construction_objects = []
 
     def _categorize_objects(self):
         """
@@ -4883,6 +4885,8 @@ class DxfDraftPostProcessor:
             new_draft_obj.Label = label
             self._parent_object_to_layer(new_draft_obj, intermediate_obj)
             self.newly_created_draft_objects.append(new_draft_obj)
+            if self.import_mode == 0 and getattr(intermediate_obj, "DxfConstruction", False):
+                self.construction_objects.append(new_draft_obj)
         else:
             FCC.PrintWarning(
                 f"DXF Post-Processor: Failed to convert object '{intermediate_obj.Label}'. Discarding.\n"
@@ -4989,6 +4993,32 @@ class DxfDraftPostProcessor:
                 except Exception as e:
                     FCC.PrintWarning(f"Failed to set ViewProvider for {obj.Name}: {e}\n")
 
+    def _add_to_construction_group(self):
+        """Puts construction lines (XLINE, RAY) in the Draft construction group."""
+        if not self.construction_objects:
+            return
+        group = self.doc.getObject("Draft_Construction")
+        if not group:
+            group = self.doc.addObject("App::DocumentObjectGroup", "Draft_Construction")
+            group.Label = params.get_param("constructiongroupname")
+        for obj in self.construction_objects:
+            group.addObject(obj)
+
+    def _apply_construction_style(self):
+        """Gives construction lines the construction color, as Draft_AddConstruction does."""
+        if not FreeCAD.GuiUp:
+            return
+        color = params.get_param("constructioncolor") | 0x000000FF
+        for obj in self.construction_objects:
+            view = getattr(obj, "ViewObject", None) if obj.isValid() else None
+            if view is None:
+                continue
+            for prop in ("LineColor", "PointColor", "ShapeColor"):
+                if prop in view.PropertiesList:
+                    setattr(view, prop, color)
+            if hasattr(view, "Transparency"):
+                view.Transparency = 80
+
     def _delete_objects_in_batch(self):
         """Safely deletes all objects marked for removal."""
         if not self.all_originals_to_delete:
@@ -5083,6 +5113,10 @@ class DxfDraftPostProcessor:
                 new_draft_children = [
                     self._create_and_parent_geometry(child) for child in original_children
                 ]
+                # Block contents stay hidden like their originals; only the inserts show them.
+                for original, new in zip(original_children, new_draft_children):
+                    if new and new is not original:
+                        new.Visibility = original.Visibility
                 block_def_obj.Links = [obj for obj in new_draft_children if obj]
                 self.all_originals_to_delete.update(
                     set(original_children) - set(new_draft_children)
@@ -5099,6 +5133,8 @@ class DxfDraftPostProcessor:
             # Process placeholders like Text and Dimensions
             self._create_from_placeholders(placeholders)
 
+            self._add_to_construction_group()
+
             # Perform all deletions at once
             self._delete_objects_in_batch()
 
@@ -5113,6 +5149,7 @@ class DxfDraftPostProcessor:
             self.doc.commitTransaction()
 
         self._apply_gui_styles()
+        self._apply_construction_style()
         self._cleanup_organizational_groups()
 
         self.doc.recompute()

@@ -41,6 +41,7 @@ import Draft
 from drafttests import auxiliary as aux
 from drafttests import test_base
 from draftutils.messages import _msg
+from importtests.fixtures import fixture_path
 import importDXF
 
 
@@ -90,6 +91,43 @@ class DraftDXF(test_base.DraftTestCaseDoc):
             hGrp.SetInt("DxfImportMode", wasImportMode)
             hGrp.SetBool("dxfCreateSketch", wasCreateSketch)
             hGrp.SetBool("dxfstarblocks", wasImportAnonymousBlocks)
+            if doc:
+                App.closeDocument(doc.Name)
+
+    def test_read_construction_lines(self):
+        """Verify that XLINE and RAY entities become Draft construction geometry"""
+
+        hGrp = App.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft")
+
+        # Set options, doing our best to restore them:
+        wasShowDialog = hGrp.GetBool("dxfShowDialog", True)
+        wasUseLegacyImporter = hGrp.GetBool("dxfUseLegacyImporter", False)
+        wasUseLayers = hGrp.GetBool("dxfUseDraftVisGroups", True)
+        wasImportMode = hGrp.GetInt("DxfImportMode", 2)
+
+        doc = None
+        try:
+            hGrp.SetBool("dxfShowDialog", False)
+            hGrp.SetBool("dxfUseLegacyImporter", False)
+            hGrp.SetBool("dxfUseDraftVisGroups", False)
+            # Editable Draft objects
+            hGrp.SetInt("DxfImportMode", 0)
+            doc = importDXF.open(fixture_path("construction_lines_minsert.dxf"))
+
+            group = doc.getObject("Draft_Construction")
+            self.assertIsNotNone(group)
+            # The XLINE and the RAY reach 10 times the drawing size (100 x 50) beyond their base.
+            reach = 10.0 * (100.0**2 + 50.0**2) ** 0.5
+            lengths = sorted(obj.Shape.Length for obj in group.Group)
+            self.assertEqual(len(lengths), 2)
+            self.assertAlmostEqual(lengths[0], reach)
+            self.assertAlmostEqual(lengths[1], 2.0 * reach)
+            self.assertTrue(all(Draft.get_type(obj) == "Wire" for obj in group.Group))
+        finally:
+            hGrp.SetBool("dxfShowDialog", wasShowDialog)
+            hGrp.SetBool("dxfUseLegacyImporter", wasUseLegacyImporter)
+            hGrp.SetBool("dxfUseDraftVisGroups", wasUseLayers)
+            hGrp.SetInt("DxfImportMode", wasImportMode)
             if doc:
                 App.closeDocument(doc.Name)
 

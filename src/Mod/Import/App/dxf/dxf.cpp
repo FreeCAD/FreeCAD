@@ -4,7 +4,10 @@
 // SPDX-FileNotice: Part of the FreeCAD project.
 
 
+#include <algorithm>
+#include <array>
 #include <cmath>
+#include <cstdlib>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -76,6 +79,58 @@ std::string DxfUnitToString(DxfUnits::eDxfUnits_t unit)
         default:
             return "Unspecified";
     }
+}
+
+// Faces of a polyface mesh from its face records. A record holds up to four 1-based vertex
+// indices; a negative index marks the following edge as invisible and 0 means unused.
+// Repeated indices (a triangle written as a quad) are dropped; faces that keep fewer than three
+// vertices or refer to a missing vertex are omitted.
+std::vector<std::vector<int>> PolyfaceMeshFaces(
+    const std::vector<std::array<int, 4>>& faceRecords,
+    size_t vertexCount
+)
+{
+    std::vector<std::vector<int>> faces;
+    for (const auto& record : faceRecords) {
+        std::vector<int> face;
+        bool valid = true;
+        for (int index : record) {
+            index = std::abs(index);
+            if (index == 0) {
+                continue;
+            }
+            if (static_cast<size_t>(index) > vertexCount) {
+                valid = false;
+                break;
+            }
+            if (face.empty() || (face.back() != index - 1 && face.front() != index - 1)) {
+                face.push_back(index - 1);
+            }
+        }
+        if (valid && face.size() >= 3) {
+            faces.push_back(std::move(face));
+        }
+    }
+    return faces;
+}
+
+// Quadrilateral faces of an M x N polygon mesh whose vertices are stored row by row
+// (index = m * countN + n). A closed direction also connects its last row/column to the first.
+std::vector<std::vector<int>> PolygonMeshFaces(int countM, int countN, bool closedM, bool closedN)
+{
+    std::vector<std::vector<int>> faces;
+    const int rows = closedM ? countM : countM - 1;
+    const int columns = closedN ? countN : countN - 1;
+    for (int m = 0; m < rows; ++m) {
+        const int nextM = (m + 1) % countM;
+        for (int n = 0; n < columns; ++n) {
+            const int nextN = (n + 1) % countN;
+            faces.push_back(
+                {m * countN + n, m * countN + nextN, nextM * countN + nextN, nextM * countN + n}
+            );
+        }
+    }
+    return faces;
 }
 
 }  // namespace
@@ -2098,6 +2153,38 @@ bool CDxfRead::ReadLine()
     return true;
 }
 
+// XLINE (infiniteBothWays) or RAY: an infinite line through, or starting at, a base point.
+// It is imported as a line reaching ConstructionLineLength() beyond the base point.
+bool CDxfRead::ReadConstructionLine(bool infiniteBothWays)
+{
+    Base::Vector3d point;
+    Base::Vector3d direction;
+    Setup3DVectorAttribute(ePrimaryPoint, point);
+    Setup3DDirectionAttribute(ePoint2, direction);
+    ProcessAllEntityAttributes();
+
+    if (direction.Length() == 0.0) {
+        ImportError("{} without direction ignored\n", m_current_entity_name);
+        return true;
+    }
+    direction.Normalize();
+    const Base::Vector3d reach = direction * ConstructionLineLength();
+    const Base::Vector3d start = infiniteBothWays ? point - reach : point;
+    OnReadConstructionLine(start, point + reach, LineTypeIsHidden());
+    return true;
+}
+
+// Ten times the size of the drawing ($EXTMIN/$EXTMAX), and at least 1 m.
+double CDxfRead::ConstructionLineLength() const
+{
+    constexpr double minimumLength = 1000.0;  // mm
+    const Base::Vector3d size = m_extentsMax - m_extentsMin;
+    if (size.x < 0.0 || size.y < 0.0 || size.z < 0.0) {
+        return minimumLength;
+    }
+    return std::max(minimumLength, 10.0 * mm(size.Length()));
+}
+
 bool CDxfRead::ReadPoint()
 {
     Base::Vector3d location;
@@ -2312,27 +2399,101 @@ bool CDxfRead::ReadPolyLine()
     VertexInfo currentVertex;
     list<VertexInfo> vertices;
     int flags = 0;
+    int meshCountM = 0;  // polygon mesh only: vertex count in M direction
+    int meshCountN = 0;  // polygon mesh only: vertex count in N direction
 
     SetupValueAttribute(eInteger1, flags);
+    SetupValueAttribute(eInteger2, meshCountM);
+    SetupValueAttribute(eInteger3, meshCountN);
     ProcessAllEntityAttributes();
+
+    // POLYLINE flag 64: polyface mesh, flag 16: polygon mesh. Their VERTEX records are mesh
+    // vertices and face records, not the points of a curve.
+    const bool isPolyfaceMesh = (flags & 64) != 0;
+    const bool isPolygonMesh = !isPolyfaceMesh && (flags & 16) != 0;
+
+    // The VERTEX records reuse group codes 70-74 with other meanings (vertex flags, face vertex
+    // indices). Without this they would overwrite the POLYLINE values read above.
+    for (auto code : {eInteger1, eInteger2, eInteger3, eInteger4, eInteger5}) {
+        m_coordinate_attributes.erase(code);
+    }
+    int vertexFlags = 0;
+    std::array<int, 4> faceIndices {};
+    SetupValueAttribute(eInteger1, vertexFlags);
+    SetupValueAttribute(eInteger2, faceIndices[0]);
+    SetupValueAttribute(eInteger3, faceIndices[1]);
+    SetupValueAttribute(eInteger4, faceIndices[2]);
+    SetupValueAttribute(eInteger5, faceIndices[3]);
 
     // We are now followed by a series of VERTEX entities followed by ENDSEQ.
     // To avoid eating and discarding the rest of the entieies if ENDSEQ is missing,
     // we quit on any unknown type-0 record.
     Setup3DVectorAttribute(ePrimaryPoint, currentVertex.location);
     SetupValueAttribute(eFloat3, currentVertex.bulge);
+    MeshData mesh;
+    std::vector<std::array<int, 4>> faceRecords;
     while (get_next_record() && m_record_type == eObjectType && IsObjectName("VERTEX")) {
         // Set vertex defaults
         currentVertex.location = Base::Vector3d();
         currentVertex.bulge = 0.0;
+        vertexFlags = 0;
+        faceIndices.fill(0);
         ProcessAllEntityAttributes();
-        vertices.push_back(currentVertex);
+        if (isPolyfaceMesh) {
+            // Vertex flags 64 + 128: mesh vertex; 128 alone: face record with the vertex indices
+            // in groups 71-74 (its location is a dummy point).
+            if ((vertexFlags & 64) != 0) {
+                mesh.vertices.push_back(currentVertex.location);
+            }
+            else if ((vertexFlags & 128) != 0) {
+                faceRecords.push_back(faceIndices);
+            }
+        }
+        else if (isPolygonMesh) {
+            // Vertex flag 8: point added by surface smoothing; only the defining grid is used.
+            if ((vertexFlags & 8) == 0) {
+                mesh.vertices.push_back(currentVertex.location);
+            }
+        }
+        else {
+            vertices.push_back(currentVertex);
+        }
     }
     if (!IsObjectName("SEQEND")) {
         ImportError("POLYLINE ends with '{}' record rather than 'SEQEND'\n", m_record_data);
         repeat_last_record();
     }
 
+    if (isPolyfaceMesh) {
+        mesh.faces = PolyfaceMeshFaces(faceRecords, mesh.vertices.size());
+        if (mesh.faces.size() < faceRecords.size()) {
+            ImportError(
+                "Polyface mesh: ignored {} face(s) with fewer than 3 valid vertices\n",
+                faceRecords.size() - mesh.faces.size()
+            );
+        }
+    }
+    else if (isPolygonMesh) {
+        if (meshCountM < 2 || meshCountN < 2
+            || mesh.vertices.size() != static_cast<size_t>(meshCountM) * meshCountN) {
+            ImportError(
+                "Polygon mesh: {} x {} vertices expected, {} found; mesh ignored\n",
+                meshCountM,
+                meshCountN,
+                mesh.vertices.size()
+            );
+            return true;
+        }
+        // Flag 1 closes a polygon mesh in M direction, flag 32 in N direction.
+        mesh.faces = PolygonMeshFaces(meshCountM, meshCountN, (flags & 1) != 0, (flags & 32) != 0);
+    }
+
+    if (isPolyfaceMesh || isPolygonMesh) {
+        if (!mesh.faces.empty()) {
+            OnReadMesh(mesh);
+        }
+        return true;
+    }
     OnReadPolyline(vertices, flags);
     return true;
 }
@@ -2343,6 +2504,12 @@ bool CDxfRead::ReadInsert()
     Base::Vector3d scale(1, 1, 1);
     double rotationDegrees = 0.0;
     std::string blockName;
+    // MINSERT (an INSERT with column/row counts): a grid of inserts, in the coordinate system
+    // rotated by the insert's rotation.
+    int columnCount = 1;
+    int rowCount = 1;
+    double columnSpacing = 0.0;
+    double rowSpacing = 0.0;
 
     Setup3DVectorAttribute(ePrimaryPoint, center);
     SetupValueAttribute(eFloat2, scale.x);
@@ -2350,9 +2517,24 @@ bool CDxfRead::ReadInsert()
     SetupValueAttribute(eFloat4, scale.z);
     SetupValueAttribute(eAngleDegrees1, rotationDegrees);
     SetupStringAttribute(eName, blockName);
+    SetupValueAttribute(eInteger1, columnCount);
+    SetupValueAttribute(eInteger2, rowCount);
+    SetupScaledDoubleAttribute(eFloat5, columnSpacing);
+    SetupScaledDoubleAttribute(eFloat6, rowSpacing);
     ProcessAllEntityAttributes();
-    OnReadInsert(center, scale, blockName, Base::toRadians(rotationDegrees));
-    return (true);
+
+    const double rotation = Base::toRadians(rotationDegrees);
+    const double cosine = std::cos(rotation);
+    const double sine = std::sin(rotation);
+    for (int column = 0; column < std::max(columnCount, 1); ++column) {
+        for (int row = 0; row < std::max(rowCount, 1); ++row) {
+            const double x = column * columnSpacing;
+            const double y = row * rowSpacing;
+            const Base::Vector3d offset(x * cosine - y * sine, x * sine + y * cosine, 0.0);
+            OnReadInsert(center + offset, scale, blockName, rotation);
+        }
+    }
+    return true;
 }
 
 bool CDxfRead::ReadDimension()
@@ -2363,6 +2545,9 @@ bool CDxfRead::ReadDimension()
     Base::Vector3d textPosition;
     double rotation = 0;
     int dimensionType = 0;  //  This appears to default to zero
+
+    std::string blockName;       // anonymous block holding the dimension's appearance
+    Base::Vector3d blockOffset;  // where that block is drawn (OCS, = WCS in the XY plane)
 
     // Per documentation:
     // 10 is the "dimension line location"
@@ -2378,6 +2563,8 @@ bool CDxfRead::ReadDimension()
     Setup3DVectorAttribute(ePoint2, textPosition);        // OCS
     SetupValueAttribute(eAngleDegrees1, rotation);
     SetupValueAttribute(eInteger1, dimensionType);
+    SetupStringAttribute(eName, blockName);
+    Setup3DVectorAttribute(ePoint3, blockOffset);
     ProcessAllEntityAttributes();
 
     dimensionType &= eTypeMask;  //  Remove flags
@@ -2387,7 +2574,12 @@ bool CDxfRead::ReadDimension()
             OnReadDimension(start, end, linePosition, dimensionType, Base::toRadians(rotation));
             break;
         default:
-            UnsupportedFeature("Dimension type '{}'", dimensionType);
+            if (blockName.empty()) {
+                UnsupportedFeature("Dimension type '{}'", dimensionType);
+            }
+            else {
+                OnReadDimensionBlock(blockName, blockOffset);
+            }
             break;
     }
     return true;
@@ -2880,6 +3072,12 @@ bool CDxfRead::ReadEntity()
     if (IsObjectName("LINE")) {
         return ReadLine();
     }
+    if (IsObjectName("XLINE")) {
+        return ReadConstructionLine(true);
+    }
+    if (IsObjectName("RAY")) {
+        return ReadConstructionLine(false);
+    }
     if (IsObjectName("ARC")) {
         return ReadArc();
     }
@@ -2982,6 +3180,12 @@ bool CDxfRead::ReadVariable()
         }
         return true;
     }
+    if (IsVariableName("$EXTMIN")) {
+        return ReadHeaderPoint(m_extentsMin);
+    }
+    if (IsVariableName("$EXTMAX")) {
+        return ReadHeaderPoint(m_extentsMax);
+    }
     if (IsVariableName("$ACADVER")) {
         return ReadVersion();
     }
@@ -2990,6 +3194,30 @@ bool CDxfRead::ReadVariable()
     }
     // any other variable, skip its value
     return get_next_record();
+}
+
+// Reads the 10/20/30 records of a point-valued HEADER variable, in DXF units (unscaled).
+bool CDxfRead::ReadHeaderPoint(Base::Vector3d& point)
+{
+    while (get_next_record()) {
+        const int code = m_record_type;
+        double* coordinate = nullptr;
+        if (code == ePrimaryPoint + eXOffset) {
+            coordinate = &point.x;
+        }
+        else if (code == ePrimaryPoint + eYOffset) {
+            coordinate = &point.y;
+        }
+        else if (code == ePrimaryPoint + eZOffset) {
+            coordinate = &point.z;
+        }
+        if (coordinate == nullptr) {
+            repeat_last_record();
+            return true;
+        }
+        ParseValue<double>(this, coordinate);
+    }
+    return false;
 }
 
 bool CDxfRead::ReadTablesSection()

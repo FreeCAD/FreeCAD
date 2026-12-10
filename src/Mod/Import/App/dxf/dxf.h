@@ -217,6 +217,8 @@ enum eDXFGroupCode_t
     eFloat2 = 41,
     eFloat3 = 42,
     eFloat4 = 43,
+    eFloat5 = 44,
+    eFloat6 = 45,
     eAngleDegrees1 = 50,
     eAngleDegrees2 = 51,
     eColor = 62,
@@ -501,6 +503,10 @@ private:
     // This has the value 0.0 if no units have been specified.
     // If it is still 0 after reading the HEADER section, it iw set to comething sensible.
     double m_unitScalingFactor = 0.0;
+    // Drawing extents from $EXTMIN/$EXTMAX, in DXF units; min > max if not given.
+    Base::Vector3d m_extentsMin {1.0, 1.0, 1.0};
+    Base::Vector3d m_extentsMax {0.0, 0.0, 0.0};
+    double ConstructionLineLength() const;
 
 protected:
     DxfImportStats m_stats;
@@ -595,6 +601,13 @@ protected:
         Base::Vector3d location;
         double bulge = 0;
     };
+    // A polyface mesh or a polygon mesh (both are POLYLINE entities). Every face lists 3 or 4
+    // distinct zero-based indices into vertices; the vertices are in WCS.
+    struct MeshData
+    {
+        std::vector<Base::Vector3d> vertices;
+        std::vector<std::vector<int>> faces;
+    };
     bool ExplodePolyline(std::list<VertexInfo>&, int flags);
     bool ReadBlockContents();
     bool SkipBlockContents();
@@ -632,6 +645,7 @@ private:
     // The Header section consists of multipel variables, only a few of which we give special
     // handling.
     bool ReadVariable();
+    bool ReadHeaderPoint(Base::Vector3d& point);
     bool ReadVersion();
     bool ReadDWGCodePage();
 
@@ -648,6 +662,7 @@ private:
     bool ReadEntity();  // Identify entity type and read it
     // Readers for specific entity types
     bool ReadLine();
+    bool ReadConstructionLine(bool infiniteBothWays);
     bool ReadText();
     bool ReadSolid();
     bool ReadArc();
@@ -938,6 +953,12 @@ public:
     }
     virtual void OnReadLine(const Base::Vector3d& /*start*/, const Base::Vector3d& /*end*/, bool /*hidden*/)
     {}
+    // An XLINE or RAY (construction line), already cut to a finite line. By default an ordinary
+    // line.
+    virtual void OnReadConstructionLine(const Base::Vector3d& start, const Base::Vector3d& end, bool hidden)
+    {
+        OnReadLine(start, end, hidden);
+    }
     virtual void OnReadPoint(const Base::Vector3d& /*start*/)
     {}
     virtual void OnReadText(
@@ -992,6 +1013,12 @@ public:
     )
     {}
     virtual void OnReadPolyline(std::list<VertexInfo>& /*vertices*/, int /*flags*/)
+    {}
+    // A dimension of a type without OnReadDimension support: its appearance is the anonymous
+    // block blockName (usually "*D<n>"), drawn translated by offset.
+    virtual void OnReadDimensionBlock(const std::string& /*blockName*/, const Base::Vector3d& /*offset*/)
+    {}
+    virtual void OnReadMesh(const MeshData& /*mesh*/)
     {}
 
     // These give the derived class access to common object properties

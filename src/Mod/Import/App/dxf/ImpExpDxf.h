@@ -69,6 +69,7 @@ public:
     // CDxfRead's virtual functions
     bool OnReadBlock(const std::string& name, int flags) override;
     void OnReadLine(const Base::Vector3d& start, const Base::Vector3d& end, bool hidden) override;
+    void OnReadConstructionLine(const Base::Vector3d& start, const Base::Vector3d& end, bool hidden) override;
     void OnReadPoint(const Base::Vector3d& start) override;
     void OnReadText(
         const Base::Vector3d& point,
@@ -119,6 +120,8 @@ public:
         double rotation
     ) override;
     void OnReadPolyline(std::list<VertexInfo>& /*vertices*/, int flags) override;
+    void OnReadMesh(const MeshData& mesh) override;
+    void OnReadDimensionBlock(const std::string& blockName, const Base::Vector3d& offset) override;
 
     std::string Deformat(const char* text);  // Removes DXF formatting from texts
 
@@ -156,9 +159,12 @@ private:
         TopoDS_Shape shape;
         // The intended parametric type for the shape.
         PrimitiveType type = PrimitiveType::None;
+        // The shape comes from an XLINE or RAY; the object gets a DxfConstruction property.
+        bool isConstruction = false;
     };
 
     ImportMode m_importMode = ImportMode::IndividualShapes;
+    void AddLine(const Base::Vector3d& start, const Base::Vector3d& end, bool isConstruction);
     bool shouldSkipEntity() const
     {
         // This entity is in paper space, and the user setting says to ignore it.

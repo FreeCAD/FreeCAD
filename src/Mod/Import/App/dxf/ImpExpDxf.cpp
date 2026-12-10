@@ -25,6 +25,8 @@
 #include <BRepAdaptor_Curve.hxx>
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
+#include <BRepBuilderAPI_MakePolygon.hxx>
+#include <BRepBuilderAPI_Sewing.hxx>
 #include <BRepBuilderAPI_MakeVertex.hxx>
 #include <BRepBuilderAPI_MakeWire.hxx>
 #include <BRepBuilderAPI_Transform.hxx>
@@ -47,6 +49,7 @@
 #include <TopoDS.hxx>
 #include <TopoDS_Compound.hxx>
 #include <TopoDS_Edge.hxx>
+#include <TopoDS_Face.hxx>
 #include <TopoDS_Shape.hxx>
 #include <TopoDS_Vertex.hxx>
 #include <TopoDS_Wire.hxx>
@@ -78,6 +81,7 @@
 #include <Mod/Part/App/PrimitiveFeature.h>
 #include <Mod/Part/App/FeaturePartCircle.h>
 #include <App/Link.h>
+#include <App/PropertyStandard.h>
 #include <App/FeaturePython.h>
 #include <Base/Tools.h>
 
@@ -908,7 +912,10 @@ bool ImpExpDxfRead::OnReadBlock(const std::string& name, int flags)
             m_stats.systemBlockCounts["Other System Blocks"]++;
         }
 
-        if (!m_importHiddenBlocks) {
+        // Dimension blocks are also needed for dimensions that are imported as their block
+        // (see OnReadDimensionBlock).
+        const bool isDimensionBlock = name.size() > 1 && std::toupper(name[1]) == 'D';
+        if (!m_importHiddenBlocks && !(isDimensionBlock && m_importAnnotations)) {
             return SkipBlockContents();
         }
     }
@@ -942,6 +949,20 @@ bool ImpExpDxfRead::OnReadBlock(const std::string& name, int flags)
 
 void ImpExpDxfRead::OnReadLine(const Base::Vector3d& start, const Base::Vector3d& end, bool /*hidden*/)
 {
+    AddLine(start, end, false);
+}
+
+void ImpExpDxfRead::OnReadConstructionLine(
+    const Base::Vector3d& start,
+    const Base::Vector3d& end,
+    bool /*hidden*/
+)
+{
+    AddLine(start, end, true);
+}
+
+void ImpExpDxfRead::AddLine(const Base::Vector3d& start, const Base::Vector3d& end, bool isConstruction)
+{
     if (shouldSkipEntity()) {
         return;
     }
@@ -953,6 +974,7 @@ void ImpExpDxfRead::OnReadLine(const Base::Vector3d& start, const Base::Vector3d
     }
     TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(p0, p1).Edge();
     GeometryBuilder builder(edge);
+    builder.isConstruction = isConstruction;
 
     // CORRECTED: Set PrimitiveType conditionally based on m_importMode
     switch (m_importMode) {
@@ -1432,6 +1454,85 @@ void ImpExpDxfRead::OnReadDimension(
     }
 }
 
+void ImpExpDxfRead::OnReadDimensionBlock(const std::string& blockName, const Base::Vector3d& offset)
+{
+    if (shouldSkipEntity() || !m_importAnnotations) {
+        return;
+    }
+    Collector->AddInsert(offset, Base::Vector3d(1.0, 1.0, 1.0), blockName, 0.0);
+}
+
+namespace
+{
+
+// Planar face bounded by the closed polygon through the given points, or a null face if the
+// points are not coplanar or do not span an area.
+TopoDS_Face makePlanarFace(const std::vector<gp_Pnt>& points)
+{
+    BRepBuilderAPI_MakePolygon polygon;
+    for (const gp_Pnt& point : points) {
+        polygon.Add(point);
+    }
+    polygon.Close();
+    if (!polygon.IsDone()) {
+        return {};
+    }
+    BRepBuilderAPI_MakeFace faceBuilder(polygon.Wire(), Standard_True /* only planar */);
+    if (!faceBuilder.IsDone()) {
+        return {};
+    }
+    return faceBuilder.Face();
+}
+
+}  // namespace
+
+void ImpExpDxfRead::OnReadMesh(const MeshData& mesh)
+{
+    if (shouldSkipEntity()) {
+        return;
+    }
+
+    try {
+        BRepBuilderAPI_Sewing sewing;
+        int faceCount = 0;
+        auto addFace = [&sewing, &faceCount](const std::vector<gp_Pnt>& points) {
+            TopoDS_Face face = makePlanarFace(points);
+            if (face.IsNull()) {
+                return false;
+            }
+            sewing.Add(face);
+            ++faceCount;
+            return true;
+        };
+        for (const std::vector<int>& face : mesh.faces) {
+            std::vector<gp_Pnt> points;
+            points.reserve(face.size());
+            for (int index : face) {
+                points.push_back(makePoint(mesh.vertices[index]));
+            }
+            // A non-planar quadrilateral is split into two triangles.
+            if (!addFace(points) && points.size() == 4) {
+                addFace({points[0], points[1], points[2]});
+                addFace({points[0], points[2], points[3]});
+            }
+        }
+        if (faceCount == 0) {
+            Base::Console().warning("ImpExpDxf - mesh has no valid faces\n");
+            return;
+        }
+        sewing.Perform();
+        TopoDS_Shape shape = sewing.SewedShape();
+        if (shape.IsNull()) {
+            Base::Console().warning("ImpExpDxf - failed to create mesh shape\n");
+            return;
+        }
+        Collector->AddObject(shape, "Mesh");
+    }
+    catch (const Standard_Failure&) {
+        Base::Console().warning("ImpExpDxf - failed to create mesh shape\n");
+    }
+}
+
 void ImpExpDxfRead::OnReadPolyline(std::list<VertexInfo>& vertices, int flags)
 {
     if (shouldSkipEntity()) {
@@ -1519,6 +1620,18 @@ void ImpExpDxfRead::DrawingEntityCollector::AddGeometry(const GeometryBuilder& b
         Reader._addOriginalLayerProperty(newDocObj);
         Reader.MoveToLayer(newDocObj);
         Reader.ApplyGuiStyles(static_cast<Part::Feature*>(newDocObj));
+        if (builder.isConstruction) {
+            // Read by the Draft post-processor (importDXF.py), which moves the object to the
+            // construction group.
+            newDocObj->addDynamicProperty(
+                "App::PropertyBool",
+                "DxfConstruction",
+                "Internal",
+                "Imported from a DXF XLINE or RAY (construction line)"
+            );
+            static_cast<App::PropertyBool*>(newDocObj->getPropertyByName("DxfConstruction"))
+                ->setValue(true);
+        }
     }
 }
 
