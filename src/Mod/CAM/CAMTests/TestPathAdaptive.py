@@ -672,6 +672,81 @@ class TestPathAdaptive(PathTestBase):
             self.assertNotIn("Invalid", op.State, f"{op.Label} state: {op.State}")
             self.assertNotIn("Touched", op.State, f"{op.Label} still needs recompute: {op.State}")
 
+    def testRestMachiningSkipsClearedLevels(self):
+        """
+        A rest machining Adaptive op does not cut the levels a previous op already cleared.
+        """
+        # A wide pocket down to -4, with a narrow pocket down to -8 in its floor
+        block = Part.makeBox(60.0, 40.0, 20.0, FreeCAD.Vector(0, 0, -20.0))
+        wide = Part.makeBox(50.0, 30.0, 4.0, FreeCAD.Vector(5.0, 5.0, -4.0))
+        narrow = Part.makeBox(20.0, 14.0, 4.0, FreeCAD.Vector(20.0, 13.0, -8.0))
+        doc = FreeCAD.newDocument("TestRestMachiningLevels")
+        self.addCleanup(FreeCAD.setActiveDocument, self.doc.Name)
+        self.addCleanup(FreeCAD.closeDocument, doc.Name)
+        part = doc.addObject("Part::Feature", "RestMachiningLevelsPart")
+        part.Shape = block.cut(wide).cut(narrow).removeSplitter()
+
+        job = PathJob.Create("JobRestMachiningLevels", [part])
+        if FreeCAD.GuiUp:
+            job.ViewObject.Proxy = PathJobGui.ViewProvider(job.ViewObject)
+        model = job.Model.Group[0]
+
+        def floorFace(z):
+            for i, face in enumerate(model.Shape.Faces):
+                if abs(face.BoundBox.ZMax - z) < 1e-6 and abs(face.BoundBox.ZMin - z) < 1e-6:
+                    return f"Face{i + 1}"
+
+        def createOp(label, toolDiameter, face, useRestMachining):
+            adaptive = PathAdaptive.Create(label, parentJob=job)
+            tc = PathToolController.Create(name=f"TC: {toolDiameter}mm Endmill")
+            job.Proxy.addToolController(tc)
+            tc.Tool.Diameter = toolDiameter
+            adaptive.Base = [(model, [face])]
+            adaptive.ToolController = tc
+            adaptive.FinishingProfile = False
+            adaptive.StepOverPercent = 50
+            adaptive.UseOutline = True
+            adaptive.UseRestMachining = useRestMachining
+            adaptive.clearExpression("StepDown")
+            adaptive.StepDown.Value = 2.0
+            _addViewProvider(adaptive)
+            return adaptive
+
+        def cuttingLevels(op):
+            levels = set()
+            z = None
+            for cmd in op.Path.Commands:
+                z = cmd.Parameters.get("Z", z)
+                if cmd.Name == "G1" and "Z" not in cmd.Parameters:
+                    levels.add(round(z, 6))
+            return sorted(levels, reverse=True)
+
+        roughing = createOp("RoughingLevels", 5.0, floorFace(-4.0), False)
+        rest = createOp("RestLevels", 4.0, floorFace(-8.0), True)
+        for modelAware, byRegion in ((False, False), (True, False), (True, True)):
+            with self.subTest(ModelAwareExperiment=modelAware, OrderCutsByRegion=byRegion):
+                for op in (roughing, rest):
+                    op.ModelAwareExperiment = modelAware
+                    op.OrderCutsByRegion = byRegion
+                doc.recompute()
+                roughed = cuttingLevels(roughing)
+                restLevels = cuttingLevels(rest)
+                self.assertEqual(roughed[-1], -4.0)
+                self.assertEqual(restLevels[-1], -8.0)
+                self.assertLess(restLevels[0], roughed[-1], f"{restLevels} recuts {roughed}")
+
+        # Changing the levels only regenerates the G-code from the cached toolpaths
+        for op in (roughing, rest):
+            op.ModelAwareExperiment = False
+        doc.recompute()
+        rest.Active = False
+        calls = []
+        PathAdaptive._debug_results_callback = calls.append
+        roughing.StepDown.Value = 1.0
+        doc.recompute()
+        self.assertIn(-2.0, cuttingLevels(roughing), "The new StepDown must give new levels")
+        self.assertEqual(calls, [], "A new StepDown must not recompute the toolpaths")
+
     def testFacesMergedDifferentZ(self):
         """testFacesMergedDifferentZ() Verify path generated on adjacent, combined
         Face3 and Face10.  The Z heights are different."""

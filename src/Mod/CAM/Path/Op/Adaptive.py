@@ -194,6 +194,31 @@ def _applyFeedRate(commands, feedRate):
         start = end
 
 
+def _depthLevels(obj, startDepth, finalDepth):
+    """
+    Returns the depths of the passes from startDepth (excluded) down to finalDepth.
+    """
+    stepDown = max(obj.StepDown.Value, _ADAPTIVE_MIN_STEPDOWN)
+
+    # TODO: finishStep is of limited utility with how regions are now broken
+    # up based on the model geometry- the "finish" step gets applied to each
+    # region separately, which results in excessive "finish" steps being taken
+    # where they really need not be. Leaving stock in Z generally makes more
+    # sense, but both technically have their uses, so leaving this here as
+    # option. Implementing flat area detection would make better use of both.
+    finishStep = min(obj.FinishDepth.Value, stepDown) if hasattr(obj, "FinishDepth") else 0.0
+
+    return PathUtils.depth_params(
+        clearance_height=obj.ClearanceHeight.Value,
+        safe_height=obj.SafeHeight.Value,
+        start_depth=startDepth,
+        step_down=stepDown,
+        z_finish_step=finishStep,
+        final_depth=finalDepth,
+        user_depths=None,
+    ).data
+
+
 def GenerateGCode(op, obj, adaptiveResults):
 
     # minLiftDistance = op.tool.Diameter
@@ -205,8 +230,6 @@ def GenerateGCode(op, obj, adaptiveResults):
         p2 = region["StartPoint"]
         helixRadius = max(math.dist(p1[:2], p2[:2]), helixRadius)
 
-    stepDown = max(obj.StepDown.Value, _ADAPTIVE_MIN_STEPDOWN)
-
     if obj.HelixMaxRampAngle < 0:
         obj.HelixMaxRampAngle = 0
     elif obj.HelixMaxRampAngle > 90:
@@ -217,14 +240,6 @@ def GenerateGCode(op, obj, adaptiveResults):
 
     stepUp = max(obj.LiftDistance.Value, 0)
 
-    # TODO: finishStep is of limited utility with how regions are now broken
-    # up based on the model geometry- the "finish" step gets applied to each
-    # region separately, which results in excessive "finish" steps being taken
-    # where they really need not be. Leaving stock in Z generally makes more
-    # sense, but both technically have their uses, so leaving this here as
-    # option. Implementing flat area detection would make better use of both.
-    finishStep = min(obj.FinishDepth.Value, stepDown) if hasattr(obj, "FinishDepth") else 0.0
-
     # Track Z position to determine when changing height is necessary prior to a move
     lz = obj.StartDepth.Value
 
@@ -232,18 +247,11 @@ def GenerateGCode(op, obj, adaptiveResults):
         if not region["AdaptivePaths"]:
             continue
         passStartDepth = region.get("TopDepth", obj.StartDepth.Value)
-
-        depthParams = PathUtils.depth_params(
-            clearance_height=obj.ClearanceHeight.Value,
-            safe_height=obj.SafeHeight.Value,
-            start_depth=passStartDepth,
-            step_down=stepDown,
-            z_finish_step=finishStep,
-            final_depth=region.get("BottomDepth", obj.FinalDepth.Value),
-            user_depths=None,
+        depths = region.get("Depths") or _depthLevels(
+            obj, passStartDepth, region.get("BottomDepth", obj.FinalDepth.Value)
         )
 
-        for passEndDepth in depthParams.data:
+        for passEndDepth in depths:
             p1 = region["HelixCenterPoint"]
             p2 = region["StartPoint"]
             helixRadius = math.dist(p1[:2], p2[:2])
@@ -448,7 +456,13 @@ def Execute(op, obj):
         if hasattr(obj, "KeepToolDownRatio"):
             keepToolDownRatio = float(obj.KeepToolDownRatio)
 
-        clearedArea = get_cleared_area(op, obj, pathArray, obj.FinalDepth.Value)
+        # Levels that previous operations cleared differently get their own toolpath
+        groups = group_depths_by_cleared_area(
+            op,
+            obj,
+            pathArray,
+            _depthLevels(obj, obj.StartDepth.Value, obj.FinalDepth.Value),
+        )
 
         # put here all properties that influence calculation of adaptive base paths,
 
@@ -456,7 +470,8 @@ def Execute(op, obj):
             "tool": float(op.tool.Diameter),
             "tolerance": float(obj.Tolerance),
             "geometry": path2d,
-            "clearedArea": clearedArea,
+            # the levels are left out: they only change the G-code, not the toolpaths
+            "clearedArea": [clearedArea for _, clearedArea in groups],
             "stockGeometry": stockPath2d,
             "stepover": float(obj.StepOverPercent),
             "effectiveHelixDiameter": float(helixDiameter),
@@ -489,35 +504,47 @@ def Execute(op, obj):
         start = time.time()
 
         if inputStateChanged or adaptiveResults is None:
-            a2d = area.Adaptive2d()
-            a2d.stepOverFactor = 0.01 * obj.StepOverPercent
-            a2d.toolDiameter = float(op.tool.Diameter)
-            a2d.helixRampTargetDiameter = helixDiameter
-            a2d.helixRampMinDiameter = helixMinDiameter
-            a2d.keepToolDownDistRatio = keepToolDownRatio
-            a2d.stockToLeave = float(obj.StockToLeave)
-            a2d.tolerance = float(obj.Tolerance)
-            a2d.forceInsideOut = obj.ForceInsideOut
-            a2d.finishingProfile = obj.FinishingProfile
-            a2d.opType = opType
-
-            # EXECUTE
-            results = a2d.Execute(stockPath2d, path2d, clearedArea, progressFn)
-            if _debug_results_callback is not None:
-                _debug_results_callback(results)
-
-            # need to convert results to python object to be JSON serializable
             adaptiveResults = []
-            for result in results:
-                if not result.StartPointNotFound:
-                    adaptiveResults.append(
-                        {
-                            "HelixCenterPoint": result.HelixCenterPoint,
-                            "StartPoint": result.StartPoint,
-                            "AdaptivePaths": result.AdaptivePaths,
-                            "ReturnMotionType": result.ReturnMotionType,
-                        }
-                    )
+            for group, (_, clearedArea) in enumerate(groups):
+                if obj.StopProcessing:
+                    break
+                a2d = area.Adaptive2d()
+                a2d.stepOverFactor = 0.01 * obj.StepOverPercent
+                a2d.toolDiameter = float(op.tool.Diameter)
+                a2d.helixRampTargetDiameter = helixDiameter
+                a2d.helixRampMinDiameter = helixMinDiameter
+                a2d.keepToolDownDistRatio = keepToolDownRatio
+                a2d.stockToLeave = float(obj.StockToLeave)
+                a2d.tolerance = float(obj.Tolerance)
+                a2d.forceInsideOut = obj.ForceInsideOut
+                a2d.finishingProfile = obj.FinishingProfile
+                a2d.opType = opType
+
+                # EXECUTE
+                results = a2d.Execute(stockPath2d, path2d, clearedArea, progressFn)
+                if _debug_results_callback is not None:
+                    _debug_results_callback(results)
+
+                # need to convert results to python object to be JSON serializable
+                for result in results:
+                    if not result.StartPointNotFound:
+                        adaptiveResults.append(
+                            {
+                                "HelixCenterPoint": result.HelixCenterPoint,
+                                "StartPoint": result.StartPoint,
+                                "AdaptivePaths": result.AdaptivePaths,
+                                "ReturnMotionType": result.ReturnMotionType,
+                                "Group": group,
+                            }
+                        )
+
+        topDepth = obj.StartDepth.Value
+        for group, (depths, _) in enumerate(groups):
+            for region in adaptiveResults:
+                if region["Group"] == group:
+                    region["TopDepth"] = topDepth
+                    region["Depths"] = depths
+            topDepth = depths[-1]
 
         # GENERATE
         GenerateGCode(op, obj, adaptiveResults)
@@ -537,38 +564,66 @@ def Execute(op, obj):
             sceneClean()
 
 
-def get_cleared_area(op, obj, pathArray, zOverride=None):
+def group_depths_by_cleared_area(op, obj, pathArray, depths):
+    """
+    Splits depths, given top down, into runs of consecutive depths that see the same
+    cleared area. Returns a list of (depths, clearedArea) tuples.
+    """
+    groups = []
+    cache = {}
+    lastAreas = None
+    for depth in depths:
+        areas = []
+        if obj.UseRestMachining:
+            bbox = _cleared_area_bbox(op, obj, pathArray, depth)
+            areas = PathOpUtil.getClearedAreas(obj, bbox, cache)
+        # the cache gives back the same areas while the same moves lie below the depth
+        if lastAreas is not None and len(areas) == len(lastAreas):
+            if all(a is b for a, b in zip(areas, lastAreas)):
+                groups[-1][0].append(depth)
+                continue
+        lastAreas = areas
+        clearedArea = _areas_to_2d(areas)
+        if groups and groups[-1][1] == clearedArea:
+            groups[-1][0].append(depth)
+        else:
+            groups.append(([depth], clearedArea))
+    return groups
+
+
+def _cleared_area_bbox(op, obj, pathArray, z):
+    bbox = BoundBox()
+    for path in pathArray:
+        for seg in path:
+            # path is closed, so adding just the start point of each segment is sufficient
+            bbox.add(seg[0][0], seg[0][1], z)
+
+    # If profiling, enlarge the bbox to cover the area that will actually be cleared
+    if obj.OperationType == "Profiling":
+        dxy = op.tool.Diameter.Value * 3  # slightly excessive, to ensure coverage
+        bbox.XMin -= dxy
+        bbox.YMin -= dxy
+        bbox.XMax += dxy
+        bbox.YMax += dxy
+    return bbox
+
+
+def _areas_to_2d(areas):
     clearedArea = []
-    if obj.UseRestMachining:
-        bbox = BoundBox()
-        for path in pathArray:
-            for seg in path:
-                # path is closed, so adding just the start point of each segment is sufficient
-                bbox.add(seg[0][0], seg[0][1], zOverride if zOverride is not None else seg[0][2])
-
-        # If profiling, enlarge the bbox to cover the area that will actually be cleared
-        if obj.OperationType == "Profiling":
-            dxy = op.tool.Diameter.Value * 3  # slightly excessive, to ensure coverage
-            bbox.XMin -= dxy
-            bbox.YMin -= dxy
-            bbox.XMax += dxy
-            bbox.YMax += dxy
-
-        for ca in PathOpUtil.getClearedAreas(obj, bbox):
-            shape = ca.toTopoShape()
-            for wire in shape.Wires:
-                outputWire = []
-                for edge in wire.Edges:
-                    typeId = edge.Curve.TypeId
-                    assert typeId in ("Part::GeomLine", "Part::GeomCircle"), typeId
-                    if typeId == "Part::GeomLine":
-                        points = [edge.Vertexes[0].Point]
-                    else:
-                        points = discretize(edge)[:-1]
-                    for v in points:
-                        outputWire.append([v.x, v.y])
-                clearedArea.append(outputWire)
-
+    for ca in areas:
+        shape = ca.toTopoShape()
+        for wire in shape.Wires:
+            outputWire = []
+            for edge in wire.Edges:
+                typeId = edge.Curve.TypeId
+                assert typeId in ("Part::GeomLine", "Part::GeomCircle"), typeId
+                if typeId == "Part::GeomLine":
+                    points = [edge.Vertexes[0].Point]
+                else:
+                    points = discretize(edge)[:-1]
+                for v in points:
+                    outputWire.append([v.x, v.y])
+            clearedArea.append(outputWire)
     return clearedArea
 
 
@@ -619,48 +674,62 @@ def ExecuteModelAware(op, obj):
         regionOps = list()
         outsidePathArray2dDepthTuples = list()
         insidePathArray2dDepthTuples = list()
-        # NOTE: Make sure the depth lists are sorted for use in order-by-depth
-        # and order-by-region algorithms below
-        # NOTE: Pretty sure sorting is already guaranteed by how these are
-        # created, but best to not assume that
+        nextId = 1 + max((r["id"] for r in op.outsidePathArray + op.insidePathArray), default=0)
+
+        def splitByClearedArea(rdict, edges):
+            """
+            Splits a region where the area that previous operations cleared changes with
+            depth. As when the stock changes, each lower part becomes the only child of the
+            part above it, and the lowest part keeps the region's children.
+            """
+            nonlocal nextId
+            # NOTE: Make sure the depth lists are sorted for use in order-by-depth
+            # and order-by-region algorithms below
+            # NOTE: Pretty sure sorting is already guaranteed by how these are
+            # created, but best to not assume that
+            depths = sorted(rdict["depths"], reverse=True)
+            groups = group_depths_by_cleared_area(op, obj, edges, depths)
+            ids = [rdict["id"]] + list(range(nextId, nextId + len(groups) - 1))
+            nextId += len(groups) - 1
+            children = [[i] for i in ids[1:]] + [rdict["children"]]
+            return [(d, ca, i, c) for (d, ca), i, c in zip(groups, ids, children)]
+
         for rdict in op.outsidePathArray:
             stockEdges = [list(zip(p, p[1:] + [p[0]])) for p in stockPaths[rdict["depths"][0]]]
-            regionOps.append(
-                {
-                    "opType": (
-                        outsideClearing if obj.OperationType == "Clearing" else outsideProfiling
-                    ),
-                    "path2d": convertTo2d(rdict["edges"]),
-                    "clearedArea": get_cleared_area(op, obj, stockEdges, rdict["depths"][-1]),
-                    "id": rdict["id"],
-                    "children": rdict["children"],
-                    # FIXME: Kinda gross- just use this to match up with the
-                    # appropriate stockpaths entry...
-                    "startdepth": rdict["depths"][0],
-                }
-            )
-            outsidePathArray2dDepthTuples.append(
-                (sorted(rdict["depths"], reverse=True), regionOps[-1])
-            )
+            for depths, clearedArea, rid, children in splitByClearedArea(rdict, stockEdges):
+                regionOps.append(
+                    {
+                        "opType": (
+                            outsideClearing if obj.OperationType == "Clearing" else outsideProfiling
+                        ),
+                        "path2d": convertTo2d(rdict["edges"]),
+                        "clearedArea": clearedArea,
+                        "id": rid,
+                        "children": children,
+                        # FIXME: Kinda gross- just use this to match up with the
+                        # appropriate stockpaths entry...
+                        "startdepth": depths[0],
+                    }
+                )
+                outsidePathArray2dDepthTuples.append((depths, regionOps[-1]))
         for rdict in op.insidePathArray:
             edges = [list(zip(p, p[1:] + [p[0]])) for p in convertTo2d(rdict["edges"])]
-            regionOps.append(
-                {
-                    "opType": (
-                        insideClearing if obj.OperationType == "Clearing" else insideProfiling
-                    ),
-                    "path2d": convertTo2d(rdict["edges"]),
-                    "clearedArea": get_cleared_area(op, obj, edges, min(rdict["depths"])),
-                    "id": rdict["id"],
-                    "children": rdict["children"],
-                    # FIXME: Kinda gross- just use this to match up with the
-                    # appropriate stockpaths entry...
-                    "startdepth": rdict["depths"][0],
-                }
-            )
-            insidePathArray2dDepthTuples.append(
-                (sorted(rdict["depths"], reverse=True), regionOps[-1])
-            )
+            for depths, clearedArea, rid, children in splitByClearedArea(rdict, edges):
+                regionOps.append(
+                    {
+                        "opType": (
+                            insideClearing if obj.OperationType == "Clearing" else insideProfiling
+                        ),
+                        "path2d": convertTo2d(rdict["edges"]),
+                        "clearedArea": clearedArea,
+                        "id": rid,
+                        "children": children,
+                        # FIXME: Kinda gross- just use this to match up with the
+                        # appropriate stockpaths entry...
+                        "startdepth": depths[0],
+                    }
+                )
+                insidePathArray2dDepthTuples.append((depths, regionOps[-1]))
 
         keepToolDownRatio = 3.0
         if hasattr(obj, "KeepToolDownRatio"):
