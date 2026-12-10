@@ -21,6 +21,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include <Mod/Spreadsheet/App/Sheet.h>
 #include <QDialog>
 
@@ -55,9 +57,21 @@ public Q_SLOTS:
     void onDiscard();
 
 private:
+    App::CellAddress parseCellAddress(const QString& text, bool silent = false) const;
+    App::Property* findConfProperty(const App::CellAddress& from, App::ObjectIdentifier& path) const;
+    bool detectExistingConf(
+        const App::CellAddress& from,
+        App::Property* prop,
+        bool& isVertical,
+        App::Range& boundRange
+    ) const;
+    void unbindRange(const App::Range& range);
+
     Spreadsheet::Sheet* sheet;
     Ui::DlgSheetConf* ui;
     App::Range originalRange;
+    App::CellAddress existingStart;
+    std::optional<App::Range> existingBoundRange;
 };
 
 }  // namespace SpreadsheetGui
