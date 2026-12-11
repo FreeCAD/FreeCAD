@@ -54,6 +54,8 @@ public:
     App::PropertyBool UseCustomVector;
     App::PropertyVector Direction;
     App::PropertyBool AlongSketchNormal;
+    App::PropertyBool UpToFarFace;
+    App::PropertyBool UpToFarFace2;
     App::PropertyEnumeration StartType;
     App::PropertyLength StartOffset;
     App::PropertyLinkSub StartReference;
@@ -122,6 +124,7 @@ protected:
         double taperAngleDeg,
         App::PropertyLinkSub& upToFacePropHandle,       // e.g., &UpToFace or &UpToFace2
         App::PropertyLinkSubList& upToShapePropHandle,  // e.g., &UpToShape or &UpToShape2
+        bool upToFarFace,
         gp_Dir dir,
         double offsetVal,
         bool makeFace,
