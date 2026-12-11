@@ -139,8 +139,8 @@ def load_post(job, post_name):
     """Get a machine-based post from the factory, and fail if it did not load."""
     post = PostProcessorFactory.get_post_processor(job, post_name)
     if not hasattr(post, "apply_configuration_bundle"):
-        # The factory returns a CAMError or a script wrapper, not a post, when
-        # it cannot load the file as a machine-based post.
+        # The factory returns a CAMError, not a post, when it cannot load the
+        # file. A script post loads as a WrapperPost, which this accepts.
         raise AssertionError(f"The '{post_name}' post did not load: {post}")
     return post
 

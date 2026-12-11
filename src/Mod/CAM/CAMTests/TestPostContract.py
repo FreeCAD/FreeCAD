@@ -217,7 +217,8 @@ class _ConfigurationContract(_ContractBase):
                 self.assertTrue(prop.get("name"))
                 self.assertNotIn(prop["name"], names, "the name is in the schema twice")
                 names.add(prop["name"])
-                self.assertIn(property_scope(prop), VALID_SCOPES)
+                # Read the key directly: property_scope() turns an unknown scope into the default.
+                self.assertIn(prop.get("scope", property_scope(prop)), VALID_SCOPES)
                 if prop.get("type") == "choice":
                     self.assertIn(prop["default"], prop["choices"])
 
@@ -280,6 +281,8 @@ class _PipelineContract(_ContractBase):
                     try:
                         post.export2()
                     except CAMError:
+                        # A refusal is in the contract. The dialect tests check which
+                        # commands each post refuses.
                         pass
 
 
@@ -313,6 +316,7 @@ PIPELINE_POST_NAMES = [name for name in POST_NAMES if _replaces_pipeline(name)]
 
 # The test loader finds the test classes in the module namespace.
 globals()[f"TestPostContract_{BASE}"] = _contract_class(BASE, _PipelineContract)
+_name = _class = None
 for _name in POST_NAMES:
     if _name in PIPELINE_POST_NAMES:
         _class = _contract_class(_name, _ConfigurationContract, _PipelineContract)

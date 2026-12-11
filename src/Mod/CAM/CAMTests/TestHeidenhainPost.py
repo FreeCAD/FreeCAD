@@ -754,3 +754,24 @@ class TestHeidenhainPost(PostTestSupport.MachinePostTestBase):
         }
         supported -= {"G55", "G56", "G57", "G58", "G59", "G74"}  # same code path as G54 / G84
         self.assertEqual(set(), supported - tried, "add these to the coverage list")
+
+    def test_cam_allowed_commands_are_classified(self):
+        """Every command the base post can hand over is either supported or deliberately not."""
+        rejected = {
+            "G38.2",  # probing: no TCH PROBE support
+            "G18",  # arc planes: a Klartext arc takes its plane from its coordinates
+            "G19",
+            "G91",  # incremental mode: Path commands are absolute
+            "G92",  # coordinate offset
+            "G93",
+            "G95",
+            "G96",
+            "G88",
+            "G89",
+        }
+        allowed = set(
+            Constants.GCODE_SUPPORTED + Constants.MCODE_SUPPORTED + Constants.GCODE_NON_CONFORMING
+        )
+        unclassified = allowed - set(self.post.GCodeSupported) - rejected
+        self.assertEqual(set(), unclassified)
+        self.assertEqual(set(), rejected & set(self.post.GCodeSupported))

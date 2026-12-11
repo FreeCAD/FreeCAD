@@ -4,23 +4,23 @@ This directory contains the tests of the CAM workbench. The tests use `unittest`
 
 ## Run the tests
 
-Run all CAM tests from the build directory:
+Run all CAM tests from the build directory. Use `--safe-mode`: the tests change post-processor preferences and do not restore them, and safe mode keeps them out of your user configuration and Macro folder.
 
 ```
-bin/FreeCADCmd -t TestCAMApp
+bin/FreeCADCmd --safe-mode -t TestCAMApp
 ```
 
 Run the tests that need the GUI:
 
 ```
-bin/FreeCAD -t TestCAMGui
+bin/FreeCAD --safe-mode -t TestCAMGui
 ```
 
 Run one test class or one test:
 
 ```
-bin/FreeCADCmd -t CAMTests.TestLinuxCNCPost
-bin/FreeCADCmd -t CAMTests.TestLinuxCNCPost.test_blend_mode_exact_path
+bin/FreeCADCmd --safe-mode -t CAMTests.TestLinuxCNCPost
+bin/FreeCADCmd --safe-mode -t CAMTests.TestLinuxCNCPost.test_blend_mode_exact_path
 ```
 
 `CAMTests` puts each test class in the package namespace. Thus the name after `CAMTests.` is the class name, not the file name. `TestCAMApp.<class>` also works.
@@ -28,14 +28,14 @@ bin/FreeCADCmd -t CAMTests.TestLinuxCNCPost.test_blend_mode_exact_path
 To run all classes of a file that has no class with the file name, use the file name after `CAMTests.`:
 
 ```
-bin/FreeCADCmd -t CAMTests.TestPostContract
+bin/FreeCADCmd --safe-mode -t CAMTests.TestPostContract
 ```
 
 ## Add a test file
 
 1. Name the file `Test<Subject>.py` and put it in this directory.
 2. Add the file to `Tests_SRCS` in `src/Mod/CAM/CMakeLists.txt`.
-3. Run `cmake` again.
+3. Run `cmake` again, then build. The build copies the file to the build directory. Until then, `import CAMTests` fails for all tests.
 
 CMake writes the list of test modules from `Tests_SRCS`. A file that is not in `Tests_SRCS` does not run, and no error shows. Do not add the file to `TestCAMApp.py`.
 
