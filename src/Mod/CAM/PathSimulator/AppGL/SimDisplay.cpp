@@ -458,6 +458,22 @@ void SimDisplay::ClearHoleDepth()
     glEnable(GL_CULL_FACE);
 }
 
+bool SimDisplay::EyeInScene(vec3 eye, vec3 dir) const
+{
+    mat4x4 toScene;
+    mat4x4_invert(toScene, mMatView);
+    const vec4 origin = {0, 0, 0, 1};
+    const vec4 ahead = {0, 0, -1, 0};
+    vec4 e, d;
+    mat4x4_mul_vec4(e, toScene, origin);
+    mat4x4_mul_vec4(d, toScene, ahead);
+    for (int c = 0; c < 3; c++) {
+        eye[c] = e[c];
+        dir[c] = d[c];
+    }
+    return mViewPerspective;
+}
+
 void SimDisplay::CopyCacheToFrame()
 {
     // all three attachments plus depth and stencil, so the tool and the rest draw on top

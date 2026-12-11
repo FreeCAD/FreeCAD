@@ -271,6 +271,8 @@ jobs:
             macOS)
               export MACOS_SIGN_RELEASE="${{ steps.macos_get_cert.outputs.has_cert }}"
               export MACOS_SIGNING_KEY_ID="${{ secrets.SIGNING_KEY_ID }}"
+              # Development builds stay attachable by a debugger, published releases do not
+              export MACOS_ALLOW_DEBUGGER="${{ github.event_name != 'release' }}"
               export MACOS_DEPLOYMENT_TARGET="${{ matrix.deploy_target }}"
               ;;
           esac
