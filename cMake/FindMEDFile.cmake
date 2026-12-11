@@ -75,7 +75,7 @@ if(MEDFile_FOUND)
     # without NO_DEFAULT_PATH find_file() also searches CMAKE_PREFIX_PATH and
     # system paths, and would "find" med.h even when medC exposes no include
     # dirs at all
-    set(_med_h "")
+    unset(_med_h)
     if(_medc_includes)
         find_file(_med_h med.h PATHS ${_medc_includes} NO_DEFAULT_PATH NO_CACHE)
     endif()
@@ -117,6 +117,7 @@ if(MEDFile_FOUND)
         find_path(_med_h_dir NAMES med.h
                   HINTS ${_med_hints}
                   PATH_SUFFIXES include include/med med
+                  NO_DEFAULT_PATH
                   NO_CACHE)
 
         if(NOT _med_h_dir)
