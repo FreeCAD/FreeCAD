@@ -4777,11 +4777,15 @@ void TaskSectionView::updateSectionView()
 
 std::string TaskSectionView::makeSectionLabel()
 {
-    const std::string objectName(
-        hasComplexPath() ? "ComplexSection" : "SectionView");
-    std::string uniqueSuffix{m_sectionName.substr(objectName.length(), std::string::npos)};
-    std::string uniqueLabel = "Section" + uniqueSuffix;
-    return ( uniqueLabel );
+    // The label is "Section" plus the number that makes the object name unique. Only the
+    // trailing digits are taken: a section that was not made by this task (a script, a
+    // macro) can have any name, also one shorter than the names the task gives.
+    const auto isDigit = [](char c) {
+        return c >= '0' && c <= '9';
+    };
+    const auto suffixStart =
+        std::find_if_not(m_sectionName.rbegin(), m_sectionName.rend(), isDigit).base();
+    return "Section" + std::string(suffixStart, m_sectionName.end());
 }
 
 QString TaskSectionView::makeSectionCaption() const

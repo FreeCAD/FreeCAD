@@ -54,6 +54,7 @@ class DrawSectionDirectionVectorGuiTest(unittest.TestCase):
         self.section.SectionNormal = App.Vector(1, 0, 0)
         self.section.SectionOrigin = App.Vector(5, 5, 5)
         self.section.Direction = App.Vector(1, 0, 0)
+        self.section.XDirection = App.Vector(0, 1, 0)
         self.section.X, self.section.Y = 200, 100
         self.doc.recompute()
         App.setActiveDocument(self.doc.Name)
@@ -145,6 +146,18 @@ class DrawSectionDirectionVectorGuiTest(unittest.TestCase):
         Gui.Control.activeTaskDialog().accept()
         self.assertTrue(self._wait(lambda: not Gui.Control.activeDialog()), "The task did not close")
         self.assertEqual(self.section.Caption, "")
+
+    def test_ok_labels_section_with_short_name(self):
+        # The task took the label suffix from the object name by skipping the length of
+        # "SectionView". A script can give a shorter name, and OK then failed.
+        self.assertLess(len(self.section.Name), len("SectionView"))
+        Gui.ActiveDocument.setEdit(self.section.Name, 0)
+        self.assertTrue(self._wait(Gui.Control.activeDialog), "The edit task did not open")
+        self.assertTrue(self._wait(lambda: self._panel() is not None), "No section task panel")
+        self._pump(200)
+        Gui.Control.activeTaskDialog().accept()
+        self.assertTrue(self._wait(lambda: not Gui.Control.activeDialog()), "The task did not close")
+        self.assertEqual(self.section.Label, "Section")
 
 
 if __name__ == "__main__":
