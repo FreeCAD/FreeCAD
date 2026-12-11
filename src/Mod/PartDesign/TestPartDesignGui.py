@@ -336,6 +336,24 @@ class TestTransformOutsideBody(unittest.TestCase):
         self.assertEqual(guiDoc.getInEdit().Object, self.Body)
 
 
+class TestDressUpOutsideBody(unittest.TestCase):
+    def setUp(self):
+        self.Doc = App.newDocument("TestDressUpOutsideBody")
+        self.Box = self.Doc.addObject("PartDesign::AdditiveBox", "Box")
+        self.Draft = self.Doc.addObject("PartDesign::Draft", "Draft")
+        self.Draft.Base = (self.Box, ["Face1"])
+        self.Doc.recompute()
+
+    def tearDown(self):
+        Gui.getDocument(self.Doc.Name).resetEdit()
+        App.closeDocument(self.Doc.Name)
+
+    def testEditDressUpOutsideBody(self):
+        guiDoc = Gui.getDocument(self.Doc.Name)
+        self.assertTrue(guiDoc.setEdit(self.Draft.Name))
+        self.assertEqual(guiDoc.getInEdit().Object, self.Draft)
+
+
 class CreateSketch(unittest.TestCase):
 
     def testPDCreateSketch(self):
