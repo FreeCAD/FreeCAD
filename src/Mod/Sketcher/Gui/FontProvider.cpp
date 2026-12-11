@@ -125,7 +125,7 @@ namespace SketcherGui
 QMap<QString, QString> findAvailableFontFiles()
 {
     QStringList files = filesInDirectories(
-        {QString::fromStdString(App::Application::getResourceDir() + "Mod/TechDraw/Resources/fonts/")}
+        {QString::fromStdString(App::Application::getResourceDir() + "fonts/")}
     );
     files += platformFontFiles();
 

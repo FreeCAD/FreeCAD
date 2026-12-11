@@ -9,8 +9,6 @@ SET(Examples_Files
     AssemblyExample.FCStd
     ArchDetail.FCStd
     FCPAT.pat
-    osifont.license
-    osifont-lgpl3fe.ttf
 )
 
 ADD_CUSTOM_TARGET(Example_data ALL
