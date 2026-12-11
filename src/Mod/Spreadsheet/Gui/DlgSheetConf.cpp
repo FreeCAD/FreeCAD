@@ -43,11 +43,40 @@ DlgSheetConf::DlgSheetConf(Sheet* sheet, Range range, QWidget* parent)
     , originalRange(range)
 {
     ui->setupUi(this);
+    originalRange.normalize();
 
-    ui->lineEditStart->setText(QString::fromLatin1(range.from().toString().c_str()));
-    ui->lineEditEnd->setText(QString::fromLatin1(range.to().toString().c_str()));
-    ui->radioButtonOrientationHorizontal->setChecked(range.from().col() != range.to().col());
-    ui->radioButtonOrientationVertical->setChecked(range.from().col() == range.to().col());
+    CellAddress from = originalRange.from();
+    CellAddress to = originalRange.to();
+    bool isVertical = (from.col() == to.col());
+
+    ui->lineEditProp->setDocumentObject(sheet, false);
+
+    ObjectIdentifier path;
+    if (auto* prop = findConfProperty(from, path)) {
+        ui->lineEditProp->setText(QString::fromUtf8(path.toString().c_str()));
+        if (const auto* group = prop->getGroup()) {
+            ui->lineEditGroup->setText(QString::fromUtf8(group));
+        }
+
+        Range boundRange(from, from);
+        if (detectExistingConf(from, prop, isVertical, boundRange)) {
+            to = boundRange.to();
+            existingStart = from;
+            existingBoundRange = boundRange;
+        }
+    }
+
+    if (isVertical) {
+        to.setCol(from.col());
+    }
+    else {
+        to.setRow(from.row());
+    }
+
+    ui->radioButtonOrientationHorizontal->setChecked(!isVertical);
+    ui->radioButtonOrientationVertical->setChecked(isVertical);
+    ui->lineEditStart->setText(QString::fromLatin1(from.toString().c_str()));
+    ui->lineEditEnd->setText(QString::fromLatin1(to.toString().c_str()));
 
     connect(
         ui->radioButtonOrientationHorizontal,
@@ -61,29 +90,165 @@ DlgSheetConf::DlgSheetConf(Sheet* sheet, Range range, QWidget* parent)
         this,
         &DlgSheetConf::onOrientationChanged
     );
-
-    ui->lineEditProp->setDocumentObject(sheet, false);
-
     connect(ui->btnDiscard, &QPushButton::clicked, this, &DlgSheetConf::onDiscard);
-
-    CellAddress from, to;
-    std::string rangeConf;
-    ObjectIdentifier path;
-    auto prop = prepare(from, to, rangeConf, path, true);
-    if (prop) {
-        ui->lineEditProp->setText(QString::fromUtf8(path.toString().c_str()));
-        if (auto group = prop->getGroup()) {
-            ui->lineEditGroup->setText(QString::fromUtf8(group));
-        }
-    }
-
-    ui->lineEditStart->setText(QString::fromLatin1(from.toString().c_str()));
-    ui->lineEditEnd->setText(QString::fromLatin1(to.toString().c_str()));
 }
 
 DlgSheetConf::~DlgSheetConf()
 {
     delete ui;
+}
+
+App::CellAddress DlgSheetConf::parseCellAddress(const QString& text, bool silent) const
+{
+    const QString trimmed = text.trimmed();
+    if (trimmed.isEmpty()) {
+        if (silent) {
+            return CellAddress();
+        }
+        FC_THROWM(Base::RuntimeError, "Invalid cell specifier.");
+    }
+
+    const QByteArray utf8 = trimmed.toUtf8();
+    CellAddress addr = sheet->getCellAddress(utf8.constData(), true);
+    if (addr.isValid()) {
+        return addr;
+    }
+
+    const QByteArray upper = trimmed.toUpper().toLatin1();
+    return App::stringToAddress(upper.constData(), silent);
+}
+
+App::Property* DlgSheetConf::findConfProperty(
+    const App::CellAddress& from,
+    App::ObjectIdentifier& path
+) const
+{
+    Cell* cell = sheet->getCell(from);
+    if (!cell || !cell->getExpression()) {
+        return nullptr;
+    }
+
+    const auto* expr = cell->getExpression();
+    if (expr->isDerivedFrom<FunctionExpression>()) {
+        const auto* fexpr = freecad_cast<const FunctionExpression*>(expr);
+        if (fexpr
+            && (fexpr->getFunction() == FunctionExpression::HREF
+                || fexpr->getFunction() == FunctionExpression::HIDDENREF)
+            && fexpr->getArgs().size() == 1) {
+            expr = fexpr->getArgs().front();
+        }
+    }
+
+    const auto* vexpr = freecad_cast<const VariableExpression*>(expr);
+    if (!vexpr) {
+        return nullptr;
+    }
+
+    auto* prop = freecad_cast<PropertyEnumeration*>(vexpr->getPath().getProperty());
+    if (!prop) {
+        return nullptr;
+    }
+
+    auto* obj = freecad_cast<DocumentObject*>(prop->getContainer());
+    if (!obj || !prop->hasName()) {
+        return nullptr;
+    }
+
+    path = ObjectIdentifier(sheet);
+    path.setDocumentObjectName(obj, true);
+    path << ObjectIdentifier::SimpleComponent(prop->getName());
+    return prop;
+}
+
+bool DlgSheetConf::detectExistingConf(
+    const App::CellAddress& from,
+    App::Property* prop,
+    bool& isVertical,
+    App::Range& boundRange
+) const
+{
+    bool enumHintHorizontal = false;
+    bool enumHintVertical = false;
+    if (prop && prop->hasName()) {
+        if (const auto* obj = freecad_cast<const DocumentObject*>(prop->getContainer())) {
+            ObjectIdentifier enumPath(obj);
+            enumPath << ObjectIdentifier::SimpleComponent(prop->getName())
+                     << ObjectIdentifier::SimpleComponent("Enum");
+            auto exprInfo = obj->getExpression(enumPath);
+            if (exprInfo.expression) {
+                const std::string exprStr = exprInfo.expression->toString();
+                if (exprStr.find(":|") != std::string::npos) {
+                    enumHintHorizontal = true;
+                }
+                else if (exprStr.find(":-") != std::string::npos) {
+                    enumHintVertical = true;
+                }
+            }
+        }
+    }
+
+    Range hRange(from, from);
+    bool hasHBinding = false;
+    CellAddress rightCell(from.row(), from.col() + 1);
+    if (rightCell.isValid()) {
+        hRange = Range(rightCell, rightCell);
+        hasHBinding = (sheet->getCellBinding(hRange) != PropertySheet::BindingNone)
+            && hRange.from() == rightCell && hRange.to().row() == from.row();
+    }
+
+    Range vRange(from, from);
+    bool hasVBinding = false;
+    CellAddress downCell(from.row() + 1, from.col());
+    if (downCell.isValid()) {
+        vRange = Range(downCell, downCell);
+        hasVBinding = (sheet->getCellBinding(vRange) != PropertySheet::BindingNone)
+            && vRange.from() == downCell && vRange.to().col() == from.col();
+    }
+
+    if (enumHintHorizontal && hasHBinding) {
+        isVertical = false;
+        boundRange = hRange;
+        return true;
+    }
+    if (enumHintVertical && hasVBinding) {
+        isVertical = true;
+        boundRange = vRange;
+        return true;
+    }
+    if (hasHBinding && !hasVBinding) {
+        isVertical = false;
+        boundRange = hRange;
+        return true;
+    }
+    if (hasVBinding && !hasHBinding) {
+        isVertical = true;
+        boundRange = vRange;
+        return true;
+    }
+    if (hasHBinding && hasVBinding) {
+        boundRange = isVertical ? vRange : hRange;
+        return true;
+    }
+    return false;
+}
+
+void DlgSheetConf::unbindRange(const App::Range& range)
+{
+    int count = range.rowCount() * range.colCount();
+    for (int i = 0; i < count; ++i) {
+        auto r = range;
+        auto binding = sheet->getCellBinding(r);
+        if (!binding) {
+            break;
+        }
+        Gui::cmdAppObjectArgs(
+            sheet,
+            "setExpression('.cells.%s.%s.%s', None)",
+            binding == PropertySheet::BindingNormal ? "Bind" : "BindHiddenRef",
+            r.from().toString(),
+            r.to().toString()
+        );
+    }
 }
 
 App::Property* DlgSheetConf::prepare(
@@ -94,8 +259,8 @@ App::Property* DlgSheetConf::prepare(
     bool init
 )
 {
-    from = originalRange.from();
-    to = originalRange.to();
+    from = parseCellAddress(ui->lineEditStart->text());
+    to = parseCellAddress(ui->lineEditEnd->text());
 
     // rangeConf is supposed to hold the range of string cells, each holding
     // the name of a configuration. The '-' / '|' below indicates a growing but
@@ -112,6 +277,9 @@ App::Property* DlgSheetConf::prepare(
         to.setCol(from.col());
 
         CellAddress confFrom(from.row(), from.col() + 1);
+        if (!confFrom.isValid()) {
+            FC_THROWM(Base::RuntimeError, "Invalid cell range");
+        }
         rangeConf = confFrom.toString();
         rangeConf += ":-";
     }
@@ -124,6 +292,9 @@ App::Property* DlgSheetConf::prepare(
         to.setRow(from.row());
 
         CellAddress confFrom(from.row() + 1, from.col());
+        if (!confFrom.isValid()) {
+            FC_THROWM(Base::RuntimeError, "Invalid cell range");
+        }
         rangeConf = confFrom.toString();
         rangeConf += ":|";
     }
@@ -159,33 +330,7 @@ App::Property* DlgSheetConf::prepare(
         return prop;
     }
 
-    Cell* cell = sheet->getCell(from);
-    if (cell && cell->getExpression()) {
-        auto expr = cell->getExpression();
-        if (expr->isDerivedFrom<FunctionExpression>()) {
-            auto fexpr = freecad_cast<FunctionExpression*>(cell->getExpression());
-            if (fexpr
-                && (fexpr->getFunction() == FunctionExpression::HREF
-                    || fexpr->getFunction() == FunctionExpression::HIDDENREF)
-                && fexpr->getArgs().size() == 1) {
-                expr = fexpr->getArgs().front();
-            }
-        }
-        auto vexpr = freecad_cast<VariableExpression*>(expr);
-        if (vexpr) {
-            auto prop = freecad_cast<PropertyEnumeration*>(vexpr->getPath().getProperty());
-            if (prop) {
-                auto obj = freecad_cast<DocumentObject*>(prop->getContainer());
-                if (obj && prop->hasName()) {
-                    path = ObjectIdentifier(sheet);
-                    path.setDocumentObjectName(obj, true);
-                    path << ObjectIdentifier::SimpleComponent(prop->getName());
-                    return prop;
-                }
-            }
-        }
-    }
-    return nullptr;
+    return findConfProperty(from, path);
 }
 
 void DlgSheetConf::accept()
@@ -226,21 +371,10 @@ void DlgSheetConf::accept()
         commandActive = true;
 
         // unbind any previous binding
-        int count = range.rowCount() * range.colCount();
-        for (int i = 0; i < count; ++i) {
-            auto r = range;
-            auto binding = sheet->getCellBinding(r);
-            if (!binding) {
-                break;
-            }
-            Gui::cmdAppObjectArgs(
-                sheet,
-                "setExpression('.cells.%s.%s.%s', None)",
-                binding == PropertySheet::BindingNormal ? "Bind" : "BindHiddenRef",
-                r.from().toString(),
-                r.to().toString()
-            );
+        if (existingBoundRange && from == existingStart) {
+            unbindRange(*existingBoundRange);
         }
+        unbindRange(range);
 
         auto obj = path.getDocumentObject();
         if (!obj) {
@@ -366,12 +500,43 @@ void DlgSheetConf::accept()
 
 void DlgSheetConf::onOrientationChanged()
 {
-    CellAddress from, to;
-    std::string rangeConf;
-    ObjectIdentifier path;
-    prepare(from, to, rangeConf, path, true);
-    ui->lineEditStart->setText(QString::fromLatin1(from.toString().c_str()));
-    ui->lineEditEnd->setText(QString::fromLatin1(to.toString().c_str()));
+    const bool vertical = ui->radioButtonOrientationVertical->isChecked();
+    CellAddress from = parseCellAddress(ui->lineEditStart->text(), true);
+    if (!from.isValid()) {
+        return;
+    }
+
+    auto tryProjectEnd = [&](CellAddress candidate) -> bool {
+        if (!candidate.isValid()) {
+            return false;
+        }
+        if (vertical ? (from.row() < candidate.row()) : (from.col() < candidate.col())) {
+            if (vertical) {
+                candidate.setCol(from.col());
+            }
+            else {
+                candidate.setRow(from.row());
+            }
+            ui->lineEditEnd->setText(QString::fromLatin1(candidate.toString().c_str()));
+            return true;
+        }
+        return false;
+    };
+
+    // Preserve user-edited end cell if it spans the newly selected orientation.
+    if (tryProjectEnd(parseCellAddress(ui->lineEditEnd->text(), true))) {
+        return;
+    }
+
+    // Restore saved end cell when toggling back to an existing table's orientation.
+    if (existingBoundRange && from == existingStart && tryProjectEnd(existingBoundRange->to())) {
+        return;
+    }
+
+    // Fall back to the initial 2D selection so Horizontal <-> Vertical toggling works.
+    if (from == originalRange.from()) {
+        tryProjectEnd(originalRange.to());
+    }
 }
 
 void DlgSheetConf::onDiscard()
@@ -381,28 +546,26 @@ void DlgSheetConf::onDiscard()
         std::string rangeConf;
         CellAddress from, to;
         ObjectIdentifier path;
-        auto prop = prepare(from, to, rangeConf, path, true);
+        App::Property* prop = nullptr;
+        std::optional<Range> rangeToUnbind;
 
-        Range range(from, to);
+        CellAddress parsedFrom = parseCellAddress(ui->lineEditStart->text(), true);
+        if (existingBoundRange && parsedFrom.isValid() && parsedFrom == existingStart) {
+            from = parsedFrom;
+            prop = findConfProperty(from, path);
+            rangeToUnbind = existingBoundRange;
+        }
+        else {
+            prop = prepare(from, to, rangeConf, path, true);
+            rangeToUnbind = Range(from, to);
+        }
 
         sheet->getDocument()->openTransaction(QT_TRANSLATE_NOOP("Command", "Unsetup conf table"));
         commandActive = true;
 
         // unbind any previous binding
-        int count = range.rowCount() * range.colCount();
-        for (int i = 0; i < count; ++i) {
-            auto r = range;
-            auto binding = sheet->getCellBinding(r);
-            if (!binding) {
-                break;
-            }
-            Gui::cmdAppObjectArgs(
-                sheet,
-                "setExpression('.cells.%s.%s.%s', None)",
-                binding == PropertySheet::BindingNormal ? "Bind" : "BindHiddenRef",
-                r.from().toString(),
-                r.to().toString()
-            );
+        if (rangeToUnbind) {
+            unbindRange(*rangeToUnbind);
         }
 
         Gui::cmdAppObjectArgs(sheet, "clear('%s')", from.toString(CellAddress::Cell::ShowRowColumn));
