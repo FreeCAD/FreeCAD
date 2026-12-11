@@ -27,6 +27,7 @@ import re
 
 import FreeCAD
 import FreeCADGui
+from FreeCAD import Units
 
 
 def _parse_vector(text):
@@ -53,7 +54,7 @@ class BIM_ProjectManager:
 
     def Activated(self):
 
-        # only raise the dialog if it is already open
+        # Only raise the dialog if it is already open
         if getattr(self, "form", None):
             self.form.raise_()
             return
@@ -62,43 +63,48 @@ class BIM_ProjectManager:
         import ArchBuildingPart
         from PySide import QtGui
 
-        self.form = FreeCADGui.PySideUic.loadUi(":/ui/dialogProjectManager.ui")
         self.project = None
         self.site = None
         self.building = None
 
-        # center the dialog over FreeCAD window
+        self.form = FreeCADGui.PySideUic.loadUi(":/ui/dialogProjectManager.ui")
+
+        # Center the dialog over FreeCAD window
         mw = FreeCADGui.getMainWindow()
         self.form.move(
             mw.frameGeometry().topLeft() + mw.rect().center() - self.form.rect().center()
         )
 
-        # set things up
-        self.form.buildingUse.addItems(ArchBuildingPart.BuildingTypes)
+        # Icons
         self.form.setWindowIcon(QtGui.QIcon(":/icons/BIM_ProjectManager.svg"))
+        self.form.buttonSave.setIcon(QtGui.QIcon(":/icons/document-save.svg"))
+        self.form.buttonAdd.setIcon(QtGui.QIcon(":/icons/list-add.svg"))
+        self.form.buttonDel.setIcon(QtGui.QIcon(":/icons/list-remove.svg"))
+
+        # Set things up
+        self.form.buildingUse.addItems(ArchBuildingPart.BuildingTypes)
+        self.form.presets.currentIndexChanged.connect(self.getPreset)
+        self.form.buttonSave.clicked.connect(self.savePreset)
+        self.form.createFile.toggled.connect(self.changeCreateFile)
         self.form.buttonAdd.clicked.connect(self.addGroup)
         self.form.buttonDel.clicked.connect(self.delGroup)
-        self.form.buttonSave.clicked.connect(self.savePreset)
-        self.form.presets.currentIndexChanged.connect(self.getPreset)
-        self.form.buttonOK.clicked.connect(self.accept)
-        self.form.buttonCancel.clicked.connect(self.reject)
+        self.form.buttonBox.accepted.connect(self.accept)
+        self.form.buttonBox.rejected.connect(self.reject)
         self.form.rejected.connect(self.reject)
         self.fillPresets()
 
         # Detect existing objects
-        sel = FreeCADGui.Selection.getSelection()
         doc = FreeCAD.ActiveDocument
         if doc:
-            if len(sel) == 1:
-                if hasattr(sel[0], "Proxy") and hasattr(sel[0].Proxy, "ifcfile"):
-                    # case 1: a project is selected
-                    self.project = sel[0]
-                    self.form.groupNewProject.setEnabled(False)
-            if hasattr(doc, "Proxy"):
-                # case 2: the actuve document is a project
-                if hasattr(doc.Proxy, "ifcfile"):
-                    self.project = doc
-                    self.form.groupNewProject.setEnabled(False)
+            if hasattr(doc, "Proxy") and hasattr(doc.Proxy, "ifcfile"):
+                # Active document is a project
+                self.project = doc
+            else:
+                projects = [
+                    o for o in doc.findObjects("Part::FeaturePython") if hasattr(o.Proxy, "ifcfile")
+                ]
+                if projects:
+                    self.project = projects[0]
             if self.project:
                 from nativeifc import ifc_tools
 
@@ -123,9 +129,9 @@ class BIM_ProjectManager:
                 elif hasattr(self.site, "RefLatitude"):
                     self.form.siteLatitude.setValue(self.site.RefLatitude)
                 if hasattr(self.site, "Elevation"):
-                    self.form.siteElevation.setText(self.site.Elevation.UserString)
+                    self.form.siteElevation.setProperty("value", self.site.Elevation)
                 elif hasattr(self.site, "RefElevation"):
-                    self.form.siteElevation.setText(self.site.RefElevation.UserString)
+                    self.form.siteElevation.setProperty("value", self.site.RefElevation)
                 if hasattr(self.site, "Declination"):
                     self.form.siteDeclination.setValue(self.site.Declination)
             buildings = []
@@ -150,7 +156,9 @@ class BIM_ProjectManager:
             if levels:
                 self.form.countLevels.setValue(len(levels))
 
-        # show dialog
+        self.changeCreateFile()
+
+        # Show dialog
         self.form.show()
 
     def reject(self):
@@ -166,70 +174,56 @@ class BIM_ProjectManager:
         import FreeCADGui
         import Part
         from draftutils import params
+        from draftutils import utils
 
-        vaxes = []
-        haxes = []
+        axes = []
         outline = None
         outtext = None
         human = None
         grp = None
 
-        if self.form.groupNewProject.isChecked():
+        if self.form.createFile.isChecked():
             self.project = None
             self.site = None
             self.building = None
 
-        # reading form values
-        buildingWidth = FreeCAD.Units.Quantity(self.form.buildingWidth.text()).Value
-        buildingLength = FreeCAD.Units.Quantity(self.form.buildingLength.text()).Value
-        distVAxes = FreeCAD.Units.Quantity(self.form.distVAxes.text()).Value
-        distHAxes = FreeCAD.Units.Quantity(self.form.distHAxes.text()).Value
-        levelHeight = FreeCAD.Units.Quantity(self.form.levelHeight.text()).Value
+        # Reading form values
+        buildingWidth = self.form.buildingWidth.property("rawValue")
+        buildingLength = self.form.buildingLength.property("rawValue")
+        distVAxes = self.form.distVAxes.property("rawValue")
+        distHAxes = self.form.distHAxes.property("rawValue")
+        levelHeight = self.form.levelHeight.property("rawValue")
         color = self.form.lineColor.property("color").getRgbF()[:3]
 
         # Document creation
         doc = FreeCAD.ActiveDocument
-        if self.form.groupNewProject.isChecked():
-            if (
-                self.form.radioNative1.isChecked()
-                or self.form.radioNative3.isChecked()
-                or (self.form.radioNative2.isChecked() and doc is None)
-            ):
-                doc = FreeCAD.newDocument()
-                if self.form.projectName.text():
-                    doc.Label = self.form.projectName.text()
+        if self.form.createFile.isChecked():
+            doc = FreeCAD.newDocument()
+            if self.form.projectName.text():
+                doc.Label = self.form.projectName.text()
         if doc:
             FreeCAD.setActiveDocument(doc.Name)
 
         # Project creation
-        if self.form.groupNewProject.isChecked():
-            from nativeifc import ifc_tools
+        if self.form.groupProject.isChecked():
+            if self.project is None:
+                from nativeifc import ifc_tools
 
-            if self.form.radioNative2.isChecked():
-                self.project = ifc_tools.create_document_object(doc, silent=True)
-                if self.form.projectName.text():
-                    self.project.Label = self.form.projectName.text()
-            elif self.form.radioNative3.isChecked():
-                self.project = ifc_tools.convert_document(doc, silent=True)
-
-        # Human
-        if self.form.addHumanFigure.isChecked():
-            from draftguitools import gui_trackers
-
-            pts = gui_trackers.gridTracker.get_human_figure(None)
-            human = FreeCAD.ActiveDocument.addObject("Part::Feature", "Human")
-            human.Shape = Part.makePolygon(pts)
-            human.Placement.move(FreeCAD.Vector(500, 500, 0))
+                if self.form.radioNativeUnlocked.isChecked():
+                    self.project = ifc_tools.create_document_object(doc, silent=True)
+                    if self.form.projectName.text():
+                        self.project.Label = self.form.projectName.text()
+                elif self.form.radioNativeLocked.isChecked():
+                    self.project = ifc_tools.convert_document(doc, silent=True)
 
         # Site creation or edition
-        outline = None
         if self.form.groupSite.isChecked():
             if not self.site:
                 self.site = Arch.makeSite()
-                if self.project:
-                    from nativeifc import ifc_tools
+            if self.project:
+                from nativeifc import ifc_tools
 
-                    self.site = ifc_tools.aggregate(self.site, self.project)
+                self.site = ifc_tools.aggregate(self.site, self.project)
             self.site.Label = self.form.siteName.text()
             if hasattr(self.site, "Address"):
                 self.site.Address = self.form.siteAddress.text()
@@ -245,7 +239,7 @@ class BIM_ProjectManager:
                 self.site.RefLatitude = self.form.siteLatitude.value()
             if hasattr(self.site, "Declination"):
                 self.site.Declination = self.form.siteDeclination.value()
-            elev = FreeCAD.Units.Quantity(self.form.siteElevation.text()).Value
+            elev = self.form.siteElevation.property("value")
             if hasattr(self.site, "Elevation"):
                 self.site.Elevation = elev
             elif hasattr(self.site, "RefElevation"):
@@ -253,60 +247,90 @@ class BIM_ProjectManager:
 
         # Building creation or edition
         if self.form.groupBuilding.isChecked():
+            building_group_before_aggregate = []
             if not self.building:
                 self.building = Arch.makeBuilding()
-                if self.project:
-                    from nativeifc import ifc_tools
+            if self.project:
+                from nativeifc import ifc_tools
 
-                    if self.site:
-                        self.building = ifc_tools.aggregate(self.building, self.site)
-                    else:
-                        self.building = ifc_tools.aggregate(self.building, self.project)
-                elif self.site:
-                    self.site.Group = [self.building]
+                building_group_before_aggregate = self.building.Group
+                if self.site:
+                    self.building = ifc_tools.aggregate(self.building, self.site)
+                else:
+                    self.building = ifc_tools.aggregate(self.building, self.project)
+            elif self.site:
+                self.site.Group = [self.building]
             self.building.Label = self.form.buildingName.text()
             if hasattr(self.building, "BuildingType"):
                 self.building.BuildingType = self.form.buildingUse.currentText()
 
-            # Detecting existing contents
-            if self.building:
-                grp = [o for o in self.building.Group if o.Name.startswith("BuildingLayout")]
-                if grp:
-                    grp = grp[0]
+            # Detect existing BuildingLayout contents
+            building_groups = self.building.Group + building_group_before_aggregate
+            grps = [o for o in building_groups if o.Name.startswith("BuildingLayout")]
+            if grps:
+                grp = grps[0]
             if grp:
-                axes = [o for o in grp.Group if o.Name.startswith("Axis")]
-                if axes:
-                    for ax in axes:
-                        if round(math.degrees(ax.Placement.Rotation.Angle), 0) in [0, 180, 360]:
-                            vaxes.append(ax)
-                        elif round(math.degrees(ax.Placement.Rotation.Angle), 0) in [90, 270]:
-                            haxes.append(ax)
-                outline = [o for o in grp.Group if o.Name.startswith("Rectangle")]
-                if outline:
-                    outline = outline[0]
-                human = [o for o in grp.Group if o.Name.startswith("Human")]
-                if human:
-                    human = human[0]
+                axes = [o for o in grp.Group if utils.get_type(o) in ("Axis", "AxisSystem")]
+                outlines = [o for o in grp.Group if utils.get_type(o) == "Rectangle"]
+                if outlines:
+                    outline = outlines[0]
+                outtexts = [o for o in grp.Group if utils.get_type(o) == "Text"]
+                if outtexts:
+                    outtext = outtexts[0]
+                humans = [o for o in grp.Group if o.Name.startswith("Human")]
+                if humans:
+                    human = humans[0]
             else:
                 if (
-                    self.form.addHumanFigure.isChecked()
-                    or self.form.countVAxes.value()
+                    self.form.countVAxes.value()
                     or self.form.countHAxes.value()
                     or (buildingWidth and buildingLength)
+                    or self.form.buildingName.text()
+                    or self.form.addHumanFigure.isChecked()
                 ):
                     grp = doc.addObject("App::DocumentObjectGroup", "BuildingLayout")
                     grp.Label = translate("BIM", "Building Layout")
-                    if self.building:
-                        if hasattr(self.building, "addObject"):
-                            self.building.addObject(grp)
+            if grp is not None:
+                self.building.addObject(grp)
 
-            # Human figure
-            if human:
-                grp.addObject(human)
+            # Axes
+            axisV = None
+            if not axes and self.form.countVAxes.value() and distVAxes:
+                axisV = Arch.makeAxis(
+                    num=self.form.countVAxes.value(), size=distVAxes, name="vaxis"
+                )
+                axisV.Label = translate("BIM", "Vertical Axes")
+                axisV.ViewObject.BubblePosition = "Both"
+                axisV.ViewObject.LineWidth = self.form.lineWidth.value()
+                axisV.ViewObject.FontSize = params.get_param("textheight")
+                axisV.ViewObject.BubbleSize = params.get_param("textheight") * 1.43
+                axisV.ViewObject.LineColor = color
+            axisH = None
+            if not axes and self.form.countHAxes.value() and distHAxes:
+                axisH = Arch.makeAxis(
+                    num=self.form.countHAxes.value(), size=distHAxes, name="haxis"
+                )
+                axisH.Label = translate("BIM", "Horizontal Axes")
+                axisH.ViewObject.BubblePosition = "Both"
+                axisH.ViewObject.NumberingStyle = "A,B,C"
+                axisH.ViewObject.LineWidth = self.form.lineWidth.value()
+                axisH.ViewObject.FontSize = params.get_param("textheight")
+                axisH.ViewObject.BubbleSize = params.get_param("textheight") * 1.43
+                axisH.Placement.Rotation = FreeCAD.Rotation(FreeCAD.Vector(0, 0, 1), 90)
+                axisH.ViewObject.LineColor = color
+            if axisV is not None and axisH is not None:
+                axisG = Arch.makeAxisSystem([axisH, axisV])
+                axisG.Label = translate("BIM", "Axes")
+                grp.addObject(axisG)
+            else:
+                if axisV is not None:
+                    grp.addObject(axisV)
+                if axisH is not None:
+                    grp.addObject(axisH)
 
             # Outline
             if buildingWidth and buildingLength:
-                if not outline:
+                if outline is None:
                     outline = Draft.make_rectangle(buildingLength, buildingWidth, face=False)
                     outline.Label = translate("BIM", "Building Outline")
                     outline.ViewObject.DrawStyle = "Dashed"
@@ -319,52 +343,32 @@ class BIM_ProjectManager:
             # Label
             if self.form.buildingName.text():
                 buildingname = self.form.buildingName.text()
-                outtext = Draft.make_text(
-                    [buildingname],
-                    FreeCAD.Vector(
-                        params.get_param("textheight") * 0.3,
-                        -params.get_param("textheight") * 1.43,
-                        0,
-                    ),
-                )
-                outtext.Label = translate("BIM", "Building Label")
+                if outtext is None:
+                    outtext = Draft.make_text(
+                        [buildingname],
+                        FreeCAD.Vector(
+                            params.get_param("textheight") * 0.3,
+                            -params.get_param("textheight") * 1.43,
+                            0,
+                        ),
+                    )
+                    outtext.Label = translate("BIM", "Building Label")
+                    grp.addObject(outtext)
+                else:
+                    outtext.Text = [buildingname]
                 outtext.ViewObject.TextColor = color
-                grp.addObject(outtext)
 
-            # Axes
-            axisV = None
-            if self.form.countVAxes.value() and distVAxes:
-                axisV = Arch.makeAxis(
-                    num=self.form.countVAxes.value(), size=distVAxes, name="vaxis"
-                )
-                axisV.Label = translate("BIM", "Vertical Axes")
-                axisV.ViewObject.BubblePosition = "Both"
-                axisV.ViewObject.LineWidth = self.form.lineWidth.value()
-                axisV.ViewObject.FontSize = params.get_param("textheight")
-                axisV.ViewObject.BubbleSize = params.get_param("textheight") * 1.43
-                axisV.ViewObject.LineColor = color
-            axisH = None
-            if self.form.countHAxes.value() and distHAxes:
-                axisH = Arch.makeAxis(
-                    num=self.form.countHAxes.value(), size=distHAxes, name="haxis"
-                )
-                axisH.Label = translate("BIM", "Horizontal Axes")
-                axisH.ViewObject.BubblePosition = "Both"
-                axisH.ViewObject.NumberingStyle = "A,B,C"
-                axisH.ViewObject.LineWidth = self.form.lineWidth.value()
-                axisH.ViewObject.FontSize = params.get_param("textheight")
-                axisH.ViewObject.BubbleSize = params.get_param("textheight") * 1.43
-                axisH.Placement.Rotation = FreeCAD.Rotation(FreeCAD.Vector(0, 0, 1), 90)
-                axisH.ViewObject.LineColor = color
-            if axisV and axisH:
-                axisG = Arch.makeAxisSystem([axisH, axisV])
-                axisG.Label = translate("BIM", "Axes")
-                grp.addObject(axisG)
-            else:
-                if axisV:
-                    grp.addObject(axisV)
-                if axisH:
-                    grp.addObject(axisH)
+            # Human
+            if self.form.addHumanFigure.isChecked():
+                if human is None:
+                    from draftguitools import gui_trackers
+
+                    pts = gui_trackers.gridTracker.get_human_figure(None)
+                    human = FreeCAD.ActiveDocument.addObject("Part::Feature", "Human")
+                    human.Shape = Part.makePolygon(pts)
+                    human.Placement.move(FreeCAD.Vector(500, 500, 0))
+                    grp.addObject(human)
+
             if self.form.countLevels.value() and not levelHeight:
                 from PySide import QtGui
 
@@ -376,16 +380,22 @@ class BIM_ProjectManager:
                     translate("BIM", "Set the level height to a non-zero value.")
                 )
                 msg.exec()
+
             if self.form.countLevels.value() and levelHeight:
-                h = 0
-                alabels = []
                 groups = []
                 for i in range(self.form.groupsList.count()):
                     groups.append(self.form.groupsList.item(i).text())
+                existing_levels = [
+                    o for o in building_groups if utils.get_type(o) == "BuildingPart"
+                ]
+                h = (
+                    max([o.Placement.Base.z + o.Height.Value for o in existing_levels])
+                    if existing_levels
+                    else 0
+                )
                 for i in range(self.form.countLevels.value()):
                     lev = Arch.makeFloor()
-                    lev.Label = translate("BIM", "Level") + " " + str(i)
-                    alabels.append(lev.Label)
+                    lev.Label = translate("BIM", "Level") + " " + str(i + len(existing_levels))
                     lev.Height = levelHeight
                     lev.Placement.move(FreeCAD.Vector(0, 0, h))
                     if self.project and self.building:
@@ -404,28 +414,44 @@ class BIM_ProjectManager:
                             ifc_tools.aggregate(levGroup, lev)
                         else:
                             lev.addObject(levGroup)
+
         FreeCAD.ActiveDocument.recompute()
-        # fit zoom
+
+        # Fit zoom
         if outline:
             FreeCADGui.Selection.clearSelection()
             FreeCADGui.Selection.addSelection(outline)
             FreeCADGui.ActiveDocument.ActiveView.sendMessage("ViewSelection")
             FreeCADGui.Selection.clearSelection()
-        # aggregate layout group
+
+        # Aggregate layout group
         if self.building and grp:
             if hasattr(self.building, "IfcClass"):
                 from nativeifc import ifc_tools
 
                 ifc_tools.aggregate(grp, self.building)
+
         self.form.hide()
+
         FreeCAD.ActiveDocument.recompute()
         if hasattr(FreeCADGui, "Snapper"):
             FreeCADGui.Snapper.show()
-        if self.form.radioNative3.isChecked():
+        if self.form.radioNativeLocked.isChecked():
             from nativeifc import ifc_status
 
             ifc_status.set_button(True, True)
         return self.reject()
+
+    def changeCreateFile(self, create=None):
+        if create is None:
+            create = self.form.createFile.isChecked()
+
+        if create:
+            self.form.groupProject.setEnabled(True)
+        elif self.project is None:
+            self.form.groupProject.setEnabled(True)
+        else:
+            self.form.groupProject.setEnabled(False)
 
     def addGroup(self):
         from PySide import QtCore, QtGui
@@ -463,7 +489,9 @@ class BIM_ProjectManager:
             form = self.form
 
             presets: dict[str, object] = {
-                "groupNewDocument": int(form.groupNewProject.isChecked()),
+                "createFile": int(form.createFile.isChecked()),
+                "groupProject": int(form.groupProject.isChecked()),
+                "lockedIfc": int(self.form.radioNativeLocked.isChecked()),
                 "projectName": form.projectName.text(),
                 "groupSite": int(form.groupSite.isChecked()),
                 "siteName": form.siteName.text(),
@@ -471,18 +499,18 @@ class BIM_ProjectManager:
                 "siteLongitude": form.siteLongitude.value(),
                 "siteLatitude": form.siteLatitude.value(),
                 "siteDeclination": form.siteDeclination.value(),
-                "siteElevation": form.siteElevation.text(),
+                "siteElevation": form.siteElevation.property("value").UserString,
                 "groupBuilding": int(form.groupBuilding.isChecked()),
                 "buildingName": form.buildingName.text(),
                 "buildingUse": form.buildingUse.currentIndex(),
-                "buildingLength": form.buildingLength.text(),
-                "buildingWidth": form.buildingWidth.text(),
+                "buildingLength": form.buildingLength.property("value").UserString,
+                "buildingWidth": form.buildingWidth.property("value").UserString,
                 "countVAxes": form.countVAxes.value(),
-                "distVAxes": form.distVAxes.text(),
+                "distVAxes": form.distVAxes.property("value").UserString,
                 "countHAxes": form.countHAxes.value(),
-                "distHAxes": form.distHAxes.text(),
+                "distHAxes": form.distHAxes.property("value").UserString,
                 "countLevels": form.countLevels.value(),
-                "levelHeight": form.levelHeight.text(),
+                "levelHeight": form.levelHeight.property("value").UserString,
                 "lineWidth": form.lineWidth.value(),
                 "lineColor": form.lineColor.property("color").getRgbF()[:3],
                 "groups": ";;".join(groups),
@@ -523,8 +551,14 @@ class BIM_ProjectManager:
                 if line:
                     if line[0] != "#":
                         s = line.split("=")
-                        if s[0] == "groupNewDocument":
-                            self.form.groupNewProject.setChecked(bool(int(s[1])))
+                        if s[0] == "createFile":
+                            self.form.createFile.setChecked(bool(int(s[1])))
+                        elif s[0] == "groupProject":
+                            self.form.groupProject.setChecked(bool(int(s[1])))
+                        elif s[0] == "lockedIfc":
+                            val = bool(int(s[1]))
+                            self.form.radioNativeLocked.setChecked(val)
+                            self.form.radioNativeUnlocked.setChecked(not val)
                         elif s[0] == "projectName":
                             self.form.projectName.setText(s[1])
                         elif s[0] == "groupSite":
@@ -540,7 +574,7 @@ class BIM_ProjectManager:
                         elif s[0] in ("siteDeclination", "siteDeviation"):
                             self.form.siteDeclination.setValue(float(s[1]))
                         elif s[0] == "siteElevation":
-                            self.form.siteElevation.setText(s[1])
+                            self.form.siteElevation.setProperty("value", Units.Quantity(s[1]))
                         elif s[0] == "groupBuilding":
                             self.form.groupBuilding.setChecked(bool(int(s[1])))
                         elif s[0] == "buildingName":
@@ -548,21 +582,21 @@ class BIM_ProjectManager:
                         elif s[0] == "buildingUse":
                             self.form.buildingUse.setCurrentIndex(int(s[1]))
                         elif s[0] == "buildingLength":
-                            self.form.buildingLength.setText(s[1])
+                            self.form.buildingLength.setProperty("value", Units.Quantity(s[1]))
                         elif s[0] == "buildingWidth":
-                            self.form.buildingWidth.setText(s[1])
+                            self.form.buildingWidth.setProperty("value", Units.Quantity(s[1]))
                         elif s[0] == "countVAxes":
                             self.form.countVAxes.setValue(int(s[1]))
                         elif s[0] == "distVAxes":
-                            self.form.distVAxes.setText(s[1])
+                            self.form.distVAxes.setProperty("value", Units.Quantity(s[1]))
                         elif s[0] == "countHAxes":
                             self.form.countHAxes.setValue(int(s[1]))
                         elif s[0] == "distHAxes":
-                            self.form.distHAxes.setText(s[1])
+                            self.form.distHAxes.setProperty("value", Units.Quantity(s[1]))
                         elif s[0] == "countLevels":
                             self.form.countLevels.setValue(int(s[1]))
                         elif s[0] == "levelHeight":
-                            self.form.levelHeight.setText(s[1])
+                            self.form.levelHeight.setProperty("value", Units.Quantity(s[1]))
                         elif s[0] == "lineWidth":
                             self.form.lineWidth.setValue(int(s[1]))
                         elif s[0] == "lineColor":
@@ -575,224 +609,6 @@ class BIM_ProjectManager:
                             self.form.groupsList.addItems(groups)
                         elif s[0] == "addHumanFigure":
                             self.form.addHumanFigure.setChecked(bool(int(s[1])))
-
-    def saveTemplate(self):
-        """saves the contents of the current file as a template"""
-
-        import WorkingPlane
-
-        d = FreeCAD.ActiveDocument
-        if not d:
-            d = FreeCAD.newDocument()
-
-        # build list of useful settings to store
-        wp = WorkingPlane.get_working_plane()
-        values = {}
-        values["wpposition"] = str(wp.position)
-        values["wpu"] = str(wp.u)
-        values["wpv"] = str(wp.v)
-        values["wpaxis"] = str(wp.axis)
-        values["unit"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Units").GetInt("UserSchema", 0)
-        )
-        values["textsize"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetFloat(
-                "textheight", 10
-            )
-        )
-        values["textfont"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetString(
-                "textfont", "Sans"
-            )
-        )
-        values["dimstyle"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetInt("dimsymbol", 0)
-        )
-        values["arrowsize"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetFloat(
-                "arrowsize", 5
-            )
-        )
-        values["decimals"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Units").GetInt("Decimals", 2)
-        )
-        values["grid"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetFloat(
-                "gridSpacing", 10
-            )
-        )
-        values["squares"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetInt("gridEvery", 10)
-        )
-        values["linewidth"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View").GetInt(
-                "DefautShapeLineWidth", 2
-            )
-        )
-        values["colFace"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View").GetUnsigned(
-                "DefaultShapeColor", 4294967295
-            )
-        )
-        values["colLine"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View").GetUnsigned(
-                "DefaultShapeLineColor", 255
-            )
-        )
-        values["colHelp"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Arch").GetUnsigned(
-                "ColorHelpers", 674321151
-            )
-        )
-        values["colConst"] = str(
-            FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetUnsigned(
-                "constructioncolor", 746455039
-            )
-        )
-
-        d.Meta = values
-        from PySide import QtGui
-
-        filename = QtGui.QFileDialog.getSaveFileName(
-            QtGui.QApplication.activeWindow(),
-            translate("BIM", "Save Template File"),
-            None,
-            "FreeCAD file (*.FCStd)",
-        )
-        if filename:
-            filename = filename[0]
-            if not filename.lower().endswith(".FCStd"):
-                filename += ".FCStd"
-            d.saveCopy(filename)
-            FreeCAD.Console.PrintMessage(translate("BIM", "Template saved successfully") + "\n")
-            self.reject()
-
-    def loadTemplate(self):
-        """loads the contents of a template into the current file"""
-
-        from PySide import QtGui
-        import FreeCADGui
-        import WorkingPlane
-
-        filename = QtGui.QFileDialog.getOpenFileName(
-            QtGui.QApplication.activeWindow(),
-            translate("BIM", "Open Template File"),
-            None,
-            "FreeCAD file (*.FCStd)",
-        )
-        if filename:
-            filename = filename[0]
-            if FreeCAD.ActiveDocument:
-                d = FreeCAD.ActiveDocument
-                td = FreeCAD.openDocument(filename, True)  # hidden
-                tname = td.Name
-                values = td.Meta
-                FreeCAD.closeDocument(tname)
-                d.mergeProject(filename)
-                FreeCADGui.ActiveDocument = FreeCADGui.getDocument(d.Name)  # fix b/c hidden doc
-            else:
-                d = FreeCAD.openDocument(filename)
-                FreeCAD.ActiveDocument = d
-                values = d.Meta
-            bimunit = 0
-            wp = WorkingPlane.get_working_plane()
-            for key, attr in [
-                ("wpposition", "position"),
-                ("wpu", "u"),
-                ("wpv", "v"),
-                ("wpaxis", "axis"),
-            ]:
-                if key in values:
-                    setattr(wp, attr, _parse_vector(values[key]))
-            wp._handle_custom(_hist_add=True)  # update the widget
-            if "unit" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Units").SetInt(
-                    "UserSchema", int(values["unit"])
-                )
-                if hasattr(FreeCAD.Units, "setSchema"):
-                    FreeCAD.Units.setSchema(int(values["unit"]))
-                    bimunit = [0, 2, 3, 3, 1, 5, 0, 4][int(values["unit"])]
-            if "textsize" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").SetFloat(
-                    "textheight", float(values["textsize"])
-                )
-                if hasattr(FreeCADGui, "draftToolBar"):
-                    FreeCADGui.draftToolBar.fontsizeButton.setValue(float(values["textsize"]))
-            if "textfont" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").SetString(
-                    "textfont", values["textfont"]
-                )
-            if "dimstyle" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").SetInt(
-                    "dimsymbol", int(values["dimstyle"])
-                )
-            if "arrowsize" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").SetFloat(
-                    "arrowsize", float(values["arrowsize"])
-                )
-            if "decimals" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Units").SetInt(
-                    "Decimals", int(values["decimals"])
-                )
-            if "grid" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").SetFloat(
-                    "gridSpacing", float(values["grid"])
-                )
-            if "squares" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").SetInt(
-                    "gridEvery", int(values["squares"])
-                )
-            if hasattr(FreeCADGui, "Snapper"):
-                FreeCADGui.Snapper.setGrid()
-            if "linewidth" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View").SetInt(
-                    "DefautShapeLineWidth", int(values["linewidth"])
-                )
-                if hasattr(FreeCADGui, "draftToolBar"):
-                    FreeCADGui.draftToolBar.widthButton.setValue(int(values["linewidth"]))
-            if "colFace" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View").SetUnsigned(
-                    "DefaultShapeColor", int(values["colFace"])
-                )
-            if "colLine" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/View").SetUnsigned(
-                    "DefaultShapeLineColor", int(values["colLine"])
-                )
-            if "colHelp" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Arch").SetUnsigned(
-                    "ColorHelpers", int(values["colHelp"])
-                )
-            if "colConst" in values:
-                FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").SetUnsigned(
-                    "constructioncolor", int(values["colConst"])
-                )
-
-            # set the status bar widgets
-            mw = FreeCADGui.getMainWindow()
-            if mw:
-                st = mw.statusBar()
-                statuswidget = st.findChild(QtGui.QToolBar, "BIMStatusWidget")
-                if statuswidget:
-                    statuswidget.unitLabel.setText(statuswidget.unitsList[bimunit])
-                    # change the unit of the nudge button
-                    nudgeactions = statuswidget.nudge.menu().actions()
-                    if bimunit in [2, 3, 5, 7]:
-                        nudgelabels = statuswidget.nudgeLabelsI
-                    else:
-                        nudgelabels = statuswidget.nudgeLabelsM
-                    for i in range(len(nudgelabels)):
-                        nudgeactions[i].setText(nudgelabels[i])
-                    if not "auto" in statuswidget.nudge.text().replace("&", "").lower():
-                        statuswidget.nudge.setText(
-                            FreeCAD.Units.Quantity(
-                                statuswidget.nudge.text().replace("&", "")
-                            ).UserString
-                        )
-
-            FreeCAD.Console.PrintMessage(
-                translate("BIM", "Template successfully loaded into the current document") + "\n"
-            )
-            self.reject()
 
 
 FreeCADGui.addCommand("BIM_ProjectManager", BIM_ProjectManager())

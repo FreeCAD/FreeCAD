@@ -17,7 +17,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>This dialog assists in creating and configuring a new BIM project in FreeCAD</string>
+      <string>This dialog assists in creating and configuring a BIM project in FreeCAD</string>
      </property>
      <property name="wordWrap">
       <bool>true</bool>
@@ -53,14 +53,11 @@
         </sizepolicy>
        </property>
        <property name="toolTip">
-        <string>The settings below can be saved as a preset. Presets are stored as .txt files in the local FreeCAD user folder</string>
+        <string>The settings below can be saved as a preset.
+Presets are stored as .txt files in the local FreeCAD user folder.</string>
        </property>
        <property name="text">
         <string>Save Preset</string>
-       </property>
-       <property name="icon">
-        <iconset theme="gtk-save">
-         <normaloff>../../../../../../../.designer/backup</normaloff>../../../../../../../.designer/backup</iconset>
        </property>
       </widget>
      </item>
@@ -82,39 +79,38 @@
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_2">
        <item>
-        <widget class="QGroupBox" name="groupNewProject">
-         <property name="toolTip">
-          <string>Creates a new BIM project</string>
+        <widget class="QCheckBox" name="createFile">
+         <property name="text">
+          <string>Create New File</string>
          </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupProject">
          <property name="title">
-          <string>Create a New BIM Project</string>
+          <string>Create Native IFC Project</string>
          </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
          <property name="checked">
-          <bool>true</bool>
+          <bool>false</bool>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_4">
           <item>
-           <widget class="QLabel" name="label_8">
-            <property name="text">
-             <string>A new BIM project will be created, either as a new FreeCAD document or as a Native IFC project</string>
-            </property>
-            <property name="wordWrap">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-          <item>
            <layout class="QVBoxLayout" name="verticalLayout_8">
             <item>
-             <widget class="QRadioButton" name="radioNative1">
+             <widget class="QRadioButton" name="radioNativeUnlocked">
               <property name="toolTip">
-               <string>This will create a new FreeCAD document for the construction of a BIM model, but initially with no specific IFC structure. This is the most flexible option when starting working on a BIM project. This project can be converted to IFC anytime later.</string>
+               <string>This will create an IFC project in the document.
+All BIM objects added to the IFC project will immediately become IFC objects.
+This is less flexible, but helps to strictly adhere to the IFC standard.</string>
               </property>
               <property name="text">
-               <string>Create a new document without IFC support</string>
+               <string>Unlocked</string>
               </property>
               <property name="checked">
                <bool>true</bool>
@@ -122,25 +118,17 @@
              </widget>
             </item>
             <item>
-             <widget class="QRadioButton" name="radioNative2">
+             <widget class="QRadioButton" name="radioNativeLocked">
               <property name="toolTip">
-               <string>This will create an IFC project. All the BIM objects added to the IFC project will immediately become IFC objects. This is less flexible, but helps to strictly adhere to the IFC standard.</string>
+               <string>In this mode the FreeCAD document is the IFC project.
+Anything created in the document becomes part of the IFC project. This is
+extremely restrictive as only IFC objects can be added to the document.</string>
               </property>
               <property name="text">
-               <string>Create a native IFC project in the current document</string>
+               <string>Locked</string>
               </property>
               <property name="checked">
                <bool>false</bool>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QRadioButton" name="radioNative3">
-              <property name="toolTip">
-               <string>The new IFC project will be created as a new FreeCAD document. In that mode, the IFC project is the FreeCAD document, anything created in that document becomes part of the IFC project. This is extremely restrictive as no non-IFC object can be added to the document.</string>
-              </property>
-              <property name="text">
-               <string>Create a locked native IFC project as a new document</string>
               </property>
              </widget>
             </item>
@@ -172,11 +160,8 @@
        </item>
        <item>
         <widget class="QGroupBox" name="groupSite">
-         <property name="toolTip">
-          <string>Create a new site</string>
-         </property>
          <property name="title">
-          <string>Create Site</string>
+          <string>Create/Edit Site</string>
          </property>
          <property name="flat">
           <bool>false</bool>
@@ -188,7 +173,7 @@
           <item>
            <widget class="QLabel" name="label_19">
             <property name="text">
-             <string>The site object contains all the data relative to the project location. Later on, is it possible to attach a physical object representing the terrain.</string>
+             <string>The site object contains the data relative to the project location. It is possible to attach a physical object representing the terrain later.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -268,12 +253,12 @@
              </widget>
             </item>
             <item row="6" column="1">
-             <widget class="Gui::InputField" name="siteElevation">
+             <widget class="Gui::QuantitySpinBox" name="siteElevation">
               <property name="toolTip">
                <string>The elevation of this site</string>
               </property>
               <property name="unit" stdset="0">
-               <string notr="true"/>
+               <string notr="true">mm</string>
               </property>
              </widget>
             </item>
@@ -324,11 +309,8 @@
        </item>
        <item>
         <widget class="QGroupBox" name="groupBuilding">
-         <property name="toolTip">
-          <string>Creates a new building</string>
-         </property>
          <property name="title">
-          <string>Create Building</string>
+          <string>Create/Edit Building</string>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -337,7 +319,7 @@
           <item>
            <widget class="QLabel" name="label_15">
             <property name="text">
-             <string>This will configure a single building for this project. If the project is made of several buildings, it can be duplicated after creation and its properties updated.</string>
+             <string>This will configure a single building for this project. If the project contains several buildings, it can be duplicated after creation and its properties updated.</string>
             </property>
             <property name="wordWrap">
              <bool>true</bool>
@@ -449,15 +431,12 @@
              </widget>
             </item>
             <item row="5" column="1">
-             <widget class="Gui::InputField" name="buildingWidth">
+             <widget class="Gui::QuantitySpinBox" name="buildingWidth">
               <property name="toolTip">
                <string>An estimate building width. Keep the value as 0 to not specify this now.</string>
               </property>
-              <property name="text">
-               <string>0</string>
-              </property>
               <property name="unit" stdset="0">
-               <string notr="true"/>
+               <string notr="true">mm</string>
               </property>
              </widget>
             </item>
@@ -472,41 +451,32 @@
              </widget>
             </item>
             <item row="8" column="1">
-             <widget class="Gui::InputField" name="distVAxes">
+             <widget class="Gui::QuantitySpinBox" name="distVAxes">
               <property name="toolTip">
                <string>Distance between vertical axes</string>
               </property>
-              <property name="text">
-               <string>0</string>
-              </property>
               <property name="unit" stdset="0">
-               <string notr="true"/>
+               <string notr="true">mm</string>
               </property>
              </widget>
             </item>
             <item row="4" column="1">
-             <widget class="Gui::InputField" name="buildingLength">
+             <widget class="Gui::QuantitySpinBox" name="buildingLength">
               <property name="toolTip">
                <string>An estimate building length. Keep the value as 0 to not specify this now.</string>
               </property>
-              <property name="text">
-               <string>0</string>
-              </property>
               <property name="unit" stdset="0">
-               <string notr="true"/>
+               <string notr="true">mm</string>
               </property>
              </widget>
             </item>
             <item row="10" column="1">
-             <widget class="Gui::InputField" name="distHAxes">
+             <widget class="Gui::QuantitySpinBox" name="distHAxes">
               <property name="toolTip">
                <string>Distance between horizontal axes</string>
               </property>
-              <property name="text">
-               <string>0</string>
-              </property>
               <property name="unit" stdset="0">
-               <string notr="true"/>
+               <string notr="true">mm</string>
               </property>
              </widget>
             </item>
@@ -540,151 +510,131 @@
             </item>
            </layout>
           </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="addHumanFigure">
-         <property name="toolTip">
-          <string>Add a human figure to the document</string>
-         </property>
-         <property name="title">
-          <string>Add Human Figure</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <layout class="QVBoxLayout" name="verticalLayout_7">
           <item>
-           <widget class="QLabel" name="label_10">
-            <property name="text">
-             <string>A human figure will be added to the document, which helps give a sense of scale</string>
-            </property>
-            <property name="wordWrap">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <widget class="QGroupBox" name="groupBox">
-         <property name="title">
-          <string>Levels</string>
-         </property>
-         <layout class="QVBoxLayout" name="verticalLayout_6">
-          <item>
-           <widget class="QLabel" name="label_9">
-            <property name="text">
-             <string>BIM projects are typically organized into levels that represent the different storeys of a building. Although it is not mandatory to work with levels in FreeCAD, the default levels can be set here.</string>
-            </property>
-            <property name="wordWrap">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <layout class="QGridLayout" name="gridLayout_5">
-            <item row="0" column="1">
-             <widget class="QSpinBox" name="countLevels">
-              <property name="toolTip">
-               <string>The number of levels to create</string>
-              </property>
-              <property name="singleStep">
-               <number>1</number>
-              </property>
-              <property name="value">
-               <number>0</number>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="0">
-             <widget class="QLabel" name="label_32">
-              <property name="text">
-               <string>Level height</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
-             <widget class="Gui::InputField" name="levelHeight">
-              <property name="toolTip">
-               <string>The vertical distance between each level</string>
-              </property>
-              <property name="text">
-               <string>0</string>
-              </property>
-              <property name="unit" stdset="0">
-               <string notr="true"/>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="0">
-             <widget class="QLabel" name="label_33">
-              <property name="text">
-               <string>Number of levels</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <widget class="QLabel" name="label_34">
-            <property name="text">
-             <string>Default groups to be added to each level. Default groups such as walls and windows are useful to organize the different building elements inside a level.</string>
-            </property>
-            <property name="wordWrap">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QListWidget" name="groupsList">
+           <widget class="QCheckBox" name="addHumanFigure">
             <property name="toolTip">
-             <string>A list of groups to add under each level</string>
+             <string>Add a human figure to give a sense of scale</string>
             </property>
-            <property name="dragEnabled">
+            <property name="text">
+             <string>Add human figure</string>
+            </property>
+            <property name="checked">
              <bool>true</bool>
-            </property>
-            <property name="dragDropMode">
-             <enum>QAbstractItemView::InternalMove</enum>
-            </property>
-            <property name="defaultDropAction">
-             <enum>Qt::MoveAction</enum>
             </property>
            </widget>
           </item>
           <item>
-           <layout class="QHBoxLayout" name="horizontalLayout">
-            <item>
-             <widget class="QPushButton" name="buttonAdd">
-              <property name="toolTip">
-               <string>Add New Group</string>
-              </property>
-              <property name="text">
-               <string>Add</string>
-              </property>
-              <property name="icon">
-               <iconset theme="add">
-                <normaloff>../../../../../../../.designer/backup</normaloff>../../../../../../../.designer/backup</iconset>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="buttonDel">
-              <property name="toolTip">
-               <string>Delete a selected group</string>
-              </property>
-              <property name="text">
-               <string>Delete</string>
-              </property>
-              <property name="icon">
-               <iconset theme="remove">
-                <normaloff>../../../../../../../.designer/backup</normaloff>../../../../../../../.designer/backup</iconset>
-              </property>
-             </widget>
-            </item>
-           </layout>
+           <widget class="QGroupBox" name="groupBox">
+            <property name="title">
+             <string>Add Levels</string>
+            </property>
+            <layout class="QVBoxLayout" name="verticalLayout_6">
+             <item>
+              <widget class="QLabel" name="label_9">
+               <property name="text">
+                <string>BIM projects are typically organized into levels that represent the different storeys of a building. Although it is not mandatory to work with levels in FreeCAD, the levels can be set here. Specified levels are added on top of exiting levels, if any.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QGridLayout" name="gridLayout_5">
+               <item row="0" column="1">
+                <widget class="QSpinBox" name="countLevels">
+                 <property name="toolTip">
+                  <string>The number of levels to create</string>
+                 </property>
+                 <property name="singleStep">
+                  <number>1</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="label_32">
+                 <property name="text">
+                  <string>Level height</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="Gui::QuantitySpinBox" name="levelHeight">
+                 <property name="toolTip">
+                  <string>The vertical distance between each level</string>
+                 </property>
+                 <property name="rawValue" stdset="0">
+                  <double>3000.0</double>
+                 </property>
+                 <property name="unit" stdset="0">
+                  <string notr="true">mm</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="0">
+                <widget class="QLabel" name="label_33">
+                 <property name="text">
+                  <string>Number of levels</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_34">
+               <property name="text">
+                <string>Default groups to be added to each level. Default groups such as walls and windows are useful to organize the different building elements inside a level.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QListWidget" name="groupsList">
+               <property name="toolTip">
+                <string>A list of groups to add under each level</string>
+               </property>
+               <property name="dragEnabled">
+                <bool>true</bool>
+               </property>
+               <property name="dragDropMode">
+                <enum>QAbstractItemView::InternalMove</enum>
+               </property>
+               <property name="defaultDropAction">
+                <enum>Qt::MoveAction</enum>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayout">
+               <item>
+                <widget class="QPushButton" name="buttonAdd">
+                 <property name="toolTip">
+                  <string>Add New Group</string>
+                 </property>
+                 <property name="text">
+                  <string>Add</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="buttonDel">
+                 <property name="toolTip">
+                  <string>Delete a selected group</string>
+                 </property>
+                 <property name="text">
+                  <string>Delete</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
           </item>
          </layout>
         </widget>
@@ -694,57 +644,22 @@
     </widget>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
-     <item>
-      <spacer name="horizontalSpacer">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>40</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item>
-      <widget class="QPushButton" name="buttonOK">
-       <property name="toolTip">
-        <string>Accept the values of this form</string>
-       </property>
-       <property name="text">
-        <string>OK</string>
-       </property>
-       <property name="icon">
-        <iconset theme="gtk-ok">
-         <normaloff>../../../../../../../.designer/backup</normaloff>../../../../../../../.designer/backup</iconset>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="buttonCancel">
-       <property name="toolTip">
-        <string>Cancel</string>
-       </property>
-       <property name="text">
-        <string>Cancel</string>
-       </property>
-       <property name="icon">
-        <iconset theme="gtk-cancel">
-         <normaloff>../../../../../../../.designer/backup</normaloff>../../../../../../../.designer/backup</iconset>
-       </property>
-      </widget>
-     </item>
-    </layout>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set>
+     </property>
+    </widget>
    </item>
   </layout>
  </widget>
  <customwidgets>
   <customwidget>
-   <class>Gui::InputField</class>
-   <extends>QLineEdit</extends>
-   <header>Gui/InputField.h</header>
+   <class>Gui::QuantitySpinBox</class>
+   <extends>QWidget</extends>
+   <header>Gui/QuantitySpinBox.h</header>
   </customwidget>
   <customwidget>
    <class>Gui::ColorButton</class>
