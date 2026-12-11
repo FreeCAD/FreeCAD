@@ -20,7 +20,7 @@
  ******************************************************************************/
 
 
-#include <QLocale>
+#include <QString>
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/tokenizer.hpp>
 #include <iomanip>
@@ -31,11 +31,11 @@
 #include <Base/Console.h>
 #include <Base/Quantity.h>
 #include <Base/Reader.h>
-#include <Base/UnitsApi.h>
 #include <Base/Writer.h>
 
 #include "Cell.h"
 #include "Sheet.h"
+#include "Utils.h"
 
 
 FC_LOG_LEVEL_INIT("Spreadsheet", true, true)
@@ -1201,11 +1201,10 @@ std::string Cell::getFormattedQuantity()
         bool hasDisplayUnit = getDisplayUnit(du);
         double duScale = du.scaler;
         const Base::Unit& computedUnit = floatProp->getUnit();
-        qFormatted = QLocale().toString(rawVal, 'f', Base::UnitsApi::getDecimals());
+        qFormatted = formatNumber(rawVal);
         if (hasDisplayUnit) {
             if (computedUnit == Unit::One || computedUnit == du.unit) {
-                QString number
-                    = QLocale().toString(rawVal / duScale, 'f', Base::UnitsApi::getDecimals());
+                QString number = formatNumber(rawVal / duScale);
                 qFormatted = number + QString::fromStdString(" " + displayUnit.stringRep);
             }
         }
@@ -1215,9 +1214,9 @@ std::string Cell::getFormattedQuantity()
         DisplayUnit du;
         bool hasDisplayUnit = getDisplayUnit(du);
         double duScale = du.scaler;
-        qFormatted = QLocale().toString(rawVal, 'f', Base::UnitsApi::getDecimals());
+        qFormatted = formatNumber(rawVal);
         if (hasDisplayUnit) {
-            QString number = QLocale().toString(rawVal / duScale, 'f', Base::UnitsApi::getDecimals());
+            QString number = formatNumber(rawVal / duScale);
             qFormatted = number + QString::fromStdString(" " + displayUnit.stringRep);
         }
     }
@@ -1227,9 +1226,9 @@ std::string Cell::getFormattedQuantity()
         bool hasDisplayUnit = getDisplayUnit(du);
         double duScale = du.scaler;
         int iRawVal = std::round(rawVal);
-        qFormatted = QLocale().toString(iRawVal);
+        qFormatted = formatNumber(iRawVal, 0);
         if (hasDisplayUnit) {
-            QString number = QLocale().toString(rawVal / duScale, 'f', Base::UnitsApi::getDecimals());
+            QString number = formatNumber(rawVal / duScale);
             qFormatted = number + QString::fromStdString(" " + displayUnit.stringRep);
         }
     }
