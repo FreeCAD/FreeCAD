@@ -1216,6 +1216,15 @@ class ObjectOp:
                 translate("CAM_Operation", "%s: Safe height is above clearance height") % obj.Label
             )
             isValid = False
+        if (
+            FeatureFinishDepth & features
+            and FeatureStepDown & features
+            and Path.Geom.isStrictlyGreater(obj.FinishDepth.Value, obj.StepDown.Value)
+        ):
+            Path.Log.error(
+                translate("CAM_Operation", "%s: Finish depth is greater than step down") % obj.Label
+            )
+            isValid = False
         return isValid
 
     # Per-execute frame state, set by _setup_workplane_transform and cleared
