@@ -100,7 +100,9 @@ class BIM_ProjectManager:
                 # Active document is a project
                 self.project = doc
             else:
-                projects = [o for o in doc.findObjects("Part::FeaturePython") if hasattr(o.Proxy, "ifcfile")]
+                projects = [
+                    o for o in doc.findObjects("Part::FeaturePython") if hasattr(o.Proxy, "ifcfile")
+                ]
                 if projects:
                     self.project = projects[0]
             if self.project:
@@ -383,8 +385,14 @@ class BIM_ProjectManager:
                 groups = []
                 for i in range(self.form.groupsList.count()):
                     groups.append(self.form.groupsList.item(i).text())
-                existing_levels = [o for o in building_groups if utils.get_type(o) == "BuildingPart"]
-                h = max([o.Placement.Base.z + o.Height.Value for o in existing_levels]) if existing_levels else 0
+                existing_levels = [
+                    o for o in building_groups if utils.get_type(o) == "BuildingPart"
+                ]
+                h = (
+                    max([o.Placement.Base.z + o.Height.Value for o in existing_levels])
+                    if existing_levels
+                    else 0
+                )
                 for i in range(self.form.countLevels.value()):
                     lev = Arch.makeFloor()
                     lev.Label = translate("BIM", "Level") + " " + str(i + len(existing_levels))

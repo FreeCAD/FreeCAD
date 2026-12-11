@@ -121,7 +121,7 @@ This is less flexible, but helps to strictly adhere to the IFC standard.</string
              <widget class="QRadioButton" name="radioNativeLocked">
               <property name="toolTip">
                <string>In this mode the FreeCAD document is the IFC project.
-Anything created in the document becomes part of the IFC project. This is 
+Anything created in the document becomes part of the IFC project. This is
 extremely restrictive as only IFC objects can be added to the document.</string>
               </property>
               <property name="text">
