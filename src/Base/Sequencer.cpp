@@ -142,6 +142,9 @@ void SequencerBase::nextStep(bool /*next*/)
 void SequencerBase::setProgress(size_t /*value*/)
 {}
 
+void SequencerBase::refresh()
+{}
+
 bool SequencerBase::stop()
 {
     resetData();
@@ -258,6 +261,9 @@ SequencerLauncher::~SequencerLauncher()
 void SequencerLauncher::setText(const char* pszTxt)
 {
     std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
+    if (SequencerP::_topLauncher != this) {
+        return;  // the text belongs to the enclosing operation
+    }
     SequencerBase::Instance().setText(pszTxt);
 }
 
@@ -273,6 +279,11 @@ bool SequencerLauncher::next(bool canAbort)
 void SequencerLauncher::setProgress(size_t pos)
 {
     std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
+    if (SequencerP::_topLauncher != this) {
+        // the position belongs to the range of the enclosing operation
+        SequencerBase::Instance().refresh();
+        return;
+    }
     SequencerBase::Instance().setProgress(pos);
 }
 

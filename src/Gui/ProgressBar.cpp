@@ -256,6 +256,19 @@ void SequencerBar::setProgress(size_t step)
     setValue((int)step);
 }
 
+void SequencerBar::refresh()
+{
+    if (d->bar->thread() != QThread::currentThread()) {
+        return;
+    }
+    // same rate as the updates of the progress bar
+    if (d->progressTime.elapsed() > 100) {
+        d->progressTime.restart();
+        d->bar->resetObserveEventFilter();
+        qApp->processEvents();
+    }
+}
+
 void SequencerBar::setValue(int step)
 {
     QThread* currentThread = QThread::currentThread();
@@ -319,7 +332,7 @@ void SequencerBar::showRemainingTime()
 
     QString txt = d->text;
     // More than 5 percent complete or more than 5 secs have elapsed.
-    if (progress * 20 > totalSteps || elapsed > 5000) {
+    if (progress > 0 && (progress * 20 > totalSteps || elapsed > 5000)) {
         int rest = (int)((double)totalSteps / progress * elapsed) - elapsed;
 
         // more than 1 secs have elapsed and at least 100 ms are remaining
