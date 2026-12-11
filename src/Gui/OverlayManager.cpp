@@ -53,6 +53,7 @@
 #include "Application.h"
 #include "BitmapFactory.h"
 #include "Control.h"
+#include "GuiApplication.h"
 #include "MainWindow.h"
 #include "MDIView.h"
 #include "NaviCube.h"
@@ -415,6 +416,11 @@ public:
 
         connect(qApp, &QApplication::focusChanged, host, &OverlayManager::onFocusChanged);
 
+        // Refresh icons when the theme palette changes
+        if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+            connect(app, &GUIApplication::applicationPaletteChanged, host, &OverlayManager::refreshIcons);
+        }
+
         connActivateView = Application::Instance->signalActivateView.connect([this](const MDIView*) {
             refresh();
         });
@@ -484,9 +490,22 @@ public:
 
     void refreshIcons()
     {
-        _actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float.svg"));
-        _actOverlay.setIcon(BitmapFactory().pixmap("qss:overlay/icons/overlay.svg"));
-        _actClose.setIcon(BitmapFactory().pixmap("qss:overlay/icons/close.svg"));
+        // Use light icon variants on dark themes for contrast
+        bool dark = false;
+        if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+            constexpr int midLightness = 128;
+            dark = app->themePalette().color(QPalette::Window).lightness() < midLightness;
+        }
+        if (dark) {
+            _actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float_light.svg"));
+            _actOverlay.setIcon(BitmapFactory().pixmap("qss:overlay/icons/overlay_light.svg"));
+            _actClose.setIcon(BitmapFactory().pixmap("qss:overlay/icons/close_light.svg"));
+        }
+        else {
+            _actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float.svg"));
+            _actOverlay.setIcon(BitmapFactory().pixmap("qss:overlay/icons/overlay.svg"));
+            _actClose.setIcon(BitmapFactory().pixmap("qss:overlay/icons/close.svg"));
+        }
         for (OverlayTabWidget* tabWidget : overlayTabWidgets()) {
             if (!tabWidget) {
                 continue;
@@ -591,6 +610,8 @@ public:
             for (auto o : _overlayInfos) {
                 o->tabWidget->refreshStyleSheet();
             }
+            // Icons follow the reloaded theme
+            refreshIcons();
         }
 
         if (widget) {

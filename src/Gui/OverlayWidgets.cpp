@@ -2542,13 +2542,23 @@ OverlaySplitterHandle::OverlaySplitterHandle(Qt::Orientation orientation, QSplit
     retranslate();
     refreshIcons();
     QObject::connect(&actFloat, &QAction::triggered, this, &OverlaySplitterHandle::onAction);
+    if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+        connect(app, &GUIApplication::applicationPaletteChanged, this, &OverlaySplitterHandle::refreshIcons);
+    }
     timer.setSingleShot(true);
     QObject::connect(&timer, &QTimer::timeout, this, &OverlaySplitterHandle::onTimer);
 }
 
 void OverlaySplitterHandle::refreshIcons()
 {
-    actFloat.setIcon(BitmapFactory().pixmap("qss:overlay/icons/float.svg"));
+    bool dark = false;
+    if (auto* app = qobject_cast<GUIApplication*>(qApp)) {
+        constexpr int midLightness = 128;
+        dark = app->themePalette().color(QPalette::Window).lightness() < midLightness;
+    }
+    actFloat.setIcon(
+        BitmapFactory().pixmap(dark ? "qss:overlay/icons/float_light.svg" : "qss:overlay/icons/float.svg")
+    );
 }
 
 void OverlaySplitterHandle::onTimer()
