@@ -5,13 +5,18 @@
 #include <algorithm>
 #include <limits>
 #include <string>
+#include <utility>
+#include <vector>
 
+#include <BRepBuilderAPI_MakePolygon.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
+#include <gp_Pnt.hxx>
 
 #include <src/App/InitApplication.h>
 #include <App/Document.h>
 #include <Base/Interpreter.h>
 #include <Mod/Part/App/PartFeature.h>
+#include <Mod/TechDraw/App/DrawComplexSection.h>
 #include <Mod/TechDraw/App/DrawViewSection.h>
 #include <Mod/TechDraw/App/Geometry.h>
 
@@ -132,4 +137,65 @@ TEST_F(TestDrawViewSection, emptyCutEndsWaitingForCut)
 
     EXPECT_FALSE(section->waitingForCut());
     EXPECT_FALSE(section->waitingForResult());
+}
+
+// The base view draws the line of a complex section, with its arrows, whenever it
+// is painted. That happens before the section has been computed for the first
+// time: both are new and the document recomputes the base view first. The arrow
+// directions follow from the profile alone, so the section has to give them at
+// any time, and the same ones as once it is computed.
+TEST_F(TestDrawViewSection, complexSectionArrowDirsBeforeFirstRecompute)
+{
+    auto* box = document()->addObject<Part::Feature>("Box");
+    box->Shape.setValue(BRepPrimAPI_MakeBox(100.0, 100.0, 10.0).Solid());
+
+    auto* base = document()->addObject<TechDraw::DrawViewPart>("View");
+    base->overrideKeepUpdated(true);
+    base->Source.setValues({box});
+    base->Direction.setValue(0.0, 0.0, 1.0);
+    base->XDirection.setValue(1.0, 0.0, 0.0);
+    document()->recompute();
+
+    // A profile of one segment and one of three: the tool is closed differently.
+    const std::vector<std::vector<gp_Pnt>> profiles {
+        {gp_Pnt(-20.0, 50.0, 5.0), gp_Pnt(120.0, 50.0, 5.0)},
+        {gp_Pnt(-20.0, 30.0, 5.0),
+         gp_Pnt(40.0, 30.0, 5.0),
+         gp_Pnt(60.0, 70.0, 5.0),
+         gp_Pnt(120.0, 70.0, 5.0)},
+    };
+    for (const auto& points : profiles) {
+        SCOPED_TRACE(testing::Message() << "profile of " << points.size() - 1 << " segment(s)");
+        BRepBuilderAPI_MakePolygon polygon;
+        for (const auto& point : points) {
+            polygon.Add(point);
+        }
+        auto* profile = document()->addObject<Part::Feature>("Profile");
+        profile->Shape.setValue(polygon.Wire());
+
+        auto* section = document()->addObject<TechDraw::DrawComplexSection>("ComplexSection");
+        section->overrideKeepUpdated(true);
+        section->ScaleType.setValue("Custom");
+        section->Scale.setValue(1.0);
+        section->BaseView.setValue(base);
+        section->Source.setValues({box});
+        section->CuttingToolWireObject.setValue(profile);
+        section->Direction.setValue(0.0, -1.0, 0.0);
+        section->SectionNormal.setValue(0.0, -1.0, 0.0);
+        section->XDirection.setValue(1.0, 0.0, 0.0);
+        section->SectionOrigin.setValue(50.0, 50.0, 5.0);
+
+        std::pair<Base::Vector3d, Base::Vector3d> before;
+        ASSERT_NO_THROW(before = section->sectionLineArrowDirs());
+
+        document()->recompute();
+        ASSERT_TRUE(section->hasGeometry());
+        const std::pair<Base::Vector3d, Base::Vector3d> after = section->sectionLineArrowDirs();
+
+        constexpr double tolerance = 1.0e-6;
+        EXPECT_NEAR(after.first.Length(), 1.0, tolerance);
+        EXPECT_NEAR(after.second.Length(), 1.0, tolerance);
+        EXPECT_TRUE(before.first.IsEqual(after.first, tolerance));
+        EXPECT_TRUE(before.second.IsEqual(after.second, tolerance));
+    }
 }

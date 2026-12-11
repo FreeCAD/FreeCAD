@@ -56,10 +56,6 @@ class DrawComplexSectionCenterFieldsGuiTest(unittest.TestCase):
         self.base.ScaleType = "Custom"
         self.base.Scale = 1.0
         self.base.X, self.base.Y = 100, 150
-        # The base view draws the line of a complex section whenever it is computed, and
-        # that needs the section to have been computed once. Compute the base view before
-        # the section exists, then the section on its own, as the task does.
-        self.doc.recompute()
 
         self.profile = self.doc.addObject("Part::Feature", "SectionProfile")
         self.profile.Shape = Part.makePolygon([App.Vector(-20, 50, 5), App.Vector(120, 50, 5)])
@@ -80,8 +76,7 @@ class DrawComplexSectionCenterFieldsGuiTest(unittest.TestCase):
         self.section.ScaleType = "Custom"
         self.section.Scale = 1.0
         self.section.X, self.section.Y = 250, 150
-        self.profile.recompute()
-        self.section.recompute()
+        self.doc.recompute()
         App.setActiveDocument(self.doc.Name)
         self.page.ViewObject.show()
         self._wait_base()
