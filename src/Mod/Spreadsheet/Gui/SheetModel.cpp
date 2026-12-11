@@ -22,7 +22,6 @@
 
 #include <QAbstractItemModel>
 #include <QFont>
-#include <QLocale>
 
 #include <App/Document.h>
 #include <Base/Interpreter.h>
@@ -32,6 +31,7 @@
 #include <Gui/Command.h>
 #include <Mod/Spreadsheet/App/Sheet.h>
 #include <Mod/Spreadsheet/App/SheetParameter.h>
+#include <Mod/Spreadsheet/App/Utils.h>
 
 #include "SheetModel.h"
 #include "App/Range.h"
@@ -448,10 +448,8 @@ QVariant SheetModel::data(const QModelIndex& index, int role) const
                 // Display locale specific decimal separator (#0003875,#0003876)
                 if (cell->getDisplayUnit(displayUnit)) {
                     if (computedUnit == Base::Unit::One || computedUnit == displayUnit.unit) {
-                        QString number = QLocale().toString(
-                            floatProp->getValue() / displayUnit.scaler,
-                            'f',
-                            Base::UnitsApi::getDecimals()
+                        QString number = QString::fromStdString(
+                            formatNumber(floatProp->getValue() / displayUnit.scaler)
                         );
                         // QString number = QString::number(floatProp->getValue() /
                         // displayUnit.scaler);
@@ -523,16 +521,12 @@ QVariant SheetModel::data(const QModelIndex& index, int role) const
 
                 // Display locale specific decimal separator (#0003875,#0003876)
                 if (cell->getDisplayUnit(displayUnit)) {
-                    QString number = QLocale().toString(
-                        d / displayUnit.scaler,
-                        'f',
-                        Base::UnitsApi::getDecimals()
-                    );
+                    QString number = QString::fromStdString(formatNumber(d / displayUnit.scaler));
                     // QString number = QString::number(d / displayUnit.scaler);
                     v = number + QString::fromStdString(" " + displayUnit.stringRep);
                 }
                 else if (!isInteger) {
-                    v = QLocale::system().toString(d, 'f', Base::UnitsApi::getDecimals());
+                    v = QString::fromStdString(formatNumber(d));
                     // v = QString::number(d);
                 }
                 else {
