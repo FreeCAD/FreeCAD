@@ -30,6 +30,7 @@ So if you add to this file and think about importing anything from PathScripts
 other than Path.Log, then it probably doesn't belong here.
 """
 
+import Constants
 import FreeCAD
 import Part
 import Path
@@ -189,6 +190,65 @@ def baseOp(obj):
     return obj
 
 
+def findParentJob(obj):
+    """retrieves a parent job object for an operation or other Path object"""
+    Path.Log.track()
+
+    jobSubNames = ("Operations", "Model", "Stock", "SetupSheet", "Tools", "Workplanes")
+    jobModule = "Path.Main.Job"
+    if getattr(obj, "Proxy", None) and obj.Proxy.__module__ == jobModule:
+        return obj
+
+    # we need to traverse the document tree in reverse order:
+    #
+    #    Job <- Operations <- Dressup <- Operation
+    #        <- Model <- Body
+    #        <- Stock <- Body
+    #        <- SetupSheet
+    #        <- Tools <- ToolController
+    #        <- Workplanes <- Workplane
+
+    for i in obj.InList:
+        if (
+            getattr(i, "Proxy", None)
+            and i.Proxy.__module__ == jobModule
+            and any(obj == getattr(i, prop, None) for prop in jobSubNames)
+        ):
+            return i
+
+        if (
+            (i.isDerivedFrom("App::DocumentObjectGroup") and obj in i.Group)
+            or (i.isDerivedFrom("Path::Feature") and obj == getattr(i, "Base", None))
+            or (
+                i.isDerivedFrom("Path::Feature")
+                and getattr(i, "Proxy", None)
+                and "Path.Tool.Controller" in i.Proxy.__module__
+            )
+        ):
+            grandParent = findParentJob(i)
+            if grandParent is not None:
+                return grandParent
+
+    return None
+
+
+ZeroProperty = "Zero"
+
+
+def zeroOf(job):
+    """zeroOf(job) ... the work plane that is job's zero, or None."""
+    return getattr(job, ZeroProperty, None) if job is not None else None
+
+
+def zeroPlacement(job):
+    """zeroPlacement(job) ... where job's program is measured from, in the
+    document: its zero's placement, or the document's origin without one."""
+    zero = zeroOf(job)
+    if zero is None:
+        return FreeCAD.Placement()
+    return FreeCAD.Placement(zero.Placement)
+
+
 def workplaneForOp(op):
     """workplaneForOp(op) ... returns the effective Workplane of op as a Placement.
 
@@ -199,7 +259,7 @@ def workplaneForOp(op):
     scattered reads cannot.
 
     ``Workplane`` is a link to a named work plane held by the Job. No link
-    means the Job's own XY, which is ordinary Z-up milling. A document
+    means the Job's own XY, its zero's, which is ordinary Z-up milling. A document
     restored but not yet migrated may still carry the older vector or
     placement forms; those are read as they were.
 
@@ -207,9 +267,11 @@ def workplaneForOp(op):
     resolved here through the dressup chain every time and never stored on
     the dressup."""
     op = baseOp(op)
-    wp = getattr(op, "Workplane", None)
-    if wp is None:
+    if not hasattr(op, "Workplane"):
         return FreeCAD.Placement()
+    wp = op.Workplane
+    if wp is None:
+        return zeroPlacement(findParentJob(op))
     if isinstance(wp, FreeCAD.Vector):
         return placementFromToolAxis(wp)
     if isinstance(wp, FreeCAD.Placement):
@@ -409,7 +471,8 @@ def getPathWithPlacement(pathobj):
 
 def applyPlacementToPath(placement, path):
     """
-    Applies the rotation, and then position of the placement to path
+    Applies the rotation, and then position of the placement to path. GCODE_NOT_PATH_POINTS are
+    left as they are, and in G91 a move's words are distances, which turn but do not shift.
     """
 
     commands = []
@@ -428,32 +491,40 @@ def applyPlacementToPath(placement, path):
 
     # Angles of rotation (on A, B or C) do not need translation but may need a correction on start position, get transformed angles of 0 deg.
     cmd = Path.Command("G0 A0 B0 C0")
-    t = cmd.transform(placement)
-    tparams = t.Parameters
-    transA0 = tparams.get("A", 0)
-    transB0 = tparams.get("B", 0)
-    transC0 = tparams.get("C", 0)
+    tparams = cmd.transform(placement).Parameters
+    trans0 = {k: tparams.get(k, 0) for k in "ABC"}
+    turn = FreeCAD.Placement(FreeCAD.Vector(), placement.Rotation)
+    incremental = False
 
     for cmd in path.Commands:
+        # a line's second G word is kept as its G parameter
+        words = (cmd.Name, f"G{cmd.Parameters.get('G', 0):g}")
+        if any(word in Constants.GCODE_DISTANCE_MODE for word in words):
+            incremental = any(word in Constants.GCODE_INCREMENTAL for word in words)
+        if any(word in Constants.GCODE_NOT_PATH_POINTS for word in words):
+            commands.append(cmd)
+            continue
+        frame = turn if incremental else placement
+
         if cmd.Name in Path.Geom.CmdMoveAll:
             params = cmd.Parameters
-            currX = x = params.get("X", currX)
-            currY = y = params.get("Y", currY)
-            currZ = z = params.get("Z", currZ)
+            current = (currX, currY, currZ)
+            given = [params.get(k, 0 if incremental else c) for k, c in zip("XYZ", current)]
+            x, y, z = given
+            if incremental:
+                currX, currY, currZ = (c + g for c, g in zip(current, given))
+            else:
+                currX, currY, currZ = given
 
             # A canned cycle's R is the height of its retract plane, a Z at
             # the cycle's X, Y, so it moves with the frame the way Z does.
             if "R" in params:
-                params["R"] = placement.multVec(FreeCAD.Vector(x, y, params["R"])).z
+                params["R"] = frame.multVec(FreeCAD.Vector(x, y, params["R"])).z
 
-            x, y, z = placement.Rotation.multVec(FreeCAD.Vector(x, y, z))
-
-            if x != currX:
-                params.update({"X": x})
-            if y != currY:
-                params.update({"Y": y})
-            if z != currZ:
-                params.update({"Z": z})
+            turned = placement.Rotation.multVec(FreeCAD.Vector(x, y, z))
+            for key, value, word in zip("XYZ", turned, given):
+                if value != word:
+                    params.update({key: value})
 
             # Arcs need to have the I and J params rotated as well
             if cmd.Name in Path.Geom.CmdMoveArc:
@@ -471,23 +542,19 @@ def applyPlacementToPath(placement, path):
 
             cmd.Parameters = params
 
-        # Angles of rotation (on A, B or C) do not need translation, find values before translation.
+        # Angles of rotation (on A, B or C) do not need translation: take them out before it, or
+        # Command.transform turns the placement's shift by the command's own angles.
         params = cmd.Parameters
-        aVal = params.get("A", None)
-        bVal = params.get("B", None)
-        cVal = params.get("C", None)
+        angles = {k: params.pop(k) for k in "ABC" if k in params}
+        if angles:
+            cmd.Parameters = params
 
-        t = cmd.transform(placement)
+        t = cmd.transform(frame)
 
         # Set angles of rotation on A, B or C corrected for the transformed angle of 0 deg..
-        tparams = t.Parameters
-        if aVal is not None:
-            tparams.update({"A": transA0 + aVal})
-        if bVal is not None:
-            tparams.update({"B": transB0 + bVal})
-        if cVal is not None:
-            tparams.update({"C": transC0 + cVal})
-        if aVal is not None or bVal is not None or cVal is not None:
+        if angles:
+            tparams = t.Parameters
+            tparams.update({k: trans0[k] + v for k, v in angles.items()})
             t.Parameters = tparams
 
         commands.append(t)

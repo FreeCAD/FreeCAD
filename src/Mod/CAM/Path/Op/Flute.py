@@ -1609,7 +1609,7 @@ class ObjectFlute(PathOp.ObjectOp):
         z_max = None
         z_min = None
 
-        for base, sub_list in obj.Base:
+        for base, sub_list in self.baseShapes(obj):
             for sub in sub_list:
                 try:
                     bb = base.Shape.getElement(sub).BoundBox
@@ -2016,7 +2016,7 @@ class ObjectFlute(PathOp.ObjectOp):
         flipped_keys = set(getattr(obj, "FlippedSegments", None) or [])
         face_tuples = []
         edge_tuples = []
-        for base, sub_list in obj.Base:
+        for base, sub_list in self.baseShapes(obj):
             for sub in sub_list:
                 try:
                     elem = base.Shape.getElement(sub)
