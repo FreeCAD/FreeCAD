@@ -60,20 +60,14 @@ class TestCalculiXMaterialValidation(unittest.TestCase):
             ThermoMechSteadyState=steady,
         )
         member = _Member(
-            selfweight=[{"Object": _Reference("SelfWeight")}]
-            if selfweight
-            else [],
-            centrif=[{"Object": _Reference("Centrifugal")}]
-            if centrif
-            else [],
+            selfweight=[{"Object": _Reference("SelfWeight")}] if selfweight else [],
+            centrif=[{"Object": _Reference("Centrifugal")}] if centrif else [],
             thermomech=analysis_type == "thermomech",
         )
         member.mats_linear = [{"Object": material}]
         if analysis_type == "static":
             member.cons_fixed = [{"Object": _Reference("Fixed")}]
-        mesh = SimpleNamespace(
-            FemMesh=SimpleNamespace(VolumeCount=1, FaceCount=0, EdgeCount=0)
-        )
+        mesh = SimpleNamespace(FemMesh=SimpleNamespace(VolumeCount=1, FaceCount=0, EdgeCount=0))
 
         with patch("femtools.checksanalysis.femutils.get_refshape_type", return_value="Solid"):
             with patch("femtools.checksanalysis.femutils.is_of_type", return_value=False):

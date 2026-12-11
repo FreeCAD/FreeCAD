@@ -122,10 +122,7 @@ def check_member_for_solver_calculix(analysis, solver, mesh, member):
             solver.AnalysisType == "frequency"
             or member.cons_selfweight
             or member.cons_centrif
-            or (
-                solver.AnalysisType == "thermomech"
-                and not solver.ThermoMechSteadyState
-            )
+            or (solver.AnalysisType == "thermomech" and not solver.ThermoMechSteadyState)
         ):
             if "Density" not in mat_map:
                 message += "No Density defined for at least one material.\n"
