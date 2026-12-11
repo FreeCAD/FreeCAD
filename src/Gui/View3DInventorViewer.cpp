@@ -4482,7 +4482,7 @@ void View3DInventorViewer::animatedViewAll(const SbBox3f& box, int steps, int ms
     QObject::connect(&timer, &QTimer::timeout, &loop, &QEventLoop::quit);
 
     for (int i = 0; i < steps; i++) {
-        float par = float(i) / float(steps);
+        float par = float(i + 1) / float(steps);
 
         if (isOrthographic) {
             float camHeight = height + diff * par;

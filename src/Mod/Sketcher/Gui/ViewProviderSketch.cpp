@@ -64,6 +64,7 @@
 #include <Gui/Document.h>
 #include <Gui/MainWindow.h>
 #include <Gui/MenuManager.h>
+#include <Gui/Navigation/NavigationAnimation.h>
 #include <Gui/Selection/Selection.h>
 #include <Gui/Selection/SelectionObject.h>
 #include <Gui/Selection/SoFCUnifiedSelection.h>
@@ -4693,11 +4694,29 @@ void ViewProviderSketch::setEditViewer(Gui::View3DInventorViewer* viewer, int Mo
     camera->orientation.getValue().multVec(SbVec3f(0, 0, -1), curdir);
     SbVec3f plnpos = Base::convertTo<SbVec3f>(plm.getPosition());
     camera->position.setValue(plnpos - camera->focalDistance.getValue() * curdir);
-    viewer->setCameraOrientation(rot);
+    auto rotation = viewer->setCameraOrientation(rot);
     if (getSketchObject()->Geometry.getSize() > 0 || getSketchObject()->ExternalGeometry.getSize() > 0) {
         std::vector<App::SubObjectT> objs;
         objs.emplace_back(getObject(), "");
-        viewer->viewObjects(objs);
+        const Gui::ViewProvider* sketchView = this;
+        auto fitSketch = [viewer, sketchView, objs]() {
+            // The sketch may have been closed or deleted during the rotation, so only compare it
+            if (viewer->getEditingViewProvider() == sketchView) {
+                viewer->viewObjects(objs);
+            }
+        };
+
+        if (rotation && rotation->state() == QAbstractAnimation::Running) {
+            // The fit depends on the view direction, so it must wait for the final orientation
+            QObject::connect(rotation.get(),
+                             &Gui::NavigationAnimation::completed,
+                             viewer,
+                             fitSketch,
+                             Qt::QueuedConnection);
+        }
+        else {
+            fitSketch();
+        }
     }
 }
 
@@ -4706,6 +4725,9 @@ void ViewProviderSketch::unsetEditViewer(Gui::View3DInventorViewer* viewer)
     if (getEditingMode() != ViewProviderSketch::Default) {
         return PartGui::ViewProvider2DObject::unsetEditViewer(viewer);
     }
+
+    // A rotation still in progress would keep turning the camera after TempoVis restores it
+    viewer->stopAnimating();
 
     auto dataPtr = static_cast<VPRender*>(cameraSensor.getData());
     delete dataPtr;
