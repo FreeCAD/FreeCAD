@@ -290,5 +290,8 @@ bool SequencerLauncher::wasCanceled() const
 void SequencerLauncher::stop()
 {
     std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
+    if (SequencerP::_topLauncher != this) {
+        return;  // the enclosing operation is still running
+    }
     SequencerBase::Instance().stop();
 }
