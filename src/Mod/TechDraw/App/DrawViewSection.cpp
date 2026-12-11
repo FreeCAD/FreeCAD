@@ -534,7 +534,6 @@ void DrawViewSection::sectionExec(TopoDS_Shape& baseShape)
     if (!DU::isGuiUp()) {
         // without the gui we will never be informed of completion of the separate thread
         makeSectionCut(baseShape);
-        waitingForCut(false);
         onSectionCutFinished();
         return;
     }
@@ -622,10 +621,7 @@ void DrawViewSection::makeSectionCut(const TopoDS_Shape& baseShape)
                            // garbage, don't bother.
         Base::Console().warning("DVS::makeSectionCut - prism & input don not intersect - {}\n",
                                 Label.getValue());
-        return;
     }
-
-    waitingForCut(false);
 }
 
 //! position, scale and rotate shape for buildGeometryObject
@@ -690,6 +686,12 @@ TopoDS_Shape DrawViewSection::makeCuttingTool(double shapeSize)
 
 void DrawViewSection::onSectionCutFinished()
 {
+    // The cut task has ended, whatever its outcome. A cut that leaves nothing of
+    // the source, or a task that failed, has to end the wait like any other:
+    // callers poll waitingForResult(), and execute() skips a view that waits.
+    // The flag is only used in the main thread, where this slot runs.
+    waitingForCut(false);
+
     if (DU::isGuiUp()) {
         QObject::disconnect(connectCutWatcher);
         showProgressMessage(getNameInDocument(), "has finished making section cut");

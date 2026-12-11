@@ -504,7 +504,6 @@ void DrawComplexSection::makeSectionCut(const TopoDS_Shape& baseShape)
             m_saveShape = baseShape;
             m_cutPieces = emptyResult;
             m_sectionCutEmpty = true;
-            waitingForCut(false);
             return;
         }
 

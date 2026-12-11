@@ -95,3 +95,41 @@ TEST_F(TestDrawViewSection, sectionOriginInViewMatchesGeometry)
     EXPECT_NEAR(yMin, origin.y - 30.0 * scale, tolerance);
     EXPECT_NEAR(yMax, origin.y + 70.0 * scale, tolerance);
 }
+
+// With the GUI up the cut runs in a worker thread and the view waits for it. A
+// section plane which leaves nothing of the source gives an empty cut. It has to
+// end the wait like any other cut: the Section View task waits for the result,
+// and a view that still waits is not recomputed.
+TEST_F(TestDrawViewSection, emptyCutEndsWaitingForCut)
+{
+    auto* box = document()->addObject<Part::Feature>("Box");
+    box->Shape.setValue(BRepPrimAPI_MakeBox(10.0, 10.0, 10.0).Solid());
+
+    auto* base = document()->addObject<TechDraw::DrawViewPart>("View");
+    base->overrideKeepUpdated(true);
+    base->Source.setValues({box});
+    base->Direction.setValue(0.0, 0.0, 1.0);
+    base->XDirection.setValue(1.0, 0.0, 0.0);
+
+    auto* section = document()->addObject<TechDraw::DrawViewSection>("Section");
+    section->overrideKeepUpdated(true);
+    section->ScaleType.setValue("Custom");
+    section->Scale.setValue(1.0);
+    section->BaseView.setValue(base);
+    section->Source.setValues({box});
+    section->SectionNormal.setValue(1.0, 0.0, 0.0);
+    section->XDirection.setValue(0.0, 1.0, 0.0);
+    // The plane misses the box, which lies entirely on the side that is cut away.
+    section->SectionOrigin.setValue(-5.0, 5.0, 5.0);
+    document()->recompute();
+    ASSERT_FALSE(section->hasGeometry());
+
+    // The tests run without the GUI, where the cut is made synchronously. Replay
+    // what sectionExec() does around a cut that runs in a worker thread.
+    section->waitingForCut(true);
+    section->makeSectionCut(box->Shape.getValue());
+    section->onSectionCutFinished();
+
+    EXPECT_FALSE(section->waitingForCut());
+    EXPECT_FALSE(section->waitingForResult());
+}
