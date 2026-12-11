@@ -142,15 +142,24 @@ App::DocumentObjectExecReturn* RuledSurface::execute()
             if (subs.empty()) {
                 shapes.push_back(part);
             }
-            else if (subs.size() != 1) {
-                return new App::DocumentObjectExecReturn("Not exactly one sub-shape linked.");
-            }
             else {
-                shapes.push_back(getTopoShape(
-                    link->getValue(),
-                    ShapeOption::NeedSubElement | ShapeOption::ResolveLink | ShapeOption::Transform,
-                    subs.front().c_str()
-                ));
+                // several edges are joined into one wire by makeElementRuledSurface()
+                std::vector<TopoShape> elements;
+                for (const auto& sub : subs) {
+                    elements.push_back(getTopoShape(
+                        link->getValue(),
+                        ShapeOption::NeedSubElement | ShapeOption::ResolveLink | ShapeOption::Transform,
+                        sub.c_str()
+                    ));
+                    if (elements.back().isNull()) {
+                        return new App::DocumentObjectExecReturn("Invalid link.");
+                    }
+                }
+                shapes.push_back(
+                    elements.size() == 1
+                        ? elements.front()
+                        : TopoShape(0, getDocument()->getStringHasher()).makeElementCompound(elements)
+                );
             }
             if (shapes.back().isNull()) {
                 return new App::DocumentObjectExecReturn("Invalid link.");
@@ -164,6 +173,9 @@ App::DocumentObjectExecReturn* RuledSurface::execute()
     catch (Standard_Failure& e) {
 
         return new App::DocumentObjectExecReturn(e.GetMessageString());
+    }
+    catch (const Base::Exception& e) {
+        return new App::DocumentObjectExecReturn(e.what());
     }
     catch (...) {
         return new App::DocumentObjectExecReturn("General error in RuledSurface::execute()");
