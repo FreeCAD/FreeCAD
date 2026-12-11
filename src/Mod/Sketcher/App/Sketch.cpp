@@ -3828,7 +3828,8 @@ int Sketch::addAngleConstraint(int geoId, double* value, bool driving)
         GCS::Arc& a = Arcs[Geoms[geoId].index];
 
         int tag = ++ConstraintsCounter;
-        const int idx = GCSsys.addConstraintL2LAngle(a.center, a.start, a.center, a.end, value, tag, driving);
+        const int idx
+            = GCSsys.addConstraintL2LAngle(a.center, a.start, a.center, a.end, value, tag, driving);
         const double r = *a.rad;
         if (r > 0.0 && std::isfinite(r)) {
             GCSsys.rescaleConstraint(idx, std::sqrt(r));
@@ -5135,8 +5136,10 @@ GCS::SolveStatus Sketch::internalSolve(std::string& solvername, int level)
                     );
                 }
                 else if (soltype == 3) {
-                    Base::Console().log("Important: the scale-invariant DogLeg solver succeeded "
-                                        "where all unscaled solvers have failed.\n");
+                    Base::Console().log(
+                        "Important: the scale-invariant DogLeg solver succeeded "
+                        "where all unscaled solvers have failed.\n"
+                    );
                 }
                 else if (soltype == 4) {
                     Base::Console().log(

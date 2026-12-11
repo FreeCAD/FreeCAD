@@ -412,9 +412,7 @@ class TestSketcherSolver(unittest.TestCase):
         self.assertVectorAlmostEqual(sketch.Geometry[0].StartPoint, target)
 
     def testIssue31234LineAngleSetDatum(self):
-        doc = self._openSolverRegressionFixture(
-            "TestSketcherSolverIssue31234LineAngle.FCStd"
-        )
+        doc = self._openSolverRegressionFixture("TestSketcherSolverIssue31234LineAngle.FCStd")
         try:
             sketch = next(obj for obj in doc.Objects if obj.TypeId == "Sketcher::SketchObject")
             self.assertEqual(sketch.Constraints[30].Type, "Angle")
@@ -429,9 +427,7 @@ class TestSketcherSolver(unittest.TestCase):
             FreeCAD.closeDocument(doc.Name)
 
     def testIssue31234ArcAngleSetDatum(self):
-        doc = self._openSolverRegressionFixture(
-            "TestSketcherSolverIssue31234ArcAngle.FCStd"
-        )
+        doc = self._openSolverRegressionFixture("TestSketcherSolverIssue31234ArcAngle.FCStd")
         try:
             sketch = next(obj for obj in doc.Objects if obj.TypeId == "Sketcher::SketchObject")
             self.assertEqual(sketch.Constraints[3].Type, "Angle")
