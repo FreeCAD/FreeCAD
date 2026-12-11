@@ -134,6 +134,21 @@ def renderProgressCallback(tpaths):
         FreeCADGui.updateGui()
 
 
+def stopRequested(obj):
+    """Return True when processing of the operation shall stop.
+
+    While a recompute runs the sequencer blocks mouse input, so the Stop button
+    cannot be reached. An abort requested with Esc and confirmed by the user
+    stops the operation the same way the button does.
+    """
+    if not obj.StopProcessing:
+        try:
+            FreeCAD.checkAbort()
+        except FreeCAD.Base.FreeCADAbort:
+            obj.StopProcessing = True
+    return obj.StopProcessing
+
+
 def initSceneGraph(z=10):
     """Initialize the scene graph for adaptive visualization.
 
@@ -484,7 +499,7 @@ def Execute(op, obj):
         # progress callback fn, if return true it will stop processing
         def progressFn(tpaths):
             renderProgressCallback(tpaths)
-            return obj.StopProcessing
+            return stopRequested(obj)
 
         start = time.time()
 
@@ -733,7 +748,7 @@ def ExecuteModelAware(op, obj):
         # progress callback fn, if return true it will stop processing
         def progressFn(tpaths):
             renderProgressCallback(tpaths)
-            return obj.StopProcessing
+            return stopRequested(obj)
 
         start = time.time()
 
