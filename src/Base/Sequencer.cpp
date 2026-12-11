@@ -119,6 +119,13 @@ void SequencerBase::stopStep()
 
 bool SequencerBase::next(bool canAbort)
 {
+    if (!canAbort) {
+        // Nobody asks the user about a cancel request of an operation that cannot be
+        // aborted, so drop it instead of failing every nested operation that honors it.
+        std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
+        this->_bCanceled = false;
+    }
+
     this->nProgress++;
     float fDiv = this->nTotalSteps > 0 ? static_cast<float>(this->nTotalSteps) : 1000.0F;
     int perc = int((float(this->nProgress) * (100.0F / fDiv)));
