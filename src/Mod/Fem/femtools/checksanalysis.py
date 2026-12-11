@@ -118,7 +118,15 @@ def check_member_for_solver_calculix(analysis, solver, mesh, member):
             if "PoissonRatio" not in mat_map:
                 # PoissonRatio is allowed to be 0.0 (in ccx), but it should be set anyway.
                 message += "No PoissonRatio defined for at least one material.\n"
-        if solver.AnalysisType == "frequency" or member.cons_selfweight:
+        if (
+            solver.AnalysisType == "frequency"
+            or member.cons_selfweight
+            or member.cons_centrif
+            or (
+                solver.AnalysisType == "thermomech"
+                and not solver.ThermoMechSteadyState
+            )
+        ):
             if "Density" not in mat_map:
                 message += "No Density defined for at least one material.\n"
         if solver.AnalysisType == "thermomech":

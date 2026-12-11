@@ -387,6 +387,7 @@ SET(FemTests_SRCS
 
 SET(FemTestsFunction_SRCS
     femtest/function_tests/__init__.py
+    femtest/function_tests/test_checksanalysis.py
     femtest/function_tests/test_support_utils.py
 )
 
