@@ -49,7 +49,7 @@ concurrency:
 jobs:
   build:
     name: Build package
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     permissions:
       contents: read
     outputs:
@@ -154,7 +154,7 @@ jobs:
   publish:
     name: Publish to ${{ needs.build.outputs.index_name }}
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     environment: ${{ needs.build.outputs.environment }}
     permissions:
       id-token: write

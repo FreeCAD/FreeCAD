@@ -23,7 +23,7 @@ concurrency:
 jobs:
   score-prs:
     name: Score open PRs and update project
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     if: github.repository_owner == 'FreeCAD'
     timeout-minutes: 30
 

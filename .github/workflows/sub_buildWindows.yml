@@ -67,7 +67,7 @@ permissions:
 
 jobs:
   Build:
-    runs-on: ${{ inputs.skipBuild && 'ubuntu-latest' || 'windows-2022' }}
+    runs-on: ${{ inputs.skipBuild && 'incredibuild-ubuntu-latest' || 'incredibuild-windows-2022' }}
     permissions:
       actions: read
       contents: read

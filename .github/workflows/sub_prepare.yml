@@ -73,7 +73,7 @@ jobs:
       logdir: /tmp/logs/
       reportdir: /tmp/report/
       reportfilename: ${{ inputs.artifactBasename }}-report.md
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     defaults:
       run:
         shell: bash
