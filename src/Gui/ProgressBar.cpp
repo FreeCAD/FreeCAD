@@ -682,7 +682,15 @@ bool ProgressBar::eventFilter(QObject* o, QEvent* e)
                 return true;
             } break;
 
+            // Claim the key so that it arrives as a key press and is handled above
+            // instead of triggering a shortcut.
+            case QEvent::ShortcutOverride: {
+                e->accept();
+                return true;
+            } break;
+
             // ignore all these events
+            case QEvent::Shortcut:
             case QEvent::KeyRelease:
             case QEvent::Enter:
             case QEvent::Leave:
