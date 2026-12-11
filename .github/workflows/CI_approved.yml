@@ -63,7 +63,7 @@ concurrency:
 
 jobs:
   Gate:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository_owner == 'FreeCAD' && 'incredibuild-ubuntu-latest' || 'ubuntu-latest' }}
     timeout-minutes: 15
     permissions:
       actions: write
