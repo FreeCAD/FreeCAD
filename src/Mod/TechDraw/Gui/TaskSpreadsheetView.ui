@@ -97,13 +97,16 @@
       <item row="2" column="1">
        <widget class="QDoubleSpinBox" name="doubleSpinBox_TextSize">
         <property name="toolTip">
-         <string>Font size in points</string>
+         <string>Font size in mm</string>
+        </property>
+        <property name="suffix">
+         <string> mm</string>
         </property>
         <property name="decimals">
-         <number>1</number>
+         <number>2</number>
         </property>
         <property name="minimum">
-         <double>1.0</double>
+         <double>0.1</double>
         </property>
         <property name="maximum">
          <double>100.0</double>
@@ -144,7 +147,10 @@
       <item row="4" column="1">
        <widget class="QDoubleSpinBox" name="doubleSpinBox_LineWidth">
         <property name="toolTip">
-         <string>Width of the cell border lines</string>
+         <string>Width of the cell border lines in mm</string>
+        </property>
+        <property name="suffix">
+         <string> mm</string>
         </property>
         <property name="decimals">
          <number>2</number>
