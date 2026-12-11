@@ -24,6 +24,8 @@
 
 #include "PreCompiled.h"
 
+#include <algorithm>
+
 #include "ProgressIndicator.h"
 
 
@@ -54,7 +56,8 @@ void ProgressIndicator::Show(const Message_ProgressScope& theScope, const Standa
     (void)isForce;
     const char* name = theScope.Name();
     progress->setText(name ? name : "Processing...");
-    std::size_t current = static_cast<std::size_t>(100. * theScope.Value() / theScope.MaxValue());
+    // theScope is the sub-scope being advanced; its value says nothing about the whole operation
+    auto current = static_cast<std::size_t>(100.0 * std::clamp(GetPosition(), 0.0, 1.0));
     if (current != currentStep) {
         currentStep = current;
         progress->setProgress(currentStep);
