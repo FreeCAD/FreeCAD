@@ -42,4 +42,8 @@ SpreadsheetExport void createRectangles(
 SpreadsheetExport std::string quote(const std::string& input);
 SpreadsheetExport std::string unquote(const std::string& input);
 
+/// Format a number for display in a cell: the current locale's decimal separator, no digit
+/// grouping, and  decimals decimals (the user's preference when negative), like a quantity.
+SpreadsheetExport std::string formatNumber(double value, int decimals = -1);
+
 }  // namespace Spreadsheet

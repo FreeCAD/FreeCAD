@@ -22,6 +22,9 @@
 
 #include <sstream>
 
+#include <Base/NumericFormatting.h>
+#include <Base/Quantity.h>
+#include <Base/UnitsApi.h>
 
 #include "Sheet.h"
 #include "Utils.h"
@@ -234,4 +237,13 @@ std::string Spreadsheet::unquote(const std::string& input)
     }
 
     return output;
+}
+
+std::string Spreadsheet::formatNumber(double value, int decimals)
+{
+    const Base::QuantityFormat format(
+        Base::QuantityFormat::Fixed,
+        decimals < 0 ? Base::UnitsApi::getDecimals() : decimals
+    );
+    return Base::formatNumericValue(value, format, Base::currentNumericLocaleContext());
 }
