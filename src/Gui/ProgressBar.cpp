@@ -172,7 +172,16 @@ void SequencerBar::startStep()
 
 void SequencerBar::stopStep()
 {
-    QMetaObject::invokeMethod(d->bar, "aboutToHide", Qt::QueuedConnection);
+    QMetaObject::invokeMethod(
+        d->bar,
+        [this]() {
+            // the next operation may have started before this call is delivered
+            if (!isRunning()) {
+                d->bar->aboutToHide();
+            }
+        },
+        Qt::QueuedConnection
+    );
 }
 
 void SequencerBar::checkAbort()
