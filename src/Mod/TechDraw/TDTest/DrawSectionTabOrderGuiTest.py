@@ -145,7 +145,7 @@ class DrawSectionTabOrderGuiTest(unittest.TestCase):
             for index, item in enumerate(chain):
                 if shiboken.getCppPointer(item)[0] == pointer or target.isAncestorOf(item):
                     return index
-            self.fail("{} is not in the focus chain".format(target.objectName()))
+            raise AssertionError("{} is not in the focus chain".format(target.objectName()))
 
         positions = [(position(targets[name]), name) for name in EXPECTED_ORDER]
         self.assertEqual(

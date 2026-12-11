@@ -11,8 +11,6 @@ modified from it.
 import unittest
 
 import FreeCAD
-import Part  # noqa: F401
-import TechDraw  # noqa: F401
 
 from .TechDrawTestUtilities import createPageWithSVGTemplate
 

@@ -10,7 +10,6 @@ import unittest
 
 import FreeCAD
 import Part
-import TechDraw  # noqa: F401
 
 from .TechDrawTestUtilities import createPageWithSVGTemplate
 
