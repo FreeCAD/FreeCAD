@@ -64,6 +64,12 @@ lead_styles = (
     QT_TRANSLATE_NOOP("CAM_DressupLeadInOut", "Vertical"),
 )
 
+lead_modes = (
+    QT_TRANSLATE_NOOP("CAM_DressupLeadInOut", "Out as In"),
+    QT_TRANSLATE_NOOP("CAM_DressupLeadInOut", "In as Out"),
+    QT_TRANSLATE_NOOP("CAM_DressupLeadInOut", "Independent"),
+)
+
 
 class ObjectDressup:
     def __init__(self, obj, base):
@@ -179,6 +185,13 @@ class ObjectDressup:
                 "Extends Lead-out distance\nOnly for styles: Arc, Line, Perpendicular and Tangent",
             ),
         )
+        obj.addProperty(
+            "App::PropertyEnumeration",
+            "Mode",
+            "Path",
+            QT_TRANSLATE_NOOP("App::Property", "Duplicate or use own parameters for leads"),
+        )
+        obj.Mode = lead_modes
         self.obj = obj
         obj.Proxy = self
         obj.Base = base
@@ -190,6 +203,9 @@ class ObjectDressup:
         return None
 
     def onChanged(self, obj, prop):
+        if not obj.Document.Restoring:
+            self.setEditorModes(obj)
+
         if prop == "Path" and obj.ViewObject:
             obj.ViewObject.signalChangeIcon()
 
@@ -197,12 +213,12 @@ class ObjectDressup:
         obj.LeadIn = True
         obj.LeadOut = True
         obj.AngleIn = 45
-        obj.AngleOut = 45
         obj.InvertIn = False
         obj.InvertOut = False
         obj.RapidPlunge = False
         obj.StyleIn = "Arc"
         obj.StyleOut = "Arc"
+        obj.Mode = "Out as In"
 
         baseOp = PathDressup.baseOp(obj.Base)
         if baseOp and getattr(baseOp, "ToolController", None):
@@ -211,7 +227,9 @@ class ObjectDressup:
             obj.setExpression("RadiusOut", expr)
         else:
             obj.RadiusIn = 10
-            obj.RadiusOut = 10
+
+        for prop in ("Angle", "Extend", "Offset", "Radius"):
+            obj.setExpression(prop + "Out", prop + "In")
 
     def onDocumentRestored(self, obj):
         """onDocumentRestored(obj) ... Called automatically when document is restored."""
@@ -387,11 +405,17 @@ class ObjectDressup:
                     "\nOnly for styles: Arc, Line, Perpendicular and Tangent",
                 ),
             )
+        if not hasattr(obj, "Mode"):
+            obj.addProperty(
+                "App::PropertyEnumeration",
+                "Mode",
+                "Path",
+                QT_TRANSLATE_NOOP("App::Property", "Duplicate or use own parameters for leads"),
+            )
+            obj.Mode = lead_modes
+            obj.Mode = "Independent"
 
-        # Ensure correct initial visibility of fields after defaults are set
-        for k, v in hideModes.items():
-            obj.setEditorMode(k + "In", 2 if obj.StyleIn in v else 0)
-            obj.setEditorMode(k + "Out", 2 if obj.StyleOut in v else 0)
+        self.setEditorModes(obj)
 
     def getPathParams(self, obj):
         self.horizFeed = 0
@@ -497,6 +521,19 @@ class ObjectDressup:
 
         return self.clearanceHeight is not None and self.safeHeight is not None
 
+    def setEditorModes(self, obj):
+        # Use shared hideModes
+        for k, v in hideModes.items():
+            obj.setEditorMode(k + "In", 2 if obj.StyleIn in v else 0)
+            obj.setEditorMode(k + "Out", 2 if obj.StyleOut in v else 0)
+
+        modeIn = 2 if obj.Mode == "In as Out" else 0
+        modeOut = 2 if obj.Mode == "Out as In" else 0
+        mode = {"In": modeIn, "Out": modeOut}
+        for prefix in ("Angle", "Extend", "Invert", "Lead", "Offset", "Radius", "Style"):
+            for suffix in ("In", "Out"):
+                obj.setEditorMode(prefix + suffix, mode[suffix])
+
     def execute(self, obj):
         if not obj.Base or not obj.Base.isDerivedFrom("Path::Feature") or not obj.Base.Path:
             obj.Path = Path.Path()
@@ -540,11 +577,6 @@ class ObjectDressup:
         elif obj.StyleOut == "LineZFollow" and obj.AngleOut > 89:
             obj.AngleOut = 89
 
-        # Use shared hideModes
-        for k, v in hideModes.items():
-            obj.setEditorMode(k + "In", 2 if obj.StyleIn in v else 0)
-            obj.setEditorMode(k + "Out", 2 if obj.StyleOut in v else 0)
-
         job = PathUtils.findParentJob(obj)
 
         if not self.getPathParams(obj):
@@ -560,20 +592,6 @@ class ObjectDressup:
             "path": obj.Base.Path,
             "side": self.side,
             "direction": self.direction,
-            "leadIn": obj.LeadIn,
-            "leadOut": obj.LeadOut,
-            "styleIn": obj.StyleIn,
-            "styleOut": obj.StyleOut,
-            "angleIn": obj.AngleIn.Value,
-            "angleOut": obj.AngleOut.Value,
-            "radiusIn": obj.RadiusIn.Value,
-            "radiusOut": obj.RadiusOut.Value,
-            "offsetIn": obj.OffsetIn.Value,
-            "offsetOut": obj.OffsetOut.Value,
-            "extendIn": obj.ExtendIn.Value,
-            "extendOut": obj.ExtendOut.Value,
-            "invertIn": obj.InvertIn,
-            "invertOut": obj.InvertOut,
             "invertAlt": getattr(obj, "InvertAlt", False),
             "rapidPlunge": obj.RapidPlunge,
             "retractThreshold": obj.RetractThreshold.Value,
@@ -589,6 +607,15 @@ class ObjectDressup:
             "linkingArgs": linking.get_linking_args(PathDressup.baseOp(obj.Base), job),
         }
 
+        sourceIn = "In" if obj.Mode != "Out as In" else "Out"
+        sourceOut = "Out" if obj.Mode != "In as Out" else "In"
+        modes = {"In": sourceIn, "Out": sourceOut}
+
+        for prefix in ("angle", "extend", "invert", "lead", "offset", "radius", "style"):
+            for suffix in ("In", "Out"):
+                value = getattr(obj, prefix[0].upper() + prefix[1:] + modes[suffix])
+                args[prefix + suffix] = value.Value if hasattr(value, "Value") else value
+
         obj.Path = leadinout.LeadInOut(**args).generate()
 
 
@@ -597,13 +624,15 @@ class TaskDressupLeadInOut(SimpleEditPanel):
     _ui_file = ":/panels/DressUpLeadInOutEdit.ui"
 
     def setupUi(self):
-        self.setupSpinBoxes()
+        self.setupWidgets()
         self.setupGroupBoxes()
+        self.setGroupsEnabled()
         self.setupDynamicVisibility()
         self.setFields()
         self.pageRegisterSignalHandlers()
 
-    def setupSpinBoxes(self):
+    def setupWidgets(self):
+        self.connectWidget("Mode", self.form.cboMode)
         self.connectWidget("InvertIn", self.form.chkInvertDirectionIn)
         self.connectWidget("InvertOut", self.form.chkInvertDirectionOut)
         self.connectWidget("StyleIn", self.form.cboStyleIn)
@@ -635,7 +664,9 @@ class TaskDressupLeadInOut(SimpleEditPanel):
         self.threshold = QuantitySpinBox(
             self.form.dspThreshold, self.obj, "RetractThreshold", setToolTip=True
         )
+        self.updateQuantitySpinBoxes()
 
+    def updateQuantitySpinBoxes(self):
         self.radiusIn.updateWidget()
         self.radiusOut.updateWidget()
         self.angleIn.updateWidget()
@@ -664,6 +695,7 @@ class TaskDressupLeadInOut(SimpleEditPanel):
 
     def getSignalsForUpdate(self):
         signals = []
+        signals.append(self.form.cboMode.currentIndexChanged)
         signals.append(self.form.dspRadiusIn.editingFinished)
         signals.append(self.form.dspRadiusOut.editingFinished)
         signals.append(self.form.dspAngleIn.editingFinished)
@@ -673,6 +705,10 @@ class TaskDressupLeadInOut(SimpleEditPanel):
         signals.append(self.form.dspOffsetIn.editingFinished)
         signals.append(self.form.dspOffsetOut.editingFinished)
         signals.append(self.form.dspThreshold.editingFinished)
+        signals.append(self.form.cboStyleIn.currentIndexChanged)
+        signals.append(self.form.cboStyleOut.currentIndexChanged)
+        signals.append(self.form.chkInvertDirectionIn.checkStateChanged)
+        signals.append(self.form.chkInvertDirectionOut.checkStateChanged)
         return signals
 
     def pageGetFields(self):
@@ -685,10 +721,20 @@ class TaskDressupLeadInOut(SimpleEditPanel):
         self.offsetIn.updateProperty()
         self.offsetOut.updateProperty()
         self.threshold.updateProperty()
+        self.getFields()
+        self.updateQuantitySpinBoxes()
 
     def pageRegisterSignalHandlers(self):
+        self.form.cboMode.currentIndexChanged.connect(self.setGroupsEnabled)
+        self.form.btnCopyIn.clicked.connect(self.copyOutIn)
+        self.form.btnCopyOut.clicked.connect(self.copyInOut)
         for signal in self.getSignalsForUpdate():
             signal.connect(self.pageGetFields)
+
+    def setGroupsEnabled(self):
+        mode = self.form.cboMode.currentIndex()
+        self.form.groupBoxIn.setEnabled(mode != 1)
+        self.form.groupBoxOut.setEnabled(mode != 0)
 
     def updateLeadVisibility(self, style, inout):
         if inout == "in":
@@ -763,6 +809,38 @@ class TaskDressupLeadInOut(SimpleEditPanel):
     def updateLeadOutVisibility(self):
         style = self.form.cboStyleOut.currentText()
         self.updateLeadVisibility(style, "out")
+
+    def copyInOut(self):
+        self.copy(True)
+
+    def copyOutIn(self):
+        self.copy(False)
+
+    def copy(self, inOut=True):
+        source = "In"
+        dest = "Out"
+        if not inOut:
+            source, dest = dest, source
+
+        expressions = dict(self.obj.ExpressionEngine)
+        for prop in ("Angle", "Extend", "Offset", "Radius", "Invert", "Style"):
+            propSource = prop + source
+            propDest = prop + dest
+
+            if expr := expressions.get(propSource):
+                self.obj.setExpression(propDest, expr)
+            else:
+                self.obj.clearExpression(propDest)
+                value = getattr(self.obj, propSource)
+                setattr(self.obj, propDest, value)
+
+            widgetName = propDest[0].lower() + propDest[1:]
+            if hasattr(self, widgetName):  # widgets QuantitySpinBox
+                widget = self.__getattribute__(widgetName)
+                widget.refresh_expression_icon(bool(expr))
+                widget.updateWidget()
+
+        self.setFields()  # widgets from SimpleEditPanel
 
 
 class ViewProviderDressup:
@@ -859,7 +937,7 @@ def Create(baseObject, name="DressupLeadInOut", mode=0):
 
     import Path.Dressup.Gui.LeadInOut as lead
     lead.Create(basePath)  # to show Task panel
-    lead.Create(basePath, 2)  # to skip Task panel
+    lead.Create(basePath, mode=2)  # to skip Task panel
     """
     if not baseObject.isDerivedFrom("Path::Feature"):
         Path.Log.error(
