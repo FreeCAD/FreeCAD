@@ -95,21 +95,9 @@
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QDoubleSpinBox" name="doubleSpinBox_TextSize">
+       <widget class="Gui::QuantitySpinBox" name="qsbTextSize" native="true">
         <property name="toolTip">
-         <string>Font size in points</string>
-        </property>
-        <property name="decimals">
-         <number>1</number>
-        </property>
-        <property name="minimum">
-         <double>1.0</double>
-        </property>
-        <property name="maximum">
-         <double>100.0</double>
-        </property>
-        <property name="value">
-         <double>10.0</double>
+         <string>Font size</string>
         </property>
        </widget>
       </item>
@@ -142,24 +130,9 @@
        </widget>
       </item>
       <item row="4" column="1">
-       <widget class="QDoubleSpinBox" name="doubleSpinBox_LineWidth">
+       <widget class="Gui::QuantitySpinBox" name="qsbLineWidth" native="true">
         <property name="toolTip">
          <string>Width of the cell border lines</string>
-        </property>
-        <property name="decimals">
-         <number>2</number>
-        </property>
-        <property name="minimum">
-         <double>0.01</double>
-        </property>
-        <property name="maximum">
-         <double>5.0</double>
-        </property>
-        <property name="singleStep">
-         <double>0.05</double>
-        </property>
-        <property name="value">
-         <double>0.25</double>
         </property>
        </widget>
       </item>
@@ -195,6 +168,11 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>Gui::QuantitySpinBox</class>
+   <extends>QWidget</extends>
+   <header>Gui/QuantitySpinBox.h</header>
+  </customwidget>
   <customwidget>
    <class>Gui::ColorButton</class>
    <extends>QPushButton</extends>
