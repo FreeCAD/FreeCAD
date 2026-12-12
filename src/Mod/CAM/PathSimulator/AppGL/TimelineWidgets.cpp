@@ -20,6 +20,7 @@
  ******************************************************************************/
 
 #include "TimelineWidgets.h"
+#include "PanelTheme.h"
 
 #include <QPaintEvent>
 #include <QPainter>
@@ -102,16 +103,23 @@ float alongLine(const std::vector<float>& from, const std::vector<float>& to, fl
 
 QColor RotaryAxisColor(int axis)
 {
-    static const QColor colors[] = {
+    // on a dark theme's panels, and darker on a light one's
+    static const QColor dark[] = {
         QColor(255, 159, 26),   // orange
         QColor(62, 197, 255),   // cyan
-        QColor(255, 110, 170),  // pink
+        QColor(255, 110, 170),  // pink (purple marks tool changes)
         QColor(124, 252, 0),    // green
     };
+    static const QColor light[] = {
+        QColor(210, 110, 0),
+        QColor(0, 130, 200),
+        QColor(200, 40, 120),
+        QColor(60, 150, 0),
+    };
     if (axis < 0) {
-        return QColor(255, 213, 79);
+        return onPanel(QColor(255, 213, 79), QColor(170, 120, 0));
     }
-    return colors[axis % 4];
+    return onPanel(dark[axis % 4], light[axis % 4]);
 }
 
 bool TimelineScale::set(const std::vector<SimTimeSpan>& s, const QSlider* slider)
@@ -215,6 +223,12 @@ void OperationMarkers::setStarts(const std::vector<float>& s)
     setAndRepaint(this, starts, s);
 }
 
+void OperationMarkers::setPauses(const std::vector<float>& s, const std::vector<float>& t)
+{
+    setAndRepaint(this, stops, s);
+    setAndRepaint(this, toolChanges, t);
+}
+
 void OperationMarkers::setSpans(const std::vector<SimTimeSpan>& s)
 {
     setAndRepaint(this, spans, s);
@@ -222,7 +236,7 @@ void OperationMarkers::setSpans(const std::vector<SimTimeSpan>& s)
 
 void OperationMarkers::paintEvent(QPaintEvent* /*event*/)
 {
-    if (starts.empty() && spans.empty()) {
+    if (starts.empty() && stops.empty() && toolChanges.empty() && spans.empty()) {
         return;
     }
     const SliderTrack track = sliderTrack(slider);
@@ -253,21 +267,47 @@ void OperationMarkers::paintEvent(QPaintEvent* /*event*/)
             painter.fillRect(left, middle + lineHalf + lowerDrop, width, lane, color);
         }
     }
+    // where playback pauses: program stops in blue, tool changes in purple
+    auto drawPauses = [&](const std::vector<float>& pauses, const QColor& color) {
+        painter.setPen(QPen(color, markWidth));
+        for (float f : pauses) {
+            const int x = at(f);
+            painter.drawLine(x, 1, x, height() - 2);
+        }
+    };
+    drawPauses(stops, QColor(70, 140, 255));
+    drawPauses(toolChanges, QColor(160, 60, 220));
     if (starts.empty()) {
         return;
     }
     painter.setPen(QPen(ink, markWidth));
-    // operation starts and the end of the last operation: one mark at each spot
-    const int near = 4;
+    // Operation starts and the end of the last operation: one mark at each spot, none where a
+    // program stop is marked already, nor for an operation whose tool change is, however long
+    // the change runs before the new tool's first move.
+    const int reach = 4;
+    std::vector<float> sorted = starts;
+    std::ranges::sort(sorted);
+    const auto paused = [&](float from, float to) {
+        const auto there = [&](float f) {
+            return std::abs(at(f) - at(from)) <= reach;
+        };
+        const auto within = [&](float f) {
+            return (f >= from && f < to) || there(f);
+        };
+        return std::ranges::any_of(toolChanges, within) || std::ranges::any_of(stops, there);
+    };
     std::vector<int> marks;
-    for (float f : starts) {
-        marks.push_back(at(f));
+    for (size_t i = 0; i < sorted.size(); i++) {
+        const float next = i + 1 < sorted.size() ? sorted[i + 1] : 1.f;
+        if (!paused(sorted[i], next)) {
+            marks.push_back(at(sorted[i]));
+        }
     }
     marks.push_back(track.x0 + track.span);
     std::ranges::sort(marks);
     std::optional<int> last;
     for (int x : marks) {
-        if (!last || x - *last > near) {
+        if (!last || x - *last > reach) {
             painter.drawLine(x, 1, x, height() - 2);
             last = x;
         }

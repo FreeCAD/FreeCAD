@@ -28,6 +28,9 @@ namespace CAMSimulator
 
 class DlgCAMSimulator;
 
+// the simulator's own preferences: its switches, and where its panels were left
+ParameterGrp::handle SimulatorParams();
+
 class CAMSettings: public ParameterGrp::ObserverType
 {
 public:
