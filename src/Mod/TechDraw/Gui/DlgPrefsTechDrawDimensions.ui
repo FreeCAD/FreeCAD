@@ -619,7 +619,6 @@ This affects only the toolbar; all tools remain available via the menu and short
           </property>
           <property name="font">
            <font>
-            <family>Ubuntu</family>
             <italic>true</italic>
            </font>
           </property>
