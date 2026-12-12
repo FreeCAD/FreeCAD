@@ -1934,6 +1934,56 @@ class SpreadsheetCases(unittest.TestCase):
         non_empty_range = sheet.getNonEmptyRange()
         self.assertEqual(non_empty_range, ("D5", "X15"))
 
+    def testOpenEndedRangeStopsAtStyledEmptyCell(self):
+        for first, second, blank, last, direction in (
+            ("A1", "A2", "A3", "A4", "|"),
+            ("B1", "C1", "D1", "E1", "-"),
+        ):
+            with self.subTest(direction=direction):
+                sheet = self.doc.addObject("Spreadsheet::Sheet", "Spreadsheet")
+                target = self.doc.addObject("App::FeaturePython", "ConfigTarget")
+                target.addProperty("App::PropertyEnumeration", "Conf")
+                open_range = f"{first}:{direction}"
+                target.setExpression("Conf.Enum", f"{sheet.Name}.cells[<<{open_range}>>]")
+
+                # A styled-empty starting cell should yield an empty open-ended range
+                sheet.setStyle(first, "bold")
+                sheet.set(second, "Tall")
+                self.doc.recompute()
+                self.assertEqual(sheet.cells[open_range], ())
+                self.assertEqual(target.getEnumerationsOfProperty("Conf"), [])
+
+                # A styled-empty cell mid-range should stop the open-ended range
+                # without affecting explicit closed ranges
+                sheet.set(first, "Default")
+                sheet.set(second, "=<<Tall>>")
+                sheet.setStyle(blank, "bold")
+                sheet.set(last, "Wide")
+                self.doc.recompute()
+
+                self.assertEqual(sheet.cells[open_range], ("Default", "Tall"))
+                self.assertEqual(sheet.cells[f"{first}:{last}"], ("Default", "Tall", None, "Wide"))
+                self.assertEqual(target.getEnumerationsOfProperty("Conf"), ["Default", "Tall"])
+
+                # Populating the styled cell bridges the range to the following cell
+                sheet.set(blank, "Medium")
+                self.doc.recompute()
+                self.assertEqual(sheet.cells[open_range], ("Default", "Tall", "Medium", "Wide"))
+                self.assertEqual(
+                    target.getEnumerationsOfProperty("Conf"),
+                    ["Default", "Tall", "Medium", "Wide"],
+                )
+
+                # Clearing content while keeping styling stops the open-ended range again
+                sheet.set(blank, "'")
+                self.doc.recompute()
+                self.assertEqual(sheet.getStyle(blank), {"bold"})
+                self.assertEqual(sheet.cells[open_range], ("Default", "Tall"))
+                self.assertEqual(target.getEnumerationsOfProperty("Conf"), ["Default", "Tall"])
+
+                self.doc.removeObject(target.Name)
+                self.doc.removeObject(sheet.Name)
+
     def testAliasEmptyCell(self):
         # https://github.com/FreeCAD/FreeCAD/issues/7841
         sheet = self.doc.addObject("Spreadsheet::Sheet", "Spreadsheet")
