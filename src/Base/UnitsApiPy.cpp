@@ -46,7 +46,7 @@ PyObject* UnitsApi::sParseQuantity(PyObject* /*self*/, PyObject* args)
     try {
         return new QuantityPy(new Quantity(Quantity::parse(str)));
     }
-    catch (const ParserError&) {
+    catch (const Base::Exception&) {
         PyErr_Format(PyExc_ValueError, "invalid unit expression: '%s'\n", str.c_str());
         return nullptr;
     }

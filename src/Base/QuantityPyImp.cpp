@@ -115,8 +115,14 @@ int QuantityPy::PyInit(PyObject* args, PyObject* /*kwd*/)
     int i7 {0};
     int i8 {0};
     if (PyArg_ParseTuple(args, "|diiiiiiii", &f, &i1, &i2, &i3, &i4, &i5, &i6, &i7, &i8)) {
-        if (f < std::numeric_limits<double>::max()) {
-            *self = Quantity {f, Unit(i1, i2, i3, i4, i5, i6, i7, i8)};
+        try {
+            if (f < std::numeric_limits<double>::max()) {
+                *self = Quantity {f, Unit(i1, i2, i3, i4, i5, i6, i7, i8)};
+            }
+        }
+        catch (const Base::Exception& e) {
+            e.setPyException();
+            return -1;
         }
         return 0;
     }
@@ -129,7 +135,8 @@ int QuantityPy::PyInit(PyObject* args, PyObject* /*kwd*/)
         try {
             *self = Quantity::parse(str);
         }
-        catch (const ParserError& e) {
+        // Not only ParserError, the parser adds up units side by side and they may not match
+        catch (const Base::Exception& e) {
             PyErr_SetString(PyExc_ValueError, e.what());
             return -1;
         }
@@ -144,7 +151,7 @@ int QuantityPy::PyInit(PyObject* args, PyObject* /*kwd*/)
         try {
             *self = Quantity(f, str);
         }
-        catch (const ParserError& e) {
+        catch (const Base::Exception& e) {
             PyErr_SetString(PyExc_ValueError, e.what());
             return -1;
         }
@@ -565,32 +572,36 @@ PyObject* QuantityPy::richCompare(PyObject* v, PyObject* w, int op)
         const Quantity* u2 = static_cast<QuantityPy*>(w)->getQuantityPtr();
 
         PyObject* res = nullptr;
-        switch (op) {
-            case Py_NE:
-                res = (!(*u1 == *u2)) ? Py_True : Py_False;
-                Py_INCREF(res);
-                return res;
-            case Py_LT:
-                res = (*u1 < *u2) ? Py_True : Py_False;
-                Py_INCREF(res);
-                return res;
-            case Py_LE:
-                res = (*u1 < *u2) || (*u1 == *u2) ? Py_True : Py_False;
-                Py_INCREF(res);
-                return res;
-            case Py_GT:
-                res = (!(*u1 < *u2)) && (!(*u1 == *u2)) ? Py_True : Py_False;
-                Py_INCREF(res);
-                return res;
-            case Py_GE:
-                res = (!(*u1 < *u2)) ? Py_True : Py_False;
-                Py_INCREF(res);
-                return res;
-            case Py_EQ:
-                res = (*u1 == *u2) ? Py_True : Py_False;
-                Py_INCREF(res);
-                return res;
+        PY_TRY
+        {
+            switch (op) {
+                case Py_NE:
+                    res = (!(*u1 == *u2)) ? Py_True : Py_False;
+                    Py_INCREF(res);
+                    return res;
+                case Py_LT:
+                    res = (*u1 < *u2) ? Py_True : Py_False;
+                    Py_INCREF(res);
+                    return res;
+                case Py_LE:
+                    res = (*u1 < *u2) || (*u1 == *u2) ? Py_True : Py_False;
+                    Py_INCREF(res);
+                    return res;
+                case Py_GT:
+                    res = (!(*u1 < *u2)) && (!(*u1 == *u2)) ? Py_True : Py_False;
+                    Py_INCREF(res);
+                    return res;
+                case Py_GE:
+                    res = (!(*u1 < *u2)) ? Py_True : Py_False;
+                    Py_INCREF(res);
+                    return res;
+                case Py_EQ:
+                    res = (*u1 == *u2) ? Py_True : Py_False;
+                    Py_INCREF(res);
+                    return res;
+            }
         }
+        PY_CATCH
     }
     else if (PyNumber_Check(v) && PyNumber_Check(w)) {
         // Try to get floating numbers
