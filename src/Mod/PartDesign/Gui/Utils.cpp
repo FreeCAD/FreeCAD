@@ -28,6 +28,9 @@
 #include <Precision.hxx>
 
 
+#include <algorithm>
+
+#include <App/Application.h>
 #include <App/Origin.h>
 #include <App/Datums.h>
 #include <App/Part.h>
@@ -333,6 +336,20 @@ App::Part* getPartFor(const App::DocumentObject* obj, bool messageIfNot)
 //     "Gui.activeView().setActiveObject('Part',App.activeDocument().%s)", PartName.c_str());
 // }
 
+
+bool keepProfileVisible(const PartDesign::ProfileBased& feature)
+{
+    const auto* profile = feature.Profile.getValue();
+    if (!profile || !profile->isDerivedFrom<Sketcher::SketchObject>()
+        || !feature.AllowMultiFace.getValue()) {
+        return false;
+    }
+    const auto& subs = feature.Profile.getSubValues();
+    return std::any_of(subs.begin(), subs.end(), [](const auto& sub) { return !sub.empty(); })
+        && App::GetApplication()
+               .GetParameterGroupByPath("User parameter:BaseApp/Preferences/Mod/PartDesign")
+               ->GetBool("KeepSubElementProfileVisible", false);
+}
 
 void fixSketchSupport(Sketcher::SketchObject* sketch)
 {
