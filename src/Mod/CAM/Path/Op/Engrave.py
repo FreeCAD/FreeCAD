@@ -20,6 +20,7 @@
 ################################################################################
 
 import FreeCAD
+import Part
 import Path
 import Path.Op.Base as PathOp
 from Path.Op import EngraveBase
@@ -35,12 +36,8 @@ if False:
 else:
     Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
 
-# lazily loaded modules
-from lazy_loader.lazy_loader import LazyLoader
 
 translate = FreeCAD.Qt.translate
-
-Part = LazyLoader("Part", globals(), "Part")
 
 
 class ObjectEngrave(EngraveBase.ObjectOp):
@@ -91,6 +88,7 @@ class ObjectEngrave(EngraveBase.ObjectOp):
         return (
             PathOp.FeatureTool
             | PathOp.FeatureDepths
+            | PathOp.FeatureFinishDepth
             | PathOp.FeatureHeights
             | PathOp.FeatureStepDown
             | PathOp.FeatureBaseEdges

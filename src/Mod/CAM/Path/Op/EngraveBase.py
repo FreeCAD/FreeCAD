@@ -1,39 +1,35 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2018 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2018 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
-from lazy_loader.lazy_loader import LazyLoader
 import FreeCAD
+import Part
 import Path
 from Path.Base.Generator import linking
+from PathScripts import PathUtils
 import Path.Op.Base as PathOp
 import Path.Op.Util as PathOpUtil
 import tsp_solver
 
 __doc__ = "Base class for all ops in the engrave family."
 
-# lazily loaded modules
-DraftGeomUtils = LazyLoader("DraftGeomUtils", globals(), "DraftGeomUtils")
-Part = LazyLoader("Part", globals(), "Part")
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -48,19 +44,15 @@ class ObjectOp(PathOp.ObjectOp):
     """Proxy base class for engrave operations."""
 
     def getZValues(self, obj):
-        zValues = []
-        if obj.StepDown.Value != 0:
-            z = obj.StartDepth.Value - obj.StepDown.Value
-            stepdown = obj.StepDown.Value
-            if stepdown < 0:
-                stepdown = -stepdown
-
-            while z > obj.FinalDepth.Value:
-                zValues.append(z)
-                z -= stepdown
-
-        zValues.append(obj.FinalDepth.Value)
-        return zValues
+        depthparams = PathUtils.depth_params(
+            clearance_height=obj.ClearanceHeight.Value,
+            safe_height=obj.SafeHeight.Value,
+            start_depth=obj.StartDepth.Value,
+            step_down=obj.StepDown.Value,
+            z_finish_step=float(getattr(obj, "FinishDepth", 0)),
+            final_depth=obj.FinalDepth.Value,
+        )
+        return list(depthparams)
 
     def buildpathocc(self, obj, wires, zValues, relZ=False, forward=True, start_idx=0):
         """buildpathocc(obj, wires, zValues, relZ=False) ... internal helper function to generate engraving commands."""
@@ -96,6 +88,13 @@ class ObjectOp(PathOp.ObjectOp):
         elif obj.CollisionAvoidanceStrategy == "Tool Shape":
             linking_kwargs["solids"] = solids
             linking_kwargs["tool_shape"] = obj.ToolController.Tool.BitBody.Shape
+
+        # checks edges coincidence
+        for i in range(len(wires)):
+            coincideTolerance = PathOpUtil.getCoincideTolerance(wires[i].Edges)
+            if coincideTolerance is None or coincideTolerance > Path.Geom.Tolerance:
+                # discretize wire with bad coincidence between edges
+                wires[i] = PathOpUtil.discretizeWire(wires[i], tol)
 
         if getattr(obj, "Approximation", False):
             wires = [PathOpUtil.approximateWire(w, tolerance=tol) for w in wires]
