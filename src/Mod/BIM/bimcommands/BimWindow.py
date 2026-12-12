@@ -25,11 +25,11 @@ import os
 
 import FreeCAD
 import FreeCADGui
+import ArchWindowPresets
 
 QT_TRANSLATE_NOOP = FreeCAD.Qt.QT_TRANSLATE_NOOP
 translate = FreeCAD.Qt.translate
 
-PARAMS = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/BIM")
 ALLOWEDHOSTS = ["Wall", "Structure", "Roof"]
 
 
@@ -66,20 +66,20 @@ class Arch_Window:
 
         self.doc = FreeCAD.ActiveDocument
         self.sel = FreeCADGui.Selection.getSelection()
-        self.W1 = params.get_param_arch("WindowW1")  # thickness of the fixed frame
+        self.wparams = ["Width", "Height", "H1", "H2", "H3", "W1", "W2", "O1", "O2"]
         if self.doormode:
-            self.Width = params.get_param_arch("DoorWidth")
-            self.Height = params.get_param_arch("DoorHeight")
+            self.BasePresets = ArchWindowPresets.DoorPresets
+            for wparam in self.wparams:
+                setattr(self, wparam, params.get_param_arch("Door" + wparam))
         else:
-            self.Width = params.get_param_arch("WindowWidth")
-            self.Height = params.get_param_arch("WindowHeight")
+            self.BasePresets = ArchWindowPresets.WindowPresets
+            for wparam in self.wparams:
+                setattr(self, wparam, params.get_param_arch("Window" + wparam))
         self.RemoveExternal = params.get_param_arch("archRemoveExternal")
         self.Preset = 0
-        self.LibraryPreset = 0
         self.SillHeight = 0
         self.Include = True
         self.baseFace = None
-        self.wparams = ["Width", "Height", "H1", "H2", "H3", "W1", "W2", "O1", "O2"]
         self.wp = None
 
         # autobuild mode
@@ -193,7 +193,6 @@ class Arch_Window:
         import Draft
         from draftutils import gui_utils
         from draftutils.messages import _wrn
-        from ArchWindowPresets import WindowPresets
 
         SketchArch = False
 
@@ -242,11 +241,10 @@ class Arch_Window:
         else:
             host = None
 
-        if self.Preset >= len(WindowPresets):
-            preset = False
+        if self.Preset >= len(self.BasePresets):
             # library object
             col = self.doc.Objects
-            path = self.librarypresets[self.Preset - len(WindowPresets)][1]
+            path = self.librarypresets[self.Preset - len(self.BasePresets)][1]
             FreeCADGui.doCommand("FreeCADGui.ActiveDocument.mergeProject(" + repr(path) + ")")
             # find the latest added window
             nol = self.doc.Objects
@@ -284,10 +282,9 @@ class Arch_Window:
 
         else:
             # preset
-            preset = True
             wp = ""
-            for p in self.wparams:
-                wp += ", " + p.lower() + "=" + str(getattr(self, p))
+            for wparam in self.wparams:
+                wp += ", " + wparam.lower() + "=" + str(getattr(self, wparam))
             import ArchSketchObject
 
             if (
@@ -310,8 +307,8 @@ class Arch_Window:
                     )
                     FreeCADGui.doCommand(
                         "win = Arch.makeWindowPreset('"
-                        + WindowPresets[self.Preset]
-                        + "' "
+                        + self.BasePresets[self.Preset]
+                        + "'"
                         + wp
                         + ", placement=pl90"
                         + ")"
@@ -320,8 +317,8 @@ class Arch_Window:
                     # Window base sketch's placement follow getPoint placement if addon exists but NOT self.Include
                     FreeCADGui.doCommand(
                         "win = Arch.makeWindowPreset('"
-                        + WindowPresets[self.Preset]
-                        + "' "
+                        + self.BasePresets[self.Preset]
+                        + "'"
                         + wp
                         + ", placement=pl"
                     )
@@ -334,8 +331,8 @@ class Arch_Window:
             else:
                 FreeCADGui.doCommand(
                     "win = Arch.makeWindowPreset('"
-                    + WindowPresets[self.Preset]
-                    + "' "
+                    + self.BasePresets[self.Preset]
+                    + "'"
                     + wp
                     + ", placement = pl)"
                 )
@@ -389,7 +386,6 @@ class Arch_Window:
 
         from draftutils import params
         from PySide import QtCore, QtGui, QtSvgWidgets
-        from ArchWindowPresets import WindowPresets
 
         w = QtGui.QWidget()
         ui = FreeCADGui.UiLoader()
@@ -424,37 +420,44 @@ class Arch_Window:
         # librarypath should have only forward slashes already, but let's use replace() anyway just to be sure:
         librarypath = librarypath.replace("\\", "/") + "/Architectural Parts"
         presetdir = FreeCAD.getUserAppDataDir().replace("\\", "/") + "/Arch"
+        if self.doormode:
+            wtypes = ["Doors", "Doors_Windows"]
+        else:
+            wtypes = ["Windows", "Doors_Windows"]
         for path in [librarypath, presetdir]:
-            if os.path.isdir(path):
-                for wtype in ["Windows", "Doors"]:
-                    wdir = path + "/" + wtype
-                    if os.path.isdir(wdir):
-                        for subtype in os.listdir(wdir):
-                            subdir = wdir + "/" + subtype
-                            if os.path.isdir(subdir):
-                                for subfile in os.listdir(subdir):
-                                    if os.path.isfile(
-                                        subdir + "/" + subfile
-                                    ) and subfile.lower().endswith(".fcstd"):
-                                        self.librarypresets.append(
-                                            [
-                                                wtype + " - " + subtype + " - " + subfile[:-6],
-                                                subdir + "/" + subfile,
-                                            ]
-                                        )
+            if not os.path.isdir(path):
+                continue
+            for wtype in wtypes:
+                wdir = path + "/" + wtype
+                if not os.path.isdir(wdir):
+                    continue
+                for subtype in os.listdir(wdir):
+                    subdir = wdir + "/" + subtype
+                    if not os.path.isdir(subdir):
+                        continue
+                    for subfile in os.listdir(subdir):
+                        if os.path.isfile(subdir + "/" + subfile) and subfile.lower().endswith(
+                            ".fcstd"
+                        ):
+                            self.librarypresets.append(
+                                [
+                                    wtype + " - " + subtype + " - " + subfile[:-6],
+                                    subdir + "/" + subfile,
+                                ]
+                            )
 
         # presets box
         labelp = QtGui.QLabel(translate("Arch", "Preset"))
         valuep = QtGui.QComboBox()
         valuep.setMinimumContentsLength(6)
         valuep.setSizeAdjustPolicy(QtGui.QComboBox.AdjustToContents)
-        valuep.addItems(WindowPresets)
+        valuep.addItems(self.BasePresets)
+        for it in self.librarypresets:
+            valuep.addItem(it[0])
         valuep.setCurrentIndex(self.Preset)
         grid.addWidget(labelp, 2, 0, 1, 1)
         grid.addWidget(valuep, 2, 1, 1, 1)
         valuep.currentIndexChanged.connect(self.setPreset)
-        for it in self.librarypresets:
-            valuep.addItem(it[0])
 
         # image display
         self.pic = QtGui.QLabel()
@@ -463,36 +466,31 @@ class Arch_Window:
         self.pic.hide()
 
         # SVG display
-        self.im = QtSvgWidgets.QSvgWidget(":/ui/ParametersWindowFixed.svg")
+        if self.doormode:
+            self.im = QtSvgWidgets.QSvgWidget(":/ui/ParametersDoorSimple.svg")
+        else:
+            self.im = QtSvgWidgets.QSvgWidget(":/ui/ParametersWindowFixed.svg")
         self.im.setMaximumWidth(200)
         self.im.setMinimumHeight(120)
         grid.addWidget(self.im, 4, 0, 1, 2)
-        # self.im.hide()
 
         # parameters
         i = 5
-        for param in self.wparams:
-            lab = QtGui.QLabel(translate("Arch", param))
-            setattr(self, "val" + param, ui.createWidget("Gui::InputField"))
-            wid = getattr(self, "val" + param)
-            if param == "W1":
-                wid.setText(FreeCAD.Units.Quantity(self.W1, FreeCAD.Units.Length).UserString)
-            elif param == "Width":
-                wid.setText(FreeCAD.Units.Quantity(self.Width, FreeCAD.Units.Length).UserString)
-            elif param == "Height":
-                wid.setText(FreeCAD.Units.Quantity(self.Height, FreeCAD.Units.Length).UserString)
-            else:
-                n = params.get_param_arch("Window" + param)
-                wid.setText(FreeCAD.Units.Quantity(n, FreeCAD.Units.Length).UserString)
-                setattr(self, param, n)
+        for wparam in self.wparams:
+            translate("Arch", "Width")  # Make sure this gets translated.
+            translate("Arch", "Height")  # Idem.
+            lab = QtGui.QLabel(translate("Arch", wparam))
+            wid = ui.createWidget("Gui::InputField")
+            setattr(self, "val" + wparam, wid)
+            wparam_val = getattr(self, wparam)
+            wid.setText(FreeCAD.Units.Quantity(wparam_val, FreeCAD.Units.Length).UserString)
             grid.addWidget(lab, i, 0, 1, 1)
             grid.addWidget(wid, i, 1, 1, 1)
-            i += 1
-            valueChanged = self.getValueChanged(param)
-            FreeCAD.wid = wid
+            valueChanged = self.getValueChanged(wparam)
             QtCore.QObject.connect(
-                getattr(self, "val" + param), QtCore.SIGNAL("valueChanged(double)"), valueChanged
+                getattr(self, "val" + wparam), QtCore.SIGNAL("valueChanged(double)"), valueChanged
             )
+            i += 1
 
         # restore saved states
         if self.doormode:
@@ -506,6 +504,12 @@ class Arch_Window:
         values.setText(FreeCAD.Units.Quantity(d, FreeCAD.Units.Length).UserString)
 
         return w
+
+    def setParamWidgets(self, state):
+
+        for wparam in self.wparams[2:]:  # Width and Height should not be disabled.
+            wid = getattr(self, "val" + wparam)
+            wid.setEnabled(state)
 
     def getValueChanged(self, p):
 
@@ -523,7 +527,7 @@ class Arch_Window:
 
     def setInclude(self, i):
 
-        self.Include = bool(getattr(i, "value", i))
+        self.Include = bool(i)
 
     def setParams(self, param, d):
 
@@ -533,75 +537,57 @@ class Arch_Window:
         self.tracker.length(self.Width)
         self.tracker.height(self.Height)
         self.tracker.width(self.W1)
-        prefix = "Door" if self.doormode and param in ("Width", "Height") else "Window"
+        prefix = "Door" if self.doormode else "Window"
         params.set_param_arch(prefix + param, d)
 
     def setPreset(self, i):
 
         from PySide import QtGui
         from draftutils import params
-        from ArchWindowPresets import WindowPresets
 
         self.Preset = i
         if self.doormode:
             params.set_param_arch("DoorPreset", i)
         else:
             params.set_param_arch("WindowPreset", i)
-        if i >= 0:
-            FreeCADGui.Snapper.setSelectMode(False)
-            self.tracker.length(self.Width)
-            self.tracker.height(self.Height)
-            self.tracker.width(self.W1)
-            self.tracker.on()
-            self.pic.hide()
-            self.im.show()
-            if i == 0:
-                self.im.load(":/ui/ParametersWindowFixed.svg")
-            elif i in [1, 9]:
-                self.im.load(":/ui/ParametersWindowSimple.svg")
-            elif i in [2, 4, 8]:
-                self.im.load(":/ui/ParametersWindowDouble.svg")
-            elif i == 3:
-                self.im.load(":/ui/ParametersWindowStash.svg")
-            elif i in [5, 6]:
-                self.im.load(":/ui/ParametersDoorSimple.svg")
-            elif i == 7:
-                self.im.load(":/ui/ParametersDoorGlass.svg")
-            elif i == 10:
-                self.im.load(":/ui/ParametersOpening.svg")
-            else:
-                # From Library
-                self.im.hide()
-                path = self.librarypresets[i - len(WindowPresets)][1]
-                if path.lower().endswith(".fcstd"):
-                    try:
-                        import tempfile
-                        import zipfile
-                    except Exception:
-                        pass
-                    else:
-                        zfile = zipfile.ZipFile(path)
-                        files = zfile.namelist()
-                        # check for meta-file if it's really a FreeCAD document
-                        if files[0] == "Document.xml":
-                            image = "thumbnails/Thumbnail.png"
-                            if image in files:
-                                image = zfile.read(image)
-                                thumbfile = tempfile.mkstemp(suffix=".png")[1]
-                                thumb = open(thumbfile, "wb")
-                                thumb.write(image)
-                                thumb.close()
-                                im = QtGui.QPixmap(thumbfile)
-                                self.pic.setPixmap(im)
-                                self.pic.show()
-            # for param in self.wparams:
-            #    getattr(self,"val"+param).setEnabled(True)
+
+        FreeCADGui.Snapper.setSelectMode(False)
+        self.tracker.length(self.Width)
+        self.tracker.height(self.Height)
+        self.tracker.width(self.W1)
+        self.tracker.on()
+        self.pic.hide()
+        self.im.show()
+        if i < len(self.BasePresets):
+            self.setParamWidgets(True)
+            image = ArchWindowPresets.WindowImages[self.BasePresets[i]]
+            self.im.load(image)
         else:
-            FreeCADGui.Snapper.setSelectMode(True)
-            self.tracker.off()
+            # From Library
+            self.setParamWidgets(False)
             self.im.hide()
-            for param in self.wparams:
-                getattr(self, "val" + param).setEnabled(False)
+            path = self.librarypresets[i - len(self.BasePresets)][1]
+            if path.lower().endswith(".fcstd"):
+                try:
+                    import tempfile
+                    import zipfile
+                except Exception:
+                    pass
+                else:
+                    zfile = zipfile.ZipFile(path)
+                    files = zfile.namelist()
+                    # check for meta-file if it's really a FreeCAD document
+                    if files[0] == "Document.xml":
+                        image = "thumbnails/Thumbnail.png"
+                        if image in files:
+                            image = zfile.read(image)
+                            thumbfile = tempfile.mkstemp(suffix=".png")[1]
+                            thumb = open(thumbfile, "wb")
+                            thumb.write(image)
+                            thumb.close()
+                            im = QtGui.QPixmap(thumbfile)
+                            self.pic.setPixmap(im)
+                            self.pic.show()
 
     def _get_host_siblings(self, host):
         box_host = host.Shape.BoundBox

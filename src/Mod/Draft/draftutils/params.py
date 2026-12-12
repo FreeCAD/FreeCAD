@@ -595,9 +595,16 @@ def _get_param_dictionary():
         "CoveringWidth":               ("float",     300.0),
         "CustomIfcSchema":             ("string",    ""),     # importIFClegacy.py
         "createIfcGroups":             ("bool",      False),  # importIFClegacy.py
+        "DoorH1":                      ("float",     50.0),
+        "DoorH2":                      ("float",     100.0),
+        "DoorH3":                      ("float",     200.0),
         "DoorHeight":                  ("float",     2100.0),
-        "DoorPreset":                  ("int",       5),
+        "DoorO1":                      ("float",     0.0),
+        "DoorO2":                      ("float",     50.0),
+        "DoorPreset":                  ("int",       0),
         "DoorSill":                    ("float",     0.0),
+        "DoorW1":                      ("float",     100.0),
+        "DoorW2":                      ("float",     50.0),
         "DoorWidth":                   ("float",     1000.0),
         "FreeLinking":                 ("bool",      False),
         "forceIfcPythonParser":        ("bool",      False),  # importIFClegacy.py
