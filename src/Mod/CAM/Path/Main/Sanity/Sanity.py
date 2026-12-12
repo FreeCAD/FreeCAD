@@ -80,13 +80,17 @@ class CAMSanity:
         """
 
         data = {}
-        data["baseData"] = self._baseObjectData()
-        data["designData"] = self._designData()
-        data["toolData"] = self._toolData()
-        data["runData"] = self._runData()
-        data["outputData"] = self._outputData()
-        data["fixtureData"] = self._fixtureData()
-        data["stockData"] = self._stockData()
+        try:
+            data["baseData"] = self._baseObjectData()
+            data["designData"] = self._designData()
+            data["toolData"] = self._toolData()
+            data["runData"] = self._runData()
+            data["outputData"] = self._outputData()
+            data["fixtureData"] = self._fixtureData()
+            data["stockData"] = self._stockData()
+        finally:
+            # the pictures are taken, or one failed: the document shows what it did again
+            self.image_builder.finish()
         # data["squawkData"] = self._squawkData()
 
         return data
