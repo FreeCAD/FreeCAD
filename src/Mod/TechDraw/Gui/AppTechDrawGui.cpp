@@ -64,6 +64,7 @@
 #include "ViewProviderViewPart.h"
 #include "ViewProviderViewSection.h"
 #include "ViewProviderWeld.h"
+#include "ViewProviderAuxiliaryView.h"
 #include "Workbench.h"
 
 
@@ -167,6 +168,8 @@ PyMOD_INIT_FUNC(TechDrawGui)
     TechDrawGui::ViewProviderTemplateExtension::init();
 
     TechDrawGui::ViewProviderCosmeticExtension::init();
+
+    TechDrawGui::ViewProviderAuxiliaryView::init();
 
     // register preferences pages
     new Gui::PrefPageProducer<TechDrawGui::DlgPrefsTechDrawGeneralImp>(QT_TRANSLATE_NOOP("QObject", "TechDraw"));   //General

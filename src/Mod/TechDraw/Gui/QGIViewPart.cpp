@@ -37,6 +37,7 @@
 #include <Gui/Selection/Selection.h>
 #include <Mod/TechDraw/App/CenterLine.h>
 #include <Mod/TechDraw/App/Cosmetic.h>
+#include <Mod/TechDraw/App/DrawAuxiliaryView.h>
 #include <Mod/TechDraw/App/DrawComplexSection.h>
 #include <Mod/TechDraw/App/DrawGeomHatch.h>
 #include <Mod/TechDraw/App/DrawHatch.h>
@@ -78,6 +79,8 @@ using namespace TechDrawGui;
 using namespace std;
 using DU = DrawUtil;
 using FillMode = QGIFace::FillMode;
+
+QString AuxiliaryToken = QStringLiteral("Auxiliary");
 
 QGIViewPart::QGIViewPart() :
     m_pathBuilder(new PathBuilder(this)),
@@ -279,6 +282,7 @@ void QGIViewPart::draw()
     //this is old C/L
     drawCenterLines(true);//have to draw centerlines after border to get size correct.
     drawAllSectionLines();//same for section lines
+    drawAllAuxiliaryArrows();
 
     prepareGeometryChange();
 }
@@ -292,6 +296,7 @@ void QGIViewPart::drawViewPart()
     if (!viewPart->hasGeometry()) {
         removePrimitives();//clean the slate
         removeDecorations();
+        removeAuxiliarySymbols();
         return;
     }
 
@@ -303,6 +308,7 @@ void QGIViewPart::drawViewPart()
     prepareGeometryChange();
     removePrimitives();//clean the slate
     removeDecorations();
+    removeAuxiliarySymbols();
 
     if (viewPart->handleFaces() && !viewPart->CoarseView.getValue()) {
         drawAllFaces();
@@ -687,6 +693,22 @@ void QGIViewPart::removeDecorations()
             mat->hide();
             scene()->removeItem(mat);
             delete mat;
+        }
+    }
+}
+
+//! Remove all symbol text for auxiliary views
+void QGIViewPart::removeAuxiliarySymbols()
+{
+    QList<QGraphicsItem*> children = childItems();
+    for (auto& c : children) {
+        // we only want the QGCustomText items that are auxiliary symbols.
+        auto* text = dynamic_cast<QGCustomText*>(c);
+        if (text &&
+            text->data(0) == AuxiliaryToken) {
+            text->hide();
+            scene()->removeItem(text);
+            delete text;
         }
     }
 }
@@ -1128,6 +1150,197 @@ void QGIViewPart::drawBreakLines()
         breakLine->draw();
     }
 }
+
+
+void QGIViewPart::drawAllAuxiliaryArrows()
+{
+    auto* viewPart = static_cast<TechDraw::DrawViewPart*>(getViewObject());
+    if (!viewPart) {
+        return;
+    }
+    auto refs = viewPart->getAuxiliaryViews();
+    for (auto& r : refs) {
+        if (r->isDerivedFrom<DrawAuxiliaryView>()) {
+            if (r->isISOArrow()) {
+                drawAuxiliaryArrowISO(r);
+                drawAuxiliarySymbolISO(r);
+                continue;
+            }
+            drawAuxiliaryLineANSI(r);
+            drawAuxiliarySymbolsANSI(r);
+        }
+    }
+}
+
+void QGIViewPart::drawAuxiliaryArrowISO(DrawAuxiliaryView* auxView)
+{
+    auto vp = static_cast<ViewProviderViewPart*>(getViewProvider(getViewObject()));
+    if (!vp) {
+        return;
+    }
+    auto* auxArrow = makeArrowhead();
+
+    std::pair<Base::Vector3d, Base::Vector3d> arrowGeometry = auxView->getArrowGeometry();
+
+    auxArrow->setPos(Rez::guiX(arrowGeometry.first.x), Rez::guiX(arrowGeometry.first.y));
+    auxArrow->setDirection(arrowGeometry.second * -1);
+    auxArrow->draw();
+    auxArrow->show();
+
+    // isn't there a preference for this?
+    constexpr double ArrowTailLength{100.0};    // 10mm arrow
+    auto* arrowTail = new QGIPrimPath();
+    addToGroup(arrowTail);
+    arrowTail->setPos(0, 0);
+    arrowTail->setZValue(ZVALUE::SECTIONLINE);
+    arrowTail->setWidth(Rez::guiX(vp->ExtraWidth.getValue()));
+
+    QPainterPath tailPath;
+    tailPath.moveTo(Rez::guiX(arrowGeometry.first.x), Rez::guiX(arrowGeometry.first.y));  // 2d Qt coords??
+    Base::Vector3d endpoint = arrowGeometry.first * Rez::getRezFactor() + arrowGeometry.second * ArrowTailLength;   // needs inverting??
+    tailPath.lineTo(endpoint.x, endpoint.y);
+    arrowTail->setPath(tailPath);
+}
+
+void QGIViewPart::drawAuxiliarySymbolISO(DrawAuxiliaryView* auxView)
+{
+    QGCustomText* auxSymbol{new QGCustomText()};
+    addToGroup(auxSymbol);
+    auxSymbol->setData(0, AuxiliaryToken);
+
+    QString labelFontName{Preferences::labelFontQString()};
+    QFont symbolFont{labelFontName};
+    int fontSize = QGIView::exactFontSize(symbolFont.family().toStdString(), Preferences::auxiliarySymbolTextSizeMM());
+    symbolFont.setPixelSize(std::max(1, fontSize));
+
+    auxSymbol->setFont(symbolFont);
+    auxSymbol->setPlainText(QString::fromUtf8(auxView->Symbol.getValue()));
+    QRectF textBox = auxSymbol->tightBoundingRect();
+    textBox.setWidth(Rez::appX(textBox.width()));
+    textBox.setHeight(Rez::appX(textBox.height()));
+    Base::Vector3d symbolPosQt = auxView->getSymbolPositionISO(textBox);
+    QPointF qSymbolPos{Rez::guiX(symbolPosQt.x), Rez::guiX(symbolPosQt.y)};
+    auxSymbol->centerAt(qSymbolPos);
+
+    // not 100% sure what is going on here. came from QGISectionLine.
+    // is this unrotating to maintain text readable from bottom?
+    constexpr double DegreesInCircle{360.0};
+    auxSymbol->setTransformOriginPoint(auxSymbol->mapFromParent(qSymbolPos));
+    auxSymbol->setRotation(DegreesInCircle - rotation());
+}
+
+void QGIViewPart::drawAuxiliarySymbolsANSI(DrawAuxiliaryView* auxView)
+{
+    QGCustomText* auxSymbol_1 = makeAuxiliarySymbol();
+    auxSymbol_1->setPlainText(QString::fromUtf8(auxView->Symbol.getValue()));
+    QGCustomText* auxSymbol_2 = makeAuxiliarySymbol();
+    auxSymbol_2->setPlainText(QString::fromUtf8(auxView->Symbol.getValue()));
+
+    QRectF textBox = auxSymbol_1->tightBoundingRect();
+    textBox.setWidth(Rez::appX(textBox.width()));
+    textBox.setHeight(Rez::appX(textBox.height()));
+
+    std::pair<Base::Vector3d, Base::Vector3d> positions = auxView->getSymbolPositionsANSI(textBox);
+
+    Base::Vector3d arrowPoint_1 = positions.first;
+    Base::Vector3d arrowPoint_2 = positions.second;
+
+    Base::Vector3d symbolPos = Rez::guiX(arrowPoint_1);
+    placeAuxiliarySymbol(symbolPos, *auxSymbol_1);
+
+    symbolPos = Rez::guiX(arrowPoint_2);
+    placeAuxiliarySymbol(symbolPos, *auxSymbol_2);
+}
+
+
+void QGIViewPart::drawAuxiliaryLineANSI(TechDraw::DrawAuxiliaryView* auxView)
+{
+    auto vp = static_cast<ViewProviderViewPart*>(getViewProvider(getViewObject()));
+    if (!vp) {
+        return;
+    }
+    std::vector<Base::Vector3d> points = auxView->linePointsANSI();
+    std::pair<Base::Vector3d, Base::Vector3d> arrowGeometry = auxView->getArrowGeometry();
+    Base::Vector3d arrowDirection = arrowGeometry.second;
+
+    QPainterPath linePath;
+    // scaled path?
+    linePath.moveTo(toQPointF(Rez::guiX(points.at(0))));
+    linePath.lineTo(toQPointF(Rez::guiX(points.at(1))));
+    linePath.lineTo(toQPointF(Rez::guiX(points.at(2))));
+    linePath.lineTo(toQPointF(Rez::guiX(points.at(3))));
+
+    auto* auxLine = new QGIPrimPath();
+    addToGroup(auxLine);
+    auxLine->setPos(0, 0);   // setPos(toQPointF(Rez::guiX(lineShift)));  ???
+    auxLine->setZValue(ZVALUE::SECTIONLINE);
+    auxLine->setWidth(Rez::guiX(vp->ExtraWidth.getValue()));
+    auxLine->setPath(linePath);
+
+    auto* auxArrow_1 = makeArrowhead();
+    auxArrow_1->setPos(toQPointF(Rez::guiX(points.at(0))));
+    auxArrow_1->setDirection(arrowDirection);
+    auxArrow_1->draw();
+    auxArrow_1->show();
+
+    auto* auxArrow_2 = makeArrowhead();
+    auxArrow_2->setPos(toQPointF(Rez::guiX(points.at(3))));
+    auxArrow_2->setDirection(arrowDirection);
+    auxArrow_2->draw();
+    auxArrow_2->show();
+}
+
+
+QGCustomText* QGIViewPart::makeAuxiliarySymbol()
+{
+    QGCustomText* auxSymbol{new QGCustomText()};
+    addToGroup(auxSymbol);
+    auxSymbol->setData(0, AuxiliaryToken);
+
+    QString labelFontName{Preferences::labelFontQString()};
+    QFont symbolFont{labelFontName};
+    int fontSize = QGIView::exactFontSize(symbolFont.family().toStdString(),
+                                          Preferences::auxiliarySymbolTextSizeMM());
+    symbolFont.setPixelSize(std::max(1, fontSize));
+
+    auxSymbol->setFont(symbolFont);
+
+    return auxSymbol;
+}
+
+QGIArrow* QGIViewPart::makeArrowhead()
+{
+    auto vp = static_cast<ViewProviderViewPart*>(getViewProvider(getViewObject()));
+    if (!vp) {
+        return nullptr;
+    }
+    auto* auxArrow = new QGIArrow();
+    addToGroup(auxArrow);
+    auxArrow->setZValue(ZVALUE::SECTIONLINE);
+    auxArrow->setDirMode(true);
+    auxArrow->setWidth(Rez::guiX(vp->ExtraWidth.getValue()));
+    auxArrow->setStyle(ArrowType::FILLED_ARROW);
+    auxArrow->setFillStyle(Qt::SolidPattern);
+    auxArrow->setNormalColor(PreferencesGui::getAccessibleQColor(PreferencesGui::normalQColor()));
+    auxArrow->setFillColor(PreferencesGui::getAccessibleQColor(PreferencesGui::normalQColor()));
+    auxArrow->setPrettyNormal();
+    double arrowSize_mm = PreferencesGui::dimArrowSize();
+    auxArrow->setSize(arrowSize_mm);
+    return auxArrow;
+}
+
+void QGIViewPart::placeAuxiliarySymbol(Base::Vector3d centerpoint, QGCustomText& auxSymbol)
+{
+    QPointF qSymbolPos = DU::toQPointF(centerpoint);
+    auxSymbol.centerAt(qSymbolPos);
+
+    // not 100% sure what is going on here. came from QGISectionLine.
+    // is this unrotating to maintain text readable from bottom?
+    constexpr double DegreesInCircle{360.0};
+    auxSymbol.setTransformOriginPoint(auxSymbol.mapFromParent(qSymbolPos));
+    auxSymbol.setRotation(DegreesInCircle - rotation());
+}
+
 
 
 void QGIViewPart::toggleCache(bool state)

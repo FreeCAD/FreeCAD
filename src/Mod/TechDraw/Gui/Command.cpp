@@ -65,6 +65,7 @@
 #include <Mod/TechDraw/App/DrawViewSymbol.h>
 #include <Mod/TechDraw/App/Preferences.h>
 #include <Mod/TechDraw/App/DrawBrokenView.h>
+#include <Mod/TechDraw/App/DrawAuxiliaryView.h>
 
 #include "DrawGuiUtil.h"
 #include "MDIViewPage.h"
@@ -73,6 +74,7 @@
 #include "QGVPage.h"
 #include "Rez.h"
 #include "TaskActiveView.h"
+#include "TaskAuxiliary.h"
 #include "TaskComplexSection.h"
 #include "TaskDetail.h"
 #include "TaskNewPage.h"
@@ -2094,6 +2096,83 @@ void CmdTechDrawProjectShape::activated(int iMsg)
 
 bool CmdTechDrawProjectShape::isActive() { return true; }
 
+
+//===========================================================================
+// TechDraw_AuxiliaryView
+//===========================================================================
+
+DEF_STD_CMD_A(CmdTechDrawAuxiliaryView)
+
+CmdTechDrawAuxiliaryView::CmdTechDrawAuxiliaryView() : Command("TechDraw_AuxiliaryView")
+{
+    sAppModule = "TechDraw";
+    sGroup = QT_TR_NOOP("TechDraw");
+    sMenuText = QT_TR_NOOP("Auxiliary View");
+    sToolTipText = QT_TR_NOOP("Inserts a new auxiliary view based on the selected view in the current page");
+    sWhatsThis = "TechDraw_AuxiliaryView";
+    sStatusTip = sToolTipText;
+    sPixmap = "actions/TechDraw_AuxiliaryView";
+}
+
+void CmdTechDrawAuxiliaryView::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+
+    Gui::ResolveMode resolve = Gui::ResolveMode::OldStyleElement;
+    bool single = false;
+    auto selection = getSelection().getSelectionEx(nullptr, TechDraw::DrawViewPart::getClassTypeId(),
+                                                   resolve, single);
+    if (selection.empty()) {
+        QMessageBox::warning(Gui::getMainWindow(), QObject::tr("Incorrect Selection"),
+                             QObject::tr("Select an object and geometry first"));
+        return;
+    }
+
+    TechDraw::DrawViewPart* baseView = static_cast<TechDraw::DrawViewPart*>(selection.front().getObject());
+
+    bool selectionError{false};
+    const std::vector<std::string> subNames = selection.front().getSubNames();
+    if (subNames.empty() ||
+        subNames.size() > 2) {
+        selectionError = true;
+    }
+
+    if (subNames.size() == 1) {
+        std::string geomType = DU::getGeomTypeFromName(subNames.front());
+        if (geomType != "Edge") {
+            selectionError = true;
+        }
+    }
+
+    if (subNames.size() == 2) {
+        std::string geomType1 = DU::getGeomTypeFromName(subNames.front());
+        std::string geomType2 = DU::getGeomTypeFromName(subNames.back());
+        if (geomType1 != "Vertex" ||
+            geomType2 != "Vertex") {
+            selectionError = true;
+        }
+    }
+
+    if (selectionError) {
+        QMessageBox::warning(Gui::getMainWindow(), QObject::tr("Incorrect Selection"),
+                             QObject::tr("Select one edge or two vertices"));
+        return;
+    }
+
+    Gui::Control().showDialog(new TaskDlgAuxiliary(baseView, subNames));
+}
+
+bool CmdTechDrawAuxiliaryView::isActive()
+{
+    bool havePage = DrawGuiUtil::needPage(this);
+    bool haveView = DrawGuiUtil::needView(this);
+    bool taskInProgress = false;
+    if (havePage) {
+        taskInProgress = Gui::Control().activeDialog();
+    }
+    return (havePage && haveView && !taskInProgress);
+}
+
 void CreateTechDrawCommands()
 {
     Gui::CommandManager& rcCmdMgr = Gui::Application::Instance->commandManager();
@@ -2125,6 +2204,7 @@ void CreateTechDrawCommands()
     rcCmdMgr.addCommand(new CmdTechDrawBalloon());
     rcCmdMgr.addCommand(new CmdTechDrawProjectShape());
     rcCmdMgr.addCommand(new CmdTechDrawBrokenView());
+    rcCmdMgr.addCommand(new CmdTechDrawAuxiliaryView());
 
 }
 
