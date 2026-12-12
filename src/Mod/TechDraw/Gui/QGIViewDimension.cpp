@@ -1828,7 +1828,7 @@ void QGIViewDimension::drawDistance(TechDraw::DrawViewDimension* dimension,
     pointPair linePoints = dimension->getLinearPoints();
     const char* dimensionType = dimension->Type.getValueAsString();
 
-    double lineAngle;
+    double lineAngle{0.0};
     if (strcmp(dimensionType, "DistanceX") == 0) {
         lineAngle = 0.0;
     }
@@ -1836,7 +1836,12 @@ void QGIViewDimension::drawDistance(TechDraw::DrawViewDimension* dimension,
         lineAngle = std::numbers::pi/2;
     }
     else {
+        // Type = Distance
         lineAngle = (fromQtApp(linePoints.second()) - fromQtApp(linePoints.first())).Angle();
+        // dim text on wrong side of vertical dimension line: https://github.com/FreeCAD/FreeCAD/issues/34949)
+        if (DrawUtil::fpCompare(lineAngle, std::numbers::pi/2, Precision::Confusion())) {
+            lineAngle = std::numbers::pi/2;
+        }
     }
 
     int standardStyle = viewProvider->StandardAndStyle.getValue();
