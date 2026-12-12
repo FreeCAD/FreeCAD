@@ -22,6 +22,7 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <atomic>
 #include <mutex>
 #include <vector>
 #include <algorithm>
@@ -37,20 +38,30 @@ namespace Base
 struct SequencerP
 {
     // members
-    static std::vector<SequencerBase*> _instances; /**< A vector of all created instances */
-    static SequencerLauncher* _topLauncher;        /**< The outermost launcher */
-    static std::recursive_mutex mutex;             /**< A mutex-locker for the launcher */
+    static std::vector<SequencerBase*> _instances;       /**< A vector of all created instances */
+    static std::atomic<SequencerBase*> _activeInstance;  /**< Lock-free pointer to top instance */
+    static std::atomic<SequencerLauncher*> _topLauncher; /**< The outermost launcher */
+    static std::recursive_mutex mutex;                   /**< A mutex-locker for the launcher */
     /** Sets a global sequencer object.
      * Access to the last registered object is performed by @see Sequencer().
      */
     static void appendInstance(SequencerBase* sb)
     {
+        std::lock_guard<std::recursive_mutex> locker(mutex);
         _instances.push_back(sb);
+        _activeInstance.store(sb, std::memory_order_release);
     }
     static void removeInstance(SequencerBase* sb)
     {
+        std::lock_guard<std::recursive_mutex> locker(mutex);
         const auto it = std::ranges::find(_instances, sb);
-        _instances.erase(it);
+        if (it != _instances.end()) {
+            _instances.erase(it);
+        }
+        _activeInstance.store(
+            _instances.empty() ? nullptr : _instances.back(),
+            std::memory_order_release
+        );
     }
     static SequencerBase& getInstance()
     {
@@ -63,12 +74,18 @@ struct SequencerP
  * all instantiated SequencerBase objects.
  */
 std::vector<SequencerBase*> SequencerP::_instances;
-SequencerLauncher* SequencerP::_topLauncher = nullptr;
+std::atomic<SequencerBase*> SequencerP::_activeInstance {nullptr};
+std::atomic<SequencerLauncher*> SequencerP::_topLauncher {nullptr};
 std::recursive_mutex SequencerP::mutex;
 }  // namespace Base
 
 SequencerBase& SequencerBase::Instance()
 {
+    if (auto* inst = SequencerP::_activeInstance.load(std::memory_order_acquire)) {
+        return *inst;
+    }
+
+    std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
     // not initialized?
     if (SequencerP::_instances.empty()) {
         new ConsoleSequencer();
@@ -94,7 +111,7 @@ bool SequencerBase::start(const char* pszStr, size_t steps)
 
     this->nTotalSteps = steps;
     this->nProgress = 0;
-    this->_bCanceled = false;
+    this->_bCanceled.store(false, std::memory_order_relaxed);
 
     setText(pszStr);
 
@@ -142,6 +159,17 @@ void SequencerBase::nextStep(bool /*next*/)
 void SequencerBase::setProgress(size_t /*value*/)
 {}
 
+void SequencerBase::nestedProgress()
+{}
+
+bool SequencerBase::hasPendingActions() const
+{
+    return false;
+}
+
+void SequencerBase::dispatchPendingActions()
+{}
+
 bool SequencerBase::stop()
 {
     resetData();
@@ -176,24 +204,22 @@ bool SequencerBase::isLocked() const
 
 bool SequencerBase::isRunning() const
 {
-    std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
-    return (SequencerP::_topLauncher != nullptr);
+    return SequencerP::_topLauncher.load(std::memory_order_acquire) != nullptr;
 }
 
 bool SequencerBase::wasCanceled() const
 {
-    std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
-    return this->_bCanceled;
+    return this->_bCanceled.load(std::memory_order_relaxed);
 }
 
 void SequencerBase::tryToCancel()
 {
-    this->_bCanceled = true;
+    this->_bCanceled.store(true, std::memory_order_relaxed);
 }
 
 void SequencerBase::rejectCancel()
 {
-    this->_bCanceled = false;
+    this->_bCanceled.store(false, std::memory_order_relaxed);
 }
 
 int SequencerBase::progressInPercent() const
@@ -203,7 +229,7 @@ int SequencerBase::progressInPercent() const
 
 void SequencerBase::resetData()
 {
-    this->_bCanceled = false;
+    this->_bCanceled.store(false, std::memory_order_relaxed);
 }
 
 void SequencerBase::setText(const char* /*text*/)
@@ -240,40 +266,70 @@ SequencerLauncher::SequencerLauncher(const char* pszStr, size_t steps)
 {
     std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
     // Have we already an instance of SequencerLauncher created?
-    if (!SequencerP::_topLauncher) {
+    if (!SequencerP::_topLauncher.load(std::memory_order_relaxed)) {
         SequencerBase::Instance().start(pszStr, steps);
-        SequencerP::_topLauncher = this;
+        SequencerP::_topLauncher.store(this, std::memory_order_release);
     }
 }
 
 SequencerLauncher::~SequencerLauncher()
 {
-    std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
-    if (SequencerP::_topLauncher == this) {
-        SequencerBase::Instance().stop();
-        SequencerP::_topLauncher = nullptr;
-    }
+    stop();
 }
 
 void SequencerLauncher::setText(const char* pszTxt)
 {
     std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
+    if (!SequencerP::_topLauncher.load(std::memory_order_relaxed)) {
+        return;
+    }
     SequencerBase::Instance().setText(pszTxt);
 }
 
 bool SequencerLauncher::next(bool canAbort)
 {
-    std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
-    if (SequencerP::_topLauncher != this) {
-        return true;  // ignore
+    SequencerBase* sequencer = nullptr;
+    bool moreSteps = true;
+    bool dispatch = false;
+    {
+        std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
+        if (SequencerP::_topLauncher.load(std::memory_order_relaxed) != this) {
+            return true;  // ignore
+        }
+        sequencer = &SequencerBase::Instance();
+        moreSteps = sequencer->next(canAbort);
+        dispatch = sequencer->hasPendingActions();
     }
-    return SequencerBase::Instance().next(canAbort);
+    if (dispatch) {
+        sequencer->dispatchPendingActions();
+    }
+    return moreSteps;
 }
 
 void SequencerLauncher::setProgress(size_t pos)
 {
-    std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
-    SequencerBase::Instance().setProgress(pos);
+    SequencerBase* sequencer = nullptr;
+    bool dispatch = false;
+    {
+        std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
+        auto* top = SequencerP::_topLauncher.load(std::memory_order_relaxed);
+        if (!top) {
+            return;
+        }
+        sequencer = &SequencerBase::Instance();
+        if (!sequencer->_bLocked) {
+            if (top == this) {
+                sequencer->setProgress(pos);
+            }
+            else {
+                sequencer->nestedProgress();
+            }
+        }
+        dispatch = sequencer->hasPendingActions();
+    }
+    if (dispatch) {
+        sequencer->dispatchPendingActions();
+    }
 }
 
 size_t SequencerLauncher::numberOfSteps() const
@@ -290,5 +346,8 @@ bool SequencerLauncher::wasCanceled() const
 void SequencerLauncher::stop()
 {
     std::lock_guard<std::recursive_mutex> locker(SequencerP::mutex);
-    SequencerBase::Instance().stop();
+    if (SequencerP::_topLauncher.load(std::memory_order_relaxed) == this) {
+        SequencerBase::Instance().stop();
+        SequencerP::_topLauncher.store(nullptr, std::memory_order_release);
+    }
 }
