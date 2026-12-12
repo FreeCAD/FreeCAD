@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <utility>
 #include <vector>
 
 namespace CAMSimulator
@@ -21,9 +22,17 @@ public:
     void SetupVertexAttibs();
     void Clear();
     void Render();
+    // the line of operation op only; all of it for an operation not known
+    void Render(int op);
+    // the points appended between these belong to operation op
+    void BeginOperationPoints(int op);
+    void EndOperationPoints(int op);
 
 public:
     std::vector<MillPathPosition> MillPathPointsBuffer;
+    // each operation's first point and the point after its last, by operation; -1 for one with
+    // none
+    std::vector<std::pair<int, int>> OpRanges;
 
 protected:
     unsigned int mVbo = 0;

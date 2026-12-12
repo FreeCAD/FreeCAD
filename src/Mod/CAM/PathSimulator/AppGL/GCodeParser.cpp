@@ -36,7 +36,8 @@
 namespace CAMSimulator
 {
 
-static char TokTypes[] = "GTXYZIJKRFABC";
+// M is read for program stops (M00, M01)
+static char TokTypes[] = "GMTXYZIJKRFSABC";
 
 GCodeParser::~GCodeParser()
 {
@@ -53,6 +54,10 @@ void GCodeParser::Clear()
     quat_identity(Frames[0].pose);
     lastState = {};
     lastTool = -1;
+    mLines = 0;
+    mStop = false;
+    spindleSpeed = 0;
+    spindleOn = false;
     mHasR = false;
     mHasDepth = false;
     mInCycle = false;
@@ -70,7 +75,8 @@ bool SameFrame(const MillFrame& a, const MillFrame& b)
     constexpr float angleTolerance = 1e-4f;   // degrees
     for (int c = 0; c < 4; c++) {
         for (int r = 0; r < 4; r++) {
-            if (!(std::fabs(a.mat[c][r] - b.mat[c][r]) < matrixTolerance)) {
+            if (!(std::fabs(a.mat[c][r] - b.mat[c][r]) < matrixTolerance)
+                || !(std::fabs(a.program[c][r] - b.program[c][r]) < matrixTolerance)) {
                 return false;
             }
         }
@@ -243,6 +249,8 @@ bool GCodeParser::ParseLine(const char* ptr)
     newState.z = lastState.z;
 
     newState.tool = lastState.tool;
+    // the line this one is, set by AddLine
+    newState.line = lastState.line;
     newState.frame = lastState.frame;
     newState.op = lastState.op;
     newState.hasRot = lastState.hasRot;
@@ -291,6 +299,16 @@ bool GCodeParser::ParseLine(const char* ptr)
                 newState.tool = token.ival;
                 break;
 
+            case 'M':
+                // a program stop or an optional stop: the program pauses before the next move
+                if (token.ival == 0 || token.ival == 1) {
+                    mStop = true;
+                }
+                if (token.ival == 3 || token.ival == 4 || token.ival == 5) {
+                    spindleOn = token.ival != 5;
+                }
+                break;
+
             case 'X':
                 newState.x = token.fval;
                 validMotion = true;
@@ -326,6 +344,10 @@ bool GCodeParser::ParseLine(const char* ptr)
 
             case 'F':
                 feed = token.fval;
+                break;
+
+            case 'S':
+                spindleSpeed = token.fval;
                 break;
 
             case 'A':
@@ -367,6 +389,7 @@ bool GCodeParser::ParseLine(const char* ptr)
         (newState.rapid ? rapidFeed : cutFeed) = feed;
     }
     newState.feed = newState.rapid ? rapidFeed : cutFeed;
+    newState.spindle = spindleOn ? spindleSpeed : 0;
 
     lastState = newState;
     return validMotion;
@@ -374,11 +397,15 @@ bool GCodeParser::ParseLine(const char* ptr)
 
 bool GCodeParser::AddLine(const char* ptr)
 {
+    lastState.line = mLines++;
+    lastState.stop = false;
     const float fromX = lastState.x;
     const float fromY = lastState.y;
     const float fromZ = lastState.z;
     bool res = ParseLine(ptr);
     if (res) {
+        lastState.stop = mStop;
+        mStop = false;
         if (lastState.cmd == eDril) {
             // Split into moves as the control runs the cycle (LinuxCNC's preliminary motion): to R
             // if between it and the depth, across to the hole, to R, a feed to the depth, and out
@@ -402,6 +429,7 @@ bool GCodeParser::AddLine(const char* ptr)
                 lastState.rapid = rapid;
                 lastState.feed = rapid ? rapidFeed : cutFeed;
                 Operations.push_back(lastState);
+                lastState.stop = false;
             };
             float z = fromZ;
             if (beyondR < 0) {

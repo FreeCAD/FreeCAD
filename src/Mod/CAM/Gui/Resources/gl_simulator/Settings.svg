@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <g stroke="#000" stroke-width="1.8" stroke-linejoin="round" fill="#fff">
+    <rect x="3" y="8" width="26" height="4" rx="2"/>
+    <rect x="3" y="20" width="26" height="4" rx="2"/>
+    <circle cx="21" cy="10" r="4.5"/>
+    <circle cx="11" cy="22" r="4.5"/>
+  </g>
+</svg>
