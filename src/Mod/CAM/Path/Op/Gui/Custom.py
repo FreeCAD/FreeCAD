@@ -23,7 +23,7 @@ import FreeCAD
 import FreeCADGui
 import Path.Op.Custom as PathCustom
 import Path.Op.Gui.Base as PathOpGui
-from Path.Main.Gui.Editor import CodeEditor
+from Path.Main.Gui.Editor import create_code_editor
 
 from PySide import QtGui
 from PySide.QtCore import QT_TRANSLATE_NOOP
@@ -53,7 +53,7 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         self.populateCombobox(form, enumTups, comboToPropertyMap)
 
         # add editor with lines enumeration
-        self.editor = CodeEditor()
+        self.editor = create_code_editor(form)
         toolTip = (
             "Post processing can reformat G-code added in custom operations."
             "\nThis includes reordering parameters, stripping unsupported parameters, "
@@ -96,7 +96,7 @@ class TaskPanelOpPage(PathOpGui.TaskPanelPage):
         """setFields(obj) ... transfers obj's property values to UI"""
         self.selectInComboBox(obj.Source, self.form.source)
         self.form.fileName.setText(obj.GcodeFile)
-        self.editor.setText("\n".join(obj.Gcode))
+        self.editor.setPlainText("\n".join(obj.Gcode))
         self.form.chkAsIs.setChecked(obj.PostProcessOutput)
 
         self.updateVisibility()
