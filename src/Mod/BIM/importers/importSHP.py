@@ -127,9 +127,10 @@ def checkShapeFileLibrary():
     result = False
     try:
         import shapefile
+
         result = True
     except Exception:
         from ArchCommands import _run_pip
-        
+
         result = _run_pip(module="pyshp") is not None
     return result
