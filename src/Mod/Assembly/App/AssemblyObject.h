@@ -259,6 +259,9 @@ public:
     }
     fastsignals::signal<void()> signalSolverUpdate;
 
+protected:
+    void onDocumentRestored() override;
+
 private:
     void rebuildRigidClusters();
     App::DocumentObject* getRigidRepresentative(App::DocumentObject* part) const;

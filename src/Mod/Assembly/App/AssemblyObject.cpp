@@ -266,6 +266,8 @@ AssemblyObject::AssemblyObject()
     , lastSolverStatus(0)
 {
     mbdAssembly->externalSystem->freecadAssemblyObject = this;
+    // Group visibility notifications should not schedule a solver run.
+    _GroupTouched.setStatus(App::Property::Output, true);
 
     lastDoF = numberOfComponents() * 6;
     signalSolverUpdate();
@@ -306,6 +308,13 @@ void AssemblyObject::onChanged(const App::Property* prop)
         updateSolveStatus();
     }
     App::Part::onChanged(prop);
+}
+
+void AssemblyObject::onDocumentRestored()
+{
+    App::Part::onDocumentRestored();
+    // Older documents restore the transient property's status without Output.
+    _GroupTouched.setStatus(App::Property::Output, true);
 }
 
 int AssemblyObject::solve(bool enableRedo)
