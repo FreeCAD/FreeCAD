@@ -5,9 +5,23 @@
 #include "App/ComplexGeoData.h"
 #include "App/MappedName.h"
 
+#include <Base/BytesView.h>
+
 #include <string>
+#include <utility>
+#include <vector>
 
 // NOLINTBEGIN(readability-magic-numbers)
+
+static Base::BytesView bv(const char* s)
+{
+    return s ? Base::asBytes(s) : Base::BytesView {};
+}
+
+static Base::BytesView bv(const char* s, std::size_t size)
+{
+    return Base::asBytes(s, size);
+}
 
 TEST(MappedName, defaultConstruction)
 {
@@ -18,8 +32,8 @@ TEST(MappedName, defaultConstruction)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), true);
     EXPECT_EQ(mappedName.size(), 0);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray());
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), Base::BytesView {}));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, namedConstruction)
@@ -31,21 +45,21 @@ TEST(MappedName, namedConstruction)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, namedConstructionWithMaxSize)
 {
     // Act
-    Data::MappedName mappedName("TEST", 2);
+    Data::MappedName mappedName(std::string_view("TEST", 2));
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 2);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TE"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TE")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, namedConstructionDiscardPrefix)
@@ -60,8 +74,24 @@ TEST(MappedName, namedConstructionDiscardPrefix)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
+}
+
+TEST(MappedName, namedConstructionWithMaxSizeDiscardPrefix)
+{
+    // Arrange
+    std::string name = std::string(Data::ELEMENT_MAP_PREFIX) + "TESTTAIL";
+
+    // Act
+    Data::MappedName mappedName(std::string_view(name).substr(0, Data::ELEMENT_MAP_PREFIX_SIZE + 4));
+
+    // Assert
+    EXPECT_EQ(mappedName.isRaw(), false);
+    EXPECT_EQ(mappedName.empty(), false);
+    EXPECT_EQ(mappedName.size(), 4);
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, stringNamedConstruction)
@@ -73,8 +103,8 @@ TEST(MappedName, stringNamedConstruction)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, stringNamedConstructionDiscardPrefix)
@@ -89,8 +119,8 @@ TEST(MappedName, stringNamedConstructionDiscardPrefix)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, constructFromIndexedNameNoIndex)
@@ -102,7 +132,7 @@ TEST(MappedName, constructFromIndexedNameNoIndex)
     Data::MappedName mappedName {indexedName};
 
     // Assert
-    EXPECT_EQ(mappedName.dataBytes().constData(), indexedName.getType());  // shared memory
+    EXPECT_EQ(mappedName.dataBytes().data(), Base::asBytes(indexedName.getType()).data());
     EXPECT_EQ(mappedName.isRaw(), true);
 }
 
@@ -115,7 +145,7 @@ TEST(MappedName, constructFromIndexedNameWithIndex)
     Data::MappedName mappedName {indexedName};
 
     // Assert
-    EXPECT_NE(mappedName.dataBytes().constData(), indexedName.getType());  // NOT shared memory
+    EXPECT_NE(mappedName.dataBytes().data(), Base::asBytes(indexedName.getType()).data());
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.toString(), indexedName.toString());
 }
@@ -132,8 +162,8 @@ TEST(MappedName, copyConstructor)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, copyConstructorWithPostfix)
@@ -148,8 +178,8 @@ TEST(MappedName, copyConstructorWithPostfix)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 15);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTEST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTEST")));
 
     // Act
     Data::MappedName mappedName2(mappedName, "ANOTHERPOSTFIX");
@@ -158,8 +188,8 @@ TEST(MappedName, copyConstructorWithPostfix)
     EXPECT_EQ(mappedName2.isRaw(), false);
     EXPECT_EQ(mappedName2.empty(), false);
     EXPECT_EQ(mappedName2.size(), 29);
-    EXPECT_EQ(mappedName2.dataBytes(), QByteArray("TESTPOSTFIXTEST"));
-    EXPECT_EQ(mappedName2.postfixBytes(), QByteArray("ANOTHERPOSTFIX"));
+    EXPECT_TRUE(Base::equalBytes(mappedName2.dataBytes(), bv("TESTPOSTFIXTEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName2.postfixBytes(), bv("ANOTHERPOSTFIX")));
 }
 
 TEST(MappedName, copyConstructorStartpos)
@@ -174,8 +204,8 @@ TEST(MappedName, copyConstructorStartpos)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 13);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("ST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTEST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("ST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTEST")));
 }
 
 TEST(MappedName, copyConstructorStartposAndSize)
@@ -190,8 +220,8 @@ TEST(MappedName, copyConstructorStartposAndSize)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 6);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("ST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("ST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POST")));
 }
 
 TEST(MappedName, moveConstructor)
@@ -206,44 +236,43 @@ TEST(MappedName, moveConstructor)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 15);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTEST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTEST")));
 }
+
+namespace
+{
+template<typename T>
+concept CanBorrow = requires(T&& text) { Data::MappedName::fromRawData(std::forward<T>(text)); };
+}  // namespace
+
+// fromRawData() borrows, so only a named std::string may be passed.
+static_assert(CanBorrow<std::string&>);
+static_assert(CanBorrow<const std::string&>);
+static_assert(!CanBorrow<std::string>);
+static_assert(!CanBorrow<const std::string>);
+static_assert(CanBorrow<std::string_view>);
 
 TEST(MappedName, fromRawData)
 {
     // Act
-    Data::MappedName mappedName = Data::MappedName::fromRawData("TESTTEST", 8);
+    Data::MappedName mappedName = Data::MappedName::fromRawData(std::string_view("TESTTEST", 8));
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), true);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 8);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TESTTEST", 8));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
-}
-
-TEST(MappedName, fromRawDataQByteArray)
-{
-    // Arrange
-    QByteArray testByteArray("TESTTEST", 8);
-
-    // Act
-    Data::MappedName mappedName = Data::MappedName::fromRawData(testByteArray);
-
-    // Assert
-    EXPECT_EQ(mappedName.isRaw(), true);
-    EXPECT_EQ(mappedName.empty(), false);
-    EXPECT_EQ(mappedName.size(), 8);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TESTTEST", 8));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TESTTEST", 8)));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, fromRawDataCopy)
 {
     // Arrange
-    QByteArray testByteArray("TESTTEST", 8);
-    Data::MappedName temp = Data::MappedName::fromRawData(testByteArray);
+    const std::string testBytes("TESTTEST", 8);
+    Data::MappedName temp = Data::MappedName::fromRawData(
+        Base::asBytes(testBytes.data(), testBytes.size())
+    );
     temp.append("TESTPOSTFIX");
     temp.compact();  // Always call compact before accessing data!
 
@@ -254,15 +283,17 @@ TEST(MappedName, fromRawDataCopy)
     EXPECT_EQ(mappedName.isRaw(), true);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 19);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TESTTEST", 8));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("TESTPOSTFIX"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TESTTEST", 8)));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("TESTPOSTFIX")));
 }
 
 TEST(MappedName, fromRawDataCopyStartposAndSize)
 {
     // Arrange
-    QByteArray testByteArray("TESTTEST", 8);
-    Data::MappedName temp = Data::MappedName::fromRawData(testByteArray);
+    const std::string testBytes("TESTTEST", 8);
+    Data::MappedName temp = Data::MappedName::fromRawData(
+        Base::asBytes(testBytes.data(), testBytes.size())
+    );
     temp.append("ABCDEFGHIJKLM");  // postfix
     temp.compact();                // Always call compact before accessing data!
 
@@ -273,8 +304,8 @@ TEST(MappedName, fromRawDataCopyStartposAndSize)
     EXPECT_EQ(mappedName.isRaw(), true);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 13);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("STTEST", 6));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("ABCDEFG"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("STTEST", 6)));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("ABCDEFG")));
 }
 
 TEST(MappedName, assignmentOperator)
@@ -289,8 +320,8 @@ TEST(MappedName, assignmentOperator)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 15);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTEST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTEST")));
 }
 
 TEST(MappedName, assignmentOperatorString)
@@ -305,8 +336,8 @@ TEST(MappedName, assignmentOperatorString)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, assignmentOperatorConstCharPtr)
@@ -321,8 +352,8 @@ TEST(MappedName, assignmentOperatorConstCharPtr)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, assignmentOperatorMove)
@@ -337,8 +368,8 @@ TEST(MappedName, assignmentOperatorMove)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 15);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTEST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTEST")));
 }
 
 TEST(MappedName, streamInsertionOperator)
@@ -378,37 +409,35 @@ TEST(MappedName, additionOperators)
 {
     // Arrange
     Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
-    QByteArray post3("POST3");
 
     // Act
     mappedName += "POST1";
     mappedName += std::string("POST2");
-    mappedName += post3;
+    mappedName += bv("POST3");
     mappedName += Data::MappedName("POST4");
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 35);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTESTPOST1POST2POST3POST4"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTESTPOST1POST2POST3POST4")));
 
     // Arrange
     mappedName = Data::MappedName(Data::MappedName("TEST"), "POSTFIXTEST");
-    QByteArray post8("POST8");
 
     // Act
     mappedName = mappedName + Data::MappedName("POST5");
     mappedName = mappedName + "POST6";
     mappedName = mappedName + std::string("POST7");
-    mappedName = mappedName + post8;
+    mappedName = mappedName + bv("POST8");
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 35);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTESTPOST5POST6POST7POST8"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTESTPOST5POST6POST7POST8")));
 }
 
 TEST(MappedName, append)
@@ -423,8 +452,8 @@ TEST(MappedName, append)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 4);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray(""));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 
     // Act
     mappedName.append("POSTFIX");
@@ -433,18 +462,18 @@ TEST(MappedName, append)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 11);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIX"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIX")));
 
     // Act
-    mappedName.append("ANOTHERPOSTFIX", 5);
+    mappedName.append(std::string_view("ANOTHERPOSTFIX", 5));
 
     // Assert
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 16);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXANOTH"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXANOTH")));
 }
 
 TEST(MappedName, appendMappedNameObj)
@@ -460,8 +489,8 @@ TEST(MappedName, appendMappedNameObj)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 15);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTEST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTEST")));
 
     // Act
     mappedName.append(temp, 2, 7);
@@ -470,8 +499,8 @@ TEST(MappedName, appendMappedNameObj)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 22);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TEST"));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray("POSTFIXTESTSTPOSTF"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), bv("POSTFIXTESTSTPOSTF")));
 }
 
 TEST(MappedName, toString)
@@ -486,25 +515,64 @@ TEST(MappedName, toString)
     EXPECT_EQ(mappedName.toString(2, 8), std::string("STPOSTFI"));
 }
 
-TEST(MappedName, toConstString)
+TEST(MappedName, toStringKeepsEmbeddedNul)
 {
     // Arrange
-    Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
-    int size {0};
+    const std::string data("A\0B", 3);
+    const std::string postfix("C\0D", 3);
+    Data::MappedName mappedName(data);
+    mappedName += postfix;
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.toString(), data + postfix);
+    EXPECT_EQ(mappedName.toString(1, 4), std::string("\0BC\0", 4));
+}
+
+TEST(MappedName, constructorWithPostfixCopiesRawData)
+{
+    // Arrange
+    const std::string buffer("ABCDEF");
+    const auto borrowed = Data::MappedName::fromRawData(std::string_view(buffer));
 
     // Act
-    const char* temp = mappedName.toConstString(0, size);
+    const Data::MappedName mappedName(borrowed, "XY");
 
     // Assert
-    EXPECT_EQ(QByteArray(temp, size), QByteArray("TEST"));
-    EXPECT_EQ(size, 4);
+    EXPECT_FALSE(mappedName.isRaw());
+    EXPECT_NE(reinterpret_cast<const char*>(mappedName.dataBytes().data()), buffer.data());
+    EXPECT_EQ(mappedName.toString(), "ABCDEFXY");
+}
+
+TEST(MappedName, fromRawDataClampsSize)
+{
+    // Arrange
+    const Data::MappedName other(Data::MappedName("ab"), "cd");
 
     // Act
-    const char* temp2 = mappedName.toConstString(7, size);
+    const auto res = Data::MappedName::fromRawData(other, 0, 10);
+    const auto tail = Data::MappedName::fromRawData(other, 1, 10);
 
     // Assert
-    EXPECT_EQ(QByteArray(temp2, size), QByteArray("TFIXTEST"));
-    EXPECT_EQ(size, 8);
+    EXPECT_EQ(res.size(), 4);
+    EXPECT_EQ(res.toString(), "abcd");
+    EXPECT_EQ(tail.size(), 3);
+    EXPECT_EQ(tail.toString(), "bcd");
+}
+
+TEST(MappedName, appendPostfixToEmptyIsNotRaw)
+{
+    // Arrange
+    Data::MappedName other = Data::MappedName::fromRawData("abc");
+    other += "XYZ";
+    ASSERT_TRUE(other.isRaw());
+    Data::MappedName mappedName;
+
+    // Act: take the whole (owned) postfix of a raw name
+    mappedName.append(other, 3, 3);
+
+    // Assert
+    EXPECT_EQ(mappedName.toString(), "XYZ");
+    EXPECT_FALSE(mappedName.isRaw());
 }
 
 TEST(MappedName, toRawBytes)
@@ -513,10 +581,10 @@ TEST(MappedName, toRawBytes)
     Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.toRawBytes(), QByteArray("TESTPOSTFIXTEST"));
-    EXPECT_EQ(mappedName.toRawBytes(3), QByteArray("TPOSTFIXTEST"));
-    EXPECT_EQ(mappedName.toRawBytes(7, 3), QByteArray("TFI"));
-    EXPECT_EQ(mappedName.toRawBytes(502, 5), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.toRawBytes().view(), bv("TESTPOSTFIXTEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.toRawBytes(3).view(), bv("TPOSTFIXTEST")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.toRawBytes(7, 3).view(), bv("TFI")));
+    EXPECT_TRUE(Base::equalBytes(mappedName.toRawBytes(502, 5).view(), Base::BytesView {}));
 }
 
 TEST(MappedName, toIndexedNameASCIIOnly)
@@ -560,6 +628,36 @@ TEST(MappedName, appendToBuffer)
 
     // Assert
     EXPECT_EQ(buffer, std::string("STUFFTESTPOSTFIXTESTSTPOSTF"));
+}
+
+TEST(MappedName, appendToBufferStartingInPostfix)
+{
+    // Arrange
+    Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
+    std::string buffer;
+
+    // Act
+    mappedName.appendToBuffer(buffer, 6, 3);
+
+    // Assert
+    EXPECT_EQ(buffer, "STF");
+    EXPECT_EQ(mappedName.toString(10, 3), "XTE");
+}
+
+TEST(MappedName, appendSelf)
+{
+    // Arrange
+    Data::MappedName mappedName("AB");
+    mappedName += "cd";
+    Data::MappedName partial(mappedName);
+
+    // Act
+    mappedName += mappedName;
+    partial.append(partial, 1);
+
+    // Assert
+    EXPECT_EQ(mappedName.toString(), "ABcdABcd");
+    EXPECT_EQ(partial.toString(), "ABcdBcd");
 }
 
 TEST(MappedName, appendToBufferWithPrefix)
@@ -624,7 +722,7 @@ TEST(MappedName, toBytes)
     Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.toBytes(), QByteArray("TESTPOSTFIXTEST"));
+    EXPECT_TRUE(Base::equalBytes(mappedName.toBytes().view(), bv("TESTPOSTFIXTEST")));
 }
 
 TEST(MappedName, compare)
@@ -686,7 +784,7 @@ TEST(MappedName, copy)
 TEST(MappedName, compact)
 {
     // Arrange
-    Data::MappedName mappedName = Data::MappedName::fromRawData("TESTTEST", 8);
+    Data::MappedName mappedName = Data::MappedName::fromRawData(std::string_view("TESTTEST", 8));
 
     // Act
     mappedName.compact();
@@ -695,8 +793,8 @@ TEST(MappedName, compact)
     EXPECT_EQ(mappedName.isRaw(), false);
     EXPECT_EQ(mappedName.empty(), false);
     EXPECT_EQ(mappedName.size(), 8);
-    EXPECT_EQ(mappedName.dataBytes(), QByteArray("TESTTEST", 8));
-    EXPECT_EQ(mappedName.postfixBytes(), QByteArray());
+    EXPECT_TRUE(Base::equalBytes(mappedName.dataBytes(), bv("TESTTEST", 8)));
+    EXPECT_TRUE(Base::equalBytes(mappedName.postfixBytes(), Base::BytesView {}));
 }
 
 TEST(MappedName, boolOperator)
@@ -732,11 +830,10 @@ TEST(MappedName, find)
     Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.find(nullptr), -1);
     EXPECT_EQ(mappedName.find(""), 0);
     EXPECT_EQ(mappedName.find(std::string("")), 0);
     EXPECT_EQ(mappedName.find("TEST"), 0);
-    EXPECT_EQ(mappedName.find("STPO"), -1);  // sentence must be fully contained in data or postfix
+    EXPECT_EQ(mappedName.find("STPO"), 2);  // found across data and postfix
     EXPECT_EQ(mappedName.find("POST"), 4);
     EXPECT_EQ(mappedName.find("POST", 4), 4);
     EXPECT_EQ(mappedName.find("POST", 5), -1);
@@ -760,17 +857,29 @@ TEST(MappedName, find)
     EXPECT_EQ(mappedName.rfind("ST", 0), -1);
 }
 
+TEST(MappedName, findPreservesEmbeddedNullBytes)
+{
+    // Arrange
+    const std::string name {"AA\0BB", 5};
+    const std::string needle {"A\0B", 3};
+    const Data::MappedName mappedName(name);
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.find(std::string_view(needle)), 1);
+    EXPECT_EQ(mappedName.find(needle), 1);
+    EXPECT_EQ(mappedName.find(needle, 2), -1);
+}
+
 TEST(MappedName, rfind)
 {
     // Arrange
     Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.rfind(nullptr), -1);
     EXPECT_EQ(mappedName.rfind(""), mappedName.size());
     EXPECT_EQ(mappedName.rfind(std::string("")), mappedName.size());
     EXPECT_EQ(mappedName.rfind("TEST"), 11);
-    EXPECT_EQ(mappedName.rfind("STPO"), -1);  // sentence must be fully contained in data or postfix
+    EXPECT_EQ(mappedName.rfind("STPO"), 2);  // found across data and postfix
     EXPECT_EQ(mappedName.rfind("POST"), 4);
     EXPECT_EQ(mappedName.rfind("POST", 4), 4);
     EXPECT_EQ(mappedName.rfind("POST", 3), -1);
@@ -794,13 +903,25 @@ TEST(MappedName, rfind)
     EXPECT_EQ(mappedName.rfind("ST", 15), 13);
 }
 
+TEST(MappedName, rfindPreservesEmbeddedNullBytes)
+{
+    // Arrange
+    const std::string name {"AB\0CDB", 6};
+    const std::string needle {"B\0C", 3};
+    const Data::MappedName mappedName(name);
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.rfind(std::string_view(needle)), 1);
+    EXPECT_EQ(mappedName.rfind(needle), 1);
+    EXPECT_EQ(mappedName.rfind(needle, 0), -1);
+}
+
 TEST(MappedName, endswith)
 {
     // Arrange
     Data::MappedName mappedName("TEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.endsWith(nullptr), false);
     EXPECT_EQ(mappedName.endsWith("TEST"), true);
     EXPECT_EQ(mappedName.endsWith(std::string("TEST")), true);
     EXPECT_EQ(mappedName.endsWith("WASD"), false);
@@ -809,9 +930,22 @@ TEST(MappedName, endswith)
     mappedName.append("POSTFIX");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.endsWith(nullptr), false);
     EXPECT_EQ(mappedName.endsWith("TEST"), false);
     EXPECT_EQ(mappedName.endsWith("FIX"), true);
+    EXPECT_EQ(mappedName.endsWith("STPOSTFIX"), true);  // across data and postfix
+    EXPECT_EQ(mappedName.endsWith("XTPOSTFIX"), false);
+}
+
+TEST(MappedName, endsWithPreservesEmbeddedNullBytes)
+{
+    // Arrange
+    const std::string suffix {"A\0BB", 4};
+    Data::MappedName mappedName("TEST");
+    mappedName.append(suffix);
+
+    // Act & Assert
+    EXPECT_EQ(mappedName.endsWith(std::string_view(suffix)), true);
+    EXPECT_EQ(mappedName.endsWith(suffix), true);
 }
 
 TEST(MappedName, startsWith)
@@ -820,8 +954,7 @@ TEST(MappedName, startsWith)
     Data::MappedName mappedName;
 
     // Act & Assert
-    EXPECT_EQ(mappedName.startsWith(nullptr), false);
-    EXPECT_EQ(mappedName.startsWith(QByteArray()), true);
+    EXPECT_EQ(mappedName.startsWith(std::string_view()), true);
     EXPECT_EQ(mappedName.startsWith(""), true);
     EXPECT_EQ(mappedName.startsWith(std::string("")), true);
     EXPECT_EQ(mappedName.startsWith("WASD"), false);
@@ -830,11 +963,53 @@ TEST(MappedName, startsWith)
     mappedName.append("TEST");
 
     // Act & Assert
-    EXPECT_EQ(mappedName.startsWith(nullptr), false);
-    EXPECT_EQ(mappedName.startsWith(QByteArray()), true);
+    EXPECT_EQ(mappedName.startsWith(std::string_view()), true);
     EXPECT_EQ(mappedName.startsWith("TEST"), true);
     EXPECT_EQ(mappedName.startsWith(std::string("TEST")), true);
     EXPECT_EQ(mappedName.startsWith("WASD"), false);
+    EXPECT_EQ(mappedName.startsWith("", mappedName.size() + 1), false);
+}
+
+TEST(MappedName, searchMatchesJoinedText)
+{
+    // Searching must not depend on where the name is split into data and postfix:
+    // compare with the joined text for every name of up to 6 bytes over {a, b}.
+    const std::vector<std::string> texts {"a", "b", "ab", "ba", "aa", "bb", "aab", "abb", "bab"};
+    for (int length = 0; length <= 6; ++length) {
+        for (int bits = 0; bits < (1 << length); ++bits) {
+            std::string whole;
+            for (int i = 0; i < length; ++i) {
+                whole += (bits & (1 << i)) != 0 ? 'b' : 'a';
+            }
+            for (int split = 1; split <= length; ++split) {
+                const Data::MappedName mappedName(
+                    Data::MappedName(whole.substr(0, split)),
+                    whole.substr(split)
+                );
+                for (const auto& text : texts) {
+                    const auto expected = [](std::size_t pos) {
+                        return pos == std::string::npos ? -1 : static_cast<int>(pos);
+                    };
+                    const auto info = whole.substr(0, split) + '|' + whole.substr(split) + " " + text;
+                    EXPECT_EQ(mappedName.find(text), expected(whole.find(text))) << info;
+                    EXPECT_EQ(mappedName.rfind(text), expected(whole.rfind(text))) << info;
+                    EXPECT_EQ(mappedName.endsWith(text), whole.ends_with(text)) << info;
+                    EXPECT_EQ(mappedName.startsWith(text), whole.starts_with(text)) << info;
+                    for (int start = 0; start < length; ++start) {
+                        EXPECT_EQ(mappedName.find(text, start), expected(whole.find(text, start)))
+                            << info << " from " << start;
+                        EXPECT_EQ(mappedName.rfind(text, start), expected(whole.rfind(text, start)))
+                            << info << " from " << start;
+                        EXPECT_EQ(
+                            mappedName.startsWith(text, start),
+                            std::string_view(whole).substr(start).starts_with(text)
+                        ) << info
+                          << " at " << start;
+                    }
+                }
+            }
+        }
+    }
 }
 
 TEST(MappedName, findTagInElementNameHexPositiveIndexNonrecursive)
@@ -929,6 +1104,53 @@ TEST(MappedName, findTagInElementNameHexExpectedNegativeIndexNonrecursive)
     EXPECT_EQ(type, 'F');  // F=Face
 }
 
+TEST(MappedName, findTagInElementNameWithoutTagValue)
+{
+    // A trailing tag postfix, optionally followed by just a sign, carries no tag to parse.
+    for (const char* name : {"Edge1;:H", "Edge1;:H-", "Edge1;:T", "Edge1;:T-"}) {
+        Data::MappedName mappedName(name);
+        long tagOutput {0};
+        int lenOutput {0};
+
+        EXPECT_EQ(mappedName.findTagInElementName(&tagOutput, &lenOutput), -1) << name;
+    }
+}
+
+TEST(MappedName, findTagInElementNameTagInPostfix)
+{
+    // The tag postfix ";:H" ends exactly where data ends, or the tag value straddles
+    // data and postfix. Either way it must be found as in the unsplit name.
+    const Data::MappedName whole("#1;:H1a,F");
+    for (const auto& [data, postfix] : {std::pair {"#1;:H", "1a,F"}, std::pair {"#1;:H1", "a,F"}}) {
+        const Data::MappedName mappedName(Data::MappedName(data), postfix);
+        long tagOutput {0};
+        int lenOutput {0};
+        long wholeTag {0};
+        int wholeLen {0};
+
+        EXPECT_EQ(
+            mappedName.findTagInElementName(&tagOutput, &lenOutput),
+            whole.findTagInElementName(&wholeTag, &wholeLen)
+        ) << data
+          << '|' << postfix;
+        EXPECT_EQ(tagOutput, 0x1a) << data << '|' << postfix;
+        EXPECT_EQ(lenOutput, wholeLen) << data << '|' << postfix;
+    }
+}
+
+TEST(MappedName, findTagInElementNameTagNotLastAcrossPostfix)
+{
+    // A tag postfix must end the name. Text following it in postfix makes the
+    // tag not the last one, exactly as in the unsplit name.
+    const Data::MappedName whole("Edge1;:H1a,F;:M");
+    const Data::MappedName mappedName(Data::MappedName("Edge1;:H1a,F"), ";:M");
+    long tagOutput {0};
+    int lenOutput {0};
+
+    EXPECT_EQ(whole.findTagInElementName(&tagOutput, &lenOutput), -1);
+    EXPECT_EQ(mappedName.findTagInElementName(&tagOutput, &lenOutput), -1);
+}
+
 TEST(MappedName, findTagInElementNameRecursive)
 {
     // Test the recursive resolution of the name
@@ -949,15 +1171,6 @@ TEST(MappedName, findTagInElementNameRecursive)
     EXPECT_EQ(lenOutput, 27);    // Now includes the next tag, from the recursive search
     EXPECT_EQ(postfix, ";:H1b:10,F");
     EXPECT_EQ(type, 'F');  // F=Face
-}
-
-TEST(MappedName, hash)
-{
-    // Arrange
-    Data::MappedName mappedName(Data::MappedName("TEST"), "POSTFIXTEST");
-
-    // Act & Assert
-    EXPECT_EQ(mappedName.hash(), qHash(QByteArray("TEST"), qHash(QByteArray("POSTFIXTEST"))));
 }
 
 // NOLINTEND(readability-magic-numbers)

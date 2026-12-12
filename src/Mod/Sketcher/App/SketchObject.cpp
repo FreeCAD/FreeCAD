@@ -47,6 +47,7 @@
 #include <Base/TimeInfo.h>
 #include <Base/Tools.h>
 #include <Base/Vector3D.h>
+#include <Base/Translation.h>
 #include <Mod/Part/App/PartPyCXX.h>
 #include <Mod/Part/App/GeometryMigrationExtension.h>
 #include <Mod/Part/App/TopoShapeOpCode.h>
@@ -401,7 +402,7 @@ void SketchObject::buildShape()
         }
         vertex.setElementName(
             Data::IndexedName::fromConst("Vertex", 1),
-            Data::MappedName::fromRawData(name.c_str()),
+            Data::MappedName::fromRawData(name),
             0L
         );
         vertices.push_back(vertex);
@@ -1808,7 +1809,7 @@ App::DocumentObject *SketchObject::getSubObject(
             shape.resetElementMap(std::make_shared<Data::ElementMap>());
         }
         shape.setElementName(Data::IndexedName::fromConst("Vertex", 1),
-                             Data::MappedName::fromRawData(name.c_str()),0);
+                             Data::MappedName::fromRawData(name),0);
     }
     shape.Tag = getID();
     *pyObj = Py::new_reference_to(Part::shape2pyshape(shape));

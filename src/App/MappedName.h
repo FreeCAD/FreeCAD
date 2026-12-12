@@ -22,12 +22,17 @@
 
 #pragma once
 
+#include <algorithm>
+#include <concepts>
+#include <cstring>
 #include <memory>
 #include <string>
+#include <string_view>
+#include <type_traits>
+#include <vector>
 
-#include <QByteArray>
-#include <QHash>
-#include <QVector>
+#include <Base/ByteBuffer.h>
+#include <Base/BytesView.h>
 #include <utility>
 
 #include "ElementNamingUtils.h"
@@ -55,26 +60,15 @@ class AppExport MappedName
 {
 public:
     /**
-     * @brief Create a MappedName from a C string.
+     * @brief Create a MappedName from text.
      *
-     * Create a MappedName from a C string, optionally prefixed by an element
-     * map prefix, which will be omitted from the stored MappedName.
+     * Create a MappedName from text, optionally prefixed by an element map
+     * prefix, which will be omitted from the stored MappedName. All bytes of
+     * @p name are used, including embedded null characters.
      *
      * @param[in] name The new name. A deep copy is made.
-     * @param[in] size Optional, the length of the name string. If not
-     * provided, the string must be null-terminated.
      */
-    explicit MappedName(const char* name, int size = -1);
-
-    /**
-     * @brief Create a MappedName from a C++ std::string.
-     *
-     * Create a MappedName from a C++ std::string, optionally prefixed by an
-     * element map prefix, which will be omitted from the stored MappedName.
-     *
-     * @param nameString The new name. A deep copy is made.
-     */
-    explicit MappedName(const std::string& nameString);
+    explicit MappedName(std::string_view name);
 
     /**
      * @brief Create a MappedName from an IndexedName.
@@ -85,27 +79,24 @@ public:
      * MappedName.
      */
     explicit MappedName(const IndexedName& element)
-        : data(QByteArray::fromRawData(element.getType(),
-                                       static_cast<int>(qstrlen(element.getType()))))
-        , raw(true)
+        : data(Base::ByteBuffer::borrow(
+              Base::asBytes(element.getType(), std::strlen(element.getType()))
+          ))
     {
         if (element.getIndex() > 0) {
-            this->data += QByteArray::number(element.getIndex());
-            this->raw = false;
+            const std::string index = std::to_string(element.getIndex());
+            this->data.append(Base::asBytes(index));
         }
     }
 
 
     /// Create a MappedName from a StringIdRef.
     explicit MappedName(const App::StringIDRef& sid)
-        : raw(false)
     {
-        sid.toBytes(this->data);
+        this->data = sid.toBytes();
     }
 
-    MappedName()
-        : raw(false)
-    {}
+    MappedName() = default;
 
     MappedName(const MappedName& other) = default;
 
@@ -123,7 +114,6 @@ public:
      * and start positions
      */
     MappedName(const MappedName& other, int startPosition, int size = -1)
-        : raw(false)
     {
         append(other, startPosition, size);
     }
@@ -136,55 +126,60 @@ public:
      *
      * @param postfix The postfix for the new MappedName.
      */
-    MappedName(const MappedName& other, const char* postfix)
-        : data(other.data + other.postfix)
-        , postfix(postfix)
-        , raw(false)
-    {}
+    MappedName(const MappedName& other, std::string_view postfix)
+        : data(other.toBytes())
+    {
+        this->data.makeOwning();
+        if (!postfix.empty()) {
+            this->postfix = Base::ByteBuffer::copy(Base::asBytes(postfix));
+        }
+    }
 
-    MappedName(MappedName&& other) noexcept
-        : data(std::move(other.data))
-        , postfix(std::move(other.postfix))
-        , raw(other.raw)
-    {}
+    MappedName(MappedName&& other) noexcept = default;
 
     ~MappedName() = default;
 
     /**
      * @brief Construct a MappedName from raw character data.
      *
-     * Construct a MappedName from raw character data (including null characters, if size is
-     * provided). No copy is made: the data is used in place.
+     * Construct a MappedName from raw character data (including null characters).
+     * No copy is made: the data is used in place and must outlive the result.
      *
      * @param name The raw data to use.
-     * @param size The number of bytes to access. If omitted, name must be null-terminated.
      *
      * @return a new MappedName with name as its data.
      */
-    static MappedName fromRawData(const char* name, int size = -1)
+    static MappedName fromRawData(std::string_view name)
     {
         MappedName res;
-        if (name) {
-            res.data =
-                QByteArray::fromRawData(name, size >= 0 ? size : static_cast<int>(qstrlen(name)));
-            res.raw = true;
+        if (!name.empty()) {
+            res.data = Base::ByteBuffer::borrow(Base::asBytes(name));
         }
         return res;
     }
 
+    /// The data of a temporary std::string is gone before the borrowed data
+    /// can be used.
+    template<typename T>
+        requires(!std::is_lvalue_reference_v<T>
+                 && std::same_as<std::remove_cvref_t<T>, std::string>)
+    static MappedName fromRawData(T&& name) = delete;
+
     /**
-     * @brief Construct a MappedName from QByteArray data.
+     * @brief Construct a MappedName from byte view data.
      *
-     * Construct a MappedName from QByteArray data (including any embedded null characters).
+     * Construct a MappedName from byte view data (including any embedded null
+     * characters).
      *
-     * @param[in] data The original data. No copy is made, the data is shared
-     * with the other instance.
+     * @param[in] bytes The original data. No copy is made: the returned object
+     * borrows the provided memory.
      *
-     * @return a new MappedName with data as its data.
+     * @return a new MappedName with bytes as its data.
      */
-    static MappedName fromRawData(const QByteArray& data)
+    static MappedName fromRawData(Base::BytesView bytes)
     {
-        return fromRawData(data.constData(), data.size());
+        return fromRawData(
+            std::string_view(reinterpret_cast<const char*>(bytes.data()), bytes.size()));
     }
 
     /**
@@ -212,28 +207,35 @@ public:
             return {};
         }
 
-        if (startPosition >= other.data.size()) {
+        if (startPosition >= static_cast<int>(other.data.size())) {
             return {other, startPosition, size};
         }
 
         MappedName res;
-        res.raw = true;
-        if (size < 0) {
+        if (size < 0 || size > other.size() - startPosition) {
             size = other.size() - startPosition;
         }
 
-        if (size < other.data.size() - startPosition) {
-            res.data = QByteArray::fromRawData(other.data.constData() + startPosition, size);
+        const int dataSize = static_cast<int>(other.data.size());
+        if (size < dataSize - startPosition) {
+            res.data = Base::ByteBuffer::borrow(
+                Base::asBytes(other.data.data() + startPosition, static_cast<std::size_t>(size))
+            );
         }
         else {
-            res.data = QByteArray::fromRawData(other.data.constData() + startPosition,
-                                               other.data.size() - startPosition);
-            size -= other.data.size() - startPosition;
-            if (size == other.postfix.size()) {
+            res.data = Base::ByteBuffer::borrow(
+                Base::asBytes(other.data.data() + startPosition,
+                                static_cast<std::size_t>(dataSize - startPosition))
+            );
+            size -= dataSize - startPosition;
+            const int postfixSize = static_cast<int>(other.postfix.size());
+            if (size == postfixSize) {
                 res.postfix = other.postfix;
             }
             else if (size != 0) {
-                res.postfix.append(other.postfix.constData(), size);
+                res.postfix = Base::ByteBuffer::copy(
+                    Base::asBytes(other.postfix.data(), static_cast<std::size_t>(size))
+                );
             }
         }
         return res;
@@ -242,28 +244,15 @@ public:
     /// Share data with another MappedName.
     MappedName& operator=(const MappedName& other) = default;
 
-    /// Create a new MappedName from a std::string: the string's data is copied.
-    MappedName& operator=(const std::string& other)
-    {
-        *this = MappedName(other);
-        return *this;
-    }
-
-    /// Create a new MappedName from a const char *. The character data is copied.
-    MappedName& operator=(const char* other)
+    /// Create a new MappedName from text: the character data is copied.
+    MappedName& operator=(std::string_view other)
     {
         *this = MappedName(other);
         return *this;
     }
 
     /// Move-construct a MappedName.
-    MappedName& operator=(MappedName&& other) noexcept
-    {
-        this->data = std::move(other.data);
-        this->postfix = std::move(other.postfix);
-        this->raw = other.raw;
-        return *this;
-    }
+    MappedName& operator=(MappedName&& other) noexcept = default;
 
     /**
      * @brief Write to a stream as the name with postfix directly appended to it.
@@ -273,8 +262,10 @@ public:
      */
     friend std::ostream& operator<<(std::ostream& stream, const MappedName& mappedName)
     {
-        stream.write(mappedName.data.constData(), mappedName.data.size());
-        stream.write(mappedName.postfix.constData(), mappedName.postfix.size());
+        stream.write(reinterpret_cast<const char*>(mappedName.data.data()),
+                     static_cast<std::streamsize>(mappedName.data.size()));
+        stream.write(reinterpret_cast<const char*>(mappedName.postfix.data()),
+                     static_cast<std::streamsize>(mappedName.postfix.size()));
         return stream;
     }
 
@@ -296,21 +287,25 @@ public:
         const auto& smaller = this->data.size() < other.data.size() ? *this : other;
         const auto& larger = this->data.size() < other.data.size() ? other : *this;
 
-        if (!larger.data.startsWith(smaller.data)) {
+        if (!Base::startsWithBytes(larger.data.view(), smaller.data.view())) {
             return false;
         }
 
-        QByteArray tmp = QByteArray::fromRawData(larger.data.constData() + smaller.data.size(),
-                                                 larger.data.size() - smaller.data.size());
+        Base::BytesView tmp = Base::asBytes(
+            larger.data.data() + smaller.data.size(),
+            larger.data.size() - smaller.data.size()
+        );
 
-        if (!smaller.postfix.startsWith(tmp)) {
+        if (!Base::startsWithBytes(smaller.postfix.view(), tmp)) {
             return false;
         }
 
-        tmp = QByteArray::fromRawData(smaller.postfix.constData() + tmp.size(),
-                                      smaller.postfix.size() - tmp.size());
+        Base::BytesView remaining = Base::asBytes(
+            smaller.postfix.data() + tmp.size(),
+            smaller.postfix.size() - tmp.size()
+        );
 
-        return tmp == larger.postfix;
+        return Base::equalBytes(remaining, larger.postfix.view());
     }
 
     /// Check if two mapped names are inequal.
@@ -344,15 +339,7 @@ public:
      * postfix is the LHS argument's postfix with the RHS argument appended to
      * it. The character data is copied.
      */
-    MappedName operator+(const char* other) const
-    {
-        MappedName res(*this);
-        res += other;
-        return res;
-    }
-
-    /// @copydoc operator+(const char*) const
-    MappedName operator+(const std::string& other) const
+    MappedName operator+(std::string_view other) const
     {
         MappedName res(*this);
         res += other;
@@ -362,13 +349,20 @@ public:
     /**
      * @brief Concatenate two mapped names.
      *
-     * @param[in] other The mapped name as a QByteArray.
+     * @param[in] other The byte view to append.
      *
      * @return A new MappedName whose data is the LHS argument's data and whose
      * postfix is the LHS argument's postfix with the RHS argument appended to
      * it.
      */
-    MappedName operator+(const QByteArray& other) const
+    MappedName operator+(Base::BytesView other) const
+    {
+        MappedName res(*this);
+        res += other;
+        return res;
+    }
+
+    MappedName operator+(const Base::ByteBuffer& other) const
     {
         MappedName res(*this);
         res += other;
@@ -378,45 +372,34 @@ public:
     /**
      * @brief Appends other to this instance's postfix.
      *
-     * @p other must be a null-terminated C string. The character data from the
-     * string is copied.
+     * The character data, including any embedded null characters, is copied.
      *
      * @param[in] other The mapped name as a string.
      *
      * @return This with the other's postfix appended.
      */
-    MappedName& operator+=(const char* other)
-    {
-        if (other && (other[0] != 0)) {
-            this->postfix.append(other, static_cast<int>(qstrlen(other)));
-        }
-        return *this;
-    }
-
-    /// @copydoc operator+=(const char* other)
-    MappedName& operator+=(const std::string& other)
+    MappedName& operator+=(std::string_view other)
     {
         if (!other.empty()) {
-            this->postfix.reserve(this->postfix.size() + static_cast<int>(other.size()));
-            this->postfix.append(other.c_str(), static_cast<int>(other.size()));
+            this->postfix.append(Base::asBytes(other));
         }
         return *this;
     }
 
-    /**
-     * @brief Appends other to this instance's postfix.
-     *
-     * The data may be either copied or shared, depending on whether
-     * this->postfix is empty (in which case the data is shared) or non-empty
-     * (in which case it is copied).
-     *
-     * @param[in] other The mapped name as a QByteArray.
-     * @return This with the other's data appended.
-     */
-    MappedName& operator+=(const QByteArray& other)
+    MappedName& operator+=(Base::BytesView other)
     {
-        this->postfix += other;
+        this->postfix.append(other);
         return *this;
+    }
+
+    MappedName& operator+=(const Base::ByteBuffer& other)
+    {
+        if (this->postfix.empty() && !other.isBorrowed()) {
+            // Share the owned storage instead of copying it.
+            this->postfix = other;
+            return *this;
+        }
+        return (*this) += other.view();
     }
 
     /**
@@ -444,20 +427,15 @@ public:
      * then the data is appended to the postfix.
      *
      * @param[in] dataToAppend The data to add. A deep copy is made.
-     * @param[in] size The number of bytes to copy. If omitted, @p dataToAppend
-     * must be null-terminated.
      */
-    void append(const char* dataToAppend, int size = -1)
+    void append(std::string_view dataToAppend)
     {
-        if (dataToAppend && (size != 0)) {
-            if (size < 0) {
-                size = static_cast<int>(qstrlen(dataToAppend));
-            }
+        if (!dataToAppend.empty()) {
             if (empty()) {
-                this->data.append(dataToAppend, size);
+                this->data = Base::ByteBuffer::copy(Base::asBytes(dataToAppend));
             }
             else {
-                this->postfix.append(dataToAppend, size);
+                this->postfix.append(Base::asBytes(dataToAppend));
             }
         }
     }
@@ -488,6 +466,13 @@ public:
      */
     void append(const MappedName& other, int startPosition = 0, int size = -1)
     {
+        if (&other == this) {
+            // Appending changes the sizes read below, so work from a (shared) copy.
+            const MappedName copy(other);
+            append(copy, startPosition, size);
+            return;
+        }
+
         // enforce 0 <= startPosition <= other.size
         if (startPosition < 0) {
             startPosition = 0;
@@ -502,21 +487,24 @@ public:
         }
 
 
-        if (startPosition < other.data.size())  // if starting inside data
+        const int otherDataSize = static_cast<int>(other.data.size());
+        const int otherPostfixSize = static_cast<int>(other.postfix.size());
+
+        if (startPosition < otherDataSize)  // if starting inside data
         {
             int count = size;
             // make sure count doesn't exceed data size and end up in postfix
-            if (count > other.data.size() - startPosition) {
-                count = other.data.size() - startPosition;
+            if (count > otherDataSize - startPosition) {
+                count = otherDataSize - startPosition;
             }
 
             // if this is empty append in data else append in postfix
-            if (startPosition == 0 && count == other.data.size() && this->empty()) {
+            if (startPosition == 0 && count == otherDataSize && this->empty()) {
                 this->data = other.data;
-                this->raw = other.raw;
             }
             else {
-                append(other.data.constData() + startPosition, count);
+                append(std::string_view(reinterpret_cast<const char*>(other.data.data() + startPosition),
+                                        static_cast<std::size_t>(count)));
             }
 
             // setup startPosition and count to continue appending the remainder to postfix
@@ -525,24 +513,26 @@ public:
         }
         else  // else starting inside postfix
         {
-            startPosition -= other.data.size();
+            startPosition -= otherDataSize;
         }
 
         // if there is still data to be added to postfix
         if (size != 0) {
-            if (startPosition == 0 && size == other.postfix.size()) {
+            if (startPosition == 0 && size == otherPostfixSize) {
                 if (this->empty()) {
+                    // Postfix storage is always owned
                     this->data = other.postfix;
                 }
-                else if (this->postfix.isEmpty()) {
+                else if (this->postfix.empty()) {
                     this->postfix = other.postfix;
                 }
                 else {
-                    this->postfix += other.postfix;
+                    this->postfix.append(other.postfix.view());
                 }
             }
             else {
-                append(other.postfix.constData() + startPosition, size);
+                append(std::string_view(reinterpret_cast<const char*>(other.postfix.data() + startPosition),
+                                        static_cast<std::size_t>(size)));
             }
         }
     }
@@ -566,7 +556,8 @@ public:
     std::string toString(int startPosition = 0, int len = -1) const
     {
         std::string res;
-        return appendToBuffer(res, startPosition, len);
+        appendToBuffer(res, startPosition, len);
+        return res;
     }
 
     /**
@@ -604,57 +595,39 @@ public:
             len = count - startPosition;
         }
         buffer.reserve(buffer.size() + len);
-        if (startPosition < this->data.size()) {
-            count = this->data.size() - startPosition;
+        const int dataSize = static_cast<int>(this->data.size());
+        if (startPosition < dataSize) {
+            count = dataSize - startPosition;
             if (len < count) {
                 count = len;
             }
-            buffer.append(this->data.constData() + startPosition, count);
+            buffer.append(reinterpret_cast<const char*>(this->data.data() + startPosition), count);
             len -= count;
+            startPosition = dataSize;
         }
-        buffer.append(this->postfix.constData(), len);
+        buffer.append(reinterpret_cast<const char*>(this->postfix.data() + (startPosition - dataSize)),
+                      len);
         return buffer.c_str() + offset;
-    }
-
-    // if offset is inside data return data, if offset is > data.size
-    //(ends up in postfix) return postfix
-    const char* toConstString(int offset, int& size) const
-    {
-        if (offset < 0) {
-            offset = 0;
-        }
-        if (offset > this->data.size()) {
-            offset -= this->data.size();
-            if (offset > this->postfix.size()) {
-                size = 0;
-                return "";
-            }
-            size = this->postfix.size() - offset;
-            return this->postfix.constData() + offset;
-        }
-        size = this->data.size() - offset;
-        return this->data.constData() + offset;
     }
 
     /**
      * @brief Convert this mapped name to raw bytes.
      *
-     * Get access to raw byte data. When possible, data is shared between this
-     * instance and the returned QByteArray. If the combination of offset and
-     * size results in data that crosses the boundary between this->data and
-     * this->postfix, the data must be copied in order to provide access as a
-     * continuous array of bytes.
+     * Get access to raw byte data. When possible, data is borrowed from this
+     * instance. If the combination of offset and size results in data that
+     * crosses the boundary between this->data and this->postfix, the data must
+     * be copied in order to provide access as a continuous array of bytes.
      *
      * @param[in] offset The start position of the raw data access.
      *
      * @param[in] size The number of bytes to access. If omitted, the resulting
-     * QByteArray includes everything starting from offset to the end,
+     * byte buffer includes everything starting from offset to the end,
      * including any postfix data.
      *
-     * @return A new QByteArray that shares data with this instance if
-     * possible, or is a new copy if required by offset and size.
+     * @return A new buffer that borrows from this instance if possible, or is a
+     * new copy if required by offset and size.
      */
-    QByteArray toRawBytes(int offset = 0, int size = -1) const
+    Base::ByteBuffer toRawBytes(int offset = 0, int size = -1) const
     {
         if (offset < 0) {
             offset = 0;
@@ -665,35 +638,50 @@ public:
         if (size < 0 || size > this->size() - offset) {
             size = this->size() - offset;
         }
-        if (offset >= this->data.size()) {
-            offset -= this->data.size();
-            return QByteArray::fromRawData(this->postfix.constData() + offset, size);
+        const int dataSize = static_cast<int>(this->data.size());
+        if (offset >= dataSize) {
+            offset -= dataSize;
+            return Base::ByteBuffer::borrow(
+                Base::asBytes(this->postfix.data() + offset, static_cast<std::size_t>(size))
+            );
         }
-        if (size <= this->data.size() - offset) {
-            return QByteArray::fromRawData(this->data.constData() + offset, size);
+        if (size <= dataSize - offset) {
+            return Base::ByteBuffer::borrow(
+                Base::asBytes(this->data.data() + offset, static_cast<std::size_t>(size))
+            );
         }
 
-        QByteArray res(this->data.constData() + offset, this->data.size() - offset);
-        res.append(this->postfix.constData(), size - this->data.size() + offset);
+        const int remaining = size - (dataSize - offset);
+        Base::ByteBuffer res;
+        res.reserve(static_cast<std::size_t>(size));
+        res.append(Base::asBytes(this->data.data() + offset,
+                                 static_cast<std::size_t>(dataSize - offset)));
+        res.append(Base::asBytes(this->postfix.data(), static_cast<std::size_t>(remaining)));
         return res;
     }
 
-    /// Direct access to the stored QByteArray of data. A copy is never made.
-    const QByteArray& dataBytes() const
+    /// Direct access to the stored data bytes (no copy).
+    Base::BytesView dataBytes() const
+    {
+        return this->data.view();
+    }
+
+    /// Direct access to the stored postfix bytes (no copy).
+    Base::BytesView postfixBytes() const
+    {
+        return this->postfix.view();
+    }
+
+    /// The stored data buffer. It may borrow external memory (see ByteBuffer::isBorrowed()).
+    const Base::ByteBuffer& dataBuffer() const
     {
         return this->data;
     }
 
-    /// Direct access to the stored QByteArray of postfix. A copy is never made.
-    const QByteArray& postfixBytes() const
+    /// The stored postfix buffer, which always owns its storage.
+    const Base::ByteBuffer& postfixBuffer() const
     {
         return this->postfix;
-    }
-
-    /// Convenience function providing access to the pointer to the beginning of the postfix data.
-    const char* constPostfix() const
-    {
-        return this->postfix.constData();
     }
 
     // No constData() because 'data' is allowed to contain raw data, which may not end with 0.
@@ -702,21 +690,25 @@ public:
      * @brief Provide access to the content of this instance.
      *
      * If either postfix or data is empty, no copy is made and the original
-     * QByteArray is returned, sharing data with this instance. If this
-     * instance contains both data and postfix, a new QByteArray is created and
-     * stores a copy of the data and postfix concatenated together.
+     * buffer is returned. If this instance contains both data and postfix, a
+     * new buffer is created and stores a copy of the data and postfix
+     * concatenated together.
      *
-     * @return Either a new or the current QByteArray.
+     * @return Either a new or the current byte buffer.
      */
-    QByteArray toBytes() const
+    Base::ByteBuffer toBytes() const
     {
-        if (this->postfix.isEmpty()) {
+        if (this->postfix.empty()) {
             return this->data;
         }
-        if (this->data.isEmpty()) {
+        if (this->data.empty()) {
             return this->postfix;
         }
-        return this->data + this->postfix;
+        Base::ByteBuffer res;
+        res.reserve(this->data.size() + this->postfix.size());
+        res.append(this->data.view());
+        res.append(this->postfix.view());
+        return res;
     }
 
     /**
@@ -734,8 +726,8 @@ public:
      */
     IndexedName toIndexedName() const
     {
-        if (this->postfix.isEmpty()) {
-            return IndexedName(this->data);
+        if (this->postfix.empty()) {
+            return IndexedName(Base::asBytes(this->data.data(), this->data.size()));
         }
         return IndexedName();
     }
@@ -831,16 +823,26 @@ public:
      */
     char operator[](int index) const
     {
+        if (this->empty()) {
+            return '\0';
+        }
         if (index < 0) {
             index = 0;
         }
-        if (index >= this->data.size()) {
-            if (index - this->data.size() > this->postfix.size() - 1) {
-                index = this->postfix.size() - 1;
+        const std::size_t dataSize = this->data.size();
+        const std::size_t postfixSize = this->postfix.size();
+        std::size_t idx = static_cast<std::size_t>(index);
+        if (idx >= dataSize) {
+            if (postfixSize == 0U) {
+                return std::to_integer<char>(this->data.data()[dataSize - 1U]);
             }
-            return this->postfix[index - this->data.size()];
+            idx -= dataSize;
+            if (idx >= postfixSize) {
+                idx = postfixSize - 1U;
+            }
+            return std::to_integer<char>(this->postfix.data()[idx]);
         }
-        return this->data[index];
+        return std::to_integer<char>(this->data.data()[idx]);
     }
 
     /**
@@ -853,7 +855,7 @@ public:
      */
     int size() const
     {
-        return this->data.size() + this->postfix.size();
+        return static_cast<int>(this->data.size() + this->postfix.size());
     }
 
     /**
@@ -866,7 +868,7 @@ public:
      */
     bool empty() const
     {
-        return this->data.isEmpty() && this->postfix.isEmpty();
+        return this->data.empty() && this->postfix.empty();
     }
 
     /**
@@ -879,7 +881,7 @@ public:
      */
     bool isRaw() const
     {
-        return this->raw;
+        return this->data.isBorrowed() || this->postfix.isBorrowed();
     }
 
     /**
@@ -891,12 +893,8 @@ public:
      */
     MappedName copy() const
     {
-        if (!this->raw) {
-            return *this;
-        }
-        MappedName res;
-        res.data.append(this->data.constData(), this->data.size());
-        res.postfix = this->postfix;
+        MappedName res(*this);
+        res.compact();
         return res;
     }
 
@@ -923,166 +921,196 @@ public:
     {
         this->data.clear();
         this->postfix.clear();
-        this->raw = false;
     }
 
     /**
      * @brief Find a string of characters in this mapped name.
      *
-     * Find a string of characters in this mapped name. The bytes must occur
-     * either entirely in the data, or entirely in the postfix: a string that
-     * overlaps the two will not be found.
+     * Find a string of characters in this mapped name, searching data
+     * followed by postfix as one string.
      *
-     * @param[in] searchTarget A null-terminated C string to search for.
+     * @param[in] searchTarget The bytes to search for.
      * @param[in] startPosition A byte offset to start the search at.
      *
      * @return The position of the target in this instance, or -1 if the target
      * is not found.
      */
-    int find(const char* searchTarget, int startPosition = 0) const
+    int find(Base::BytesView searchTarget, int startPosition = 0) const
     {
-        if (!searchTarget) {
-            return -1;
-        }
         if (startPosition < 0) {
             startPosition = 0;
         }
-        if (startPosition < this->data.size()) {
-            int res = this->data.indexOf(searchTarget, startPosition);
-            if (res >= 0) {
-                return res;
+        const std::size_t dataSize = this->data.size();
+        if (static_cast<std::size_t>(startPosition) < dataSize) {
+            const std::size_t found = Base::findBytes(
+                this->data.view(), searchTarget, static_cast<std::size_t>(startPosition));
+            if (found != Base::bytesNpos) {
+                return static_cast<int>(found);
+            }
+            // A match starting in data and ending in postfix comes before any in postfix.
+            const int dataEnd = static_cast<int>(dataSize);
+            const int firstAcross = dataEnd - static_cast<int>(searchTarget.size()) + 1;
+            for (int position = std::max(startPosition, firstAcross); position < dataEnd;
+                 ++position) {
+                if (matchesAcrossPostfix(searchTarget, position)) {
+                    return position;
+                }
             }
             startPosition = 0;
         }
         else {
-            startPosition -= this->data.size();
+            startPosition -= static_cast<int>(dataSize);
         }
-        int res = this->postfix.indexOf(searchTarget, startPosition);
-        if (res < 0) {
-            return res;
+        const std::size_t found = Base::findBytes(
+            this->postfix.view(), searchTarget, static_cast<std::size_t>(startPosition));
+        if (found == Base::bytesNpos) {
+            return -1;
         }
-        return res + this->data.size();
+        return static_cast<int>(found + dataSize);
     }
 
-    /// @copydoc find(const char*,int) const
-    int find(const std::string& searchTarget, int startPosition = 0) const
+    /// @copydoc find(Base::BytesView,int) const
+    int find(std::string_view text, int startPosition = 0) const
     {
-        return find(searchTarget.c_str(), startPosition);
+        return find(Base::asBytes(text), startPosition);
     }
 
     /**
      * @brief Reverse find a string of characters in this mapped name.
      *
      * Find a string of characters in this mapped name, starting at the back of
-     * postfix and proceeding in reverse through the data. The bytes must occur
-     * either entirely in the data, or entirely in the postfix: a string that
-     * overlaps the two will not be found.
+     * postfix and proceeding in reverse through the data, searching them as
+     * one string.
      *
-     * @param[in] searchTarget A null-terminated C string to search for.
+     * @param[in] searchTarget The bytes to search for.
      *
      * @param[in] startPosition A byte offset to start the search at. Negative
      * numbers are supported and count back from the end of the concatenated
-     * data (as in QByteArray::lastIndexOf()).
+     * data.
      *
      * @return The position of the target in this instance, or -1 if the target
      * is not found.
      */
-    int rfind(const char* searchTarget, int startPosition = -1) const
+    int rfind(Base::BytesView searchTarget, int startPosition = -1) const
     {
-        if (!searchTarget) {
+        const int totalSize = this->size();
+        if (searchTarget.empty()) {
+            if (startPosition < 0) {
+                return totalSize;
+            }
+            return std::min(startPosition, totalSize);
+        }
+
+        if (totalSize == 0) {
             return -1;
         }
-        if (startPosition < 0 || startPosition >= this->data.size()) {
-            if (startPosition >= data.size()) {
-                startPosition -= data.size();
-            }
-            int res = this->postfix.lastIndexOf(searchTarget, startPosition);
-            if (res >= 0) {
-                return res + this->data.size();
-            }
-            startPosition = -1;
+
+        if (startPosition < 0) {
+            startPosition = totalSize + startPosition;
         }
-        return this->data.lastIndexOf(searchTarget, startPosition);
+        if (startPosition >= totalSize) {
+            startPosition = totalSize - 1;
+        }
+        if (startPosition < 0) {
+            return -1;
+        }
+
+        // Matches in postfix come last, then those starting in data and ending
+        // in postfix, then those entirely in data.
+        const int dataSize = static_cast<int>(this->data.size());
+        if (startPosition >= dataSize) {
+            const auto from = static_cast<std::size_t>(startPosition - dataSize);
+            const std::size_t found = Base::rfindBytes(this->postfix.view(), searchTarget, from);
+            if (found != Base::bytesNpos) {
+                return static_cast<int>(found) + dataSize;
+            }
+        }
+        const int lastInData = std::min(startPosition, dataSize - 1);
+        for (int position = lastInData;
+             position > dataSize - static_cast<int>(searchTarget.size()) && position >= 0;
+             --position) {
+            if (matchesAcrossPostfix(searchTarget, position)) {
+                return position;
+            }
+        }
+        if (lastInData < 0) {
+            return -1;
+        }
+        const std::size_t found =
+            Base::rfindBytes(this->data.view(), searchTarget, static_cast<std::size_t>(lastInData));
+        if (found == Base::bytesNpos) {
+            return -1;
+        }
+        return static_cast<int>(found);
     }
 
-    /// @copydoc rfind(const char*,int) const
-    int rfind(const std::string& searchTarget, int startPosition = -1) const
+    /// @copydoc rfind(Base::BytesView,int) const
+    int rfind(std::string_view text, int startPosition = -1) const
     {
-        return rfind(searchTarget.c_str(), startPosition);
+        return rfind(Base::asBytes(text), startPosition);
     }
 
     /**
      * @brief Check if this mapped name ends with the search target.
      *
-     * If there is a postfix, only the postfix is considered. If not, then only
-     * the data is considered. A search string that overlaps the two will not
-     * be found.
+     * Data followed by postfix is matched as one string.
      *
-     * @param[in] searchTarget The string to search for at the end of this mapped name.
+     * @param[in] searchTarget The bytes to search for at the end of this mapped name.
      *
-     * @return true if this MappedName ends with the search target. 
+     * @return true if this MappedName ends with the search target.
      */
-    bool endsWith(const char* searchTarget) const
+    bool endsWith(Base::BytesView searchTarget) const
     {
-        if (!searchTarget) {
+        if (searchTarget.size() > static_cast<std::size_t>(size())) {
             return false;
         }
-        if (this->postfix.size() != 0) {
-            return this->postfix.endsWith(searchTarget);
+        if (this->postfix.size() >= searchTarget.size()) {
+            return Base::endsWithBytes(this->postfix.view(), searchTarget);
         }
-        return this->data.endsWith(searchTarget);
+        if (this->postfix.empty()) {
+            return Base::endsWithBytes(this->data.view(), searchTarget);
+        }
+        return matchesAcrossPostfix(searchTarget, size() - static_cast<int>(searchTarget.size()));
     }
 
-    /// @copydoc endsWith(const char*) const
-    bool endsWith(const std::string& searchTarget) const
+    /// @copydoc endsWith(Base::BytesView) const
+    bool endsWith(std::string_view text) const
     {
-        return endsWith(searchTarget.c_str());
+        return endsWith(Base::asBytes(text));
     }
 
     /**
      * @brief Check if this mapped name starts with the search target.
      *
-     * If there is a postfix, only the postfix is considered. If not, then only
-     * the data is considered. A search string that overlaps the two will not
-     * be found.
+     * Data followed by postfix is matched as one string.
      *
      * @param[in] searchTarget The search target to match.
      * @param[in] offset An offset to perform the match at.
      *
      * @return True if this MappedName begins with the target bytes.
      */
-    bool startsWith(const QByteArray& searchTarget, int offset = 0) const
+    bool startsWith(Base::BytesView searchTarget, int offset = 0) const
     {
-        if (searchTarget.size() > size() - offset) {
+        if (offset < 0) {
+            offset = 0;
+        }
+        if (offset > size() || searchTarget.size() > static_cast<std::size_t>(size() - offset)) {
             return false;
         }
-        if ((offset != 0)
-            || ((this->data.size() != 0) && this->data.size() < searchTarget.size())) {
-            return toRawBytes(offset, searchTarget.size()) == searchTarget;
+        if ((offset != 0) || (!this->data.empty() && this->data.size() < searchTarget.size())) {
+            return Base::equalBytes(
+                toRawBytes(offset, static_cast<int>(searchTarget.size())).view(), searchTarget);
         }
-        if (this->data.size() != 0) {
-            return this->data.startsWith(searchTarget);
+        if (!this->data.empty()) {
+            return Base::startsWithBytes(this->data.view(), searchTarget);
         }
-        return this->postfix.startsWith(searchTarget);
+        return Base::startsWithBytes(this->postfix.view(), searchTarget);
     }
 
-    /// @copydoc startsWith(const QByteArray&,int) const
-    bool startsWith(const char* searchTarget, int offset = 0) const
+    /// @copydoc startsWith(Base::BytesView,int) const
+    bool startsWith(std::string_view text, int offset = 0) const
     {
-        if (!searchTarget) {
-            return false;
-        }
-        return startsWith(
-            QByteArray::fromRawData(searchTarget, static_cast<int>(qstrlen(searchTarget))),
-            offset);
-    }
-
-    /// @copydoc startsWith(const QByteArray&,int) const
-    bool startsWith(const std::string& searchTarget, int offset = 0) const
-    {
-        return startsWith(
-            QByteArray::fromRawData(searchTarget.c_str(), static_cast<int>(searchTarget.size())),
-            offset);
+        return startsWith(Base::asBytes(text), offset);
     }
 
     /**
@@ -1112,20 +1140,25 @@ public:
                              bool negative = false,
                              bool recursive = true) const;
 
-    /// Get a hash for this MappedName
-    std::size_t hash() const
+private:
+    /// Whether @p text occurs at @p position, starting in data and ending in postfix.
+    bool matchesAcrossPostfix(Base::BytesView text, int position) const
     {
-        return qHash(data, qHash(postfix));
+        const Base::BytesView dataView = this->data.view();
+        const Base::BytesView postfixView = this->postfix.view();
+        const auto inData = dataView.size() - static_cast<std::size_t>(position);
+        return inData < text.size() && text.size() - inData <= postfixView.size()
+            && Base::equalBytes(dataView.subspan(static_cast<std::size_t>(position)),
+                                text.first(inData))
+            && Base::startsWithBytes(postfixView, text.subspan(inData));
     }
 
-private:
-    QByteArray data;
-    QByteArray postfix;
-    bool raw;
+    Base::ByteBuffer data;
+    Base::ByteBuffer postfix;
 };
 
 
-using ElementIDRefs = QVector<::App::StringIDRef>;
+using ElementIDRefs = std::vector<::App::StringIDRef>;
 
 struct MappedNameRef
 {
@@ -1175,18 +1208,18 @@ struct MappedNameRef
         return !name.empty();
     }
 
-    void append(const MappedName& _name, const ElementIDRefs _sids = ElementIDRefs())
+    void append(const MappedName& _name, ElementIDRefs _sids = ElementIDRefs())
     {
         if (!_name) {
             return;
         }
         if (!this->name) {
             this->name = _name;
-            this->sids = _sids;
+            this->sids = std::move(_sids);
             compact();
             return;
         }
-        std::unique_ptr<MappedNameRef> mappedName(new MappedNameRef(_name, _sids));
+        std::unique_ptr<MappedNameRef> mappedName(new MappedNameRef(_name, std::move(_sids)));
         if (!this->next) {
             this->next = std::move(mappedName);
         }
@@ -1198,7 +1231,7 @@ struct MappedNameRef
 
     void compact()
     {
-        if (sids.size() > 1) {
+        if (sids.size() > 1U) {
             std::sort(sids.begin(), sids.end());
             sids.erase(std::unique(sids.begin(), sids.end()), sids.end());
         }

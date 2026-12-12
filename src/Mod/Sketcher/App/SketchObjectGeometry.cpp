@@ -1051,8 +1051,6 @@ int SketchObject::exposeInternalGeometryForType<Part::GeomBSplineCurve>(const in
         icon.push_back(newConstr);
     }
 
-    Q_UNUSED(isfirstweightconstrained);
-
     addAndCleanup(igeo, icon);
     return incrgeo;  // number of added elements
 }
@@ -1711,7 +1709,7 @@ Part::TopoShape SketchObject::getEdge(const Part::Geometry *geo, const char *nam
                 ss.str("");
                 ss << name << 'v' << static_cast<int>(pos[j]);
                 shape.setElementName(Data::IndexedName::fromConst("Vertex", i),
-                                      Data::MappedName::fromRawData(ss.str().c_str()),0L);
+                                      Data::MappedName(ss.str()),0L);
                 break;
             }
         }

@@ -1,6 +1,6 @@
 # -------------------------------- Qt --------------------------------
 
-set(FREECAD_QT_COMPONENTS Core Concurrent Network Xml LinguistTools)
+set(FREECAD_QT_COMPONENTS ${FREECAD_QT_BASE_COMPONENTS})
 set(Qt6Core_MOC_EXECUTABLE Qt6::moc)
 
 if(BUILD_GUI)
