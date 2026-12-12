@@ -737,13 +737,13 @@
       <item row="1" column="0">
        <widget class="Gui::PrefCheckBox" name="checkBox_DisplayStatusbarSnapWidget">
         <property name="toolTip">
-         <string>If checked, the Draft Snap Widget is displayed in the Draft Status Bar</string>
+         <string>If checked, the Snap Widget is displayed in the Status Bar</string>
         </property>
         <property name="text">
-         <string>Show the Draft Snap Widget in the Draft Workbench</string>
+         <string>Show the Snap Widget</string>
         </property>
         <property name="checked">
-         <bool>true</bool>
+         <bool>false</bool>
         </property>
         <property name="prefEntry" stdset="0">
          <cstring>DisplayStatusbarSnapWidget</cstring>
@@ -756,10 +756,10 @@
       <item row="2" column="0">
        <widget class="Gui::PrefCheckBox" name="checkBox_DisplayStatusbarScaleWidget">
         <property name="toolTip">
-         <string>If checked, the Draft Scale Widget is displayed in the Draft Status Bar</string>
+         <string>If checked, the Scale Widget is displayed in the Status Bar</string>
         </property>
         <property name="text">
-         <string>Show the Draft Scale Widget in the Draft Workbench</string>
+         <string>Show the Scale Widget</string>
         </property>
         <property name="checked">
          <bool>true</bool>
