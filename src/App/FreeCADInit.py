@@ -33,6 +33,9 @@
 # |      | FreeCADGuiInit   | only if Gui is up           |
 # +------+------------------+-----------------------------+
 
+# When FreeCAD is imported as a library these globals are the caller's, see Transient.cleanup
+_globals_before_init = dict(globals())
+
 import FreeCAD
 
 App = FreeCAD
@@ -738,6 +741,8 @@ class Transient:
 
     @classmethod
     def cleanup(cls) -> None:
+        before = _globals_before_init
+
         # Remove imports
         # os: kept for backwards compat
         keep = set(("__builtins__", "FreeCAD", "App", "os", "sys", "traceback", "inspect"))
@@ -747,9 +752,12 @@ class Transient:
                 del globals()[name]
 
         # Remove transient symbols
-        cls.names.extend(("transient", cls.__name__))
+        cls.names.extend(("transient", cls.__name__, "_globals_before_init"))
         for name in cls.names:
             del globals()[name]
+
+        # Give back what was removed but existed before this script
+        globals().update((name, value) for name, value in before.items() if name not in globals())
 
 
 transient = Transient()

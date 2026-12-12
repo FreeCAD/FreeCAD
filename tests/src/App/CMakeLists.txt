@@ -51,6 +51,28 @@ if(WIN32)
         ENVIRONMENT_MODIFICATION "${_test_env_mod}")
 endif()
 
+add_test(
+    NAME PythonImportKeepsCallerGlobals
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/PythonImportKeepsCallerGlobals.py
+            $<TARGET_FILE_DIR:FreeCADMainPy>
+)
+set_tests_properties(PythonImportKeepsCallerGlobals PROPERTIES TIMEOUT 60)
+if(WIN32)
+    set_tests_properties(PythonImportKeepsCallerGlobals PROPERTIES
+        ENVIRONMENT_MODIFICATION "${_test_env_mod}")
+endif()
+
+add_test(
+    NAME PythonImportInFunctionKeepsCallerGlobals
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/PythonImportKeepsCallerGlobals.py
+            $<TARGET_FILE_DIR:FreeCADMainPy> in_function
+)
+set_tests_properties(PythonImportInFunctionKeepsCallerGlobals PROPERTIES TIMEOUT 60)
+if(WIN32)
+    set_tests_properties(PythonImportInFunctionKeepsCallerGlobals PROPERTIES
+        ENVIRONMENT_MODIFICATION "${_test_env_mod}")
+endif()
+
 if(BUILD_PART)
     add_test(
         NAME PythonModelingSignalHandlers
