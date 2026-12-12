@@ -107,6 +107,7 @@ int numDigits(int number)
 struct NODE
 {
     float x, y, z;
+    PointIndex index {};
 };
 struct TRIA
 {
@@ -1248,16 +1249,26 @@ bool MeshInput::LoadNastran(std::istream& input)
 
     // Applying the nodes
     vVertices.reserve(mNode.size());
-    for (const auto& MI : mNode) {
+    for (auto& MI : mNode) {
+        MI.second.index = static_cast<PointIndex>(vVertices.size());
         vVertices.push_back(Base::Vector3f(MI.second.x, MI.second.y, MI.second.z));
     }
 
     // Converting data to Mesh. Negative conversion for right orientation of normal-vectors.
     vTriangle.reserve(mTria.size());
     for (const auto& MI : mTria) {
-        clMeshFacet._aulPoints[0] = MI.second.iV[1];
-        clMeshFacet._aulPoints[1] = MI.second.iV[0];
-        clMeshFacet._aulPoints[2] = MI.second.iV[2];
+        auto it0 = mNode.find(MI.second.iV[1]);
+        auto it1 = mNode.find(MI.second.iV[0]);
+        auto it2 = mNode.find(MI.second.iV[2]);
+        if (it0 == mNode.end() || it1 == mNode.end() || it2 == mNode.end()) {
+            Base::Console().error(
+                "CTRIA3 element refers to a node that does not exist, or could not be read.\n"
+            );
+            return false;
+        }
+        clMeshFacet._aulPoints[0] = it0->second.index;
+        clMeshFacet._aulPoints[1] = it1->second.index;
+        clMeshFacet._aulPoints[2] = it2->second.index;
         vTriangle.push_back(clMeshFacet);
     }
 
