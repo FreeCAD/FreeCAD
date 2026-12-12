@@ -96,6 +96,7 @@ struct DocumentP
     bool _editWantsRestorePrevious;
     int _editMode;
     int _editModePrevious;
+    bool _editInOpenDialog;
     ViewProvider* _editViewProvider;
     ViewProvider* _editViewProviderPrevious;
     App::DocumentObject* _editingObject;
@@ -475,6 +476,7 @@ Document::Document(App::Document* pcDocument, Application* app)
     d->_editingViewer = nullptr;
     d->_editMode = 0;
     d->_editModePrevious = 0;
+    d->_editInOpenDialog = false;
     d->_editWantsRestore = false;
     d->_editWantsRestorePrevious = false;
 
@@ -713,6 +715,10 @@ bool Document::trySetEdit(Gui::ViewProvider* p, int ModNum, const char* subname)
 
     Application::Instance->setEditDocument(this);
 
+    // a Transform dragger started inside an open task panel: that panel owns the transaction
+    d->_editInOpenDialog = ModNum == ViewProvider::Transform
+        && Control().activeDialog(getDocument()) != nullptr;
+
     if (!d->tryStartEditing(vp, obj, _subname.c_str(), ModNum)) {
         d->setDocumentNameOfTaskDialog(getDocument());
         return false;
@@ -790,7 +796,11 @@ void Document::_resetEdit()
         // resetEdit() above calls into Application->unsetEditDocument() which
         // will prevent recursive calling.
 
-        App::GetApplication().commitTransaction(getDocument()->getBookedTransactionID());
+        // a dragger started inside an open task panel leaves its transaction to that panel
+        if (!d->_editInOpenDialog) {
+            App::GetApplication().commitTransaction(getDocument()->getBookedTransactionID());
+        }
+        d->_editInOpenDialog = false;
     }
     d->_editViewProviderParent = nullptr;
     d->_editingViewer = nullptr;
