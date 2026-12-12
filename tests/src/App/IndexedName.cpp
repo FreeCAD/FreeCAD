@@ -2,8 +2,9 @@
 
 #include <gtest/gtest.h>
 
-#include "App/ByteArray.h"
 #include "App/IndexedName.h"
+
+#include <Base/BytesView.h>
 
 #include <sstream>
 
@@ -127,6 +128,45 @@ TEST_F(IndexedNameTest, constructionNumberInName)
     EXPECT_STREQ(indexedName.getType(), "");
 }
 
+// An explicit index does not make a rejected name valid
+TEST_F(IndexedNameTest, nameAndIndexConstructionRejectedName)
+{
+    for (const char* name : {"12", "", "INVALID42NAME"}) {
+        // Act
+        auto indexedName = Data::IndexedName(name, 5);
+
+        // Assert
+        EXPECT_TRUE(indexedName.isNull()) << "name " << name;
+        EXPECT_EQ(indexedName.getIndex(), 0) << "name " << name;
+    }
+}
+
+TEST_F(IndexedNameTest, constructionIndexOverflowIsRejected)
+{
+    // Act
+    auto overflow = Data::IndexedName("EDGE99999999999", allowedTypes, false);
+    auto largest = Data::IndexedName("EDGE2147483647", allowedTypes, false);
+
+    // Assert
+    EXPECT_STREQ(overflow.getType(), "");
+    EXPECT_EQ(overflow.getIndex(), 0);
+    EXPECT_STREQ(largest.getType(), "EDGE");
+    EXPECT_EQ(largest.getIndex(), 2147483647);
+}
+
+TEST_F(IndexedNameTest, constructionIndexStopsAtLength)
+{
+    // Arrange: raw data is not terminated where the name ends
+    const std::string text {"EDGE123"};
+
+    // Act
+    auto indexedName = Data::IndexedName(Base::asBytes(text.data(), 5));
+
+    // Assert
+    EXPECT_STREQ(indexedName.getType(), "EDGE");
+    EXPECT_EQ(indexedName.getIndex(), 1);
+}
+
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
 {
     // Act
@@ -139,15 +179,24 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
     // Act
     indexedName = Data::IndexedName("EDGES_ARE_REALLY_GREAT19", allowedTypes, false);
 
-    // Assert
+    // Assert: a rejected type yields a null name, without the index
     EXPECT_STREQ(indexedName.getType(), "");
-    EXPECT_EQ(indexedName.getIndex(), 19);
+    EXPECT_EQ(indexedName.getIndex(), 0);
 
     // Act
     indexedName = Data::IndexedName("NOT_IN_THE_LIST42", allowedTypes, false);
 
     // Assert
     EXPECT_STREQ(indexedName.getType(), "");
+    EXPECT_EQ(indexedName.getIndex(), 0);
+
+    // Act: a prefix of an allowed type is not that type
+    indexedName = Data::IndexedName("ED19", allowedTypes, false);
+
+    // Assert
+    EXPECT_STREQ(indexedName.getType(), "");
+    EXPECT_EQ(indexedName.getIndex(), 0);
+    EXPECT_EQ(indexedName.toString(), "");
 }
 
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithAllowOthers)
@@ -158,6 +207,21 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionWithAllowOthers)
     // Assert
     EXPECT_STREQ(indexedName.getType(), "NOT_IN_THE_LIST");
     EXPECT_EQ(indexedName.getIndex(), 42);
+}
+
+// A bare number has no type: it is a null name, without the index, whether or not other types
+// are allowed
+TEST_F(IndexedNameTest, nameAndTypeListConstructionBareNumber)
+{
+    for (const bool allowOthers : {false, true}) {
+        // Act
+        auto indexedName = Data::IndexedName("12", allowedTypes, allowOthers);
+
+        // Assert
+        EXPECT_TRUE(indexedName.isNull()) << "allowOthers " << allowOthers;
+        EXPECT_STREQ(indexedName.getType(), "") << "allowOthers " << allowOthers;
+        EXPECT_EQ(indexedName.getIndex(), 0) << "allowOthers " << allowOthers;
+    }
 }
 
 // Check that the same memory location is used for two names that are not in the allowedTypes list
@@ -174,10 +238,10 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionReusedMemoryCheck)
 TEST_F(IndexedNameTest, byteArrayConstruction)
 {
     // Arrange
-    QByteArray qba {"EDGE42"};
+    const std::string bytes {"EDGE42"};
 
     // Act
-    auto indexedName = Data::IndexedName(qba);
+    auto indexedName = Data::IndexedName(Base::asBytes(bytes.data(), bytes.size()));
 
     // Assert
     EXPECT_STREQ(indexedName.getType(), "EDGE");
@@ -486,120 +550,6 @@ TEST_F(IndexedNameTest, assignmentOperator)
 
     // Assert
     EXPECT_EQ(indexedName1, indexedName2);
-}
-
-
-class ByteArrayTest: public ::testing::Test
-{
-protected:
-    // void SetUp() override {}
-
-    // void TearDown() override {}
-};
-
-TEST_F(ByteArrayTest, QByteArrayConstruction)
-{
-    // Arrange
-    QByteArray testQBA("Data in a QByteArray");
-
-    // Act
-    Data::ByteArray testByteArray(testQBA);
-
-    // Assert
-    EXPECT_EQ(testQBA, testByteArray.bytes);
-}
-
-TEST_F(ByteArrayTest, CopyConstruction)
-{
-    // Arrange
-    QByteArray testQBA("Data in a QByteArray");
-    Data::ByteArray originalByteArray(testQBA);
-
-    // Act
-    // NOLINTNEXTLINE performance-unnecessary-copy-initialization
-    Data::ByteArray copiedByteArray(originalByteArray);
-
-    // Assert
-    EXPECT_EQ(originalByteArray, copiedByteArray);
-}
-
-TEST_F(ByteArrayTest, MoveConstruction)
-{
-    // Arrange
-    QByteArray testQBA("Data in a QByteArray");
-    Data::ByteArray originalByteArray(testQBA);
-    const auto* originalDataLocation = originalByteArray.bytes.constData();
-
-    // Act
-    Data::ByteArray copiedByteArray(std::move(originalByteArray));
-
-    // Assert
-    EXPECT_EQ(testQBA, copiedByteArray.bytes);
-    EXPECT_EQ(originalDataLocation, copiedByteArray.bytes.constData());
-}
-
-TEST_F(ByteArrayTest, ensureUnshared)
-{
-    // Arrange
-    QByteArray testQBA("Data in a QByteArray");
-    Data::ByteArray originalByteArray(testQBA);
-    const auto* originalDataLocation = originalByteArray.bytes.constData();
-    Data::ByteArray copiedByteArray(originalByteArray);
-
-    // Act
-    copiedByteArray.ensureUnshared();
-
-    // Assert
-    EXPECT_EQ(testQBA, copiedByteArray.bytes);
-    EXPECT_NE(originalDataLocation, copiedByteArray.bytes.constData());
-}
-
-TEST_F(ByteArrayTest, equalityOperator)
-{
-    // Arrange
-    QByteArray testQBA1("Data in a QByteArray");
-    QByteArray testQBA2("Data in a QByteArray");
-    QByteArray testQBA3("Not the same data in a QByteArray");
-    Data::ByteArray byteArray1(testQBA1);
-    Data::ByteArray byteArray2(testQBA2);
-    Data::ByteArray byteArray3(testQBA3);
-
-    // Act & Assert
-    EXPECT_TRUE(byteArray1 == byteArray2);
-    EXPECT_FALSE(byteArray1 == byteArray3);
-}
-
-TEST_F(ByteArrayTest, assignmentOperator)
-{
-    // Arrange
-    QByteArray testQBA1("Data in a QByteArray");
-    QByteArray testQBA2("Different data in a QByteArray");
-    Data::ByteArray originalByteArray(testQBA1);
-    Data::ByteArray newByteArray(testQBA2);
-    ASSERT_FALSE(originalByteArray == newByteArray);
-
-    // Act
-    newByteArray = originalByteArray;
-
-    // Assert
-    EXPECT_TRUE(originalByteArray == newByteArray);
-}
-
-TEST_F(ByteArrayTest, moveAssignmentOperator)
-{
-    // Arrange
-    QByteArray testQBA1("Data in a QByteArray");
-    QByteArray testQBA2("Different data in a QByteArray");
-    Data::ByteArray originalByteArray(testQBA1);
-    const auto* originalByteArrayLocation = originalByteArray.bytes.constData();
-    Data::ByteArray newByteArray(testQBA2);
-    ASSERT_FALSE(originalByteArray == newByteArray);
-
-    // Act
-    newByteArray = std::move(originalByteArray);
-
-    // Assert
-    EXPECT_EQ(originalByteArrayLocation, newByteArray.bytes.constData());
 }
 
 // NOLINTEND(readability-magic-numbers)

@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
-// SPDX-FileCopyrightText: 2022 Zheng Lei
-// SPDX-FileCopyrightText: 2023 FreeCAD Project Association
+// SPDX-FileCopyrightText: 2026 The FreeCAD project association AISBL
 // SPDX-FileNotice: Part of the FreeCAD project.
-
 /******************************************************************************
  *                                                                            *
  *   FreeCAD is free software: you can redistribute it and/or modify          *
@@ -20,4 +18,22 @@
  *                                                                            *
  ******************************************************************************/
 
-#include "ByteArray.h"
+#pragma once
+
+#include <array>
+#include <cstdint>
+#include <string>
+
+#include <FCGlobal.h>
+
+#include <Base/BytesView.h>
+
+namespace Base
+{
+
+BaseExport std::array<std::uint8_t, 20> sha1Digest(BytesView bytes) noexcept;
+
+/// Return the lowercase hexadecimal SHA-1 digest of a byte sequence.
+BaseExport std::string sha1HexDigest(BytesView bytes);
+
+}  // namespace Base
