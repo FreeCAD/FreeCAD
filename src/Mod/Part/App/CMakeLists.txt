@@ -600,13 +600,13 @@ SET(Part_SRCS
     ImportStep.h
     Interface.cpp
     Interface.h
+    OcctFaultHandler.cpp
+    OcctFaultHandler.h
     PreCompiled.h
     ProgressIndicator.cpp
     ProgressIndicator.h
     Services.cpp
     Services.h
-    SignalException.cpp
-    SignalException.h
     TopoShape.cpp
     TopoShape.h
     TopoShapeCache.cpp
@@ -664,6 +664,10 @@ target_link_libraries(Part ${Part_LIBS})
 if (MSVC)
     target_compile_definitions(Part PRIVATE WIN32_LEAN_AND_MEAN)
     target_compile_options(Part PRIVATE /wd4251 /wd4275)
+endif()
+if (APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    # OCC_CATCH_SIGNALS sets up a jump target only with this; see OcctFaultHandler.cpp
+    target_compile_definitions(Part PRIVATE OCC_CONVERT_SIGNALS)
 endif()
 
 target_compile_warn_error(Part)

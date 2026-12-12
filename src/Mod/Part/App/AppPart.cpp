@@ -120,6 +120,7 @@
 #include "ImportStep.h"
 #include "LinePy.h"
 #include "LineSegmentPy.h"
+#include "OcctFaultHandler.h"
 #include "OffsetCurvePy.h"
 #include "OffsetSurfacePy.h"
 #include "ParabolaPy.h"
@@ -239,14 +240,7 @@ PyMOD_INIT_FUNC(Part)
     }
     Base::Console().log("Module: Part\n");
 
-    // This is highly experimental and we should keep an eye on it
-    // if we have mysterious crashes
-    // The argument must be 'Standard_False' to avoid FPE caused by
-    // Python's cmath module.
-    // For Linux use segmentation_fault_handler in Application.cpp
-#if !defined(_DEBUG) && !defined(FC_OS_LINUX)
-    //OSD::SetSignal(Standard_False);
-#endif
+    Part::installOcctFaultHandlers();
 
     PyObject* partModule = Part::initModule();
     Base::Console().log("Loading Part module... done\n");

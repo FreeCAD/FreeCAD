@@ -23,10 +23,15 @@
 
 from __future__ import division
 from math import pi
+import pathlib
+import sys
 import unittest
 
 import FreeCAD
+import Part
 import TestSketcherApp
+
+FIXTURE_PATH = pathlib.Path(__file__).parent / "Fixtures"
 
 
 class TestFillet(unittest.TestCase):
@@ -214,6 +219,39 @@ class TestFillet(unittest.TestCase):
         self.assertEqual(fillet.Base[0].Name, restored_pad.Name)
         self.assertTrue(fillet.isValid())
         self.assertAlmostEqual(body.Shape.BoundBox.XMax, 12)
+
+    @unittest.skipUnless(
+        sys.platform.startswith("linux") or sys.platform == "darwin",
+        "Only Linux and macOS install the OCCT fault handler",
+    )
+    def testOversizedFilletFailsWithoutCrash(self):
+        # OCCT#1822 segfaults in ChFi3d_FilBuilder::PerformTwoCorner for this input (FreeCAD#25134).
+        # This cannot see whether the fault happened; OcctFaultHandler gtests inject one to prove it.
+        shape = Part.Shape()
+        shape.read(str(FIXTURE_PATH / "oversized-fillet-25134.brep"))
+        base = self.Doc.addObject("Part::Feature", "Base")
+        base.Shape = shape
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        body.BaseFeature = base
+        self.Doc.recompute()
+
+        fillet = self.Doc.addObject("PartDesign::Fillet", "Fillet")
+        fillet.Base = (body.Group[0], ["Edge4", "Edge7", "Edge21", "Edge10"])
+        fillet.Radius = 35.0
+        body.addObject(fillet)
+        self.Doc.recompute()
+        self.assertFalse(fillet.isValid())
+
+        # A second fault checks that OCCT's handler chain survived the first one.
+        fillet.touch()
+        self.Doc.recompute()
+        self.assertFalse(fillet.isValid())
+
+        fillet.Radius = 1.0
+        self.Doc.recompute()
+        self.assertTrue(fillet.isValid())
+        self.assertTrue(fillet.Shape.isValid())
+        self.assertLess(fillet.Shape.Volume, shape.Volume)
 
     def tearDown(self):
         # closing doc
