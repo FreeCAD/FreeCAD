@@ -268,12 +268,12 @@ class PathDressupTagTaskPanel:
         # the base operation's frame.
         if point:
             point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
-        if point and obj and self.obj.Proxy.pointIsOnPath(self.obj, point):
+        if point and self.obj.Proxy.pointIsOnPath(self.obj, point):
             Path.Log.info(f"addNewTagAt({point.x:.2f}, {point.y:.2f})")
             self.Positions.append(FreeCAD.Vector(point.x, point.y, 0))
             self.updateTagsView()
         else:
-            Path.Log.notice(f"ignore new tag at {point} (obj={obj}, on-path=0")
+            Path.Log.notice(f"ignore new tag at {point}")
 
     def addNewTag(self):
         self.tags = self.getTags(True)
