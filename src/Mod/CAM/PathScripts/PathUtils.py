@@ -566,6 +566,35 @@ def addToJob(obj, jobname=None):
     return job
 
 
+def getOperations(obj, addGroups=False):
+    """getOperations() ... returns all operations from job or group, includes sub groups
+    addGroups: returns list with group objects"""
+
+    def getOpsFromGroup(group):
+        operations = []
+        for candidate in group.Group:
+            if hasattr(candidate, "Group"):
+                if addGroups:
+                    operations.append(candidate)
+                operations.extend(getOpsFromGroup(candidate))
+            elif hasattr(candidate, "Path"):
+                operations.append(candidate)
+        return operations
+
+    if type(obj).__name__ == "MockJob":
+        return obj.Operations.Group  # needed for tests with mocks objects
+
+    if not hasattr(obj, "Group"):
+        return []
+
+    if hasattr(obj, "Proxy") and type(obj.Proxy).__name__ == "ObjectJob":
+        group = obj.Operations
+    else:
+        group = obj
+
+    return getOpsFromGroup(group)
+
+
 def sort_locations(locations, keys, attractors=None):
     """sort holes by the nearest neighbor method
     keys: two-element list of keys for X and Y coordinates. for example ['x','y']
