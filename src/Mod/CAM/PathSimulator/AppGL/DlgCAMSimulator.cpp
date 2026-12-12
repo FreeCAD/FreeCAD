@@ -22,21 +22,29 @@
 
 #include "DlgCAMSimulator.h"
 
+#include "CAMSettings.h"
 #include "Dummy3DViewer.h"
 #include "GuiDisplay.h"
 #include "MillSimulation.h"
 #include "ViewCAMSimulator.h"
-#include <App/Application.h>
+#include <atomic>
 #include <Base/Matrix.h>
 #include <Base/Placement.h>
 #include <Base/Rotation.h>
 #include <Gui/View3DInventorViewer.h>
 #include <Inventor/nodes/SoCamera.h>
+#include <QMetaMethod>
+#include <QPointer>
+#include <QRegularExpression>
+#include <QScreen>
 #include <QSurfaceFormat>
 #include <BRepTools.hxx>
+#include <chrono>
 #include <deque>
 #include <limits>
 #include <numeric>
+#include <string>
+#include <utility>
 
 // include this last as the defines can mess up other includes
 #include "OpenGlWrapper.h"
@@ -46,6 +54,58 @@ using namespace std::literals;
 namespace CAMSimulator
 {
 
+namespace
+{
+
+// Base::Matrix4D is row-major, linmath is column-major: transpose while copying
+void placementToMatrix(const Base::Placement& placement, mat4x4 out)
+{
+    const Base::Matrix4D mat = placement.toMatrix();
+    for (int c = 0; c < 4; c++) {
+        for (int r = 0; r < 4; r++) {
+            out[c][r] = (float)mat[r][c];
+        }
+    }
+}
+
+// A panel switch passed straight to the simulation. kept: the preference it is kept in between
+// sessions and its place in the state, none for the compare view (ViewItems keeps it). drive:
+// the signal the panel sends, the simulation's setter it calls, and whether that redraws at once.
+struct ViewSwitch
+{
+    struct
+    {
+        const char* key = nullptr;
+        bool MillSimulationState::* state = nullptr;
+    } kept;
+    struct
+    {
+        void (GuiDisplay::*changed)(bool) = nullptr;
+        void (MillSimulation::*apply)(bool) = nullptr;
+        bool redraw = false;
+    } drive;
+};
+
+const ViewSwitch ViewSwitches[] = {
+    {{"ViewPath", &MillSimulationState::mViewPath},
+     {&GuiDisplay::pathVisibleChanged, &MillSimulation::SetPathVisible}},
+    {{"AmbientOcclusion", &MillSimulationState::mViewSSAO},
+     {&GuiDisplay::ssaoEnableChanged, &MillSimulation::EnableSsao}},
+    {{"Outlines", &MillSimulationState::mViewEdges},
+     {&GuiDisplay::edgesEnableChanged, &MillSimulation::EnableEdges}},
+    {{"Antialias", &MillSimulationState::mAntialias},
+     {&GuiDisplay::antialiasEnableChanged, &MillSimulation::EnableAntialias}},
+    {{"TablePose", &MillSimulationState::mViewTablePose},
+     {&GuiDisplay::tablePoseEnableChanged, &MillSimulation::EnableTablePose}},
+    {{"Axes", &MillSimulationState::mViewAxes},
+     {&GuiDisplay::axesEnableChanged, &MillSimulation::EnableAxes, true}},
+    {{"PauseAtStops", &MillSimulationState::mPauseAtStops},
+     {&GuiDisplay::pauseAtStopsChanged, &MillSimulation::EnablePauseAtStops}},
+    {{"PauseAtToolChanges", &MillSimulationState::mPauseAtToolChanges},
+     {&GuiDisplay::pauseAtToolChangesChanged, &MillSimulation::EnablePauseAtToolChanges}},
+};
+
+}  // namespace
 float SimShape::maxDimension() const
 {
     float xmin = NAN, ymin = NAN, zmin = NAN;
@@ -53,12 +113,12 @@ float SimShape::maxDimension() const
 
     for (const auto& v : verts) {
         xmin = std::fmin(xmin, v.x);
-        ymin = std::fmin(ymin, v.x);
-        zmin = std::fmin(zmin, v.x);
+        ymin = std::fmin(ymin, v.y);
+        zmin = std::fmin(zmin, v.z);
 
         xmax = std::fmax(xmax, v.x);
-        ymax = std::fmax(ymax, v.x);
-        zmax = std::fmax(zmax, v.x);
+        ymax = std::fmax(ymax, v.y);
+        zmax = std::fmax(zmax, v.z);
     }
 
     const float xsize = xmax - xmin;
@@ -84,6 +144,33 @@ DlgCAMSimulator::DlgCAMSimulator(QWidget* parent)
     setMouseTracking(true);
 
     mMillSimulator.reset(new MillSimulation);
+    // restore the switches from last time
+    MillSimulationState state = mMillSimulator->GetState();
+    loadViewState(state);
+    mState = std::make_unique<MillSimulationState>(state);
+}
+
+void DlgCAMSimulator::loadViewState(MillSimulationState& state)
+{
+    const ParameterGrp::handle p = SimulatorParams();
+    state.mViewItems = (int)p->GetInt("ViewItems", state.mViewItems);
+    for (const ViewSwitch& s : ViewSwitches) {
+        if (s.kept.key != nullptr) {
+            state.*s.kept.state = p->GetBool(s.kept.key, state.*s.kept.state);
+        }
+    }
+}
+
+void DlgCAMSimulator::saveViewState()
+{
+    const MillSimulationState& state = mMillSimulator->GetState();
+    const ParameterGrp::handle p = SimulatorParams();
+    p->SetInt("ViewItems", state.mViewItems);
+    for (const ViewSwitch& s : ViewSwitches) {
+        if (s.kept.key != nullptr) {
+            p->SetBool(s.kept.key, state.*s.kept.state);
+        }
+    }
 }
 
 DlgCAMSimulator::~DlgCAMSimulator()
@@ -97,19 +184,18 @@ void DlgCAMSimulator::connectTo(GuiDisplay& gui, Dummy3DViewer& dv)
     // connect to gui
 
     mGui = &gui;
-    if (mBackground.isValid()) {
-        mGui->setBackgroundColor(mBackground);
-    }
+    mShownTimes = -1;
     updateGui();
 
     connect(&gui, &GuiDisplay::play, this, [this](bool b) { mMillSimulator->SetPlaying(b); });
 
     connect(&gui, &GuiDisplay::singleStep, this, [this] { mMillSimulator->SingleStep(); });
+    connect(&gui, &GuiDisplay::stepLine, this, [this] { mMillSimulator->StepLine(); });
 
     connect(&gui, &GuiDisplay::nextMark, this, [this] { mMillSimulator->SkipToNextMark(); });
     connect(&gui, &GuiDisplay::previousMark, this, [this] { mMillSimulator->SkipToPreviousMark(); });
 
-    connect(&gui, &GuiDisplay::speedChanged, this, [this](int speed) {
+    connect(&gui, &GuiDisplay::speedChanged, this, [this](float speed) {
         mMillSimulator->SetSpeed(speed);
     });
 
@@ -118,25 +204,47 @@ void DlgCAMSimulator::connectTo(GuiDisplay& gui, Dummy3DViewer& dv)
     });
 
     connect(&gui, &GuiDisplay::rotateEnableChanged, this, &DlgCAMSimulator::setRotateEnabled);
-
-    connect(&gui, &GuiDisplay::pathVisibleChanged, this, [this](bool b) {
-        mMillSimulator->SetPathVisible(b);
+    connect(&gui, &GuiDisplay::programLineClicked, this, [this](int line) {
+        mMillSimulator->JumpToLine(line);
+        update();
     });
-
-    connect(&gui, &GuiDisplay::ssaoEnableChanged, this, [this](bool b) {
-        mMillSimulator->EnableSsao(b);
-    });
-
-    connect(&gui, &GuiDisplay::tablePoseEnableChanged, this, [this](bool b) {
-        mMillSimulator->EnableTablePose(b);
-    });
-
     connect(&gui, &GuiDisplay::stockVisibleChanged, this, &DlgCAMSimulator::setStockVisible);
     connect(&gui, &GuiDisplay::baseVisibleChanged, this, &DlgCAMSimulator::setBaseVisible);
+
+    // apply each switch, then save it for next time
+    for (const ViewSwitch& s : ViewSwitches) {
+        connect(&gui, s.drive.changed, this, [this, &s](bool b) {
+            (mMillSimulator.get()->*s.drive.apply)(b);
+            if (s.drive.redraw) {
+                update();
+            }
+            saveViewState();
+        });
+    }
+    auto keep = [this] {
+        saveViewState();
+    };
+    for (auto signal : {&GuiDisplay::stockVisibleChanged, &GuiDisplay::baseVisibleChanged}) {
+        connect(&gui, signal, this, keep);
+    }
+    // every control changes what is shown: draw it (after the connections above apply it)
+    const QMetaObject* controls = gui.metaObject();
+    const QMetaMethod wakeMethod = metaObject()->method(metaObject()->indexOfSlot("wake()"));
+    for (int i = controls->methodOffset(); i < controls->methodCount(); i++) {
+        if (controls->method(i).methodType() == QMetaMethod::Signal) {
+            connect(&gui, controls->method(i), this, wakeMethod);
+        }
+    }
 
     // connect to dummy viewer
 
     mDummyViewer = &dv;
+    // the camera moved, or the NaviCube changed
+    dv.setChangedCallback([self = QPointer<DlgCAMSimulator>(this)] {
+        if (self) {
+            self->wake();
+        }
+    });
 
     mDummyViewer->setStockVisible(mMillSimulator->IsStockVisible());
     mDummyViewer->setBaseVisible(mMillSimulator->IsBaseVisible());
@@ -159,6 +267,8 @@ void DlgCAMSimulator::updateGui()
 
     const auto state = mMillSimulator->GetState();
 
+    // the readout box and the program listing wait for the simulation to be ready
+    mGui->setReady(state.mNPathSteps > 0);
     mGui->setPlaying(state.mSimPlaying);
     mGui->setSpeed(state.mSimSpeed);
 
@@ -166,14 +276,60 @@ void DlgCAMSimulator::updateGui()
     mGui->setStage(stage, state.mNTotalSteps);
     mGui->setTime(state.mSimTime, state.mTotalTime);
     mGui->setOperationStarts(mMillSimulator->GetOperationStarts());
-    mGui->setOperation(QString::fromStdString(mMillSimulator->GetCurrentOperation()));
+    int opCount = 0;
+    const int opIndex = mMillSimulator->GetCurrentOperationIndex(opCount);
+    mGui->setOperation(QString::fromStdString(mMillSimulator->GetCurrentOperation()), opIndex, opCount);
+    // the bars measure the feed and spindle against the program's fastest; these and the
+    // pauses change only when the program is timed
+    if (mMillSimulator->TimesComputed() != mShownTimes) {
+        mShownTimes = mMillSimulator->TimesComputed();
+        mGui->setRates(mMillSimulator->GetFastestFeed(), mMillSimulator->GetFastestSpindle());
+        mGui->setPauses(mMillSimulator->GetPauses(false), mMillSimulator->GetPauses(true));
+    }
+    // the tool in the spindle, named as the Job names it (the first of its number is the one
+    // used), and the tool the next change takes
+    const int next = opIndex >= 0 && opIndex < (int)mOpNextTools.size() ? mOpNextTools[opIndex] : 0;
+    const EndMill* tool = mMillSimulator->GetCurrentTool();
+    if (tool != nullptr) {
+        const auto named = std::ranges::find(mTools, tool->toolId, &SimTool::id);
+        const bool known = named != mTools.end();
+        mGui->setTool(
+            tool->toolId,
+            QString::fromStdString(known ? named->name : std::string()),
+            tool->radius * 2,
+            next
+        );
+    }
+    else {
+        mGui->setTool(-1, {}, 0, 0);
+    }
+    mGui->setSpindle(state.mCurSpindle);
 
     QStringList axisNames;
     for (const SimRotaryAxis& axis : mMillSimulator->GetRotaryAxes()) {
         axisNames << QString::fromStdString(axis.name);
     }
     mGui->setRotaryTurns(mMillSimulator->GetRotaryTurns(), axisNames);
-    // the feed readout, or the rotary axis angles while an index turn is in progress
+    // the tool tip and rotary positions, as a machine's display reads them, and how far the
+    // move still goes
+    vec3 tip;
+    std::vector<float> turned;
+    if (mMillSimulator->GetCurrentPosition(tip, turned)) {
+        vec3 toGo = {0, 0, 0};
+        std::vector<float> turnsToGo;
+        mMillSimulator->GetDistanceToGo(toGo, turnsToGo);
+        mGui->setPosition(
+            {tip[0], tip[1], tip[2]},
+            axisNames,
+            turned,
+            {toGo[0], toGo[1], toGo[2]},
+            turnsToGo
+        );
+    }
+    else {
+        mGui->setPosition({}, axisNames, {}, {}, {});
+    }
+    // the rotary angles during an index turn, else the feed
     std::vector<float> angles;
     if (mMillSimulator->GetIndexAngles(angles)) {
         mGui->showIndexAngles(axisNames, angles);
@@ -185,9 +341,55 @@ void DlgCAMSimulator::updateGui()
     mGui->setStockVisible(state.mViewItems & VIEWITEM_SIMULATION);
     mGui->setBaseVisible(state.mViewItems & VIEWITEM_BASE_SHAPE);
 
-    mGui->setPathVisible(state.mViewPath);
-    mGui->setSsaoEnabled(state.mViewSSAO);
-    mGui->setTablePoseEnabled(state.mViewTablePose);
+    // the plain switch buttons; setSwitch passes over the rest, which have setters of their own
+    for (const ViewSwitch& s : ViewSwitches) {
+        if (s.kept.state != nullptr) {
+            mGui->setSwitch(s.drive.changed, state.*s.kept.state);
+        }
+    }
+    mGui->setTablePose(state.mViewTablePose);
+    // the listing, with the current line and the lines that hit something
+    if (mListingChanged) {
+        QStringList rows;
+        rows.reserve((int)mListing.size());
+        // show numbers to three places, as a post writes them
+        static const QRegularExpression number(QStringLiteral("([A-Z])(-?\\d+\\.\\d+)"));
+        // numbered as listed: the lines left out take no number
+        int listed = 0;
+        for (size_t r = 0; r < mListing.size(); r++) {
+            QString text = QString::fromStdString(mListing[r]);
+            if (mListingLines[r] < 0) {
+                rows << QStringLiteral("== %1 ==").arg(text);
+                continue;
+            }
+            QString shown;
+            qsizetype from = 0;
+            for (auto it = number.globalMatch(text); it.hasNext();) {
+                const QRegularExpressionMatch m = it.next();
+                shown += text.mid(from, m.capturedStart() - from) + m.captured(1);
+                QString value = QString::number(m.captured(2).toDouble(), 'f', 3);
+                while (value.endsWith(QLatin1Char('0'))) {
+                    value.chop(1);
+                }
+                if (value.endsWith(QLatin1Char('.'))) {
+                    value.chop(1);
+                }
+                shown += value == QLatin1String("-0") ? QStringLiteral("0") : value;
+                from = m.capturedEnd();
+            }
+            shown += text.mid(from);
+            rows << QStringLiteral("N%1  %2").arg(++listed).arg(shown);
+        }
+        mGui->setProgram(rows, mListingLines);
+        mListingChanged = false;
+        mListedLine = -2;
+    }
+    const int line = mMillSimulator->GetCurrentLine();
+    if (line != mListedLine) {
+        mGui->setProgramLine(line);
+        mListedLine = line;
+    }
+    // the frame rate only with DebugFps on, where every frame is drawn
     mGui->setFps(mFps, mDebugFps);
 
     if (mDummyViewer && !mDummyViewer->isAnimating()) {
@@ -211,7 +413,9 @@ void DlgCAMSimulator::cloneFrom(const DlgCAMSimulator& from)
     mStock.needsUpdate = true;
 
     mBase = from.mBase;
-    mBase.needsUpdate = true;
+    mBaseNeedsUpdate = true;
+
+    setWorkZero(from.mWorkZero);
 
     const auto state = from.mMillSimulator->GetState();
     mState = std::make_unique<MillSimulationState>(state);
@@ -230,23 +434,29 @@ void DlgCAMSimulator::setAnimating(bool animating)
 
     mAnimating = animating;
 
-    if (animating && mAnimatingTimer == 0) {
-        mAnimatingTimer = startTimer(0);
+    if (animating) {
+        wake();
     }
-    else if (!animating && mAnimatingTimer != 0) {
+    else if (mAnimatingTimer != 0) {
         killTimer(mAnimatingTimer);
         mAnimatingTimer = 0;
+    }
+}
+
+void DlgCAMSimulator::wake()
+{
+    mFrameWanted = true;
+    if (mAnimating && mAnimatingTimer == 0) {
+        mAnimatingTimer = startTimer(0);
     }
 }
 
 void DlgCAMSimulator::startSimulation(const Part::TopoShape& stock, float quality)
 {
     mQuality = quality;
-    // a debugging switch, set only in the parameter editor
-    mDebugFps = App::GetApplication()
-                    .GetParameterGroupByPath("User parameter:BaseApp/Preferences/Mod/CAM/Simulator")
-                    ->GetBool("DebugFps", false);
     mNeedsInitialize = true;
+    // a debugging switch, set only in the parameter editor
+    mDebugFps = SimulatorParams()->GetBool("DebugFps", false);
 
     setStockShape(stock, 1);
     setAnimating(true);
@@ -261,22 +471,28 @@ void DlgCAMSimulator::resetSimulation()
     mGCode.clear();
     mTools.clear();
     mRotaryAxes.clear();
+    setWorkZero(Base::Placement());
     mStock = {};
-    mBase = {};
+    // a Job without a model leaves none of the last one's behind
+    mBase.clear();
+    mBaseNeedsUpdate = true;
 }
 
-void DlgCAMSimulator::addGcodeCommand(const char* cmd)
+void DlgCAMSimulator::addGcodeCommand(const char* cmd, bool listed)
 {
+    mHasProgram = true;
     SimGCode gcode;
     gcode.line = cmd;
+    gcode.listed = listed;
     mGCode.push_back(gcode);
 }
 
-void DlgCAMSimulator::beginOperation(const std::string& name)
+void DlgCAMSimulator::beginOperation(const std::string& name, int next)
 {
     SimGCode gcode;
     gcode.line = name;
     gcode.isOpStart = true;
+    gcode.nextTool = next;
     mGCode.push_back(gcode);
 }
 
@@ -285,22 +501,26 @@ void DlgCAMSimulator::setRotaryAxes(const std::vector<SimRotaryAxis>& axes)
     mRotaryAxes = axes;
 }
 
+void DlgCAMSimulator::setWorkZero(const Base::Placement& zero)
+{
+    mWorkZero = zero;
+    mat4x4 mat;
+    placementToMatrix(zero, mat);
+    mMillSimulator->mAxisIndicators.SetWorkZero(mat);
+}
+
 void DlgCAMSimulator::setFrame(
     const Base::Placement& placement,
     const Base::Rotation& pose,
     float indexRate,
-    const std::vector<float>& angles
+    const std::vector<float>& angles,
+    const Base::Placement& program
 )
 {
-    // Base::Matrix4D is row-major, linmath is column-major: transpose while copying
-    const Base::Matrix4D mat = placement.toMatrix();
     SimGCode gcode;
     gcode.isFrame = true;
-    for (int c = 0; c < 4; c++) {
-        for (int r = 0; r < 4; r++) {
-            gcode.frame.mat[c][r] = (float)mat[r][c];
-        }
-    }
+    placementToMatrix(placement, gcode.frame.mat);
+    placementToMatrix(program, gcode.frame.program);
     // Base::Rotation's quaternion order is x, y, z, w, the same as linmath's
     double q[4];
     placement.getRotation().getValue(q[0], q[1], q[2], q[3]);
@@ -320,14 +540,21 @@ void DlgCAMSimulator::addTool(
     const std::vector<float>& toolProfilePoints,
     int toolNumber,
     float diameter,
-    float resolution
+    float resolution,
+    const std::string& name
 )
 {
-    Q_UNUSED(resolution)
-
+    // the tool the operation uses; not listed: the post writes no such T word (an M6 changes the
+    // tool)
     std::string toolCmd = "T" + std::to_string(toolNumber);
-    addGcodeCommand(toolCmd.c_str());
-    mTools.emplace_back(toolProfilePoints, toolNumber, diameter);
+    addGcodeCommand(toolCmd.c_str(), false);
+    mTools.push_back({
+        toolProfilePoints,
+        toolNumber,
+        diameter,
+        resolution,
+        name,
+    });
 }
 
 static SimShape getMeshData(const Part::TopoShape& shape, float resolution)
@@ -387,6 +614,35 @@ static SimShape getMeshData(const Part::TopoShape& shape, float resolution)
     return ret;
 }
 
+namespace
+{
+
+
+// Meshes the shape face by face, grouping faces into pieces of at most MaxShortVertices.
+std::vector<SimShape> meshInPieces(const Part::TopoShape& shape, float resolution)
+{
+    std::vector<SimShape> pieces;
+    for (auto& face : shape.getSubTopoShapes(TopAbs_FACE)) {
+        SimShape mesh = getMeshData(face, resolution);
+        if (mesh.verts.empty()) {
+            continue;
+        }
+        if (pieces.empty()
+            || pieces.back().verts.size() + mesh.verts.size() > (size_t)MaxShortVertices) {
+            pieces.emplace_back();
+        }
+        SimShape& piece = pieces.back();
+        const auto offset = (GLushort)piece.verts.size();
+        piece.verts.insert(piece.verts.end(), mesh.verts.begin(), mesh.verts.end());
+        for (GLushort i : mesh.indices) {
+            piece.indices.push_back((GLushort)(i + offset));
+        }
+    }
+    return pieces;
+}
+
+}  // namespace
+
 void DlgCAMSimulator::setStockShape(const Part::TopoShape& shape, float resolution)
 {
     mStock = getMeshData(shape, resolution);
@@ -415,7 +671,8 @@ void DlgCAMSimulator::setStockVisible(bool b)
 
 void DlgCAMSimulator::setBaseShape(const Part::TopoShape& shape, float resolution)
 {
-    mBase = getMeshData(shape, resolution);
+    mBase = meshInPieces(shape, resolution);
+    mBaseNeedsUpdate = true;
 
     if (mDummyViewer) {
         mDummyViewer->setBaseShape(shape);
@@ -474,9 +731,12 @@ void DlgCAMSimulator::setBackgroundColor(const QColor& c)
 {
     mMillSimulator->SetBackgroundColor({c.redF(), c.greenF(), c.blueF()});
     mBackground = c;
-    if (mGui) {
-        mGui->setBackgroundColor(c);
-    }
+    update();
+}
+
+void DlgCAMSimulator::setAxisColors(unsigned long x, unsigned long y, unsigned long z, unsigned long origin)
+{
+    mMillSimulator->mAxisIndicators.SetColors(x, y, z, origin);
     update();
 }
 
@@ -487,15 +747,65 @@ void DlgCAMSimulator::setPathColor(const QColor& normal, const QColor& rapid)
     mMillSimulator->SetPathColor(vnormal, vrapid);
 }
 
+void DlgCAMSimulator::setSimColors(const std::vector<QColor>& colors)
+{
+    for (size_t i = 0; i < colors.size(); i++) {
+        const vec3 c = {(float)colors[i].redF(), (float)colors[i].greenF(), (float)colors[i].blueF()};
+        mMillSimulator->SetSimColor((int)i, c);
+    }
+    update();
+}
+
+bool DlgCAMSimulator::event(QEvent* event)
+{
+    const bool handled = QOpenGLWidget::event(event);
+    // The simulation draws every pixel of its area, so the widgets under it need no painting.
+    // Without this, while playing, Qt repaints all of that area on each frame a readout changes.
+    // A style sheet clears it when it polishes the widget, so it is set again after.
+    if (event->type() == QEvent::Polish || event->type() == QEvent::StyleChange) {
+        setAttribute(Qt::WA_OpaquePaintEvent);
+    }
+    return handled;
+}
+
 void DlgCAMSimulator::timerEvent(QTimerEvent* event)
 {
-    (void)event;
+    if (event->timerId() != mAnimatingTimer) {
+        QOpenGLWidget::timerEvent(event);
+        return;
+    }
 
-    update();
+    // with DebugFps on, every frame is drawn, so the frame rate shows how fast it draws
+    bool frame = std::exchange(mFrameWanted, false) || mMillSimulator->NeedsFrames() || mDebugFps;
 
-    // TODO: keep things simple for now, should probably only update gui if something changed
+    // The viewer underneath renders the NaviCube; paintGL() draws its image over the simulation,
+    // in place of the corner axis triad.
+    if (mDummyViewer && mDummyViewer->updateNaviCube()) {
+        mMillSimulator->mAxisIndicators.ShowCornerTriad(mDummyViewer->naviCubeImage().isNull());
+        frame = true;
+    }
 
-    updateGui();
+    if (frame) {
+        update();
+    }
+    else {
+        // Nothing moves: no frames until something changes (wake). The clock and the frame rate
+        // start afresh then.
+        killTimer(mAnimatingTimer);
+        mAnimatingTimer = 0;
+        mLastProcessSim = clock::time_point::min();
+        mShownLag = clock::duration::zero();
+        mFrameTimes.clear();
+        mFps = 0;
+    }
+
+    // The readouts a few times a second while playing, as each change repaints the controls.
+    const auto now = clock::now();
+    if (!mMillSimulator->GetState().mSimPlaying
+        || now - mGuiUpdated >= std::chrono::milliseconds(100)) {
+        mGuiUpdated = now;
+        updateGui();
+    }
 }
 
 void DlgCAMSimulator::updateResources()
@@ -506,6 +816,12 @@ void DlgCAMSimulator::updateResources()
         mMillSimulator->Clear();
         mLastGCode = 0;
         mNeedsClear = false;
+        mListing.clear();
+        mListingLines.clear();
+        mListedLineCount = 0;
+        mOpNextTools.clear();
+        mListingChanged = true;
+        mListedLine = -2;
     }
 
     // update gcode
@@ -517,9 +833,21 @@ void DlgCAMSimulator::updateResources()
         }
         else if (cmd.isOpStart) {
             mMillSimulator->BeginOperation(cmd.line);
+            mOpNextTools.push_back(cmd.nextTool);
+            // the listing groups lines under their operation's name
+            mListing.push_back(cmd.line);
+            mListingLines.push_back(-1);
+            mListingChanged = true;
         }
         else {
             mMillSimulator->AddGcodeLine(cmd.line.c_str());
+            // a line the program listing leaves out still counts, so later rows find their lines
+            if (cmd.listed) {
+                mListing.push_back(cmd.line);
+                mListingLines.push_back(mListedLineCount);
+                mListingChanged = true;
+            }
+            mListedLineCount++;
         }
     }
 
@@ -531,6 +859,15 @@ void DlgCAMSimulator::updateResources()
         if (!mMillSimulator->ToolExists(tool.id)) {
             mMillSimulator->AddTool(tool.profile, tool.id, tool.diameter);
         }
+    }
+
+    if (mBaseNeedsUpdate) {
+        std::vector<std::pair<std::vector<Vertex>, std::vector<GLushort>>> pieces;
+        for (const SimShape& piece : mBase) {
+            pieces.emplace_back(piece.verts, piece.indices);
+        }
+        mMillSimulator->SetBaseObject(pieces);
+        mBaseNeedsUpdate = false;
     }
 
     // initialize simulator
@@ -553,22 +890,23 @@ void DlgCAMSimulator::updateResources()
         mStock.needsUpdate = false;
     }
 
-    if (mBase.needsUpdate) {
-        mMillSimulator->SetBaseObject(mBase.verts, mBase.indices);
-        mBase.needsUpdate = false;
-    }
-
     // update state
 
     if (mState) {
         mMillSimulator->SetState(*mState);
         mState = nullptr;
+        // keep the viewer underneath in step with the simulation
+        if (mDummyViewer) {
+            mDummyViewer->setStockVisible(mMillSimulator->IsStockVisible());
+            mDummyViewer->setBaseVisible(mMillSimulator->IsBaseVisible());
+        }
     }
 }
 
 void DlgCAMSimulator::updateWindowScale()
 {
     const qreal ratio = devicePixelRatioF();
+    mMillSimulator->mAxisIndicators.SetPixelRatio((float)ratio);
     mMillSimulator->UpdateWindowScale(width() * ratio, height() * ratio);
 }
 
@@ -589,6 +927,11 @@ void DlgCAMSimulator::initializeGL()
 
 void DlgCAMSimulator::paintGL()
 {
+    // after each frame, timerEvent updates the readouts and asks for the next frame if needed
+    if (mAnimating && mAnimatingTimer == 0) {
+        mAnimatingTimer = startTimer(0);
+    }
+
     updateResources();
 
     // We need to call updateWindowScale on every render since the devicePixelRatio we get in
@@ -599,6 +942,29 @@ void DlgCAMSimulator::paintGL()
 
     const auto now = clock::now();
     const auto elapsed = mLastProcessSim != clock::time_point::min() ? now - mLastProcessSim : 0s;
+    // Frames reach the screen at its refresh rate, but paintGL's timing jitters. Advance by
+    // whole refresh periods, kept in step with the clock, so the tool moves evenly.
+    auto shown = elapsed;
+    const double hz = screen() != nullptr ? screen()->refreshRate() : 0.0;
+    if (hz > 0 && mLastProcessSim != clock::time_point::min()) {
+        const auto period = std::chrono::duration_cast<clock::duration>(
+            std::chrono::duration<double>(1.0 / hz)
+        );
+        const auto periods
+            = std::max<long long>(1, std::llround((double)elapsed.count() / period.count()));
+        shown = period * periods;
+        mShownLag += elapsed - shown;
+        // more than a period off the clock (a slow frame, a stall): catch up at once
+        if (mShownLag > period || mShownLag < -period) {
+            shown += mShownLag;
+            mShownLag = clock::duration::zero();
+            if (shown < clock::duration::zero()) {
+                // never show negative progress; carry the rest forward instead
+                mShownLag = shown;
+                shown = clock::duration::zero();
+            }
+        }
+    }
 
 #if 0
 
@@ -619,9 +985,9 @@ void DlgCAMSimulator::paintGL()
 #endif
 
 
-    mMillSimulator->ProcessSim(elapsed);
+    mMillSimulator->ProcessSim(shown);
 
-    // frames per second over about the last second, to compare drawing methods
+    // frames per second over about the last second
     if (mLastProcessSim != clock::time_point::min()) {
         mFrameTimes.push_back(now);
         while (mFrameTimes.size() > 2 && now - mFrameTimes.front() > std::chrono::seconds(1)) {
@@ -633,6 +999,29 @@ void DlgCAMSimulator::paintGL()
     }
 
     mLastProcessSim = now;
+
+    // Paint the axis indicators, then the NaviCube image where the viewer underneath takes its
+    // clicks, from a clean GL state.
+    glUseProgram(0);
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+    glBindFramebuffer(GL_FRAMEBUFFER, defaultFramebufferObject());
+    glDisable(GL_DEPTH_TEST);
+    glDisable(GL_STENCIL_TEST);
+    glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_CULL_FACE);
+    glActiveTexture(GL_TEXTURE0);
+    QPainter painter(this);
+    mMillSimulator->mAxisIndicators.Paint(painter);
+    if (mDummyViewer && !mDummyViewer->naviCubeImage().isNull()) {
+        const qreal ratio = mDummyViewer->devicePixelRatioF();
+        const QRect cube = mDummyViewer->naviCubeRect();
+        painter.drawImage(
+            QRectF(cube.x() / ratio, cube.y() / ratio, cube.width() / ratio, cube.height() / ratio),
+            mDummyViewer->naviCubeImage()
+        );
+    }
 }
 
 void DlgCAMSimulator::resizeGL(int w, int h)

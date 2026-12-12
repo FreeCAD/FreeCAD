@@ -40,6 +40,7 @@
 #include <QMouseEvent>
 #include <QOpenGLContext>
 
+#include <Base/Placement.h>
 #include <Mod/Part/App/TopoShape.h>
 
 #include "MillMotion.h"
@@ -84,8 +85,11 @@ struct SimGCode
 {
 public:
     std::string line;  // the G-code line, or the operation name when isOpStart is set
+    // shown in the program listing; false for the simulator's own lines the post never writes
+    bool listed = true;
     bool isFrame = false;
     bool isOpStart = false;
+    int nextTool = 0;  // an operation start: the tool the next change takes, 0 for none
     MillFrame frame;
 };
 
@@ -96,6 +100,7 @@ public:
     int id;
     float diameter;
     float resolution;
+    std::string name;  // as the Job names it; empty if none
 };
 
 class DlgCAMSimulator: public QOpenGLWidget
@@ -115,38 +120,52 @@ public:
 
     void setAnimating(bool animating);
     void startSimulation(const Part::TopoShape& stock, float quality);
+    // whether a program was run; still so while the next one is set up
+    bool hasProgram() const
+    {
+        return mHasProgram;
+    }
     void resetSimulation();
 
-    void addGcodeCommand(const char* cmd);
-    void beginOperation(const std::string& name);
+    void addGcodeCommand(const char* cmd, bool listed = true);
+    void beginOperation(const std::string& name, int next = 0);
     void setFrame(
         const Base::Placement& placement,
         const Base::Rotation& pose,
         float indexRate,
-        const std::vector<float>& angles
+        const std::vector<float>& angles,
+        const Base::Placement& program = Base::Placement()
     );
     void setRotaryAxes(const std::vector<SimRotaryAxis>& axes);
     void addTool(
         const std::vector<float>& toolProfilePoints,
         int toolNumber,
         float diameter,
-        float resolution
+        float resolution,
+        const std::string& name = {}
     );
 
     void setStockShape(const Part::TopoShape& shape, float resolution);
     void setStockVisible(bool b);
     void setBaseShape(const Part::TopoShape& shape, float resolution);
     void setBaseVisible(bool b);
+    // the Job's zero, where the work coordinates are drawn
+    void setWorkZero(const Base::Placement& zero);
 
     void setRotateEnabled(bool b);
 
     void setBackgroundColor(const QColor& c);
+    // FreeCAD's axis and origin colors from the view preferences, as 0xRRGGBBAA
+    void setAxisColors(unsigned long x, unsigned long y, unsigned long z, unsigned long origin);
     void setPathColor(const QColor& normal, const QColor& rapid);
+    // stock, cut and model colors
+    void setSimColors(const std::vector<QColor>& colors);
 
 Q_SIGNALS:
     void simulationStarted();
 
 protected:
+    bool event(QEvent* event) override;
     void timerEvent(QTimerEvent* event) override;
 
     void updateResources();
@@ -159,31 +178,55 @@ protected:
 
     void updateGui();
 
+private Q_SLOTS:
+    // something shown changed: draw a frame, then more while the simulation needs them
+    void wake();
+
 private:
     bool mNeedsInitialize = false;
     bool mNeedsClear = false;
     bool mAnimating = false;
+    // runs while frames are drawn: once after each, for the readouts and the next frame
     int mAnimatingTimer = 0;
+    bool mFrameWanted = false;  // see wake()
+    clock::time_point mGuiUpdated {};
+    // the DebugFps preference: draw every frame and show the frame rate
+    bool mDebugFps = false;
 
     std::unique_ptr<MillSimulation> mMillSimulator;
     float mQuality = 10;
 
     std::vector<SimGCode> mGCode;
+    bool mHasProgram = false;
     std::size_t mLastGCode = 0;
+    // the program listing: rows, each row's line (-1 for an operation header), and a dirty flag
+    std::vector<std::string> mListing;
+    std::vector<int> mListingLines;
+    bool mListingChanged = false;
+    int mListedLine = -2;
+    int mShownTimes = -1;  // the simulation's TimesComputed the readouts show the rates for
+    int mListedLineCount = 0;
 
     std::vector<SimTool> mTools;
     std::vector<SimRotaryAxis> mRotaryAxes;
+    Base::Placement mWorkZero;
 
     const SoCamera* mCamera = nullptr;
     SimShape mStock;
-    SimShape mBase;
+    // the Job's model, in pieces that fit GLushort indices
+    std::vector<SimShape> mBase;
+    bool mBaseNeedsUpdate = false;
+    // each operation's next tool, as beginOperation gives it, in the order the operations play
+    std::vector<int> mOpNextTools;
 
+    // view switches kept in the CAM preferences between sessions
+    static void loadViewState(MillSimulationState& state);
+    void saveViewState();
     std::unique_ptr<MillSimulationState> mState;
     clock::time_point mLastProcessSim = clock::time_point::min();
+    clock::duration mShownLag {};  // the clock's time not yet given to the simulation
     std::deque<clock::time_point> mFrameTimes;
     float mFps = 0;
-    // the DebugFps parameter: show the frame rate
-    bool mDebugFps = false;
 
     GuiDisplay* mGui = nullptr;
     QColor mBackground;

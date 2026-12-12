@@ -21,6 +21,8 @@
 
 #pragma once
 
+#include <CXX/Extensions.hxx>
+#include <Gui/MDIViewPy.h>
 #include <Gui/MDIViewWithCamera.h>
 
 class SoCamera;
@@ -28,6 +30,7 @@ class SoCamera;
 namespace Gui
 {
 class View3DSettings;
+class NaviCubeSettings;
 }  // namespace Gui
 
 namespace CAMSimulator
@@ -54,12 +57,18 @@ public:
 
     static ViewCAMSimulator& instance(Gui::Document* doc = nullptr);
     DlgCAMSimulator& dlg();
+    Dummy3DViewer& viewer();
+
+    PyObject* getPyObject() override;
 
     bool onMsg(const char* pMsg) override;
     bool onHasMsg(const char* pMsg) const override;
 
     const std::string& getCamera() const override;
     bool setCamera(const char* pCamera) override;
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
 
 private Q_SLOTS:
     void onSimulationStarted();
@@ -75,7 +84,35 @@ protected:
     Dummy3DViewer* mDummyViewer = nullptr;
 
     std::unique_ptr<View3DSettings> mViewSettings;
+    std::unique_ptr<Gui::NaviCubeSettings> mNaviSettings;
     std::unique_ptr<CAMSettings> mCAMSettings;
+};
+
+// The simulator's ActiveView in Python. Besides the MDIView methods it has the camera and scene
+// graph calls of a 3D view, on the viewer under the simulation, so navigation add-ons that move
+// the camera through them (e.g. 3D input devices) also turn the simulation.
+class ViewCAMSimulatorPy: public Py::PythonExtension<ViewCAMSimulatorPy>
+{
+public:
+    using BaseType = Py::PythonExtension<ViewCAMSimulatorPy>;
+    static void init_type();
+
+    explicit ViewCAMSimulatorPy(ViewCAMSimulator* view);
+
+    Py::Object repr() override;
+    Py::Object getattr(const char* attrName) override;
+
+    Py::Object getCameraNode();
+    Py::Object getSceneGraph();
+    Py::Object getViewer();
+    Py::Object getCursorPos();
+    Py::Object getObjectInfo(const Py::Tuple& args);
+    Py::Object cast_to_base(const Py::Tuple& args);
+
+private:
+    ViewCAMSimulator* getView();
+
+    Gui::MDIViewPy base;
 };
 
 }  // namespace CAMSimulator
