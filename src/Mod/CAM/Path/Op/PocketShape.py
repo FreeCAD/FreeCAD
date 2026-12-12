@@ -280,7 +280,7 @@ class ObjectPocket(PathPocketBase.ObjectPocket):
     def processVerticalFaces(self, obj, faces):
         """processVerticalFaces(self, faces) ... create horizonatal face from wall"""
         z = obj.FinalDepth.Value
-        depthparams = PathUtils.depth_params(0, z, z, 0, 0, z)
+        depthparams = PathUtils.depth_params(0, z, z, 1, 0, z)
         for vertCon in Path.Geom.combineConnectedShapes(faces):
             try:
                 if shapeEnv := PathUtils.getEnvelope(vertCon, depthparams=depthparams):
