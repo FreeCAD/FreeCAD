@@ -142,6 +142,12 @@ void ViewProviderBody::afterRecompute(const App::Document& /* doc */, const std:
     refreshOverlays();
 }
 
+void ViewProviderBody::finishRestoring()
+{
+    ViewProviderPart::finishRestoring();
+    refreshOverlays();
+}
+
 void ViewProviderBody::refreshOverlays()
 {
     auto* body = getObject<PartDesign::Body>();
