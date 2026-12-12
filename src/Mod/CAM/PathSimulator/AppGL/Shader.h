@@ -23,6 +23,7 @@
 
 #include "linmath.h"
 #include <string>
+#include <unordered_map>
 
 namespace CAMSimulator
 {
@@ -52,6 +53,13 @@ public:
     void UpdateKernelVals(int nVals, float* vals);
     void UpdateCurSegment(int curSeg);
     void UpdateStartEnd(const vec3& start, const vec3& end);
+    // A uniform by name, set only where the shader has it. Its location is kept by the name's
+    // address (pass string literals): asking the driver costs more than a cut's drawing.
+    void SetUniform1i(const char* name, int v) const;
+    void SetUniform1f(const char* name, float v) const;
+    void SetUniform2f(const char* name, float x, float y) const;
+    void SetUniform3f(const char* name, const vec3 v) const;
+    void SetUniformMat(const char* name, const mat4x4 m) const;
 
     unsigned int CompileShader(const char* name, const char* vertShader, const char* fragShader);
     void Activate();
@@ -82,6 +90,9 @@ protected:
     int mScreenWidthPos = -1;
     int mScreenHeightPos = -1;
     int mStartEndPos = -1;
+    // the locations SetUniform found, by name; cleared with the program, as ids get reused
+    int UniformAt(const char* name) const;
+    mutable std::unordered_map<const char*, int> mUniforms;
 
     std::string vertShader;
     std::string fragShader;
@@ -102,6 +113,7 @@ extern const char* VertShaderGeom;
 extern const char* FragShaderGeom;
 extern const char* FragShaderSSAO;
 extern const char* FragShaderSSAOLighting;
+extern const char* FragShaderFxaa;
 extern const char* FragShaderStdLighting;
 extern const char* FragShaderSSAOBlur;
 extern const char* VertShader3DLine;

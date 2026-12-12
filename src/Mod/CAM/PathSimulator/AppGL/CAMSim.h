@@ -55,17 +55,18 @@ private:
 public:
     CAMSim() = default;
 
-    void BeginSimulation(const Part::TopoShape& stock, float resolution);
+    // detail: the rays' spacing near the model, mm; 0 automatic, below 0 none
+    void BeginSimulation(const Part::TopoShape& stock, float resolution, float detail = 0);
     void resetSimulation(Gui::Document* doc);
     void addTool(
         const std::vector<float>& toolProfilePoints,
         int toolNumber,
         float diameter,
-        float resolution
+        float resolution,
+        const std::string& name = {}
     );
     void SetBaseShape(const Part::TopoShape& baseShape, float resolution);
-    void AddCommand(Command* cmd);
-    void BeginOperation(const std::string& name);
+    void AddCommand(Command* cmd, bool listed = true);
 };
 
 }  // namespace CAMSimulator
