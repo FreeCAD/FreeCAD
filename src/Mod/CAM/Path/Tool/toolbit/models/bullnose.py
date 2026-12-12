@@ -49,6 +49,5 @@ class ToolBitBullnose(ToolBit, CuttingToolMixin, RotaryToolBitMixin):
         corner_radius = self.get_property_str("CornerRadius", "?", precision=3)
 
         return FreeCAD.Qt.translate(
-            "CAM",
-            f"{diameter} {flutes}-flute bullnose, {cutting_edge_height} cutting edge, {corner_radius} corner radius",
-        )
+            "CAM", "{0} {1}-flute bullnose, {2} cutting edge, {3} corner radius"
+        ).format(diameter, flutes, cutting_edge_height, corner_radius)

@@ -72,8 +72,8 @@ class LibraryPropertyDialog(QtWidgets.QDialog):
     def update_window_title(self):
         # Update title based on current text in the line edit
         current_name = self.form.lineEditLibraryName.text()
-        title = FreeCAD.Qt.translate(
-            "LibraryPropertyDialog", f"Library Properties - {current_name or self.library.label}"
+        title = FreeCAD.Qt.translate("LibraryPropertyDialog", "Library Properties - {0}").format(
+            current_name or self.library.label
         )
         self.setWindowTitle(title)
 

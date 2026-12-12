@@ -155,10 +155,9 @@ class _CommandSelectLoop:
                 Path.Log.warning(
                     translate(
                         "CAM_SelectLoop",
-                        "Closed loop detection failed in model %s."
-                        "\nThis type of selection did not give result or not supported yet."
-                        % obj.Label,
-                    )
+                        "Closed loop detection failed in model {0}."
+                        "\nThis type of selection did not give result or not supported yet.",
+                    ).format(obj.Label)
                 )
 
         if newSelection:
