@@ -113,6 +113,21 @@ std::size_t Base::base64_encode(char* out, void const* in, std::size_t in_len)
     return ret - out;
 }
 
+void Base::base64_encode(std::string& out, void const* in, std::size_t len)
+{
+    const std::size_t size = out.size();
+    out.resize(base64_output_size(size, base64_encode_size(len)));
+    len = base64_encode(&out[size], in, len);
+    out.resize(size + len);
+}
+
+std::string Base::base64_encode(void const* in, std::size_t len)
+{
+    std::string out;
+    base64_encode(out, in, len);
+    return out;
+}
+
 std::pair<std::size_t, std::size_t> Base::base64_decode(void* _out, char const* in, std::size_t in_len)
 {
     auto* out = reinterpret_cast<unsigned char*>(_out);  // NOLINT
@@ -159,6 +174,36 @@ std::pair<std::size_t, std::size_t> Base::base64_decode(void* _out, char const* 
     }
 
     return std::make_pair((std::size_t)(ret - out), (std::size_t)(in - input));
+}
+
+std::string Base::base64_decode(std::string const& str)
+{
+    std::string out;
+    base64_decode(out, str.c_str(), str.size());
+    return out;
+}
+
+std::string Base::base64_decode_lenient(std::string_view str)
+{
+    const auto table = base64_decode_table();
+    std::string out;
+    out.reserve(base64_decode_size(str.size()));
+    unsigned int buffer = 0;
+    int bits = 0;
+    for (const char ch : str) {
+        const signed char value = table[static_cast<unsigned char>(ch)];
+        if (value < 0) {
+            continue;
+        }
+        buffer = (buffer << 6) | static_cast<unsigned int>(value);
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            out.push_back(static_cast<char>(buffer >> bits));
+            buffer &= (1U << bits) - 1U;
+        }
+    }
+    return out;
 }
 
 // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,

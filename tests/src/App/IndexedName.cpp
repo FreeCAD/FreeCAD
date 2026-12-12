@@ -127,6 +127,45 @@ TEST_F(IndexedNameTest, constructionNumberInName)
     EXPECT_STREQ(indexedName.getType(), "");
 }
 
+// An explicit index does not make a rejected name valid
+TEST_F(IndexedNameTest, nameAndIndexConstructionRejectedName)
+{
+    for (const char* name : {"12", "", "INVALID42NAME"}) {
+        // Act
+        auto indexedName = Data::IndexedName(name, 5);
+
+        // Assert
+        EXPECT_TRUE(indexedName.isNull()) << "name " << name;
+        EXPECT_EQ(indexedName.getIndex(), 0) << "name " << name;
+    }
+}
+
+TEST_F(IndexedNameTest, constructionIndexOverflowIsRejected)
+{
+    // Act
+    auto overflow = Data::IndexedName("EDGE99999999999", allowedTypes, false);
+    auto largest = Data::IndexedName("EDGE2147483647", allowedTypes, false);
+
+    // Assert
+    EXPECT_STREQ(overflow.getType(), "");
+    EXPECT_EQ(overflow.getIndex(), 0);
+    EXPECT_STREQ(largest.getType(), "EDGE");
+    EXPECT_EQ(largest.getIndex(), 2147483647);
+}
+
+TEST_F(IndexedNameTest, constructionIndexStopsAtLength)
+{
+    // Arrange: raw data is not terminated where the name ends
+    const char* text = "EDGE123";
+
+    // Act
+    auto indexedName = Data::IndexedName(QByteArray::fromRawData(text, 5));
+
+    // Assert
+    EXPECT_STREQ(indexedName.getType(), "EDGE");
+    EXPECT_EQ(indexedName.getIndex(), 1);
+}
+
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
 {
     // Act
@@ -139,15 +178,24 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionWithoutAllowOthers)
     // Act
     indexedName = Data::IndexedName("EDGES_ARE_REALLY_GREAT19", allowedTypes, false);
 
-    // Assert
+    // Assert: a rejected type yields a null name, without the index
     EXPECT_STREQ(indexedName.getType(), "");
-    EXPECT_EQ(indexedName.getIndex(), 19);
+    EXPECT_EQ(indexedName.getIndex(), 0);
 
     // Act
     indexedName = Data::IndexedName("NOT_IN_THE_LIST42", allowedTypes, false);
 
     // Assert
     EXPECT_STREQ(indexedName.getType(), "");
+    EXPECT_EQ(indexedName.getIndex(), 0);
+
+    // Act: a prefix of an allowed type is not that type
+    indexedName = Data::IndexedName("ED19", allowedTypes, false);
+
+    // Assert
+    EXPECT_STREQ(indexedName.getType(), "");
+    EXPECT_EQ(indexedName.getIndex(), 0);
+    EXPECT_EQ(indexedName.toString(), "");
 }
 
 TEST_F(IndexedNameTest, nameAndTypeListConstructionWithAllowOthers)
@@ -158,6 +206,21 @@ TEST_F(IndexedNameTest, nameAndTypeListConstructionWithAllowOthers)
     // Assert
     EXPECT_STREQ(indexedName.getType(), "NOT_IN_THE_LIST");
     EXPECT_EQ(indexedName.getIndex(), 42);
+}
+
+// A bare number has no type: it is a null name, without the index, whether or not other types
+// are allowed
+TEST_F(IndexedNameTest, nameAndTypeListConstructionBareNumber)
+{
+    for (const bool allowOthers : {false, true}) {
+        // Act
+        auto indexedName = Data::IndexedName("12", allowedTypes, allowOthers);
+
+        // Assert
+        EXPECT_TRUE(indexedName.isNull()) << "allowOthers " << allowOthers;
+        EXPECT_STREQ(indexedName.getType(), "") << "allowOthers " << allowOthers;
+        EXPECT_EQ(indexedName.getIndex(), 0) << "allowOthers " << allowOthers;
+    }
 }
 
 // Check that the same memory location is used for two names that are not in the allowedTypes list

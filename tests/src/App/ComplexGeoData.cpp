@@ -3,11 +3,13 @@
 #include <gtest/gtest.h>
 
 #include <array>
+#include <sstream>
 #include <boost/core/ignore_unused.hpp>
 
 #include <App/Application.h>
 #include <App/ComplexGeoData.h>
 #include <Base/BoundBox.h>
+#include <Base/Reader.h>
 #include <Base/Writer.h>
 #include <src/App/InitApplication.h>
 
@@ -300,13 +302,12 @@ TEST_F(ComplexGeoDataTest, elementTypeCharIndexedName)  // NOLINT
 TEST_F(ComplexGeoDataTest, elementTypeCharMappedNameNoPrefix)  // NOLINT
 {
     // Arrange
-    int size {0};
     Data::MappedName mappedName;
     Data::IndexedName indexedName;
     std::tie(indexedName, mappedName) = createMappedName("TestMappedName:;");
 
     // Act
-    char elementType = cgd().elementType(mappedName.toConstString(0, size));
+    char elementType = cgd().elementType(mappedName.toString().c_str());
 
     // Assert
     EXPECT_EQ(elementType, 'E');
@@ -315,7 +316,6 @@ TEST_F(ComplexGeoDataTest, elementTypeCharMappedNameNoPrefix)  // NOLINT
 TEST_F(ComplexGeoDataTest, elementTypeCharMappedNameWithPrefix)  // NOLINT
 {
     // Arrange
-    int size {0};
     Data::MappedName mappedName;
     Data::IndexedName indexedName;
     std::string name(Data::ELEMENT_MAP_PREFIX);
@@ -323,7 +323,7 @@ TEST_F(ComplexGeoDataTest, elementTypeCharMappedNameWithPrefix)  // NOLINT
     std::tie(indexedName, mappedName) = createMappedName(name);
 
     // Act
-    char elementType = cgd().elementType(mappedName.toConstString(0, size));
+    char elementType = cgd().elementType(mappedName.toString().c_str());
 
     // Assert
     EXPECT_EQ(elementType, 'E');
@@ -469,6 +469,63 @@ TEST_F(ComplexGeoDataTest, saveDocFileWithElementMap)
 
 TEST_F(ComplexGeoDataTest, restoreStream)
 {}
+
+TEST_F(ComplexGeoDataTest, restoreStreamCreatesElementMap)
+{
+    // Arrange
+    std::istringstream stream("1 EDGE1 KeyB 0");
+    Base::Reader reader(stream, "ElementMap", 0);
+
+    // Act
+    cgd().RestoreDocFile(reader);
+
+    // Assert
+    EXPECT_FALSE(cgd().isRestoreFailed());
+    auto elements = cgd().getElementMap();
+    ASSERT_EQ(elements.size(), 1);
+    EXPECT_EQ(elements.front().index, Data::IndexedName("EDGE", 1));
+    EXPECT_EQ(elements.front().name.toString(), "KeyB");
+}
+
+// An entry whose element name does not parse is skipped, the rest of the map is kept
+TEST_F(ComplexGeoDataTest, restoreStreamSkipsInvalidElementName)
+{
+    // Arrange
+    std::istringstream stream("2 12 KeyA 0 EDGE1 KeyB 0");
+    Base::Reader reader(stream, "ElementMap", 0);
+
+    // Act
+    cgd().RestoreDocFile(reader);
+
+    // Assert
+    EXPECT_FALSE(cgd().isRestoreFailed());
+    auto elements = cgd().getElementMap();
+    ASSERT_EQ(elements.size(), 1);
+    EXPECT_EQ(elements.front().index, Data::IndexedName("EDGE", 1));
+    EXPECT_EQ(elements.front().name.toString(), "KeyB");
+}
+
+TEST_F(ComplexGeoDataTest, restoreXmlSkipsInvalidElementName)
+{
+    // Arrange
+    std::istringstream stream(
+        "<?xml version='1.0' encoding='utf-8'?>\n"
+        "<ElementMap count='2'>\n"
+        "<Element key='KeyA' value='12'/>\n"
+        "<Element key='KeyB' value='EDGE1'/>\n"
+        "</ElementMap>\n"
+    );
+    Base::XMLReader reader("Document.xml", stream);
+
+    // Act
+    cgd().Restore(reader);
+
+    // Assert
+    auto elements = cgd().getElementMap();
+    ASSERT_EQ(elements.size(), 1);
+    EXPECT_EQ(elements.front().index, Data::IndexedName("EDGE", 1));
+    EXPECT_EQ(elements.front().name.toString(), "KeyB");
+}
 
 TEST_F(ComplexGeoDataTest, traceElement)
 {  // This test barely scratches the surface; see the ToposhapeExtension traceElement test for more

@@ -19,13 +19,13 @@
  *                                                                            *
  ******************************************************************************/
 
+#include <string_view>
 #include <unordered_set>
 
 #include "MappedName.h"
 
 #include "Base/Console.h"
 
-#include <boost/algorithm/string/predicate.hpp>
 #include <boost/iostreams/device/array.hpp>
 #include <boost/iostreams/stream.hpp>
 
@@ -47,28 +47,13 @@ void MappedName::compact() const
 }
 
 
-MappedName::MappedName(const char* name, int size) : raw(false)
-{
-    if (!name) {
-        return;
-    }
-    if (boost::starts_with(name, ELEMENT_MAP_PREFIX)) {
-        name += ELEMENT_MAP_PREFIX_SIZE;
-    }
-
-    data = size < 0 ? QByteArray(name) : QByteArray(name, size);
-}
-
-MappedName::MappedName(const std::string& nameString)
+MappedName::MappedName(std::string_view name)
     : raw(false)
 {
-    auto size = nameString.size();
-    const char* name = nameString.c_str();
-    if (boost::starts_with(nameString, ELEMENT_MAP_PREFIX)) {
-        name += ELEMENT_MAP_PREFIX_SIZE;
-        size -= ELEMENT_MAP_PREFIX_SIZE;
+    if (name.starts_with(ELEMENT_MAP_PREFIX)) {
+        name.remove_prefix(ELEMENT_MAP_PREFIX_SIZE);
     }
-    data = QByteArray(name, static_cast<int>(size));
+    data = QByteArray(name.data(), static_cast<int>(name.size()));
 }
 
 int MappedName::findTagInElementName(long* tagOut,
@@ -102,14 +87,23 @@ int MappedName::findTagInElementName(long* tagOut,
     char tp = 0;
     char eof = 0;
 
-    int size {0};
-    const char* nameAsChars = this->toConstString(offset, size);
+    // The tag may start in data and continue in postfix, so get it in one piece.
+    // It may borrow without a terminating NUL, so never read past size.
+    const QByteArray tagBytes = this->toRawBytes(offset);
+    const char* nameAsChars = tagBytes.constData();
+    int size = static_cast<int>(tagBytes.size());
+    if (size <= 0) {
+        return -1;
+    }
 
     // check if the number followed by the tagPosfix is negative
     bool isNegative = (nameAsChars[0] == '-');
     if (isNegative) {
         ++nameAsChars;
         --size;
+        if (size <= 0) {
+            return -1;
+        }
     }
     boost::iostreams::stream<boost::iostreams::array_source> iss(nameAsChars, size);
     if (!hex) {
