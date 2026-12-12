@@ -23,7 +23,9 @@
 #include <gtest/gtest.h>
 
 #include <QMetaType>
+#include <QRegularExpression>
 #include <QString>
+#include <QStringList>
 
 #include <App/Application.h>
 #include <Gui/MetaTypes.h>
@@ -276,6 +278,48 @@ TEST_F(TestMaterialValue, TestArray3DType)
     mat2.setValue(0, 1, Base::Quantity::parse("9.8 m/s/s"));
     EXPECT_TRUE(mat2.getValue(0, 1).isValid());
     EXPECT_THROW(mat2.setValue(0, 2, Base::Quantity::parse("32 C")), Materials::InvalidIndex);
+}
+
+TEST_F(TestMaterialValue, TestArrayCellAsQuantity)
+{
+    using Materials::MaterialValue;
+
+    // A quantity keeps its unit, the numbers of the array editor have none
+    auto modulus = Base::Quantity::parse("119 GPa");
+    EXPECT_EQ(MaterialValue::quantityOf(QVariant::fromValue(modulus)), modulus);
+    EXPECT_EQ(MaterialValue::quantityOf(QVariant(0.3)), Base::Quantity(0.3));
+    EXPECT_EQ(MaterialValue::quantityOf(QVariant(2)), Base::Quantity(2));
+    EXPECT_EQ(MaterialValue::quantityOf(QVariant()), Base::Quantity());
+
+    // 0 is a value, with a unit or without
+    EXPECT_TRUE(MaterialValue::isEmptyCell(QVariant()));
+    EXPECT_TRUE(MaterialValue::isEmptyCell(MaterialValue::emptyCell()));
+    EXPECT_TRUE(MaterialValue::isEmptyCell(QVariant::fromValue(Base::Quantity::parse(""))));
+    EXPECT_FALSE(MaterialValue::isEmptyCell(QVariant::fromValue(Base::Quantity::parse("0 K"))));
+    EXPECT_FALSE(MaterialValue::isEmptyCell(QVariant(0.0)));
+    EXPECT_FALSE(MaterialValue::isEmptyCell(QVariant(0)));
+}
+
+TEST_F(TestMaterialValue, TestArray2DYamlKeepsEditorCells)
+{
+    // The array editor stores a Float cell as a plain double, a card cell left empty is read as DBL_MIN
+    auto array = Materials::Array2D();
+    array.setColumns(3);
+    auto row = std::make_shared<QList<QVariant>>();
+    row->push_back(QVariant::fromValue(Base::Quantity::parse("295 K")));
+    row->push_back(QVariant(0.3));
+    row->push_back(QVariant::fromValue(Base::Quantity::parse("")));
+    array.addRow(row);
+
+    QStringList cells;
+    static const QRegularExpression quoted(QStringLiteral("\"([^\"]*)\""));
+    auto matches = quoted.globalMatch(array.getYAMLString());
+    while (matches.hasNext()) {
+        cells.append(matches.next().captured(1));
+    }
+    ASSERT_EQ(cells.size(), 3);
+    EXPECT_DOUBLE_EQ(Base::Quantity::parse(cells[1].toStdString()).getValue(), 0.3);
+    EXPECT_EQ(cells[2], QString());
 }
 
 // clang-format on
