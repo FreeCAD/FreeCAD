@@ -293,6 +293,81 @@ PyObject* SketchObjectPy::removeDegeneratedGeometries(PyObject* args)
     return Py::new_reference_to(Py::Long(count));
 }
 
+PyObject* SketchObjectPy::getCoincidenceGroups(PyObject* args)
+{
+    if (!PyArg_ParseTuple(args, "")) {
+        return nullptr;
+    }
+
+    Py::List result;
+
+    for (const auto& group : getSketchObjectPtr()->getCoincidenceGroups()) {
+        Py::List points;
+
+        for (const auto& [geoId, posId] : group) {
+            Py::Tuple point(2);
+            point.setItem(0, Py::Long(geoId));
+            point.setItem(1, Py::Long(static_cast<int>(posId)));
+            points.append(point);
+        }
+
+        result.append(points);
+    }
+
+    return Py::new_reference_to(result);
+}
+
+PyObject* SketchObjectPy::getDirectlyCoincidentPoints(PyObject* args) const
+{
+    int geoId1, geoId2;
+    int includePointOnObject = false;
+    int includeTangencies = true;
+    int verticesOnly = false;
+    int ignoreMidPoint = false;
+
+    if (!PyArg_ParseTuple(
+            args,
+            "ii|pppp",
+            &geoId1,
+            &geoId2,
+            &includePointOnObject,
+            &includeTangencies,
+            &verticesOnly,
+            &ignoreMidPoint
+        )) {
+        return nullptr;
+    }
+
+    std::vector<int> geoIds;
+    std::vector<Sketcher::PointPos> posIds;
+
+    const int count = getSketchObjectPtr()->getDirectlyCoincidentPoints(
+        geoId1,
+        geoId2,
+        geoIds,
+        posIds,
+        includePointOnObject,
+        includeTangencies,
+        verticesOnly,
+        ignoreMidPoint
+    );
+
+    Py::List points;
+
+    for (std::size_t i = 0; i < geoIds.size(); ++i) {
+        Py::Tuple point(2);
+        point.setItem(0, Py::Long(geoIds[i]));
+        point.setItem(1, Py::Long(static_cast<int>(posIds[i])));
+        points.append(point);
+    }
+
+    Py::Tuple result(2);
+    result.setItem(0, Py::Long(count));
+    result.setItem(1, points);
+
+    return Py::new_reference_to(result);
+}
+
 PyObject* SketchObjectPy::deleteAllConstraints(PyObject* args)
 {
     if (!PyArg_ParseTuple(args, "")) {
