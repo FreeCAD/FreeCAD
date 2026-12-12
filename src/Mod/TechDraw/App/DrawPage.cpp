@@ -22,6 +22,8 @@
  *                                                                         *
  ***************************************************************************/
 
+# include <limits>
+# include <set>
 # include <sstream>
 
 # include <Precision.hxx>
@@ -39,13 +41,31 @@
 #include "DrawTemplate.h"
 #include "DrawView.h"
 #include "DrawViewBalloon.h"
+#include "DrawViewDetail.h"
 #include "DrawViewDimension.h"
 #include "DrawViewPart.h"
+#include "DrawViewSection.h"
 #include "Preferences.h"
 #include "DrawUtil.h"
 
 
 using namespace TechDraw;
+
+namespace
+{
+
+std::string alphabeticIdentifier(long index)
+{
+    std::string result;
+    for (index = std::max(index, 1L); index > 0; index /= 26) {
+        --index;
+        result.insert(result.begin(),
+                      static_cast<char>('A' + index % 26));
+    }
+    return result;
+}
+
+}  // namespace
 
 //===========================================================================
 // DrawPage
@@ -83,6 +103,9 @@ DrawPage::DrawPage(void)
 
     ADD_PROPERTY_TYPE(NextBalloonIndex, (1), group, (App::PropertyType)(App::Prop_None),
                       "Auto-numbering for Balloons");
+    ADD_PROPERTY_TYPE(NextViewIdentifierIndex, (1), group,
+                      (App::PropertyType)(App::Prop_None),
+                      "Shared auto-identification for named views");
 
     Scale.setConstraints(&scaleRange);
 }
@@ -464,6 +487,31 @@ int DrawPage::getNextBalloonIndex(void)
     int newValue = result + 1;
     NextBalloonIndex.setValue(newValue);
     return result;
+}
+
+std::string DrawPage::getNextViewIdentifier(bool advance)
+{
+    // Skip the identifiers already taken by a section or detail on this page: pages made
+    // before the counter existed, or views made by script, never advanced it.
+    std::set<std::string> usedIdentifiers;
+    for (auto* view : getAllViews()) {
+        if (auto* section = freecad_cast<DrawViewSection*>(view)) {
+            usedIdentifiers.insert(section->SectionSymbol.getValue());
+        }
+        else if (auto* detail = freecad_cast<DrawViewDetail*>(view)) {
+            usedIdentifiers.insert(detail->Reference.getValue());
+        }
+    }
+
+    long index = std::max(NextViewIdentifierIndex.getValue(), 1L);
+    std::string identifier = alphabeticIdentifier(index);
+    while (usedIdentifiers.count(identifier) > 0 && index < std::numeric_limits<long>::max()) {
+        identifier = alphabeticIdentifier(++index);
+    }
+    if (advance && index < std::numeric_limits<long>::max()) {
+        NextViewIdentifierIndex.setValue(index + 1);
+    }
+    return identifier;
 }
 
 void DrawPage::handleChangedPropertyType(Base::XMLReader& reader, const char* TypeName,

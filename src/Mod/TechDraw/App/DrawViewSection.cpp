@@ -50,12 +50,14 @@
 #include <Mod/Part/App/FCBRepAlgoAPI_Cut.h>
 #include <BRepBndLib.hxx>
 #include <BRepBuilderAPI_Copy.hxx>
+#include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepBuilderAPI_Transform.hxx>
 #include <BRepPrimAPI_MakePrism.hxx>
 #include <BRepTools.hxx>
 #include <BRep_Builder.hxx>
 #include <Bnd_Box.hxx>
+#include <Precision.hxx>
 #include <QtConcurrentRun>
 #include <ShapeAnalysis.hxx>
 #include <ShapeFix_Shape.hxx>
@@ -71,7 +73,9 @@
 #include <gp_Dir.hxx>
 #include <gp_Pln.hxx>
 #include <gp_Pnt.hxx>
+#include <gp_Vec.hxx>
 #include <limits>
+#include <set>
 #include <sstream>
 
 
@@ -134,6 +138,53 @@ const char* DrawViewSection::CutSurfaceEnums[] = {"Hide", "Color", "SvgHatch", "
 constexpr double stretchMinimum{EWTOLERANCE};
 constexpr double stretchMaximum{std::numeric_limits<double>::max()};
 constexpr double stretchStep{0.1};
+
+namespace
+{
+
+bool sectionPlaneIntersectsBox(const gp_Pln& plane, const Bnd_Box& box)
+{
+    if (box.IsVoid()) {
+        return false;
+    }
+
+    double xMin = 0.0;
+    double yMin = 0.0;
+    double zMin = 0.0;
+    double xMax = 0.0;
+    double yMax = 0.0;
+    double zMax = 0.0;
+    box.Get(xMin, yMin, zMin, xMax, yMax, zMax);
+    const gp_Pnt center((xMin + xMax) * 0.5,
+                        (yMin + yMax) * 0.5,
+                        (zMin + zMax) * 0.5);
+    const gp_Dir normal = plane.Axis().Direction();
+    const gp_Vec planeToCenter(plane.Location(), center);
+    const double centerDistance = planeToCenter.Dot(gp_Vec(normal));
+    const double projectedRadius =
+        std::abs(normal.X()) * (xMax - xMin) * 0.5
+        + std::abs(normal.Y()) * (yMax - yMin) * 0.5
+        + std::abs(normal.Z()) * (zMax - zMin) * 0.5;
+    return std::abs(centerDistance)
+        <= projectedRadius + box.GetGap() + EWTOLERANCE;
+}
+
+//! true if following BaseView from this section through other sections reaches
+//! a section a second time. getShapeToCut() recurses along that chain.
+bool sectionChainLoops(const DrawViewSection* section)
+{
+    std::set<const App::DocumentObject*> visited;
+    const App::DocumentObject* current = section;
+    while (current && current->isDerivedFrom<DrawViewSection>()) {
+        if (!visited.insert(current).second) {
+            return true;
+        }
+        current = static_cast<const DrawViewSection*>(current)->BaseView.getValue();
+    }
+    return false;
+}
+
+}  // namespace
 
 App::PropertyFloatConstraint::Constraints DrawViewSection::stretchRange = {
                             stretchMinimum, stretchMaximum, stretchStep};
@@ -203,6 +254,26 @@ DrawViewSection::DrawViewSection()
                       ggroup,
                       App::Prop_None,
                       "Use the cut shape from the base view instead of the original object");
+    ADD_PROPERTY_TYPE(SectionCutOnly,
+                      (false),
+                      sgroup,
+                      App::Prop_Output,
+                      "Show only the geometry intersected by the section plane");
+    ADD_PROPERTY_TYPE(ShowOutsidePartialBoundaries,
+                      (true),
+                      sgroup,
+                      App::Prop_Output,
+                      "Show projected geometry outside partial section boundaries");
+    ADD_PROPERTY_TYPE(ConnectionLine,
+                      (false),
+                      sgroup,
+                      App::Prop_Output,
+                      "Show a line connecting the section line to the section view");
+    ADD_PROPERTY_TYPE(LockRelativePositionToSource,
+                      (false),
+                      sgroup,
+                      App::Prop_Output,
+                      "Move this section view with its source view after snapping");
 
     // properties related to the display of the cut surface
     CutSurfaceDisplay.setEnums(CutSurfaceEnums);    //NOLINT
@@ -268,8 +339,13 @@ DrawViewSection::DrawViewSection()
 DrawViewSection::~DrawViewSection()
 {
     // don't destroy this object while it has dependent threads running
+    // waitForFinished() rethrows an exception of the task, which must not leave a destructor
     if (m_cutFuture.isRunning()) {
-        m_cutFuture.waitForFinished();
+        try {
+            m_cutFuture.waitForFinished();
+        }
+        catch (...) {
+        }
     }
 }
 
@@ -321,6 +397,18 @@ void DrawViewSection::onChanged(const App::Property* prop)
         return;
     }
 
+    if (prop == &SectionCutOnly
+        || prop == &ShowOutsidePartialBoundaries
+        || prop == &ConnectionLine
+        || prop == &LockRelativePositionToSource) {
+        // Display only: as output properties they do not touch the section for a
+        // recompute, but the base class still notifies the view provider and the
+        // document of the change.
+        requestPaint();
+        DrawView::onChanged(prop);      //NOLINT
+        return;
+    }
+
     if (prop == &FileHatchPattern) {
         replaceSvgIncluded(FileHatchPattern.getValue());
         requestPaint();
@@ -367,6 +455,9 @@ TopoDS_Shape DrawViewSection::getShapeToCut()
     if (!base) {
         return {};
     }
+    if (sectionChainLoops(this)) {
+        return {};
+    }
 
     TopoDS_Shape shapeToCut;
     if (base->isDerivedFrom<TechDraw::DrawViewSection>()) {
@@ -411,6 +502,10 @@ App::DocumentObjectExecReturn* DrawViewSection::execute()
         return new App::DocumentObjectExecReturn("BaseView object not found");
     }
 
+    if (sectionChainLoops(this)) {
+        return new App::DocumentObjectExecReturn("BaseView leads back to this section");
+    }
+
     if (waitingForCut() || waitingForHlr()) {
         return DrawView::execute();     //NOLINT
     }
@@ -421,14 +516,14 @@ App::DocumentObjectExecReturn* DrawViewSection::execute()
         return DrawView::execute();     //NOLINT
     }
 
-    // is SectionOrigin valid?
+    // A section is defined by an infinite plane. Its origin does not need to
+    // be inside the source bounds, which is especially common when the base
+    // is another centered or rotated section view.
     Bnd_Box centerBox;
     BRepBndLib::AddOptimal(baseShape, centerBox);
     centerBox.SetGap(0.0);
-    Base::Vector3d orgPnt = SectionOrigin.getValue();
-
-    if (!isReallyInBox(gp_Pnt(orgPnt.x, orgPnt.y, orgPnt.z), centerBox)) {
-        Base::Console().warning("DVS: SectionOrigin doesn't intersect part in {}\n",
+    if (!sectionPlaneIntersectsBox(getSectionPlane(), centerBox)) {
+        Base::Console().warning("DVS: Section plane doesn't intersect part in {}\n",
                                 getNameInDocument());
     }
 
@@ -472,7 +567,6 @@ void DrawViewSection::sectionExec(TopoDS_Shape& baseShape)
     if (!DU::isGuiUp()) {
         // without the gui we will never be informed of completion of the separate thread
         makeSectionCut(baseShape);
-        waitingForCut(false);
         onSectionCutFinished();
         return;
     }
@@ -560,10 +654,7 @@ void DrawViewSection::makeSectionCut(const TopoDS_Shape& baseShape)
                            // garbage, don't bother.
         Base::Console().warning("DVS::makeSectionCut - prism & input don not intersect - {}\n",
                                 Label.getValue());
-        return;
     }
-
-    waitingForCut(false);
 }
 
 //! position, scale and rotate shape for buildGeometryObject
@@ -628,6 +719,12 @@ TopoDS_Shape DrawViewSection::makeCuttingTool(double shapeSize)
 
 void DrawViewSection::onSectionCutFinished()
 {
+    // The cut task has ended, whatever its outcome. A cut that leaves nothing of
+    // the source, or a task that failed, has to end the wait like any other:
+    // callers poll waitingForResult(), and execute() skips a view that waits.
+    // The flag is only used in the main thread, where this slot runs.
+    waitingForCut(false);
+
     if (DU::isGuiUp()) {
         QObject::disconnect(connectCutWatcher);
         showProgressMessage(getNameInDocument(), "has finished making section cut");
@@ -981,9 +1078,71 @@ std::pair<Base::Vector3d, Base::Vector3d> DrawViewSection::sectionLineEnds()
 
     Base::Vector3d sectionOrg = SectionOrigin.getValue() - getBaseDVP()->getOriginalCentroid();
     sectionOrg = getBaseDVP()->projectPoint(sectionOrg);// convert to base view CS
-    double halfSize = (getBaseDVP()->getSizeAlongVector(dir) / 2) * SectionLineStretch.getValue();
-    result.first = sectionOrg + dir * halfSize;
-    result.second = sectionOrg - dir * halfSize;
+    auto bounds = getBaseDVP()->getBoundsAlongVector(dir);
+
+    // The overall projected bounding box can extend far beyond the geometry
+    // crossed by the cutting line (assemblies make this especially visible).
+    // Prefer the first and last actual intersections with projected geometry,
+    // matching the interactive section-line preview.  GeometryObject stores
+    // its edges at the view scale, while this function returns unscaled BaseView
+    // coordinates.
+    const double scale = getBaseDVP()->getScale();
+    if (scale > std::numeric_limits<double>::epsilon()) {
+        const Base::Vector3d scaledOrigin = sectionOrg * scale;
+        const TopoDS_Edge cuttingEdge = BRepBuilderAPI_MakeEdge(
+            Base::convertTo<gp_Pnt>(scaledOrigin - dir),
+            Base::convertTo<gp_Pnt>(scaledOrigin + dir));
+        BaseGeomPtr cuttingLine = BaseGeom::baseFactory(cuttingEdge);
+        double firstIntersection = std::numeric_limits<double>::max();
+        double lastIntersection = std::numeric_limits<double>::lowest();
+        if (cuttingLine) {
+            // The plane through the cutting line, perpendicular to the view, lets
+            // us skip edges lying entirely on one side of the line before running
+            // the much more expensive intersection() on them.
+            const gp_Vec planeNormal =
+                gp_Vec(dir.x, dir.y, dir.z).Crossed(gp_Vec(0.0, 0.0, 1.0));
+            const bool usePrefilter = planeNormal.Magnitude() > Precision::Confusion();
+            gp_Pln cuttingPlane;
+            if (usePrefilter) {
+                cuttingPlane = gp_Pln(Base::convertTo<gp_Pnt>(scaledOrigin), gp_Dir(planeNormal));
+            }
+            // intersection() accepts points up to this far from an edge (fuzzy
+            // section plus the minDist() check below), so keep edges this close.
+            const double prefilterGap = (FUZZYADJUST + 10.0) * EWTOLERANCE;
+            for (const BaseGeomPtr& geometry : getBaseDVP()->getEdgeGeometry()) {
+                if (!geometry || geometry->source() != SourceType::GEOMETRY) {
+                    continue;
+                }
+                if (usePrefilter) {
+                    Bnd_Box edgeBox;
+                    BRepBndLib::Add(geometry->getOCCEdge(), edgeBox, false);
+                    if (!edgeBox.IsVoid()) {
+                        edgeBox.Enlarge(prefilterGap);
+                        if (!sectionPlaneIntersectsBox(cuttingPlane, edgeBox)) {
+                            continue;
+                        }
+                    }
+                }
+                for (const Base::Vector3d& point : cuttingLine->intersection(geometry)) {
+                    // intersection() completes trimmed curves before intersecting;
+                    // discard solutions which are not on the original edge.
+                    if (geometry->minDist(point) > EWTOLERANCE * 10.0) {
+                        continue;
+                    }
+                    const double along = point.Dot(dir) / scale;
+                    firstIntersection = std::min(firstIntersection, along);
+                    lastIntersection = std::max(lastIntersection, along);
+                }
+            }
+        }
+        if (firstIntersection <= lastIntersection) {
+            bounds = {firstIntersection, lastIntersection};
+        }
+    }
+    const double originAlong = sectionOrg.Dot(dir);
+    const double stretch = SectionLineStretch.getValue();
+    result.first = sectionOrg + dir * (bounds.second - originAlong) * stretch;
+    result.second = sectionOrg + dir * (bounds.first - originAlong) * stretch;
 
     return result;
 }
@@ -1189,8 +1348,29 @@ gp_Ax2 DrawViewSection::getSectionCS() const
 //! return the center of the shape resulting from the cut operation
 Base::Vector3d DrawViewSection::getCutCentroid() const
 {
+    // A newly created section can still be waiting for its first cut.  In
+    // that state m_cutPieces is either null or an empty compound, whose
+    // bounding box is void.  Use the section origin as the temporary anchor
+    // until the generated geometry becomes available.
+    if (m_cutPieces.IsNull()) {
+        return SectionOrigin.getValue();
+    }
+    Bnd_Box cutBounds;
+    BRepBndLib::AddOptimal(m_cutPieces, cutBounds, true, false);
+    if (cutBounds.IsVoid()) {
+        return SectionOrigin.getValue();
+    }
     gp_Pnt inputCenter = ShapeUtils::findCentroid(m_cutPieces, getProjectionCS());
     return Base::Vector3d(inputCenter.X(), inputCenter.Y(), inputCenter.Z());
+}
+
+//! return where SectionOrigin lies in this view, relative to the view origin,
+//! in projected coordinates before scaling and rotation (Y up, as
+//! projectPoint(point, false)). prepareShape moves the cut by -SectionOrigin, so
+//! a planar section is drawn around SectionOrigin.
+Base::Vector3d DrawViewSection::getSectionOriginInView() const
+{
+    return Base::Vector3d(0.0, 0.0, 0.0);
 }
 
 
