@@ -151,8 +151,10 @@ QPixmap Gui::InputHintWidget::generateKeyIcon(const InputHint::UserInput key, co
     constexpr int radius = 2;
     const int iconSymbolHeight = height - 2 * margin;
 
-    const QFont font(QStringLiteral("sans"), 10, QFont::Bold);
-    const QFontMetrics fm(font);
+    QFont keyFont = font();
+    keyFont.setPointSize(10);
+    keyFont.setBold(true);
+    const QFontMetrics fm(keyFont);
     const QString text = inputRepresentation(key);
     const QRect textBoundingRect = fm.tightBoundingRect(text);
 
@@ -165,7 +167,7 @@ QPixmap Gui::InputHintWidget::generateKeyIcon(const InputHint::UserInput key, co
     QPainter painter(&pixmap);
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setPen(QPen(color, 2));
-    painter.setFont(font);
+    painter.setFont(keyFont);
     painter.drawRoundedRect(keyRect, radius, radius);
     painter.drawText(
         // adjust the rectangle so it is visually centered

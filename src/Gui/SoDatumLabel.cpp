@@ -26,6 +26,7 @@
 #include <cmath>
 #include <limits>
 #include <numbers>
+#include <QFontDatabase>
 #include <QFontMetrics>
 #include <QPainter>
 
@@ -359,7 +360,12 @@ void SoDatumLabel::drawImage()
         return;
     }
 
-    QFont font(QString::fromLatin1(name.getValue(), -1), size.getValue());
+    const auto family = QString::fromLatin1(name.getValue().getString());
+    QFont font;
+    if (!family.isEmpty() && QFontDatabase::hasFamily(family)) {
+        font.setFamily(family);
+    }
+    font.setPointSize(std::max(1, size.getValue()));
     QFontMetrics fm(font);
     QString str = QString::fromUtf8(s[0].getString());
     QRect rect = fm.boundingRect(str);
