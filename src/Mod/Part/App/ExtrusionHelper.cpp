@@ -50,6 +50,7 @@
 #include "TopoShape.h"
 #include "BRepOffsetAPI_MakeOffsetFix.h"
 #include "Geometry.h"
+#include "OcctFaultGuard.h"
 
 using namespace Part;
 
@@ -513,7 +514,7 @@ void ExtrusionHelper::createTaperedPrismOffset(
         mkOffset.Init(GeomAbs_Intersection);
         mkOffset.AddWire(movedSourceWire);
         try {
-            mkOffset.Perform(offset);
+            Part::OcctFaultGuard::run([&] { mkOffset.Perform(offset); });
             offsetShape = mkOffset.Shape();
         }
         catch (const Base::Exception& e) {
@@ -686,10 +687,6 @@ void ExtrusionHelper::makeElementDraft(
         }
 
         try {
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-            Base::SignalException se;
-#endif
-
             // make loft
             BRepOffsetAPI_ThruSections mkGenerator(
                 params.solid ? Standard_True : Standard_False,
@@ -699,7 +696,7 @@ void ExtrusionHelper::makeElementDraft(
                 mkGenerator.AddWire(TopoDS::Wire(s.getShape()));
             }
 
-            mkGenerator.Build();
+            Part::OcctFaultGuard::run([&] { mkGenerator.Build(); });
             drafts.push_back(TopoShape(0, hasher).makeElementShape(mkGenerator, list_of_sections));
         }
         catch (Standard_Failure&) {

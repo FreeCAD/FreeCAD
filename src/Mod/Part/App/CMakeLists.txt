@@ -600,13 +600,13 @@ SET(Part_SRCS
     ImportStep.h
     Interface.cpp
     Interface.h
+    OcctFaultGuard.cpp
+    OcctFaultGuard.h
     PreCompiled.h
     ProgressIndicator.cpp
     ProgressIndicator.h
     Services.cpp
     Services.h
-    SignalException.cpp
-    SignalException.h
     TopoShape.cpp
     TopoShape.h
     TopoShapeCache.cpp

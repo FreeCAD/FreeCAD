@@ -3,19 +3,24 @@
 #include <gtest/gtest.h>
 
 #include <FCConfig.h>
-#include <Mod/Part/App/SignalException.h>
+#include <Mod/Part/App/OcctFaultGuard.h>
 
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
+#if defined(__GNUC__) && (defined(FC_OS_LINUX) || defined(FC_OS_MACOSX))
 # include <array>
 # include <csignal>
+# include <cstdlib>
 # include <stdexcept>
+# include <Standard_Failure.hxx>
 
 namespace
 {
+// Reached only if a guard failed to take over; returning would re-run the faulting instruction forever
 void testHandler(int, siginfo_t*, void*)
-{}
+{
+    std::_Exit(EXIT_FAILURE);
+}
 
-class SignalExceptionTest: public ::testing::Test
+class OcctFaultGuardTest: public ::testing::Test
 {
 protected:
     static constexpr auto signals = std::to_array({SIGFPE, SIGSEGV});
@@ -61,13 +66,13 @@ protected:
     }
 };
 
-TEST_F(SignalExceptionTest, restoresHandlersFlagsAndMasksAfterNestedAndRepeatedScopes)
+TEST_F(OcctFaultGuardTest, restoresHandlersFlagsAndMasksAfterNestedAndRepeatedScopes)
 {
     for (int iteration = 0; iteration < 2; ++iteration) {
         {
-            Part::SignalException outer;
+            Part::OcctFaultGuard outer;
             {
-                Part::SignalException inner;
+                Part::OcctFaultGuard inner;
             }
             struct sigaction action {};
             ASSERT_EQ(sigaction(SIGFPE, nullptr, &action), 0);
@@ -77,15 +82,44 @@ TEST_F(SignalExceptionTest, restoresHandlersFlagsAndMasksAfterNestedAndRepeatedS
     }
 }
 
-TEST_F(SignalExceptionTest, restoresHandlersDuringExceptionUnwinding)
+TEST_F(OcctFaultGuardTest, restoresHandlersDuringExceptionUnwinding)
 {
     EXPECT_THROW(
         {
-            Part::SignalException guard;
+            Part::OcctFaultGuard guard;
             throw std::runtime_error("Operation failed");
         },
         std::runtime_error
     );
+    checkRestored();
+}
+
+TEST_F(OcctFaultGuardTest, runConvertsSegmentationFaultIntoCatchableException)
+{
+    // Volatile so the compiler cannot prove the dereference is null and emit a trap instead
+    int* volatile nullPointer = nullptr;
+    EXPECT_THROW(Part::OcctFaultGuard::run([&] { *nullPointer = 1; }), Standard_Failure);
+    checkRestored();
+}
+
+TEST_F(OcctFaultGuardTest, runPassesThroughOrdinaryExceptions)
+{
+    EXPECT_THROW(
+        Part::OcctFaultGuard::run([] { throw std::runtime_error("Operation failed"); }),
+        std::runtime_error
+    );
+    checkRestored();
+}
+
+TEST_F(OcctFaultGuardTest, runConvertsSegmentationFaultInsideNestedRun)
+{
+    int* volatile nullPointer = nullptr;
+    bool outerResumed = false;
+    Part::OcctFaultGuard::run([&] {
+        EXPECT_THROW(Part::OcctFaultGuard::run([&] { *nullPointer = 1; }), Standard_Failure);
+        outerResumed = true;
+    });
+    EXPECT_TRUE(outerResumed);
     checkRestored();
 }
 }  // namespace
