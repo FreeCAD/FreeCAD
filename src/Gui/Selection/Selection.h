@@ -549,6 +549,11 @@ public:
     /// signal on selection change with resolved object and sub element map
     fastsignals::signal<void(const SelectionChanges& msg)> signalSelectionChanged3;
 
+    /// signal after the active selection gate was added, replaced or removed
+    /// (the argument is the new gate, nullptr if none is active).
+    /// Slots must be quick and must not throw: the gate is often removed from destructors.
+    fastsignals::signal<void(const Gui::SelectionGate* gate)> signalSelectionGateChanged;
+
     /** Returns a vector of selection objects
      *
      * @param pDocName: document name. If no document name is given the objects
@@ -895,6 +900,8 @@ protected:
      * @returns SelectionAllowance
      */
     SelectionAllowance isSelectionAllowed(const _SelObj& sel);
+    /// delete the active gate without emitting signalSelectionGateChanged
+    void deleteActiveGate();
     // Preselection helpers, it's a mess, needs clarifying -theo-vt
     std::string DocName;
     std::string FeatName;
