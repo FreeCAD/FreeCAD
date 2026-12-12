@@ -26,6 +26,8 @@ from collections.abc import Iterable
 import unittest
 import Path
 from Path.Post.PathOptimizationUtils import modal_gcode, modal_axis, collapse_g0
+from Path.Post.PostList import Postable
+from Path.Post.Processor import PostProcessor
 
 
 def _pathcommand_eq(a, b):
@@ -699,3 +701,114 @@ class TestModalGCode(unittest.TestCase):
     def test_modal_blockdelete(self):
         """Test that blockdelete annotation is handled correctly."""
         # Not implemented anywhere, should be using Constants.ANNOT_BLOCKDELETE
+
+
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# New test class for CAMTests/TestProcessorOptimizations.py (append to that
+# file; it needs one extra import at the top of the file:
+#     from Path.Post.PostList import Postable
+#     from Path.Post.Processor import PostProcessor
+# ).
+#
+# Regression tests for https://github.com/FreeCAD/FreeCAD/issues/31965
+# "Filter Inefficient Moves Discards XY Before Z after tool change".
+#
+# On the original code every test below fails: Processor._optimize_g0 was
+# never called from export2(), did not import collapse_g0, referenced an
+# undefined name, and called _edit_item_list() with a wrong argument list,
+# so invoking it raised TypeError. With the fix it runs, gated by
+# FILTER_INEFFICIENT_MOVES.
+
+
+class TestOptimizeG0(unittest.TestCase):
+    """Test Processor._optimize_g0, the FILTER_INEFFICIENT_MOVES pass."""
+
+    def _processor(self, enabled):
+        # _optimize_g0 only reads self.values and self._edit_item_list,
+        # so an uninitialized instance is enough and no job/machine is needed.
+        proc = PostProcessor.__new__(PostProcessor)
+        proc.values = {"FILTER_INEFFICIENT_MOVES": enabled}
+        return proc
+
+    def _postables(self, command_lists):
+        items = [
+            Postable("operation", f"op{i}", Path.Path(list(cmds)), None)
+            for i, cmds in enumerate(command_lists)
+        ]
+        return [("section", items)]
+
+    def _commands(self, postables):
+        return [item.path.Commands for _, items in postables for item in items]
+
+    def test_collapses_redundant_single_axis_chain(self):
+        """A stutter of rapids along one axis collapses to the last one."""
+        commands = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z5"),
+            Path.Command("G0 X0 Y0 Z10"),
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        postables = self._postables([commands])
+        self._processor(True)._optimize_g0(postables)
+        expected = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        self.assertTrue(
+            _pathcommand_eq(self._commands(postables)[0], expected),
+            f"\nExpected\n{expected}\nSaw:\n{self._commands(postables)[0]}",
+        )
+
+    def test_disabled_leaves_commands_untouched(self):
+        """With the machine option off, nothing is collapsed."""
+        commands = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z5"),
+            Path.Command("G0 X0 Y0 Z10"),
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        postables = self._postables([commands])
+        self._processor(False)._optimize_g0(postables)
+        self.assertTrue(
+            _pathcommand_eq(self._commands(postables)[0], commands),
+            f"\nExpected\n{commands}\nSaw:\n{self._commands(postables)[0]}",
+        )
+
+    def test_xy_before_z_after_tool_change_is_preserved(self):
+        """Issue #31965: the XY-before-Z split must not be collapsed away.
+
+        The first move after a tool change is decomposed by
+        _expand_xy_before_z() into an XY rapid followed by a Z rapid.
+        Neither that pair, nor the retract -> traverse -> descend dog-leg
+        later in the operation, is a single-axis chain, so the filter must
+        keep every move: collapsing them would replace the clearance
+        dog-leg with a direct diagonal rapid.
+        """
+        split_pair = [
+            Path.Command("G0", {"Z": 15.0}),
+            Path.Command("G0", {"X": 19.932, "Y": 13.077}),  # XY half of the split
+            Path.Command("G0", {"Z": 3.0}),  # Z half of the split
+            Path.Command("G1", {"X": 19.932, "Y": 13.077, "Z": -3.175, "F": 200.0}),
+        ]
+        dog_leg = [
+            Path.Command("G3", {"X": 19.932, "Y": 13.077, "Z": -3.175, "F": 1000.0}),
+            Path.Command("G0", {"X": 19.932, "Y": 13.077, "Z": 15.0}),  # retract
+            Path.Command("G0", {"X": 19.785, "Y": 14.659, "Z": 15.0}),  # traverse
+            Path.Command("G0", {"X": 19.785, "Y": 14.659, "Z": 3.0}),  # descend
+            Path.Command("G1", {"X": 19.785, "Y": 14.659, "Z": -3.175, "F": 200.0}),
+        ]
+        postables = self._postables([split_pair, dog_leg])
+        self._processor(True)._optimize_g0(postables)
+        result = self._commands(postables)
+        self.assertTrue(
+            _pathcommand_eq(result[0], split_pair),
+            f"\nExpected\n{split_pair}\nSaw:\n{result[0]}",
+        )
+        self.assertTrue(
+            _pathcommand_eq(result[1], dog_leg),
+            f"\nExpected\n{dog_leg}\nSaw:\n{result[1]}",
+        )
