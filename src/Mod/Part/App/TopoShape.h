@@ -1333,6 +1333,24 @@ public:
         return TopoShape(0, Hasher).makeElementPrism(*this, vec, op);
     }
 
+    /** Extrude a profile up to the far side of a face
+     *
+     * @param profile: one or more planar faces
+     * @param face: single face to stop at, at its farthest intersection along the direction
+     * @param direction: extrusion direction
+     * @param op: optional string to be encoded into topo naming for indicating
+     *            the operation
+     *
+     * @return The original content of this TopoShape is discarded and replaced
+     *         with the new shape. Throws if part of the profile reaches past the face.
+     */
+    TopoShape& makeElementPrismToFarFace(
+        const TopoShape& profile,
+        const TopoShape& face,
+        const gp_Dir& direction,
+        const char* op = nullptr
+    );
+
     /// Operation mode for makeElementPrismUntil()
     enum PrismMode
     {

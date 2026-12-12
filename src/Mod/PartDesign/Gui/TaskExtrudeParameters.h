@@ -159,6 +159,7 @@ protected:
         Gui::PrefQuantitySpinBox* taperEdit = nullptr;
         QLineEdit* lineFaceName = nullptr;
         QToolButton* buttonFace = nullptr;
+        QCheckBox* checkBoxUpToFarFace = nullptr;
         QLineEdit* lineShapeName = nullptr;
         QToolButton* buttonShape = nullptr;
         QListWidget* listWidgetReferences = nullptr;
@@ -175,6 +176,7 @@ protected:
         App::PropertyAngle* TaperAngle = nullptr;
         App::PropertyLinkSub* UpToFace = nullptr;
         App::PropertyLinkSubList* UpToShape = nullptr;
+        App::PropertyBool* UpToFarFace = nullptr;
     };
 
     SideController m_side1;
@@ -205,6 +207,8 @@ private:
     void onStartOffsetChanged(double len);
     void onOffsetChanged(double len, Side side);
     void onTaperChanged(double angle, Side side);
+    void onUpToFarFaceToggled(bool checked, Side side);
+    void updateUpToFarFaceEnabled(const SideController& side);
     void onSelectFaceToggle(bool checked, Side side);
     void onSelectStartReferenceToggle(bool checked);
 

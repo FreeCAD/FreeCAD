@@ -42,6 +42,9 @@
 #include <BRepTools.hxx>
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
+#include <Bnd_Box.hxx>
+#include <TopExp_Explorer.hxx>
+#include <BRepExtrema_DistShapeShape.hxx>
 #include <Mod/Part/App/FCBRepAlgoAPI_BooleanOperation.h>
 #include <Mod/Part/App/FCBRepAlgoAPI_Common.h>
 #include <Mod/Part/App/FCBRepAlgoAPI_Cut.h>
@@ -4599,6 +4602,79 @@ TopoShape& TopoShape::makeElementPrism(const TopoShape& base, const gp_Vec& vec,
     }
     BRepPrimAPI_MakePrism mkPrism(base.getShape(), vec);
     return makeElementShape(mkPrism, base, op);
+}
+
+TopoShape& TopoShape::makeElementPrismToFarFace(
+    const TopoShape& profile,
+    const TopoShape& face,
+    const gp_Dir& direction,
+    const char* op
+)
+{
+    if (!op) {
+        op = Part::OpCodes::Prism;
+    }
+    if (profile.isNull() || face.isNull()) {
+        FC_THROWM(NullShapeException, "Null shape");
+    }
+
+    Bnd_Box faceBox;
+    BRepBndLib::Add(face.getShape(), faceBox);
+    Bnd_Box bothBox(faceBox);
+    BRepBndLib::Add(profile.getShape(), bothBox);
+    // long enough for the end of the prism to clear the face
+    const double length = std::sqrt(bothBox.SquareExtent()) + 1.0;
+
+    const gp_Vec dir(direction);
+    auto project = [&dir](const gp_Pnt& point) {
+        return dir.Dot(gp_Vec(point.XYZ()));
+    };
+    // largest projection of the face's bounding box corners
+    const gp_Pnt lower = faceBox.CornerMin();
+    const gp_Pnt upper = faceBox.CornerMax();
+    const double faceEnd = std::max(dir.X() * lower.X(), dir.X() * upper.X())
+        + std::max(dir.Y() * lower.Y(), dir.Y() * upper.Y())
+        + std::max(dir.Z() * lower.Z(), dir.Z() * upper.Z());
+
+    TopoShape prism(0, Hasher);
+    prism.makeElementPrism(profile, dir * length, op);
+    std::vector<std::vector<TopoShape>> modified;
+    TopoShape split(0, Hasher);
+    split.makeElementGeneralFuse({prism, face}, modified, -1.0, op);
+
+    std::vector<TopoShape> kept;
+    for (const auto& solid : split.getSubTopoShapes(TopAbs_SOLID)) {
+        bool beyond = false;
+        for (TopExp_Explorer it(solid.getShape(), TopAbs_VERTEX); it.More(); it.Next()) {
+            const gp_Pnt point = BRep_Tool::Pnt(TopoDS::Vertex(it.Current()));
+            if (project(point) - faceEnd > Precision::Confusion()) {
+                beyond = true;
+                break;
+            }
+        }
+        if (!beyond) {
+            kept.push_back(solid);
+            continue;
+        }
+        BRepExtrema_DistShapeShape distance(solid.getShape(), profile.getShape());
+        if (!distance.IsDone() || distance.NbSolution() == 0
+            || distance.Value() < Precision::Confusion()) {
+            kept.clear();
+            break;
+        }
+    }
+    if (kept.empty()) {
+        FC_THROWM(Base::CADKernelError, "Up to face: Profile does not fully hit the face");
+    }
+
+    TopoShape result(0, Hasher);
+    if (kept.size() == 1) {
+        result = kept.front();
+    }
+    else {
+        result.makeElementFuse(kept, op);
+    }
+    return makeElementRefine(result);
 }
 
 TopoShape& TopoShape::makeElementPrismUntil(
