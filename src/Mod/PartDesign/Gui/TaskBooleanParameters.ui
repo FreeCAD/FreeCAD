@@ -19,7 +19,7 @@
      <item>
       <widget class="QToolButton" name="buttonBodyAdd">
        <property name="text">
-        <string>Add Body</string>
+        <string>Add Tool</string>
        </property>
        <property name="checkable">
         <bool>true</bool>
@@ -29,7 +29,7 @@
      <item>
       <widget class="QToolButton" name="buttonBodyRemove">
        <property name="text">
-        <string>Remove Body</string>
+        <string>Remove Tool</string>
        </property>
        <property name="checkable">
         <bool>true</bool>
@@ -39,7 +39,11 @@
     </layout>
    </item>
    <item>
-    <widget class="QListWidget" name="listWidgetBodies"/>
+    <widget class="QListWidget" name="listWidgetBodies">
+     <property name="selectionMode">
+      <enum>QAbstractItemView::ExtendedSelection</enum>
+     </property>
+    </widget>
    </item>
    <item>
     <widget class="QComboBox" name="comboType">
