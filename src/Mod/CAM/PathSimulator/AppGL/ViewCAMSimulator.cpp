@@ -29,6 +29,7 @@
 #include "GuiDisplay.h"
 #include "View3DSettings.h"
 #include <App/Document.h>
+#include <Base/Interpreter.h>
 #include <Gui/Application.h>
 #include <Gui/Camera.h>
 #include <Gui/Document.h>
@@ -37,8 +38,14 @@
 #include <Gui/SoFCDB.h>
 #include <Gui/View3DInventor.h>
 #include <Gui/View3DInventorViewer.h>
+#include <Inventor/SoPickedPoint.h>
+#include <Inventor/SoRenderManager.h>
+#include <Inventor/actions/SoRayPickAction.h>
 #include <Inventor/nodes/SoOrthographicCamera.h>
 #include <Inventor/nodes/SoPerspectiveCamera.h>
+#include <QApplication>
+#include <QCursor>
+#include <QKeyEvent>
 #include <QPointer>
 #include <QStackedLayout>
 #include <QStackedWidget>
@@ -62,6 +69,13 @@ ViewCAMSimulator::ViewCAMSimulator(Gui::Document* pcDocument, QWidget* parent, Q
     // new widget (due to some OpenGL bug). The new widget becomes THE cam simulator.
 
     viewCAMSimulator = this;
+
+    // named from the start: the window shows while the simulation is prepared
+    if (pcDocument != nullptr) {
+        setWindowTitle(
+            tr("%1 - New CAM Simulator").arg(QString::fromUtf8(pcDocument->getDocument()->getName()))
+        );
+    }
 
     mDlg = new DlgCAMSimulator;
     mDlg->setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -103,6 +117,27 @@ ViewCAMSimulator::ViewCAMSimulator(Gui::Document* pcDocument, QWidget* parent, Q
     setCentralWidget(container);
 
 #endif
+
+    // Space plays and pauses the simulation while the keyboard is in this view
+    qApp->installEventFilter(this);
+}
+
+bool ViewCAMSimulator::eventFilter(QObject* watched, QEvent* event)
+{
+    // claim Space before FreeCAD's show/hide shortcut or a focused button sees it
+    const auto type = event->type();
+    if ((type == QEvent::ShortcutOverride || type == QEvent::KeyPress) && watched->isWidgetType()
+        && isAncestorOf(static_cast<QWidget*>(watched))) {
+        auto key = static_cast<QKeyEvent*>(event);
+        if (key->key() == Qt::Key_Space && key->modifiers() == Qt::NoModifier) {
+            if (type == QEvent::KeyPress && !key->isAutoRepeat()) {
+                mGui->togglePlaying();
+            }
+            event->accept();
+            return true;
+        }
+    }
+    return MDIViewWithCamera::eventFilter(watched, event);
 }
 
 bool ViewCAMSimulator::onMsg(const char* pMsg)
@@ -197,11 +232,18 @@ bool ViewCAMSimulator::onHasMsg(const char* pMsg) const
         "ZoomIn",
         "ZoomOut",
         "StoreWorkingView",
+        "AllowsOverlayOnHover",
     };
 
     const auto it = std::find(std::begin(supported), std::end(supported), pMsg);
     if (it != std::end(supported)) {
         return true;
+    }
+
+    // FreeCAD rolls its auto-hiding panels away over a window that cannot pan: they stay out until
+    // there is a program to watch
+    if (pMsg == "CanPan"sv) {
+        return !mDlg->hasProgram();
     }
 
     if (pMsg == "RecallWorkingView"sv) {
@@ -275,9 +317,15 @@ void ViewCAMSimulator::applySettings()
 
     mViewSettings = std::make_unique<CAMSimulator::View3DSettings>(hGrpView, *mDummyViewer, *mDlg);
     mCAMSettings = std::make_unique<CAMSettings>(hGrpCAM, *mDlg);
+    // NaviCube settings as for the 3D views, applied to the viewer underneath
+    mNaviSettings = std::make_unique<Gui::NaviCubeSettings>(
+        App::GetApplication().GetParameterGroupByPath("User parameter:BaseApp/Preferences/NaviCube"),
+        mDummyViewer
+    );
 
     mViewSettings->applySettings();
     mCAMSettings->applySettings();
+    mNaviSettings->applySettings();
 }
 
 ViewCAMSimulator* ViewCAMSimulator::clone()
@@ -345,6 +393,193 @@ ViewCAMSimulator& ViewCAMSimulator::instance(Gui::Document* doc)
 DlgCAMSimulator& ViewCAMSimulator::dlg()
 {
     return *mDlg;
+}
+
+Dummy3DViewer& ViewCAMSimulator::viewer()
+{
+    return *mDummyViewer;
+}
+
+PyObject* ViewCAMSimulator::getPyObject()
+{
+    if (!pythonObject) {
+        pythonObject = new ViewCAMSimulatorPy(this);
+    }
+
+    Py_INCREF(pythonObject);
+    return pythonObject;
+}
+
+// ----------------------------------------------------------------------------
+
+namespace
+{
+
+// a Coin node as a pivy object, as View3DInventorPy hands them out
+Py::Object pivyNode(SoNode* node, const char* type)
+{
+    if (!node) {
+        return Py::None();
+    }
+    PyObject* proxy = nullptr;
+    try {
+        proxy = Base::Interpreter().createSWIGPointerObj("pivy.coin", type, static_cast<void*>(node), 1);
+    }
+    catch (const Base::Exception& e) {
+        // PyCXX passes on only Python errors: anything else would end FreeCAD
+        throw Py::RuntimeError(e.what());
+    }
+    node->ref();
+    return Py::Object(proxy, true);
+}
+
+}  // namespace
+
+void ViewCAMSimulatorPy::init_type()
+{
+    behaviors().name("ViewCAMSimulatorPy");
+    behaviors().doc("Python binding class for the CAM simulator view");
+    behaviors().supportRepr();
+    behaviors().supportGetattr();
+    behaviors().supportSetattr();
+
+    add_noargs_method(
+        "getCameraNode",
+        &ViewCAMSimulatorPy::getCameraNode,
+        "getCameraNode() -> the camera the simulation is drawn with"
+    );
+    add_noargs_method(
+        "getSceneGraph",
+        &ViewCAMSimulatorPy::getSceneGraph,
+        "getSceneGraph() -> the scene graph of the viewer under the simulation"
+    );
+    add_noargs_method(
+        "getViewer",
+        &ViewCAMSimulatorPy::getViewer,
+        "getViewer() -> the viewer under the simulation"
+    );
+    add_noargs_method(
+        "getCursorPos",
+        &ViewCAMSimulatorPy::getCursorPos,
+        "getCursorPos() -> the cursor position in the view, origin bottom left"
+    );
+    add_varargs_method(
+        "getObjectInfo",
+        &ViewCAMSimulatorPy::getObjectInfo,
+        "getObjectInfo(pos, [radius]) -> {'x', 'y', 'z'} of the stock or model under pos, or None"
+    );
+    add_varargs_method(
+        "cast_to_base",
+        &ViewCAMSimulatorPy::cast_to_base,
+        "cast_to_base() cast to MDIView class"
+    );
+    behaviors().readyType();
+}
+
+ViewCAMSimulatorPy::ViewCAMSimulatorPy(ViewCAMSimulator* view)
+    : base(view)
+{}
+
+ViewCAMSimulator* ViewCAMSimulatorPy::getView()
+{
+    auto view = dynamic_cast<ViewCAMSimulator*>(base.getMDIViewPtr());
+    if (!view) {
+        throw Py::RuntimeError("Object already deleted");
+    }
+    return view;
+}
+
+Py::Object ViewCAMSimulatorPy::repr()
+{
+    return Py::String("CAM simulator view");
+}
+
+// PyCXX can't sub-class MDIViewPy, so MDIViewPy is a member and its attributes are joined here,
+// as MDIViewPagePy does
+Py::Object ViewCAMSimulatorPy::getattr(const char* attrName)
+{
+    getView();
+    const std::string name(attrName);
+    if (name == "__dict__" || name == "__class__") {
+        Py::Dict dict_self(BaseType::getattr("__dict__"));
+        Py::Dict dict_base(base.getattr("__dict__"));
+        for (const auto& it : dict_base) {
+            dict_self.setItem(it.first, it.second);
+        }
+        return dict_self;
+    }
+
+    try {
+        return BaseType::getattr(attrName);
+    }
+    catch (Py::AttributeError& e) {
+        e.clear();
+        return base.getattr(attrName);
+    }
+}
+
+Py::Object ViewCAMSimulatorPy::getCameraNode()
+{
+    SoCamera* camera = getView()->viewer().getSoRenderManager()->getCamera();
+    if (!camera) {
+        return Py::None();
+    }
+    // the type names lack the So prefix
+    const std::string type = std::string("So") + camera->getTypeId().getName().getString() + " *";
+    return pivyNode(camera, type.c_str());
+}
+
+Py::Object ViewCAMSimulatorPy::getSceneGraph()
+{
+    return pivyNode(getView()->viewer().getSceneGraph(), "SoSeparator *");
+}
+
+Py::Object ViewCAMSimulatorPy::getViewer()
+{
+    return Py::asObject(getView()->viewer().getPyObject());
+}
+
+Py::Object ViewCAMSimulatorPy::getCursorPos()
+{
+    Dummy3DViewer& viewer = getView()->viewer();
+    const SbVec2s pos = viewer.fromQPoint(viewer.mapFromGlobal(QCursor::pos()));
+    return Py::TupleN(Py::Long(pos[0]), Py::Long(pos[1]));
+}
+
+Py::Object ViewCAMSimulatorPy::getObjectInfo(const Py::Tuple& args)
+{
+    Dummy3DViewer& viewer = getView()->viewer();
+    PyObject* object;
+    float radius = viewer.getPickRadius();
+    if (!PyArg_ParseTuple(args.ptr(), "O|f", &object, &radius)) {
+        throw Py::Exception();
+    }
+    const Py::Tuple pos(object);
+    const Py::Long x(pos[0]);
+    const Py::Long y(pos[1]);
+
+    SoRenderManager* manager = viewer.getSoRenderManager();
+    SoRayPickAction action(manager->getViewportRegion());
+    action.setPoint(SbVec2s((short)(long)x, (short)(long)y));
+    action.setRadius(radius);
+    action.apply(manager->getSceneGraph());
+    const SoPickedPoint* point = action.getPickedPoint();
+    if (!point) {
+        return Py::None();
+    }
+
+    // the stock and model here are not document objects, so only the point is given
+    const SbVec3f p = point->getPoint();
+    Py::Dict dict;
+    dict.setItem("x", Py::Float(p[0]));
+    dict.setItem("y", Py::Float(p[1]));
+    dict.setItem("z", Py::Float(p[2]));
+    return dict;
+}
+
+Py::Object ViewCAMSimulatorPy::cast_to_base(const Py::Tuple& /*args*/)
+{
+    return Gui::MDIViewPy::create(base.getMDIViewPtr());
 }
 
 }  // namespace CAMSimulator

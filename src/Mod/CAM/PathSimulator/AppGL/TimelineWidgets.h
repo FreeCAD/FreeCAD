@@ -62,7 +62,7 @@ private:
 };
 
 /**
- * Marks over the stage slider: operation starts and
+ * Marks over the stage slider: operation starts, pauses, and
  * rotary turns in lanes along the slider's middle line, the first axis above it, the second
  * below. Mouse events pass through. Times are fractions of the program time, placed by scale.
  */
@@ -74,6 +74,8 @@ public:
     // the color of the operation and rotary marks
     void setInk(const QColor& c);
     void setStarts(const std::vector<float>& s);
+    // pauses at M00 and M01, and at tool changes
+    void setPauses(const std::vector<float>& stops, const std::vector<float>& toolChanges);
     void setSpans(const std::vector<SimTimeSpan>& s);
 
 protected:
@@ -85,6 +87,8 @@ private:
     // color of the operation and rotary marks, set to show on the background
     QColor ink {255, 255, 255, 200};
     std::vector<float> starts;
+    std::vector<float> stops;
+    std::vector<float> toolChanges;
     std::vector<SimTimeSpan> spans;
 };
 

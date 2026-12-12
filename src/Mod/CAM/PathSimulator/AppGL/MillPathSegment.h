@@ -26,6 +26,7 @@
 #include "MillPathLine.h"
 #include "SimShapes.h"
 #include "linmath.h"
+#include <functional>
 
 namespace CAMSimulator
 {
@@ -56,14 +57,30 @@ public:
     virtual ~MillPathSegment();
 
     virtual void AppendPathPoints(std::vector<MillPathPosition>& pointsBuffer);
-    virtual void render(int substep);
+    // Draws the tool's sweep up to substep; straight and vertical moves start it at step `from`.
+    // closed: as one closed shape, which CSG needs (see EndMill::closedPathShape).
+    virtual void render(int substep, int from = 0, bool closed = false);
     virtual void GetHeadPosition(vec3 headPos);
+    // the tool tip at a step, in the coordinates the program gives it (its frame's)
+    void GetProgramPosition(float step, vec3 pos) const;
     void GetToolRotation(mat4x4 rot) const;
+    // The world axis (0, 1 or 2) the tool's axis runs along on this move, or -1 when it is tilted
+    // off all of them or turns during the move.
+    int AlongAxis() const;
     void SetMinSimSteps(int steps);
     float Length() const;
+    void BoundingBox(vec3 lo, vec3 hi) const;
     // the world box of the tool's sweep over steps (fromStep, toStep], as render draws it
     void StepBox(int fromStep, int toStep, vec3 lo, vec3 hi) const;
-    void SetStepNumber(int step)
+    // Calls fn with the world box of the sweep over each piece no longer than pieceLength; with
+    // height > 0, only the tool up to that height above its tip counts.
+    void ForEachSweptBox(
+        float pieceLength,
+        float height,
+        const std::function<void(const vec3, const vec3)>& fn
+    ) const;
+    // the step to place the tool at; between two steps on its way along the move
+    void SetStepNumber(float step)
     {
         mStepNumber = step;
     }
@@ -81,6 +98,7 @@ public:
     int frameFrom = 0;      // frame of the motion the segment starts from
     int frameTo = 0;        // frame the segment is given and drawn in
     float feed = 0;         // mm/s, 0 when not known
+    float spindle = 0;      // rpm, 0 when stopped or not known
     bool isRapid = false;
     double duration = 0;   // seconds the machine takes for the segment
     double startTime = 0;  // seconds from program start to the segment's start
@@ -90,17 +108,27 @@ public:
     float axisTurn = 0;    // rotary travel over the index summed over the axes, degrees, if known
     float rotaryTime = 0;  // seconds of the segment's duration spent turning the rotaries
     bool index = false;    // rotaries turn between frames; the tool cuts nothing new
+    // playback may pause before it: after an M00 or M01 (programStop), or for a new tool (newTool)
+    bool programStop = false;
+    bool newTool = false;
+    // Its operation leaves stock for a later one, so its cuts near the model are not the finished
+    // surface and get no closer rays there (a fine tool's own still apply).
+    bool roughing = false;
     bool continuous = false;  // program turns the rotaries while cutting (XYZA moves and similar)
     std::vector<float> angFrom, angTo;  // rotary positions at the segment ends, degrees
     float machineLength = 0;            // continuous move: machine X, Y, Z travel
     float rotaryTravel = 0;             // continuous move: largest rotary travel, degrees
     vec3 machineFrom = {0, 0, 0};       // continuous move: end points in machine coordinates
     vec3 machineTo = {0, 0, 0};
+    float indexTravel = -1;  // index: how far the machine's linear axes go, -1 until known
     int numSimSteps;
     int indexInArray = -1;
     int segmentIndex = -1;
 
 protected:
+    // the world box of the tool from fraction t0 to t1 of the way, its height padded by zPad
+    void SweptBox(float t0, float t1, float zPad, vec3 lo, vec3 hi, float height = 0) const;
+
     mat4x4 mShearMat;
     mat4x4 mFrame;
     mat4x4 mFrameRot;
@@ -116,9 +144,8 @@ protected:
     float mRadius = 0;
     float mArcDir = 0;
     bool mSmallRad = false;
-    int mStepNumber = 0;
+    float mStepNumber = 0;
 
-    static float mSmallRadStep;
     static float mResolution;
 
     vec3 mDiff;

@@ -34,6 +34,20 @@
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <item>
+      <widget class="QToolButton" name="prevOpButton">
+       <property name="toolTip">
+        <string>Back to the start of the operation or tool change, or the one before</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../../Gui/Resources/Path.qrc">
+         <normaloff>:/gl_simulator/PreviousOperation.png</normaloff>:/gl_simulator/PreviousOperation.png</iconset>
+       </property>
+       <property name="autoRaise">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QToolButton" name="playButton">
        <property name="toolTip">
         <string>Play simulation</string>
@@ -62,23 +76,9 @@
       </widget>
      </item>
      <item>
-      <widget class="QToolButton" name="prevOpButton">
-       <property name="toolTip">
-        <string>Back to the start of the operation or rotary move, or the one before</string>
-       </property>
-       <property name="icon">
-        <iconset resource="../../Gui/Resources/Path.qrc">
-         <normaloff>:/gl_simulator/PreviousOperation.png</normaloff>:/gl_simulator/PreviousOperation.png</iconset>
-       </property>
-       <property name="autoRaise">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-     <item>
       <widget class="QToolButton" name="nextOpButton">
        <property name="toolTip">
-        <string>Skip to the next operation or rotary move</string>
+        <string>Skip to the next operation or tool change</string>
        </property>
        <property name="icon">
         <iconset resource="../../Gui/Resources/Path.qrc">
@@ -88,6 +88,22 @@
         <bool>true</bool>
        </property>
       </widget>
+     </item>
+     <item>
+      <spacer name="transportSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Policy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>12</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
      </item>
      <item>
       <widget class="QToolButton" name="slowerButton">
@@ -132,41 +148,146 @@
        <property name="toolTip">
         <string>Machine time into the program, and the whole program's time, at the programmed feed rates</string>
        </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
-       </property>
        <property name="text">
         <string notr="true">0:00 / 0:00</string>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="feedLabel">
-       <property name="toolTip">
-        <string>Feed rate of the current move</string>
+      <spacer name="barSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QWidget" name="viewChoice">
+       <layout class="QHBoxLayout" name="viewChoiceLayout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QToolButton" name="stockViewButton">
+          <property name="toolTip">
+           <string>The stock as it is cut.</string>
+          </property>
+          <property name="icon">
+           <iconset resource="../../Gui/Resources/Path.qrc">
+         <normaloff>:/gl_simulator/ViewStock.svg</normaloff>:/gl_simulator/ViewStock.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="autoRaise">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="modelViewButton">
+          <property name="toolTip">
+           <string>The model.</string>
+          </property>
+          <property name="icon">
+           <iconset resource="../../Gui/Resources/Path.qrc">
+         <normaloff>:/gl_simulator/ViewModel.svg</normaloff>:/gl_simulator/ViewModel.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="autoRaise">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="bothViewButton">
+          <property name="toolTip">
+           <string>The cut stock with the model in it.</string>
+          </property>
+          <property name="icon">
+           <iconset resource="../../Gui/Resources/Path.qrc">
+         <normaloff>:/gl_simulator/ViewBoth.svg</normaloff>:/gl_simulator/ViewBoth.svg</iconset>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+          <property name="autoRaise">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <spacer name="viewSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Policy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>12</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QToolButton" name="pathButton">
+       <property name="toolTip">
+        <string>Show/hide tool path</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../../Gui/Resources/Path.qrc">
+         <normaloff>:/gl_simulator/Path.png</normaloff>:/gl_simulator/Path.png</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="autoRaise">
+        <bool>true</bool>
        </property>
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="fpsLabel">
+      <widget class="QToolButton" name="axesButton">
        <property name="toolTip">
-        <string>Frames drawn per second</string>
+        <string>Show the work coordinates at the program's origin, the current operation's work plane when it has one of its own, and the rotary axes with the way each turns. The machine's axes stay in the corner.</string>
        </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
+       <property name="icon">
+        <iconset resource="../../Gui/Resources/Path.qrc">
+         <normaloff>:/gl_simulator/Axes.png</normaloff>:/gl_simulator/Axes.png</iconset>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="opLabel">
-       <property name="toolTip">
-        <string>Operation the current move belongs to</string>
+       <property name="checkable">
+        <bool>true</bool>
        </property>
-       <property name="styleSheet">
-        <string notr="true">color:white; padding-left:12px</string>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+       <property name="autoRaise">
+        <bool>true</bool>
        </property>
       </widget>
      </item>
@@ -178,23 +299,6 @@
        <property name="icon">
         <iconset resource="../../Gui/Resources/Path.qrc">
          <normaloff>:/gl_simulator/Home.png</normaloff>:/gl_simulator/Home.png</iconset>
-       </property>
-       <property name="autoRaise">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QToolButton" name="stockModelButton">
-       <property name="toolTip">
-        <string>Toggle view simulation/model</string>
-       </property>
-       <property name="icon">
-        <iconset resource="../../Gui/Resources/Path.qrc">
-         <normaloff>:/gl_simulator/View.png</normaloff>:/gl_simulator/View.png</iconset>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
        </property>
        <property name="autoRaise">
         <bool>true</bool>
@@ -219,16 +323,29 @@
       </widget>
      </item>
      <item>
-      <widget class="QToolButton" name="pathButton">
+      <spacer name="machineSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeType">
+        <enum>QSizePolicy::Policy::Fixed</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>12</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QToolButton" name="stopAtButton">
        <property name="toolTip">
-        <string>Show/hide tool path</string>
+        <string>Stop at: where playback pauses</string>
        </property>
        <property name="icon">
         <iconset resource="../../Gui/Resources/Path.qrc">
-         <normaloff>:/gl_simulator/Path.png</normaloff>:/gl_simulator/Path.png</iconset>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
+         <normaloff>:/gl_simulator/StopOnCollision.png</normaloff>:/gl_simulator/StopOnCollision.png</iconset>
        </property>
        <property name="autoRaise">
         <bool>true</bool>
@@ -236,36 +353,13 @@
       </widget>
      </item>
      <item>
-      <widget class="QToolButton" name="ssaoButton">
+      <widget class="QToolButton" name="settingsButton">
        <property name="toolTip">
-        <string>Toggle ambient occlusion</string>
+        <string>Display, drawing and machine settings</string>
        </property>
        <property name="icon">
         <iconset resource="../../Gui/Resources/Path.qrc">
-         <normaloff>:/gl_simulator/AmbientOclusion.png</normaloff>:/gl_simulator/AmbientOclusion.png</iconset>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="autoRaise">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QToolButton" name="tablePoseButton">
-       <property name="toolTip">
-        <string>Turn the part with the machine's rotary table, keeping the tool vertical. Off: the part stays put and the tool tilts.</string>
-       </property>
-       <property name="icon">
-        <iconset resource="../../Gui/Resources/Path.qrc">
-         <normaloff>:/gl_simulator/TablePose.png</normaloff>:/gl_simulator/TablePose.png</iconset>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="checked">
-        <bool>true</bool>
+         <normaloff>:/gl_simulator/Settings.svg</normaloff>:/gl_simulator/Settings.svg</iconset>
        </property>
        <property name="autoRaise">
         <bool>true</bool>
@@ -273,6 +367,442 @@
       </widget>
      </item>
     </layout>
+   </item>
+   <item>
+    <widget class="QWidget" name="infoBox">
+     <layout class="QVBoxLayout" name="infoLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="fpsLabel">
+        <property name="toolTip">
+         <string>Frames drawn per second</string>
+        </property>
+        <property name="text">
+         <string notr="true"/>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="opLabel">
+        <property name="toolTip">
+         <string>Operation the current move belongs to</string>
+        </property>
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string notr="true"/>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="stopPanel">
+     <layout class="QGridLayout" name="stopLayout">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <property name="horizontalSpacing">
+       <number>16</number>
+      </property>
+      <item row="0" column="0" colspan="2">
+       <widget class="QLabel" name="stopTitle">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Stop at</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QCheckBox" name="pauseAtStopsCheck">
+        <property name="toolTip">
+         <string>Pause playback at program stops (M00) and optional stops (M01), marked in blue on the timeline</string>
+        </property>
+        <property name="text">
+         <string>Program stops (M00, M01)</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QFrame" name="stopSwatch">
+        <property name="minimumSize">
+         <size>
+          <width>4</width>
+          <height>14</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>4</width>
+          <height>14</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background: rgb(70, 140, 255)</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QCheckBox" name="pauseAtToolChangesCheck">
+        <property name="toolTip">
+         <string>Pause playback at each tool change, marked in purple on the timeline</string>
+        </property>
+        <property name="text">
+         <string>Tool changes</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QFrame" name="toolChangeSwatch">
+        <property name="minimumSize">
+         <size>
+          <width>4</width>
+          <height>14</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>4</width>
+          <height>14</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background: rgb(160, 60, 220)</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="settingsPanel">
+     <layout class="QGridLayout" name="settingsLayout">
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="topMargin">
+       <number>10</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>10</number>
+      </property>
+      <property name="horizontalSpacing">
+       <number>24</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>10</number>
+      </property>
+      <item row="0" column="0">
+       <widget class="QLabel" name="displayTitle">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Display</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QCheckBox" name="edgesCheck">
+        <property name="toolTip">
+         <string>Outline edges: a thin dark line where surfaces turn, step or end against the background</string>
+        </property>
+        <property name="text">
+         <string>Outline edges</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="ssaoCheck">
+        <property name="toolTip">
+         <string>Toggle ambient occlusion</string>
+        </property>
+        <property name="text">
+         <string>Ambient occlusion</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QCheckBox" name="antialiasCheck">
+        <property name="toolTip">
+         <string>Smooth stair-stepped edges and outlines (FXAA)</string>
+        </property>
+        <property name="text">
+         <string>Smooth edges (FXAA)</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QWidget" name="opacityRow">
+        <layout class="QHBoxLayout" name="opacityRowLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="opacityLabel">
+           <property name="text">
+            <string>Panel opacity</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="opacityField">
+           <property name="toolTip">
+            <string>How solid the readout box and the control bar are over the view: 100 % hides what is behind them</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+           </property>
+           <property name="suffix">
+            <string> %</string>
+           </property>
+           <property name="minimum">
+            <number>50</number>
+           </property>
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="value">
+            <number>90</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="opacitySpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item row="6" column="0">
+       <widget class="QLabel" name="drawingTitle">
+        <property name="styleSheet">
+         <string notr="true">margin-top: 8px</string>
+        </property>
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Drawing</string>
+        </property>
+       </widget>
+      </item>
+      <item row="7" column="0">
+       <widget class="QWidget" name="engineRow">
+        <layout class="QHBoxLayout" name="engineRowLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="engineLabel">
+           <property name="text">
+            <string>Engine</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QWidget" name="engineChoice">
+           <property name="toolTip">
+            <string>Dexel stock: keep the stock as rays of material, each move cut from them once, so a frame costs the same however far the program has run and from any view. Off: the stock less every move so far, drawn every frame (CSG).</string>
+           </property>
+           <layout class="QHBoxLayout" name="engineChoiceLayout">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QToolButton" name="engineDexelButton">
+              <property name="text">
+               <string>Dexel</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QToolButton" name="engineCsgButton">
+              <property name="text">
+               <string>CSG</string>
+              </property>
+              <property name="checkable">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <spacer name="engineSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="machineTitle">
+        <property name="font">
+         <font>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Machine</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1" rowspan="6">
+       <layout class="QGridLayout" name="machineLayout">
+        <property name="horizontalSpacing">
+         <number>10</number>
+        </property>
+        <item row="3" column="0">
+         <widget class="QLabel" name="turnPartLabel">
+          <property name="text">
+           <string>Turn part</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1" alignment="Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter">
+         <widget class="QWidget" name="turnPartChoice">
+          <property name="toolTip">
+           <string>Turn the part with the machine's rotary table, keeping the tool vertical. Off: the part stays put and the tool tilts.</string>
+          </property>
+          <layout class="QHBoxLayout" name="turnPartChoiceLayout">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QToolButton" name="turnPartOffButton">
+             <property name="text">
+              <string>Off</string>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QToolButton" name="turnPartOnButton">
+             <property name="text">
+              <string>On</string>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
    </item>
   </layout>
  </widget>
