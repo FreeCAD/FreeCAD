@@ -77,6 +77,8 @@ public:
     App::PropertyAngle TaperedAngle;
     App::PropertyBool UseCustomThreadClearance;
     App::PropertyLength CustomThreadClearance;
+    App::PropertyBool UseCustomDrillDiameter;
+    App::PropertyLength CustomDrillDiameter;
     App::PropertyInteger BaseProfileType;
     App::PropertyEnumeration StartType;
     App::PropertyLength StartOffset;
@@ -297,6 +299,8 @@ private:
 
     double getCountersinkAngle() const;
     double getThreadClassClearance() const;
+    double getThreadProfileDepth() const;
+    bool isCustomDrillDiameterValid() const;
     double getThreadRunout(int mode = 1) const;
     double getThreadProfileAngle();
     void findClosestDesignation();
