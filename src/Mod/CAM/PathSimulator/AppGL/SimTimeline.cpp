@@ -111,6 +111,7 @@ double SimTimeline::ComputeTimes()
     mOpStarts.clear();
     mRotaryTurns.clear();
     mMarks.clear();
+    mOpTurns.clear();
     const double total = mTotalTime > 0 ? mTotalTime : 1.0;
     int op = -1;
     for (const MillPathSegment* p : mSegments) {
@@ -118,6 +119,11 @@ double SimTimeline::ComputeTimes()
             op = p->op;
             mOpStarts.push_back(p->startTime / total);
             mMarks.push_back(p->startTime);
+        }
+        // which operations turn the rotary axes while they cut
+        if (op >= 0 && p->continuous && p->isCutting) {
+            mOpTurns.resize(std::max(mOpTurns.size(), (size_t)op + 1), 0);
+            mOpTurns[op] = 1;
         }
         if (p->rotaryTime <= 0) {
             continue;
@@ -244,6 +250,11 @@ double SimTimeline::TimeOfStep(int step, int nTotalSteps) const
     );
     const MillPathSegment* p = *(it == mSegments.begin() ? it : it - 1);
     return p->startTime + p->duration * (step - p->firstStep) / p->numSimSteps;
+}
+
+bool SimTimeline::TurnsWhileCutting(int op) const
+{
+    return op >= 0 && op < (int)mOpTurns.size() && mOpTurns[op];
 }
 
 void SimTimeline::HoldPlayback()
