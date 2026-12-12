@@ -125,7 +125,8 @@ protected:
         QObject* signalContext,
         App::PropertyLinkSub* pointObject,
         App::PropertyBool* relativeToFirst,
-        App::PropertyInteger* originPointIndex
+        App::PropertyInteger* originPointIndex,
+        App::PropertyBool* distanceBasedIndex
     );
 
     void updatePatternParameterUI();

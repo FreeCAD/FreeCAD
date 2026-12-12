@@ -275,7 +275,8 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
             this,
             &point->PointObject,
             &point->RelativeToFirst,
-            &point->OriginPointIndex
+            &point->OriginPointIndex,
+            &point->DistanceBasedIndex
         );
         setupInstanceControls(viewer);
         return;

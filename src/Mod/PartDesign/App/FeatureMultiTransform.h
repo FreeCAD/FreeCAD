@@ -43,11 +43,17 @@ public:
     bool isTransformationSuppressed(int index) const override;
     bool hasOriginalTransformation() const override
     {
-        return originalTransformation;
+        return originalIndex >= 0;
     }
+
     bool deleteOriginalTransformation() const override
     {
-        return suppressOriginalTransformation;
+        return !hasOriginalTransformation();
+    }
+
+    int getOriginalTransformationIndex() const override
+    {
+        return originalIndex;
     }
 
     /** @name methods override feature */
@@ -75,8 +81,7 @@ protected:
 
 private:
     std::vector<bool> generatedSuppression;
-    bool originalTransformation = true;
-    bool suppressOriginalTransformation = true;
+    int originalIndex = 0;
 };
 
 }  // namespace PartDesign

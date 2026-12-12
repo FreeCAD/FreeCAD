@@ -8,9 +8,14 @@
 #include <Precision.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_Vertex.hxx>
+#include <gp_Trsf.hxx>
 
 #include <Base/Exception.h>
+#include <algorithm>
+#include <App/GeoFeature.h>
+#include <Mod/Part/App/Converter.h>
 
+#include "LinkArray.h"
 #include "PartFeature.h"
 #include "TopoShape.h"
 
@@ -29,6 +34,13 @@ PointPatternExtension::PointPatternExtension()
         "Sketch or shape object whose vertices define the pattern positions."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
+        RelativeToFirst,
+        (false),
+        "PointPattern",
+        App::Prop_None,
+        "Moves all transformations relative to the first one."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
         OriginPointIndex,
         (0),
         "PointPattern",
@@ -36,26 +48,18 @@ PointPatternExtension::PointPatternExtension()
         "The origin point index, used for the identity transformation."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
-        RelativeToFirst,
+        DistanceBasedIndex,
         (false),
         "PointPattern",
         App::Prop_None,
-        "Moves all transformations relative to the first one."
+        "Orders points by increasing distance to the coordinate origin."
     );
     updatePropertyStatus();
 }
 
-void PointPatternExtension::extensionOnChanged(const App::Property* prop)
-{
-    if (prop == &RelativeToFirst) {
-        updatePropertyStatus();
-    }
-    App::DocumentObjectExtension::extensionOnChanged(prop);
-}
-
 bool PointPatternExtension::identityTransformSuppressed() const
 {
-    return RelativeToFirst.getValue();
+    return true;
 }
 
 std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
@@ -74,9 +78,26 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         throw Base::ValueError("Point object shape is empty");
     }
 
+    // Vertex positions already include the point object's local Placement so only the object's
+    // parent transform needs to be applied
+    const Base::Placement pointParentGlobal = feature->globalPlacement()
+        * feature->Placement.getValue().inverse();
+
+    const auto* target = getExtendedObject();
+    Base::Placement targetGlobal = App::GeoFeature::getGlobalPlacement(target);
+    // Link arrays apply their own placement to the generated elements.
+    if (const auto* array = freecad_cast<const Part::LinkArray*>(target)) {
+        targetGlobal = targetGlobal * array->Placement.getValue().inverse();
+    }
+
+    const gp_Trsf pointToTarget = Base::convertTo<gp_Trsf>(targetGlobal.inverse() * pointParentGlobal);
+
     std::vector<gp_Pnt> points;
     for (const auto& vertexShape : shape.getSubShapes(TopAbs_VERTEX)) {
-        const gp_Pnt point = BRep_Tool::Pnt(TopoDS::Vertex(vertexShape));
+        gp_Pnt point = BRep_Tool::Pnt(TopoDS::Vertex(vertexShape));
+
+        point.Transform(pointToTarget);
+
         bool duplicate = false;
         for (const auto& existing : points) {
             if (point.Distance(existing) <= Precision::Confusion()) {
@@ -84,6 +105,7 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
                 break;
             }
         }
+
         if (!duplicate) {
             points.push_back(point);
         }
@@ -93,33 +115,32 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         throw Base::ValueError("Point object does not contain vertices");
     }
 
-    const int originIndex = RelativeToFirst.getValue()
-        ? 0
-        : ((OriginPointIndex.getValue() % points.size()) + points.size()) % points.size();
-    if (originIndex < 0 || static_cast<std::size_t>(originIndex) >= points.size()) {
-        throw Base::ValueError("Origin point index is out of range");
+    const gp_Pnt coordinateOrigin(0.0, 0.0, 0.0);
+
+    if (DistanceBasedIndex.getValue()) {
+        std::stable_sort(
+            points.begin(),
+            points.end(),
+            [&coordinateOrigin](const gp_Pnt& a, const gp_Pnt& b) {
+                return a.SquareDistance(coordinateOrigin) < b.SquareDistance(coordinateOrigin);
+            }
+        );
     }
 
-    const gp_Pnt origin = points[static_cast<std::size_t>(originIndex)];
+    const bool relative = RelativeToFirst.getValue();
+
+    const auto originIndex = relative
+        ? ((OriginPointIndex.getValue() % points.size()) + points.size()) % points.size()
+        : 0;
+
+    const gp_Pnt origin = relative ? points[static_cast<std::size_t>(originIndex)] : coordinateOrigin;
+
     std::list<gp_Trsf> transformations;
 
-    for (std::size_t offset = 0; offset < points.size(); ++offset) {
-        const std::size_t pointIndex = (static_cast<std::size_t>(originIndex) + offset)
-            % points.size();
-
+    for (const auto& point : points) {
         gp_Trsf transform;
-        transform.SetTranslation(gp_Vec(origin, points[pointIndex]));
+        transform.SetTranslation(gp_Vec(origin, point));
         transformations.push_back(transform);
-    }
-
-    if (RelativeToFirst.getValue() && !transformations.empty()) {
-        const gp_Vec originVector(origin.X(), origin.Y(), origin.Z());
-
-        for (gp_Trsf& transform : transformations) {
-            gp_Vec translation(transform.TranslationPart());
-            translation.Add(originVector);
-            transform.SetTranslationPart(translation);
-        }
     }
 
     return transformations;
@@ -127,10 +148,20 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
 
 short PointPatternExtension::extensionMustExecute()
 {
-    return PointObject.isTouched() || OriginPointIndex.isTouched() || RelativeToFirst.isTouched();
+    return PointObject.isTouched() || OriginPointIndex.isTouched() || RelativeToFirst.isTouched()
+        || DistanceBasedIndex.isTouched();
+}
+
+void PointPatternExtension::extensionOnChanged(const App::Property* prop)
+{
+    if (prop == &RelativeToFirst) {
+        updatePropertyStatus();
+    }
+    App::DocumentObjectExtension::extensionOnChanged(prop);
 }
 
 void PointPatternExtension::updatePropertyStatus()
 {
     OriginPointIndex.setStatus(App::Property::Hidden, !RelativeToFirst.getValue());
+    DistanceBasedIndex.setStatus(App::Property::Hidden, !RelativeToFirst.getValue());
 }
