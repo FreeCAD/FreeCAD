@@ -44,7 +44,7 @@ def insert(filename, docname, record=None):
     if running in GUI mode, a dialog will pop up to ask the user which
     field to use."""
 
-    if checkShapeFileLibrary() is None:
+    if not checkShapeFileLibrary():
         return
 
     import shapefile
@@ -113,7 +113,7 @@ def insert(filename, docname, record=None):
 def getFields(filename):
     """returns the fields found in the given file"""
 
-    if checkShapeFileLibrary() is None:
+    if not checkShapeFileLibrary():
         return
     import shapefile
 
@@ -124,10 +124,12 @@ def getFields(filename):
 def checkShapeFileLibrary():
     """Looks for and/or installs the ShapeFile library"""
 
+    result = False
     try:
         import shapefile
+        result = True
     except Exception:
         from ArchCommands import _run_pip
-
-        result = _run_pip(module="pyshp")
+        
+        result = _run_pip(module="pyshp") is not None
     return result
