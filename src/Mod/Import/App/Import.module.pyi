@@ -66,6 +66,9 @@ def export(
     """Export document objects to one STEP, IGES, or glTF file."""
 
 # DXF helpers
+def preScanDxf(filepath: str, /) -> dict[str, int]:
+    """Count the geometric entities in a DXF file without importing it."""
+
 def readDXF(
     filename: str,
     document: str | None = None,

@@ -2834,6 +2834,233 @@ def warn(dxfobject, num=None):
     badobjects.append(dxfobject)
 
 
+SKETCH_IMPORT_MODE = 4
+"""Dialog value for "single sketch". Deliberately not written to DxfImportMode:
+the C++ importer switches on that integer and has no sketch case, so it is
+asked for plain shapes and the sketch is built from them afterwards."""
+
+SKETCH_AUTOCONSTRAIN_LIMIT = 1000
+"""Edge count above which the sketch is left unconstrained.
+
+Sketcher's solver is the whole cost of this import: 2000 edges with their
+coincidences take 38s to recompute against 0.09s for the same geometry bare.
+"""
+
+
+def _sketchable(doc, objects):
+    """The imported objects a sketch can be built from.
+
+    Block definitions are templates rather than drawn geometry, and their
+    instances are links, which carry no edges of their own.
+    """
+    inside_blocks = set()
+    for group_name in ("_BlockDefinitions", "_UnreferencedBlocks"):
+        group = doc.getObject(group_name)
+        if group:
+            for block in group.Group:
+                inside_blocks.add(block)
+                inside_blocks.update(getattr(block, "Links", []) or [])
+
+    # Walked in document order, not in the order of the set the caller holds,
+    # so the sketch numbers its geometry the same way on every import.
+    wanted = set(objects)
+    result = []
+    for obj in doc.Objects:
+        if obj not in wanted or not obj.isValid() or obj in inside_blocks:
+            continue
+        if obj.isDerivedFrom("App::Link") or obj.isDerivedFrom("Part::Compound"):
+            continue
+        shape = getattr(obj, "Shape", None)
+        if shape is not None and not shape.isNull() and shape.Edges:
+            result.append(obj)
+    return result
+
+
+def _is_draft_type(obj, type_name):
+    """Draft objects carry their kind on the proxy, not in the C++ type."""
+    proxy = getattr(obj, "Proxy", None)
+    return proxy is not None and getattr(proxy, "Type", None) == type_name
+
+
+def _remove_empty_layers(doc, created_names):
+    """Drop the layers this import left empty, and the container with them.
+
+    Only the ones the import made: an empty layer the user set up themselves is
+    theirs, and an import that happened to bring nothing is no reason to bin it.
+
+    Named rather than held, because the conversion deletes the geometry objects
+    and a Python handle to one of those is dead by the time we get here.
+    """
+    for kind in ("Layer", "LayerContainer"):
+        for name in created_names:
+            obj = doc.getObject(name)
+            if obj is not None and _is_draft_type(obj, kind) and not obj.Group:
+                doc.removeObject(name)
+
+
+def _sketch_geometry(edge):
+    """One edge as sketch geometry, trimmed to the span the edge covers.
+
+    A sketch holds bounded geometry, so an edge's unbounded curve has to be cut
+    down to it. Anything that is not a line or an arc becomes a B-spline, which
+    is what the sketch would store for it anyway.
+    """
+    curve = edge.Curve
+    if isinstance(curve, Part.Line):
+        return Part.LineSegment(edge.valueAt(edge.FirstParameter), edge.valueAt(edge.LastParameter))
+    if isinstance(curve, Part.Circle):
+        if edge.isClosed():
+            return curve
+        return Part.ArcOfCircle(curve, edge.FirstParameter, edge.LastParameter)
+    return curve.toBSpline(edge.FirstParameter, edge.LastParameter)
+
+
+def _common_elevation(objects):
+    """The single Z every vertex sits at, or 0 if they do not share one.
+
+    DXF 2D entities are flat, so this is the drawing's elevation and the plane
+    the sketch belongs on. Geometry that is not flat still goes in - Sketcher
+    takes it - and is the user's to sort out in the sketch.
+    """
+    heights = [v.Point.z for obj in objects for v in obj.Shape.Vertexes]
+    if not heights or max(heights) - min(heights) > 1e-7:
+        return 0.0
+    return heights[0]
+
+
+def _active_container():
+    """Where a new sketch belongs, innermost first.
+
+    A Body wins over a Part: a Body sits inside the Part anyway, and a sketch
+    left outside the Body is not something PartDesign can pad.
+    """
+    if not gui:
+        return None
+    try:
+        view = FreeCADGui.ActiveDocument.ActiveView
+    except AttributeError:
+        return None  # no document or no 3D view, so nothing is active
+    for kind in ("pdbody", "part"):
+        container = view.getActiveObject(kind)
+        if container is not None and hasattr(container, "addObject"):
+            return container
+    return None
+
+
+def _put_in_container(sketch, container):
+    """Move the sketch into the container without moving its geometry."""
+    container.addObject(sketch)
+
+    # Placements accumulate down the tree, so a container that is not at the
+    # origin would carry the sketch away from where the DXF put it.
+    try:
+        offset = container.getGlobalPlacement()
+    except AttributeError:
+        return
+    if not offset.isIdentity():
+        sketch.Placement = offset.inverse().multiply(sketch.Placement)
+
+
+def _convert_to_sketch(doc, objects, label=None):
+    """Replace the imported geometry with one sketch holding all of it.
+
+    Built straight onto a Sketcher object so the conversion owes nothing to the
+    Draft API: the constraints come from Sketcher's own detectors, the same ones
+    behind Sketcher's validate tools. DXF carries no constraint information, so
+    what they find geometrically is all there is to have.
+    """
+    geometry = _sketchable(doc, objects)
+    if not geometry:
+        return None
+
+    sketch = doc.addObject("Sketcher::SketchObject", "Sketch")
+    if label:
+        # The label, not the name: internal names cannot hold spaces or start
+        # with a digit, and a file called 2024 plan.dxf is perfectly ordinary.
+        sketch.Label = label
+
+    curves_by_object = []
+    for obj in geometry:
+        try:
+            curves_by_object.append((obj, [_sketch_geometry(edge) for edge in obj.Shape.Edges]))
+        except Exception as exc:
+            FreeCAD.Console.PrintWarning(
+                "dxf: kept {} because its geometry could not be converted ({}).\n".format(
+                    obj.Label, exc
+                )
+            )
+
+    if not curves_by_object:
+        doc.removeObject(sketch.Name)
+        return None
+
+    # addGeometry stores the coordinates it receives in the sketch's local
+    # frame. Move elevated input curves to that frame before placing the sketch.
+    elevation = _common_elevation([obj for obj, _ in curves_by_object])
+    if elevation:
+        sketch.Placement.Base.z = elevation
+        for _, curves in curves_by_object:
+            for curve in curves:
+                curve.translate(FreeCAD.Vector(0, 0, -elevation))
+
+    # All in one call: added singly they cost 13s for five thousand edges
+    # against hundredths of a second together.
+    converted = []
+    try:
+        sketch.addGeometry([curve for _, curves in curves_by_object for curve in curves], False)
+        converted = [obj for obj, _ in curves_by_object]
+    except Exception:
+        # Keep the original object if any of its edges cannot enter the sketch.
+        sketch.deleteAllGeometry()
+        for obj, curves in curves_by_object:
+            try:
+                sketch.addGeometry(curves, False)
+                converted.append(obj)
+            except Exception as exc:
+                FreeCAD.Console.PrintWarning(
+                    "dxf: kept {} because the sketch rejected its geometry ({}).\n".format(
+                        obj.Label, exc
+                    )
+                )
+
+    if sketch.GeometryCount == 0:
+        doc.removeObject(sketch.Name)
+        return None
+
+    # Geometry is the point of the import and constraints are a convenience the
+    # DXF never carried, so on a big drawing the geometry goes in without them.
+    if sketch.GeometryCount > SKETCH_AUTOCONSTRAIN_LIMIT:
+        FreeCAD.Console.PrintMessage(
+            "dxf: {} edges is more than the {} this import will constrain, so the "
+            "sketch is unconstrained. Sketcher's own autoconstrain tools can add "
+            "them.\n".format(sketch.GeometryCount, SKETCH_AUTOCONSTRAIN_LIMIT)
+        )
+    else:
+        # Coincidences only. Forcing the near-axis lines exactly horizontal or
+        # vertical as well leaves a drawing that is a fraction off axis with no
+        # solution, and the solver then abandons the whole sketch.
+        sketch.detectMissingPointOnPointConstraints()
+        sketch.makeMissingPointOnPointCoincident()
+
+    container = _active_container()
+    if container is not None:
+        _put_in_container(sketch, container)
+
+    # Emptied from their layers in one assignment each: a Layer rewrites its
+    # whole Group on every removal, so deleting them one by one is quadratic -
+    # 76s against 0.6s for five thousand.
+    doomed = set(converted)
+    for layer in doc.Objects:
+        if _is_draft_type(layer, "Layer"):
+            remaining = [obj for obj in layer.Group if obj not in doomed]
+            if len(remaining) != len(layer.Group):
+                layer.Group = remaining
+
+    for obj in converted:
+        doc.removeObject(obj.Name)
+    return sketch
+
+
 def _import_dxf_file(filename, doc_name=None):
     """
     Internal helper to handle the core logic for both open and insert.
@@ -2857,11 +3084,12 @@ def _import_dxf_file(filename, doc_name=None):
 
             from DxfImportDialog import DxfImportDialog
 
-            dlg = DxfImportDialog(entity_counts)
+            dlg = DxfImportDialog(entity_counts, SKETCH_AUTOCONSTRAIN_LIMIT, SKETCH_IMPORT_MODE)
 
             if dlg.exec_():
                 # Save the integer mode from the pop-up dialog.
-                hGrp.SetInt("DxfImportMode", dlg.get_selected_mode())
+                selected = dlg.get_selected_mode()
+                hGrp.SetInt("DxfImportMode", 2 if selected == SKETCH_IMPORT_MODE else selected)
 
                 # Keep the main preferences booleans
                 # in sync with the choice just made in the pop-up dialog.
@@ -2870,6 +3098,7 @@ def _import_dxf_file(filename, doc_name=None):
                 params.set_param("dxfImportAsPrimitives", mode == 1)
                 params.set_param("dxfImportAsShapes", mode == 2)
                 params.set_param("dxfImportAsFused", mode == 3)
+                params.set_param("dxfImportAsSketch", mode == SKETCH_IMPORT_MODE)
                 hGrp.SetBool("dxfShowDialog", dlg.get_show_dialog_again())
             else:
                 return None, None, None, None  # Return None to indicate cancellation
@@ -2924,6 +3153,14 @@ def _import_dxf_file(filename, doc_name=None):
     if not use_legacy and newly_created_objects:
         draft_postprocessor = DxfDraftPostProcessor(doc, newly_created_objects, import_mode)
         draft_postprocessor.run()
+
+    if newly_created_objects and hGrp.GetBool("dxfImportAsSketch", False):
+        sketch_label = os.path.splitext(os.path.basename(filename))[0]
+        created_names = [obj.Name for obj in newly_created_objects]
+        _convert_to_sketch(doc, newly_created_objects, sketch_label)
+        # Also when no sketch came of it: the importer makes a layer for every
+        # layer the entities name, whether or not it could read the entities.
+        _remove_empty_layers(doc, created_names)
 
     make_text.convert_draft_texts()  # This is a general utility that should run for both importers
     doc.recompute()
@@ -4359,7 +4596,11 @@ def readPreferences():
     # the single 'DxfImportMode' integer parameter that the C++ importer and legacy importer logic
     # rely on. This ensures the setting from the main preferences is always respected at the start
     # of an import.
-    if hGrp.GetBool("dxfImportAsDraft", False):
+    if hGrp.GetBool("dxfImportAsSketch", False):
+        # No sketch mode exists below this layer, so the importer is asked for
+        # plain shapes and _convert_to_sketch() turns them into one afterwards.
+        import_mode = 2
+    elif hGrp.GetBool("dxfImportAsDraft", False):
         import_mode = 0
     elif hGrp.GetBool("dxfImportAsPrimitives", False):
         import_mode = 1
