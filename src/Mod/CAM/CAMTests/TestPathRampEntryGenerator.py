@@ -27,6 +27,7 @@ from CAMTests.TestPathAdaptive import getGcodeMoves
 import math
 
 from Path.Base.Generator.ramp_entry import RampEntry
+from Path.Dressup.Gui.RampEntry import ObjectDressup
 
 
 def _resetArgs():
@@ -296,3 +297,13 @@ class TestPathRampEntryGenerator(PathTestUtils.PathTestBase):
             result = RampEntry(**args).generate()
             links = [c for c in result if c.Annotations.get("type") == "linking"]
             self.assertEqual(len(links), 3, f"linking annotations lost by method {method}")
+
+    def test30(self):
+        """Documents saved with the old method names restore with the new ones"""
+        obj = self.doc.addObject("Path::FeaturePython", "RampEntry")
+        ObjectDressup(obj, None)
+        obj.Method = ["Helix", "RampMethod1", "RampMethod2", "RampMethod3", "RampMethod4"]
+        obj.Method = "RampMethod3"
+        obj.Proxy.onDocumentRestored(obj)
+        self.assertEqual(obj.Method, "ZigZag")
+        self.assertNotIn("RampMethod3", obj.getEnumerationsOfProperty("Method"))
