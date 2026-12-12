@@ -1940,6 +1940,13 @@ void OverlayTabWidget::removeWidget(QDockWidget* dock, QDockWidget* lastDock)
     setOverlayMode(dock, OverlayOption::Disable);
 
     saveTabs();
+
+    // Reparenting the dock back to the main window restores its original style,
+    // but the WA_StyleSheet attribute it received while polished inside the
+    // overlay tab's stylesheet scope can remain set. Qt skips palette
+    // propagation for widgets carrying that attribute, so the panel would stop
+    // following theme and palette changes. Clear it to keep the dock adaptive.
+    dock->setAttribute(Qt::WA_StyleSheet, false);
 }
 
 void OverlayTabWidget::resizeEvent(QResizeEvent* ev)
