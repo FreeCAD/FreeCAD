@@ -62,8 +62,10 @@ DrawViewSpreadsheet::DrawViewSpreadsheet()
     ADD_PROPERTY_TYPE(Font ,(Preferences::labelFont().c_str()),
                                                          vgroup, App::Prop_None, "The name of the font to use");
     ADD_PROPERTY_TYPE(TextColor, (0.0f, 0.0f, 0.0f), vgroup, App::Prop_None, "The default color of the text and lines");
-    ADD_PROPERTY_TYPE(TextSize, (12.0), vgroup, App::Prop_None, "The size of the text");
-    ADD_PROPERTY_TYPE(LineWidth, (0.35), vgroup, App::Prop_None, "The thickness of the cell lines");
+    ADD_PROPERTY_TYPE(TextSize, (Preferences::labelFontSizeMM()), vgroup, App::Prop_None,
+                      "The size of the text in mm");
+    ADD_PROPERTY_TYPE(LineWidth, (0.35), vgroup, App::Prop_None,
+                      "The thickness of the cell lines in mm");
 
     ADD_PROPERTY_TYPE(Owner, (nullptr), vgroup, (App::PropertyType)(App::Prop_None),
                       "Feature to which this sheet is attached");
@@ -98,6 +100,33 @@ short DrawViewSpreadsheet::mustExecute() const
 void DrawViewSpreadsheet::onChanged(const App::Property* prop)
 {
     TechDraw::DrawView::onChanged(prop);
+}
+
+void DrawViewSpreadsheet::handleChangedPropertyType(Base::XMLReader& reader,
+                                                    const char* TypeName,
+                                                    App::Property* prop)
+{
+    DrawViewSymbol::handleChangedPropertyType(reader, TypeName, prop);
+
+    // TextSize and LineWidth were App::PropertyFloat in sheet pixels. They are now lengths in mm,
+    // so convert the old values to keep existing drawings unchanged.
+    if ((prop == &TextSize || prop == &LineWidth)
+        && std::string_view(TypeName) == App::PropertyFloat::getClassTypeId().getName()) {
+        App::PropertyFloat oldValue;
+        oldValue.setContainer(this);
+        oldValue.Restore(reader);
+        static_cast<App::PropertyLength*>(prop)->setValue(oldValue.getValue() / PixelsPerMM);
+    }
+}
+
+double DrawViewSpreadsheet::getTextSizePx() const
+{
+    return TextSize.getValue() * PixelsPerMM;
+}
+
+double DrawViewSpreadsheet::getLineWidthPx() const
+{
+    return LineWidth.getValue() * PixelsPerMM;
 }
 
 App::DocumentObjectExecReturn *DrawViewSpreadsheet::execute()
@@ -339,11 +368,11 @@ std::string DrawViewSpreadsheet::getSheetImage()
             if (std::ranges::find(skiplist, address.toString()) == skiplist.end()) {
                 result << "    <rect x=\"" << coloffset << "\" y=\"" << rowoffset << "\" width=\""
                        << cellwidth << "\" height=\"" << cellheight << "\" style=\"fill:" << bcolor
-                       << ";stroke-width:" << LineWidth.getValue() / getScale()
+                       << ";stroke-width:" << getLineWidthPx() / getScale()
                        << ";stroke:" << c.asHexString() << ";\" />" << std::endl;
                 if (alignment & Spreadsheet::Cell::ALIGNMENT_LEFT)
                     result << "    <text style=\"" << textstyle << "\" x=\""
-                           << coloffset + TextSize.getValue() / 2 << "\" y=\""
+                           << coloffset + getTextSizePx() / 2 << "\" y=\""
                            << rowoffset + TextBaselineHeightRatio * cellheight << "\" font-family=\"";
                 if (alignment & Spreadsheet::Cell::ALIGNMENT_HCENTER)
                     result << "    <text text-anchor=\"middle\" style=\"" << textstyle << "\" x=\""
@@ -351,13 +380,13 @@ std::string DrawViewSpreadsheet::getSheetImage()
                            << rowoffset + TextBaselineHeightRatio * cellheight << "\" font-family=\"";
                 if (alignment & Spreadsheet::Cell::ALIGNMENT_RIGHT)
                     result << "    <text text-anchor=\"end\" style=\"" << textstyle << "\" x=\""
-                           << coloffset + (cellwidth - TextSize.getValue() / 2) << "\" y=\""
+                           << coloffset + (cellwidth - getTextSizePx() / 2) << "\" y=\""
                            << rowoffset + TextBaselineHeightRatio * cellheight << "\" font-family=\"";
                 if ((alignment & Spreadsheet::Cell::ALIGNMENT_LEFT)
                     || (alignment & Spreadsheet::Cell::ALIGNMENT_HCENTER)
                     || (alignment & Spreadsheet::Cell::ALIGNMENT_RIGHT)) {
                     result << Font.getValue() << "\""
-                           << " font-size=\"" << TextSize.getValue() << "\""
+                           << " font-size=\"" << getTextSizePx() << "\""
                            << " fill=\"" << fcolor << "\">" << celltext << "</text>" << std::endl;
                 }
                 if (!(alignment & Spreadsheet::Cell::ALIGNMENT_LEFT) &&
@@ -366,10 +395,10 @@ std::string DrawViewSpreadsheet::getSheetImage()
                     // no horizontal alignment specified, so we will default to
                     // Spreadsheet::Cell::ALIGNMENT_LEFT
                     result << "    <text style=\"" << textstyle << "\" x=\""
-                           << coloffset + TextSize.getValue() / 2 << "\" y=\""
+                           << coloffset + getTextSizePx() / 2 << "\" y=\""
                            << rowoffset + TextBaselineHeightRatio * cellheight << "\" font-family=\"";
                     result << Font.getValue() << "\""
-                           << " font-size=\"" << TextSize.getValue() << "\""
+                           << " font-size=\"" << getTextSizePx() << "\""
                            << " fill=\"" << fcolor << "\">" << celltext << "</text>" << std::endl;
                 }
             }
