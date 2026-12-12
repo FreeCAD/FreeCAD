@@ -45,7 +45,7 @@ permissions:
 jobs:
 
   WrapUp:
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     env:
       artifactsDownloadDir: /tmp/artifacts/
     defaults:

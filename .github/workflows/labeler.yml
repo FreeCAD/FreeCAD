@@ -20,7 +20,7 @@ jobs:
     if: >-
       github.event.pull_request.state == 'open'
       && (github.event.action != 'edited' || github.event.changes.body)
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     permissions:
       contents: read
       issues: read

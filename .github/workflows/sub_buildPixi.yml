@@ -61,7 +61,7 @@ permissions:
 
 jobs:
   build_with_pixi:
-    runs-on: ${{ inputs.skipBuild && 'ubuntu-latest' || matrix.os }}
+    runs-on: ${{ inputs.skipBuild && 'incredibuild-ubuntu-latest' || matrix.os }}
     permissions:
       actions: read
       contents: read
@@ -90,7 +90,7 @@ jobs:
       max-parallel: 6
       fail-fast: false
       matrix:
-        os: [windows-2022, ubuntu-latest, macos-latest]
+        os: [incredibuild-windows-2022, incredibuild-ubuntu-latest, macos-latest]
 
     steps:
     - name: Report result of previous run

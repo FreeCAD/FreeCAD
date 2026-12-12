@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   update-notes:
-    runs-on: ubuntu-latest
+    runs-on: incredibuild-ubuntu-latest
     permissions:
       contents: write        # required to PATCH the release body
     steps:
