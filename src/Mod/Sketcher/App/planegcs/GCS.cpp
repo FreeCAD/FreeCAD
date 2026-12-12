@@ -4530,18 +4530,31 @@ SolveStatus System::solve(SubSystem* subsysA, SubSystem* subsysB, bool isRedunda
     int xsizeB = subsysB->pSize();
     int csizeA = subsysA->cSize();
 
-    VEC_pD plistAB(xsizeA + xsizeB);
+    VEC_pD plistAB;
+    plistAB.reserve(xsizeA + xsizeB);
     {
         VEC_pD plistA, plistB;
         subsysA->getParamList(plistA);
         subsysB->getParamList(plistB);
 
-        std::sort(plistA.begin(), plistA.end());
-        std::sort(plistB.begin(), plistB.end());
-
-        VEC_pD::const_iterator it;
-        it = std::set_union(plistA.begin(), plistA.end(), plistB.begin(), plistB.end(), plistAB.begin());
-        plistAB.resize(it - plistAB.begin());
+        // Union of both lists, ordered by the index in the system's parameter
+        // list, not by pointer value: the order defines the columns of the
+        // Jacobian, and the solution must not depend on the heap layout.
+        SET_pD seen;  // membership test only, never iterated
+        for (const VEC_pD* sub : {&plistA, &plistB}) {
+            for (double* param : *sub) {
+                if (seen.insert(param).second) {
+                    plistAB.push_back(param);
+                }
+            }
+        }
+        const auto index = [this](double* param) {
+            const auto it = pIndex.find(param);
+            return it != pIndex.end() ? it->second : std::numeric_limits<int>::max();
+        };
+        std::ranges::stable_sort(plistAB, [&index](double* a, double* b) {
+            return index(a) < index(b);
+        });
     }
     int xsize = plistAB.size();
 
