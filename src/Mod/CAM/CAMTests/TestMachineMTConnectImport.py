@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2026 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileCopyrightText: 2026 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -12,10 +12,10 @@
 #   FreeCAD is distributed in the hope that it will be useful,                 #
 #   but WITHOUT ANY WARRANTY; without even the implied warranty                #
 #   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
-#   See the GNU Lesser General Public License for more details.               #
+#   See the GNU Lesser General Public License for more details.                #
 #                                                                              #
 #   You should have received a copy of the GNU Lesser General Public           #
-#   License along with FreeCAD. If not, see https://www.gnu.org/licenses      #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
 #                                                                              #
 ################################################################################
 

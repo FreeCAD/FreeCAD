@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2022 sliptonic <shopinthewoods@gmail.com>
-# SPDX-FileCopyrightText: 2023 Larry Woestman <LarryWoestman2@gmail.com>
-# SPDX-FileCopyrightText: 2026 Petter Reinholdtsen <pere@hungry.com>
+# SPDX-FileCopyrightText: 2022 sliptonic
+# SPDX-FileCopyrightText: 2023 Larry Woestman
+# SPDX-FileCopyrightText: 2026 Petter Reinholdtsen
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################

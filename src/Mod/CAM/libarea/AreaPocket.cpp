@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
-
-// AreaPocket.cpp
-// Copyright 2011, Dan Heeks
-// This program is released under the BSD license. See the file COPYING for details.
+// SPDX-FileCopyrightText: 2011 Dan Heeks
+// SPDX-FileNotice: Part of the FreeCAD project.
 
 // implements CArea::MakeOnePocketCurve
 
