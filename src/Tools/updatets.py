@@ -168,56 +168,27 @@ directories = [
     },
 ]
 
-# Exclude these files from consideration
-excluded_files = [
-    ("CAM", "UtilsArguments.py"),  # Causes lupdate to hang
-    ("CAM", "refactored_centroid_post.py"),  # lupdate bug causes failure on line 245
-    ("CAM", "refactored_grbl_post.py"),  # lupdate bug causes failure on line 212
-    ("CAM", "refactored_linuxcnc_post.py"),  # lupdate bug causes failure on line 178
-    ("CAM", "refactored_mach3_mach4_post.py"),  # lupdate bug causes failure on line 186
-    ("CAM", "refactored_test_post.py"),  # lupdate bug causes failure on lines 42 and 179
-    ("Arch", "ifc_selftest.py"),
-]
-
-# HTML entities that lextract creates and we want to "un-create" (because CrowdIn just displays them as plain text,
-# and does not display the entities as their resulting character, so translators see "&quot;" instead of a quote).
-html_entities = [
-    "&apos;",
-    "&quot;",
-]
-
-workbenches_for_html_cleanup = [
-    "CAM",
-]
-
-QMAKE = ""
 LUPDATE = ""
-PYLUPDATE = ""
 LCONVERT = ""
-QT_VERSION_MAJOR = ""
 
 failure_log = {}
 
 
-def find_tools(noobsolete=True):
+def find_tools():
 
     print(Usage + "\nFirst, let's find all necessary tools on your system")
-    global QMAKE, LUPDATE, PYLUPDATE, LCONVERT, QT_VERSION_MAJOR
+    global LUPDATE, LCONVERT
 
     p = subprocess.run(["lupdate", "-version"], check=True, stdout=subprocess.PIPE)
     lupdate_version = p.stdout.decode()
-    result = re.search(r".* ([456])\.([\d]+)\.([\d]+)", lupdate_version)
+    result = re.search(r"\b(\d+)\.(\d+)\.(\d+)", lupdate_version)
     if not result:
-        print(f"Failed to parse version from {lupdate_version}")
-    QT_VERSION_MAJOR = int(result.group(1))
-    QT_VERSION_MINOR = int(result.group(2))
-    QT_VERSION_PATCH = int(result.group(3))
-    QT_VERSION = f"{QT_VERSION_MAJOR}.{QT_VERSION_MINOR}.{QT_VERSION_PATCH}"
-    print(f"Found Qt {QT_VERSION}")
+        raise RuntimeError(f"Failed to parse version from {lupdate_version}")
+    if int(result.group(1)) != 6:
+        raise RuntimeError(f"Unsupported lupdate version {result.group(0)}: Qt 6 is required")
+    print(f"Found Qt {result.group(0)}")
 
     LUPDATE = "lupdate"
-    QMAKE = "(qmake not needed for Qt 6 and later)"
-    PYLUPDATE = "(pylupdate not needed for Qt 6 and later)"
 
     if os.system("lconvert -h") == 0:
         LCONVERT = "lconvert"
@@ -225,9 +196,7 @@ def find_tools(noobsolete=True):
         raise Exception("Cannot find lconvert")
     print(
         "\nAll Qt tools have been found!\n",
-        "\t" + QMAKE + "\n",
         "\t" + LUPDATE + "\n",
-        "\t" + PYLUPDATE + "\n",
         "\t" + LCONVERT + "\n",
     )
     print("==============================================\n")
@@ -235,108 +204,89 @@ def find_tools(noobsolete=True):
 
 def update_translation(entry):
 
-    global QMAKE, LUPDATE, LCONVERT, QT_VERSION_MAJOR
+    global LUPDATE, LCONVERT
     cur = os.getcwd()
-    log_redirect = f" 2>> {cur}/tsupdate_stderr.log 1>> {cur}/tsupdate_stdout.log"
     os.chdir(entry["workingdir"])
-    existingjsons = [f for f in os.listdir(".") if f.endswith(".json")]
-    project_filename = entry["tsname"] + ".pro"
     tsBasename = os.path.join(entry["tsdir"], entry["tsname"])
 
-    if QT_VERSION_MAJOR == 6:
-        # In Qt6, QMake project files are deprecated, and lupdate directly scans for source files. The same executable is
-        # used for all supported programming languages, so it's just a single function call
+    # Qt 6 lupdate handles all supported source languages directly.
+    # For Windows compatibility, do most of the work in Python:
+    extensions = [
+        "java",
+        "jui",
+        "ui",
+        "c",
+        "c++",
+        "cc",
+        "cpp",
+        "cxx",
+        "ch",
+        "h",
+        "h++",
+        "hh",
+        "hpp",
+        "hxx",
+        "js",
+        "qs",
+        "qml",
+        "qrc",
+        "py",
+    ]
+    starting_root = os.getcwd()
+    with open("files_to_translate.txt", "w", encoding="utf-8") as file_list:
+        for root, dirs, files in os.walk(starting_root):
+            for f in files:
+                if pathlib.Path(f).suffix[1:] in extensions:
+                    file_list.write(os.path.join(root, f) + "\n")
 
-        # For Windows compatibility, do most of the work in Python:
-        extensions = [
-            "java",
-            "jui",
-            "ui",
-            "c",
-            "c++",
-            "cc",
-            "cpp",
-            "cxx",
-            "ch",
-            "h",
-            "h++",
-            "hh",
-            "hpp",
-            "hxx",
-            "js",
-            "qs",
-            "qml",
-            "qrc",
-            "py",
-        ]
-        starting_root = os.getcwd()
-        with open("files_to_translate.txt", "w", encoding="utf-8") as file_list:
-            for root, dirs, files in os.walk(starting_root):
-                for f in files:
-                    skip = False
-                    for exclusion in excluded_files:
-                        if entry["tsname"] == exclusion[0] and f == exclusion[1]:
-                            print(
-                                f"    (NOTE: Excluding file {f} because it is in the excluded_files list)"
-                            )
-                            skip = True
-                            break
-                    if not skip and pathlib.Path(f).suffix[1:] in extensions:
-                        file_list.write(os.path.join(root, f) + "\n")
-
-        try:
-            p = subprocess.run(
-                [
-                    LUPDATE,
-                    "@files_to_translate.txt",
-                    "-I",
-                    "./",
-                    "-recursive",
-                    "-no-sort",
-                    "-ts",
-                    f"{tsBasename}.ts",
-                ],
-                capture_output=True,
-                timeout=10,
-                encoding="utf-8",
-            )
-            if not p:
-                raise RuntimeError("No return result from lupdate")
-            if not p.stdout:
-                raise RuntimeError(p.stderr if p.stderr else "No output from lupdate")
-        except subprocess.TimeoutExpired:
-            failure_log[entry["tsname"]] = "Subprocess timeout"
-            os.chdir(cur)
-            return
-        except Exception as e:
-            failure_log[entry["tsname"]] = str(e)
-            diagnose_qt6_failure(entry)
-            os.chdir(cur)
-            return
-
-        with open(f"{cur}/tsupdate_stdout.log", "a", encoding="utf-8") as f:
-            f.write(p.stdout)
-            print(p.stdout, flush=True)
-
-        with open(f"{cur}/tsupdate_stderr.log", "a", encoding="utf-8") as f:
-            f.write(p.stderr)
-
-        # Strip out obsolete strings, and make sure there are no translations in the main *.ts file
-        subprocess.run(
+    try:
+        p = subprocess.run(
             [
-                LCONVERT,
-                "-drop-translations",
-                "-i",
+                LUPDATE,
+                "@files_to_translate.txt",
+                "-I",
+                "./",
+                "-recursive",
+                "-no-sort",
+                "-ts",
                 f"{tsBasename}.ts",
-                "-o",
-                f"{tsBasename}.ts",
-            ]
+            ],
+            capture_output=True,
+            timeout=10,
+            encoding="utf-8",
         )
-    else:
-        print(
-            "ERROR: unrecognized version of lupdate -- found Qt {QT_VERSION_MAJOR}, we only support 6"
-        )
-        exit(1)
+        if not p:
+            raise RuntimeError("No return result from lupdate")
+        if not p.stdout:
+            raise RuntimeError(p.stderr if p.stderr else "No output from lupdate")
+    except subprocess.TimeoutExpired:
+        failure_log[entry["tsname"]] = "Subprocess timeout"
+        os.chdir(cur)
+        return
+    except Exception as e:
+        failure_log[entry["tsname"]] = str(e)
+        diagnose_qt6_failure(entry)
+        os.chdir(cur)
+        return
+
+    with open(f"{cur}/tsupdate_stdout.log", "a", encoding="utf-8") as f:
+        f.write(p.stdout)
+        print(p.stdout, flush=True)
+
+    with open(f"{cur}/tsupdate_stderr.log", "a", encoding="utf-8") as f:
+        f.write(p.stderr)
+
+    # Strip out obsolete strings, and make sure there are no translations in the main *.ts file
+    subprocess.run(
+        [
+            LCONVERT,
+            "-drop-translations",
+            "-i",
+            f"{tsBasename}.ts",
+            "-o",
+            f"{tsBasename}.ts",
+        ]
+    )
 
     os.chdir(cur)
 
@@ -371,12 +321,7 @@ def diagnose_qt6_failure(entry):
     print(f"Starting scan for failing files in {starting_root}...")
     for root, dirs, files in os.walk(starting_root):
         for f in files:
-            skip = False
-            for exclusion in excluded_files:
-                if entry["tsname"] == exclusion[0] and f == exclusion[1]:
-                    skip = True
-                    break
-            if not skip and pathlib.Path(f).suffix[1:] in extensions:
+            if pathlib.Path(f).suffix[1:] in extensions:
                 file_to_check.append(os.path.join(root, f))
 
     for file in file_to_check:
