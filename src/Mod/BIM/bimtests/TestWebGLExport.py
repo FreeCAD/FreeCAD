@@ -24,11 +24,16 @@
 Unit tests for WebGL export functionality. Gui tests are in `TestWebGLExportGui.py`.
 """
 
+import json
 import os
 import tempfile
 import unittest
 from unittest.mock import patch, mock_open
 
+import FreeCAD as App
+import Draft
+import Mesh
+import Part
 from BIM.importers import importWebGL
 from .TestArchBase import TestArchBase
 
@@ -120,6 +125,103 @@ class TestWebGLExport(TestArchBase):
             with patch("BIM.importers.importWebGL.FreeCADGui", None):  # Simulate headless mode
                 result = importWebGL.getHTMLTemplate()
                 self.assertIsNone(result)
+
+    def export_objects(self, objects):
+        """Export without compression and return the data written for each object"""
+        path = os.path.join(self.test_dir, "test.html")
+        with (
+            patch("BIM.importers.importWebGL.getHTMLTemplate", return_value="$data"),
+            patch("BIM.importers.importWebGL.populate_camera"),
+            patch("BIM.importers.importWebGL.disableCompression", True),
+        ):
+            self.assertTrue(importWebGL.export(objects, path))
+        with open(path, encoding="utf-8") as file:
+            return json.load(file)["objects"]
+
+    def get_triangles(self, data, indices):
+        triangles = []
+        for index in indices:
+            corners = data["facets"][3 * index : 3 * index + 3]
+            self.assertEqual(len(corners), 3, "Facet index out of range")
+            triangles.append(
+                [App.Vector(*map(float, data["verts"][3 * i : 3 * i + 3])) for i in corners]
+            )
+        return triangles
+
+    def assert_faces_exported(self, shape):
+        """Check that each face gets its own triangles and is fully covered by them"""
+        obj = self.document.addObject("Part::Feature", "Shape")
+        obj.Shape = shape
+        (data,) = self.export_objects([obj])
+        self.assertEqual(len(data["facesToFacets"]), len(shape.Faces))
+        exported = [index for indices in data["facesToFacets"] for index in indices]
+        self.assertEqual(sorted(exported), list(range(len(data["facets"]) // 3)))
+        for face, indices in zip(shape.Faces, data["facesToFacets"]):
+            area = 0
+            for a, b, c in self.get_triangles(data, indices):
+                area += (b - a).cross(c - a).Length / 2
+                for point in (a, b, c):
+                    self.assertLess(face.distToShape(Part.Vertex(point))[0], 1e-4)
+            self.assertAlmostEqual(area, face.Area, delta=1e-4 * face.Area)
+
+    def test_export_box(self):
+        self.printTestMessage("Testing export of a box")
+        self.assert_faces_exported(Part.makeBox(10, 20, 30))
+
+    def test_export_cut_of_rotated_boxes(self):
+        self.printTestMessage("Testing export of a cut of rotated boxes")
+        box = Part.makeBox(10, 20, 30)
+        tool = Part.makeBox(5, 5, 40, App.Vector(3, 4, -5))
+        for angle in range(15, 360, 30):
+            rotation = App.Rotation(App.Vector(1, 2, 3), angle)
+            matrix = App.Placement(App.Vector(100, 30, 7), rotation).toMatrix()
+            self.assert_faces_exported(box.transformed(matrix).cut(tool.transformed(matrix)))
+
+    def test_export_boxes_touching_at_edge(self):
+        self.printTestMessage("Testing export of boxes that touch at an edge")
+        box = Part.makeBox(10, 10, 10)
+        other = Part.makeBox(10, 10, 10, App.Vector(10, 10, 0))
+        self.assert_faces_exported(Part.makeCompound([box, other]))
+
+    def test_export_solids_sharing_face(self):
+        self.printTestMessage("Testing export of solids that share a face")
+        box = Part.makeBox(10, 10, 10)
+        other = Part.makeBox(10, 10, 10, App.Vector(10, 0, 0))
+        shape = box.generalFuse([other])[0]
+        self.assertEqual(len(shape.Faces), 11)
+        self.assert_faces_exported(shape)
+
+    def test_export_same_shape_twice(self):
+        self.printTestMessage("Testing export of a compound with the same shape twice")
+        box = Part.makeBox(10, 10, 10)
+        other = Part.makeBox(5, 5, 5, App.Vector(20, 0, 0))
+        self.assert_faces_exported(Part.makeCompound([box, box, other]))
+
+    def test_export_single_face(self):
+        self.printTestMessage("Testing export of a single face")
+        obj = self.document.addObject("Part::Feature", "Face")
+        obj.Shape = Part.makePlane(10, 20)
+        (data,) = self.export_objects([obj])
+        self.assertEqual(data["facesToFacets"], [])
+        self.assertEqual(len(data["facets"]), 6)
+        self.assertEqual(len(data["verts"]), 12)
+
+    def test_export_mesh(self):
+        self.printTestMessage("Testing export of a mesh")
+        obj = self.document.addObject("Mesh::Feature", "Mesh")
+        obj.Mesh = Mesh.createBox(10, 20, 30)
+        (data,) = self.export_objects([obj])
+        self.assertEqual(data["facesToFacets"], [])
+        self.assertEqual(len(data["facets"]), 3 * obj.Mesh.CountFacets)
+        self.assertEqual(len(data["verts"]), 3 * obj.Mesh.CountPoints)
+
+    def test_export_skips_objects_without_geometry(self):
+        self.printTestMessage("Testing export of an object without geometry")
+        box = self.document.addObject("Part::Box", "Box")
+        text = Draft.make_text(["Text"])
+        self.document.recompute()
+        for objects in ([box, text], [text, box]):
+            self.assertEqual([data["name"] for data in self.export_objects(objects)], ["Box"])
 
 
 if __name__ == "__main__":
