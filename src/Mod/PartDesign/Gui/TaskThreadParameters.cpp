@@ -29,6 +29,7 @@
 
 #include <QWidget>
 #include <QAbstractItemView>
+#include <QCompleter>
 #include <QEvent>
 #include <QFormLayout>
 #include <QLineEdit>
@@ -61,13 +62,27 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
 
     QMetaObject::connectSlotsByName(this);
 
-    const PartDesign::Thread* thread = threadView->getObject<PartDesign::Thread>();
+    PartDesign::Thread* thread = threadView->getObject<PartDesign::Thread>();
+
+    const std::vector<std::string> strings = thread->Base.getSubValues();
+    if (!thread->LateralFace.getValue() && !thread->StartPlane.getValue()
+        && !thread->UpToGeometry.getValue() && thread->Base.getValue() && !strings.empty()) {
+        App::PropertyLinkSub lateralFace;
+        lateralFace.setValue(thread->Base.getValue(), {strings.front()});
+        PartDesign::ThreadUtils threadUtils(&thread->getThreadManager());
+        if (auto* res = threadUtils.validateParameters(lateralFace);
+            res == App::DocumentObject::StdReturn) {
+            thread->LateralFace.setValue(thread->Base.getValue(), {strings.front()});
+            recomputeFeature();
+        }
+        else {
+            delete res;
+        }
+    }
 
     setLinkSubText(ui->lateralFaceEdit, thread->LateralFace);
     setLinkSubText(ui->startEdit, thread->StartPlane);
     setLinkSubText(ui->upToGeometryEdit, thread->UpToGeometry);
-
-    const std::vector<std::string> strings = thread->Base.getSubValues();
 
     setThreadSelectionMode(SideFaceSel);
 
@@ -90,6 +105,19 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
     populateStandardCombo();
 
     populateSizeCombo();
+
+    constexpr int maxVisibleSizeItems = 12;
+    ui->diameterCombo->setEditable(true);
+    ui->diameterCombo->setInsertPolicy(QComboBox::NoInsert);
+    ui->diameterCombo->setMaxVisibleItems(maxVisibleSizeItems);
+    ui->diameterCombo->setStyleSheet(QStringLiteral("QComboBox { combobox-popup: 0; }"));
+
+    auto* sizeCompleter = new QCompleter(ui->diameterCombo->model(), ui->diameterCombo);
+    sizeCompleter->setCaseSensitivity(Qt::CaseInsensitive);
+    sizeCompleter->setFilterMode(Qt::MatchContains);
+    sizeCompleter->setCompletionMode(QCompleter::PopupCompletion);
+    sizeCompleter->setMaxVisibleItems(maxVisibleSizeItems);
+    ui->diameterCombo->setCompleter(sizeCompleter);
 
     ui->classCombo->clear();
     const std::vector<std::string> cursorClass = thread->ThreadClass.getEnumVector();
@@ -164,6 +192,33 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
         this,
         &TaskThreadParameters::threadSizeChanged
     );
+
+    connect(
+        sizeCompleter,
+        qOverload<const QString&>(&QCompleter::activated),
+        this,
+        [this](const QString& text) {
+            const int index = ui->diameterCombo->findText(text, Qt::MatchExactly);
+            if (index >= 0) {
+                ui->diameterCombo->setCurrentIndex(index);
+            }
+        }
+    );
+
+    connect(ui->diameterCombo->lineEdit(), &QLineEdit::editingFinished, this, [this]() {
+        const QString text = ui->diameterCombo->lineEdit()->text();
+        const int index = ui->diameterCombo->findText(text, Qt::MatchFixedString);
+        if (index >= 0) {
+            if (index != ui->diameterCombo->currentIndex()) {
+                ui->diameterCombo->setCurrentIndex(index);
+            }
+            return;
+        }
+        const int current = ui->diameterCombo->currentIndex();
+        ui->diameterCombo->lineEdit()->setText(
+            current >= 0 ? ui->diameterCombo->itemText(current) : QString()
+        );
+    });
 
     connect(
         ui->pitchCombo,
