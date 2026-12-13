@@ -102,9 +102,7 @@ class TestPostFilterGui(unittest.TestCase):
 
         # Entering "10 GPa" must parse units and allow thresholds above field max.
         line_edit.setText("10 GPa")
-        press = QtGui.QKeyEvent(
-            QtCore.QEvent.KeyPress, QtCore.Qt.Key_Return, QtCore.Qt.NoModifier
-        )
+        press = QtGui.QKeyEvent(QtCore.QEvent.KeyPress, QtCore.Qt.Key_Return, QtCore.Qt.NoModifier)
         release = QtGui.QKeyEvent(
             QtCore.QEvent.KeyRelease, QtCore.Qt.Key_Return, QtCore.Qt.NoModifier
         )
