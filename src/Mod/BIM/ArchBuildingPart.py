@@ -315,6 +315,18 @@ class BuildingPart(ArchIFC.IfcProduct):
                 locked=True,
             )
             obj.setPropertyStatus("MaterialsTable", "Hidden")
+        if not "HiddenChildren" in pl:
+            obj.addProperty(
+                "App::PropertyLinkListHidden",
+                "HiddenChildren",
+                "BuildingPart",
+                QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "The children that stay hidden when this object is shown again",
+                ),
+                locked=True,
+            )
+            obj.setPropertyStatus("HiddenChildren", ["Hidden", "Output", "NoModify"])
 
     def onDocumentRestored(self, obj):
 
@@ -351,6 +363,8 @@ class BuildingPart(ArchIFC.IfcProduct):
 
         if prop == "Placement":
             self.oldPlacement = FreeCAD.Placement(obj.Placement)
+        elif prop == "Visibility":
+            self.oldVisibility = obj.Visibility
 
     def onChanged(self, obj, prop):
 
@@ -386,6 +400,57 @@ class BuildingPart(ArchIFC.IfcProduct):
                         )
                     if deltap:
                         child.Placement.move(deltap)
+
+        elif prop == "Visibility":
+            if obj.Document.Restoring or obj.Document.Transacting:
+                return
+            if getattr(self, "oldVisibility", False):
+                obj.HiddenChildren = self.getHiddenObjects(obj.Group)
+            if obj.Visibility:
+                if not all(child.Visibility for child in obj.Group):
+                    self.visibilityState = self.getVisibilityState(obj.HiddenChildren)
+                obj.HiddenChildren = []
+
+        elif prop == "_GroupTouched" and getattr(self, "visibilityState", None):
+            # the group extension has just shown all children
+            state = self.visibilityState
+            self.visibilityState = None
+            for child, name, value in state:
+                if getattr(child, name) != value:
+                    setattr(child, name, value)
+
+    def getContents(self, obj):
+        "Returns the objects that are shown and hidden together with the given object"
+
+        if obj.hasExtension("App::GeoFeatureGroupExtension"):
+            return []
+        if obj.hasExtension("App::GroupExtension"):
+            return obj.Group
+        if hasattr(getattr(obj, "Proxy", None), "getHosts"):
+            return obj.Proxy.getHosts(obj)
+        return []
+
+    def getHiddenObjects(self, objects):
+        "Returns the hidden objects among the given objects and their contents"
+
+        hidden = []
+        for obj in objects:
+            if not obj.Visibility:
+                hidden.append(obj)
+            elif not hasattr(obj, "HiddenChildren"):
+                hidden.extend(self.getHiddenObjects(self.getContents(obj)))
+        return hidden
+
+    def getVisibilityState(self, objects):
+        "Returns (object, property, value) tuples for the given objects and their contents"
+
+        state = []
+        for obj in objects:
+            state.append((obj, "Visibility", obj.Visibility))
+            if hasattr(obj, "HiddenChildren"):
+                state.append((obj, "HiddenChildren", obj.HiddenChildren))
+            state.extend(self.getVisibilityState(self.getContents(obj)))
+        return state
 
     def execute(self, obj):
         "gather all the child shapes into a compound"
