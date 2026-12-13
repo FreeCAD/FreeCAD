@@ -1065,6 +1065,9 @@ class ObjectSurface(PathOp.ObjectOp):
         edge_height = float(getattr(tool, "CuttingEdgeHeight", 0.0))
         edge_angle = float(getattr(tool, "CuttingEdgeAngle", 0.0))
         length_offset = float(getattr(tool, "LengthOffset", 0.0))
+        taper_angle = float(getattr(tool, "TaperAngle", 0.0))
+        taper_diameter = float(getattr(tool, "TaperDiameter", 0.0))
+        tip_diameter = float(getattr(tool, "TipDiameter", 0.0))
 
         Path.Log.debug(
             f"Surface tool: type={tool_type}, diameter={diameter}, edge_height={edge_height}, "
@@ -1079,6 +1082,9 @@ class ObjectSurface(PathOp.ObjectOp):
             "edge_height": edge_height,
             "edge_angle": edge_angle,
             "length_offset": length_offset,
+            "taper_angle": taper_angle,
+            "taper_diameter": taper_diameter,
+            "tip_diameter": tip_diameter,
         }
 
     def _generate_scan_lines(
@@ -1738,6 +1744,50 @@ class ObjectSurface(PathOp.ObjectOp):
             op_depth = obj.StartDepth.Value - obj.FinalDepth.Value
             tool_params["length_offset"] = op_depth + tool_params["edge_height"]
 
+        # Create OCL cutter from tool parameters
+        if needs_ocl_cutter:
+            cutter = surface_common.make_ocl_cutter(
+                tool_params["tool_type"],
+                tool_params["diameter"],
+                edge_height=tool_params["edge_height"],
+                corner_radius=tool_params["corner_radius"],
+                flat_radius=tool_params["flat_radius"],
+                edge_angle=tool_params["edge_angle"],
+                length_offset=tool_params["length_offset"],
+                taper_angle=tool_params["taper_angle"],
+                taper_diameter=tool_params["taper_diameter"],
+                tip_diameter=tool_params["tip_diameter"],
+            )
+            if cutter is None:
+                Path.Log.error(
+                    translate(
+                        "CAM_PlanarSurface", "Error creating OCL cutter from tool parameters."
+                    )
+                )
+                return
+
+            tool_diam = cutter.getDiameter()
+            Path.Log.debug(
+                f"Surface OCL cutter created: getDiameter()={tool_diam}, StepOver={obj.StepOver}%, "
+                f"stepover_dist={tool_diam * (obj.StepOver / 100.0)}"
+            )
+
+            # OCL fixes some cutters' length itself (the tapered ball-nose),
+            # whatever extension is asked for: a Waterline cutter shorter than
+            # the operation depth would pass through the vertical walls that
+            # mesh optimization and C++ tessellation leave out of the mesh.
+            if is_waterline and cutter.getLength() < op_depth:
+                Path.Log.warning(
+                    translate(
+                        "CAM_PlanarSurface",
+                        "The cutter model ({:.2f} mm) is shorter than the operation depth "
+                        "({:.2f} mm): mesh optimization and C++ tessellation are turned off "
+                        "for this run.",
+                    ).format(cutter.getLength(), op_depth)
+                )
+                optimize_stl = False
+                use_cpp = False
+
         # Geometry preperation
         geometry = self._prepare_geometry(
             optimize_stl,
@@ -1801,31 +1851,6 @@ class ObjectSurface(PathOp.ObjectOp):
                 tool_radius,
                 obj.LinearDeflection.Value,
                 needs_safe_stl,
-            )
-
-        # Create OCL cutter from tool parameters
-        if needs_ocl_cutter:
-            cutter = surface_common.make_ocl_cutter(
-                tool_params["tool_type"],
-                tool_params["diameter"],
-                edge_height=tool_params["edge_height"],
-                corner_radius=tool_params["corner_radius"],
-                flat_radius=tool_params["flat_radius"],
-                edge_angle=tool_params["edge_angle"],
-                length_offset=tool_params["length_offset"],
-            )
-            if cutter is None:
-                Path.Log.error(
-                    translate(
-                        "CAM_PlanarSurface", "Error creating OCL cutter from tool parameters."
-                    )
-                )
-                return
-
-            tool_diam = cutter.getDiameter()
-            Path.Log.debug(
-                f"Surface OCL cutter created: getDiameter()={tool_diam}, StepOver={obj.StepOver}%, "
-                f"stepover_dist={tool_diam * (obj.StepOver / 100.0)}"
             )
 
         # Generate primary and secondary STL meshes

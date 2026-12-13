@@ -88,6 +88,7 @@ _TOOL_TYPE_MAP = {
     "v_bit": "ConeCutter",
     "v-bit": "ConeCutter",
     "vbit": "ConeCutter",
+    "chamfer": "ConeCutter",
 }
 
 
@@ -99,6 +100,9 @@ def make_ocl_cutter(
     edge_height=0.0,
     edge_angle=0.0,
     length_offset=0.0,
+    taper_angle=0.0,
+    taper_diameter=0.0,
+    tip_diameter=0.0,
 ):
     """Create an OCL cutter from tool parameters.
 
@@ -115,13 +119,20 @@ def make_ocl_cutter(
         edge_height: Cutting edge height in mm.
         edge_angle: Cutting edge full angle in degrees (for V-bits / drills).
         length_offset: Length offset in mm.
+        taper_angle: Included taper angle in degrees (tapered ball-nose).
+        taper_diameter: Diameter at the top of the taper (tapered ball-nose).
+        tip_diameter: Flat tip diameter (V-bit, chamfer); 0 for a sharp tip.
 
     Returns:
         An ``ocl`` cutter object, or *None* if the tool type is not
         supported.
     """
     ocl = _get_ocl()
-    if ToolBitShape.is_ball_end(tool_type):
+    shape_class = ToolBitShape.get_subclass_by_name(tool_type or "")
+    if shape_class is not None and shape_class.name == "TaperedBallNose":
+        # A ball end too, but its taper must be modelled (checked first)
+        cutter_name = "BallConeCutter"
+    elif ToolBitShape.is_ball_end(tool_type):
         cutter_name = "BallCutter"
     else:
         cutter_name = _TOOL_TYPE_MAP.get(tool_type.lower())
@@ -160,12 +171,39 @@ def make_ocl_cutter(
             minor_radius = 0.0
         return ocl.BullCutter(diameter, minor_radius, edge_height + length_offset)
 
+    elif cutter_name == "BallConeCutter":
+        # OCL BallConeCutter(ball diameter, top diameter, half angle in radians):
+        # the ball tip, then the taper up to its top diameter
+        if 0 < taper_angle < 180 and taper_diameter > diameter:
+            return ocl.BallConeCutter(diameter, taper_diameter, math.radians(taper_angle / 2.0))
+        Path.Log.warning(
+            "Tapered ball-nose without a valid taper angle and top diameter: "
+            "modelled as a plain ball end mill, its taper is not checked."
+        )
+        if edge_height <= 0:
+            edge_height = diameter / 2.0
+        return ocl.BallCutter(diameter, edge_height + length_offset)
+
     elif cutter_name == "ConeCutter":
-        if edge_angle <= 0:
-            Path.Log.error("ConeCutter requires a positive edge_angle, got {}".format(edge_angle))
+        if not 0 < edge_angle < 180:
+            Path.Log.error(
+                "ConeCutter requires an edge_angle between 0 and 180, got {}".format(edge_angle)
+            )
             return None
-        # OCL ConeCutter(diameter, half_angle, length)
-        return ocl.ConeCutter(diameter, edge_angle / 2.0, length_offset)
+        half_angle = math.radians(edge_angle / 2.0)
+        if tip_diameter > 0:
+            if tip_diameter >= diameter:
+                Path.Log.error(
+                    "Tip diameter {} must be smaller than the diameter {}".format(
+                        tip_diameter, diameter
+                    )
+                )
+                return None
+            # OCL CylConeCutter(tip diameter, diameter, half angle in radians):
+            # the flat tip, then the cone up to the diameter
+            return ocl.CylConeCutter(tip_diameter, diameter, half_angle)
+        # OCL ConeCutter(diameter, half angle in radians, length above the cone)
+        return ocl.ConeCutter(diameter, half_angle, length_offset)
 
     return None
 
