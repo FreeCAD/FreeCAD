@@ -595,6 +595,13 @@ protected:
         Base::Vector3d location;
         double bulge = 0;
     };
+    // A polyface mesh (a POLYLINE entity with flag 64). Every face lists 3 or 4 distinct
+    // zero-based indices into vertices; the vertices are in WCS.
+    struct MeshData
+    {
+        std::vector<Base::Vector3d> vertices;
+        std::vector<std::vector<int>> faces;
+    };
     bool ExplodePolyline(std::list<VertexInfo>&, int flags);
     bool ReadBlockContents();
     bool SkipBlockContents();
@@ -657,6 +664,7 @@ private:
     bool ReadSpline();
     bool ReadLwPolyLine();
     bool ReadPolyLine();
+    bool ReadPolyfaceMesh();
 
     void OnReadArc(
         double start_angle,
@@ -992,6 +1000,8 @@ public:
     )
     {}
     virtual void OnReadPolyline(std::list<VertexInfo>& /*vertices*/, int /*flags*/)
+    {}
+    virtual void OnReadMesh(const MeshData& /*mesh*/)
     {}
 
     // These give the derived class access to common object properties

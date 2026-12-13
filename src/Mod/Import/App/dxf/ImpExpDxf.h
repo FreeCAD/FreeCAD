@@ -119,6 +119,7 @@ public:
         double rotation
     ) override;
     void OnReadPolyline(std::list<VertexInfo>& /*vertices*/, int flags) override;
+    void OnReadMesh(const MeshData& mesh) override;
 
     std::string Deformat(const char* text);  // Removes DXF formatting from texts
 
