@@ -116,7 +116,11 @@ class ESwriter:
     def handleElectrostaticMaterial(self, bodies):
         for obj in self.write.getMember("App::MaterialObject"):
             m = obj.Material
-            refs = obj.References[0][1] if obj.References else self.write.getAllBodies()
+            refs = (
+                self.write.getReferencedElements(obj)
+                if obj.References
+                else self.write.getAllBodies()
+            )
             for name in (n for n in refs if n in bodies):
                 self.write.material(name, "Name", m["Name"])
                 if "RelativePermittivity" in m:
@@ -127,7 +131,7 @@ class ESwriter:
     def handleElectrostaticBndConditions(self):
         for obj in self.write.getMember("Fem::ConstraintElectromagnetic"):
             if obj.References:
-                for name in obj.References[0][1]:
+                for name in self.write.getReferencedElements(obj):
                     # output the FreeCAD label as comment
                     if obj.Label:
                         self.write.boundary(name, "! FreeCAD Name", obj.Label)
@@ -157,15 +161,16 @@ class ESwriter:
                 case _:
                     continue
 
-            for feat, sub_elem in obj.References:
-                for name in sub_elem:
-                    self.write.boundary(name, "! FreeCAD Name", obj.Label)
-                    self.write.boundary(
-                        name,
-                        "Surface Charge Density",
-                        density.getValueAs("C/m^2"),
-                    )
-                    self.write.handled(obj)
+            refs = self.write.getReferencedElements(obj)
+            for name in refs:
+                self.write.boundary(name, "! FreeCAD Name", obj.Label)
+                self.write.boundary(
+                    name,
+                    "Surface Charge Density",
+                    density.getValueAs("C/m^2"),
+                )
+            if refs:
+                self.write.handled(obj)
 
     def handleElectrostaticBodyForces(self):
         for obj in self.write.getMember("Fem::ConstraintElectricChargeDensity"):
@@ -177,11 +182,12 @@ class ESwriter:
                 case _:
                     continue
 
-            for feat, sub_elem in obj.References:
-                for name in sub_elem:
-                    self.write.bodyForce(name, "! FreeCAD Name", obj.Label)
-                    self.write.bodyForce(name, "Charge Density", density.getValueAs("C/m^3"))
-                    self.write.handled(obj)
+            refs = self.write.getReferencedElements(obj)
+            for name in refs:
+                self.write.bodyForce(name, "! FreeCAD Name", obj.Label)
+                self.write.bodyForce(name, "Charge Density", density.getValueAs("C/m^3"))
+            if refs:
+                self.write.handled(obj)
 
 
 ##  @}

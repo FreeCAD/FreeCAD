@@ -121,6 +121,10 @@ class Builder:
     def getBoundaryNames(self):
         return self._boundaries.keys()
 
+    def getBoundary(self, boundary):
+        """Return the section dict for a boundary name, or None."""
+        return self._boundaries.get(boundary)
+
     def getBodyNames(self):
         return self._bodies.keys()
 

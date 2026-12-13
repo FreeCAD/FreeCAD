@@ -38,6 +38,7 @@ import subprocess
 import tempfile
 from platform import system
 
+from FreeCAD import Base
 from FreeCAD import Console
 from FreeCAD import Units
 from FreeCAD import ParamGet
@@ -47,6 +48,7 @@ from . import sifio
 from .. import settings
 from femtools import constants
 from femtools import femutils
+from femtools import geomtools
 from femtools import membertools
 from .equations import deformation_writer as DEF_writer
 from .equations import elasticity_writer as EL_writer
@@ -280,7 +282,7 @@ class Writer:
                         "The Deformation equation requires at least one body with a solid material!"
                     )
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = DEFW.getDeformationSolver(equation)
@@ -308,7 +310,7 @@ class Writer:
                         "The Elasticity equation requires at least one body with a solid material!"
                     )
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = ELW.getElasticitySolver(equation)
@@ -335,7 +337,7 @@ class Writer:
             activeIn = []
             if femutils.is_of_type(equation, "Fem::EquationElmerElectrostatic"):
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = ESW.getElectrostaticSolver(equation)
@@ -356,7 +358,7 @@ class Writer:
             activeIn = []
             if femutils.is_of_type(equation, "Fem::EquationElmerElectricforce"):
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = EFW.getElectricforceSolver(equation)
@@ -376,7 +378,7 @@ class Writer:
                         "The Flow equation requires at least one body with a fluid material!"
                     )
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = FlowW.getFlowSolver(equation)
@@ -400,7 +402,7 @@ class Writer:
             activeIn = []
             if femutils.is_of_type(equation, "Fem::EquationElmerFlux"):
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = FluxW.getFluxSolver(equation)
@@ -416,7 +418,7 @@ class Writer:
             activeIn = []
             if femutils.is_of_type(equation, "Fem::EquationElmerHeat"):
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = HeatW.getHeatSolver(equation)
@@ -439,7 +441,7 @@ class Writer:
             activeIn = []
             if femutils.is_of_type(equation, "Fem::EquationElmerMagnetodynamic"):
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
 
@@ -463,7 +465,7 @@ class Writer:
             activeIn = []
             if femutils.is_of_type(equation, "Fem::EquationElmerMagnetodynamic2D"):
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 # Magnetodynamic2D cannot handle all coordinate sysytems
@@ -497,7 +499,7 @@ class Writer:
             activeIn = []
             if femutils.is_of_type(equation, "Fem::EquationElmerStaticCurrent"):
                 if equation.References:
-                    activeIn = equation.References[0][1]
+                    activeIn = self.getReferencedElements(equation)
                 else:
                     activeIn = self.getAllBodies()
                 solverSection = SCW.getStaticCurrentSolver(equation)
@@ -625,10 +627,67 @@ class Writer:
             # we can have e.g. the case there are 2 bodies and 2 materials
             # body 2 has material 2 as reference while material 1 has no reference
             # therefore we must not return a material when it is not referenced
-            if obj.References and (name in obj.References[0][1]):
+            if obj.References and (name in self.getReferencedElements(obj)):
                 return obj
         # 'name' was not in the reference of any material
         return None
+
+    def getReferencedElements(self, obj):
+        """Resolve all referenced subelement names against the meshed shape."""
+        if not obj.References:
+            return []
+        mesh_part = self.getMesh().Shape
+        mesh_shape = mesh_part.Shape
+        elements = []
+        for part_obj, sub_elems in obj.References:
+            if not sub_elems:
+                continue
+            is_mesh_shape = part_obj == mesh_part or (
+                hasattr(part_obj, "Shape")
+                and not part_obj.Shape.isNull()
+                and mesh_shape.isSame(part_obj.Shape)
+            )
+            if is_mesh_shape and "" not in sub_elems:
+                candidates = sub_elems
+            else:
+                candidates = [
+                    found
+                    for elem in sub_elems
+                    for found in self._resolveSubElement(
+                        mesh_part, mesh_shape, part_obj, elem, obj
+                    )
+                ]
+            for resolved in candidates:
+                if resolved not in elements:
+                    elements.append(resolved)
+        return elements
+
+    def _resolveSubElement(self, mesh_part, mesh_shape, part_obj, elem, owner):
+        """Map one subelement of part_obj onto subelement name(s) of mesh_shape."""
+        try:
+            ele_shape = part_obj.getSubObject(elem) if elem else part_obj.Shape
+        except (Base.FreeCADError, ValueError):
+            ele_shape = None
+        if ele_shape is None or ele_shape.isNull():
+            raise WriteError(
+                f"Referenced element '{elem}' of '{part_obj.Label}' "
+                f"in '{owner.Label}' could not be resolved.\n"
+            )
+        sub_shapes = (
+            list(ele_shape.Solids)
+            if ele_shape.ShapeType == "Compound" and ele_shape.Solids
+            else [ele_shape]
+        )
+        resolved = []
+        for sub_shape in sub_shapes:
+            found = geomtools.find_element_in_shape(mesh_shape, sub_shape)
+            if found is None:
+                raise WriteError(
+                    f"Referenced geometry '{part_obj.Label}.{elem}' in "
+                    f"'{owner.Label}' was not found in meshed shape '{mesh_part.Label}'.\n"
+                )
+            resolved.append(found)
+        return resolved
 
     def getDensity(self, m):
         density = self.convert(m["Density"], "M/L^3")
@@ -774,6 +833,25 @@ class Writer:
         self._builder.addSolver(body, solverSection)
 
     def boundary(self, boundary, key, attr):
+        if boundary.lower() in {b.lower() for b in self.getAllBodies()}:
+            target = f"'{attr}'" if key == "! FreeCAD Name" else f"'{key}'"
+            raise WriteError(
+                f"Boundary condition {target} cannot be applied to body '{boundary}'. "
+                "Select boundary faces (3D) or edges (2D) instead.\n"
+            )
+        existing = self._builder.getBoundary(boundary)
+        if existing is not None and key in existing:
+            if key == "! FreeCAD Name":
+                labels = existing[key].split(", ")
+                if attr not in labels:
+                    attr = f"{existing[key]}, {attr}"
+                else:
+                    attr = existing[key]
+            elif existing[key] != attr:
+                raise WriteError(
+                    f"Conflicting values for '{key}' on boundary '{boundary}': "
+                    f"{existing[key]!r} vs {attr!r}.\n"
+                )
         self._builder.boundary(boundary, key, attr)
 
     def _addSection(self, section):
