@@ -130,7 +130,7 @@ private:
     double getThreadClassClearance() const;
     ThreadExtent resolveThreadExtent(const Part::TopoShape& base, double& faceHeight, double& startOffset);
     static constexpr double supportDiameterTolerance = 0.001;
-    ThreadManager threadManager;
+    const ThreadManager& threadManager = ThreadManager::instance();
     ThreadUtils threadUtils {&threadManager};
     Part::TopoShape reducedBasePreviewShape;
 };

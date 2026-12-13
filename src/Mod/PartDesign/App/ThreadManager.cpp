@@ -1115,6 +1115,17 @@ ThreadManager::ThreadInfo ThreadManager::findNearestMinorThreadSize(
     return bestMatch;
 }
 
+ThreadManager& ThreadManager::instance()
+{
+    static ThreadManager manager;
+    static const bool initialized = [] {
+        manager.readThreadDefinitions();
+        return true;
+    }();
+    (void)initialized;
+    return manager;
+}
+
 void ThreadManager::readThreadDefinitions()
 {
     const std::vector<std::string> dirs {

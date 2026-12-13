@@ -34,8 +34,6 @@ Thread::Thread()
 {
     addSubType = FeatureAddSub::Additive;
 
-    threadManager.readThreadDefinitions();
-
     ADD_PROPERTY_TYPE(
         ThreadType,
         (0L),
@@ -454,7 +452,7 @@ App::DocumentObjectExecReturn* Thread::execute()
 
         double cylinderHeight = 0.0;
         double projStart = 0.0;
-        
+
         ThreadExtent extent = resolveThreadExtent(base, cylinderHeight, projStart);
         gp_Pnt startPoint = extent.origin;
         const double length = extent.length;

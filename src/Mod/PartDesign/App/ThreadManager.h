@@ -186,6 +186,8 @@ public:
     static const char* ThreadTypeEnums[];
     static const double ThreadClass_ISOmetric_data[ThreadClass_ISOmetric_data_size_utils][2];
 
+    static ThreadManager& instance();
+
     void readThreadDefinitions();
 
     static void findThreadProfiles(
