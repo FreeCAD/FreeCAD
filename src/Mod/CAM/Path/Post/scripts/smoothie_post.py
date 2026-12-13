@@ -108,7 +108,6 @@ class Smoothie(PostProcessor):
         #
         # Any commands in this value will be output as the last commands
         # in the G-code file.
-        #
         values["POSTAMBLE"] = """M05
 G17 G90
 M2"""
