@@ -384,8 +384,7 @@ def export(exportList, filename, colors=None, preferences=None):
     objectslist = [
         obj
         for obj in objectslist
-        if Draft.getType(obj)
-        not in ["Dimension", "Material", "MaterialContainer", "WorkingPlaneProxy"]
+        if Draft.getType(obj) not in ["Material", "MaterialContainer", "WorkingPlaneProxy"]
     ]
 
     # Note that the Draft.get_group_contents() function used later will also find children.
@@ -483,6 +482,9 @@ def export(exportList, filename, colors=None, preferences=None):
 
     # products
 
+    assemblyElementsTotal = []
+    treated = []  # To avoid duplicate processing.
+
     for obj in objectslist:
 
         if obj.Name in products:
@@ -505,104 +507,77 @@ def export(exportList, filename, colors=None, preferences=None):
         ifctype = getIfcTypeFromObj(obj)
         # print(ifctype)
 
-        # handle assemblies (arrays, app::parts, references, etc...)
+        # gather assemblies (arrays, app::parts, etc.)
 
         assemblyElements = []
-        assemblyTypes = ["IfcApp::Part", "IfcPart::Compound", "IfcElementAssembly"]
-        is_nested_group = False
-        if preferences["GROUPS_AS_ASSEMBLIES"] and ifctype == "IfcGroup":
-            for p in obj.InListRecursive:
-                if not p.isDerivedFrom("App::DocumentObjectGroup"):
-                    is_nested_group = True
+        assemblyTypes = ["IfcApp::Part", "IfcElementAssembly"]
 
-        if ifctype == "IfcArray":
-            clonedeltas = []
-            if obj.ArrayType == "ortho":
-                for i in range(obj.NumberX):
-                    clonedeltas.append(obj.Placement.Base + (i * obj.IntervalX))
-                    for j in range(obj.NumberY):
-                        if j > 0:
-                            clonedeltas.append(
-                                obj.Placement.Base + (i * obj.IntervalX) + (j * obj.IntervalY)
-                            )
-                        for k in range(obj.NumberZ):
-                            if k > 0:
-                                clonedeltas.append(
-                                    obj.Placement.Base
-                                    + (i * obj.IntervalX)
-                                    + (j * obj.IntervalY)
-                                    + (k * obj.IntervalZ)
-                                )
-            if clonedeltas:
-                ifctype = "IfcElementAssembly"
-                for delta in clonedeltas:
-                    # print("delta: {}".format(delta))
-                    representation, placement, shapetype = getRepresentation(
-                        ifcfile,
-                        context,
-                        obj.Base,
-                        forcebrep=(getBrepFlag(obj.Base, preferences)),
-                        colors=colors,
-                        preferences=preferences,
-                        forceclone=delta,
-                    )
-                    subproduct = createProduct(
-                        ifcfile,
-                        obj.Base,
-                        getIfcTypeFromObj(obj.Base),
-                        getUID(obj.Base, preferences),
-                        history,
-                        getText("Name", obj.Base),
-                        getText("Description", obj.Base),
-                        placement,
-                        representation,
-                        preferences,
-                    )
-                    products[obj.Base.Name] = subproduct
-                    assemblyElements.append(subproduct)
-                    exportIFCHelper.writeQuantities(
-                        ifcfile,
-                        obj.Base,
-                        subproduct,
-                        history,
-                        preferences["SCALE_FACTOR"],
-                        getIfcTypeFromObj(obj.Base),
-                    )
+        if ifctype == "IfcArray" and hasattr(obj, "PlacementList"):
+            ifctype = "IfcElementAssembly"
+            obj_pla = obj.getGlobalPlacement()
+            obj_base_name = obj.Base.Name
+            i = 0
+            for item_pla in obj.PlacementList:
+                representation, placement, shapetype = getRepresentation(
+                    ifcfile,
+                    context,
+                    obj.Base,
+                    forcebrep=(getBrepFlag(obj.Base, preferences)),
+                    colors=colors,
+                    preferences=preferences,
+                    forceclone=obj_pla * item_pla,
+                )
+                subproduct = createProduct(
+                    ifcfile,
+                    obj.Base,
+                    getIfcTypeFromObj(obj.Base),
+                    getUID(obj.Base, preferences),
+                    history,
+                    getText("Name", obj.Base),
+                    getText("Description", obj.Base),
+                    placement,
+                    representation,
+                    preferences,
+                )
+                i += 1
+                subname = name + obj_base_name + str(i)  # Unique name, does not end up in IFC.
+                products[subname] = subproduct
+                assemblyElements.append(subname)
+                exportIFCHelper.writeQuantities(
+                    ifcfile,
+                    obj.Base,
+                    subproduct,
+                    history,
+                    preferences["SCALE_FACTOR"],
+                    getIfcTypeFromObj(obj.Base),
+                )
 
-        elif ifctype in assemblyTypes or is_nested_group:
+        elif ifctype in assemblyTypes or (
+            ifctype == "IfcGroup" and preferences["GROUPS_AS_ASSEMBLIES"]
+        ):
+            ifctype = "IfcElementAssembly"
             if hasattr(obj, "Group"):
-                group = obj.Group
-            elif hasattr(obj, "Links"):
-                group = obj.Links
+                group = []
+                for subobj in obj.Group:
+                    group.extend([subobj] + Draft.get_windows(subobj))
             else:
                 group = [FreeCAD.ActiveDocument.getObject(n[:-1]) for n in obj.getSubObjects()]
-            for subobj in group:
-                if subobj.Name in products:
-                    subproduct = products[subobj.Name]
-                else:
-                    representation, placement, shapetype = getRepresentation(
-                        ifcfile,
-                        context,
-                        subobj,
-                        forcebrep=(getBrepFlag(subobj, preferences)),
-                        colors=colors,
-                        preferences=preferences,
-                    )
-                    subproduct = createProduct(
-                        ifcfile,
-                        subobj,
-                        getIfcTypeFromObj(subobj),
-                        getUID(subobj, preferences),
-                        history,
-                        getText("Name", subobj),
-                        getText("Description", subobj),
-                        placement,
-                        representation,
-                        preferences,
-                    )
-                    products[subobj.Name] = subproduct
-                assemblyElements.append(subproduct)
-            ifctype = "IfcElementAssembly"
+            assemblyElements.extend(subobj.Name for subobj in group)
+
+        if assemblyElements:
+            assemblyElementsTotal.append([obj.Name, assemblyElements])
+            treated.extend(assemblyElements)
+
+        # gather groups (after gather assemblies)
+
+        if ifctype == "IfcGroup":
+            group = []
+            for subobj in obj.Group:
+                group.extend([subobj] + Draft.get_windows(subobj))
+            group = [subobj.Name for subobj in group]
+            groups[obj.Name] = group
+            treated.extend(group)
+            continue
 
         # export grids
 
@@ -693,12 +668,6 @@ def export(exportList, filename, colors=None, preferences=None):
                     )
             continue
 
-        # gather groups
-
-        if ifctype == "IfcGroup":
-            groups[obj.Name] = [o.Name for o in obj.Group]
-            continue
-
         if ifctype not in ArchIFCSchema.IfcProducts:
             ifctype = "IfcBuildingElementProxy"
 
@@ -749,19 +718,6 @@ def export(exportList, filename, colors=None, preferences=None):
 
         if structobj:
             exportIFCStructuralTools.associates(ifcfile, product, structobj)
-
-        # gather assembly subelements
-
-        if assemblyElements:
-            if is_nested_group:
-                aname = "FreeCADGroup"
-            else:
-                aname = "Assembly"
-            ifcfile.createIfcRelAggregates(
-                ifcopenshell.guid.new(), history, aname, "", products[obj.Name], assemblyElements
-            )
-            if preferences["DEBUG"]:
-                print("      aggregating", len(assemblyElements), "object(s)")
 
         # additions
 
@@ -1135,7 +1091,6 @@ def export(exportList, filename, colors=None, preferences=None):
     sites = []
     buildings = []
     floors = []
-    treated = []
     defaulthost = []
 
     # buildingParts can be exported as any "normal" IFC type. In that case, gather their elements first
@@ -1474,6 +1429,16 @@ def export(exportList, filename, colors=None, preferences=None):
         elt = spec.Proxy.export_ifc(spec, ifcfile)
         specs[spec.Name] = elt
 
+    # assembly relations
+
+    for objName, assemblyElements in assemblyElementsTotal:
+        assemblyElements = [products[name] for name in assemblyElements]
+        ifcfile.createIfcRelAggregates(
+            ifcopenshell.guid.new(), history, "Assembly", "", products[objName], assemblyElements
+        )
+        if preferences["DEBUG"]:
+            print("      aggregating", len(assemblyElements), "object(s)")
+
     # groups
 
     sortedgroups = []
@@ -1503,14 +1468,13 @@ def export(exportList, filename, colors=None, preferences=None):
                 elif o in annos:
                     children.append(annos[o])
                     swallowed.append(annos[o])
-            if children:
-                name = FreeCAD.ActiveDocument.getObject(g[0]).Label
-                grp = ifcfile.createIfcGroup(ifcopenshell.guid.new(), history, name, "", None)
-                products[g[0]] = grp
-                spatialelements[g[0]] = grp
-                ass = ifcfile.createIfcRelAssignsToGroup(
-                    ifcopenshell.guid.new(), history, "GroupLink", "", children, None, grp
-                )
+            name = FreeCAD.ActiveDocument.getObject(g[0]).Label
+            grp = ifcfile.createIfcGroup(ifcopenshell.guid.new(), history, name, "", None)
+            products[g[0]] = grp
+            spatialelements[g[0]] = grp
+            ifcfile.createIfcRelAggregates(
+                ifcopenshell.guid.new(), history, "GroupLink", "", grp, children
+            )
 
     # stack groups inside containers
 
@@ -1754,10 +1718,12 @@ def getIfcTypeFromObj(obj):
         # https://forum.freecad.org/viewtopic.php?p=662934#p662927
     elif hasattr(obj, "IfcType"):
         ifctype = obj.IfcType.replace(" ", "")
-    elif dtype in ["App::Part", "Part::Compound"]:
+    elif dtype == "App::Part":
         ifctype = "IfcElementAssembly"
     elif dtype in ["App::DocumentObjectGroup"]:
         ifctype = "IfcGroup"
+    elif "Array" in dtype:
+        ifctype = "IfcArray"
     else:
         ifctype = dtype
 
@@ -2056,7 +2022,7 @@ def getRepresentation(
     skipshape=False,
 ):
     """returns an IfcShapeRepresentation object or None. forceclone can be False (does nothing),
-    "store" or True (stores the object as clone base) or a Vector (creates a clone)"""
+    "store" or True (stores the object as clone base) or a Placement (creates a clone)"""
 
     import Part
     import DraftGeomUtils
@@ -2086,10 +2052,11 @@ def getRepresentation(
                 if k in sharedobjects:
                     # base shape already exists
                     repmap = sharedobjects[k]
-                    pla = obj.getGlobalPlacement()
+                    if isinstance(forceclone, FreeCAD.Placement):
+                        pla = forceclone
+                    else:
+                        pla = obj.getGlobalPlacement()
                     pos = FreeCAD.Vector(pla.Base)
-                    if isinstance(forceclone, FreeCAD.Vector):
-                        pos += forceclone
                     axis1 = ifcbin.createIfcDirection(
                         tuple(pla.Rotation.multVec(FreeCAD.Vector(1, 0, 0)))
                     )
@@ -2450,9 +2417,10 @@ def getRepresentation(
             subrep = ifcfile.createIfcShapeRepresentation(context, "Body", solidType, shapes)
             gpl = ifcbin.createIfcAxis2Placement3D()
             repmap = ifcfile.createIfcRepresentationMap(gpl, subrep)
-            pla = obj.getGlobalPlacement()
-            if isinstance(forceclone, FreeCAD.Vector):
-                pla.Base += forceclone
+            if isinstance(forceclone, FreeCAD.Placement):
+                pla = forceclone
+            else:
+                pla = obj.getGlobalPlacement()
             axis1 = ifcbin.createIfcDirection(tuple(pla.Rotation.multVec(FreeCAD.Vector(1, 0, 0))))
             axis2 = ifcbin.createIfcDirection(tuple(pla.Rotation.multVec(FreeCAD.Vector(0, 1, 0))))
             origin = ifcbin.createIfcCartesianPoint(

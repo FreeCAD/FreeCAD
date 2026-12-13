@@ -114,7 +114,7 @@ class ObjectProbing(PathOp.ObjectOp):
             return True
         point = FreeCAD.Vector(x, y, z)
         if base.isDerivedFrom("Part::Feature"):
-            return base.Shape.isInside(point, 0.1, True)
+            return self.shapeToFrame(base.Shape).isInside(point, 0.1, True)
 
         return False
 
@@ -132,11 +132,10 @@ class ObjectProbing(PathOp.ObjectOp):
             )
         )
 
-        stock = PathUtils.findParentJob(obj).Stock
         if obj.BaseShape and obj.BaseShape.isDerivedFrom("Part::Feature"):
-            bb = obj.BaseShape.Shape.BoundBox
+            bb = self.shapeToFrame(obj.BaseShape.Shape).BoundBox
         else:
-            bb = stock.Shape.BoundBox
+            bb = self.stock.Shape.BoundBox
 
         self.commandlist.append(Path.Command("G0", {"Z": obj.ClearanceHeight.Value}))
 

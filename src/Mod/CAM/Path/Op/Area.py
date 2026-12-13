@@ -60,12 +60,13 @@ class ObjectOp(PathOp.ObjectOp):
         return (
             PathOp.FeatureTool
             | PathOp.FeatureDepths
+            | PathOp.FeatureFinishDepth
             | PathOp.FeatureStepDown
             | PathOp.FeatureHeights
             | PathOp.FeatureStartPoint
-            | self.areaOpFeatures(obj)
             | PathOp.FeatureCoolant
             | PathOp.FeatureLinking
+            | self.areaOpFeatures(obj)
         )
 
     def areaOpFeatures(self, obj):
@@ -472,15 +473,22 @@ class ObjectOp(PathOp.ObjectOp):
             self.endVector = FreeCAD.Vector()
 
         # Initiate depthparams and calculate operation heights for operation
-        self.depthparams = self._customDepthParams(obj, obj.StartDepth.Value, obj.FinalDepth.Value)
+        self.depthparams = PathUtils.depth_params(
+            clearance_height=obj.ClearanceHeight.Value,
+            safe_height=obj.SafeHeight.Value,
+            start_depth=obj.StartDepth.Value,
+            step_down=obj.StepDown.Value,
+            z_finish_step=obj.FinishDepth.Value,
+            final_depth=obj.FinalDepth.Value,
+        )
 
         shapes = self.areaOpShapes(obj)
 
         # Sorting shapes
         if (
             len(shapes) > 1
-            and getattr(obj, "SortingMode", None) != "Manual"
-            and getattr(obj, "HandleMultipleFeatures", False) != "Collectively"
+            and obj.SortingMode != "Manual"
+            and obj.HandleMultipleFeatures != "Collectively"
         ):
             locations = []
             for s in shapes:
@@ -503,9 +511,9 @@ class ObjectOp(PathOp.ObjectOp):
 
         # Combine similar tasks for Collectively HandleMultipleFeatures
         if (
-            obj.Proxy.__module__ == "Path.Op.Profile"
-            and len(shapes) > 1
-            and getattr(obj, "HandleMultipleFeatures", False) == "Collectively"
+            len(shapes) > 1
+            and obj.HandleMultipleFeatures == "Collectively"
+            and obj.Proxy.__module__ != "Path.Op.Pocket"  # Pocket3D has own implementation
         ):
             keys = {(iH, desc) for _, iH, desc in shapes}
             collectively = []
@@ -561,19 +569,6 @@ class ObjectOp(PathOp.ObjectOp):
         """areaOpUseProcjection(obj) ... return True if the operation can use procjection, defaults to False.
         Can safely be overwritten by subclasses."""
         return False
-
-    # Support methods
-    def _customDepthParams(self, obj, strDep, finDep):
-        finish_step = obj.FinishDepth.Value if hasattr(obj, "FinishDepth") else 0.0
-        return PathUtils.depth_params(
-            clearance_height=obj.ClearanceHeight.Value,
-            safe_height=obj.SafeHeight.Value,
-            start_depth=strDep,
-            step_down=obj.StepDown.Value,
-            z_finish_step=finish_step,
-            final_depth=finDep,
-            user_depths=None,
-        )
 
 
 def SetupProperties():

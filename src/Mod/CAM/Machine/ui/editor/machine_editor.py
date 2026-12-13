@@ -209,6 +209,18 @@ class DataclassGUIGenerator:
         "wrap_strategy": translate("CAM_MachineEditor", "Wrap Strategy"),
     }
 
+    # Field tooltips, shown on the field and its label
+    FIELD_TOOLTIPS = {
+        "xy_before_z_after_tool_change": translate(
+            "CAM_MachineEditor",
+            "After a tool change, the first XY rapid goes before the Z rapids, so the tool moves "
+            "over the part before it comes down. Only rapids are reordered.\n\n"
+            "This assumes the tool change leaves the tool at a safe height. Leave it off if it "
+            "does not, such as a manual change that only pauses the program (M0), or a machine "
+            "that homes Z at the bottom.",
+        ),
+    }
+
     @staticmethod
     def get_field_label(field_name: str) -> str:
         """Get a human-readable label for a field name."""
@@ -365,6 +377,12 @@ class DataclassGUIGenerator:
 
             label = DataclassGUIGenerator.get_field_label(field.name)
             layout.addRow(label, widget)
+            tooltip = DataclassGUIGenerator.FIELD_TOOLTIPS.get(field.name)
+            if tooltip:
+                # Rich text so Qt wraps it
+                tooltip = QtGui.Qt.convertFromPlainText(tooltip, QtCore.Qt.WhiteSpaceNormal)
+                widget.setToolTip(tooltip)
+                layout.labelForField(widget).setToolTip(tooltip)
             widgets[field.name] = widget
 
         return group, widgets
@@ -509,13 +527,6 @@ class MachineEditorDialog(QtGui.QDialog):
         # Text editor (initially hidden)
         self.text_editor = CodeEditor()
 
-        p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Editor")
-        font = QtGui.QFont()
-        font.setFamily(p.GetString("Font", "Courier"))
-        font.setFixedPitch(True)
-        font.setPointSize(p.GetInt("FontSize", 10))
-
-        self.text_editor.setFont(font)
         self.layout.addWidget(self.text_editor)
         self.text_editor.hide()
 
@@ -1180,7 +1191,7 @@ class MachineEditorDialog(QtGui.QDialog):
             (RotationStrategy.TWP, translate("CAM_MachineEditor", "Tilted work plane (TWP)")),
             (
                 RotationStrategy.POST_TRANSFORM,
-                translate("CAM_MachineEditor", "Post transform (not available yet)"),
+                translate("CAM_MachineEditor", "Post transform"),
             ),
         ):
             self.rotation_strategy_combo.addItem(label, member)
@@ -1190,6 +1201,8 @@ class MachineEditorDialog(QtGui.QDialog):
                 "How the control runs an operation on a tilted work plane. DWO: the post "
                 "commands the rotary axes and the control applies its pivot offsets. TWP: "
                 "the post declares the plane and the control positions the rotary axes. "
+                "Post transform: the post commands the rotary axes and rotates the path about "
+                "the work offset's zero, which has to lie on the rotary axes. "
                 "A machine with rotary axes and no strategy cannot post such an operation. "
                 "The command the plane is declared with comes from the post-processor.",
             )

@@ -34,12 +34,19 @@ if(DOXYGEN_FOUND)
         message("Note: Gui is not built. Documentation may lack some parts.")
     endif (NOT BUILD_GUI)
 
-    # directory order seems important for correct macro expansion
-    # (files containing macros definitions must be parsed before the files using them)
-    SET(DOXYGEN_SOURCE_DIR ${COIN3D_INCLUDE_DIRS}/Inventor/fields/SoSubField.h
-                           ${CMAKE_SOURCE_DIR}/src/3rdParty/PyCXX/CXX
-                           ${CMAKE_SOURCE_DIR}/src/3rdParty/zipios++
-                           ${CMAKE_SOURCE_DIR}/src/3rdParty
+    set(third_party_dir "${CMAKE_SOURCE_DIR}/src/3rdParty")
+    if(FREECAD_USE_EXTERNAL_COIN_PIVY)
+        set(coin_include_dirs ${COIN3D_INCLUDE_DIRS} ${Coin_INCLUDE_DIR})
+    else()
+        set(coin_include_dirs "${third_party_dir}/coin/include")
+    endif()
+    find_path(coin_include_dir Inventor/fields/SoSubField.h PATHS ${coin_include_dirs}
+              NO_DEFAULT_PATH NO_CACHE)
+
+    # Parse macro definitions before the sources that use them.
+    SET(DOXYGEN_SOURCE_DIR ${third_party_dir}/PyCXX/CXX
+                           ${third_party_dir}/zipios++
+                           ${third_party_dir}
                            ${CMAKE_SOURCE_DIR}/src/Build
                            ${CMAKE_SOURCE_DIR}/src/Base
                            ${CMAKE_BINARY_DIR}/src/Base
@@ -53,7 +60,12 @@ if(DOXYGEN_FOUND)
                            ${CMAKE_SOURCE_DIR}/src/Doc
                            ${CMAKE_BINARY_DIR}/src/Doc
     )
-    STRING(REGEX REPLACE ";" " " DOXYGEN_INPUT_LIST "${DOXYGEN_SOURCE_DIR}")
+    if(coin_include_dir)
+        cmake_path(APPEND coin_include_dir Inventor/fields/SoSubField.h OUTPUT_VARIABLE coin_field_header)
+        list(PREPEND DOXYGEN_SOURCE_DIR "${coin_field_header}")
+        string(APPEND DOXYGEN_INCLUDE_PATH " \"${coin_include_dir}\"")
+    endif()
+    string(REPLACE ";" "\" \"" DOXYGEN_INPUT_LIST "\"${DOXYGEN_SOURCE_DIR}\"")
 
     # exclude some subdirectories
     # src/Tools : content not relevant ?
@@ -74,6 +86,11 @@ if(DOXYGEN_FOUND)
             ${COIN3D_DOC_TAGFILE}=${COIN3D_DOC_PATH}
         )
     endif( COIN3D_DOC_FOUND )
+
+    # Use the public Coin manual for WebDoc when its matching tag file is available.
+    if(EXISTS "${CMAKE_CURRENT_BINARY_DIR}/Coin.tag")
+        set(DOXYGEN_WEB_TAGFILES "\"${CMAKE_CURRENT_BINARY_DIR}/Coin.tag=https://www.coin3d.org/coin/\"")
+    endif()
 
     # Try to get some git information about the source tree
     EXECUTE_PROCESS(COMMAND git rev-parse --abbrev-ref HEAD

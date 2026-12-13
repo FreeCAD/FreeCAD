@@ -29,10 +29,27 @@
 // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 // POSSIBILITY OF SUCH DAMAGE.
 
+#include <algorithm>
+#include <cmath>
+#include <deque>
+#include <initializer_list>
+#include <limits>
+#include <numbers>
+#include <vector>
+
+#include <ElCLib.hxx>
 #include <GC_MakeArcOfCircle.hxx>
+#include <GeomConvert.hxx>
+#include <Geom_BSplineCurve.hxx>
+#include <Geom_Circle.hxx>
+#include <Geom_Line.hxx>
+#include <Geom_TrimmedCurve.hxx>
+#include <TColgp_Array1OfPnt.hxx>
 #include <gp_Ax2.hxx>
 #include <gp_Circ.hxx>
+#include <gp_Lin.hxx>
 #include <gp_Pln.hxx>
+#include <gp_XY.hxx>
 
 
 #include "BSplineCurveBiArcs.h"
@@ -85,16 +102,6 @@ public:
         // calculate a tangential arc that goes through p0 and p1, with a direction of v0 at p0
         m_is_a_line = !Part::tangentialArc(m_p0, m_v0, m_p1, m_c, m_a);
     }
-    bool isRadiusEqual(const gp_Pnt& p, double tolerance) const
-    {
-        if (m_is_a_line) {
-            return true;
-        }
-
-        double point_radius = gp_Vec(m_c.XYZ() - p.XYZ()).Magnitude();
-        double diff = fabs(point_radius - radius());
-        return diff <= tolerance;
-    }
     double radius() const
     {
         double r0 = gp_Vec(m_p0.XYZ() - m_c.XYZ()).Magnitude();
@@ -123,6 +130,212 @@ public:
 
 }  // namespace Part
 
+namespace
+{
+
+// Distance from p to an arc or line segment produced by toBiArcs (a trimmed circle or line)
+double distanceToArcOrLine(const gp_Pnt& p, const Handle(Geom_TrimmedCurve) & segment)
+{
+    const double first = segment->FirstParameter();
+    const double last = segment->LastParameter();
+
+    if (Handle(Geom_Circle) circle = Handle(Geom_Circle)::DownCast(segment->BasisCurve())) {
+        // The nearest point on the full circle is at p's angle; use it if that angle is on the arc
+        const gp_Circ circ = circle->Circ();
+        const double angle
+            = ElCLib::InPeriod(ElCLib::Parameter(circ, p), first, first + 2 * std::numbers::pi);
+        if (angle <= last) {
+            return p.Distance(ElCLib::Value(angle, circ));
+        }
+        return std::min(p.Distance(segment->StartPoint()), p.Distance(segment->EndPoint()));
+    }
+    if (Handle(Geom_Line) line = Handle(Geom_Line)::DownCast(segment->BasisCurve())) {
+        const gp_Lin lin = line->Lin();
+        const double param = std::clamp(ElCLib::Parameter(lin, p), first, last);
+        return p.Distance(ElCLib::Value(param, lin));
+    }
+    return std::numeric_limits<double>::infinity();
+}
+
+// Distance from p to the line segment [a, b]
+double distanceToChord(const gp_Pnt& p, const gp_Pnt& a, const gp_Pnt& b)
+{
+    const gp_XYZ ab = b.XYZ() - a.XYZ();
+    const double length2 = ab.SquareModulus();
+    const double s = length2 > 0 ? std::clamp((p.XYZ() - a.XYZ()).Dot(ab) / length2, 0.0, 1.0) : 0.0;
+    return p.Distance(gp_Pnt(a.XYZ() + ab * s));
+}
+
+// Largest distance from any point of the chord [a, b] to `segment` (an arc or line from toBiArcs)
+double maxDistanceFromChord(const gp_Pnt& a, const gp_Pnt& b, const Handle(Geom_TrimmedCurve) & segment)
+{
+    Handle(Geom_Circle) circle = Handle(Geom_Circle)::DownCast(segment->BasisCurve());
+    if (circle.IsNull()) {
+        // Distance to a line segment only grows away from its closest point, so along [a, b] it
+        // peaks at an end
+        return std::max(distanceToArcOrLine(a, segment), distanceToArcOrLine(b, segment));
+    }
+
+    // Work in the arc's plane: the chord's coordinates there, and its height above the plane
+    const gp_Circ circ = circle->Circ();
+    const gp_XYZ c = circ.Location().XYZ();
+    const gp_XYZ xAxis = circ.XAxis().Direction().XYZ();
+    const gp_XYZ yAxis = circ.YAxis().Direction().XYZ();
+    const gp_XYZ normal = circ.Axis().Direction().XYZ();
+    const gp_XY a2((a.XYZ() - c).Dot(xAxis), (a.XYZ() - c).Dot(yAxis));
+    const gp_XY b2((b.XYZ() - c).Dot(xAxis), (b.XYZ() - c).Dot(yAxis));
+    const gp_XY d = b2 - a2;
+    const double height
+        = std::max(std::fabs((a.XYZ() - c).Dot(normal)), std::fabs((b.XYZ() - c).Dot(normal)));
+
+    // Along the chord, the in-plane distance to the arc can only peak at: the chord's ends; where
+    // the chord crosses the lines from the centre through the arc's end points or through the
+    // middle of the arc's gap (where the nearest point of the arc switches between the circle and
+    // an end point, or between the two end points); or the chord point closest to the centre.
+    std::vector<double> params {0.0, 1.0};
+    const double first = segment->FirstParameter();
+    const double last = segment->LastParameter();
+    for (double angle : {first, last, (first + last) / 2 + std::numbers::pi}) {
+        const gp_XY direction(std::cos(angle), std::sin(angle));
+        const double denominator = direction ^ d;
+        if (std::fabs(denominator) > Precision::Intersection()) {
+            params.push_back(-(direction ^ a2) / denominator);
+        }
+    }
+    if (d.SquareModulus() > 0) {
+        params.push_back(-(a2 * d) / d.SquareModulus());
+    }
+
+    double worst = 0;
+    for (double s : params) {
+        if (s >= 0 && s <= 1) {
+            const gp_XY q = a2 + d * s;
+            worst = std::max(
+                worst,
+                distanceToArcOrLine(gp_Pnt(c + xAxis * q.X() + yAxis * q.Y()), segment)
+            );
+        }
+    }
+    // The real distance is at most the in-plane distance plus the height above the plane
+    return worst + height;
+}
+
+// Check that the biarc (or line) is within tolerance of the curve on [t_start, t_end].
+//
+// This check is done by first approximating the curve with chords, and then checking the chords
+// against the biarc/line approximation. The available tolerance is split between the two steps of
+// approximation.
+bool isWithinTolerance(
+    const Handle(Geom_BSplineCurve) & curve,
+    double t_start,
+    double t_end,
+    std::initializer_list<Handle(Geom_TrimmedCurve)> biarc,
+    double tolerance
+)
+{
+    // chordTolerance: how far the curve may be from a chord.
+    // biarcTolerance: how far a chord may be from the biarc.
+    constexpr double chordFraction = 0.1;
+    const double chordTolerance = chordFraction * tolerance;
+    const double biarcTolerance = tolerance - chordTolerance;
+
+    // Helper for fast elimination of poor approximations
+    auto nearBiArc = [&](const gp_Pnt& p) {
+        return std::ranges::any_of(biarc, [&](const Handle(Geom_TrimmedCurve) & segment) {
+            return distanceToArcOrLine(p, segment) <= tolerance;
+        });
+    };
+
+    // Compute the boundary between the biarc's two curves, for later use with chords that cross
+    // that boundary.
+    const auto arc1 = *biarc.begin();
+    const auto arc2 = biarc.size() == 2 ? *std::next(biarc.begin()) : Handle(Geom_TrimmedCurve)();
+    gp_Pnt boundary;
+    gp_Vec direction;
+    arc1->D1(arc1->LastParameter(), boundary, direction);
+
+    // Break the curve into pieces that can be approximated accurately by chords
+    Handle(Geom_BSplineCurve) wholeCurve = Handle(Geom_BSplineCurve)::DownCast(curve->Copy());
+    wholeCurve->Segment(t_start, t_end);
+    std::deque<Handle(Geom_BSplineCurve)> pieces {wholeCurve};
+
+    while (!pieces.empty()) {
+        const Handle(Geom_BSplineCurve) piece = pieces.front();
+        pieces.pop_front();
+
+        // Try approximating the full piece as a single chord
+        const TColgp_Array1OfPnt& poles = piece->Poles();
+        const gp_Pnt a = poles(poles.Lower());
+        const gp_Pnt b = poles(poles.Upper());
+
+        // Attempt quick rejection: even if the chord isn't a good fit, its endpoints are exactly
+        // correct. Reject the biarc if either endpoint is far from the biarc
+        if (!nearBiArc(a) || !nearBiArc(b)) {
+            return false;
+        }
+
+        // Compute an upper bound on the chord error: the piece always lies within the convex hull
+        // of its poles, so the chord error can be at most the distance of one of these poles to
+        // the chord.
+        double deviation = 0;
+        for (int i = poles.Lower() + 1; i < poles.Upper(); i++) {
+            deviation = std::max(deviation, distanceToChord(poles(i), a, b));
+        }
+
+        // If the chord is not within tolerance, split the piece and try again
+        if (deviation > chordTolerance) {
+            const double first = piece->FirstParameter();
+            const double last = piece->LastParameter();
+            const double mid = (first + last) / 2;
+            Handle(Geom_BSplineCurve) left = Handle(Geom_BSplineCurve)::DownCast(piece->Copy());
+            Handle(Geom_BSplineCurve) right = Handle(Geom_BSplineCurve)::DownCast(piece->Copy());
+            left->Segment(first, mid);
+            right->Segment(mid, last);
+            pieces.push_back(left);
+            pieces.push_back(right);
+        }
+        else {
+            // The chord is within tolerance; check it against the biarc
+            if (arc2.IsNull()) {
+                // Only one curve
+                if (maxDistanceFromChord(a, b, arc1) > biarcTolerance) {
+                    return false;
+                }
+            }
+            else {
+                // Two curves: check the chord against the closer curve, or split it if needed
+                const double side1 = -gp_Vec(boundary, a).Dot(direction);
+                const double side2 = -gp_Vec(boundary, b).Dot(direction);
+                if (side1 >= 0 && side2 >= 0) {
+                    // The chord matches arc1
+                    if (maxDistanceFromChord(a, b, arc1) > biarcTolerance) {
+                        return false;
+                    }
+                }
+                else if (side1 <= 0 && side2 <= 0) {
+                    // The chord matches arc2
+                    if (maxDistanceFromChord(a, b, arc2) > biarcTolerance) {
+                        return false;
+                    }
+                }
+                else {
+                    // The chord crosses the boundary; split it
+                    const gp_Pnt split(a.XYZ() + (b.XYZ() - a.XYZ()) * (side1 / (side1 - side2)));
+                    if (maxDistanceFromChord(a, split, side1 > 0 ? arc1 : arc2) > biarcTolerance
+                        || maxDistanceFromChord(split, b, side2 > 0 ? arc1 : arc2) > biarcTolerance) {
+                        return false;
+                    }
+                }
+            }
+        }
+    }
+
+    // Every piece passed: the whole span is within tolerance of the biarc
+    return true;
+}
+
+}  // namespace
+
 void BSplineCurveBiArcs::createArcs(
     double tolerance,
     std::list<Geometry*>& new_spans,
@@ -136,6 +349,17 @@ void BSplineCurveBiArcs::createArcs(
 {
     this->myCurve->D1(t_end, p_end, v_end);
 
+    const Handle(Geom_BSplineCurve) bspline = Handle(Geom_BSplineCurve)::DownCast(this->myCurve);
+
+    auto makeLine = [&]() {
+        Part::GeomLineSegment* line = new Part::GeomLineSegment();
+        line->setPoints(
+            Base::convertTo<Base::Vector3d>(p_start),
+            Base::convertTo<Base::Vector3d>(p_end)
+        );
+        return line;
+    };
+
     gp_Pnt p1, p2, p3;
 
     Type can_do_spline_whole
@@ -143,21 +367,38 @@ void BSplineCurveBiArcs::createArcs(
 
     Geometry* arc_object1 = nullptr;
     Geometry* arc_object2 = nullptr;
+    Geometry* line_object = nullptr;
 
     if (can_do_spline_whole == Type::SingleArc) {
         Part::TangentialArc arc1(p_start, v_start, p2);
         Part::TangentialArc arc2(p2, gp_Vec(p3.XYZ() - p2.XYZ()), p_end);
 
-        gp_Pnt p_middle1, p_middle2;
-        this->myCurve->D0(t_start + ((t_end - t_start) * 0.25), p_middle1);
-        this->myCurve->D0(t_start + ((t_end - t_start) * 0.75), p_middle2);
-
-        if (!arc1.isRadiusEqual(p_middle1, tolerance) || !arc2.isRadiusEqual(p_middle2, tolerance)) {
+        arc_object1 = arc1.makeArc();
+        arc_object2 = arc2.makeArc();
+        if (!isWithinTolerance(
+                bspline,
+                t_start,
+                t_end,
+                {Handle(Geom_TrimmedCurve)::DownCast(arc_object1->handle()),
+                 Handle(Geom_TrimmedCurve)::DownCast(arc_object2->handle())},
+                tolerance
+            )) {
+            delete arc_object1;
+            delete arc_object2;
             can_do_spline_whole = Type::SplitCurve;
         }
-        else {
-            arc_object1 = arc1.makeArc();
-            arc_object2 = arc2.makeArc();
+    }
+    else if (can_do_spline_whole == Type::SingleLine) {
+        line_object = makeLine();
+        if (!isWithinTolerance(
+                bspline,
+                t_start,
+                t_end,
+                {Handle(Geom_TrimmedCurve)::DownCast(line_object->handle())},
+                tolerance
+            )) {
+            delete line_object;
+            can_do_spline_whole = Type::SplitCurve;
         }
     }
 
@@ -175,13 +416,8 @@ void BSplineCurveBiArcs::createArcs(
         createArcs(tolerance, new_spans, p_middle, v_middle, t_middle, t_end, new_p_end, new_v_end);
     }
     else {
-        // calculate_biarc_points failed, just add a line
-        Part::GeomLineSegment* line = new Part::GeomLineSegment();
-        line->setPoints(
-            Base::convertTo<Base::Vector3d>(p_start),
-            Base::convertTo<Base::Vector3d>(p_end)
-        );
-        new_spans.push_back(line);
+        // calculate_biarc_points failed, use the (validated) line
+        new_spans.push_back(line_object);
     }
 }
 
@@ -215,15 +451,13 @@ BSplineCurveBiArcs::Type BSplineCurveBiArcs::calculateBiArcPoints(
     if (fabs(a) < Precision::Intersection()) {
         // Check the tangent of a value between t_start and t_end
         double t_mid = 0.9 * t_start + 0.1 * t_end;
-        if (fabs(t_mid) > 0.1) {
-            gp_Pnt p_mid;
-            gp_Vec v_mid;
-            this->myCurve->D1(t_mid, p_mid, v_mid);
-            v_mid.Normalize();
-            double a = 2 * (v_start * v_mid - 1);
-            if (fabs(a) >= Precision::Intersection()) {
-                return Type::SplitCurve;
-            }
+        gp_Pnt p_mid;
+        gp_Vec v_mid;
+        this->myCurve->D1(t_mid, p_mid, v_mid);
+        v_mid.Normalize();
+        double a = 2 * (v_start * v_mid - 1);
+        if (fabs(a) >= Precision::Intersection()) {
+            return Type::SplitCurve;
         }
         return Type::SingleLine;
     }
@@ -258,11 +492,20 @@ BSplineCurveBiArcs::Type BSplineCurveBiArcs::calculateBiArcPoints(
 }
 
 BSplineCurveBiArcs::BSplineCurveBiArcs(const Handle(Geom_Curve) & c)
-    : myCurve(c)
-{}
+{
+    // Work on an exact, non-periodic B-spline version of the curve (conics become rational
+    // B-splines), so isWithinTolerance can work with its poles
+    Handle(Geom_BSplineCurve) bspline = GeomConvert::CurveToBSplineCurve(c);
+    if (bspline->IsPeriodic()) {
+        bspline = Handle(Geom_BSplineCurve)::DownCast(bspline->Copy());
+        bspline->SetNotPeriodic();
+    }
+    myCurve = bspline;
+}
 
 std::list<Geometry*> BSplineCurveBiArcs::toBiArcs(double tolerance) const
 {
+
     gp_Pnt p_start;
     gp_Vec v_start;
     gp_Pnt p_end;

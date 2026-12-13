@@ -358,8 +358,9 @@ body, table, div, p, dl {
     color: #fff;
     display: block;
 }
-.navbar logo {
-    height: 140px
+.navbar .logo {
+    display: block;
+    height: 48px;
 }
 .footer {
     background-color: #222;

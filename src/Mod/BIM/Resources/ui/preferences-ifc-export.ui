@@ -410,7 +410,7 @@ Warning: The IFC standard asks for at least one building in each file. By turnin
             <string>In FreeCAD, it is possible to nest groups inside buildings or storeys. If this option is disabled, FreeCAD groups will be saved as IfcGroups and aggregated to the building structure. Aggregating non-building elements such as IfcGroups is however not recommended by the IFC standards. It is therefore also possible to export these groups as IfcElementAssemblies, which produces an IFC-compliant file.</string>
            </property>
            <property name="text">
-            <string>Export nested groups as assemblies</string>
+            <string>Export groups as assemblies</string>
            </property>
            <property name="checked">
             <bool>true</bool>

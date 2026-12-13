@@ -51,14 +51,19 @@ class ToolBitBrowserWidget(QtGui.QWidget):
     toolSelected = QtCore.Signal(str)  # Emits ToolBit URI string
     # Signal emitted when a tool is requested for editing (e.g., double-click)
     itemDoubleClicked = QtCore.Signal(ToolBit)  # Emits ToolBit URI string
+    # Emitted (possibly from a worker thread) when an asset observer reports
+    # a change; delivery to the GUI thread is handled by Qt.
+    _assets_changed = QtCore.Signal()
 
     # Debounce timer for search input
     _search_timer_interval = 300  # milliseconds
+    # Debounce timer for refreshes caused by asset changes (e.g. sync workers)
+    _change_timer_interval = 250  # milliseconds
 
     def __init__(
         self,
         asset_manager: AssetManager,
-        store: str = "local",
+        store: Optional[Sequence[str]] = None,
         parent=None,
         tool_no_factory=None,
         tool_fetcher=None,
@@ -70,7 +75,11 @@ class ToolBitBrowserWidget(QtGui.QWidget):
         self._compact_mode = compact
 
         self._is_fetching = False
+        # None = browse the configured store search order without the
+        # "builtin" seed store. The write store is only consulted when
+        # saving, never to restrict what is shown.
         self._store_name = store
+        self._store_by_id: dict = {}  # asset_id -> name of the resolving store
         self._all_assets: Sequence[ToolBit] = []  # Store all fetched assets
         self._current_search = ""  # Track current search term
         self._sort_key = "tool_no" if tool_no_factory else "label"
@@ -128,14 +137,75 @@ class ToolBitBrowserWidget(QtGui.QWidget):
         # of items that need to be fetched.
         self.tool_fetcher = tool_fetcher or self._tool_fetcher
 
+        # Refresh when an asset changes (e.g. a sync worker pulled a
+        # teammate's tool). The observer may fire on any thread; the
+        # signal/timer pair trampolines to the GUI thread and debounces
+        # bursts.
+        self._change_timer = QtCore.QTimer(self)
+        self._change_timer.setSingleShot(True)
+        self._change_timer.setInterval(self._change_timer_interval)
+        self._change_timer.timeout.connect(self.refresh)
+        self._assets_changed.connect(self._change_timer.start)
+        self._asset_observer = None
+
+    def _on_asset_changed(self, store_name, uri, action):
+        if uri.asset_type not in ("toolbit", "toolbitlibrary"):
+            return
+        try:
+            self._assets_changed.emit()
+        except RuntimeError:
+            # The underlying C++ widget is already gone.
+            pass
+
+    def _subscribe_to_asset_changes(self):
+        """Subscribes to asset changes while the widget is visible.
+
+        The subscription follows the widget's visibility, not its lifetime:
+        a closed dialog is not always destroyed, and a hidden widget that
+        stays subscribed would refresh on every asset change.
+        """
+        if self._asset_observer is not None:
+            return False
+        self._asset_observer = self._on_asset_changed
+        self._asset_manager.add_asset_observer(self._asset_observer)
+        return True
+
+    def _unsubscribe_from_asset_changes(self):
+        if self._asset_observer is None:
+            return
+        self._asset_manager.remove_asset_observer(self._asset_observer)
+        self._asset_observer = None
+        self._change_timer.stop()
+
+    def _cancel_pending_change_refresh(self):
+        """A refresh in progress makes a pending debounced refresh redundant."""
+        self._change_timer.stop()
+
     def showEvent(self, event):
         """Handles the widget show event to trigger initial data fetch."""
         super().showEvent(event)
+        subscribed = self._subscribe_to_asset_changes()
         # Fetch all assets the first time the widget is shown
         if not self._all_assets and not self._is_fetching:
             self.refresh()
+        elif subscribed:
+            # Changes while the widget was hidden were not observed.
+            self._change_timer.start()
         # Set focus to the search field
         self._search_edit.setFocus()
+
+    def hideEvent(self, event):
+        """Stops the asset change subscription while the widget is hidden."""
+        self._unsubscribe_from_asset_changes()
+        super().hideEvent(event)
+
+    def _browse_stores(self) -> Sequence[str]:
+        """The stores this browser lists assets from."""
+        if self._store_name is None:
+            return self._asset_manager.get_default_browse_stores()
+        if isinstance(self._store_name, str):
+            return (self._store_name,)
+        return tuple(self._store_name)
 
     def _tool_fetcher(self) -> Sequence[ToolBit]:
         return cast(
@@ -143,7 +213,7 @@ class ToolBitBrowserWidget(QtGui.QWidget):
             self._asset_manager.fetch(
                 asset_type="toolbit",
                 depth=0,  # do not fetch dependencies (e.g. shape, icon)
-                store=self._store_name,
+                store=self._browse_stores(),
             ),
         )
 
@@ -166,15 +236,40 @@ class ToolBitBrowserWidget(QtGui.QWidget):
         """Fetches all ToolBit assets and stores them in memory, then updates the UI."""
         if self._is_fetching:
             return
+        self._cancel_pending_change_refresh()
         self._is_fetching = True
         try:
             self._all_assets = self.tool_fetcher()
+            self._refresh_store_attribution()
         finally:
             self._is_fetching = False
         Path.Log.debug(f"Loaded {len(self._all_assets)} ToolBits.")
 
         self._sort_assets()
         self._update_list()
+
+    def _refresh_store_attribution(self):
+        """Rebuilds the asset_id -> store name map used for store badges."""
+        try:
+            attributed = self._asset_manager.list_assets_attributed(
+                "toolbit", store=self._browse_stores()
+            )
+            self._store_by_id = {uri.asset_id: name for uri, name in attributed}
+        except Exception as e:
+            Path.Log.debug(f"Store attribution unavailable: {e}")
+            self._store_by_id = {}
+
+    def _primary_store_name(self) -> Optional[str]:
+        """The first store in the browsed search order (assets from it get no badge)."""
+        stores = self._browse_stores()
+        return stores[0] if stores else None
+
+    def _store_badge_for(self, toolbit) -> Optional[str]:
+        """Returns the badge to display for a toolbit, or None for the primary store."""
+        store_name = self._store_by_id.get(toolbit.get_id())
+        if not store_name or store_name == self._primary_store_name():
+            return None
+        return store_name
 
     def _sort_assets(self):
         """Sorts the in-memory assets based on the current sort key."""
@@ -213,16 +308,17 @@ class ToolBitBrowserWidget(QtGui.QWidget):
         # Iterate through filtered assets and update the list widget
         for i, asset in enumerate(filtered_assets):
             uri = str(asset.get_uri())
+            badge = self._store_badge_for(asset)
             if uri in current_items:
                 # Item exists, remove the old one and insert the new one
                 item = current_items[uri]
                 row = self._tool_list_widget.row(item)
                 self._tool_list_widget.takeItem(row)
-                self._tool_list_widget.insert_toolbit(i, asset)
+                self._tool_list_widget.insert_toolbit(i, asset, store_badge=badge)
                 del current_items[uri]
             else:
                 # Insert new item
-                self._tool_list_widget.insert_toolbit(i, asset)
+                self._tool_list_widget.insert_toolbit(i, asset, store_badge=badge)
 
         # Remove items that are no longer in filtered_assets
         for uri, item in current_items.items():
@@ -442,23 +538,25 @@ class ToolBitBrowserWidget(QtGui.QWidget):
             try:
                 toolbit_uri = AssetUri(uri_string)
 
-                # First, remove the toolbit from all libraries that contain it
-                libraries_to_update = self._find_libraries_containing_toolbit(toolbit_uri)
-                for library in libraries_to_update:
-                    library.remove_bit_by_uri(uri_string)
-                    if library not in libraries_modified:  # Avoid duplicates
-                        libraries_modified.append(library)
-                    Path.Log.info(
-                        f"Removed toolbit {toolbit_uri.asset_id} from library {library.label}"
-                    )
-
-                # Then delete the toolbit file from disk
+                # First delete the toolbit file. If that fails (e.g. the
+                # toolbit lives in another store than the write store), the
+                # libraries must keep it.
                 self._asset_manager.delete(toolbit_uri)
                 deleted_count += 1
                 Path.Log.info(f"Deleted toolbit file {uri_string}")
-
             except Exception as e:
                 Path.Log.error(f"Failed to delete toolbit {uri_string}: {e}")
+                continue
+
+            # Then remove the toolbit from all libraries that contain it
+            libraries_to_update = self._find_libraries_containing_toolbit(toolbit_uri)
+            for library in libraries_to_update:
+                library.remove_bit_by_uri(uri_string)
+                if library not in libraries_modified:  # Avoid duplicates
+                    libraries_modified.append(library)
+                Path.Log.info(
+                    f"Removed toolbit {toolbit_uri.asset_id} from library {library.label}"
+                )
 
         # Save all modified libraries
         for library in libraries_modified:
@@ -480,8 +578,14 @@ class ToolBitBrowserWidget(QtGui.QWidget):
 
         libraries_with_toolbit = []
         try:
-            # Get all libraries from the asset manager
-            all_libraries = self._asset_manager.fetch("toolbitlibrary", store="local", depth=1)
+            # Only libraries in the write store: the changed libraries are
+            # saved there, and a library from another store would be copied
+            # into it.
+            all_libraries = self._asset_manager.fetch(
+                "toolbitlibrary",
+                store=self._asset_manager.get_default_write_store(),
+                depth=1,
+            )
 
             for library in all_libraries:
                 if isinstance(library, Library):

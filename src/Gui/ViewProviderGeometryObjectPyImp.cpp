@@ -28,6 +28,7 @@
 #include <App/PropertyStandard.h>
 
 // generated out of ViewProviderGeometryObject.pyi
+#include "Base/Interpreter.h"
 #include "ViewProviderGeometryObjectPy.h"
 #include "ViewProviderGeometryObjectPy.cpp"
 
@@ -42,17 +43,36 @@ std::string ViewProviderGeometryObjectPy::representation() const
     return str.str();
 }
 
+static bool warnDeprecatedAttribute(const char* qualifiedName, const char* replacement)
+{
+    return Base::warnDeprecatedPythonApi(
+        "Attribute",
+        qualifiedName,
+        Base::PythonApiDeprecation {
+            .deprecatedIn = "26.3",
+            .removedIn = "27.2",
+            .replacement = replacement,
+        }
+    );
+}
+
 PyObject* ViewProviderGeometryObjectPy::getCustomAttributes(const char* attr) const
 {
     ViewProviderGeometryObject* vp = getViewProviderGeometryObjectPtr();
     if (strcmp(attr, "ShapeColor") == 0) {
-        // Get material property of ViewProviderGeometryObject
+        if (!warnDeprecatedAttribute("ViewObject.ShapeColor", "ShapeAppearance[0].DiffuseColor")) {
+            return nullptr;
+        }
+
         App::PropertyColor prop;
         prop.setValue(vp->ShapeAppearance.getDiffuseColor());
         return prop.getPyObject();
     }
     if (strcmp(attr, "ShapeMaterial") == 0) {
-        // Get material property of ViewProviderGeometryObject
+        if (!warnDeprecatedAttribute("ViewObject.ShapeMaterial", "ShapeAppearance[0]")) {
+            return nullptr;
+        }
+
         auto geometry = vp->getObject<App::GeoFeature>();
         if (geometry) {
             auto material = geometry->getMaterialAppearance();
@@ -74,16 +94,20 @@ int ViewProviderGeometryObjectPy::setCustomAttributes(const char* attr, PyObject
 {
     ViewProviderGeometryObject* vp = getViewProviderGeometryObjectPtr();
     if (strcmp(attr, "ShapeColor") == 0) {
-        // Get material property of ViewProviderGeometryObject
+        if (!warnDeprecatedAttribute("ViewObject.ShapeColor", "ShapeAppearance[0].DiffuseColor")) {
+            return 0;
+        }
+
         App::PropertyColor prop;
         prop.setPyObject(obj);
         vp->ShapeAppearance.setDiffuseColor(prop.getValue());
-        // Assign the value to the new property type
-        // ...
         return 1;
     }
     if (strcmp(attr, "ShapeMaterial") == 0) {
-        // Get material property of ViewProviderGeometryObject
+        if (!warnDeprecatedAttribute("ViewObject.ShapeMaterial", "ShapeAppearance[0]")) {
+            return 0;
+        }
+
         auto geometry = vp->getObject<App::GeoFeature>();
         if (geometry) {
             App::PropertyMaterial prop;

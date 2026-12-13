@@ -31,6 +31,7 @@ import FreeCAD
 from PySide import QtCore
 
 import Path
+import Path.Base.Util as PathUtil
 import Path.Op.Base as PathOp
 import Path.Op.SurfaceSupport as SurfaceSupport
 import Path.Base.Generator.rotary_dropcutter as rotary_dropcutter
@@ -123,7 +124,9 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "StartX",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Axial start position along the rotary axis."
+                    "App::Property",
+                    "Axial start position along the rotary axis (mm)."
+                    "\nDefines the lower end of the surfaced region.",
                 ),
             ),
             (
@@ -131,20 +134,31 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "StopX",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Axial stop position along the rotary axis."
+                    "App::Property",
+                    "Axial stop position along the rotary axis (mm)."
+                    "\nMust be greater than Start X.",
                 ),
             ),
             (
                 "App::PropertyAngle",
                 "StartAngle",
                 "Rotary",
-                QtCore.QT_TRANSLATE_NOOP("App::Property", "Angular start position (degrees)."),
+                QtCore.QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "Angular start position (degrees, unwound)."
+                    "\nWhere the rotary begins; allows partial-revolution surfacing.",
+                ),
             ),
             (
                 "App::PropertyAngle",
                 "StopAngle",
                 "Rotary",
-                QtCore.QT_TRANSLATE_NOOP("App::Property", "Angular stop position (degrees)."),
+                QtCore.QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "Angular stop position (degrees, unwound)."
+                    "\n360 covers a full revolution."
+                    "\n\nWarns at execute if it exceeds the machine's rotary axis limits.",
+                ),
             ),
             (
                 "App::PropertyDistance",
@@ -152,7 +166,10 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Axial advance per full revolution of the rotary axis " "(spiral pitch).",
+                    "Axial advance per full revolution (mm)."
+                    "\n\nSpiral: pitch."
+                    "\nRings: distance between rings."
+                    "\nParallel: also drives the angular stepover, derived as StepOver / max_radius.",
                 ),
             ),
             (
@@ -161,7 +178,8 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Angular spacing between sampled toolpath points (degrees).",
+                    "Angular sample density along the cutting direction (degrees)."
+                    "\nSmaller = smoother surface but more G-code; 5–15° is typical.",
                 ),
             ),
             (
@@ -169,7 +187,9 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "RadialStockToLeave",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Set how much stock to leave on the walls for the operation."
+                    "App::Property",
+                    "How much stock to leave on the walls for this operation."
+                    "\nUse a small positive value for a finish allowance; 0 cuts directly to the surface.",
                 ),
             ),
             (
@@ -177,7 +197,11 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "CutMode",
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
-                    "App::Property", "Climb or Conventional cutting direction."
+                    "App::Property",
+                    "Climb: rotary advances in the positive direction."
+                    "\n\nConventional: rotary advances in the negative direction."
+                    "\n\nAffects the sign of A in cutting moves."
+                    "\nPick to match how the cutter engages the material on your machine.",
                 ),
             ),
             (
@@ -186,14 +210,26 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Toolpath pattern. Supports Spiral, Parallel, Rings.",
+                    "Spiral: continuous helical sweep — fastest, best surface continuity."
+                    "\n\nParallel: axial zig-zag passes stepped over angularly."
+                    "\n\nRings: full-revolution rings stepped axially."
+                    "\n\nAll three produce continuous 4-axis XYZA motion.",
                 ),
             ),
             (
                 "App::PropertyEnumeration",
                 "FeedMode",
                 "Rotary",
-                QtCore.QT_TRANSLATE_NOOP("App::Property", "Feed-rate strategy."),
+                QtCore.QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "How the tool controller's HorizFeed is interpreted."
+                    "\n\nAxial Only: emit F=HorizFeed on every cut move."
+                    "\nThe controller's own feed math determines how the rotary keeps up."
+                    "\nF values in the G-code are constant."
+                    "\n\nSurface Speed: scale F per move so the cutter contact point holds"
+                    "\nHorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r)."
+                    "\nF varies with radius and is capped by Max Feed.",
+                ),
             ),
             (
                 "App::PropertyFloat",
@@ -201,9 +237,11 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "Effective feed clamp (mm/min); used to handle the "
-                    "centerline singularity as r approaches zero. 0 means "
-                    "fall back to the tool controller rapid rate.",
+                    "Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min)."
+                    "\nPrevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline."
+                    "\n\n0 = unset; falls back to max(HorizRapid, VertRapid, 1000)."
+                    "\n\nWhen Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap."
+                    "\n\nClamp events are summarized in the log at end of path.",
                 ),
             ),
             (
@@ -212,8 +250,8 @@ class ObjectRotarySurface(PathOp.ObjectOp):
                 "Rotary",
                 QtCore.QT_TRANSLATE_NOOP(
                     "App::Property",
-                    "If true and Base is populated, restrict the toolpath "
-                    "to the projected (axial, angular) extents of selected faces.",
+                    "When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part."
+                    "\nWhen unchecked, the toolpath covers the full (Start X…Stop X / Start Angle…Stop Angle) window.",
                 ),
             ),
             (
@@ -286,7 +324,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
 
         # Initialize axial extents from stock if cylindrical.
         stock = job.Stock if job else None
-        x_min, x_max = self._stock_axial_extents(stock)
+        x_min, x_max = self._stock_axial_extents(stock, PathUtil.workplaneForOp(obj))
         if x_min is not None and x_max is not None:
             obj.StartX = x_min
             obj.StopX = x_max
@@ -296,13 +334,13 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         obj.MaxFeed = 0.0  # 0 == unset; will fall back to tool-controller rapid
 
     @staticmethod
-    def _stock_axial_extents(stock):
-        """Best-effort axial bounds from a cylindrical stock object."""
+    def _stock_axial_extents(stock, frame):
+        """Best-effort axial bounds from a cylindrical stock object, in frame."""
         if stock is None:
             return None, None
         if not hasattr(stock, "Shape") or stock.Shape.isNull():
             return None, None
-        bb = stock.Shape.BoundBox
+        bb = stock.Shape.transformed(frame.inverse().toMatrix()).BoundBox
         # We don't know the rotary axis here — use whichever world span is
         # largest (stock cylinders are typically aligned with their
         # longest dimension).
@@ -473,7 +511,7 @@ class ObjectRotarySurface(PathOp.ObjectOp):
 
         # Validate stock.
         try:
-            self._validate_stock(job.Stock, axis_label)
+            self._validate_stock(self.stock, axis_label)
         except ValueError as e:
             Path.Log.error("Rotary Surface: {}".format(e))
             return
@@ -488,11 +526,10 @@ class ObjectRotarySurface(PathOp.ObjectOp):
             )
 
         # Build STL from job.Model (after sanity-check we have at least one).
-        models = job.Model.Group if hasattr(job.Model, "Group") else []
-        if not models:
+        if not self.model:
             Path.Log.error("Rotary Surface: Job has no model objects.")
             return
-        model = models[0]
+        model = self.model[0]
 
         # Warn when the part centroid sits noticeably off the rotary
         # axis: rotary surfacing assumes the cutter follows a part
@@ -573,7 +610,9 @@ class ObjectRotarySurface(PathOp.ObjectOp):
         # Optional restriction to user-selected faces. Tightens axial and
         # angular extents to the (axial, theta_grid) projection of Base.
         if getattr(obj, "BoundaryFromFaces", False) and getattr(obj, "Base", None):
-            bounds = self._face_bounds(obj.Base, axis_label, float(obj.LinearDeflection.Value))
+            bounds = self._face_bounds(
+                self.baseShapes(obj), axis_label, float(obj.LinearDeflection.Value)
+            )
             if bounds is None:
                 Path.Log.warning(
                     "Rotary Surface: BoundaryFromFaces is on but no faces "

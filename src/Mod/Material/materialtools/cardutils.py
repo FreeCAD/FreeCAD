@@ -357,11 +357,8 @@ def output_material_param(mat_dict):
 
 # ***** material card template *******************************************************************
 def get_material_template(withSpaces=False):
-    # material properties
-    # see the following resources in the FreeCAD wiki for more
-    # information about the material specific properties:
-    # https://www.freecad.org/wiki/Material_data_model
-    # https://www.freecad.org/wiki/Material
+    # See the FreeCAD wiki for information about material properties:
+    # https://wiki.freecad.org/Material
 
     print("Call to get_material_template() successful")
 
@@ -427,7 +424,7 @@ def create_mat_template_card(write_group_section=True):
     f.write('; TEMPLATE\n')
     f.write('; (c) 2013-2015 Juergen Riegel (CC-BY 3.0)\n')
     f.write('; information about the content of such cards can be found on the wiki:\n')
-    f.write('; https://www.freecad.org/wiki/Material\n')
+    f.write('; https://wiki.freecad.org/Material\n')
     f.write(': this template card was created by FreeCAD ' + rev + '\n\n')
     f.write('; localized Name, Description and KindOfMaterial uses 2 letter codes\n')
     f.write('; defined in ISO-639-1, see https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes\n')

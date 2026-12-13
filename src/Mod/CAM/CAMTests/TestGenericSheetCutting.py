@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2026 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2026 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
-
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import Path
 from CAMTests import PathTestUtils
@@ -40,6 +37,28 @@ def CompValue(val):
 
 class TestGenericSheetCutting(PathTestUtils.PathTestBase):
     """Test the GenericSheetCutting postprocessor unique functionality."""
+
+    def test_torch_lights_at_the_cut_with_a_moved_zero(self):
+        """The torch is decided before the path is measured from the zero, against the
+        operation's own heights."""
+        PostTestMocks.moveZero(self, self.job, 0, 0, 41)
+        self.profile_op.StartDepth = 2.0
+        self.profile_op.FinalDepth = 0.0
+        self.profile_op.Path = Path.Path(
+            [
+                Path.Command("G0", {"Z": 10.0}),
+                Path.Command("G0", {"Z": 2.0}),
+                Path.Command("G1", {"Z": 0.0, "F": 500}),
+                Path.Command("G1", {"X": 10.0, "Y": 10.0, "F": 1000}),
+                Path.Command("G0", {"Z": 10.0}),
+            ]
+        )
+        self._set_postprocessor_properties(cutter_control="Z_Control")
+        lines = self.post.export2()[0][1].splitlines()
+        torch = next(i for i, line in enumerate(lines) if line.startswith("M3"))
+        self.assertIn("Z-39.000", lines[torch - 1])
+        cut = next(line for line in lines[torch:] if line.startswith("G1"))
+        self.assertIn("Z-41.000", cut)
 
     @classmethod
     def setUpClass(cls):
@@ -72,7 +91,6 @@ class TestGenericSheetCutting(PathTestUtils.PathTestBase):
         is able to call static methods within this same class.
         """
         # No cleanup needed for mock objects
-        pass
 
     # Setup and tear down methods called before and after each unit test
 
@@ -103,7 +121,6 @@ class TestGenericSheetCutting(PathTestUtils.PathTestBase):
         This method is called after each test() method. Add cleanup instructions here.
         Such cleanup instructions will likely undo those in the setUp() method.
         """
-        pass
 
     def test00_property_schema(self):
         """
@@ -720,6 +737,10 @@ class TestGenericSheetCutting(PathTestUtils.PathTestBase):
         """
         # Create path with various movement commands and feed rates
         commands = [
+            Path.Command("G0", {"Z": 10.0}),  # Vertical rapid without feed
+            Path.Command("G0", {"Z": 15.0, "F": 0}),  # Vertical rapid with zero feed
+            Path.Command("G0", {"Z": 20.0, "F": 3000}),  # Vertical rapid with feed
+            Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 10.0, "F": 3000}),  # Rapid with feed
             Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 10.0, "F": 3000}),  # Rapid with feed
             Path.Command("G1", {"X": 10.0, "Y": 10.0, "Z": 0.0, "F": 1000}),  # Linear move
             Path.Command("G2", {"X": 20.0, "Y": 10.0, "I": 5.0, "F": 800}),  # Arc move
@@ -738,9 +759,12 @@ class TestGenericSheetCutting(PathTestUtils.PathTestBase):
         # Verify the modified path
         result_cmds = self.profile_op.Path.Commands
 
-        # Check that no movement commands have Z parameters
         for cmd in result_cmds:
             if cmd.Name in ["G0", "G1", "G2", "G3"]:
+                # Check that no empty parameters and parameters contains only F
+                self.assertFalse(set(cmd.Parameters).issubset({"F"}))
+
+                # Check that no movement commands have Z parameters
                 self.assertNotIn(
                     "Z",
                     cmd.Parameters,

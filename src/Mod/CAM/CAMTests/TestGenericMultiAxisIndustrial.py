@@ -168,7 +168,6 @@ class TestGenericMultiAxisIndustrial(IndustrialPostTestBase):
         schema = {p["name"]: p for p in self.post.get_common_property_schema()}
         self.assertEqual("", schema["drill_cycles_to_translate"]["default"])
         self.assertTrue(schema["supports_tool_radius_compensation"]["default"])
-        self.assertEqual(0, schema["spindle_decimals"]["default"])
 
     # ------------------------------------------------------------------
     # program frame
@@ -270,7 +269,7 @@ class TestGenericMultiAxisIndustrial(IndustrialPostTestBase):
 
     def test_spindle_wait_dwell_is_in_milliseconds(self):
         self.post._machine.processing.tool_change_format = Constants.ToolChangeFormat.M6_T
-        self.post._machine.toolheads[0].spindle_wait = 2.0
+        self.post._machine.toolheads[0].toolhead_wait = 2.0
         lines = self.lines([])
         index = lines.index("M3 S1000")
         self.assertEqual("G4 P2000", lines[index + 1])

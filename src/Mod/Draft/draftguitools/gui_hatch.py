@@ -142,7 +142,7 @@ class Draft_Hatch_TaskPanel:
             with open(filename) as patfile:
                 for line in patfile:
                     if line.startswith("*"):
-                        patterns.append(line.split(",")[0][1:])
+                        patterns.append(line.split(",")[0][1:].strip())
         return patterns
 
 

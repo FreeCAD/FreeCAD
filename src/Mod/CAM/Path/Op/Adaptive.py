@@ -72,7 +72,7 @@ else:
 
 translate = FreeCAD.Qt.translate
 
-ADAPTIVE_GENERATOR_VERSION = "1.0.3"
+ADAPTIVE_GENERATOR_VERSION = "1.0.4"
 
 
 def convertTo2d(pathArray):
@@ -134,6 +134,21 @@ def renderProgressCallback(tpaths):
         FreeCADGui.updateGui()
 
 
+def stopRequested(obj):
+    """Return True when processing of the operation shall stop.
+
+    While a recompute runs the sequencer blocks mouse input, so the Stop button
+    cannot be reached. An abort requested with Esc and confirmed by the user
+    stops the operation the same way the button does.
+    """
+    if not obj.StopProcessing:
+        try:
+            FreeCAD.checkAbort()
+        except FreeCAD.Base.FreeCADAbort:
+            obj.StopProcessing = True
+    return obj.StopProcessing
+
+
 def initSceneGraph(z=10):
     """Initialize the scene graph for adaptive visualization.
 
@@ -162,15 +177,19 @@ def discretize(edge, flipDirection=False):
 
 def _initHelixFeedProperties(obj, legacy=False):
     """Keep legacy entry feeds separate from new operations' ramp feeds."""
-    if not hasattr(obj, "HelixFeedVersion"):
+    # Keep the version in a local: a setup sheet's OpPrototype cannot read properties back.
+    if hasattr(obj, "HelixFeedVersion"):
+        version = obj.HelixFeedVersion
+    else:
+        version = 0 if legacy else 1
         obj.addProperty(
             "App::PropertyInteger",
             "HelixFeedVersion",
             "AdaptiveHelixEntry",
             "Helix entry feed: 0 uses VertFeed for compatibility; 1 uses RampFeed",
         )
-        obj.HelixFeedVersion = 0 if legacy else 1
-    obj.setEditorMode("HelixFeedVersion", 0 if obj.HelixFeedVersion == 0 else 2)
+        obj.HelixFeedVersion = version
+    obj.setEditorMode("HelixFeedVersion", 0 if version == 0 else 2)
 
 
 def _applyFeedRate(commands, feedRate):
@@ -480,7 +499,7 @@ def Execute(op, obj):
         # progress callback fn, if return true it will stop processing
         def progressFn(tpaths):
             renderProgressCallback(tpaths)
-            return obj.StopProcessing
+            return stopRequested(obj)
 
         start = time.time()
 
@@ -729,7 +748,7 @@ def ExecuteModelAware(op, obj):
         # progress callback fn, if return true it will stop processing
         def progressFn(tpaths):
             renderProgressCallback(tpaths)
-            return obj.StopProcessing
+            return stopRequested(obj)
 
         start = time.time()
 

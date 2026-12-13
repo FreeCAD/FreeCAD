@@ -600,7 +600,7 @@ class Snapmaker(Path.Post.Processor.PostProcessor):
         """process job sections to gcode"""
         sections: List[Tuple[str, str]] = list()
 
-        postables = self._buildPostList()
+        postables = self._expand_workplane_frames(self._buildPostList())
 
         # basic filename handling
         if len(postables) > 1 and filename != "-":

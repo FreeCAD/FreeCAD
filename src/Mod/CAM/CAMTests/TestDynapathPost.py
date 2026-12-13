@@ -338,6 +338,11 @@ class TestDynapathPost(PathTestUtils.PathTestBase):
             ],
         )
 
+    def test_second_reference_plane_is_measured_from_the_zero(self):
+        PostTestMocks.moveZero(self, self.job, 0, 0, 5)
+        lines = self.op_lines([Path.Command("G81 X2 Y2 Z0 R16 F0.8")])
+        self.assertEqual(lines[0], "G81X2.000Y2.000Z-5.000F48.000O13.000R11.000")
+
     def test_drill_cycle_full_words_with_modal_output(self):
         self.post._machine.output.duplicates.parameters = False
         holes = [

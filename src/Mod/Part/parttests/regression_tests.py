@@ -11,6 +11,66 @@ if "BUILD_SKETCHER" in FreeCAD.__cmake__:
     import Sketcher
 
 import unittest
+from collections import namedtuple
+
+
+def oriented_endpoints(edge):
+    "(start, end) of an edge in the direction it is traversed, honoring its Orientation"
+    start = edge.valueAt(edge.FirstParameter)
+    end = edge.valueAt(edge.LastParameter)
+    return (end, start) if edge.Orientation == "Reversed" else (start, end)
+
+
+def make_line_edge_with_gaps(
+    start, end, start_gap=0, end_gap=0, start_tolerance=1e-7, end_tolerance=1e-7
+):
+    """Line edge with vertices at start and end, whose curve overshoots each vertex by its gap.
+
+    A negative gap makes the curve stop short of the vertex instead. Unless a vertex tolerance covers
+    its gap, the edge is BRepCheck-invalid.
+    """
+    direction = (end - start).normalize()
+    return make_line_edge(
+        start - direction * start_gap,
+        end + direction * end_gap,
+        start,
+        end,
+        start_tolerance,
+        end_tolerance,
+    )
+
+
+def make_line_edge(
+    curve_start, curve_end, start, end, start_tolerance=1e-7, end_tolerance=1e-7, end_first=False
+):
+    """Line edge whose curve runs from curve_start to curve_end, with its vertices at start and end.
+
+    end_first stores the end vertex before the start vertex in the edge's vertex list.
+    """
+    direction = (curve_end - curve_start).normalize()
+    curve_length = curve_start.distanceToPoint(curve_end)
+    brep = "\n".join(
+        [
+            "CASCADE Topology V1, (c) Matra-Datavision",
+            "Locations 0",
+            "Curve2ds 0",
+            "Curves 1",
+            f"1 {curve_start.x} {curve_start.y} {curve_start.z} {direction.x} {direction.y} {direction.z}",
+            "Polygon3D 0",
+            "PolygonOnTriangulations 0",
+            "Surfaces 0",
+            "Triangulations 0",
+            "TShapes 3",
+            f"Ve {start_tolerance} {start.x} {start.y} {start.z} 0 0 0101101 *",
+            f"Ve {end_tolerance} {end.x} {end.y} {end.z} 0 0 0101101 *",
+            f"Ed 1e-07 1 1 0 1 1 0 0 {curve_length} 0 1101000",
+            "-2 0 +3 0 *" if end_first else "+3 0 -2 0 *",
+            "+1 0",
+        ]
+    )
+    shape = Part.Shape()
+    shape.importBrepFromString(brep)
+    return shape.Edges[0]
 
 
 class RegressionTests(unittest.TestCase):
@@ -258,6 +318,162 @@ class RegressionTests(unittest.TestCase):
 
             # cluster should contain all edges
             self.assertEqual(len(clusters[0]), i)
+
+    def test_sortEdges(self):
+        "Part.__sortEdges__ outputs all edges in order, oriented, and marked Forward"
+        p = [
+            Vector(0, 0, 0),
+            Vector(10, 0, 0),
+            Vector(10, 10, 0),
+            Vector(20, 10, 0),
+            Vector(20, 20, 0),
+            Vector(30, 20, 0),
+        ]
+        edges = [
+            Part.makeLine(p[0], p[1]),  # forward, marked forward
+            Part.makeLine(p[1], p[2]),  # forward, marked forward
+            Part.makeLine(p[2], p[3]).reversed(),  # forward, marked reversed
+            Part.makeLine(p[4], p[3]),  # reversed, marked forward
+            Part.makeLine(p[5], p[4]).reversed(),  # reversed, marked reversed
+        ]
+        shuffled_edges = [edges[0], edges[3], edges[1], edges[4], edges[2]]
+
+        def check(sortedEdges):
+            self.assertEqual(len(sortedEdges), len(p) - 1)
+            for i, e in enumerate(sortedEdges):
+                # Check that the edge is marked as oriented forwards
+                self.assertEqual(e.Orientation, "Forward", f"edge {i}")
+
+                # Check that the first and last vertices are the correct points
+                self.assertAlmostEqual(e.firstVertex().Point, p[i], f"edge {i}")
+                self.assertAlmostEqual(e.lastVertex().Point, p[i + 1], f"edge {i}")
+
+                # Check that the curve start and end are the correct points
+                self.assertAlmostEqual(e.valueAt(e.FirstParameter), p[i], f"edge {i}")
+                self.assertAlmostEqual(e.valueAt(e.LastParameter), p[i + 1], f"edge {i}")
+
+                # Check that the vertices are reused from the input, since none needed replacing
+                for v in e.Vertexes:
+                    self.assertTrue(
+                        any(v.isSame(iv) for ie in edges for iv in ie.Vertexes), f"edge {i}"
+                    )
+
+        check(Part.__sortEdges__(edges))
+        check(Part.__sortEdges__(shuffled_edges))
+
+    def test_sortEdgesVertexStorageOrder(self):
+        "Part.__sortEdges__ outputs edges marked Forward with the start vertex stored first"
+
+        def line(a, b, reversed, endFirst):
+            e = make_line_edge(a, b, a, b, end_first=endFirst)
+            return e.reversed() if reversed else e
+
+        p = [Vector(0, 0, 0), Vector(10, 0, 0), Vector(10, 10, 0), Vector(0, 10, 0)]
+        edges = [
+            line(p[0], p[1], reversed=False, endFirst=True),
+            line(p[1], p[2], reversed=True, endFirst=True),
+            line(p[2], p[3], reversed=False, endFirst=False),
+            line(p[3], p[0], reversed=True, endFirst=False),
+        ]
+
+        def kind(e):
+            "(orientation, which curve end is stored first) of an edge"
+            startFirst = e.Vertexes[0].Point.isEqual(e.valueAt(e.FirstParameter), 1e-7)
+            return (e.Orientation, "start" if startFirst else "end")
+
+        self.assertEqual(
+            sorted(kind(e) for e in edges),
+            [("Forward", "end"), ("Forward", "start"), ("Reversed", "end"), ("Reversed", "start")],
+        )
+        self.assertEqual(
+            [kind(e) for e in Part.__sortEdges__(edges)], [("Forward", "start")] * len(edges)
+        )
+
+    def test_sortEdgesKeepsDirectionOfLoneReversedEdge(self):
+        "Part.__sortEdges__ keeps the traversal direction of a single Reversed edge"
+        edge = Part.makeLine(Vector(0, 0, 0), Vector(0, 0, 3)).reversed()
+        (sorted_edge,) = Part.__sortEdges__([edge])
+        self.assertEqual(oriented_endpoints(sorted_edge), oriented_endpoints(edge))
+
+    def test_sortEdgesReversesEdgeWithVertexOutsideTolerance(self):
+        "Part.__sortEdges__ returns every edge when one to be reversed has a vertex off its curve"
+        p = [Vector(0, 0, 0), Vector(10, 0, 0), Vector(10, 10, 0)]
+        loose_edge = make_line_edge_with_gaps(p[2], p[1], end_gap=1e-4)
+        self.assertFalse(loose_edge.isValid())
+        edges = [Part.makeLine(p[0], p[1]), loose_edge]
+        self.assertEqual(len(Part.__sortEdges__(edges)), len(edges))
+
+    def test_sortEdgesVertexTolerance(self):
+        "Part.sortEdges gives every joint one shared vertex, reusing an input vertex if one fits"
+        corners = [Vector(0, 0, 0), Vector(10, 0, 0), Vector(10, 10, 0), Vector(0, 10, 0)]
+        Joint = namedtuple(
+            "Joint",
+            "expected start_offset start_gap start_tolerance end_gap end_tolerance",
+            defaults=(Vector(), 0, 1e-7, 0, 1e-7),
+        )
+        joints = [
+            # both vertices are in tolerance of both curves: one of them is kept
+            Joint(
+                "either", start_gap=-1e-4, start_tolerance=5e-4, end_gap=-1e-4, end_tolerance=5e-4
+            ),
+            # the end vertex is out of tolerance, the start vertex fits both curves: it is kept
+            Joint("start", start_tolerance=5e-4, end_gap=-3e-4),
+            # the end vertex is out of tolerance, the start vertex only fits its own curve: new vertex
+            Joint("new", start_tolerance=1e-4, end_gap=-3e-4),
+            # the vertices disagree and both are out of tolerance: new vertex
+            Joint("new", start_offset=Vector(0, 0, 2e-4), start_gap=4e-4, end_gap=-3e-4),
+        ]
+
+        # Test each rotation, so all cases are tested as the closing joint
+        for rotation in range(len(joints)):
+            with self.subTest(rotation=rotation):
+                rotated = joints[rotation:] + joints[:rotation]
+                edges = []
+                for i, (a, b) in enumerate(zip(corners, corners[1:] + corners[:1])):
+                    start, end = rotated[i], rotated[(i + 1) % len(rotated)]
+                    edges.append(
+                        make_line_edge_with_gaps(
+                            a + start.start_offset,
+                            b,
+                            start_gap=start.start_gap,
+                            end_gap=end.end_gap,
+                            start_tolerance=start.start_tolerance,
+                            end_tolerance=end.end_tolerance,
+                        )
+                    )
+
+                (sorted_edges,) = Part.sortEdges(edges, 1e-3)
+                self.assertEqual(len(sorted_edges), len(edges))
+                for edge, next_edge in zip(sorted_edges, sorted_edges[1:] + sorted_edges[:1]):
+                    vertex = edge.Vertexes[-1]
+                    self.assertTrue(vertex.isSame(next_edge.Vertexes[0]))
+                    for point in [
+                        edge.valueAt(edge.LastParameter),
+                        next_edge.valueAt(next_edge.FirstParameter),
+                    ]:
+                        self.assertLessEqual(vertex.Point.distanceToPoint(point), vertex.Tolerance)
+
+                    i = min(
+                        range(len(corners)), key=lambda k: corners[k].distanceToPoint(vertex.Point)
+                    )
+                    end_vertex, start_vertex = edges[i - 1].Vertexes[-1], edges[i].Vertexes[0]
+                    expected = rotated[i].expected
+                    if expected == "either":
+                        self.assertTrue(
+                            vertex.isSame(end_vertex) or vertex.isSame(start_vertex), f"corner {i}"
+                        )
+                    elif expected == "start":
+                        self.assertTrue(vertex.isSame(start_vertex), f"corner {i}")
+                    elif expected == "new":
+                        self.assertFalse(
+                            vertex.isSame(end_vertex) or vertex.isSame(start_vertex), f"corner {i}"
+                        )
+                    else:
+                        self.fail(f"Bad value: {expected}")
+
+                wire = Part.Wire(sorted_edges)
+                self.assertTrue(wire.isClosed())
+                self.assertTrue(wire.isValid())
 
     def tearDown(self):
         """Clean up our test, optionally preserving the test document"""

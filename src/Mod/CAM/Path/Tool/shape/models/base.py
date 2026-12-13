@@ -36,6 +36,7 @@ from ..doc import (
     get_unset_value_for,
     update_shape_object_properties,
     ShapeDocFromBytes,
+    close_temporary_doc,
 )
 from .icon import ToolBitShapeIcon
 
@@ -70,8 +71,8 @@ class ToolBitShape(Asset):
     # NOTE: Subtypes are set dynamically from the shape_aliases.json file.
     subtypes: Tuple[str, ...] = tuple()
 
-    # True for shapes that cut with a ball, which the surface operations,
-    # OCL and CAMotics model as a ball end.
+    # True for shapes that cut with a ball, which the surface operations
+    # and OCL model as a ball end.
     ball_end: bool = False
 
     def __init__(self, id: str, **kwargs: Any):
@@ -435,6 +436,7 @@ class ToolBitShape(Asset):
         """
         assert serializer == DummyAssetSerializer, "ToolBitShape supports only native export"
         doc = None
+        schema = FreeCAD.Units.getSchema()
         try:
             # Create a new temporary document
             doc = FreeCAD.newDocument("TemporaryShapeDoc", hidden=True)
@@ -459,7 +461,7 @@ class ToolBitShape(Asset):
         finally:
             # Clean up the temporary document
             if doc:
-                FreeCAD.closeDocument(doc.Name)
+                close_temporary_doc(doc, schema)
 
     @classmethod
     def from_file(cls, filepath: pathlib.Path, **kwargs: Any) -> "ToolBitShape":

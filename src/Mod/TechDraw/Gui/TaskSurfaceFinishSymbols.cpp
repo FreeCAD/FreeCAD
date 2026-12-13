@@ -296,6 +296,7 @@ void TaskSurfaceFinishSymbols::setUiEdit()
     cbRA->setToolTip(QObject::tr("Average roughness"));
     proxyRA = symbolScene->addWidget(cbRA);
     proxyRA->setPos(2, -113);
+    proxyRA->setZValue(1);
     // QLineEdit showing sampling length value
     leSamLength = new(QLineEdit);
     leSamLength->resize(90, 20);

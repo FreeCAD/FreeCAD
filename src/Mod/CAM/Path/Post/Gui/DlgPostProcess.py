@@ -36,6 +36,7 @@ import Path.Preferences as PathPref
 from Path.Main.Gui.Editor import CodeEditor
 from PySide import QtCore, QtGui
 import os
+from datetime import datetime
 
 translate = FreeCAD.Qt.translate
 
@@ -824,7 +825,9 @@ class PostProcessDialog:
         text_edit = QtGui.QTextEdit()
         text_edit.setPlainText(workplan_text)
         text_edit.setReadOnly(True)
-        text_edit.setFont(QtGui.QFont("Courier", 9))
+        font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.FixedFont)
+        font.setPointSize(9)
+        text_edit.setFont(font)
         layout.addWidget(text_edit)
 
         # Add close button
@@ -1366,6 +1369,8 @@ class PostProcessDialog:
                 with open(save_path, "w", encoding="utf-8") as f:
                     f.write(gcode)
                 written.append(save_path)
+                self.job.LastPostProcessOutput = save_path
+                self.job.LastPostProcessDate = datetime.now().strftime("%X %x")
                 FreeCAD.Console.PrintMessage(f"File written to {save_path}\n")
             except Exception as e:
                 errors.append(f"{os.path.basename(fname)}: {e}")

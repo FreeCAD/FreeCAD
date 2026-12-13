@@ -749,14 +749,10 @@ class ObjectWaterline(PathOp.ObjectOp):
         elif self.job:
             if hasattr(obj, "BoundBox"):
                 if obj.BoundBox == "BaseBoundBox":
-                    models = self.job.Model.Group
-                    zmin = models[0].Shape.BoundBox.ZMin
-                    for M in models:
-                        zmin = min(zmin, M.Shape.BoundBox.ZMin)
-                    obj.OpFinalDepth = zmin
+                    shapes = [self.shapeToFrame(model.Shape) for model in self.job.Model.Group]
+                    obj.OpFinalDepth = min(shape.BoundBox.ZMin for shape in shapes)
                 if obj.BoundBox == "Stock":
-                    models = self.job.Stock
-                    obj.OpFinalDepth = self.job.Stock.Shape.BoundBox.ZMin
+                    obj.OpFinalDepth = self.shapeToFrame(self.job.Stock.Shape).BoundBox.ZMin
 
     def opExecute(self, obj):
         """opExecute(obj) ... process surface operation"""
@@ -807,7 +803,7 @@ class ObjectWaterline(PathOp.ObjectOp):
         if JOB is None:
             Path.Log.error(translate("PathWaterline", "No JOB"))
             return
-        self.stockZMin = JOB.Stock.Shape.BoundBox.ZMin
+        self.stockZMin = self.stock.Shape.BoundBox.ZMin
 
         # set cut mode; reverse as needed
         if obj.CutMode == "Climb":
@@ -925,8 +921,7 @@ class ObjectWaterline(PathOp.ObjectOp):
                 modelVisibility.append(FreeCADGui.ActiveDocument.getObject(mNm).Visibility)
 
         # Setup STL, model type, and bound box containers for each model in Job
-        for m in range(0, len(JOB.Model.Group)):
-            M = JOB.Model.Group[m]
+        for M in self.model:
             self.modelSTLs.append(False)
             self.safeSTLs.append(False)
             self.profileShapes.append(False)
@@ -940,12 +935,12 @@ class ObjectWaterline(PathOp.ObjectOp):
                     self.boundBoxes.append(M.Shape.BoundBox)
             elif obj.BoundBox == "Stock":
                 self.modelTypes.append("S")  # Solid
-                self.boundBoxes.append(JOB.Stock.Shape.BoundBox)
+                self.boundBoxes.append(self.stock.Shape.BoundBox)
 
         # ######  MAIN COMMANDS FOR OPERATION ######
 
         # Begin processing obj.Base data and creating GCode
-        PSF = PathSurfaceSupport.ProcessSelectedFaces(JOB, obj)
+        PSF = PathSurfaceSupport.ProcessSelectedFaces(self, obj)
         PSF.setShowDebugObjects(tempGroup, self.showDebugObjects)
         PSF.radius = self.radius
         PSF.depthParams = self.depthParams
@@ -958,14 +953,13 @@ class ObjectWaterline(PathOp.ObjectOp):
             self.modelSTLs = PSF.modelSTLs
             self.profileShapes = PSF.profileShapes
 
-            for m in range(0, len(JOB.Model.Group)):
+            for m, Mdl in enumerate(self.model):
                 # Create OCL.stl model objects
                 if obj.Algorithm == "OCL Dropcutter" or obj.Algorithm == "OCL Adaptive":
-                    PathSurfaceSupport._prepareModelSTLs(self, JOB, obj, m, ocl)
+                    PathSurfaceSupport._prepareModelSTLs(self, obj, m, ocl)
 
-                Mdl = JOB.Model.Group[m]
                 if FACES[m] is False:
-                    Path.Log.error("No data for model base: {}".format(JOB.Model.Group[m].Label))
+                    Path.Log.error("No data for model base: {}".format(Mdl.Label))
                 else:
                     if m > 0:
                         # Raise to clearance between models
@@ -979,7 +973,7 @@ class ObjectWaterline(PathOp.ObjectOp):
                         Path.Log.info("Working on Model.Group[{}]: {}".format(m, Mdl.Label))
                     # make stock-model-voidShapes STL model for avoidance detection on transitions
                     if obj.Algorithm == "OCL Dropcutter" or obj.Algorithm == "OCL Adaptive":
-                        PathSurfaceSupport._makeSafeSTL(self, JOB, obj, m, FACES[m], VOIDS[m], ocl)
+                        PathSurfaceSupport._makeSafeSTL(self, obj, m, FACES[m], VOIDS[m], ocl)
                     # Process model/faces - OCL objects must be ready
                     CMDS.extend(self._processWaterlineAreas(JOB, obj, m, FACES[m], VOIDS[m]))
 
@@ -1237,7 +1231,7 @@ class ObjectWaterline(PathOp.ObjectOp):
         """_oclWaterlineOp(obj, base) ... Main waterline function to perform waterline extraction from model."""
         commands = []
 
-        base = JOB.Model.Group[mdlIdx]
+        base = self.model[mdlIdx]
         bb = self.boundBoxes[mdlIdx]
         stl = self.modelSTLs[mdlIdx]
         depOfst = obj.DepthOffset.Value
@@ -1264,7 +1258,7 @@ class ObjectWaterline(PathOp.ObjectOp):
         # Scan the piece to depth at smplInt
         if obj.Algorithm == "OCL Adaptive":
             # Get Stock Bounding Box
-            BS = JOB.Stock
+            BS = self.stock
             stock_bb = BS.Shape.BoundBox
 
             # Stock Limits
@@ -1313,7 +1307,7 @@ class ObjectWaterline(PathOp.ObjectOp):
             if subShp is None:
                 # Get correct boundbox
                 if obj.BoundBox == "Stock":
-                    BS = JOB.Stock
+                    BS = self.stock
                     bb = BS.Shape.BoundBox
                 elif obj.BoundBox == "BaseBoundBox":
                     BS = base
@@ -1836,7 +1830,7 @@ class ObjectWaterline(PathOp.ObjectOp):
         Path.Log.debug("_experimentalWaterlineOp()")
 
         commands = []
-        base = JOB.Model.Group[mdlIdx]
+        base = self.model[mdlIdx]
         # safeSTL = self.safeSTLs[mdlIdx]
         self.endVector = None
 
@@ -1861,11 +1855,11 @@ class ObjectWaterline(PathOp.ObjectOp):
         # safePDC = self._planarGetPDC(safeSTL, depthparams[lenDP - 1], obj.SampleInterval.Value, self.cutter)
 
         buffer = self.cutter.getDiameter() * 10.0
-        borderFace = Part.Face(self._makeExtendedBoundBox(JOB.Stock.Shape.BoundBox, buffer, 0.0))
+        borderFace = Part.Face(self._makeExtendedBoundBox(self.stock.Shape.BoundBox, buffer, 0.0))
 
         # Get correct boundbox
         if obj.BoundBox == "Stock":
-            stockEnv = PathSurfaceSupport.getShapeEnvelope(JOB.Stock.Shape)
+            stockEnv = PathSurfaceSupport.getShapeEnvelope(self.stock.Shape)
             bbFace = PathSurfaceSupport.getCrossSection(stockEnv)  # returned at Z=0.0
         elif obj.BoundBox == "BaseBoundBox":
             baseEnv = PathSurfaceSupport.getShapeEnvelope(base.Shape)

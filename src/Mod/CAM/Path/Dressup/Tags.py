@@ -271,7 +271,8 @@ class Tag:
 
 
 class MapWireToTag:
-    def __init__(self, edge, tag, i, maxZ, hSpeed, vSpeed, tolerance):
+    def __init__(self, edge, tag, i, maxZ, hSpeed, vSpeed, tolerance, feed=None):
+        """feed is the base path's feed rate for edge, kept up to where the tag begins."""
         debugEdge(edge, "MapWireToTag({:.2f}, {:.2f}, {:.2f})", i.x, i.y, i.z)
         self.tag = tag
         self.maxZ = maxZ
@@ -286,8 +287,8 @@ class MapWireToTag:
             debugEdge(edge, "++++++++ .")
             self.commands = Path.Geom.cmdsForEdge(
                 edge,
-                hSpeed=self.hSpeed,
-                vSpeed=self.vSpeed,
+                hSpeed=feed or self.hSpeed,
+                vSpeed=feed or self.vSpeed,
                 tol=tolerance,
             )
             tail = None
@@ -296,8 +297,8 @@ class MapWireToTag:
             debugEdge(e, "++++++++ .")
             self.commands = Path.Geom.cmdsForEdge(
                 e,
-                hSpeed=self.hSpeed,
-                vSpeed=self.vSpeed,
+                hSpeed=feed or self.hSpeed,
+                vSpeed=feed or self.vSpeed,
                 tol=tolerance,
             )
             debugEdge(tail, ".........-")
@@ -684,6 +685,7 @@ class PathData:
             self.edges = self.wire.Edges
         else:
             self.edges = []
+        self.feeds = self.edgeFeeds(path)
         self.baseWires = self.findBottomWires(self.edges)
 
     def findBottomWires(self, edges):
@@ -712,6 +714,21 @@ class PathData:
                     edges.append(edge)
                 startPoint = Path.Geom.commandEndPoint(cmd, startPoint)
         return edges
+
+    def edgeFeeds(self, path):
+        """The feed rate of each edge in the path, None for rapids and where there is none yet."""
+        feeds = []
+        feed = None
+        startPoint = FreeCAD.Vector(0, 0, 0)
+        for cmd in path.Commands:
+            rapid = cmd.Name in Path.Geom.CmdMoveRapid
+            if not rapid:
+                # a command that only sets F, without moving, still sets it for what follows
+                feed = cmd.Parameters.get("F", feed)
+            if Path.Geom.edgeForCmd(cmd, startPoint):
+                feeds.append(None if rapid else feed)
+                startPoint = Path.Geom.commandEndPoint(cmd, startPoint)
+        return feeds
 
     def findZLimits(self, edges):
         # not considering arcs and spheres in Z direction, find the highest and lowest Z values
@@ -939,6 +956,15 @@ class ObjectTagDressup:
                 "Split B-Spline by arcs and ignore not vertical arcs axis (experimental).",
             ),
         )
+        obj.addProperty(
+            "App::PropertyBool",
+            "AutomaticallyGenerate",
+            "Tag",
+            QT_TRANSLATE_NOOP(
+                "App::Property",
+                "Generate new tags while recompute",
+            ),
+        )
         obj.setEditorMode("Approximation", 2)  # hide
 
         self.obj = obj
@@ -989,6 +1015,17 @@ class ObjectTagDressup:
                 ),
             )
             obj.setEditorMode("Approximation", 2)  # hide
+
+        if not hasattr(obj, "AutomaticallyGenerate"):
+            obj.addProperty(
+                "App::PropertyBool",
+                "AutomaticallyGenerate",
+                "Tag",
+                QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "Generate new tags while recompute",
+                ),
+            )
 
     def supportsTagGeneration(self, obj):
         if not self.pathData:
@@ -1063,6 +1100,8 @@ class ObjectTagDressup:
             logger.debug("------- lastEdge = {}.{}/{}", lastEdge, t, len(tags))
             if not edge:
                 edge = pathData.edges[lastEdge]
+                # a move the tags leave alone keeps the feed rate it had
+                feed = pathData.feeds[lastEdge]
                 debugEdge(edge, "=======  new edge: {}/{}", lastEdge, len(pathData.edges))
                 tagsSorted = sorted(
                     tags, key=lambda t: (t.originAt(t.z) - edge.valueAt(edge.FirstParameter)).Length
@@ -1093,6 +1132,7 @@ class ObjectTagDressup:
                         hSpeed=horizFeed,
                         vSpeed=vertFeed,
                         tolerance=tol,
+                        feed=feed,
                     )
                     self.mappers.append(mapper)
                     edge = mapper.tail
@@ -1121,8 +1161,8 @@ class ObjectTagDressup:
                         edgeCommands = Path.Geom.cmdsForEdge(
                             edge,
                             approximation=obj.Approximation,
-                            hSpeed=horizFeed,
-                            vSpeed=vertFeed,
+                            hSpeed=feed or horizFeed,
+                            vSpeed=feed or vertFeed,
                             tol=tol,
                         )
                         if pathData.linking.isRapid(edge):
@@ -1188,15 +1228,7 @@ class ObjectTagDressup:
             positions.append(tag.originAt(self.pathData.minZ))
         return tags, positions, disabled
 
-    def execute(self, obj):
-        # import cProfile
-        # pr = cProfile.Profile()
-        # pr.enable()
-        self.doExecute(obj)
-        # pr.disable()
-        # pr.print_stats()
-
-    def doExecute(self, obj):
+    def execute(self, obj, regen=True):
         if not obj.Base:
             return
         if not obj.Base.isDerivedFrom("Path::Feature"):
@@ -1212,6 +1244,9 @@ class ObjectTagDressup:
         if not pathData:
             logger.debug("execute - no pathData")
             return
+
+        if obj.AutomaticallyGenerate and regen:
+            self.generateTags(obj)
 
         self.tags = []
         if hasattr(obj, "Positions"):

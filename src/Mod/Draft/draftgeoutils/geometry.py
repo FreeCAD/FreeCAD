@@ -267,7 +267,7 @@ def get_shape_normal(shape):
         )  # Return vector is in global coordinate
         local_x_vec = shape_rot.inverted().multVec(x_vec)  #
         local_rot = App.Rotation(local_x_vec, App.Vector(0, 1, 0), App.Vector(0, 0, 1), "XZY")
-        # see https://blog.freecad.org/2023/01/16/the-rotation-api-in-freecad/ for App.Rotation(vecx, vecy, vecz, string)
+        # see https://www.freecad.org/news/the-rotation-api-in-freecad/ for App.Rotation(vecx, vecy, vecz, string)
         # discussion - https://forum.freecad.org/viewtopic.php?p=717738#p717738
         return shape_rot.multiply(local_rot).multVec(App.Vector(0, 0, 1))
 

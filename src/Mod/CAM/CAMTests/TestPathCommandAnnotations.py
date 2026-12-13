@@ -412,3 +412,82 @@ class TestPathCommandAnnotations(PathTestBase):
         self.assertEqual(c1.Parameters["Y"], 5.0)
         self.assertEqual(c1.Annotations["retract"], 15.5)
         self.assertEqual(c1.Annotations["angle"], 30.25)
+
+    def test30(self):
+        """A "; " inside a comment is part of the comment (issue #34607)."""
+        for text in (
+            "(a comment; with a semicolon)",
+            "(Tool: 6mm; 2 flute)",
+            "(a;b)",
+            "(one; two; three)",
+        ):
+            c = Path.Command(text)
+            self.assertEqual(c.Name, text)
+            self.assertEqual(c.Parameters, {})
+            self.assertEqual(c.Annotations, {})
+            self.assertEqual(c.toGCode(), text)
+
+    def test31(self):
+        """Annotations after a comment with a "; " are still read."""
+        c = Path.Command("(a comment; with a semicolon)")
+        c.Annotations = {"note": "kept", "value": 2.5}
+        text = c.toGCode()
+        back = Path.Command()
+        back.setFromGCode(text)
+        self.assertEqual(back.Name, "(a comment; with a semicolon)")
+        self.assertEqual(back.Annotations, {"note": "kept", "value": 2.5})
+
+    def test32(self):
+        """Annotations of a motion command are read as before."""
+        c = Path.Command()
+        c.setFromGCode("G1 X1.5 Y2 F100; type:'linking' weight:0.25")
+        self.assertEqual(c.Name, "G1")
+        self.assertEqual(c.Parameters, {"X": 1.5, "Y": 2.0, "F": 100.0})
+        self.assertEqual(c.Annotations, {"type": "linking", "weight": 0.25})
+
+    def test33(self):
+        """A Toolpath made from G-code text keeps a comment with a "; "."""
+        path = Path.Path("(a comment; with a semicolon)\nG0 X1 Y2\nG1 X5 F100\n")
+        self.assertEqual(
+            [c.Name for c in path.Commands], ["(a comment; with a semicolon)", "G0", "G1"]
+        )
+
+    def test40(self):
+        """An int annotation too large for a C long keeps its value, on every platform."""
+        c = Path.Command("G0")
+        c.Annotations = {"big": 2**70, "win": 2**31}
+        self.assertEqual(c.Annotations, {"big": float(2**70), "win": float(2**31)})
+        c = Path.Command("G0", {}, {"big": 2**63})
+        self.assertEqual(c.Annotations, {"big": float(2**63)})
+
+    def test41(self):
+        """An int annotation too large for a double is refused; the annotations do not change."""
+        c = Path.Command("G0")
+        c.Annotations = {"keep": "me"}
+        with self.assertRaises(OverflowError):
+            c.Annotations = {"a": 1, "huge": 10**400}
+        self.assertEqual(c.Annotations, {"keep": "me"})
+        with self.assertRaises(OverflowError):
+            Path.Command("G0", {}, {"huge": 10**400})
+
+    def test42(self):
+        """A key or a value with no UTF-8 form is refused, not a crash."""
+        c = Path.Command("G0")
+        c.Annotations = {"keep": "me"}
+        with self.assertRaises(UnicodeError):
+            c.Annotations = {"k": "\ud800"}
+        with self.assertRaises(UnicodeError):
+            c.Annotations = {"\ud800": "v"}
+        self.assertEqual(c.Annotations, {"keep": "me"})
+        with self.assertRaises(UnicodeError):
+            c.addAnnotations({"k": "\ud800"})
+        with self.assertRaises(UnicodeError):
+            c.addAnnotations("k:\ud800")
+        with self.assertRaises(UnicodeError):
+            Path.Command("G0", {}, {"k": "\ud800"})
+
+    def test43(self):
+        """A NUL inside an annotation string is kept."""
+        c = Path.Command("G0")
+        c.Annotations = {"k": "a\0b"}
+        self.assertEqual(c.Annotations["k"], "a\0b")

@@ -558,11 +558,13 @@ class ObjectOp:
             # A prototype recorded the solved rotary positions on the
             # operation. The post solves them from the Placement now.
             obj.removeProperty("RotaryPositions")
-        if hasattr(obj, "Workplane"):
-            if "App::PropertyLink" == obj.getTypeIdOfProperty("Workplane"):
-                if hasattr(obj, "WorkplaneLink"):
-                    obj.removeProperty("WorkplaneLink")
-                return
+        if (
+            hasattr(obj, "Workplane")
+            and obj.getTypeIdOfProperty("Workplane") == "App::PropertyLink"
+        ):
+            if hasattr(obj, "WorkplaneLink"):
+                obj.removeProperty("WorkplaneLink")
+            return
 
         linked = None
         placement = None
@@ -681,6 +683,14 @@ class ObjectOp:
                 ),
             )
 
+        if FeatureFinishDepth & features and not hasattr(obj, "FinishDepth"):
+            obj.addProperty(
+                "App::PropertyDistance",
+                "FinishDepth",
+                "Depth",
+                QT_TRANSLATE_NOOP("App::Property", "Maximum material removed on final pass."),
+            )
+
         if FeatureStepDown & features and not hasattr(obj, "StepDown"):
             obj.addProperty(
                 "App::PropertyDistance",
@@ -752,7 +762,6 @@ class ObjectOp:
         depend on property values. Build the text with deprecationNotice(), passing the
         DeprecationStage the op is in for this release.
         Can safely be overwritten by subclasses."""
-        return None
 
     def opOnChanged(self, obj, prop):
         """opOnChanged(obj, prop) ... overwrite to process property changes.
@@ -774,7 +783,16 @@ class ObjectOp:
     def opExecute(self, obj):
         """opExecute(obj) ... called whenever the receiver needs to be recalculated.
         See documentation of execute() for a list of base functionality provided.
-        Should be overwritten by subclasses."""
+        Should be overwritten by subclasses.
+
+        Append the commands of the toolpath to self.commandlist.
+
+        To record information about the toolpath as a whole, add items to the
+        dictionary self.annotations (string keys; string or number values).
+        execute() empties it before each call and stores it in
+        obj.Path.Annotations, where a post-processor, a dressup or a report can
+        read it. Define each key in Constants.py. Use Path.Command.Annotations
+        for information about one command."""
 
     def baseShapes(self, obj):
         """baseShapes(obj) ... yield (base, subs) tuples for the operation's
@@ -974,9 +992,10 @@ class ObjectOp:
         if FeatureDepths & features:
             if not self.applyExpression(obj, "StartDepth", setup.StartDepthExpression):
                 obj.StartDepth = obj.OpStartDepth.Value
-            if not FeatureNoFinalDepth & features:
-                if not self.applyExpression(obj, "FinalDepth", setup.FinalDepthExpression):
-                    obj.FinalDepth = obj.OpFinalDepth.Value
+            if not FeatureNoFinalDepth & features and not self.applyExpression(
+                obj, "FinalDepth", setup.FinalDepthExpression
+            ):
+                obj.FinalDepth = obj.OpFinalDepth.Value
 
         if FeatureStepDown & features:
             self.applyExpression(obj, "StepDown", setup.StepDownExpression)
@@ -999,7 +1018,7 @@ class ObjectOp:
         work plane is assigned they can name a depth that is nowhere near the
         stock. Without this the operation fails somewhere deep in a generator,
         or worse succeeds and cuts in the wrong place."""
-        if getattr(self, "_geom_transform_matrix", None) is None:
+        if PathUtil.workplaneObjectForOp(obj) is None:
             return True
         if not (FeatureDepths & self.opFeatures(obj)):
             return True
@@ -1195,6 +1214,15 @@ class ObjectOp:
         ):
             Path.Log.error(
                 translate("CAM_Operation", "%s: Safe height is above clearance height") % obj.Label
+            )
+            isValid = False
+        if (
+            FeatureFinishDepth & features
+            and FeatureStepDown & features
+            and Path.Geom.isStrictlyGreater(obj.FinishDepth.Value, obj.StepDown.Value)
+        ):
+            Path.Log.error(
+                translate("CAM_Operation", "%s: Finish depth is greater than step down") % obj.Label
             )
             isValid = False
         return isValid
@@ -1411,6 +1439,9 @@ class ObjectOp:
             return
 
         self.commandlist = []
+        # Operation-level annotations: opExecute() can add items to this dictionary.
+        # execute() assigns them to obj.Path.Annotations.
+        self.annotations = {}
         self.commandlist.append(Path.Command(f"({obj.Label})"))
         if obj.Comment:
             self.commandlist.append(Path.Command(f"({obj.Comment})"))
@@ -1488,6 +1519,8 @@ class ObjectOp:
             self.commandlist.append(Path.Command("G0", {"Z": obj.ClearanceHeight.Value}))
 
         path = Path.Path(self.commandlist)
+        if self.annotations:
+            path.Annotations = self.annotations
 
         # The path is in the work plane's frame; Placement positions it. That
         # is the convention the rest of the pipeline already honours -

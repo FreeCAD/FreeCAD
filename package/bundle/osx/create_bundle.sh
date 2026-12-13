@@ -68,15 +68,11 @@ sed -i '1s|.*|#!/usr/bin/env python|' ${conda_env}/bin/pip
 # copy resources
 cp resources/* ${conda_env}
 
-# Remove __pycache__ folders and .pyc files
-find . -path "*/__pycache__/*" -delete
-find . -name "*.pyc" -type f -delete
-
 # fix problematic rpaths and reexport_dylibs for signing
 # see https://github.com/FreeCAD/FreeCAD/issues/10144#issuecomment-1836686775
 # and https://github.com/FreeCAD/FreeCAD-Bundle/pull/203
 # and https://github.com/FreeCAD/FreeCAD-Bundle/issues/375
-python fix_macos_lib_paths.py ${conda_env}/lib -r
+python fix_macos_lib_paths.py ${conda_env} -r --build-prefix ../../../.pixi/envs/default
 
 # build and install the launcher
 cmake -B build launcher
@@ -126,6 +122,10 @@ if ! "${conda_env}/bin/freecadcmd" --safe-mode --console "import pivy; from pivy
     exit 1
 fi
 
+# Remove __pycache__ folders and .pyc files, including those written by the smoke tests
+find . -path "*/__pycache__/*" -delete
+find . -name "*.pyc" -type f -delete
+
 # move plugins into their final location (Library only exists for macOS < 15.0 builds)
 if [ -d "${conda_env}/Library" ]; then
     mv ${conda_env}/Library ${conda_env}/..
@@ -137,8 +137,14 @@ if [ -d "${conda_env}/PlugIns" ]; then
 fi
 
 if [[ "${MACOS_SIGN_RELEASE}" == "true" ]]; then
+    entitlements="entitlements.plist"
+    if [[ "${MACOS_ALLOW_DEBUGGER}" == "true" ]]; then
+        entitlements="$(mktemp)"
+        cp entitlements.plist "${entitlements}"
+        /usr/libexec/PlistBuddy -c "Add :com.apple.security.get-task-allow bool true" "${entitlements}"
+    fi
     # create the signed dmg
-    ../../scripts/macos_sign_and_notarize.zsh -p "FreeCAD" -k ${MACOS_SIGNING_KEY_ID} -o "${version_name}.dmg"
+    ../../scripts/macos_sign_and_notarize.zsh -p "FreeCAD" -k ${MACOS_SIGNING_KEY_ID} -e "${entitlements}" -o "${version_name}.dmg"
 else
     # Ad-hoc sign for local builds (required for QuickLook extensions to register)
     if [ -d "FreeCAD.app/Contents/PlugIns" ]; then

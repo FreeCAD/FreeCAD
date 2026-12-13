@@ -31,6 +31,9 @@ import Path.Log
 import os
 import tempfile
 
+# the report's pictures, pixels a side: sharp on high-DPI displays
+REPORT_IMAGE_SIZE = 800
+
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
     Path.Log.trackModule(Path.Log.thisModule())
@@ -47,6 +50,9 @@ class ImageBuilder:
 
     def save_image(self, image):
         raise NotImplementedError("Subclass must implement abstract method")
+
+    def finish(self):
+        """Put the document back as it was before the first picture."""
 
 
 class ImageBuilderFactory:
@@ -96,6 +102,9 @@ class GuiImageBuilder(ImageBuilder):
 
     def __del__(self):
         Path.Log.debug("Destroying GuiImageBuilder")
+        self.finish()
+
+    def finish(self):
         if hasattr(self, "visible"):
             self.restore_visibility()
 
@@ -120,6 +129,8 @@ class GuiImageBuilder(ImageBuilder):
         view_window = mdi.activeSubWindow()
         view_window.resize(500, 500)
         view_window.showMaximized()
+        # kept to hide it once removed (destroy_view)
+        self.view_window = view_window
 
         # First make everything invisible
         self.record_visibility()
@@ -144,7 +155,10 @@ class GuiImageBuilder(ImageBuilder):
         return num_windows
 
     def record_visibility(self):
-        self.visible = [o for o in self.doc.Document.Objects if o.Visibility]
+        """Hide everything for the next picture. What the document showed is kept from before
+        the first picture only, so finish shows it all again once, at the end."""
+        if not hasattr(self, "visible"):
+            self.visible = [(o, o.Visibility) for o in self.doc.Document.Objects]
         for o in self.doc.Document.Objects:
             o.Visibility = False
 
@@ -153,11 +167,25 @@ class GuiImageBuilder(ImageBuilder):
         mw = FreeCADGui.getMainWindow()
         windows = mw.getWindows()
         mw.removeWindow(windows[idx])
+        # Removed, its window is cut loose from the main window and stays on screen, full size,
+        # until FreeCAD's event loop deletes it once the report is done: hidden now.
+        view_window = getattr(self, "view_window", None)
+        if view_window is not None:
+            view_window.hide()
+            self.view_window = None
 
     def restore_visibility(self):
         Path.Log.debug("CAM - Restoring visibility\n")
-        for o in self.visible:
-            o.Visibility = True
+
+        # Each as it was: shown, or hidden again after its own picture. A group sets all its
+        # members as it changes, so each object goes after the groups holding it.
+        def depth(o):
+            parent = o.getParentGroup()
+            return 0 if parent is None else 1 + depth(parent)
+
+        for o, visible in sorted(self.visible, key=lambda ov: depth(ov[0])):
+            o.Visibility = visible
+        del self.visible
 
     def build_image(self, obj, image_name, as_bytes=False, view="default"):
         """
@@ -198,8 +226,8 @@ class GuiImageBuilder(ImageBuilder):
         Path.Log.debug("CAM - capture image to file\n")
         a_view = FreeCADGui.activeDocument().activeView()
         # Generate higher resolution images - 800x800 pixels for better quality on high-DPI displays
-        a_view.saveImage(file_path + ".png", 800, 800, "Current")
-        a_view.saveImage(file_path + "_t.png", 800, 800, "Transparent")
+        a_view.saveImage(file_path + ".png", REPORT_IMAGE_SIZE, REPORT_IMAGE_SIZE, "Current")
+        a_view.saveImage(file_path + "_t.png", REPORT_IMAGE_SIZE, REPORT_IMAGE_SIZE, "Transparent")
         a_view.setAnimationEnabled(True)
 
     def capture_image_to_bytes(self):
@@ -209,9 +237,17 @@ class GuiImageBuilder(ImageBuilder):
         a_view = FreeCADGui.activeDocument().activeView()
 
         try:
-            # Use FreeCAD's built-in method for getting a QImage directly
-            # This approach is based on the same method the viewport uses internally
-            qimg = a_view.grabFramebuffer()
+            # Render the scene to a QImage directly. Unlike saveImage, this leaves out the view's
+            # decorations, such as the NaviCube. The view is the report's own (prepare_view), so
+            # its background is made plain white, as the report's pictures always were, not the
+            # theme's.
+            viewer = a_view.getViewer()
+            viewer.setGradientBackground("NONE")
+            viewer.setBackgroundColor(1.0, 1.0, 1.0)
+            qimg = viewer.renderToImage(REPORT_IMAGE_SIZE, REPORT_IMAGE_SIZE)
+            # a failed render gives an empty image, not an error: saveImage below takes over
+            if qimg.isNull():
+                raise RuntimeError("renderToImage gave no image")
 
             # Convert QImage to bytes using QBuffer (purely in memory)
             buffer = QtCore.QBuffer()
@@ -232,7 +268,7 @@ class GuiImageBuilder(ImageBuilder):
 
             # saveImage doesn't write to memory directly, so we need to use a temporary file
             # Generate higher resolution images - 800x800 pixels for better quality on high-DPI displays
-            a_view.saveImage(temp_path, 800, 800, "Transparent")
+            a_view.saveImage(temp_path, REPORT_IMAGE_SIZE, REPORT_IMAGE_SIZE, "Transparent")
 
             # Read the temporary file into memory
             with open(temp_path, "rb") as f:

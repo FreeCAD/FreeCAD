@@ -2129,6 +2129,7 @@ void initExceptions()
 
 void Application::init(int argc, char ** argv)
 {
+    const bool isPythonModule = Py_IsInitialized() != 0;
     try {
         // Establish the initial Base snapshot before application or GUI preferences can override it.
         Base::publishNumericLocaleContext(
@@ -2136,7 +2137,12 @@ void Application::init(int argc, char ** argv)
         );
 
         Base::SystemHandler::installNewHandler();
-        Base::SystemHandler::installSegfaultHandler();
+        if (!isPythonModule) {
+            Base::SystemHandler::installSegfaultHandler();
+        }
+        else {
+            Base::SystemHandler::installExceptionTranslator();
+        }
 
         initTypes();
 
@@ -2144,7 +2150,9 @@ void Application::init(int argc, char ** argv)
 
         // Set up our crash reporting AFTER the call to initConfig, but BEFORE we start doing
         // things that might crash...
-        initCrashReporter();
+        // An external Python interpreter owns its process-wide signal handlers,
+        // but can still inspect reports from previous runs.
+        initCrashReporter(!isPythonModule);
 
         initApplication();
         initExceptions();
@@ -2569,7 +2577,7 @@ void parseProgramOptions(int ac, char ** av, const std::string& exe, boost::prog
     if (vm.contains("help")) {
         std::stringstream str;
         str << exe << '\n' << '\n';
-        str << "For a detailed description see https://www.freecad.org/wiki/Start_up_and_Configuration" << '\n'<<'\n';
+        str << "For a detailed description see https://wiki.freecad.org/Start_up_and_Configuration" << '\n'<<'\n';
         str << "Usage: " << exe << " [options] File1 File2 ..." << '\n' << '\n';
         str << visible << '\n';
         throw Base::ProgramInformation(str.str());
@@ -2840,6 +2848,19 @@ void Application::initConfig(int argc, char ** argv)
         // init python
         PyImport_AppendInittab ("FreeCAD", init_freecad_module);
         PyImport_AppendInittab ("__FreeCADBase__", init_freecad_base_module);
+
+        // Keep bytecode out of the installation, it breaks the signature of a macOS app bundle
+        const auto pycachePrefix = _appDirs->getUserCachePath() / "pycache";
+#   ifdef FC_OS_WIN32
+        if (!_wgetenv(L"PYTHONPYCACHEPREFIX")) {
+            _wputenv_s(L"PYTHONPYCACHEPREFIX", pycachePrefix.c_str());
+        }
+#   else
+        // An AppImage is mounted at a new path on every start, so its cache would never be reused
+        if (!getenv("APPIMAGE")) {
+            setenv("PYTHONPYCACHEPREFIX", pycachePrefix.c_str(), 0);
+        }
+#   endif
     }
     else {
         // "import FreeCAD" in a normal Python 3.12 interpreter would raise
@@ -3025,13 +3046,15 @@ void Application::SaveEnv(const char* s)
     }
 }
 
-void Application::initCrashReporter()
+void Application::initCrashReporter(bool installHandlers)
 {
     // Make sure anything that escapes doesn't abort startup: this is non-fatal
     try {
         const std::string crashReportsDirectory {getUserAppDataDir() + "CrashReports"};
-        Base::CrashReporter::Writer::prewarm();
-        Base::CrashReporter::Writer::install(crashReportsDirectory);
+        if (installHandlers) {
+            Base::CrashReporter::Writer::prewarm();
+            Base::CrashReporter::Writer::install(crashReportsDirectory);
+        }
         Base::CrashReporter::Manager::scan(
             crashReportsDirectory,
             {},

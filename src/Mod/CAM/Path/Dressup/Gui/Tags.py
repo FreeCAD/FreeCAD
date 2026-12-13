@@ -82,7 +82,7 @@ class PathDressupTagTaskPanel:
     def clicked(self, button):
         if button == QtGui.QDialogButtonBox.Apply:
             self.getFields()
-            self.obj.Proxy.execute(self.obj)
+            self.obj.Proxy.execute(self.obj, False)
             self.isDirty = False
 
     def modifyStandardButtons(self, buttonBox):
@@ -203,7 +203,7 @@ class PathDressupTagTaskPanel:
     def generateNewTags(self):
         self.getFields()
         if not self.obj.Proxy.generateTags(self.obj):
-            self.obj.Proxy.execute(self.obj)
+            self.obj.Proxy.execute(self.obj, False)
         self.Positions = self.obj.Positions
         self.Disabled = self.obj.Disabled
         self.updateTagsView()
@@ -220,7 +220,7 @@ class PathDressupTagTaskPanel:
         if r:
             index = form.uiToolController.currentIndex()
             if not self.obj.Proxy.copyTags(self.obj, tags[index]):
-                self.obj.Proxy.execute(self.obj)
+                self.obj.Proxy.execute(self.obj, False)
             self.Positions = self.obj.Positions
             self.Disabled = self.obj.Disabled
             self.updateTagsView()
@@ -277,10 +277,12 @@ class PathDressupTagTaskPanel:
 
     def addNewTag(self):
         self.tags = self.getTags(True)
-        self.getPoint.getPoint(self.addNewTagAt)
+        self.getPoint.getPoint(self.addNewTagAt, frame=PathUtil.workplaneForOp(self.obj))
 
     def editTagAt(self, point, obj):
         Path.Log.track(point, obj)
+        if point:
+            point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
         if point and self.obj.Proxy.pointIsOnPath(self.obj, point):
             tags = []
             for i, (x, y, enabled) in enumerate(self.tags):
@@ -297,7 +299,8 @@ class PathDressupTagTaskPanel:
             x = item.data(self.DataX)
             y = item.data(self.DataY)
             z = item.data(self.DataZ)
-            self.getPoint.getPoint(self.editTagAt, FreeCAD.Vector(x, y, z))
+            frame = PathUtil.workplaneForOp(self.obj)
+            self.getPoint.getPoint(self.editTagAt, frame.multVec(FreeCAD.Vector(x, y, z)), frame)
 
     def editSelectedTag(self):
         self.editTag(self.form.lwTags.currentItem())

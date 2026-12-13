@@ -25,6 +25,7 @@ import Path
 import Path.Base.Util as PathUtil
 import PathScripts.PathUtils as PathUtils
 import Path.Dressup.Utils as PathDressup
+from Path.Main.Workplane import toProgram
 
 from PySide import QtGui
 from PySide.QtCore import QT_TRANSLATE_NOOP
@@ -195,11 +196,12 @@ class ObjectDressup:
             return
 
         PathDressup.placeWithBase(obj)
-        # The probe map is world geometry and the path is in the base
-        # operation's frame. On a plane parallel to the table a frame point
-        # maps to its world X, Y for the lookup, and the correction is along
-        # the tool axis either way. A tilted plane has no such lookup.
-        frame = PathUtil.workplaneForOp(obj)
+        # The probe map is in the program's coordinates, as the machine
+        # measured it, and the path is in the base operation's frame. On a
+        # plane parallel to the table a frame point maps to its program X, Y
+        # for the lookup, and the correction is along the tool axis either
+        # way. A tilted plane has no such lookup.
+        frame = toProgram(PathUtils.findParentJob(obj), PathUtil.workplaneForOp(obj))
         z_up = FreeCAD.Vector(0, 0, 1)
         if not frame.Rotation.multVec(z_up).isEqual(z_up, 1e-6):
             Path.Log.warning(
@@ -249,10 +251,10 @@ class ObjectDressup:
                         pointlist = [v.Point for v in edge.Vertexes]
 
                 for point in pointlist:
-                    world = frame.multVec(point)
-                    if not bb.isInside(FreeCAD.Vector(world.x, world.y, 0)):
+                    at = frame.multVec(point)
+                    if not bb.isInside(FreeCAD.Vector(at.x, at.y, 0)):
                         obj.Path = path
-                        pointStr = f"({round(world.x, 3)}, {round(world.y, 3)})"
+                        pointStr = f"({round(at.x, 3)}, {round(at.y, 3)})"
                         bbMin = f"XMin={round(bb.XMin, 3)}, YMin={round(bb.YMin, 3)}"
                         bbMax = f"XMax={round(bb.XMax, 3)}, YMax={round(bb.YMax, 3)}"
                         Path.Log.warning(
@@ -264,7 +266,7 @@ class ObjectDressup:
                         )
                         return
 
-                    offset = self._bilinearInterpolate(surface, world.x, world.y)
+                    offset = self._bilinearInterpolate(surface, at.x, at.y)
                     commandparams = {"X": point.x, "Y": point.y, "Z": point.z + offset}
                     if "F" in newparams.keys():
                         commandparams["F"] = newparams["F"]
