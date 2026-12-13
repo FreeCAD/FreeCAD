@@ -175,7 +175,7 @@ def moveToGroup(group):
                     if hasattr(parent, "removeObject"):
                         parent.removeObject(child)
                     elif hasattr(parent, "Proxy") and hasattr(parent.Proxy, "removeObject"):
-                         parent.Proxy.removeObject(parent, child)
+                        parent.Proxy.removeObject(parent, child)
         except Exception:
             pass
 
