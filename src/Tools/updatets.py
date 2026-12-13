@@ -37,11 +37,12 @@ Authors:
 Version: 2025.8.15
 """
 
-import os, sys
+import os
+import sys
 import subprocess
 import re
-import pathlib
 import shutil
+from pathlib import Path
 
 directories = [
     {"tsname": "App", "workingdir": "./src/App", "tsdir": "Resources/translations"},
@@ -207,9 +208,9 @@ def find_tools():
 def update_translation(entry):
 
     global LUPDATE, LCONVERT
-    cur = os.getcwd()
+    cur = Path.cwd()
     os.chdir(entry["workingdir"])
-    tsBasename = os.path.join(entry["tsdir"], entry["tsname"])
+    tsfile = Path(entry["tsdir"]) / f"{entry['tsname']}.ts"
 
     # Qt 6 lupdate handles all supported source languages directly.
     # For Windows compatibility, do most of the work in Python:
@@ -234,12 +235,11 @@ def update_translation(entry):
         "qrc",
         "py",
     ]
-    starting_root = os.getcwd()
-    with open("files_to_translate.txt", "w", encoding="utf-8") as file_list:
-        for root, dirs, files in os.walk(starting_root):
-            for f in files:
-                if pathlib.Path(f).suffix[1:] in extensions:
-                    file_list.write(os.path.join(root, f) + "\n")
+    starting_root = Path.cwd()
+    with Path("files_to_translate.txt").open("w", encoding="utf-8") as file_list:
+        for file in starting_root.rglob("*"):
+            if file.is_file() and file.suffix[1:] in extensions:
+                file_list.write(f"{file}\n")
 
     try:
         p = subprocess.run(
@@ -251,7 +251,7 @@ def update_translation(entry):
                 "-recursive",
                 "-no-sort",
                 "-ts",
-                f"{tsBasename}.ts",
+                tsfile,
             ],
             capture_output=True,
             timeout=10,
@@ -270,11 +270,11 @@ def update_translation(entry):
         os.chdir(cur)
         return
 
-    with open(f"{cur}/tsupdate_stdout.log", "a", encoding="utf-8") as f:
+    with (cur / "tsupdate_stdout.log").open("a", encoding="utf-8") as f:
         f.write(p.stdout)
         print(p.stdout, flush=True)
 
-    with open(f"{cur}/tsupdate_stderr.log", "a", encoding="utf-8") as f:
+    with (cur / "tsupdate_stderr.log").open("a", encoding="utf-8") as f:
         f.write(p.stderr)
 
     # Strip out obsolete strings, and make sure there are no translations in the main *.ts file
@@ -283,9 +283,9 @@ def update_translation(entry):
             LCONVERT,
             "-drop-translations",
             "-i",
-            f"{tsBasename}.ts",
+            tsfile,
             "-o",
-            f"{tsBasename}.ts",
+            tsfile,
         ]
     )
 
@@ -318,14 +318,14 @@ def diagnose_qt6_failure(entry):
         "py",
     ]
     file_to_check = []
-    starting_root = os.getcwd()
+    starting_root = Path.cwd()
     print(f"Starting scan for failing files in {starting_root}...")
-    for root, dirs, files in os.walk(starting_root):
-        for f in files:
-            if pathlib.Path(f).suffix[1:] in extensions:
-                file_to_check.append(os.path.join(root, f))
+    for file in starting_root.rglob("*"):
+        if file.is_file() and file.suffix[1:] in extensions:
+            file_to_check.append(file)
 
     for file in file_to_check:
+        output = file.with_name(f"{file.name}_check_for_failures.ts")
         try:
             print(f"Checking {file}...", flush=True)
             p = subprocess.run(
@@ -337,7 +337,7 @@ def diagnose_qt6_failure(entry):
                     "-recursive",
                     "-no-sort",
                     "-ts",
-                    f"{file}_check_for_failures.ts",
+                    output,
                 ],
                 capture_output=True,
                 timeout=5,
@@ -352,17 +352,13 @@ def diagnose_qt6_failure(entry):
             print(f"  ERROR: lupdate locked up processing {file}")
         except Exception as e:
             print(f"  ERROR processing {file}: {str(e)}")
-        pathlib.Path(f"{file}_check_for_failures.ts").unlink(missing_ok=True)
+        output.unlink(missing_ok=True)
 
 
 def main(mod=None):
 
     find_tools()
-    path = os.path.realpath(__file__)
-    path = os.path.dirname(path)
-    os.chdir(path)
-    os.chdir("..")
-    os.chdir("..")
+    os.chdir(Path(__file__).resolve().parents[2])
     print("\n\n\n BEGINNING TRANSLATION EXTRACTION \n\n")
     if mod:
         for i in directories:
