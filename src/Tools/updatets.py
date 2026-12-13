@@ -41,6 +41,7 @@ import os, sys
 import subprocess
 import re
 import pathlib
+import shutil
 
 directories = [
     {"tsname": "App", "workingdir": "./src/App", "tsdir": "Resources/translations"},
@@ -179,7 +180,10 @@ def find_tools():
     print(Usage + "\nFirst, let's find all necessary tools on your system")
     global LUPDATE, LCONVERT
 
-    p = subprocess.run(["lupdate", "-version"], check=True, stdout=subprocess.PIPE)
+    LUPDATE = shutil.which("lupdate6") or shutil.which("lupdate")
+    if not LUPDATE:
+        raise RuntimeError("Cannot find lupdate6 or lupdate")
+    p = subprocess.run([LUPDATE, "-version"], check=True, stdout=subprocess.PIPE)
     lupdate_version = p.stdout.decode()
     result = re.search(r"\b(\d+)\.(\d+)\.(\d+)", lupdate_version)
     if not result:
@@ -188,12 +192,10 @@ def find_tools():
         raise RuntimeError(f"Unsupported lupdate version {result.group(0)}: Qt 6 is required")
     print(f"Found Qt {result.group(0)}")
 
-    LUPDATE = "lupdate"
-
-    if os.system("lconvert -h") == 0:
-        LCONVERT = "lconvert"
-    else:
-        raise Exception("Cannot find lconvert")
+    LCONVERT = shutil.which("lconvert6") or shutil.which("lconvert")
+    if not LCONVERT:
+        raise RuntimeError("Cannot find lconvert6 or lconvert")
+    subprocess.run([LCONVERT, "-h"], check=True, stdout=subprocess.DEVNULL)
     print(
         "\nAll Qt tools have been found!\n",
         "\t" + LUPDATE + "\n",
@@ -255,8 +257,7 @@ def update_translation(entry):
             timeout=10,
             encoding="utf-8",
         )
-        if not p:
-            raise RuntimeError("No return result from lupdate")
+        p.check_returncode()
         if not p.stdout:
             raise RuntimeError(p.stderr if p.stderr else "No output from lupdate")
     except subprocess.TimeoutExpired:
@@ -342,8 +343,7 @@ def diagnose_qt6_failure(entry):
                 timeout=5,
                 encoding="utf-8",
             )
-            if not p:
-                raise RuntimeError(f"No return result from lupdate for {file}")
+            p.check_returncode()
             if not p.stdout:
                 raise RuntimeError(
                     p.stderr if p.stderr else f"No output from lupdate for file {file}"
@@ -352,7 +352,7 @@ def diagnose_qt6_failure(entry):
             print(f"  ERROR: lupdate locked up processing {file}")
         except Exception as e:
             print(f"  ERROR processing {file}: {str(e)}")
-        os.remove(f"{file}_check_for_failures.ts")
+        pathlib.Path(f"{file}_check_for_failures.ts").unlink(missing_ok=True)
 
 
 def main(mod=None):
@@ -380,6 +380,7 @@ def main(mod=None):
         print("Other extracted mods (if any) were updated successfully.")
         print("stderr output from lupdate can be found in tsupdate_stderr.log")
         print("stdout output from lupdate can be found in tsupdate_stdout.log")
+        raise SystemExit(1)
     else:
         print("SUCCESS: All translations updated successfully")
 
