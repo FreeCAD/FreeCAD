@@ -243,9 +243,7 @@ class TestSolverElmer(unittest.TestCase):
         analysis.addObject(pot)
         self.document.recompute()
 
-        working_dir = testtools.get_fem_test_tmp_dir(
-            self.pre_dir_name + get_namefromdef("test_")
-        )
+        working_dir = testtools.get_fem_test_tmp_dir(self.pre_dir_name + get_namefromdef("test_"))
         w = writer.Writer(solver, working_dir, testmode=True)
         with self.assertRaises(writer.WriteError):
             w.write_solver_input()
@@ -311,9 +309,7 @@ class TestSolverElmer(unittest.TestCase):
         # Sanity check that the pre-boolean index differs from the meshed Cut face index
         self.assertNotEqual(expected_pos_face, "Face5")
 
-        working_dir = testtools.get_fem_test_tmp_dir(
-            self.pre_dir_name + get_namefromdef("test_")
-        )
+        working_dir = testtools.get_fem_test_tmp_dir(self.pre_dir_name + get_namefromdef("test_"))
         w = writer.Writer(solver, working_dir, testmode=True)
         w.write_solver_input()
 
@@ -350,9 +346,7 @@ class TestSolverElmer(unittest.TestCase):
         analysis.addObject(pot)
         self.document.recompute()
 
-        working_dir = testtools.get_fem_test_tmp_dir(
-            self.pre_dir_name + get_namefromdef("test_")
-        )
+        working_dir = testtools.get_fem_test_tmp_dir(self.pre_dir_name + get_namefromdef("test_"))
         w = writer.Writer(solver, working_dir, testmode=True)
         with self.assertRaises(writer.WriteError):
             w.write_solver_input()
@@ -381,9 +375,7 @@ class TestSolverElmer(unittest.TestCase):
         analysis.addObject(charge)
         self.document.recompute()
 
-        working_dir = testtools.get_fem_test_tmp_dir(
-            self.pre_dir_name + get_namefromdef("test_")
-        )
+        working_dir = testtools.get_fem_test_tmp_dir(self.pre_dir_name + get_namefromdef("test_"))
         w = writer.Writer(solver, working_dir, testmode=True)
         w.write_solver_input()
         with open(join(working_dir, self.infilename + self.ending), encoding="utf-8") as f:

@@ -653,9 +653,7 @@ class Writer:
                 candidates = [
                     found
                     for elem in sub_elems
-                    for found in self._resolveSubElement(
-                        mesh_part, mesh_shape, part_obj, elem, obj
-                    )
+                    for found in self._resolveSubElement(mesh_part, mesh_shape, part_obj, elem, obj)
                 ]
             for resolved in candidates:
                 if resolved not in elements:
