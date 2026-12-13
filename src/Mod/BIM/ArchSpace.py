@@ -730,6 +730,7 @@ class _ViewProviderSpace(ArchComponent.ViewProviderComponent):
 
         if hasattr(self, "Object") and hasattr(self.Object, "Group"):
             return self.Object.Group
+        return []
 
     def updateData(self, obj, prop):
 
