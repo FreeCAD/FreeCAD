@@ -190,6 +190,11 @@ bool ViewProvider::setEdit(int ModNum)
                 Gui::Application::Instance->getViewProvider(shownFeature)
             );
         }
+        // Outside a Body nothing restores what a new edit dialog shows or hides
+        else if (!featureDlg) {
+            visibilityBeforeEdit.clear();
+            rememberVisibility();
+        }
 
         // clear the selection (convenience)
         Gui::Selection().clearSelection();
@@ -233,6 +238,7 @@ void ViewProvider::unsetEdit(int ModNum)
     if (previouslyShownViewProvider) {
         previouslyShownViewProvider->show();
     }
+    restoreVisibility();
 
     if (ModNum == ViewProvider::Default) {
         // when pressing ESC make sure to close the dialog
@@ -241,6 +247,44 @@ void ViewProvider::unsetEdit(int ModNum)
     else {
         PartGui::ViewProviderPart::unsetEdit(ModNum);
     }
+}
+
+void ViewProvider::rememberVisibility()
+{
+    std::vector<App::DocumentObject*> objects {getObject()};
+    auto* feature = getObject<PartDesign::Feature>();
+    if (auto* base = feature ? feature->getBaseObject(/*silent=*/true) : nullptr) {
+        objects.push_back(base);
+        // Showing a Body feature hides its siblings, so the whole Body must be restored
+        if (auto* body = PartDesign::Body::findBodyOf(base)) {
+            objects.push_back(body);
+            const auto& group = body->Group.getValues();
+            objects.insert(objects.end(), group.begin(), group.end());
+        }
+    }
+
+    for (auto* object : objects) {
+        if (auto* viewProvider = Gui::Application::Instance->getViewProvider(object)) {
+            visibilityBeforeEdit.emplace_back(App::DocumentObjectT(object), viewProvider->isShow());
+        }
+    }
+}
+
+void ViewProvider::restoreVisibility()
+{
+    // Hide first: a later show() of a Body feature must win over its siblings
+    for (bool shown : {false, true}) {
+        for (const auto& [objectT, visible] : visibilityBeforeEdit) {
+            auto* object = objectT.getObject();
+            auto* viewProvider = object ? Gui::Application::Instance->getViewProvider(object)
+                                        : nullptr;
+            // Skip unchanged objects: ViewProviderBody::show() would reveal a hidden Tip
+            if (viewProvider && visible == shown && viewProvider->isShow() != visible) {
+                shown ? viewProvider->show() : viewProvider->hide();
+            }
+        }
+    }
+    visibilityBeforeEdit.clear();
 }
 
 void ViewProvider::attachPreview()
@@ -396,7 +440,7 @@ void ViewProvider::showPreviousFeature(bool enable)
     PartDesign::Feature* feature {getObject<PartDesign::Feature>()};
     PartDesign::Feature* baseFeature {nullptr};
 
-    ViewProvider* baseFeatureViewProvider {nullptr};
+    Gui::ViewProvider* baseFeatureViewProvider {nullptr};
 
     if (!feature) {
         return;
@@ -407,6 +451,19 @@ void ViewProvider::showPreviousFeature(bool enable)
         baseFeatureViewProvider = freecad_cast<ViewProvider*>(
             Gui::Application::Instance->getViewProvider(baseFeature)
         );
+    }
+    // Outside a Body there is no BaseFeature, so show the object the feature is built from
+    else if (!getBodyViewProvider()) {
+        if (auto* baseObject = feature->getBaseObject(/*silent=*/true)) {
+            baseFeatureViewProvider = Gui::Application::Instance->getViewProvider(baseObject);
+            // A feature in a hidden Body is not drawn, so show the Body too
+            auto* body = PartDesign::Body::findBodyOf(baseObject);
+            auto* bodyViewProvider = body ? Gui::Application::Instance->getViewProvider(body)
+                                          : nullptr;
+            if (enable && bodyViewProvider) {
+                bodyViewProvider->show();
+            }
+        }
     }
 
     if (!baseFeatureViewProvider) {
