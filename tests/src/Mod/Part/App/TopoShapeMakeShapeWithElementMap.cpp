@@ -7,7 +7,6 @@
 #include "src/App/InitApplication.h"
 #include "PartTestHelpers.h"
 #include <Mod/Part/App/TopoShape.h>
-#include <Mod/Part/App/TopoShapeOpCode.h>
 
 #include <TopoDS_Vertex.hxx>
 #include <TopoDS_Edge.hxx>
@@ -355,13 +354,4 @@ TEST_F(TopoShapeMakeShapeWithElementMapTests, findMakerOpInElementMap)
         //                      -1);  // ... we check that there's the "MAK" OpCode
         //}
     }
-}
-
-std::string composeTagInfo(const MappedElement& element, const TopoShape& shape)
-{
-    std::string elementNameStr {element.name.constPostfix()};
-    std::string tagInfo = POSTFIX_TAG + std::to_string(shape.Tag);
-    tagInfo += ":" + std::to_string(elementNameStr.substr(0, elementNameStr.find(tagInfo)).length());
-
-    return tagInfo;
 }
