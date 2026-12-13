@@ -156,12 +156,26 @@ def moveToGroup(group):
     Place the selected objects in the chosen group.
     """
 
-    for obj in Gui.Selection.getSelection():
+    for child in Gui.Selection.getSelection():
         try:
+            if hasattr(group, "addObject"):
+                group.addObject(child)
+            elif hasattr(group, "Proxy") and hasattr(group.Proxy, "addObject"):
+                group.Proxy.addObject(group, child)
             # retrieve group's visibility
-            obj.ViewObject.Visibility = group.ViewObject.Visibility
-            group.addObject(obj)
-
+            child.ViewObject.Visibility = group.ViewObject.Visibility
+            # Child is automatically removed from an old group if both groups have App::GroupExtension.
+            # The code below is there for other cases such as Arch_Space objects.
+            for parent in child.InList:
+                if (
+                    parent != group
+                    and child in getattr(parent, "Group", [])
+                    and utils.get_type(parent) != "Layer"
+                ):
+                    if hasattr(parent, "removeObject"):
+                        parent.removeObject(child)
+                    elif hasattr(parent, "Proxy") and hasattr(parent.Proxy, "removeObject"):
+                         parent.Proxy.removeObject(parent, child)
         except Exception:
             pass
 
