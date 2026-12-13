@@ -1236,11 +1236,15 @@ FemPostScalarClipFilter::FemPostScalarClipFilter()
     : FemPostFilter()
 {
 
-    ADD_PROPERTY_TYPE(Value, (0), "Clip", App::Prop_None, "The scalar value used to clip the selected field");
+    ADD_PROPERTY_TYPE(
+        Value,
+        (0.0),
+        "Clip",
+        App::Prop_None,
+        "The scalar value used to clip the selected field"
+    );
     ADD_PROPERTY_TYPE(Scalars, (long(0)), "Clip", App::Prop_None, "The field used to clip");
     ADD_PROPERTY_TYPE(InsideOut, (false), "Clip", App::Prop_None, "Invert the clip direction");
-
-    Value.setConstraints(&m_constraints);
 
     FilterPipeline clip;
     m_clipper = vtkSmartPointer<vtkTableBasedClipDataSet>::New();
@@ -1273,7 +1277,9 @@ DocumentObjectExecReturn* FemPostScalarClipFilter::execute()
     }
 
     // recalculate the filter
-    return Fem::FemPostFilter::execute();
+    auto* ret = Fem::FemPostFilter::execute();
+    updateScalarRange();
+    return ret;
 }
 
 void FemPostScalarClipFilter::onChanged(const Property* prop)
@@ -1292,10 +1298,27 @@ void FemPostScalarClipFilter::onChanged(const Property* prop)
             vtkDataObject::FIELD_ASSOCIATION_POINTS,
             Scalars.getValueAsString()
         );
-        setConstraintForField();
+        updateScalarRange();
     }
 
     Fem::FemPostFilter::onChanged(prop);
+}
+
+void FemPostScalarClipFilter::handleChangedPropertyType(
+    Base::XMLReader& reader,
+    const char* TypeName,
+    App::Property* prop
+)
+{
+    // Value changed from PropertyFloatConstraint to PropertyFloat so thresholds are not clamped.
+    if (prop == &Value && strcmp(TypeName, "App::PropertyFloatConstraint") == 0) {
+        App::PropertyFloatConstraint valueProperty;
+        valueProperty.Restore(reader);
+        Value.setValue(valueProperty.getValue());
+    }
+    else {
+        FemPostFilter::handleChangedPropertyType(reader, TypeName, prop);
+    }
 }
 
 short int FemPostScalarClipFilter::mustExecute() const
@@ -1308,13 +1331,17 @@ short int FemPostScalarClipFilter::mustExecute() const
     }
 }
 
-void FemPostScalarClipFilter::setConstraintForField()
+std::pair<double, double> FemPostScalarClipFilter::getScalarRange() const
+{
+    return {m_scalarMin, m_scalarMax};
+}
+
+void FemPostScalarClipFilter::updateScalarRange()
 {
     vtkDataSet* dset = getInputData();
     if (!dset || !dset->GetPointData() || !Scalars.isValid()) {
-        m_constraints.LowerBound = 0;
-        m_constraints.UpperBound = 1;
-        m_constraints.StepSize = 1;
+        m_scalarMin = 0.0;
+        m_scalarMax = 1.0;
         return;
     }
 
@@ -1322,16 +1349,14 @@ void FemPostScalarClipFilter::setConstraintForField()
     // VTK cannot deliver data when the filer relies e.g. on a cut clip filter
     // whose value is set so that all data are cut
     if (!pdata) {
-        m_constraints.LowerBound = 0;
-        m_constraints.UpperBound = 1;
-        m_constraints.StepSize = 1;
+        m_scalarMin = 0.0;
+        m_scalarMax = 1.0;
         return;
     }
     double p[2];
     pdata->GetRange(p);
-    m_constraints.LowerBound = p[0];
-    m_constraints.UpperBound = p[1];
-    m_constraints.StepSize = (p[1] - p[0]) / 100.;
+    m_scalarMin = p[0];
+    m_scalarMax = p[1];
 }
 
 

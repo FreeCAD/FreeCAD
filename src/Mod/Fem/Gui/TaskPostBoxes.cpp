@@ -28,15 +28,22 @@
 #include <Inventor/nodes/SoCoordinate3.h>
 #include <Inventor/nodes/SoMarkerSet.h>
 
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <sstream>
 #include <limits>
+#include <string_view>
+#include <utility>
 #include <QApplication>
 #include <QMessageBox>
 #include <QMetaMethod>
+#include <QSignalBlocker>
 #include <QToolTip>
 
 #include <App/Document.h>
 #include <Base/Console.h>
+#include <Base/Quantity.h>
 #include <Base/UnitsApi.h>
 #include <Gui/Action.h>
 #include <Gui/Application.h>
@@ -45,6 +52,7 @@
 #include <Gui/Document.h>
 #include <Gui/Inventor/MarkerBitmaps.h>
 #include <Gui/MainWindow.h>
+#include <Gui/QuantitySpinBox.h>
 #include <Gui/View3DInventor.h>
 #include <Gui/View3DInventorViewer.h>
 #include <Mod/Fem/App/FemPostFilter.h>
@@ -72,6 +80,143 @@
 
 using namespace FemGui;
 using namespace Gui;
+
+namespace
+{
+
+const char* fieldUnitForName(std::string_view fieldName)
+{
+    using FieldUnitEntry = std::pair<std::string_view, const char*>;
+    static constexpr auto exactFieldUnits = std::to_array<FieldUnitEntry>({
+        // CCX names
+        {"von Mises Stress", "Pa"},
+        {"Tresca Stress", "Pa"},
+        {"Major Principal Stress", "Pa"},
+        {"Intermediate Principal Stress", "Pa"},
+        {"Minor Principal Stress", "Pa"},
+        {"Major Principal Stress Vector", "Pa"},
+        {"Intermediate Principal Stress Vector", "Pa"},
+        {"Minor Principal Stress Vector", "Pa"},
+        {"Stress xx component", "Pa"},
+        {"Stress xy component", "Pa"},
+        {"Stress xz component", "Pa"},
+        {"Stress yy component", "Pa"},
+        {"Stress yz component", "Pa"},
+        {"Stress zz component", "Pa"},
+        {"Displacement", "m"},
+        {"Displacement Magnitude", "m"},
+        {"Temperature", "K"},
+        // Elmer names
+        {"current density", "A/m^2"},
+        {"current density re", "A/m^2"},
+        {"current density im", "A/m^2"},
+        {"current density abs", "A/m^2"},
+        {"electric energy density", "J/m^3"},
+        {"electric field", "V/m"},
+        {"electric field re", "V/m"},
+        {"electric field im", "V/m"},
+        {"electric field abs", "V/m"},
+        {"electric flux", "A*s/m^2"},
+        {"electric force density", "N/m^2"},
+        {"harmonic loss linear", "W"},
+        {"harmonic loss quadratic", "W"},
+        {"joule heating", "J"},
+        {"nodal joule heating", "J"},
+        {"magnetic field strength", "A/m"},
+        {"magnetic field strength re", "A/m"},
+        {"magnetic field strength im", "A/m"},
+        {"magnetic field strength abs", "A/m"},
+        {"magnetic flux density", "T"},
+        {"magnetic flux density re", "T"},
+        {"magnetic flux density im", "T"},
+        {"magnetic flux density abs", "T"},
+        {"maxwell stress 1", "A*s/m^3"},
+        {"maxwell stress 2", "A*s/m^3"},
+        {"maxwell stress 3", "A*s/m^3"},
+        {"maxwell stress 4", "A*s/m^3"},
+        {"maxwell stress 5", "A*s/m^3"},
+        {"maxwell stress 6", "A*s/m^3"},
+        {"maxwell stress re 1", "A*s/m^3"},
+        {"maxwell stress re 2", "A*s/m^3"},
+        {"maxwell stress re 3", "A*s/m^3"},
+        {"maxwell stress re 4", "A*s/m^3"},
+        {"maxwell stress re 5", "A*s/m^3"},
+        {"maxwell stress re 6", "A*s/m^3"},
+        {"maxwell stress im 1", "A*s/m^3"},
+        {"maxwell stress im 2", "A*s/m^3"},
+        {"maxwell stress im 3", "A*s/m^3"},
+        {"maxwell stress im 4", "A*s/m^3"},
+        {"maxwell stress im 5", "A*s/m^3"},
+        {"maxwell stress im 6", "A*s/m^3"},
+        {"nodal force", "N"},
+        {"potential", "V"},
+        {"potential re", "V"},
+        {"potential im", "V"},
+        {"potential abs", "V"},
+        {"av", "V"},
+        {"av re", "V"},
+        {"av im", "V"},
+        {"av abs", "V"},
+        {"potential flux", "W/m^2"},
+        // potential loads are in Coulomb: https://www.elmerfem.org/forum/viewtopic.php?t=7780
+        {"potential loads", "C"},
+        {"temperature flux", "W/m^2"},
+    });
+
+    for (const auto& [name, unit] : exactFieldUnits) {
+        if (fieldName == name) {
+            return unit;
+        }
+    }
+
+    // Elmer EigenMode and vector-component field names carry suffixes, so match prefixes.
+    if (fieldName.starts_with("tresca") || fieldName.starts_with("vonmises")
+        || fieldName.starts_with("stress_") || fieldName.starts_with("principal stress")) {
+        return "Pa";
+    }
+    if (fieldName.starts_with("displacement")) {
+        return "m";
+    }
+    if (fieldName.starts_with("temperature")) {
+        return "K";
+    }
+    return "";
+}
+
+Base::Quantity scalarToQuantity(double scalarValue, const std::string& unitStr)
+{
+    if (unitStr.empty()) {
+        return Base::Quantity(scalarValue);
+    }
+    return Base::Quantity(scalarValue, unitStr);
+}
+
+double quantityToScalar(const Base::Quantity& quantity, const std::string& unitStr)
+{
+    if (unitStr.empty() || quantity.isDimensionless()) {
+        return quantity.getValue();
+    }
+    return quantity.getValueAs(Base::Quantity(1.0, unitStr));
+}
+
+QString formatScalarLabel(double scalarValue, const std::string& unitStr)
+{
+    if (unitStr.empty()) {
+        return QString::number(scalarValue);
+    }
+    return QString::fromStdString(Base::Quantity(scalarValue, unitStr).getUserString());
+}
+
+int sliderPercentForValue(double value, double min, double max)
+{
+    if (!std::isfinite(value) || !std::isfinite(min) || !std::isfinite(max) || max <= min) {
+        return 0;
+    }
+    const double scaled = std::clamp(((value - min) / (max - min)) * 100.0, 0.0, 100.0);
+    return static_cast<int>(std::lround(scaled));
+}
+
+}  // namespace
 
 // ***************************************************************************
 // point marker
@@ -1343,115 +1488,7 @@ void TaskPostDataAtPoint::onFieldActivated(int i)
     getObject<Fem::FemPostDataAtPointFilter>()->FieldName.setValue(FieldName);
 
     // Set the unit for the different known result types.
-
-    //  CCX names
-    if ((FieldName == "von Mises Stress") || (FieldName == "Tresca Stress")
-        || (FieldName == "Major Principal Stress") || (FieldName == "Intermediate Principal Stress")
-        || (FieldName == "Minor Principal Stress") || (FieldName == "Major Principal Stress Vector")
-        || (FieldName == "Intermediate Principal Stress Vector")
-        || (FieldName == "Minor Principal Stress Vector") || (FieldName == "Stress xx component")
-        || (FieldName == "Stress xy component") || (FieldName == "Stress xz component")
-        || (FieldName == "Stress yy component") || (FieldName == "Stress yz component")
-        || (FieldName == "Stress zz component")) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("Pa");
-    }
-    // The Elmer names are different. If there are EigenModes, the names are unique for
-    // every mode. Therefore we only check for the beginning of the name.
-    else if (
-        (FieldName.find("tresca", 0) == 0) || (FieldName.find("vonmises", 0) == 0)
-        || (FieldName.find("stress_", 0) == 0) || (FieldName.find("principal stress", 0) == 0)
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("Pa");
-    }
-    else if (
-        (FieldName == "current density") || (FieldName == "current density re")
-        || (FieldName == "current density im") || (FieldName == "current density abs")
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("A/m^2");
-    }
-    else if (
-        (FieldName == "Displacement") || (FieldName == "Displacement Magnitude")
-        || (FieldName.find("displacement", 0) == 0)
-    ) {  // Elmer name
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("m");
-    }
-    else if (FieldName == "electric energy density") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("J/m^3");
-    }
-    else if (
-        (FieldName == "electric field") || (FieldName == "electric field re")
-        || (FieldName == "electric field im") || (FieldName == "electric field abs")
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("V/m");
-    }
-    else if (FieldName == "electric flux") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("A*s/m^2");
-    }
-    else if (FieldName == "electric force density") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("N/m^2");
-    }
-    else if ((FieldName == "harmonic loss linear") || (FieldName == "harmonic loss quadratic")) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("W");
-    }
-    else if ((FieldName == "joule heating") || (FieldName == "nodal joule heating")) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("J");
-    }
-    else if (
-        (FieldName == "magnetic field strength") || (FieldName == "magnetic field strength re")
-        || (FieldName == "magnetic field strength im") || (FieldName == "magnetic field strength abs")
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("A/m");
-    }
-    else if (
-        (FieldName == "magnetic flux density") || (FieldName == "magnetic flux density re")
-        || (FieldName == "magnetic flux density im") || (FieldName == "magnetic flux density abs")
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("T");
-    }
-    else if (
-        (FieldName == "maxwell stress 1") || (FieldName == "maxwell stress 2")
-        || (FieldName == "maxwell stress 3") || (FieldName == "maxwell stress 4")
-        || (FieldName == "maxwell stress 5") || (FieldName == "maxwell stress 6")
-        || (FieldName == "maxwell stress re 1") || (FieldName == "maxwell stress re 2")
-        || (FieldName == "maxwell stress re 3") || (FieldName == "maxwell stress re 4")
-        || (FieldName == "maxwell stress re 5") || (FieldName == "maxwell stress re 6")
-        || (FieldName == "maxwell stress im 1") || (FieldName == "maxwell stress im 2")
-        || (FieldName == "maxwell stress im 3") || (FieldName == "maxwell stress im 4")
-        || (FieldName == "maxwell stress im 5") || (FieldName == "maxwell stress im 6")
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("As/m^3");
-    }
-    else if (FieldName == "nodal force") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("N");
-    }
-    else if (
-        (FieldName == "potential") || (FieldName == "potential re") || (FieldName == "potential im")
-        || (FieldName == "potential abs") || (FieldName == "av") || (FieldName == "av re")
-        || (FieldName == "av im") || (FieldName == "av abs")
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("V");
-    }
-    else if (FieldName == "potential flux") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("W/m^2");
-    }
-    // potential loads are in Coulomb: https://www.elmerfem.org/forum/viewtopic.php?t=7780
-    else if (FieldName == "potential loads") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("C");
-    }
-    else if (
-        // CalculiX name
-        FieldName == "Temperature" ||
-        // Elmer name
-        ((FieldName.find("temperature", 0) == 0) && (FieldName != "temperature flux"))
-    ) {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("K");
-    }
-    else if (FieldName == "temperature flux") {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("W/m^2");
-    }
-    else {
-        getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue("");
-    }
+    getObject<Fem::FemPostDataAtPointFilter>()->Unit.setValue(fieldUnitForName(FieldName));
 
     auto pointValue = getObject<Fem::FemPostDataAtPointFilter>()->PointData[0];
     showValue(pointValue, getObject<Fem::FemPostDataAtPointFilter>()->Unit.getValue());
@@ -1955,29 +1992,10 @@ TaskPostScalarClip::TaskPostScalarClip(ViewProviderFemPostScalarClip* view, QWid
     setupConnections();
 
     // load the default values
-    updateEnumerationList(getTypedObject<Fem::FemPostScalarClipFilter>()->Scalars, ui->Scalar);
-    ui->InsideOut->setChecked(getObject<Fem::FemPostScalarClipFilter>()->InsideOut.getValue());
-    App::PropertyFloatConstraint& scalar_prop = getObject<Fem::FemPostScalarClipFilter>()->Value;
-    double scalar_factor = scalar_prop.getValue();
-
-    // set spinbox scalar_factor, don't forget to sync the slider
-    ui->Value->blockSignals(true);
-    ui->Value->setValue(scalar_factor);
-    ui->Value->blockSignals(false);
-
-    // sync the slider
-    // slider min = 0%, slider max = 100%
-    //
-    //                 scalar_factor
-    // slider_value = --------------- x 100
-    //                      max
-    //
-    double max = scalar_prop.getConstraints()->UpperBound;
-    int slider_value = (scalar_factor / max) * 100.;
-    ui->Slider->blockSignals(true);
-    ui->Slider->setValue(slider_value);
-    ui->Slider->blockSignals(false);
-    Base::Console().log("init: scalar_factor, slider_value: {}, {}: \n", scalar_factor, slider_value);
+    auto* filter = getTypedObject<Fem::FemPostScalarClipFilter>();
+    updateEnumerationList(filter->Scalars, ui->Scalar);
+    ui->InsideOut->setChecked(filter->InsideOut.getValue());
+    updateFieldRangeAndValue();
 }
 
 TaskPostScalarClip::~TaskPostScalarClip() = default;
@@ -1987,7 +2005,7 @@ void TaskPostScalarClip::setupConnections()
     connect(ui->Slider, &QSlider::valueChanged, this, &TaskPostScalarClip::onSliderValueChanged);
     connect(
         ui->Value,
-        qOverload<double>(&QDoubleSpinBox::valueChanged),
+        qOverload<const Base::Quantity&>(&Gui::QuantitySpinBox::valueChanged),
         this,
         &TaskPostScalarClip::onValueValueChanged
     );
@@ -2003,61 +2021,69 @@ void TaskPostScalarClip::setupConnections()
 void TaskPostScalarClip::applyPythonCode()
 {}
 
+std::string TaskPostScalarClip::activeFieldUnit() const
+{
+    const auto* filter = getObject<Fem::FemPostScalarClipFilter>();
+    if (!filter || !filter->Scalars.isValid()) {
+        return {};
+    }
+    return fieldUnitForName(filter->Scalars.getValueAsString());
+}
+
+void TaskPostScalarClip::updateFieldRangeAndValue()
+{
+    const auto* filter = getObject<Fem::FemPostScalarClipFilter>();
+    const auto [min, max] = filter->getScalarRange();
+    const double scalarValue = filter->Value.getValue();
+    const std::string unitStr = activeFieldUnit();
+
+    ui->Minimum->setText(formatScalarLabel(min, unitStr));
+    ui->Maximum->setText(formatScalarLabel(max, unitStr));
+
+    {
+        const QSignalBlocker spinBlocker(ui->Value);
+        ui->Value->setValue(scalarToQuantity(scalarValue, unitStr));
+        ui->Value->setSingleStep(unitStr.empty() && max > min ? (max - min) / 100.0 : 1.0);
+    }
+
+    {
+        const QSignalBlocker sliderBlocker(ui->Slider);
+        ui->Slider->setValue(sliderPercentForValue(scalarValue, min, max));
+    }
+}
+
 void TaskPostScalarClip::onScalarCurrentIndexChanged(int idx)
 {
     getObject<Fem::FemPostScalarClipFilter>()->Scalars.setValue(idx);
     recompute();
-
-    // update constraints and values
-    App::PropertyFloatConstraint& scalar_prop = getObject<Fem::FemPostScalarClipFilter>()->Value;
-    double scalar_factor = scalar_prop.getValue();
-    double min = scalar_prop.getConstraints()->LowerBound;
-    double max = scalar_prop.getConstraints()->UpperBound;
-
-    ui->Maximum->setText(QString::number(min));
-    ui->Minimum->setText(QString::number(max));
-
-    // set scalar_factor, don't forget to sync the slider
-    ui->Value->blockSignals(true);
-    ui->Value->setValue(scalar_factor);
-    ui->Value->blockSignals(false);
-
-    // sync the slider
-    ui->Slider->blockSignals(true);
-    int slider_value = (scalar_factor / max) * 100.;
-    ui->Slider->setValue(slider_value);
-    ui->Slider->blockSignals(false);
+    updateFieldRangeAndValue();
 }
 
 void TaskPostScalarClip::onSliderValueChanged(int v)
 {
-    App::PropertyFloatConstraint& value = getObject<Fem::FemPostScalarClipFilter>()->Value;
-    double val = value.getConstraints()->LowerBound * (1 - double(v) / 100.)
-        + double(v) / 100. * value.getConstraints()->UpperBound;
+    auto* filter = getObject<Fem::FemPostScalarClipFilter>();
+    const auto [min, max] = filter->getScalarRange();
+    const double ratio = static_cast<double>(v) / 100.0;
+    const double val = min * (1.0 - ratio) + ratio * max;
 
-    value.setValue(val);
+    filter->Value.setValue(val);
     recompute();
 
-    // don't forget to sync the spinbox
-    ui->Value->blockSignals(true);
-    ui->Value->setValue(val);
-    ui->Value->blockSignals(false);
+    const QSignalBlocker spinBlocker(ui->Value);
+    ui->Value->setValue(scalarToQuantity(val, activeFieldUnit()));
 }
 
-void TaskPostScalarClip::onValueValueChanged(double v)
+void TaskPostScalarClip::onValueValueChanged(const Base::Quantity& q)
 {
-    App::PropertyFloatConstraint& value = getObject<Fem::FemPostScalarClipFilter>()->Value;
-    value.setValue(v);
+    auto* filter = getObject<Fem::FemPostScalarClipFilter>();
+    const double val = quantityToScalar(q, activeFieldUnit());
+
+    filter->Value.setValue(val);
     recompute();
 
-    // don't forget to sync the slider
-    ui->Slider->blockSignals(true);
-    ui->Slider->setValue(
-        int(((v - value.getConstraints()->LowerBound)
-             / (value.getConstraints()->UpperBound - value.getConstraints()->LowerBound))
-            * 100.)
-    );
-    ui->Slider->blockSignals(false);
+    const auto [min, max] = filter->getScalarRange();
+    const QSignalBlocker sliderBlocker(ui->Slider);
+    ui->Slider->setValue(sliderPercentForValue(val, min, max));
 }
 
 void TaskPostScalarClip::onInsideOutToggled(bool val)

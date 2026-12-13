@@ -33,6 +33,10 @@
 #include "ViewProviderFemPostFunction.h"
 
 class QComboBox;
+namespace Base
+{
+class Quantity;
+}
 class Ui_TaskPostDisplay;
 class Ui_TaskPostCalculator;
 class Ui_TaskPostClip;
@@ -531,8 +535,10 @@ public:
 
 private:
     void setupConnections();
+    std::string activeFieldUnit() const;
+    void updateFieldRangeAndValue();
     void onSliderValueChanged(int v);
-    void onValueValueChanged(double v);
+    void onValueValueChanged(const Base::Quantity& q);
     void onScalarCurrentIndexChanged(int idx);
     void onInsideOutToggled(bool val);
 

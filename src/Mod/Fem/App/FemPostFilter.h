@@ -24,6 +24,8 @@
 
 #pragma once
 
+#include <utility>
+
 #include <vtkArrayCalculator.h>
 #include <vtkContourFilter.h>
 #include <vtkSmoothPolyDataFilter.h>
@@ -341,7 +343,7 @@ public:
     ~FemPostScalarClipFilter() override;
 
     App::PropertyBool InsideOut;
-    App::PropertyFloatConstraint Value;
+    App::PropertyFloat Value;
     App::PropertyEnumeration Scalars;
 
     const char* getViewProviderName() const override
@@ -349,16 +351,23 @@ public:
         return "FemGui::ViewProviderFemPostScalarClip";
     }
     short int mustExecute() const override;
+    std::pair<double, double> getScalarRange() const;
 
 protected:
     App::DocumentObjectExecReturn* execute() override;
     void onChanged(const App::Property* prop) override;
-    void setConstraintForField();
+    void handleChangedPropertyType(
+        Base::XMLReader& reader,
+        const char* TypeName,
+        App::Property* prop
+    ) override;
+    void updateScalarRange();
 
 private:
     vtkSmartPointer<vtkTableBasedClipDataSet> m_clipper;
     App::Enumeration m_scalarFields;
-    App::PropertyFloatConstraint::Constraints m_constraints;
+    double m_scalarMin = 0.0;
+    double m_scalarMax = 1.0;
 };
 
 

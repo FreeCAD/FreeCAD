@@ -146,7 +146,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QDoubleSpinBox" name="Value">
+      <widget class="Gui::QuantitySpinBox" name="Value">
        <property name="sizePolicy">
         <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
          <horstretch>0</horstretch>
@@ -161,15 +161,6 @@
        </property>
        <property name="keyboardTracking">
         <bool>false</bool>
-       </property>
-       <property name="decimals">
-        <number>3</number>
-       </property>
-       <property name="minimum">
-        <double>-999999999.000000000000000</double>
-       </property>
-       <property name="maximum">
-        <double>999999999.000000000000000</double>
        </property>
       </widget>
      </item>
@@ -217,6 +208,13 @@
   <zorder>line</zorder>
   <zorder>line_2</zorder>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Gui::QuantitySpinBox</class>
+   <extends>QAbstractSpinBox</extends>
+   <header>Gui/QuantitySpinBox.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

@@ -400,6 +400,7 @@ SET(FemTestsApp_SRCS
     femtest/app/test_mesh.py
     femtest/app/test_object.py
     femtest/app/test_open.py
+    femtest/app/test_post_filter.py
     femtest/app/test_result.py
     femtest/app/test_security.py
     femtest/app/test_solver_elmer.py
@@ -754,6 +755,7 @@ endif(BUILD_FEM_VTK_PYTHON)
 SET(FemGuiTests_SRCS
     femtest/gui/__init__.py
     femtest/gui/test_open.py
+    femtest/gui/test_post_filter.py
 )
 
 SET(FemGuiUtils_SRCS
