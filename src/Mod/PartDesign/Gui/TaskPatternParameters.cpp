@@ -175,7 +175,8 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
             this,
             &point->PointObject,
             &point->RelativeToFirst,
-            &point->OriginPointIndex
+            &point->OriginPointIndex,
+            &point->DistanceBasedIndex
         );
     }
     else if (auto* path = freecad_cast<PartDesign::PathPattern*>(getObject())) {

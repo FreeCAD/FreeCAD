@@ -460,18 +460,18 @@ PathPatternExtension::PathPatternExtension()
         "Reverse the tangent axis' direction."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
-        OriginPointIndex,
-        (0),
-        "PathPattern",
-        App::Prop_None,
-        "The origin point index, used for the identity transformation."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
         RelativeToFirst,
         (false),
         "PathPattern",
         App::Prop_None,
         "Moves all transformations relative to the first one."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
+        OriginPointIndex,
+        (0),
+        "PathPattern",
+        App::Prop_None,
+        "The origin point index, used for the identity transformation."
     );
     updatePropertyStatus();
 }
@@ -654,7 +654,7 @@ short PathPatternExtension::extensionMustExecute()
 
 void PathPatternExtension::extensionOnChanged(const App::Property* prop)
 {
-    if (prop == &SpacingMode || prop == &Align) {
+    if (prop == &SpacingMode || prop == &Align || prop == &RelativeToFirst) {
         updatePropertyStatus();
     }
     App::DocumentObjectExtension::extensionOnChanged(prop);
@@ -669,6 +669,7 @@ void PathPatternExtension::updatePropertyStatus()
     FlipVerticalAxis.setStatus(App::Property::Hidden, !Align.getValue());
     TangentAxis.setStatus(App::Property::Hidden, !Align.getValue());
     FlipTangentAxis.setStatus(App::Property::Hidden, !Align.getValue());
+    OriginPointIndex.setStatus(App::Property::Hidden, !RelativeToFirst.getValue());
 }
 
 std::optional<gp_Ax2> PathPatternExtension::getAxis(const App::PropertyLinkSub& property) const
