@@ -270,17 +270,9 @@ QWidget* PropertyItemDelegate::createEditor(
 
     auto parentEditor = qobject_cast<PropertyEditor*>(this->parent());
     auto createEditor = [this, childItem, parent]() {
-        // Can't use a terniary here because the lambdas have different types.
-        if (qobject_cast<PropertyBoolItem*>(childItem)) {
-            // Boolean properties use a checkbox that is basically artificial
-            // (it is not rendered).  Therefore, the callback is handled in
-            // eventFilter()
-            return childItem->createEditor(parent, []() noexcept {});
-        }
-        if (childItem->commitOnEditorClose()) {
-            // These items are committed in setModelData() when the editor
-            // closes, so don't update the property on every change.
-            return childItem->createEditor(parent, []() noexcept {});
+        // Checkboxes commit in eventFilter(), string edits in setModelData() on close.
+        if (qobject_cast<PropertyBoolItem*>(childItem) || childItem->commitOnEditorClose()) {
+            return childItem->createEditor(parent, {});
         }
         return childItem->createEditor(parent, [this]() {
             const_cast<PropertyItemDelegate*>(this)->valueChanged();  // NOLINT

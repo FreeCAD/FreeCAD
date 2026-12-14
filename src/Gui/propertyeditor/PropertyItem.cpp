@@ -856,7 +856,9 @@ QWidget* PropertyStringItem::createEditor(
 {
     auto le = new ExpLineEdit(parent);
     le->setFrame(static_cast<bool>(frameOption));
-    QObject::connect(le, &ExpLineEdit::textChanged, method);
+    if (method) {
+        QObject::connect(le, &ExpLineEdit::textChanged, method);
+    }
     if (isBound()) {
         le->bind(getPath());
         le->setAutoApply(autoApply());
@@ -1419,11 +1421,13 @@ QWidget* PropertyBoolItem::
     createEditor(QWidget* parent, const std::function<void()>& method, FrameOption /*frameOption*/) const
 {
     auto checkbox = new QCheckBox(parent);
+    if (method) {
 #if QT_VERSION < QT_VERSION_CHECK(6, 7, 0)
-    QObject::connect(checkbox, &QCheckBox::stateChanged, method);
+        QObject::connect(checkbox, &QCheckBox::stateChanged, method);
 #else
-    QObject::connect(checkbox, &QCheckBox::checkStateChanged, method);
+        QObject::connect(checkbox, &QCheckBox::checkStateChanged, method);
 #endif
+    }
 
     return checkbox;
 }
