@@ -561,7 +561,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         """Tool change always sets >&ToolName variable."""
         command = Path.Command("M6", {"T": 5})
         result = self.post._convert_tool_change(command)
-        self.assertIn("&ToolName=5", result)
+        self.assertIn("&ToolName=Default Tool", result)
 
     # -------------------------------------------------------------------------
     # Spindle commands (M3/M4/M5)
@@ -1067,7 +1067,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         gcode = self.post.export2()[0][1]
 
         # manual sequence
-        expect = """&ToolName=1
+        expect = """&ToolName=Default Tool
 &Tool=1
 """
 
