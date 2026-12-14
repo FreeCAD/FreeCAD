@@ -1836,12 +1836,12 @@ public:
 };
 
 //===========================================================================
-// Std_ViewDock
+// Std_ViewDocked
 //===========================================================================
 DEF_STD_CMD_A(StdViewDock)
 
 StdViewDock::StdViewDock()
-    : Command("Std_ViewDock")
+    : Command("Std_ViewDocked")
 {
     sGroup = "Standard-View";
     sMenuText = QT_TR_NOOP("&Docked");
@@ -1850,7 +1850,6 @@ StdViewDock::StdViewDock()
     );
     sWhatsThis = "Std_ViewDock";
     sStatusTip = sToolTipText;
-    sAccel = "V, D";
     eType = Alter3DView;
     bCanLog = false;
 }
@@ -1881,7 +1880,6 @@ StdViewUndock::StdViewUndock()
     );
     sWhatsThis = "Std_ViewUndock";
     sStatusTip = sToolTipText;
-    sAccel = "V, U";
     eType = Alter3DView;
     bCanLog = false;
 }
@@ -1965,9 +1963,39 @@ bool StdViewFullscreen::isActive()
 }
 
 //===========================================================================
+// Std_ViewDock
+//===========================================================================
+DEF_STD_CMD_A(StdViewToggleDock)
+
+StdViewToggleDock::StdViewToggleDock()
+    : Command("Std_ViewDock")
+{
+    sGroup = "Standard-View";
+    sMenuText = QT_TR_NOOP("Toggle Docking");
+    sToolTipText = QT_TR_NOOP("Switches the active document view between docked and undocked");
+    sStatusTip = sToolTipText;
+    sWhatsThis = "Std_ViewDock";
+    sAccel = "V, D";
+    eType = Alter3DView;
+    bCanLog = false;
+}
+
+void StdViewToggleDock::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+}
+
+bool StdViewToggleDock::isActive()
+{
+    return getMainWindow()->activeWindow() != nullptr;
+}
+
+//===========================================================================
 // Std_ViewDockUndockFullscreen
 //===========================================================================
 DEF_STD_CMD_AC(StdViewDockUndockFullscreen)
+
+constexpr int toggleDockingAction = MDIView::FullScreen + 1;
 
 StdViewDockUndockFullscreen::StdViewDockUndockFullscreen()
     : Command("Std_ViewDockUndockFullscreen")
@@ -1985,6 +2013,7 @@ StdViewDockUndockFullscreen::StdViewDockUndockFullscreen()
     rcCmdMgr.addCommand(new StdViewDock());
     rcCmdMgr.addCommand(new StdViewUndock());
     rcCmdMgr.addCommand(new StdViewFullscreen());
+    rcCmdMgr.addCommand(new StdViewToggleDock());
 }
 
 Action* StdViewDockUndockFullscreen::createAction()
@@ -1994,25 +2023,37 @@ Action* StdViewDockUndockFullscreen::createAction()
     pcAction->setText(QCoreApplication::translate(this->className(), getMenuText()));
 
     CommandManager& rcCmdMgr = Application::Instance->commandManager();
-    Command* cmdD = rcCmdMgr.getCommandByName("Std_ViewDock");
+    Command* cmdD = rcCmdMgr.getCommandByName("Std_ViewDocked");
     Command* cmdU = rcCmdMgr.getCommandByName("Std_ViewUndock");
     Command* cmdF = rcCmdMgr.getCommandByName("Std_ViewFullscreen");
     cmdD->addToGroup(pcAction, true);
     cmdU->addToGroup(pcAction, true);
     cmdF->addToGroup(pcAction, true);
+    rcCmdMgr.getCommandByName("Std_ViewDock")->addToGroup(pcAction);
 
     return pcAction;
 }
 
 void StdViewDockUndockFullscreen::activated(int iMsg)
 {
-    MDIView* view = getMainWindow()->activeWindow();
-    if (!view) {  // no active view
+    auto* mainWindow = getMainWindow();
+    MDIView* view = mainWindow->activeWindow();
+    if (!view) {
         return;
     }
 
+    if (iMsg == MDIView::Child && view->currentViewMode() == MDIView::Child
+        && triggerSource() == TriggerChildAction) {
+        // Opening the main window menu can activate a docked tab.
+        if (auto* undocked = mainWindow->lastActiveUndockedView()) {
+            view = undocked;
+        }
+    }
+
     const auto oldmode = view->currentViewMode();
-    auto mode = (MDIView::ViewMode)iMsg;
+    auto mode = iMsg == toggleDockingAction
+        ? (oldmode == MDIView::Child ? MDIView::TopLevel : MDIView::Child)
+        : static_cast<MDIView::ViewMode>(iMsg);
 
     // Pressing the same button again toggles the view back to docked.
     if (mode == oldmode) {

@@ -27,6 +27,8 @@
 #include <QEvent>
 #include <QCloseEvent>
 #include <QMdiSubWindow>
+#include <QMenu>
+#include <QMenuBar>
 #include <QPrintDialog>
 #include <QPrintPreviewDialog>
 #include <QPrinter>
@@ -42,6 +44,7 @@
 #include "MDIView.h"
 #include "MDIViewPy.h"
 #include "Application.h"
+#include "Command.h"
 #include "Document.h"
 #include "FileDialog.h"
 #include "MainWindow.h"
@@ -448,6 +451,21 @@ void MDIView::setCurrentViewMode(ViewMode mode)
     else if (oldmode == TopLevel) {
         // backup maximize state for top-level mode
         wstate = windowState();
+    }
+
+    const auto undockedMenuName = QStringLiteral("UndockedDocumentMenuBar");
+    if (mode == TopLevel && !menuWidget() && !getMainWindow()->menuBar()->isNativeMenuBar()) {
+        // Opening the main window's menu can activate a different document view.
+        auto* bar = menuBar();
+        bar->setObjectName(undockedMenuName);
+        bar->setNativeMenuBar(false);
+        auto* viewMenu = bar->addMenu(QCoreApplication::translate("Workbench", "&View"));
+        Application::Instance->commandManager()
+            .getCommandByName("Std_ViewDockUndockFullscreen")
+            ->addTo(viewMenu);
+    }
+    else if (auto* menu = menuWidget(); menu && menu->objectName() == undockedMenuName) {
+        setMenuWidget(nullptr);
     }
 
     switch (mode) {

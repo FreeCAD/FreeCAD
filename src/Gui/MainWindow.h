@@ -151,6 +151,7 @@ public:
      * Returns the active MDI window or 0 if there is none.
      */
     MDIView* activeWindow() const;
+    MDIView* lastActiveUndockedView() const;
     /**
      * Sets the active window to \a view.
      */

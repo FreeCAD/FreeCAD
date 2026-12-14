@@ -31,7 +31,7 @@ import zipfile
 
 import FreeCAD
 import FreeCADGui
-from PySide6 import QtCore, QtWidgets
+from PySide6 import QtCore, QtGui, QtWidgets
 
 # ---------------------------------------------------------------------------
 # define the functions to test the FreeCAD Gui Document code
@@ -113,6 +113,99 @@ class TestGuiDocument(unittest.TestCase):
         with zipfile.ZipFile(target_path, "r") as target:
             self.assertIn("Document.xml", target.namelist())
             self.assertNotIn("GuiDocument.xml", target.namelist())
+
+    def _documentWindowAction(self, menu_bar, name):
+        return next(
+            action
+            for menu in menu_bar.findChildren(QtWidgets.QMenu)
+            for action in menu.actions()
+            if action.objectName() == name
+        )
+
+    def _undockedWindow(self, document):
+        return next(
+            (
+                window
+                for window in QtWidgets.QApplication.topLevelWidgets()
+                if window.inherits("Gui::MDIView")
+                and window.isVisible()
+                and window.windowTitle().startswith(document.Label)
+            ),
+            None,
+        )
+
+    def _undockNewDocument(self, name):
+        document = FreeCAD.newDocument(name)
+        self.addCleanup(FreeCAD.closeDocument, document.Name)
+        FreeCADGui.runCommand("Std_ViewDockUndockFullscreen", 1)
+        FreeCADGui.updateGui()
+        return document
+
+    def testDockFromUndockedDocumentMenu(self):
+        menu_bar = FreeCADGui.getMainWindow().menuBar()
+        self.addCleanup(menu_bar.setNativeMenuBar, menu_bar.isNativeMenuBar())
+        menu_bar.setNativeMenuBar(False)
+
+        detached_doc = self._undockNewDocument("UndockedDoc")
+        detached_window = self._undockedWindow(detached_doc)
+        self.assertIsNotNone(detached_window)
+        detached_menu_bar = detached_window.menuWidget()
+        self.assertIsNotNone(detached_menu_bar)
+        dock = self._documentWindowAction(detached_menu_bar, "Std_ViewDocked")
+
+        QtWidgets.QApplication.setActiveWindow(detached_window)
+        self.assertEqual(FreeCAD.ActiveDocument.Name, detached_doc.Name)
+        dock.trigger()
+        FreeCADGui.updateGui()
+
+        self.assertIsNone(self._undockedWindow(detached_doc))
+
+    def testDockFromMainMenuAfterFocusChanges(self):
+        main_window = FreeCADGui.getMainWindow()
+        mdi_area = main_window.findChild(QtWidgets.QMdiArea)
+        first_tab = mdi_area.activeSubWindow()
+        first_detached = self._undockNewDocument("FirstUndocked")
+        second_detached = self._undockNewDocument("SecondUndocked")
+        first_window = self._undockedWindow(first_detached)
+        self.assertIsNotNone(first_window)
+
+        QtWidgets.QApplication.setActiveWindow(first_window)
+        self.assertEqual(FreeCAD.ActiveDocument.Name, first_detached.Name)
+        QtWidgets.QApplication.setActiveWindow(main_window)
+        mdi_area.setActiveSubWindow(first_tab)
+        self.assertEqual(FreeCAD.ActiveDocument.Name, self.doc.Name)
+
+        undock = self._documentWindowAction(main_window.menuBar(), "Std_ViewUndock")
+        dock = undock.actionGroup().actions()[0]
+        dock.trigger()
+        FreeCADGui.updateGui()
+
+        self.assertIn(first_tab, mdi_area.subWindowList())
+        self.assertIsNone(self._undockedWindow(first_detached))
+        self.assertIsNotNone(self._undockedWindow(second_detached))
+
+    def testDockShortcutTogglesFocusedDocument(self):
+        main_window = FreeCADGui.getMainWindow()
+        menu_bar = main_window.menuBar()
+        toggle = self._documentWindowAction(menu_bar, "Std_ViewDock")
+        self.assertEqual(toggle.shortcut(), QtGui.QKeySequence("V, D"))
+
+        toggle.trigger()
+        FreeCADGui.updateGui()
+        detached_window = self._undockedWindow(self.doc)
+        self.assertIsNotNone(detached_window)
+
+        QtWidgets.QApplication.setActiveWindow(main_window)
+        QtWidgets.QApplication.setActiveWindow(detached_window)
+        FreeCADGui.updateGui()
+        toggle.trigger()
+        FreeCADGui.updateGui()
+        self.assertIsNone(self._undockedWindow(self.doc))
+        self.assertTrue(self._documentWindowAction(menu_bar, "Std_ViewUndock").shortcut().isEmpty())
+
+        self._documentWindowAction(menu_bar, "Std_ViewDocked").trigger()
+        FreeCADGui.updateGui()
+        self.assertIsNone(self._undockedWindow(self.doc))
 
     def testGetTreeRootObject(self):
         # Create objects at the root level

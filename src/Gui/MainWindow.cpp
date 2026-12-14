@@ -335,6 +335,7 @@ struct MainWindowP
     QTimer restoreStateTimer;
     QMdiArea* mdiArea;
     QPointer<MDIView> activeView;
+    QPointer<MDIView> lastActiveUndockedView;
     QSignalMapper* windowMapper;
     SplashScreen* splashscreen;
     StatusBarObserver* status;
@@ -1579,6 +1580,10 @@ void MainWindow::setActiveWindow(MDIView* view)
         return;
     }
 
+    if (d->activeView && d->activeView->currentViewMode() == MDIView::TopLevel) {
+        d->lastActiveUndockedView = d->activeView;
+    }
+
     d->activeView = view;
     Application::Instance->viewActivated(view);
 
@@ -1753,6 +1758,16 @@ MDIView* MainWindow::activeWindow() const
 {
     // each activated window notifies this main window when it is activated
     return d->activeView;
+}
+
+MDIView* MainWindow::lastActiveUndockedView() const
+{
+    auto* view = d->lastActiveUndockedView.data();
+    if (view && view->isVisible() && view->currentViewMode() == MDIView::TopLevel) {
+        return view;
+    }
+
+    return nullptr;
 }
 
 void MainWindow::closeEvent(QCloseEvent* e)
