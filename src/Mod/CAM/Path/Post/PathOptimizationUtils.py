@@ -65,6 +65,12 @@ def modal_axis(
                 elif previous_command is None or parameter not in previous_command.Parameters:
                     new_params[parameter] = value
 
+                elif (
+                    is_cycle_parameter
+                    and not previous_command.Annotations.get("PARAMETER_MODAL", False)
+                ):
+                    new_params[parameter] = value
+
                 elif previous_command.Parameters[parameter] != value:
                     new_params[parameter] = value
 
