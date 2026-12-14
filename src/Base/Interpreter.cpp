@@ -50,6 +50,7 @@
 #include "FCGlobal.h"
 #include "PyObjectBase.h"
 #include "Stream.h"
+#include "Tools.h"
 
 #ifdef FC_OS_WIN32
 # include <windows.h>
@@ -61,7 +62,6 @@
 
 using namespace Base;
 namespace fs = std::filesystem;
-using namespace std::string_literals;
 
 namespace
 {
@@ -69,19 +69,65 @@ namespace
 constexpr std::size_t pythonErrorTextSize = 2024;
 using PythonErrorText = std::array<char, pythonErrorTextSize>;
 
+#ifdef FC_OS_WIN32
+/// Text of a Win32 error code, for diagnostics.
+std::string formatWin32Error(DWORD error)
+{
+    LPWSTR buffer = nullptr;
+    const DWORD length = FormatMessageW(
+        FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+        nullptr,
+        error,
+        0,                                  // Default language
+        reinterpret_cast<LPWSTR>(&buffer),  // NOLINT
+        0,
+        nullptr
+    );
+    std::string text;
+    if (buffer != nullptr) {
+        if (length > 0) {
+            text = Tools::wstringToString({buffer, length});
+            // System messages end with a line break.
+            const auto end = text.find_last_not_of(" \t\r\n");
+            text.erase(end == std::string::npos ? 0 : end + 1);
+        }
+        LocalFree(buffer);
+    }
+    return text.empty() ? std::format("error {}", error) : std::format("{} (error {})", text, error);
+}
+#endif
+
+/// Throw with the reason the python library location could not be determined.
+[[noreturn]] void throwPythonEnvironmentError()
+{
+    constexpr const char* messageFormat = "Failed to configure python environment: {}";
+#ifdef FC_OS_WIN32
+    throw Base::RuntimeError(std::format(messageFormat, formatWin32Error(GetLastError())));
+#else
+    throw Base::RuntimeError(
+        std::format(messageFormat, "dladdr found no shared object for Py_Initialize")
+    );
+#endif
+}
+
 /// Locate libpython.so/dll/dylib dynamic library path on disk based on dynamic linking.
 fs::path getLibPythonDir()
 {
 #ifdef FC_OS_WIN32
-    HMODULE hModule = NULL;
-    GetModuleHandleExW(
-        GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-        reinterpret_cast<LPCWSTR>(&Py_Initialize),  // NOLINT
-        &hModule
-    );
-    wchar_t path[MAX_PATH];
-    GetModuleFileNameW(hModule, path, MAX_PATH);
-    return fs::path(path).parent_path();
+    constexpr DWORD flags = GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
+        | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT;
+    LPCWSTR moduleName = reinterpret_cast<LPCWSTR>(&Py_Initialize);  // NOLINT
+    HMODULE hModule = nullptr;
+    if (!GetModuleHandleExW(flags, moduleName, &hModule)) {
+        throwPythonEnvironmentError();
+    }
+    constexpr DWORD maxPathLength = 32768;  // MAX_PATH would truncate long paths
+    std::wstring path(maxPathLength, L'\0');
+    const DWORD length = GetModuleFileNameW(hModule, path.data(), maxPathLength);
+    if (length > 0 && length < maxPathLength) {
+        path.resize(length);
+        return fs::path(path).parent_path();
+    }
 #else
     // NOLINTNEXTLINE
     auto initAddr = reinterpret_cast<void*>(&Py_Initialize);
@@ -89,8 +135,8 @@ fs::path getLibPythonDir()
     if (dladdr(initAddr, &info)) {
         return fs::path(info.dli_fname).parent_path().lexically_normal();
     }
-    throw Base::RuntimeError("Failed to configure python environment");
 #endif
+    throwPythonEnvironmentError();
 }
 
 /// An interpreter candidate is a regular, executable file (symlinks are followed).
@@ -131,6 +177,8 @@ std::optional<fs::path> getPythonExecutablePath()
     std::vector<fs::path> candidates {
         base_path.parent_path() / "bin" / versioned,  // conda/venv, homebrew framework
         base_path / "bin" / versioned,                // python.org macOS framework
+        base_path.parent_path() / "bin" / "python",   // non versioned fallback
+        base_path / "bin" / "python",                 // non versioned fallback
     };
     // Linux multiarch / lib64: /usr/lib[/<triplet>]/libpythonX.Y.so -> /usr/bin/pythonX.Y.
     const fs::path lib_dir = base_path.parent_path();
@@ -202,9 +250,9 @@ struct PythonErrorState
     PythonErrorText errorType {};
     PythonErrorText errorInfo {};
     PythonErrorText stackTrace {};
-    Py::Object exceptionType;
-    Py::Object traceback;
-    Py::Object errorDict;
+    Py::Object exceptionType {nullptr};
+    Py::Object traceback {nullptr};
+    Py::Object errorDict {nullptr};
     /// Heap-allocated exception types captured so far. PyException borrows the raw type
     /// pointer without owning a reference, and unlike static types (PyExc_*, PyExc_FC_*)
     /// heap types can be deallocated, so they are retained for the process lifetime.
@@ -291,8 +339,7 @@ void readTracebackData(const Py::Object& errorTraceback, PythonErrorState& state
             );
             // NOLINTEND
             if (file != nullptr) {
-                const auto pref = fs::path::preferred_separator + "src"s
-                    + fs::path::preferred_separator;
+                const auto pref = fs::path("/src/").make_preferred().string();
                 const char* src = strstr(file, pref.c_str());
                 const auto result = std::format_to_n(
                     state.stackTrace.data(),
@@ -310,7 +357,7 @@ void readTracebackData(const Py::Object& errorTraceback, PythonErrorState& state
 bool readErrorData(const Py::Object& errorData, PythonErrorState& state)
 {
     bool hasErrorDict = false;
-    if (errorData.isDict()) {
+    if (!errorData.isNull() && errorData.isDict()) {
         // Prefer the 'swhat' entry of a FreeCAD exception dictionary
         const Py::Dict dict(errorData);
         bool hasWhat = false;
@@ -956,7 +1003,7 @@ std::string InterpreterSingleton::getPythonPath()
         if (!item.isString()) {
             throw Base::RuntimeError("Failed to convert path item to UTF-8 string");
         }
-        if (!result.empty()) {
+        if (i != 0) {
             result += separator;
         }
         result += item.as_string();
@@ -979,8 +1026,10 @@ void initInterpreter(int argc, char* argv[])
         throw Base::RuntimeError("Failed to set config");
     }
 
-    if (const auto python_exe = getPythonExecutablePath()) {
-        // Only sys.executable is overridden, keep program_name.
+    const auto python_exe = getPythonExecutablePath();
+
+    // Only sys.executable is overridden, keep program_name.
+    if (python_exe) {
         const std::wstring python_exe_wide = python_exe->wstring();
         status = PyConfig_SetString(&config, &config.executable, python_exe_wide.c_str());
         if (PyStatus_Exception(status)) {
@@ -989,15 +1038,15 @@ void initInterpreter(int argc, char* argv[])
     }
 
     // The isolated config ignores the environment, so apply the bytecode location explicitly
-# ifdef FC_OS_WIN32
+#ifdef FC_OS_WIN32
     const wchar_t* pycachePrefix = _wgetenv(L"PYTHONPYCACHEPREFIX");
     if (pycachePrefix && *pycachePrefix) {
         status = PyConfig_SetString(&config, &config.pycache_prefix, pycachePrefix);
-# else
+#else
     const char* pycachePrefix = getenv("PYTHONPYCACHEPREFIX");
     if (pycachePrefix && *pycachePrefix) {
         status = PyConfig_SetBytesString(&config, &config.pycache_prefix, pycachePrefix);
-# endif
+#endif
         if (PyStatus_Exception(status)) {
             throw Base::RuntimeError("Failed to set pycache prefix");
         }
@@ -1006,6 +1055,19 @@ void initInterpreter(int argc, char* argv[])
     status = Py_InitializeFromConfig(&config);
     if (PyStatus_Exception(status)) {
         throw Base::RuntimeError("Failed to init from config");
+    }
+
+    // CPython resolves an empty config.executable to the program name during path
+    // configuration; restore "no interpreter found" for Python code.
+    if (!python_exe) {
+        Py::Object emptyExecutable = Py::asObject(PyUnicode_FromString(""));
+        if (!emptyExecutable.isNull()) {
+            for (const char* name : {"executable", "_base_executable"}) {
+                if (PySys_SetObject(name, emptyExecutable.ptr()) < 0) {
+                    PyErr_Clear();
+                }
+            }
+        }
     }
 
     // If FreeCAD was run from within a Python virtual environment, ensure that the site-packages
