@@ -58,6 +58,7 @@ import FreeCAD
 import Path
 
 import Constants
+from Path.Main.Workplane import zeroPlacement
 from Path.Post.Processor import PostProcessor, SCOPE_MACHINE, SCOPE_JOB
 from Path.Post.CAMErrors import CAMValueError
 from Machine.models.machine import OutputUnits
@@ -160,12 +161,6 @@ class HeidenhainPost(PostProcessor):
             elif prop["name"] == "output_tool_length_offset":
                 # TOOL CALL applies the length from the tool table; there is no G43.
                 prop["default"] = False
-            elif prop["name"] == "feed_precision":
-                prop["default"] = 0
-            elif prop["name"] == "spindle_decimals":
-                prop["default"] = 0
-            elif prop["name"] == "axis_precision":
-                prop["default"] = 3
 
         return common_props
 
@@ -523,7 +518,9 @@ class HeidenhainPost(PostProcessor):
         if not self.values.get("OUTPUT_BLK_FORM", False):
             return []
         try:
-            box = self._job.Stock.Shape.BoundBox
+            # as the program reads it, measured from the Job's zero
+            to_program = zeroPlacement(self._job).inverse().toMatrix()
+            box = self._job.Stock.Shape.BoundBox.transformed(to_program)
             corner_min = (box.XMin, box.YMin, box.ZMin)
             corner_max = (box.XMax, box.YMax, box.ZMax)
         except AttributeError:

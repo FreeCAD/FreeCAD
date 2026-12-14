@@ -198,10 +198,9 @@ private:
 public:
     std::list<Gui::InputHint> getToolHints() const override
     {
-        using enum Gui::InputHint::UserInput;
-
         return {
-            {tr("%1 set offset direction and distance", "Sketcher Offset: hint"), {MouseLeft}},
+            {tr("%1 set offset direction and distance", "Sketcher Offset: hint"),
+             {{Gui::MouseInput::MouseLeft}}},
         };
     }
 
@@ -269,7 +268,7 @@ private:
         }
 
         // Copying shape to fix strange orientation behavior, OCC7.0.0. See bug #2699
-        //  http://www.freecad.org/tracker/view.php?id=2699
+        //  https://tracker.freecad.org/view.php?id=2699
         offsetShape = BRepBuilderAPI_Copy(offsetShape).Shape();
         return offsetShape;
     }

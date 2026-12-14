@@ -176,7 +176,7 @@ class ProcessingOptions:
     translate_drill_cycles: bool = False  # Expand canned drill cycles to G0/G1 moves
     translate_rapid_moves: bool = False
     xy_before_z_after_tool_change: bool = (
-        False  # Decompose first move after tool change: XY first, then Z
+        False  # After a tool change, the first XY rapid goes before the Z rapids
     )
 
     return_to: tuple[float, float, float] | None = None  # (x, y, z) or None
@@ -212,9 +212,11 @@ class RotationStrategy(Enum):
                      PLANE SPATIAL). The post declares the plane and emits
                      the path in the plane's own coordinates; the control
                      positions the rotaries and applies the pivot.
-    POST_TRANSFORM : no control support; the post itself would rotate every
-                     coordinate about the machine's measured pivots. Declared
-                     here so a machine can say so; not emitted yet.
+    POST_TRANSFORM : no control support. The post commands the rotary
+                     positions and emits the path rotated about the work
+                     offset's zero, as under DWO, with nothing on the control
+                     to follow the table: right only when that zero lies on
+                     the rotary axes, as on a 4th axis zeroed on its center.
     """
 
     NONE = "none"

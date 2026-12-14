@@ -85,11 +85,7 @@ class LineNumberArea(QWidget):
     def paintEvent(self, event):
         painter = QtGui.QPainter(self)
         painter.fillRect(event.rect(), QtCore.Qt.black)
-        font = QtGui.QFont()
-        font.setFamily(self.editor.font().family())
-        font.setFixedPitch(self.editor.font().fixedPitch())
-        font.setPointSize(self.editor.font().pointSize())
-        painter.setFont(font)
+        painter.setFont(self.editor.font())
 
         block = self.editor.firstVisibleBlock()
         blockNumber = block.blockNumber()
@@ -135,9 +131,10 @@ class CodeEditor(QPlainTextEdit):
         self.updateLineNumberAreaWidth(0)  # Initial call
 
         p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Editor")
-        font = QtGui.QFont()
-        font.setFamily(p.GetString("Font", "Courier"))
-        font.setFixedPitch(True)
+        font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.FixedFont)
+        family = p.GetString("Font")
+        if QtGui.QFontDatabase.hasFamily(family) and QtGui.QFontDatabase.isFixedPitch(family):
+            font.setFamily(family)
         font.setPointSize(p.GetInt("FontSize", 10))
         self.setFont(font)
 

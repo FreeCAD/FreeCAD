@@ -143,6 +143,14 @@ M5
         result = gcode.splitlines()[18]
         self.assertEqual(result, expected)
 
+    def test_command_is_measured_from_the_zero(self):
+        zero = self.job.Zero
+        zero.Placement = FreeCAD.Placement(FreeCAD.Vector(10, 20, 5), FreeCAD.Rotation())
+        self.addCleanup(setattr, zero, "Placement", FreeCAD.Placement())
+        command = Path.Command("G0 X15 Y20 Z30")
+        gcode = self.get_gcode([command], "--machine=A350 --toolhead=50W_CNC --no-header")
+        self.assertEqual(gcode.splitlines()[18], "G0 X5.000 Y0.000 Z25.000")
+
     def test_precision(self):
         """Test Precision"""
         # test G0 command with precision 2 digits precision

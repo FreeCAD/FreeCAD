@@ -3,11 +3,11 @@
 ### Your own 3D Parametric Modeler
 
 [Website](https://www.freecad.org) •
-[Documentation](https://wiki.freecad.org) •
+[Documentation](https://freecad.org/docs/) •
 [Forum](https://forum.freecad.org/) •
 [Bug tracker](https://github.com/FreeCAD/FreeCAD/issues) •
 [Git repository](https://github.com/FreeCAD/FreeCAD) •
-[Blog](https://blog.freecad.org)
+[Blog](https://www.freecad.org/news/)
 
 
 [![Release](https://img.shields.io/github/release/freecad/freecad.svg)](https://github.com/freecad/freecad/releases/latest) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/freecad/localized.svg)](https://crowdin.com/project/freecad)
@@ -49,12 +49,10 @@ software center application.
 
 For weekly development releases visit the [releases page](https://github.com/FreeCAD/FreeCAD/releases/).
 
-Other options are described on the [wiki Download page](https://wiki.freecad.org/Download).
-
 Compiling
 ---------
 
-See the [Developers Handbook – Getting Started](https://freecad.github.io/DevelopersHandbook/gettingstarted/)
+See the [Developers Handbook – Building FreeCAD](https://www.freecad.org/dev/setup/build/)
 for build instructions.
 
 
@@ -63,18 +61,17 @@ Reporting Issues
 
 To report an issue please:
 
-- Consider posting to the [Forum](https://forum.freecad.org), [Discord](https://discord.com/invite/w2cTKGzccC) channel, or [Reddit](https://www.reddit.com/r/FreeCAD) to verify the issue; 
-- Search the existing [issues](https://github.com/FreeCAD/FreeCAD/issues) for potential duplicates; 
-- Use the most updated stable or [development versions](https://github.com/FreeCAD/FreeCAD/releases/) of FreeCAD; 
-- Post version info from `Help > About FreeCAD > Copy to clipboard`; 
+- Consider posting to the [Forum](https://forum.freecad.org), [Discord](https://discord.com/invite/w2cTKGzccC) channel, or [Reddit](https://www.reddit.com/r/FreeCAD) to verify the issue.
+- Search the existing [issues](https://github.com/FreeCAD/FreeCAD/issues) for potential duplicates.
+- Use the latest [development version](https://freecad.org/download/unstable/) of FreeCAD; 
+- Post version info from `Help > About FreeCAD > Copy to clipboard`.
 - Restart FreeCAD in safe mode `Help > Restart in safe mode` and try to reproduce the issue again. If the issue is resolved it can be fixed by deleting the FreeCAD config files.
-- Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue; 
-- Post a Step-By-Step explanation on how to recreate the issue; 
-- Upload an example file (FCStd as ZIP file) to demonstrate the problem; 
+- Start recording a macro `Macro > Macro recording...` and repeat all steps. Stop recording after the issue occurs and upload the saved macro or copy the macro code in the issue.
+- Post a Step-By-Step explanation on how to recreate the issue.
+- Upload an example file (FCStd as ZIP file) to demonstrate the problem. 
 
 For more details see:
 
-- [Bug Tracker](https://github.com/FreeCAD/FreeCAD/issues)
 - [Reporting Issues and Requesting Features](https://github.com/FreeCAD/FreeCAD/issues/new/choose)
 - [Contributing](https://github.com/FreeCAD/FreeCAD/blob/main/CONTRIBUTING.md)
 - [Help Forum](https://forum.freecad.org/viewforum.php?f=3)
@@ -85,12 +82,12 @@ Contributing Code
 Read the [contribution process](CONTRIBUTING.md) and the
 [contributor guidelines](contrib/guidelines/README.md) for practical advice on architecture,
 code reuse, implementation, UI design, testing, and review. The guides link to relevant
-sections of the [Developers Handbook](https://freecad.github.io/DevelopersHandbook/) and FEPs.
+sections of the [Developers Handbook](https://www.freecad.org/dev) and FEPs.
 
 > [!NOTE]
 The [FPA](https://fpa.freecad.org) offers developers the opportunity
 to apply for a grant to work on projects of their choosing. Check
-[jobs and funding](https://blog.freecad.org/jobs/) to know more.
+[jobs and funding](https://fpa.freecad.org/programs/job-offers) to know more.
 
 
 Usage & Getting Help
@@ -104,7 +101,7 @@ View these pages for more information:
 - [Frequent questions](https://wiki.freecad.org/FAQ/en)
 - [Workbenches](https://wiki.freecad.org/Workbenches)
 - [Scripting](https://wiki.freecad.org/Power_users_hub)
-- [Developers Handbook](https://freecad.github.io/DevelopersHandbook/)
+- [Developers Handbook](https://www.freecad.org/dev)
 
 The [FreeCAD forum](https://forum.freecad.org) is a great place
 to find help and solve specific problems when learning to use FreeCAD.
@@ -112,7 +109,5 @@ to find help and solve specific problems when learning to use FreeCAD.
 ---
 
 <p>This project receives generous infrastructure support from
-  <a href="https://www.digitalocean.com/">
-    <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/SVG/DO_Logo_horizontal_blue.svg" width="91px">
-  </a> and <a href="https://www.kipro-pcb.com/">KiCad Services Corp.</a>
+  <a href="https://www.kipro-pcb.com/">KiCad Services Corp.</a>
 </p>
