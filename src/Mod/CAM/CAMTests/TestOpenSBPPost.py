@@ -315,7 +315,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
 
             lines = result.strip().splitlines()
             cg_line = next(l for l in lines if l.startswith("CG"))
-            self.assertEqual("CG,,10.000,0.000,5.000,0.000,T,1,5.000", cg_line)
+            self.assertEqual("CG,,10.000,0.000,5.000,0.000,T,1,-5.000,,,,3,1,0", cg_line)
 
     def test_arc_no_gcode_in_output(self):
         """Helix output must not contain G2 or G3."""
@@ -424,10 +424,10 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
 
         def expected_distance(mm=True):
             change = 1 if mm else 25.4
-            plunge = (
+            plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
-            )  # plunge down is positive for opensbp
-            return f"CG,,{center['X']/change:.3f},{(center['Y']+radius)/change:.3f},{radius/change:.3f},0.000,T,1,{plunge/change:.3f}"
+            )  # plunge down is negative for opensbp
+            return f"CG,,{center['X']/change:.3f},{(center['Y']+radius)/change:.3f},{radius/change:.3f},0.000,T,1,{plunge/change:.3f},,,,3,1,0"
 
         # mm
 
@@ -486,10 +486,10 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
             self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in in/sec")
-            plunge = (
+            plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
-            )  # plunge down is positive for opensbp
-            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,1,{plunge:.3f}"
+            )  # plunge down is negative for opensbp
+            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,1,{plunge:.3f},,,,3,1,0"
             # self.assertEqual("CG,,0.363,2.000,0.000,-0.637,T,1,1.000", helix_line, "changed to inch")
             self.assertEqual(cg, helix_line, "changed to inch")
 
@@ -513,10 +513,10 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
             self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in in/sec")
-            plunge = (
+            plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
-            )  # plunge down is positive for opensbp
-            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,-1,{plunge:.3f}"
+            )  # plunge down is negative for opensbp
+            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,-1,{plunge:.3f},,,,3,1,0"
             # self.assertEqual("CG,,0.363,2.000,0.000,-0.637,T,1,1.000", helix_line, "changed to inch")
             self.assertEqual(cg, helix_line, "changed to inch")
 
@@ -985,7 +985,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         self.assertIn("M8", gcode.splitlines())
         self.assertIn("M9", gcode.splitlines())
 
-    @unittest.expectedFailure  # FIXME: when duplicates.commands is lifted to Postable world
+    @unittest.expectedFailure  # FIXME: debug and enable
     def test_program_modal_numbered(self):
         """
         duplicate commands that leave Z as the head need to be numbered
@@ -1116,14 +1116,14 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
 
         # Probe.opExecute would make G38.2's
         # (after open-comment, clearance, then for each: safe, g38.2)
-        probe = Path.Command(f"G38.2 Z5 F{5/60}")
+        probe = Path.Command(f"G38.2 Z5 F{80/60}")
 
         # test 1
         gcode = self.post._convert_probe(probe)
         # very stereotyped, just converts to G1
         expected = """&hit = 0
 ON INPUT(&my_ZzeroInput, 1) GOSUB CaptureZPos
-G1 Z5.000 F5.000
+G1 Z5.000 F80.000
 IF &hit = 0 THEN GOTO FailedToTouch
 """.rstrip()
         self.assertEqual(expected, gcode)
