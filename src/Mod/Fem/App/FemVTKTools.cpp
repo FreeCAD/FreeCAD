@@ -1597,15 +1597,13 @@ bool parseNextFrdDouble(std::string_view view, size_t& pos, double& value)
             return false;
         }
         if (pos < view.size()
-            && (view[pos] == 'e' || view[pos] == 'E'
-                || view[pos] == 'd' || view[pos] == 'D')) {
+            && (view[pos] == 'e' || view[pos] == 'E' || view[pos] == 'd' || view[pos] == 'D')) {
             size_t expPos = pos + 1;
             if (expPos < view.size() && (view[expPos] == '+' || view[expPos] == '-')) {
                 ++expPos;
             }
             size_t expDigits = 0;
-            while (expPos < view.size()
-                   && std::isdigit(static_cast<unsigned char>(view[expPos]))) {
+            while (expPos < view.size() && std::isdigit(static_cast<unsigned char>(view[expPos]))) {
                 // Stop before a digit followed by '.' since it starts the next float.
                 if (expPos + 1 < view.size() && view[expPos + 1] == '.') {
                     break;
@@ -1826,8 +1824,7 @@ std::map<int, int> readNodes(
     while (nodeID < numNodes && readFrdLine(ifstr, line)) {
         std::vector<double> coords;
         std::string_view view {line};
-        if (view.rfind(keyCodeCoord, 0) == 0
-            && view.size() >= keyCodeCoord.length() + digits) {
+        if (view.rfind(keyCodeCoord, 0) == 0 && view.size() >= keyCodeCoord.length() + digits) {
             std::string_view v(line.data() + keyCodeCoord.length(), digits);
             valueFromLine(v.begin(), digits, node);
 
