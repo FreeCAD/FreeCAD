@@ -85,7 +85,9 @@ DlgExpressionInput::DlgExpressionInput(
     connect(discardBtn, &QPushButton::clicked, this, &DlgExpressionInput::setDiscarded);
 
     if (expression) {
-        ui->expression->setPlainText(QString::fromStdString(expression->toString()));
+        ui->expression->setPlainText(
+            QString::fromStdString(displayVertexCoordinates(*expression, path, &vertexAliases))
+        );
     }
     else {
         QVariant text = parent->property("text");
@@ -360,6 +362,7 @@ void DlgExpressionInput::checkExpression(const QString& text)
     );
 
     if (expr) {
+        bindVertexCoordinates(*expr, path, vertexAliases);
         std::string error = path.getDocumentObject()->ExpressionEngine.validateExpression(path, expr);
 
         if (!error.empty()) {
@@ -683,6 +686,13 @@ void DlgExpressionInput::acceptWithVarSet()
 
 void DlgExpressionInput::accept()
 {
+    if (!vertexAliases.empty()) {
+        // The shape can change while the editor is open, even if its text is untouched.
+        textChanged();
+        if (!okBtn->isEnabled()) {
+            return;
+        }
+    }
     try {
         if (varSetsVisible) {
             if (needReportOnVarSet()) {
