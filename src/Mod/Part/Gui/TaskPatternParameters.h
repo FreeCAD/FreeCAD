@@ -30,6 +30,7 @@
 
 #include <Base/Vector3D.h>
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -52,6 +53,7 @@ class PropertyLinkSub;
 namespace Gui
 {
 class ComboLinks;
+class PointMarkers;
 class View3DInventorViewer;
 }  // namespace Gui
 
@@ -63,6 +65,7 @@ class PatternCircularParametersWidget;
 class PatternPathParametersWidget;
 class PatternPointParametersWidget;
 class PatternReferenceWidget;
+class PatternInstanceControls;
 
 /**
  * Reusable implementation for task panels editing Part pattern extensions.
@@ -130,6 +133,11 @@ protected:
         App::PropertyBool* distanceBasedIndex
     );
 
+    void updateReferenceMarkers(
+        Gui::View3DInventorViewer* viewer,
+        const Base::Matrix4D& location,
+        PatternInstanceControls* controls
+    );
     void updateReferenceCombo();
     virtual bool patternUsesFeatures() const;
     void updatePatternParameterUI();
@@ -185,6 +193,7 @@ private:
     PatternCircularParametersWidget* circularParametersWidget = nullptr;
     PatternPathParametersWidget* pathParametersWidget = nullptr;
     PatternPointParametersWidget* pointParametersWidget = nullptr;
+    std::unique_ptr<Gui::PointMarkers> markers;
     QComboBox* referenceCombo = nullptr;
     PatternReferenceWidget* activeDirectionWidget = nullptr;
     QTimer* updateViewTimer = nullptr;

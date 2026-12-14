@@ -27,6 +27,7 @@ public:
     App::PropertyLinkSub PointObject;
     App::PropertyBool DistanceBasedIndex;
 
+    std::optional<Positions> getReferencePositions() const override;
     std::list<gp_Trsf> calculateTransformations() const;
     bool identityTransformSuppressed() const;
     short extensionMustExecute() override;
@@ -34,6 +35,7 @@ public:
     void extensionOnChanged(const App::Property* prop) override;
 
 private:
+    std::list<gp_Trsf> evaluatePattern(Positions* positions) const;
     void updatePropertyStatus();
 };
 

@@ -512,6 +512,11 @@ void TaskLinkArrayParameters::updateInstanceControls()
         return;
     }
 
+    updateReferenceMarkers(
+        instanceControlsViewer,
+        getArrayPlacement().toMatrix(),
+        instanceControls.get()
+    );
     const auto elements = array->ElementList.getValues();
     if (instanceControlCenters.size() != elements.size()) {
         instanceControlCenters.resize(elements.size());

@@ -46,6 +46,7 @@ public:
     App::PropertyLinkSub TangentAxis;
     App::PropertyBool FlipTangentAxis;
 
+    std::optional<Positions> getReferencePositions() const override;
     std::list<gp_Trsf> calculateTransformations() const;
     bool identityTransformSuppressed() const;
 
@@ -63,6 +64,7 @@ protected:
     Base::Placement parentGlobalPlacement(const App::DocumentObject* object) const;
 
 private:
+    std::list<gp_Trsf> evaluatePattern(Positions* positions) const;
     void updatePropertyStatus();
 };
 

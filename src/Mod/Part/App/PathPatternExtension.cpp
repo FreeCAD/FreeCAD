@@ -467,7 +467,22 @@ bool PathPatternExtension::identityTransformSuppressed() const
     return true;
 }
 
+std::optional<PatternReferenceExtension::Positions> PathPatternExtension::getReferencePositions() const
+{
+    if (!Path.getValue()) {
+        return std::nullopt;
+    }
+    Positions positions;
+    evaluatePattern(&positions);
+    return positions;
+}
+
 std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
+{
+    return evaluatePattern(nullptr);
+}
+
+std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) const
 {
     if (!Path.getValue()) {
         return {};
@@ -590,6 +605,12 @@ std::list<gp_Trsf> PathPatternExtension::calculateTransformations() const
     const gp_Quaternion tangentCorrection(wantedVertical, angle);
 
     const gp_Pnt* anchor = relative ? &originPosition : nullptr;
+
+    if (positions) {
+        positions->reference = Base::convertTo<Base::Vector3d>(gp_Pnt().Transformed(bodyToTarget));
+        positions->target = Base::convertTo<Base::Vector3d>(originPosition.Transformed(bodyToTarget));
+        return {};
+    }
 
     std::list<gp_Trsf> transformations;
     for (std::size_t i = 0; i < distances.size(); ++i) {

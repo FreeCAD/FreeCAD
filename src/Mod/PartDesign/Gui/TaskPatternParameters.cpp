@@ -376,6 +376,14 @@ void TaskPatternParameters::setupInstanceControls()
 
 void TaskPatternParameters::updateInstanceControls()
 {
+    if (auto* view = getTopTransformedView(); view && getObject()) {
+        auto* doc = Gui::Application::Instance->editDocument([view](Gui::Document* document) {
+            return document->getEditViewProvider() == view;
+        });
+        const auto location = doc ? doc->getEditingTransform()
+                                  : App::GeoFeature::getGlobalPlacement(getObject()).toMatrix();
+        updateReferenceMarkers(view->getViewer(), location, instanceControls.get());
+    }
     if (!instanceControls) {
         return;
     }

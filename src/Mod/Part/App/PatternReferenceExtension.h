@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <optional>
+#include <Base/Vector3D.h>
 #include <App/DocumentObjectExtension.h>
 #include <App/PropertyLinks.h>
 #include <App/PropertyStandard.h>
@@ -24,6 +26,18 @@ public:
         WholeBody,
         AllFeatures
     };
+
+    struct Positions
+    {
+        Base::Vector3d reference;
+        Base::Vector3d target;
+    };
+
+    /// Positions in pattern coordinates, before transforming the source geometry.
+    virtual std::optional<Positions> getReferencePositions() const
+    {
+        return std::nullopt;
+    }
 
     PatternReferenceExtension();
 

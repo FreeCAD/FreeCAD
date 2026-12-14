@@ -48,7 +48,22 @@ bool PointPatternExtension::identityTransformSuppressed() const
     return true;
 }
 
+std::optional<PatternReferenceExtension::Positions> PointPatternExtension::getReferencePositions() const
+{
+    if (!PointObject.getValue()) {
+        return std::nullopt;
+    }
+    Positions positions;
+    evaluatePattern(&positions);
+    return positions;
+}
+
 std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
+{
+    return evaluatePattern(nullptr);
+}
+
+std::list<gp_Trsf> PointPatternExtension::evaluatePattern(Positions* positions) const
 {
     if (!PointObject.getValue()) {
         return {};
@@ -120,6 +135,12 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         : 0;
 
     const gp_Pnt origin = relative ? points[static_cast<std::size_t>(originIndex)] : coordinateOrigin;
+
+    if (positions) {
+        positions->reference = Base::convertTo<Base::Vector3d>(coordinateOrigin);
+        positions->target = Base::convertTo<Base::Vector3d>(points[originIndex]);
+        return {};
+    }
 
     std::list<gp_Trsf> transformations;
 

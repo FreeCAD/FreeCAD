@@ -39,6 +39,10 @@
 #include <Gui/Command.h>
 #include <Gui/Application.h>
 #include <Gui/Macro.h>
+#include <Gui/PointMarkers.h>
+#include <Gui/Inventor/MarkerBitmaps.h>
+#include "PatternInstanceControls.h"
+#include <Standard_Failure.hxx>
 
 #include <Mod/Part/App/PolarPatternExtension.h>
 #include <Mod/Part/App/Tools.h>
@@ -409,6 +413,50 @@ void TaskPatternParameters::bindPatternProperties()
     Base::Console().warning(
         "Pattern task panel property binding failed. Unsupported pattern object.\n"
     );
+}
+
+void TaskPatternParameters::updateReferenceMarkers(
+    Gui::View3DInventorViewer* viewer,
+    const Base::Matrix4D& location,
+    PatternInstanceControls* controls
+)
+{
+    auto* pattern = getPatternObject();
+    auto* extension = pattern ? pattern->getExtension<Part::PatternReferenceExtension>() : nullptr;
+    if (controls) {
+        controls->setMarkerPositions({});
+    }
+    if (!viewer || !extension) {
+        markers.reset();
+        return;
+    }
+
+    // An incomplete path or reference is normal while the task is being edited.
+    std::optional<Part::PatternReferenceExtension::Positions> positions;
+    try {
+        positions = extension->getReferencePositions();
+    }
+    catch (const Base::Exception&) {
+    }
+    catch (const Standard_Failure&) {
+    }
+    if (!positions) {
+        markers.reset();
+        return;
+    }
+    if (!markers) {
+        markers = std::make_unique<Gui::PointMarkers>(viewer);
+    }
+    using Gui::Inventor::MarkerBitmaps;
+    const auto target = location * positions->target;
+    const auto reference = location * positions->reference;
+    markers->setMarkers({
+        {target, SbColor(0, 1, 0), MarkerBitmaps::getMarkerIndex("PLUS", 15)},
+        {reference, SbColor(1, 1, 0), MarkerBitmaps::getMarkerIndex("SQUARE_LINE", 20)},
+    });
+    if (controls) {
+        controls->setMarkerPositions({target, reference});
+    }
 }
 
 bool TaskPatternParameters::patternUsesFeatures() const
