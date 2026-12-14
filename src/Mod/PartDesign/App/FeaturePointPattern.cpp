@@ -12,6 +12,7 @@ PROPERTY_SOURCE_WITH_EXTENSIONS(PartDesign::PointPattern, PartDesign::Transforme
 
 PointPattern::PointPattern()
 {
+    enableFeatureReferences();
     Part::PointPatternExtension::initExtension(this);
 }
 

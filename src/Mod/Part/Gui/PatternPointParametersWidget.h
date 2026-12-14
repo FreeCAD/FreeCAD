@@ -10,6 +10,8 @@
 #include "PatternReferenceWidget.h"
 #include "App/PropertyStandard.h"
 
+class QComboBox;
+
 namespace PartGui
 {
 
@@ -33,6 +35,7 @@ public:
     void getPointObject(App::DocumentObject*& object, std::vector<std::string>& subnames) const;
     bool getRelativeToFirst() const;
     bool getDistanceBasedIndex() const;
+    QComboBox* referenceCombo() const;
     int getOriginPointIndex() const;
 
 private:

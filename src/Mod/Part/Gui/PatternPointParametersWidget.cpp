@@ -89,6 +89,11 @@ bool PatternPointParametersWidget::getDistanceBasedIndex() const
     return ui->distanceBasedIndex->isChecked();
 }
 
+QComboBox* PatternPointParametersWidget::referenceCombo() const
+{
+    return ui->referenceCombo;
+}
+
 int PatternPointParametersWidget::getOriginPointIndex() const
 {
     return ui->originPointIndex->value();

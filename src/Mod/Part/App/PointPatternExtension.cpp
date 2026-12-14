@@ -21,7 +21,7 @@
 
 using namespace Part;
 
-EXTENSION_PROPERTY_SOURCE(Part::PointPatternExtension, App::DocumentObjectExtension)
+EXTENSION_PROPERTY_SOURCE(Part::PointPatternExtension, Part::PatternReferenceExtension)
 
 PointPatternExtension::PointPatternExtension()
 {
@@ -32,20 +32,6 @@ PointPatternExtension::PointPatternExtension()
         "PointPattern",
         App::Prop_None,
         "Sketch or shape object whose vertices define the pattern positions."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        RelativeToFirst,
-        (false),
-        "PointPattern",
-        App::Prop_None,
-        "Moves all transformations relative to the first one."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        OriginPointIndex,
-        (0),
-        "PointPattern",
-        App::Prop_None,
-        "The origin point index, used for the identity transformation."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
         DistanceBasedIndex,
@@ -148,8 +134,8 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
 
 short PointPatternExtension::extensionMustExecute()
 {
-    return PointObject.isTouched() || OriginPointIndex.isTouched() || RelativeToFirst.isTouched()
-        || DistanceBasedIndex.isTouched();
+    return PointObject.isTouched() || DistanceBasedIndex.isTouched()
+        || PatternReferenceExtension::extensionMustExecute();
 }
 
 void PointPatternExtension::extensionOnChanged(const App::Property* prop)

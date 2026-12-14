@@ -14,6 +14,7 @@ PROPERTY_SOURCE_WITH_EXTENSIONS(PartDesign::PathPattern, PartDesign::Transformed
 
 PathPattern::PathPattern()
 {
+    enableFeatureReferences();
     Part::PathPatternExtension::initExtension(this);
 }
 

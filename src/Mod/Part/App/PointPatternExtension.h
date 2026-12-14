@@ -7,7 +7,7 @@
 
 #include <list>
 
-#include <App/DocumentObjectExtension.h>
+#include "PatternReferenceExtension.h"
 #include <App/PropertyLinks.h>
 #include <gp_Trsf.hxx>
 
@@ -16,7 +16,7 @@
 namespace Part
 {
 
-class PartExport PointPatternExtension: public App::DocumentObjectExtension
+class PartExport PointPatternExtension: public PatternReferenceExtension
 {
     EXTENSION_PROPERTY_HEADER_WITH_OVERRIDE(Part::PointPatternExtension);
 
@@ -25,8 +25,6 @@ public:
     ~PointPatternExtension() override = default;
 
     App::PropertyLinkSub PointObject;
-    App::PropertyInteger OriginPointIndex;
-    App::PropertyBool RelativeToFirst;
     App::PropertyBool DistanceBasedIndex;
 
     std::list<gp_Trsf> calculateTransformations() const;

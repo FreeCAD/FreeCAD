@@ -164,10 +164,27 @@ TaskPatternParameters::TaskPatternParameters(
     setupInstanceControls();
 }
 
+bool TaskPatternParameters::patternUsesFeatures() const
+{
+    auto* pattern = getTopTransformedObject();
+    return pattern && pattern->TransformMode.isValue("Features");
+}
+
 void TaskPatternParameters::setupParameterUI(QWidget* widget)
 {
     ui->setupUi(widget);  // Setup the Task's own minimal UI (placeholder)
     QMetaObject::connectSlotsByName(this);
+
+    if (getObject()->getExtension<Part::PatternReferenceExtension>()) {
+        auto* owner = getTopTransformedObject();
+        modeConnection = owner->signalChanged.connect(
+            [this, owner](const App::DocumentObject&, const App::Property& property) {
+                if (&property == &owner->TransformMode) {
+                    updateReferenceCombo();
+                }
+            }
+        );
+    }
 
     if (auto* point = freecad_cast<PartDesign::PointPattern*>(getObject())) {
         ui->parametersWidgetPlaceholder2->hide();

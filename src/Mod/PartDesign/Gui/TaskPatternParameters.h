@@ -63,6 +63,7 @@ private Q_SLOTS:
 
 
 private:
+    bool patternUsesFeatures() const override;
     void setupParameterUI(QWidget* widget) override;
     void retranslateParameterUI(QWidget* widget) override;
 
@@ -100,6 +101,7 @@ private:
 
     Base::Vector3d getStartPoint() const;
 
+    fastsignals::scoped_connection modeConnection;
     std::unique_ptr<Ui_TaskPatternParameters> ui;
     std::unique_ptr<PartGui::PatternInstanceControls> instanceControls;
 };

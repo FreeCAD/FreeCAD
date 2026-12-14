@@ -229,6 +229,8 @@ SET(Features_SRCS
     LinkArrayPolar.h
     LinkArrayPoint.cpp
     LinkArrayPoint.h
+    PatternReferenceExtension.cpp
+    PatternReferenceExtension.h
     PointPatternExtension.cpp
     PointPatternExtension.h
     PolarPatternExtension.cpp

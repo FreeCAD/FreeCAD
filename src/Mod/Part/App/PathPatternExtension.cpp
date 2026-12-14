@@ -38,7 +38,7 @@
 
 using namespace Part;
 
-EXTENSION_PROPERTY_SOURCE(Part::PathPatternExtension, App::DocumentObjectExtension)
+EXTENSION_PROPERTY_SOURCE(Part::PathPatternExtension, Part::PatternReferenceExtension)
 
 const App::PropertyIntegerConstraint::Constraints PathPatternExtension::intCount
     = {1, std::numeric_limits<int>::max(), 1};
@@ -459,20 +459,6 @@ PathPatternExtension::PathPatternExtension()
         App::Prop_None,
         "Reverse the tangent axis' direction."
     );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        RelativeToFirst,
-        (false),
-        "PathPattern",
-        App::Prop_None,
-        "Moves all transformations relative to the first one."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        OriginPointIndex,
-        (0),
-        "PathPattern",
-        App::Prop_None,
-        "The origin point index, used for the identity transformation."
-    );
     updatePropertyStatus();
 }
 
@@ -648,8 +634,8 @@ short PathPatternExtension::extensionMustExecute()
     return Path.isTouched() || Count.isTouched() || SpacingMode.isTouched() || Spacing.isTouched()
         || StartOffset.isTouched() || EndOffset.isTouched() || ReversePath.isTouched()
         || Align.isTouched() || VerticalAxis.isTouched() || FlipVerticalAxis.isTouched()
-        || TangentAxis.isTouched() || FlipTangentAxis.isTouched() || OriginPointIndex.isTouched()
-        || RelativeToFirst.isTouched();
+        || TangentAxis.isTouched() || FlipTangentAxis.isTouched()
+        || PatternReferenceExtension::extensionMustExecute();
 }
 
 void PathPatternExtension::extensionOnChanged(const App::Property* prop)

@@ -29,6 +29,9 @@
 #include <Precision.hxx>
 #include <format>
 
+#include <QComboBox>
+#include <QStandardItemModel>
+
 #include <App/Document.h>
 #include <App/DocumentObject.h>
 #include <Base/Console.h>
@@ -250,6 +253,7 @@ void TaskPatternParameters::setupPathPatternParameterUI(
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(pathParametersWidget);
+    setupReferenceCombo(pathParametersWidget->referenceCombo(), signalContext);
 
     fillDirectionCombo(
         pathParametersWidget->getTangentAxisWidget()->dirLinks,
@@ -331,6 +335,7 @@ void TaskPatternParameters::setupPointPatternParameterUI(
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(pointParametersWidget);
+    setupReferenceCombo(pointParametersWidget->referenceCombo(), signalContext);
     pointParametersWidget
         ->bindProperty(pointObject, relativeToFirst, originPointIndex, distanceBasedIndex);
 
@@ -406,8 +411,61 @@ void TaskPatternParameters::bindPatternProperties()
     );
 }
 
+bool TaskPatternParameters::patternUsesFeatures() const
+{
+    return false;
+}
+
+void TaskPatternParameters::setupReferenceCombo(QComboBox* combo, QObject* context)
+{
+    using Type = Part::PatternReferenceExtension::ReferenceType;
+    referenceCombo = combo;
+    updateReferenceCombo();
+    QObject::connect(combo, &QComboBox::activated, context, [this](int index) {
+        auto* extension = getPatternObject()->getExtension<Part::PatternReferenceExtension>();
+        auto type = static_cast<Type>(referenceCombo->itemData(index).toInt());
+        setupPatternTransaction();
+        extension->Reference.setValue(nullptr);
+        extension->ReferenceMode.setValue(static_cast<long>(type));
+        updateReferenceCombo();
+        onPatternParametersChanged();
+    });
+}
+
+void TaskPatternParameters::updateReferenceCombo()
+{
+    if (!referenceCombo || !getPatternObject()) {
+        return;
+    }
+    using Type = Part::PatternReferenceExtension::ReferenceType;
+    auto* extension = getPatternObject()->getExtension<Part::PatternReferenceExtension>();
+    const auto current = static_cast<Type>(extension->ReferenceMode.getValue());
+    referenceCombo->clear();
+    const auto add = [this](Type type, const QString& text, bool enabled = true) {
+        referenceCombo->addItem(text, static_cast<int>(type));
+        if (!enabled) {
+            auto* model = qobject_cast<QStandardItemModel*>(referenceCombo->model());
+            model->item(referenceCombo->count() - 1)->setEnabled(false);
+        }
+    };
+    add(Type::Reference, tr("Select Reference…"), false);
+    add(Type::Solid, tr("Select Solid…"), false);
+    const bool body = extension->ReferenceMode.isPartOf("Feature");
+    if (body) {
+        add(Type::Feature, tr("Select Feature…"), false);
+    }
+    referenceCombo->insertSeparator(referenceCombo->count());
+    add(Type::Origin, tr("Origin"));
+    if (body) {
+        add(Type::WholeBody, tr("Whole body volume center"));
+        add(Type::AllFeatures, tr("All selected features volume center"), patternUsesFeatures());
+    }
+    referenceCombo->setCurrentIndex(referenceCombo->findData(static_cast<int>(current)));
+}
+
 void TaskPatternParameters::updatePatternParameterUI()
 {
+    updateReferenceCombo();
     if (parametersWidget) {
         parametersWidget->updateUI();
     }
@@ -473,6 +531,15 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
 {
     if (!pattern) {
         return;
+    }
+
+    if (auto* extension = pattern->getExtension<Part::PatternReferenceExtension>()) {
+        const auto& ref = extension->Reference;
+        FCMD_OBJ_CMD(
+            pattern,
+            "Reference = " << patternReferenceCommand(ref.getValue(), ref.getSubValues())
+        );
+        FCMD_OBJ_CMD(pattern, "ReferenceMode = " << extension->ReferenceMode.getValue());
     }
 
     if (pathParametersWidget) {

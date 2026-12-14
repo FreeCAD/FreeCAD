@@ -11,6 +11,8 @@
 
 #include "PatternReferenceWidget.h"
 
+class QComboBox;
+
 namespace PartGui
 {
 
@@ -50,6 +52,7 @@ public:
     void getPath(App::DocumentObject*& object, std::vector<std::string>& subnames) const;
     bool getFlipVerticalAxis() const;
     bool getFlipTangentAxis() const;
+    QComboBox* referenceCombo() const;
     int getOriginPointIndex() const;
     bool getRelativeToFirst() const;
 

@@ -33,6 +33,7 @@
 #include <string>
 #include <vector>
 
+class QComboBox;
 class QObject;
 class QWidget;
 class QTimer;
@@ -129,6 +130,8 @@ protected:
         App::PropertyBool* distanceBasedIndex
     );
 
+    void updateReferenceCombo();
+    virtual bool patternUsesFeatures() const;
     void updatePatternParameterUI();
     void updatePatternSpacingLabels();
     void kickUpdateViewTimer() const;
@@ -171,6 +174,7 @@ protected:
     ) const;
 
 private:
+    void setupReferenceCombo(QComboBox* combo, QObject* context);
     void bindPatternProperties();
     void onUpdateViewTimer();
     void setupUpdateViewTimer(QObject* signalContext);
@@ -181,6 +185,7 @@ private:
     PatternCircularParametersWidget* circularParametersWidget = nullptr;
     PatternPathParametersWidget* pathParametersWidget = nullptr;
     PatternPointParametersWidget* pointParametersWidget = nullptr;
+    QComboBox* referenceCombo = nullptr;
     PatternReferenceWidget* activeDirectionWidget = nullptr;
     QTimer* updateViewTimer = nullptr;
 };

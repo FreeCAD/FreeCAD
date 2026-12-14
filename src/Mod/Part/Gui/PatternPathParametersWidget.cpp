@@ -215,6 +215,11 @@ bool PatternPathParametersWidget::getFlipVerticalAxis() const
     return ui->flipVerticalAxis->isChecked();
 }
 
+QComboBox* PatternPathParametersWidget::referenceCombo() const
+{
+    return ui->referenceCombo;
+}
+
 int PatternPathParametersWidget::getOriginPointIndex() const
 {
     return ui->originPointIndex->value();
