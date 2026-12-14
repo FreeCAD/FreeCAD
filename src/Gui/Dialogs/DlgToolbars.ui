@@ -250,7 +250,14 @@
           <number>0</number>
          </property>
          <item>
-          <widget class="QComboBox" name="workbenchBox"/>
+          <widget class="Gui::LargeComboBox" name="workbenchBox">
+           <property name="grid">
+            <bool>true</bool>
+           </property>
+           <property name="gridFixedColumns">
+            <number>2</number>
+           </property>
+          </widget>
          </item>
          <item>
           <widget class="QTreeWidget" name="toolbarTreeWidget">
@@ -349,6 +356,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Gui::LargeComboBox</class>
+   <extends>QComboBox</extends>
+   <header>Gui/LargeComboBox.h</header>
+  </customwidget>
+ </customwidgets>
  <tabstops>
   <tabstop>editCommand</tabstop>
   <tabstop>categoryBox</tabstop>
