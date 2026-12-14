@@ -25,11 +25,14 @@
 
 
 #include <Python.h>
+#include <cctype>
 #include <charconv>
 #include <cmath>
 #include <cstdlib>
+#include <limits>
 #include <map>
 #include <memory>
+#include <string>
 
 #include <SMESHDS_Mesh.hxx>
 #include <SMESH_Mesh.hxx>
@@ -1527,17 +1530,136 @@ size_t getFirstNotBlankPos(const std::string_view& view)
 //    auto pos = getFirstNotBlankPos(sub);
 //    std::from_chars(sub.data() + pos, sub.data() + digits, value, 10);
 //}
+bool readFrdLine(std::ifstream& ifstr, std::string& line)
+{
+    if (!std::getline(ifstr, line)) {
+        return false;
+    }
+    if (!line.empty() && line.back() == '\r') {
+        line.pop_back();
+    }
+    return true;
+}
+
+// Parse the next FRD floating-point token starting at or after pos.
+// Handles 13-character Windows MSVCRT 3-digit exponent fields where adjacent
+// values have no separating whitespace (e.g. "-5.28012E-0033.06745E-003").
+bool parseNextFrdDouble(std::string_view view, size_t& pos, double& value)
+{
+    while (pos < view.size() && std::isspace(static_cast<unsigned char>(view[pos]))) {
+        ++pos;
+    }
+    if (pos >= view.size()) {
+        return false;
+    }
+
+    const size_t start = pos;
+    if (view[pos] == '+' || view[pos] == '-') {
+        ++pos;
+    }
+
+    if (pos < view.size() && std::isalpha(static_cast<unsigned char>(view[pos]))) {
+        const size_t alphaStart = pos;
+        while (pos < view.size() && std::isalpha(static_cast<unsigned char>(view[pos]))) {
+            ++pos;
+        }
+        std::string alpha(view.substr(alphaStart, pos - alphaStart));
+        for (char& ch : alpha) {
+            ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+        }
+        if (alpha == "nan") {
+            if (pos < view.size() && view[pos] == '(') {
+                const size_t closePos = view.find(')', pos + 1);
+                if (closePos != std::string_view::npos) {
+                    pos = closePos + 1;
+                }
+            }
+            value = std::numeric_limits<double>::quiet_NaN();
+            return true;
+        }
+    }
+    else {
+        bool hasDigits = false;
+        while (pos < view.size() && std::isdigit(static_cast<unsigned char>(view[pos]))) {
+            ++pos;
+            hasDigits = true;
+        }
+        if (pos < view.size() && view[pos] == '.') {
+            ++pos;
+            while (pos < view.size() && std::isdigit(static_cast<unsigned char>(view[pos]))) {
+                ++pos;
+                hasDigits = true;
+            }
+        }
+        if (!hasDigits) {
+            pos = start;
+            value = 0.0;
+            return false;
+        }
+        if (pos < view.size()
+            && (view[pos] == 'e' || view[pos] == 'E'
+                || view[pos] == 'd' || view[pos] == 'D')) {
+            size_t expPos = pos + 1;
+            if (expPos < view.size() && (view[expPos] == '+' || view[expPos] == '-')) {
+                ++expPos;
+            }
+            size_t expDigits = 0;
+            while (expPos < view.size()
+                   && std::isdigit(static_cast<unsigned char>(view[expPos]))) {
+                // Stop before a digit followed by '.' since it starts the next float.
+                if (expPos + 1 < view.size() && view[expPos + 1] == '.') {
+                    break;
+                }
+                ++expPos;
+                ++expDigits;
+            }
+            if (expDigits > 0) {
+                pos = expPos;
+            }
+        }
+    }
+
+    std::string token(view.substr(start, pos - start));
+    for (char& ch : token) {
+        if (ch == 'd' || ch == 'D') {
+            ch = 'e';
+        }
+    }
+    char* endPtr = nullptr;
+    const double parsed = std::strtod(token.c_str(), &endPtr);
+    if (endPtr != token.c_str() + token.size()) {
+        pos = start;
+        value = 0.0;
+        return false;
+    }
+    value = parsed;
+    return true;
+}
+
 template<typename T>
 void valueFromLine(const std::string_view::iterator& it, int digits, T& value)
 {
+    if (digits <= 0) {
+        value = T {};
+        return;
+    }
     std::string_view sub(&*it, digits);
-    value = std::strtol(sub.data(), nullptr, 10);
+    auto pos = getFirstNotBlankPos(sub);
+    value = T {};
+    std::from_chars(sub.data() + pos, sub.data() + digits, value, 10);
 }
 template<>
 void valueFromLine<double>(const std::string_view::iterator& it, int digits, double& value)
 {
+    if (digits <= 0) {
+        value = 0.0;
+        return;
+    }
     std::string_view sub(&*it, digits);
-    value = std::strtof(sub.data(), nullptr);
+    size_t pos = 0;
+    if (!parseNextFrdDouble(sub, pos, value)) {
+        value = 0.0;
+    }
 }
 
 // add cell from sorted nodes
@@ -1701,21 +1823,25 @@ std::map<int, int> readNodes(
     points->SetNumberOfPoints(numNodes);
 
     std::string line;
-    while (nodeID < numNodes && std::getline(ifstr, line)) {
+    while (nodeID < numNodes && readFrdLine(ifstr, line)) {
         std::vector<double> coords;
         std::string_view view {line};
-        if (view.rfind(keyCodeCoord, 0) == 0) {
+        if (view.rfind(keyCodeCoord, 0) == 0
+            && view.size() >= keyCodeCoord.length() + digits) {
             std::string_view v(line.data() + keyCodeCoord.length(), digits);
             valueFromLine(v.begin(), digits, node);
 
             std::string_view vi = view.substr(keyCodeCoord.length() + digits);
-            double value;
-            for (auto it = vi.begin(); it != vi.end(); it += 12) {
-                valueFromLine(it, 12, value);
+            size_t pos = 0;
+            double value = 0.0;
+            while (parseNextFrdDouble(vi, pos, value)) {
                 coords.emplace_back(value);
             }
         }
 
+        if (coords.size() < 3) {
+            throw Base::FileException("File to load not readable");
+        }
         points->SetPoint(nodeID, coords.data());
         mapNodes[node] = nodeID++;
     }
@@ -1761,7 +1887,7 @@ std::vector<int> readElements(
     sub = sub.substr(12 + 37);
     valueFromLine(sub.begin(), 1, indicator);
     int digits = getDigits(static_cast<Indicator>(indicator));
-    while (elemID < numElem && std::getline(ifstr, line)) {
+    while (elemID < numElem && readFrdLine(ifstr, line)) {
         std::string_view view {line};
         if (view.rfind(keyCodeType, 0) == 0) {
             std::string_view v(line.data() + keyCodeType.length());
@@ -1769,7 +1895,7 @@ std::vector<int> readElements(
             v = v.substr(digits);
             std::string_view::iterator it1;
             std::vector<int>::iterator it2;
-            for (it1 = v.begin(), it2 = info.begin(); it1 != v.end() && it2 != info.end();
+            for (it1 = v.begin(), it2 = info.begin(); it1 + 5 <= v.end() && it2 != info.end();
                  it1 += 5, ++it2) {
                 valueFromLine(it1, 5, *it2);
             }
@@ -1777,7 +1903,7 @@ std::vector<int> readElements(
         if (view.rfind(keyCodeNodes, 0) == 0) {
             std::string_view vi = view.substr(keyCodeNodes.length());
             int node;
-            for (auto it = vi.begin(); it != vi.end(); it += digits) {
+            for (auto it = vi.begin(); it + digits <= vi.end(); it += digits) {
                 valueFromLine(it, digits, node);
                 topoElem.emplace_back(mapNodes.at(node));
             }
@@ -1806,9 +1932,13 @@ void readResultInfo([[maybe_unused]] std::ifstream& ifstr, const std::string& li
 
     std::string_view view {lines};
     std::string_view sub = view.substr(keyCode.length() + 6);
-    valueFromLine(sub.begin(), 12, info.value);
+    size_t pos = 0;
+    if (!parseNextFrdDouble(sub, pos, info.value)) {
+        info.value = 0.0;
+    }
 
-    sub = sub.substr(12);
+    const size_t valueWidth = std::max<size_t>(12, pos);
+    sub = sub.substr(std::min(valueWidth, sub.size()));
     valueFromLine(sub.begin(), 12, info.numNodes);
 
     sub = sub.substr(12 + 20);
@@ -1840,7 +1970,7 @@ void readResults(
     std::string line;
     std::string keyDataSet = " -4";
     unsigned int numComps;
-    std::getline(ifstr, line);
+    readFrdLine(ifstr, line);
     std::string_view view = line;
     std::string_view sub = view.substr(keyDataSet.length() + 2);
     std::string dataSetName {sub.substr(0, 8)};
@@ -1856,7 +1986,7 @@ void readResults(
     // phase) {type, row, col, exist}
     std::vector<std::vector<int>> entityTypes;
     unsigned int countComp = 0;
-    while (countComp < numComps && std::getline(ifstr, line)) {
+    while (countComp < numComps && readFrdLine(ifstr, line)) {
         std::string_view view {line};
         if (view.rfind(keyEntity, 0) == 0) {
             sub = view.substr(keyEntity.length() + 2);
@@ -1925,7 +2055,21 @@ void readResults(
         }
     }
 
-    while (countNodes < info.numNodes && std::getline(ifstr, line)) {
+    auto appendValues = [&](std::string_view valueView) {
+        size_t pos = 0;
+        for (; parseNextFrdDouble(valueView, pos, value); ++countScaPos) {
+            // search if value is scalar or vector/matrix component
+            auto scalarIt = std::ranges::find(scalarPos, countScaPos);
+            if (scalarIt == scalarPos.end()) {
+                vecValues.emplace_back(value);
+            }
+            else {
+                scaValues.emplace_back(value);
+            }
+        }
+    };
+
+    while (countNodes < info.numNodes && readFrdLine(ifstr, line)) {
         std::string_view view {line};
         if (view.rfind(code1, 0) == 0) {
             sub = view.substr(code1.length());
@@ -1938,18 +2082,7 @@ void readResults(
                 // result nodes could not exist in .frd file due to element expansion
                 // so mapNodes.at() could throw an exception
                 nodes.emplace_back(mapNodes.at(node));
-                sub = sub.substr(digits);
-                for (auto it = sub.begin(); it != sub.end(); it += 12, ++countScaPos) {
-                    valueFromLine(it, 12, value);
-                    // search if value is scalar or vector/matrix component
-                    auto pos = std::ranges::find(scalarPos, countScaPos);
-                    if (pos == scalarPos.end()) {
-                        vecValues.emplace_back(value);
-                    }
-                    else {
-                        scaValues.emplace_back(value);
-                    }
-                }
+                appendValues(sub.substr(digits));
             }
             catch (const std::out_of_range&) {
                 Base::Console().warning("Invalid node: {}\n", node);
@@ -1957,18 +2090,7 @@ void readResults(
             ++countNodes;
         }
         else if (view.rfind(code2, 0) == 0) {
-            sub = view.substr(code2.length() + digits);
-            for (auto it = sub.begin(); it != sub.end(); it += 12) {
-                valueFromLine(it, 12, value);
-                // search if value is scalar or vector/matrix component
-                auto pos = std::ranges::find(scalarPos, countScaPos);
-                if (pos == scalarPos.end()) {
-                    vecValues.emplace_back(value);
-                }
-                else {
-                    scaValues.emplace_back(value);
-                }
-            }
+            appendValues(view.substr(code2.length() + digits));
         }
         if ((vecValues.size() + scaValues.size()) == numComps) {
             if (!vecValues.empty()) {
@@ -2035,7 +2157,7 @@ vtkSmartPointer<vtkMultiBlockDataSet> readFRD(std::ifstream& ifstr)
     auto materialArray = vtkSmartPointer<vtkIntArray>::New();
     auto groupArray = vtkSmartPointer<vtkIntArray>::New();
 
-    while (std::getline(ifstr, line)) {
+    while (readFrdLine(ifstr, line)) {
         std::string keyCode = "    2C";
         std::string_view view = line;
 

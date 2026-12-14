@@ -28,7 +28,12 @@ __title__ = "CcxTools FEM unit tests"
 __author__ = "Bernd Hahnebach"
 __url__ = "https://www.freecad.org"
 
+import math
+import os
+import shutil
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from os.path import join
 
 import FreeCAD
@@ -441,6 +446,189 @@ class TestCcxTools(unittest.TestCase):
         self.document.saveAs(save_fc_file)
 
         fcc_print(f"--------------- End of {base_name} -------------------")
+
+    # ********************************************************************************************
+    def test_read_frd_3digit_exponents(self):
+        """Regression test for #29515: Windows CalculiX 3-digit exponents in .frd files."""
+        import Fem
+        from feminout import importCcxFrdResults
+
+        frd_content = (
+            "    1C\n"
+            "    1UPGM               CalculiX\n"
+            "    2C                             2                                     1\n"
+            " -1         1-5.28012E-0033.06745E-003-7.70711E-003\n"
+            " -1         49.10251E-004 0.00000E+00 1.00000E+00\n"
+            " -3\n"
+            "    3C                             1                                     1\n"
+            " -1         1   11    0    1\n"
+            " -2         1         4\n"
+            " -3\n"
+            "    1PSTEP                         1           1           1\n"
+            "  100CL  101-1.25000E-002           2                     0    1           1\n"
+            " -4  DISP        4    1\n"
+            " -5  D1          1    2    1    0\n"
+            " -5  D2          1    2    2    0\n"
+            " -5  D3          1    2    3    0\n"
+            " -5  ALL         1    2    0    0    1ALL\n"
+            " -1         1-5.28012E-0033.06745E-003-7.70711E-003\n"
+            " -1         49.10251E-004    NAN(IND) 0.00000E+00\n"
+            " -3\n"
+            "    1PSTEP                         1           1           1\n"
+            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            " -4  STRESS      6    1\n"
+            " -5  SXX         1    4    1    1\n"
+            " -5  SYY         1    4    2    2\n"
+            " -5  SZZ         1    4    3    3\n"
+            " -5  SXY         1    4    1    2\n"
+            " -5  SYZ         1    4    2    3\n"
+            " -5  SZX         1    4    3    1\n"
+            " -1         1-1.00000E+002-2.00000E+0023.00000E+002"
+            "-4.00000E+002 5.00000E+002-6.00000E+002\n"
+            " -1         4 1.00000E+000 2.00000E+000 3.00000E+000"
+            " 4.00000E+000 5.00000E+000 6.00000E+000\n"
+            " -3\n"
+            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            " -4  TOSTRAIN    6    1\n"
+            " -5  EXX         1    4    1    1\n"
+            " -5  EYY         1    4    2    2\n"
+            " -5  EZZ         1    4    3    3\n"
+            " -5  EXY         1    4    1    2\n"
+            " -5  EYZ         1    4    2    3\n"
+            " -5  EZX         1    4    3    1\n"
+            " -1         1-1.00000E-003-2.00000E-0033.00000E-003"
+            "-4.00000E-003 5.00000E-003-6.00000E-003\n"
+            " -1         4 1.00000E-004 2.00000E-004 3.00000E-004"
+            " 4.00000E-004 5.00000E-004 6.00000E-004\n"
+            " -3\n"
+            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            " -4  PE          1    1\n"
+            " -5  PE          1    1    0    0\n"
+            " -1         1-1.50000E-003\n"
+            " -1         4 2.50000E-003\n"
+            " -3\n"
+            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            " -4  NDTEMP      1    1\n"
+            " -5  T           1    1    0    0\n"
+            " -1         1 3.00000E+002\n"
+            " -1         4-2.50000E+001\n"
+            " -3\n"
+            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            " -4  FLUX        4    1\n"
+            " -5  F1          1    2    1    0\n"
+            " -5  F2          1    2    2    0\n"
+            " -5  F3          1    2    3    0\n"
+            " -5  ALL         1    2    0    0    1ALL\n"
+            " -1         1-1.10000E-0022.20000E-002-3.30000E-002\n"
+            " -1         4 4.40000E-002 5.50000E-002 6.60000E-002\n"
+            " -3\n"
+            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            " -4  MAFLOW      1    1\n"
+            " -5  MF          1    1    0    0\n"
+            " -1         1-1.25000E-003\n"
+            " -1         4 2.50000E-003\n"
+            " -3\n"
+            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            " -4  STPRES      1    1\n"
+            " -5  PS          1    1    0    0\n"
+            " -1         1 1.25000E+005\n"
+            " -1         4-2.50000E+004\n"
+            " -3\n"
+            " 9999\n"
+        )
+
+        tmp_dir = tempfile.mkdtemp(prefix="fc_frd_3digit_")
+        try:
+            frd_path = join(tmp_dir, "three_digit.frd")
+            with open(frd_path, "w", encoding="utf-8", newline="") as handle:
+                handle.write(frd_content.replace("\n", "\r\n"))
+
+            parsed = importCcxFrdResults.read_frd_result(frd_path)
+            self.assertAlmostEqual(parsed["Nodes"][1].x, -5.28012e-3)
+            self.assertAlmostEqual(parsed["Nodes"][1].y, 3.06745e-3)
+            self.assertAlmostEqual(parsed["Nodes"][1].z, -7.70711e-3)
+            self.assertAlmostEqual(parsed["Nodes"][4].x, 9.10251e-4)
+
+            self.assertEqual(len(parsed["Results"]), 2)
+            disp_res = parsed["Results"][0]
+            self.assertAlmostEqual(disp_res["disp"][1].x, -5.28012e-3)
+            self.assertAlmostEqual(disp_res["disp"][1].y, 3.06745e-3)
+            self.assertAlmostEqual(disp_res["disp"][1].z, -7.70711e-3)
+            self.assertAlmostEqual(disp_res["disp"][4].x, 9.10251e-4)
+            self.assertTrue(math.isnan(disp_res["disp"][4].y))
+
+            step_res = parsed["Results"][1]
+            self.assertAlmostEqual(step_res["time"], 2.5e-2)
+            for actual, expected in zip(
+                step_res["stress"][1], (-100.0, -200.0, 300.0, -400.0, -600.0, 500.0)
+            ):
+                self.assertAlmostEqual(actual, expected)
+            for actual, expected in zip(
+                step_res["strain"][1], (-1e-3, -2e-3, 3e-3, -4e-3, -6e-3, 5e-3)
+            ):
+                self.assertAlmostEqual(actual, expected)
+            self.assertAlmostEqual(step_res["peeq"][1], -1.5e-3)
+            self.assertAlmostEqual(step_res["temp"][1], 300.0)
+            self.assertAlmostEqual(step_res["heatflux"][1].x, -1.1e-2)
+            self.assertAlmostEqual(step_res["heatflux"][1].y, 2.2e-2)
+            self.assertAlmostEqual(step_res["heatflux"][1].z, -3.3e-2)
+            self.assertAlmostEqual(step_res["mflow"][1], -1.25)
+            self.assertAlmostEqual(step_res["mflow"][4], 2.5)
+            self.assertAlmostEqual(step_res["npressure"][1], 1.25e5)
+            self.assertAlmostEqual(step_res["npressure"][4], -2.5e4)
+
+            if "BUILD_FEM_VTK" in FreeCAD.__cmake__:
+                Fem.frdToVTK(frd_path, False)
+                vtm_path = join(tmp_dir, "three_digitStatic.vtm")
+                self.assertTrue(os.path.exists(vtm_path))
+
+                vtm_root = ET.parse(vtm_path).getroot()
+                datasets = vtm_root.findall(".//DataSet[@file]")
+                self.assertTrue(datasets)
+                vtu_arrays = {}
+                vtu_points = []
+                for ds in datasets:
+                    vtu_path = join(tmp_dir, ds.attrib["file"])
+                    self.assertTrue(os.path.exists(vtu_path))
+                    vtu_root = ET.parse(vtu_path).getroot()
+                    if not vtu_points:
+                        pts_node = vtu_root.find(".//Points/DataArray")
+                        self.assertIsNotNone(pts_node)
+                        vtu_points = [float(x) for x in pts_node.text.split()]
+                    for arr in vtu_root.findall(".//PointData/DataArray"):
+                        name = arr.attrib.get("Name")
+                        if name and arr.text:
+                            vtu_arrays[name] = [float(x) for x in arr.text.split()]
+
+                for actual, expected in zip(
+                    vtu_points,
+                    (-5.28012e-3, 3.06745e-3, -7.70711e-3, 9.10251e-4, 0.0, 1.0),
+                ):
+                    self.assertAlmostEqual(actual, expected)
+                self.assertAlmostEqual(vtu_arrays["DISP"][0], -5.28012e-3)
+                self.assertAlmostEqual(vtu_arrays["DISP"][1], 3.06745e-3)
+                self.assertAlmostEqual(vtu_arrays["DISP"][2], -7.70711e-3)
+                self.assertAlmostEqual(vtu_arrays["DISP"][3], 9.10251e-4)
+                self.assertTrue(math.isnan(vtu_arrays["DISP"][4]))
+                for actual, expected in zip(
+                    vtu_arrays["STRESS"][:6],
+                    (-100.0, -200.0, 300.0, -400.0, 500.0, -600.0),
+                ):
+                    self.assertAlmostEqual(actual, expected)
+                for actual, expected in zip(
+                    vtu_arrays["TOSTRAIN"][:6],
+                    (-1e-3, -2e-3, 3e-3, -4e-3, 5e-3, -6e-3),
+                ):
+                    self.assertAlmostEqual(actual, expected)
+                self.assertAlmostEqual(vtu_arrays["PE"][0], -1.5e-3)
+                self.assertAlmostEqual(vtu_arrays["T"][0], 300.0)
+                self.assertAlmostEqual(vtu_arrays["FLUX"][0], -1.1e-2)
+                self.assertAlmostEqual(vtu_arrays["FLUX"][1], 2.2e-2)
+                self.assertAlmostEqual(vtu_arrays["FLUX"][2], -3.3e-2)
+                self.assertAlmostEqual(vtu_arrays["MF"][0], -1.25e-3)
+                self.assertAlmostEqual(vtu_arrays["PS"][0], 1.25e5)
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 # ************************************************************************************************
