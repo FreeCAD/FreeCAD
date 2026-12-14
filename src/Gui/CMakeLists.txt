@@ -1132,6 +1132,8 @@ SET(Widget_CPP_SRCS
     ElideCheckBox.cpp
     FontScaledSVG.cpp
     SplitButton.cpp
+    LargeComboBox.cpp
+    LargeComboBoxPopup.cpp
     LargeComboBoxGridModel.cpp
     LargeComboBoxFilterModel.cpp
 )
@@ -1167,6 +1169,8 @@ SET(Widget_HPP_SRCS
     ElideCheckBox.h
     FontScaledSVG.h
     SplitButton.h
+    LargeComboBox.h
+    LargeComboBoxPopup.h
     LargeComboBoxGridModel.h
     LargeComboBoxFilterModel.h
 )
