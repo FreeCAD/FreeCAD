@@ -75,6 +75,13 @@ FeatureExtrude::FeatureExtrude()
         App::Prop_Hidden,
         "Use legacy profile copying for tapered extrusions"
     );
+    ADD_PROPERTY_TYPE(
+        UseLegacyTwoSidedPrism,
+        (false),
+        "Compatibility",
+        App::Prop_Hidden,
+        "Keep the original prism direction for saved two-sided extrusions"
+    );
 }
 
 short FeatureExtrude::mustExecute() const
@@ -85,7 +92,8 @@ short FeatureExtrude::mustExecute() const
         || ReferenceAxis.isTouched() || AlongSketchNormal.isTouched() || Offset.isTouched()
         || Offset2.isTouched() || StartType.isTouched() || StartOffset.isTouched()
         || StartReference.isTouched() || UpToFace.isTouched() || UpToFace2.isTouched()
-        || UpToShape.isTouched() || UpToShape2.isTouched() || UseLegacyTaperDirection.isTouched()) {
+        || UpToShape.isTouched() || UpToShape2.isTouched() || UseLegacyTaperDirection.isTouched()
+        || UseLegacyTwoSidedPrism.isTouched()) {
         return 1;
     }
     return ProfileBased::mustExecute();
@@ -679,7 +687,13 @@ App::DocumentObjectExecReturn* FeatureExtrude::buildExtrusion(ExtrudeOptions opt
             bool method2LengthBased = method2 == "Length" || method2 == "ThroughAll";
             bool hasStartOffset = std::fabs(startOffset) > Precision::Confusion();
 
-            if (!hasStartOffset && method1LengthBased && method2 != "UpToFirst" && noTaper) {
+            // Keep the same prism direction as a one-sided Length extrusion, so the two cap
+            // faces retain their identities when switching to two Lengths.
+            const bool keepFirstSideDirection = method == "Length" && method2 == "Length"
+                && !UseLegacyTwoSidedPrism.getValue();
+
+            if (!hasStartOffset && method1LengthBased && method2 != "UpToFirst" && noTaper
+                && !keepFirstSideDirection) {
                 gp_Trsf start_transform;
                 start_transform.SetTranslation(gp_Vec(dir) * L);
 
@@ -1026,7 +1040,13 @@ void FeatureExtrude::Restore(Base::XMLReader& reader)
     // SideType was introduced in 1.1. If the property exists in the file, restoring the remaining
     // properties below overrides this version-based default.
     UseLegacyTaperDirection.setValue(Base::getVersion(reader.ProgramVersion) >= Base::Version::v1_1);
+    // Old two-sided files must keep their face order, including pre-SideType TwoLengths files.
+    UseLegacyTwoSidedPrism.setValue(true);
     ProfileBased::Restore(reader);
+    if (std::strcmp(SideType.getValueAsString(), "Two sides") != 0
+        && std::strcmp(Type.getValueAsString(), "?TwoLengths") != 0) {
+        UseLegacyTwoSidedPrism.setValue(false);
+    }
 }
 
 void FeatureExtrude::onDocumentRestored()

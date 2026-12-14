@@ -96,6 +96,37 @@ class TestPad(unittest.TestCase):
         self.assertEqual(len(pad.Shape.Solids), 1)
         self.assertAlmostEqual(pad.Shape.Volume, 1)
 
+    def testTwoSidedPadPreservesCapAttachments(self):
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        profile = body.newObject("Sketcher::SketchObject", "Profile")
+        TestSketcherApp.CreateRectangleSketch(profile, (0, 0), (10, 10))
+        pad = body.newObject("PartDesign::Pad", "Pad")
+        pad.Profile = profile
+        pad.Length = 8
+        self.Doc.recompute()
+
+        faces = {
+            round(face.CenterOfMass.z): f"Face{index}"
+            for index, face in enumerate(pad.Shape.Faces, 1)
+            if abs(face.normalAt(0, 0).z) > 0.99
+        }
+        front = body.newObject("Sketcher::SketchObject", "Front")
+        front.AttachmentSupport = (pad, [faces[8]])
+        front.MapMode = "FlatFace"
+        back = body.newObject("Sketcher::SketchObject", "Back")
+        back.AttachmentSupport = (pad, [faces[0]])
+        back.MapMode = "FlatFace"
+        self.Doc.recompute()
+        self.assertAlmostEqual(front.Placement.Base.z, 8)
+        self.assertAlmostEqual(back.Placement.Base.z, 0)
+
+        pad.SideType = "Two sides"
+        pad.Length2 = 3
+        self.Doc.recompute()
+
+        self.assertAlmostEqual(front.Placement.Base.z, 8)
+        self.assertAlmostEqual(back.Placement.Base.z, -3)
+
     def testStartOffsetAndReference(self):
         self.PadSketch = self.Doc.addObject("Sketcher::SketchObject", "SketchPad")
         TestSketcherApp.CreateRectangleSketch(self.PadSketch, (0, 0), (1, 1))

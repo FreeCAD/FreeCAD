@@ -62,6 +62,7 @@ public:
     App::PropertyLinkSub ReferenceAxis;
     /** Compatibility property preserving profile-copy behavior in restored documents. */
     App::PropertyBool UseLegacyTaperDirection;
+    App::PropertyBool UseLegacyTwoSidedPrism;
 
     static App::PropertyQuantityConstraint::Constraints signedLengthConstraint;
     static double maxAngle;
