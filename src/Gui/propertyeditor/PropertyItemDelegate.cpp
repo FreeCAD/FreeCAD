@@ -37,6 +37,7 @@
 #include "PropertyEditor.h"
 #include "PropertyItem.h"
 #include "Tree.h"
+#include "Gui/LargeComboBox.h"
 
 
 FC_LOG_LEVEL_INIT("PropertyView", true, true)
@@ -225,7 +226,16 @@ bool PropertyItemDelegate::eventFilter(QObject* o, QEvent* ev)
     }
     else if (ev->type() == QEvent::FocusIn) {
         if (auto* comboBox = qobject_cast<QComboBox*>(o); comboBox && propertyEditor == comboBox) {
-            comboBox->showPopup();
+            if (auto* large = qobject_cast<LargeComboBox*>(comboBox)) {
+                // Closing the popup returns focus to the editor.
+                if (!large->property("popupAutoOpened").toBool()) {
+                    large->setProperty("popupAutoOpened", true);
+                    QTimer::singleShot(0, large, &LargeComboBox::showPopup);
+                }
+            }
+            else {
+                comboBox->showPopup();
+            }
         }
         if (auto* checkBox = qobject_cast<QCheckBox*>(o); checkBox && propertyEditor == checkBox) {
             if (this->pressed) {
@@ -240,6 +250,10 @@ bool PropertyItemDelegate::eventFilter(QObject* o, QEvent* ev)
         this->pressed = false;
     }
     else if (ev->type() == QEvent::FocusOut) {
+        if (auto* large = qobject_cast<LargeComboBox*>(o);
+            large && propertyEditor == large && large->isPopupShown()) {
+            return false;
+        }
         if (auto button = qobject_cast<Gui::ColorButton*>(o)) {
             // Ignore the event if the ColorButton's modal dialog is active.
             if (button->property("modal_dialog_active").toBool()) {
