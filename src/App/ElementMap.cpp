@@ -426,14 +426,15 @@ ElementMapPtr ElementMap::restore(::App::StringHasherRef hasherRef,
                         ref->name = MappedName(
                             IndexedName::fromConst(postfixes[elementNameIndex - 1].c_str(),
                                                    static_cast<int>(elementIndex)));
+                        ref->name.compact();
                         break;
                     }
                     case '$':
-                        ref->name = MappedName(tokens[0].c_str() + 1);
+                        ref->name = MappedName(std::string_view(tokens[0]).substr(1));
                         prefixID = ::App::StringID::fromString(ref->name.dataBytes());
                         break;
                     case ';':
-                        ref->name = MappedName(tokens[0].c_str() + 1);
+                        ref->name = MappedName(std::string_view(tokens[0]).substr(1));
                         break;
                     default:
                         FC_THROWM(Base::RuntimeError, "Invalid element name marker");  // NOLINT
@@ -1032,7 +1033,7 @@ void ElementMap::hashChildMaps(long masterTag)
             // TODO: What is this 10?
             if (pos > 10) {
                 MappedName postfix =
-                    hashElementName(MappedName::fromRawData(child.postfix.constData(), pos),
+                    hashElementName(MappedName::fromRawData(std::string_view(child.postfix.constData(), pos)),
                                     child.sids);
                 ss.str("");
                 ss << MAPPED_CHILD_ELEMENTS_PREFIX << postfix;
@@ -1354,15 +1355,18 @@ long ElementMap::getElementHistory(const MappedName& name,
     MappedName tmp;
     MappedName& ret = original ? *original : tmp;
     if (name.startsWith(ELEMENT_MAP_PREFIX)) {
-        unsigned offset = ELEMENT_MAP_PREFIX_SIZE;
-        ret = MappedName::fromRawData(name, static_cast<int>(offset));
+        const auto offset = static_cast<int>(ELEMENT_MAP_PREFIX_SIZE);
+        ret = MappedName::fromRawData(name, offset);
+        // pos and len were found in name, make them positions in ret.
+        pos -= offset;
+        len -= offset;
     }
     else {
         ret = name;
     }
 
     while (true) {
-        if ((len == 0) || len > pos) {
+        if (len <= 0 || len > pos) {
             FC_WARN("invalid name length " << name);  // NOLINT
             return 0;
         }
@@ -1373,11 +1377,11 @@ long ElementMap::getElementHistory(const MappedName& name,
             MappedName postfix = dehashElementName(tmp2);
             if (postfix != tmp2) {
                 deHashed = true;
-                ret = MappedName::fromRawData(ret, 0, len) + postfix;
+                ret = MappedName(ret, 0, len) + postfix;
             }
         }
         if (!deHashed) {
-            ret = dehashElementName(MappedName::fromRawData(ret, 0, len));
+            ret = dehashElementName(MappedName(ret, 0, len));
         }
 
         long tag2 = 0;
@@ -1441,7 +1445,8 @@ void ElementMap::traceElement(const MappedName& name, long masterTag, TraceCallb
             if (name.startsWith(ELEMENT_MAP_PREFIX)) {
                 offset = ELEMENT_MAP_PREFIX_SIZE;
             }
-            tmp = MappedName(name, offset, len);
+            // len is a position in name, slice only up to it.
+            tmp = MappedName(name, offset, len - static_cast<int>(offset));
         }
         else {
             tmp = MappedName(tmp, 0, len);

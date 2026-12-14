@@ -24,11 +24,11 @@
 #include "GlUtils.h"
 #include <algorithm>
 #include <iostream>
+#include <limits>
+#include <numbers>
 
 // include this last as the defines can mess up other includes
 #include "OpenGlWrapper.h"
-
-using namespace std::literals;
 
 #define DRAG_ZOOM_FACTOR 10
 
@@ -49,6 +49,7 @@ void MillSimulation::ClearMillPathSegments()
         delete MillPathSegments[i];
     }
     MillPathSegments.clear();
+    mSweepBoxes.clear();
 }
 
 void MillSimulation::Clear()
@@ -56,6 +57,7 @@ void MillSimulation::Clear()
     mCodeParser.Clear();
 
     ClearMillPathSegments();
+    mTimeline.Clear();
 
     for (unsigned int i = 0; i < mToolTable.size(); i++) {
         delete mToolTable[i];
@@ -68,6 +70,9 @@ void MillSimulation::Clear()
     mCurStep = 0;
     mPathStep = -1;
     mNTotalSteps = 0;
+    mNPathSteps = 0;
+    mSimTime = 0;
+    mTotalTime = 0;
 
     simulationInitiated = false;
 }
@@ -75,6 +80,7 @@ void MillSimulation::Clear()
 void MillSimulation::InitSimulation(float quality, float maxStockDimension)
 {
     ClearMillPathSegments();
+    mStockCache.Invalidate();
     millPathLine.Clear();
     // mViewSSAO = guiDisplay.IsChecked(eGuiItemAmbientOclusion);
 
@@ -84,7 +90,8 @@ void MillSimulation::InitSimulation(float quality, float maxStockDimension)
     mNTotalSteps = 0;
     mSimPlaying = false;
     mSimSpeed = 1;
-    mTotalElapsed = 0s;
+    mSimTime = 0;
+    mTotalTime = 0;
 
     MillPathSegment::SetQuality(quality, maxStockDimension);
 
@@ -94,10 +101,12 @@ void MillSimulation::InitSimulation(float quality, float maxStockDimension)
     MillMotion prevMotion = !mCodeParser.Operations.empty() ? mCodeParser.Operations.front()
                                                             : MillMotion();
 
+    vec3 startPos;
+    mRotary.StartPosition(startPos, prevMotion);
     MillPathPosition mpPos;
-    mpPos.X = prevMotion.x;
-    mpPos.Y = prevMotion.y;
-    mpPos.Z = prevMotion.z;
+    mpPos.X = startPos[0];
+    mpPos.Y = startPos[1];
+    mpPos.Z = startPos[2];
     mpPos.SegmentId = segId++;
     millPathLine.MillPathPointsBuffer.push_back(mpPos);
 
@@ -105,18 +114,27 @@ void MillSimulation::InitSimulation(float quality, float maxStockDimension)
         const MillMotion curMotion = mCodeParser.Operations[i];
         const EndMill* tool = GetTool(curMotion.tool);
         if (tool != nullptr) {
-            auto segment = new MillPathSegment(*tool, prevMotion, curMotion);
-            segment->indexInArray = i;
-            segment->segmentIndex = segId++;
-            mNTotalSteps += segment->numSimSteps;
-            MillPathSegments.push_back(segment);
-            segment->AppendPathPoints(millPathLine.MillPathPointsBuffer);
+            // a move that turns the rotary axes while it cuts is drawn in pieces
+            const std::vector<MillPathSegment*> segments = mRotary.TurnsWhileCutting(curMotion)
+                ? mRotary.MakeContinuousSegments(*tool, prevMotion, curMotion)
+                : std::vector<MillPathSegment*> {mRotary.MakeSegment(*tool, prevMotion, curMotion)};
+            for (MillPathSegment* segment : segments) {
+                segment->firstStep = mNTotalSteps;
+                segment->indexInArray = i;
+                segment->segmentIndex = segId++;
+                mNTotalSteps += segment->numSimSteps;
+                MillPathSegments.push_back(segment);
+                segment->AppendPathPoints(millPathLine.MillPathPointsBuffer);
+            }
         }
 
         prevMotion = curMotion;
     }
 
     assert(mNTotalSteps >= 0);
+
+    mTotalTime = mTimeline.ComputeTimes();
+    mRotary.MarkClearRapids(MillPathSegments, mStockPoints);
 
     mNPathSteps = (int)MillPathSegments.size();
     millPathLine.GenerateModel();
@@ -234,6 +252,9 @@ void MillSimulation::GlsimEnd(void)
 void MillSimulation::renderSegmentForward(int iSeg)
 {
     MillPathSegment* p = MillPathSegments.at(iSeg);
+    if (!p->isCutting) {
+        return;
+    }
     int step = iSeg == mPathStep ? mSubStep : p->numSimSteps;
     int start = p->isMultyPart ? 1 : step;
     for (int i = start; i <= step; i++) {
@@ -247,6 +268,9 @@ void MillSimulation::renderSegmentForward(int iSeg)
 void MillSimulation::renderSegmentReversed(int iSeg)
 {
     MillPathSegment* p = MillPathSegments.at(iSeg);
+    if (!p->isCutting) {
+        return;
+    }
     int step = iSeg == mPathStep ? mSubStep : p->numSimSteps;
     int end = p->isMultyPart ? 1 : step;
     for (int i = step; i >= end; i--) {
@@ -257,8 +281,47 @@ void MillSimulation::renderSegmentReversed(int iSeg)
     }
 }
 
+const std::vector<SimTimeSpan>& MillSimulation::GetRotaryTurns() const
+{
+    return mTimeline.RotaryTurns();
+}
+
+const std::vector<SimRotaryAxis>& MillSimulation::GetRotaryAxes() const
+{
+    return mRotary.Axes();
+}
+
+bool MillSimulation::GetIndexAngles(std::vector<float>& angles) const
+{
+    // the rotary positions during an index that turns the axes one by one; false when none runs
+    if (mPathStep < 0 || mPathStep >= (int)MillPathSegments.size()) {
+        return false;
+    }
+    return mRotary.IndexAnglesAtStep(MillPathSegments[mPathStep], mSubStep, angles);
+}
+
+void MillSimulation::SetRotaryAxes(const std::vector<SimRotaryAxis>& axes)
+{
+    mRotary.SetAxes(axes);
+}
+
+void MillSimulation::StepFromTime()
+{
+    mCurStep = mTimeline.StepAtTime(mSimTime, mNTotalSteps);
+}
+
+double MillSimulation::TimeOfStep(int step) const
+{
+    return mTimeline.TimeOfStep(step, mNTotalSteps);
+}
+
 void MillSimulation::CalcSegmentPositions()
 {
+    if (mNPathSteps == 0) {
+        mPathStep = -1;
+        mSubStep = 0;
+        return;
+    }
     mSubStep = mCurStep;
     for (mPathStep = 0; mPathStep < mNPathSteps; mPathStep++) {
         MillPathSegment* p = MillPathSegments[mPathStep];
@@ -274,39 +337,164 @@ void MillSimulation::CalcSegmentPositions()
     else {
         mSubStep++;
     }
+    if (mPathStep >= 0) {
+        mCurFeed = MillPathSegments[mPathStep]->feed;
+        mCurRapid = MillPathSegments[mPathStep]->isRapid;
+    }
 }
 
-void MillSimulation::RenderSimulation()
+void MillSimulation::GetScenePose(quat pose)
 {
+    quat_identity(pose);
+    if (MillPathSegments.empty()) {
+        return;
+    }
+    // At the end of the program the part is shown in the main work coordinates, axes at home.
+    if (mCurStep >= mNTotalSteps) {
+        return;
+    }
+    if (mPathStep < 0) {
+        mRotary.FramePose(pose, mCodeParser.Frames[MillPathSegments[0]->frameFrom]);
+        return;
+    }
+    mRotary.ScenePose(pose, MillPathSegments.at(mPathStep), mSubStep);
+}
+
+void MillSimulation::UpdateScene()
+{
+    // the scene turns with the table, about the stock center so the stock stays in view
+    quat pose;
+    GetScenePose(pose);
+    const vec3& c = mStockObject.center;
+    mat4x4 scene, rot;
+    mat4x4_from_quat(rot, pose);
+    mat4x4_translate(scene, c[0], c[1], c[2]);
+    mat4x4_mul(scene, scene, rot);
+    mat4x4_translate_in_place(scene, -c[0], -c[1], -c[2]);
+    simDisplay.SetSceneMatrix(scene);
+}
+
+void MillSimulation::SweepsToDraw(int first, int firstStep, bool fromScratch)
+{
+    // The moves from `first` to the current step. A new sweep's far side can end inside room an
+    // older sweep cleared, and only that older sweep, drawn again, takes the surface on down; so
+    // when the cache holds the older sweeps, the ones behind what is new are drawn too.
+    mSweeps.clear();
+    if (!fromScratch && first <= mPathStep) {
+        if (mSweepBoxes.size() != MillPathSegments.size()) {
+            mSweepBoxes.resize(MillPathSegments.size());
+            for (size_t i = 0; i < MillPathSegments.size(); i++) {
+                const MillPathSegment* p = MillPathSegments[i];
+                p->StepBox(0, p->numSimSteps, mSweepBoxes[i].lo, mSweepBoxes[i].hi);
+            }
+        }
+        // what is new: segment first past firstStep, on to the current step
+        SweepBox box;
+        for (int i = first; i <= mPathStep; i++) {
+            const MillPathSegment* p = MillPathSegments[i];
+            const int to = i == mPathStep ? mSubStep : p->numSimSteps;
+            SweepBox b;
+            p->StepBox(i == first ? firstStep : 0, to, b.lo, b.hi);
+            for (int c = 0; c < 3; c++) {
+                box.lo[c] = i == first ? b.lo[c] : std::min(box.lo[c], b.lo[c]);
+                box.hi[c] = i == first ? b.hi[c] : std::max(box.hi[c], b.hi[c]);
+            }
+        }
+        // The older sweeps that can take the surface on down again lie behind what is new, seen
+        // from the eye: they meet its box stretched away from the eye. A box apart from it along
+        // any of these six axes does not.
+        vec3 eye, dir;
+        const bool perspective = simDisplay.EyeInScene(eye, dir);
+        vec3 axes[6] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}};
+        for (int a = 0; a < 3; a++) {
+            vec3_mul_cross(axes[3 + a], axes[a], dir);
+        }
+        auto span = [&axes](const SweepBox& b, int a, float& lo, float& hi) {
+            lo = hi = 0;
+            for (int c = 0; c < 3; c++) {
+                lo += axes[a][c] * (axes[a][c] > 0 ? b.lo[c] : b.hi[c]);
+                hi += axes[a][c] * (axes[a][c] > 0 ? b.hi[c] : b.lo[c]);
+            }
+        };
+        float newLo[6], newHi[6];
+        for (int a = 0; a < 6; a++) {
+            span(box, a, newLo[a], newHi[a]);
+            // the rays from the eye through the box go on past it up or down this axis
+            const float e = vec3_mul_inner(eye, axes[a]);
+            const float d = a < 3 ? dir[a] : 0.f;
+            if (perspective ? newHi[a] > e : d > 0) {
+                newHi[a] = std::numeric_limits<float>::infinity();
+            }
+            if (perspective ? newLo[a] < e : d < 0) {
+                newLo[a] = -std::numeric_limits<float>::infinity();
+            }
+        }
+        for (int i = 0; i < first; i++) {
+            bool meets = MillPathSegments[i]->isCutting;
+            for (int a = 0; a < 6 && meets; a++) {
+                float lo, hi;
+                span(mSweepBoxes[i], a, lo, hi);
+                meets = lo <= newHi[a] && newLo[a] <= hi;
+            }
+            if (meets) {
+                mSweeps.push_back(i);
+            }
+        }
+    }
+    for (int i = first; i <= mPathStep; i++) {
+        mSweeps.push_back(i);
+    }
+}
+
+void MillSimulation::RenderSimulation(int first, int firstStep, bool fromScratch)
+{
+    // Draws the stock minus the tool sweeps from segment `first` to the current step. Without
+    // fromScratch the depth buffer already holds the earlier sweeps (see StockCache).
     if ((mViewItems & VIEWITEM_SIMULATION) == 0) {
         return;
     }
+    SweepsToDraw(first, firstStep, fromScratch);
 
     simDisplay.StartDepthPass();
 
     GlsimStart();
-    mStockObject.render();
+    if (fromScratch) {
+        mStockObject.render();
+    }
 
     GlsimToolStep2();
 
-    for (int i = 0; i <= mPathStep; i++) {
+    for (int i : mSweeps) {
         renderSegmentForward(i);
     }
 
-    for (int i = mPathStep; i >= 0; i--) {
-        renderSegmentForward(i);
+    for (auto i = mSweeps.rbegin(); i != mSweeps.rend(); ++i) {
+        renderSegmentForward(*i);
     }
 
-    for (int i = 0; i < mPathStep; i++) {
-        renderSegmentReversed(i);
+    for (int i : mSweeps) {
+        if (i < mPathStep) {
+            renderSegmentReversed(i);
+        }
     }
 
-    for (int i = mPathStep; i >= 0; i--) {
-        renderSegmentReversed(i);
+    for (auto i = mSweeps.rbegin(); i != mSweeps.rend(); ++i) {
+        renderSegmentReversed(*i);
     }
 
     GlsimClipBack();
+    // A sweep down to exactly the stock's bottom cuts it through. The two depths tie there, so
+    // the stock's back faces are nudged toward the eye and the tie reads as a hole.
+    glEnable(GL_POLYGON_OFFSET_FILL);
+    glPolygonOffset(-1.f, -2.f);
     mStockObject.render();
+    glDisable(GL_POLYGON_OFFSET_FILL);
+    simDisplay.ClearHoleDepth();
+
+    if (!fromScratch) {
+        // clear the cached pixels where the stock is now cut through
+        simDisplay.ClearCacheHoles();
+    }
 
     // start coloring
     simDisplay.StartGeometryPass(stockColor, false);
@@ -316,16 +504,26 @@ void MillSimulation::RenderSimulation()
     // render cuts (back faces of tools)
     simDisplay.StartGeometryPass(cutColor, true);
     GlsimRenderTools();
-    for (int i = 0; i <= mPathStep; i++) {
+    for (int i : mSweeps) {
         MillPathSegment* p = MillPathSegments.at(i);
+        if (!p->isCutting) {
+            continue;
+        }
         int step = (i == mPathStep) ? mSubStep : p->numSimSteps;
         int start = p->isMultyPart ? 1 : step;
         for (int j = start; j <= step; j++) {
-            MillPathSegments.at(i)->render(j);
+            p->render(j);
         }
     }
 
     GlsimEnd();
+}
+
+void MillSimulation::ToolPose(MillPathSegment* p, int step, vec3 toolPos, mat4x4 rmat)
+{
+    quat scene;
+    GetScenePose(scene);
+    mRotary.ToolPose(p, step, toolPos, rmat, scene);
 }
 
 void MillSimulation::RenderTool()
@@ -336,12 +534,13 @@ void MillSimulation::RenderTool()
 
     MillPathSegment* p = MillPathSegments.at(mPathStep);
     vec3 toolPos;
-    p->GetHeadPosition(toolPos);
-    mat4x4 tmat;
+    mat4x4 tmat, rmat;
+    ToolPose(p, mSubStep, toolPos, rmat);
     mat4x4_translate(tmat, toolPos[0], toolPos[1], toolPos[2]);
+    mat4x4_mul(tmat, tmat, rmat);
     // mat4x4_translate(tmat, toolPos.x, toolPos.y, toolPos.z);
     simDisplay.StartGeometryPass(toolColor, false);
-    p->endmill->toolShape.Render(tmat, identityMat);
+    p->endmill->toolShape.Render(tmat, rmat);
 }
 
 void MillSimulation::RenderPath()
@@ -382,8 +581,21 @@ void MillSimulation::Render()
     // render the simulation offscreen in an FBO
 
     if (simDisplay.updateDisplay) {
+        UpdateScene();
         simDisplay.PrepareFrameBuffer();
-        RenderSimulation();
+        if ((mViewItems & VIEWITEM_SIMULATION) != 0 && simDisplay.MakeCache()) {
+            mStockCache.Render(
+                simDisplay,
+                mPathStep,
+                mSubStep,
+                [this](int first, int firstStep, bool fromScratch) {
+                    RenderSimulation(first, firstStep, fromScratch);
+                }
+            );
+        }
+        else {
+            RenderSimulation();
+        }
         RenderTool();
         RenderBaseShape();
         RenderPath();
@@ -420,41 +632,32 @@ void MillSimulation::SimNext(const clock::duration& elapsed)
 {
     // calculate number of steps based on elapsed time
 
-    int numSteps = 0;
+    const int oldStep = mCurStep;
+    const double oldTime = mSimTime;
 
     if (mSimPlaying) {
-        mTotalElapsed += elapsed;
-
-        const float seconds
-            = std::chrono::duration_cast<std::chrono::duration<float>>(mTotalElapsed).count();
-
-        const float secondsToSteps = mSimSpeed * 60;
-        numSteps = seconds * secondsToSteps;
-
-        const std::chrono::duration<float> processed {(float)numSteps / secondsToSteps};
-        mTotalElapsed -= std::chrono::duration_cast<clock::duration>(processed);
+        if (mTimeline.IsHolding()) {
+            return;  // paused after a back skip
+        }
+        // at the programmed feeds, speed times real time
+        const float seconds = std::chrono::duration_cast<std::chrono::duration<float>>(elapsed).count();
+        mSimTime = mTimeline.Advance(mSimTime, seconds, mSimSpeed);
+        StepFromTime();
     }
     else if (mSingleStep) {
-        numSteps = 1;
-
-        mTotalElapsed = 0s;
+        mCurStep = std::min(mCurStep + 1, mNTotalSteps);
+        mSimTime = TimeOfStep(mCurStep);
         mSingleStep = false;
     }
     else {
         return;
     }
 
-    // advance simulation
-
-    const int oldStep = mCurStep;
-
-    mCurStep += numSteps;
-    mCurStep = std::clamp(mCurStep, 0, mNTotalSteps);
     if (mCurStep == mNTotalSteps) {
         mSimPlaying = false;
     }
 
-    if (mCurStep != oldStep) {
+    if (mCurStep != oldStep || mSimTime != oldTime) {
         CalcSegmentPositions();
         simDisplay.updateDisplay = true;
     }
@@ -479,6 +682,15 @@ void MillSimulation::SetBoxStock(float x, float y, float z, float l, float w, fl
 {
     mStockObject.GenerateBoxStock(x, y, z, l, w, h);
     simDisplay.ScaleViewToStock(&mStockObject);
+    mStockCache.Invalidate();
+    // its corners, for which rapids can reach it
+    mStockPoints.clear();
+    for (int i = 0; i < 8; i++) {
+        mStockPoints.push_back(
+            {(i & 1) != 0 ? x + l : x, (i & 2) != 0 ? y + w : y, (i & 4) != 0 ? z + h : z}
+        );
+    }
+    mRotary.MarkClearRapids(MillPathSegments, mStockPoints);
 }
 
 void MillSimulation::SetArbitraryStock(
@@ -488,6 +700,12 @@ void MillSimulation::SetArbitraryStock(
 {
     mStockObject.GenerateSolid(verts, indices);
     simDisplay.ScaleViewToStock(&mStockObject);
+    mStockCache.Invalidate();
+    mStockPoints.clear();
+    for (const Vertex& v : verts) {
+        mStockPoints.push_back({v.x, v.y, v.z});
+    }
+    mRotary.MarkClearRapids(MillPathSegments, mStockPoints);
 }
 
 void MillSimulation::SetStockVisible(bool b)
@@ -557,6 +775,17 @@ void MillSimulation::EnableSsao(bool b)
     simDisplay.updateDisplay = true;
 }
 
+void MillSimulation::EnableTablePose(bool b)
+{
+    if (b == mViewTablePose) {
+        return;
+    }
+
+    mViewTablePose = b;
+    mRotary.SetTablePose(b);
+    simDisplay.updateDisplay = true;
+}
+
 void MillSimulation::UpdateCamera(const SoCamera& camera)
 {
     simDisplay.UpdateCamera(camera);
@@ -574,6 +803,65 @@ bool MillSimulation::LoadGCodeFile(const char* fileName)
 bool MillSimulation::AddGcodeLine(const char* line)
 {
     return mCodeParser.AddLine(line);
+}
+
+void MillSimulation::SetFrame(const MillFrame& frame)
+{
+    mCodeParser.SetFrame(frame);
+}
+
+void MillSimulation::BeginOperation(const std::string& name)
+{
+    mCodeParser.BeginOperation(name);
+}
+
+const std::vector<float>& MillSimulation::GetOperationStarts() const
+{
+    return mTimeline.OperationStarts();
+}
+
+std::string MillSimulation::GetCurrentOperation() const
+{
+    if (mPathStep < 0 || mPathStep >= (int)MillPathSegments.size()) {
+        return {};
+    }
+    const int op = MillPathSegments[mPathStep]->op;
+    if (op < 0 || op >= (int)mCodeParser.OpNames.size()) {
+        return {};
+    }
+    return mCodeParser.OpNames[op];
+}
+
+void MillSimulation::SkipToPreviousMark()
+{
+    // Jumps back to the start of the current section, or to the mark before. While playing it
+    // pauses there a moment, so another press goes further back.
+    if (mSimPlaying) {
+        mTimeline.HoldPlayback();
+    }
+    const std::vector<double>& marks = mTimeline.Marks();
+    auto it = std::lower_bound(marks.begin(), marks.end(), mSimTime - SimTimeline::TimeTolerance);
+    SkipTo(it == marks.begin() ? 0.0 : *(it - 1));
+}
+
+void MillSimulation::SkipToNextMark()
+{
+    // Jumps to the next mark: an operation start, or a rotary axis starting or stopping. After
+    // the last mark, jumps to the end of the program.
+    const std::vector<double>& marks = mTimeline.Marks();
+    auto it = std::upper_bound(marks.begin(), marks.end(), mSimTime + SimTimeline::TimeTolerance);
+    SkipTo(it == marks.end() ? mTotalTime : *it);
+}
+
+void MillSimulation::SkipTo(double time)
+{
+    if (time == mSimTime) {
+        return;
+    }
+    mSimTime = time;
+    StepFromTime();
+    CalcSegmentPositions();
+    simDisplay.updateDisplay = true;
 }
 
 void MillSimulation::SetPlaying(bool b)
@@ -602,15 +890,16 @@ void MillSimulation::SetSpeed(int s)
     mSimSpeed = s;
 }
 
-void MillSimulation::SetSimulationStage(float stage)
+void MillSimulation::SetSimulationStage(double stage)
 {
-    const int newStep = (int)((float)mNTotalSteps * stage);
-    if (newStep == mCurStep) {
+    // stage is a fraction of the program time
+    mSimTime = std::clamp(stage, 0.0, 1.0) * mTotalTime;
+    const int oldStep = mCurStep;
+    StepFromTime();
+    if (mCurStep == oldStep) {
         return;
     }
 
-    mCurStep = newStep;
-    mSingleStep = true;
     CalcSegmentPositions();
 
     simDisplay.updateDisplay = true;
@@ -623,14 +912,15 @@ void MillSimulation::SetState(const MillSimulationState& state)
         SingleStep();
     }
 
-    const float stage = (float)state.mCurStep / state.mNTotalSteps;
-    SetSimulationStage(stage);
+    SetSimulationStage(state.mTotalTime > 0 ? state.mSimTime / state.mTotalTime : 0.0);
 
     SetSpeed(state.mSimSpeed);
 
     mViewItems = state.mViewItems;
     mViewPath = state.mViewPath;
     mViewSSAO = state.mViewSSAO;
+    mViewTablePose = state.mViewTablePose;
+    mRotary.SetTablePose(mViewTablePose);
 }
 
 const MillSimulationState& MillSimulation::GetState() const

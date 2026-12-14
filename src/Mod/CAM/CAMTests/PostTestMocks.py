@@ -98,20 +98,7 @@ class MockStock:
         self.Shape = type(
             "obj",
             (object,),
-            {
-                "BoundBox": type(
-                    "obj",
-                    (object,),
-                    {
-                        "XMin": xmin,
-                        "XMax": xmax,
-                        "YMin": ymin,
-                        "YMax": ymax,
-                        "ZMin": zmin,
-                        "ZMax": zmax,
-                    },
-                )()
-            },
+            {"BoundBox": FreeCAD.BoundBox(xmin, ymin, zmin, xmax, ymax, zmax)},
         )()
 
 
@@ -186,6 +173,13 @@ class MockJob:
     def InList(self):
         """Mock InList for fixture setup."""
         return []
+
+
+def moveZero(test, job, x, y, z):
+    """Give a mock job a zero at x, y, z for the length of a test."""
+    placement = FreeCAD.Placement(FreeCAD.Vector(x, y, z), FreeCAD.Rotation())
+    job.Zero = type("obj", (object,), {"Placement": placement})()
+    test.addCleanup(delattr, job, "Zero")
 
 
 def create_default_job_with_operation():

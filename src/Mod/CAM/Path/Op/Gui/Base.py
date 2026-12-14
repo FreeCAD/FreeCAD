@@ -356,7 +356,7 @@ class ViewProvider:
 
                     job = PathUtils.findParentJob(self.operation)
                     workplane = PathWorkplane.createWorkplane(
-                        job, picked, sub, label="%s.%s" % (picked.Label, sub)
+                        job, picked, sub, label="f{picked.Label}.{sub}"
                     )
                     self.operation.Workplane = workplane
                     FreeCAD.ActiveDocument.recompute()
@@ -366,7 +366,7 @@ class ViewProvider:
                         + "\n"
                     )
                 except Exception as e:
-                    FreeCAD.Console.PrintError("Error setting work plane: %s\n" % e)
+                    FreeCAD.Console.PrintError(f"Error setting work plane: {e}\n")
                 finally:
                     self.active = False
                     FreeCADGui.Selection.removeObserver(self)
@@ -970,7 +970,7 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         ops = FreeCAD.ActiveDocument.getObjectsByLabel(opLabel)
         if len(ops) > 1:
             msg = translate("PathOp", "Multiple operations are labeled as")
-            msg += " {}\n".format(opLabel)
+            msg += f" {opLabel}\n"
             FreeCAD.Console.PrintWarning(msg)
         for base, subList in ops[0].Base:
             FreeCADGui.Selection.clearSelection()
@@ -1011,9 +1011,7 @@ class TaskPanelBaseGeometryPage(TaskPanelPage):
         row = (qList.count() + qList.frameWidth()) * 15
         # qList.setMinimumHeight(row)
         Path.Log.debug(
-            "baseList({}, {}) {} * {}".format(
-                qList.size(), row, qList.count(), qList.sizeHintForRow(0)
-            )
+            f"baseList({qList.size()}, {row}) {qList.count()} * {qList.sizeHintForRow(0)}"
         )
 
 
@@ -1028,6 +1026,8 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
         # members initialized later
         self.editRow = None
         self.panelTitle = "Base Location"
+        self.OpIcon = ":/icons/grid.svg"
+        self.setIcon(self.OpIcon)
 
     def getForm(self):
         self.formLoc = FreeCADGui.PySideUic.loadUi(":/panels/PageBaseLocationEdit.ui")
@@ -1087,12 +1087,13 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
         self.obj.Locations = locations
 
     def addLocation(self):
-        self.getPoint.getPoint(self.addLocationAt)
+        self.getPoint.getPoint(self.addLocationAt, frame=PathUtil.workplaneForOp(self.obj))
 
     def addLocationAt(self, point, obj):
         if point:
             locations = self.obj.Locations
-            locations.append(point)
+            # the point is the document's, the locations are in the operation's frame
+            locations.append(PathUtil.workplaneForOp(self.obj).inverse().multVec(point))
             self.obj.Locations = locations
             FreeCAD.ActiveDocument.recompute()
 
@@ -1103,11 +1104,13 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             self.editRow = row
             x = self.formLoc.baseList.item(row, 0).data(self.DataLocation)
             y = self.formLoc.baseList.item(row, 1).data(self.DataLocation)
-            start = FreeCAD.Vector(x, y, 0)
-            self.getPoint.getPoint(self.editLocationAt, start)
+            frame = PathUtil.workplaneForOp(self.obj)
+            start = frame.multVec(FreeCAD.Vector(x, y, 0))
+            self.getPoint.getPoint(self.editLocationAt, start, frame)
 
     def editLocationAt(self, point, obj):
         if point:
+            point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
             self.formLoc.baseList.item(self.editRow, 0).setData(self.DataLocation, point.x)
             self.formLoc.baseList.item(self.editRow, 1).setData(self.DataLocation, point.y)
             self.updateLocations()
@@ -1246,7 +1249,11 @@ class TaskPanelHeightsPage(TaskPanelPage):
             combo.addItem(translate("CAM_Operation", "None (Job XY)"), "")
             job = PathUtils.findParentJob(obj)
             group = getattr(job, "Workplanes", None) if job else None
+            # the Job's zero is what None measures from: offered only to an operation already on it
+            zero = getattr(job, "Zero", None) if job else None
             for workplane in getattr(group, "Group", []) or []:
+                if workplane == zero and getattr(obj, "Workplane", None) != zero:
+                    continue
                 combo.addItem(workplane.Label, workplane.Name)
         finally:
             combo.blockSignals(False)
