@@ -223,13 +223,14 @@ class TestConstraintCommandsGui(SketcherGuiTestCase):
         buttons = QtWidgets.QDialogButtonBox
         constraints = Gui.getMainWindow().findChild(QtWidgets.QListWidget, "listWidgetConstraints")
 
-        for inner, outer, expected, radius in (
-            (buttons.Reset, buttons.Cancel, original, 484),
-            (buttons.Ok, buttons.Cancel, original, 484),
-            (buttons.Ok, buttons.Ok, replacement, 506),
-            (buttons.Reset, buttons.Ok, None, 484),
+        for inner, outer, reference, expected, radius in (
+            (buttons.Reset, buttons.Cancel, False, original, 484),
+            (buttons.Ok, buttons.Cancel, False, original, 484),
+            (buttons.Ok, buttons.Ok, False, replacement, 506),
+            (buttons.Reset, buttons.Ok, False, None, 484),
+            (buttons.Ok, buttons.Ok, True, None, 484),
         ):
-            with self.subTest(inner=inner, outer=outer):
+            with self.subTest(inner=inner, outer=outer, reference=reference):
                 self.sketch.setExpression(path, original)
                 self.doc.recompute()
                 self.flush_gui()
@@ -252,6 +253,11 @@ class TestConstraintCommandsGui(SketcherGuiTestCase):
                         )
                         editor.findChild(buttons, "buttonBox").button(inner).click()
                         staged.append(dict(self.sketch.ExpressionEngine).get(path))
+                        if reference:
+                            self.flush_gui(50)
+                            checkbox = datum.findChild(QtWidgets.QCheckBox, "cbDriving")
+                            checkbox.click()
+                            self.assertTrue(checkbox.isChecked())
                         datum.findChild(buttons, "buttonBox").button(outer).click()
                     except Exception as error:
                         errors.append(error)
@@ -265,6 +271,7 @@ class TestConstraintCommandsGui(SketcherGuiTestCase):
                 self.assertEqual(staged, [original])
                 self.assertEqual(dict(self.sketch.ExpressionEngine).get(path), expected)
                 self.assertAlmostEqual(self.sketch.getDatum(constraint).Value, radius)
+                self.assertEqual(self.sketch.getDriving(constraint), not reference)
 
     def test_multiple_radial_dimensions(self):
         circle = Part.Circle(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 10)

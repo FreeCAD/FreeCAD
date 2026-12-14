@@ -60,6 +60,7 @@ public:
         deferChanges = true;
     }
     void commitExpressionChange();
+    void discardExpressionChange();
 
     // auto apply means that the python code is issued not only on apply() but
     // also on setExpression

@@ -93,6 +93,14 @@ void ExpressionBinding::commitExpressionChange()
     }
 }
 
+void ExpressionBinding::discardExpressionChange()
+{
+    if (pendingExpression) {
+        pendingExpression.reset();
+        onChange();
+    }
+}
+
 void ExpressionBinding::writeExpression(const std::shared_ptr<App::Expression>& expr)
 {
     DocumentObject* docObj = path.getDocumentObject();

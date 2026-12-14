@@ -24,6 +24,7 @@
 #include <Inventor/sensors/SoSensor.h>
 #include <QApplication>
 #include <QDialog>
+#include <QSignalBlocker>
 
 
 #include <Base/Tools.h>
@@ -361,6 +362,9 @@ bool EditDatumDialog::isSuccess()
 void EditDatumDialog::drivingToggled(bool state)
 {
     if (state) {
+        // Updating the preview can emit valueChanged and uncheck Reference.
+        const QSignalBlocker blocker(ui_ins_datum->labelEdit);
+        ui_ins_datum->labelEdit->discardExpressionChange();
         ui_ins_datum->labelEdit->setToLastUsedValue();
     }
     sketch->setDriving(ConstrNbr, !state);
