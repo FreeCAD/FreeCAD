@@ -468,10 +468,10 @@ std::optional<double> angleLabelExtension(
     const bool reverseSecond = constraint.SecondPos == PointPos::end;
     const auto firstStart = reverseFirst ? firstLine->getEndPoint() : firstLine->getStartPoint();
     const auto secondStart = reverseSecond ? secondLine->getEndPoint() : secondLine->getStartPoint();
-    const auto firstSpan =
-        (reverseFirst ? firstLine->getStartPoint() : firstLine->getEndPoint()) - firstStart;
-    const auto secondSpan =
-        (reverseSecond ? secondLine->getStartPoint() : secondLine->getEndPoint()) - secondStart;
+    const auto firstSpan = (reverseFirst ? firstLine->getStartPoint() : firstLine->getEndPoint())
+        - firstStart;
+    const auto secondSpan = (reverseSecond ? secondLine->getStartPoint() : secondLine->getEndPoint())
+        - secondStart;
     const double firstLength = firstSpan.Length();
     const double secondLength = secondSpan.Length();
     if (firstLength <= Precision::Confusion() || secondLength <= Precision::Confusion()) {
