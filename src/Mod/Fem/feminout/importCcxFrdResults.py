@@ -340,11 +340,7 @@ def _parse_frd_floats(line_tail, count=None):
             alpha_start = pos
             while pos < n and line_tail[pos].isalpha():
                 pos += 1
-            if (
-                line_tail[alpha_start:pos].lower() == "nan"
-                and pos < n
-                and line_tail[pos] == "("
-            ):
+            if line_tail[alpha_start:pos].lower() == "nan" and pos < n and line_tail[pos] == "(":
                 close_pos = line_tail.find(")", pos + 1)
                 if close_pos != -1:
                     pos = close_pos + 1
