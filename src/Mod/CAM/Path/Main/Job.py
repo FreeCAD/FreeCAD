@@ -1107,7 +1107,7 @@ class ObjectJob:
                 group.insert(group.index(before), op)
             else:
                 group.append(op)
-            if removeBefore:
+            if removeBefore and before in group:
                 group.remove(before)
             parentGroup.Group = group
         else:  # insert op in the end of job Operations group
