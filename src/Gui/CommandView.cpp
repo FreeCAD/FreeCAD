@@ -2083,6 +2083,8 @@ void StdViewDockUndockFullscreen::activated(int iMsg)
         else {
             view->deleteSelf();
             clone->setCurrentViewMode(mode);
+            // Native activation of the detached window can arrive later.
+            mainWindow->setActiveWindow(clone);
         }
     }
     else {
