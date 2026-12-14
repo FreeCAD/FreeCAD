@@ -125,6 +125,34 @@ class TestSurfacePostprocess(PathTestUtils.PathTestBase):
 
     # -- Path Filtering Tests --
 
+    def test01_apply_multipass_walls_are_not_ramps(self):
+        """
+        A layer's segment ramps in from, and out to, the point just above the
+        layer on a gentle slope, but not up a vertical wall: there that point is
+        the top of the wall, and the segment would climb it and the leads would
+        attach up there.
+
+        INPUT:
+        - A line across a 10 mm deep pocket with vertical walls, 5 mm step down.
+        - A line down a gentle slope.
+
+        EXPECTED OUTPUT:
+        - Each pocket segment stays at its layer: 5 mm, then the 0 mm floor.
+        - The slope's first segment still starts at the point above the layer.
+        """
+        from Path.Base.Generator.surface_postprocess import apply_multipass
+
+        pocket = [(0, 0, 10), (1, 0, 10), (2, 0, 0), (3, 0, 0), (4, 0, 0), (5, 0, 10), (6, 0, 10)]
+        lines = apply_multipass([pocket], 10.0, 0.0, 5.0)
+        self.assertEqual(
+            lines,
+            [[(2, 0, 5), (3, 0, 5), (4, 0, 5)], [(2, 0, 0), (3, 0, 0), (4, 0, 0)]],
+        )
+
+        slope = [(0, 0, 10), (10, 0, 6), (20, 0, 2)]
+        lines = apply_multipass([slope], 10.0, 2.0, 3.0)
+        self.assertEqual(lines[0][:2], [(0, 0, 10), (10, 0, 7.0)])
+
     def test10_filter_collinear_points(self):
         """
         Tests that redundant, co-linear points are removed from a path.

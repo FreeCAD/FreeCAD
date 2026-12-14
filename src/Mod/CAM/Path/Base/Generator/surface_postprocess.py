@@ -55,6 +55,15 @@ else:
 # ---------------------------------------------------------------------------
 
 
+_RAMP_SLOPE = math.tan(math.radians(75.0))
+
+
+def _is_ramp(a, b):
+    """True when the move a -> b is no steeper than 75 degrees: a slope to blend
+    the layers along, not a wall."""
+    return abs(a[2] - b[2]) <= _RAMP_SLOPE * math.hypot(b[0] - a[0], b[1] - a[1])
+
+
 def apply_multipass(scan_lines, start_depth, final_depth, step_down):
     """
     Splits and clamps full-depth scan lines into multiple Z-levels for roughing.
@@ -101,20 +110,23 @@ def apply_multipass(scan_lines, start_depth, final_depth, step_down):
                 if is_above:
                     if current_segment:
                         # We were cutting, and now the tool is moving out of the cutting zone.
-                        # We append the original, unclamped 3D point to the segment.
-                        current_segment.append((x, y, z_original))
+                        # Ramp out to the original, unclamped 3D point; not up a wall.
+                        if _is_ramp(current_segment[-1], pt):
+                            current_segment.append((x, y, z_original))
                         all_multipass_lines.append(current_segment)
                         current_segment = []  # Reset segment safely
                     last_pt_above = (x, y, z_original)
 
                 else:
                     # We are IN the cutting zone (z < prvDep - 1e-4)
-                    if not current_segment and last_pt_above:
-                        # We just dropped into the cutting zone.
-                        # Start with the last point above to ramp in seamlessly
-                        current_segment.append(last_pt_above)
-
                     clamped_z = max(z_original, layDep)
+                    if not current_segment and last_pt_above:
+                        # We just dropped into the cutting zone. Start with the last
+                        # point above to ramp in seamlessly, but not from the top of a
+                        # wall: the leads would attach up there.
+                        if _is_ramp(last_pt_above, (x, y, clamped_z)):
+                            current_segment.append(last_pt_above)
+
                     current_segment.append((x, y, clamped_z))
 
             # End of the line - if we have an active cutting segment, save it
