@@ -581,8 +581,8 @@ def getOperations(obj, addGroups=False):
                 operations.append(candidate)
         return operations
 
-    if type(obj).__name__ == "MockJob":
-        return obj.Operations.Group  # needed for tests with mocks objects
+    if "mock" in type(obj).__name__.casefold():
+        return obj.Operations.Group if obj.Operations else None  # workaround for mock
 
     if not hasattr(obj, "Group"):
         return []
