@@ -192,12 +192,12 @@ class _ToggleOperation:
         operations = []
         for sel in selection:
             if hasattr(sel, "Group"):
-                operations.extend(PathUtils.getOperations(selection[0]))
+                operations.extend(PathUtils.getOperations(sel))
             elif hasattr(sel, "Path"):
                 operations.append(sel)
 
-        operations = [Path.Dressup.Utils.baseOp(op) for op in operations]
-        operations = [op for op in operations if hasattr(op, "Active")]
+        operations = {Path.Dressup.Utils.baseOp(op) for op in operations}
+        operations = {op for op in operations if hasattr(op, "Active")}
         activeStates = sum(1 for op in operations if op.Active)
         setAllTrue = activeStates != len(operations)
         for op in operations:

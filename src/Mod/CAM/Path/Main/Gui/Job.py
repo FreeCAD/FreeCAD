@@ -1383,18 +1383,28 @@ class TaskPanel:
             self.form.operationMove.setEnabled(False)
 
     def objectDelete(self, widget):
-        objs = []
+        def delete(obj):
+            if getattr(obj.ViewObject, "Proxy", None) and hasattr(obj.ViewObject.Proxy, "onDelete"):
+                proceed = obj.ViewObject.Proxy.onDelete(obj.ViewObject, ())
+            else:
+                proceed = True
+            if proceed:
+                PathUtil.clearExpressionEngine(obj)
+                obj.Document.removeObject(obj.Name)
+
         for item in widget.selectedItems():
             if isinstance(widget, QtGui.QTreeWidget):  # operationsList
-                objs.append(item.data(self.DataObject, 0))
+                obj = item.data(self.DataObject, 0)
             else:  # toolControllerList
-                objs.append(item.data(self.DataObject))
+                obj = item.data(self.DataObject)
 
-        FreeCADGui.Selection.clearSelection()
-        for obj in objs:
-            FreeCADGui.Selection.addSelection(obj)
+            if hasattr(obj, "Group"):
+                while PathUtils.getOperations(obj, addGroups=True):
+                    delete(PathUtils.getOperations(obj, addGroups=True)[-1])
+                obj.Document.removeObject(obj.Name)
+            else:
+                delete(obj)
 
-        FreeCADGui.runCommand("Std_Delete", 0)
         self.setFields()
 
     def operationDelete(self):
