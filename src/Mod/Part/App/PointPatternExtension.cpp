@@ -136,17 +136,20 @@ std::list<gp_Trsf> PointPatternExtension::evaluatePattern(Positions* positions) 
 
     const gp_Pnt origin = relative ? points[static_cast<std::size_t>(originIndex)] : coordinateOrigin;
 
+    const auto reference = referencePoint(targetGlobal);
     if (positions) {
-        positions->reference = Base::convertTo<Base::Vector3d>(coordinateOrigin);
+        positions->reference = Base::convertTo<Base::Vector3d>(reference.value_or(coordinateOrigin));
         positions->target = Base::convertTo<Base::Vector3d>(points[originIndex]);
         return {};
     }
 
     std::list<gp_Trsf> transformations;
 
+    // Place the source reference at the identity target before applying relative offsets.
+    const gp_Vec offset = reference ? gp_Vec(*reference, origin) : gp_Vec(0, 0, 0);
     for (const auto& point : points) {
         gp_Trsf transform;
-        transform.SetTranslation(gp_Vec(origin, point));
+        transform.SetTranslation(offset + gp_Vec(origin, point));
         transformations.push_back(transform);
     }
 
@@ -164,7 +167,7 @@ void PointPatternExtension::extensionOnChanged(const App::Property* prop)
     if (prop == &RelativeToFirst) {
         updatePropertyStatus();
     }
-    App::DocumentObjectExtension::extensionOnChanged(prop);
+    PatternReferenceExtension::extensionOnChanged(prop);
 }
 
 void PointPatternExtension::updatePropertyStatus()

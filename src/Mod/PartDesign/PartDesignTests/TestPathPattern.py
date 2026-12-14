@@ -67,6 +67,36 @@ class TestPathPattern(unittest.TestCase):
         self.assertEqual(pattern.getStatusString(), "Valid")
         self.assertFalse(pattern.Shape.isNull())
 
+    def testAlignedReferenceOnRotatedTool(self):
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        path = body.newObject("PartDesign::Feature", "Path")
+        path.Shape = Part.makePolygon(
+            [FreeCAD.Vector(40, 0, 0), FreeCAD.Vector(60, 0, 0), FreeCAD.Vector(60, 20, 0)]
+        )
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length = 4
+        box.Width = box.Height = 2
+        box.Placement = FreeCAD.Placement(
+            FreeCAD.Vector(7, 4, 0), FreeCAD.Rotation(FreeCAD.Vector(0, 0, 1), 90)
+        )
+        self.doc.recompute()
+        pattern = body.newObject("PartDesign::PathPattern", "PathPattern")
+        pattern.Originals = [box]
+        pattern.Path = (path, ["Edge1", "Edge2"])
+        pattern.Count = 3
+        pattern.Align = True
+        pattern.Reference = (box, ["Solid1"])
+        pattern.ReferenceMode = "Solid"
+        pattern.RelativeToFirst = True
+        pattern.OriginPointIndex = 1
+        self.doc.recompute()
+
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertEqual(len(pattern.Shape.Solids), 3)
+        for target in path.Shape.Vertexes:
+            distance = min((s.CenterOfMass - target.Point).Length for s in pattern.Shape.Solids)
+            self.assertLess(distance, 1e-7)
+
     def testSubShapeBinderCanProvidePath(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         path = body.newObject("PartDesign::Feature", "Path")

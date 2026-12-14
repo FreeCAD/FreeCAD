@@ -4,6 +4,8 @@
 
 #include <optional>
 #include <Base/Vector3D.h>
+#include <Base/Placement.h>
+#include <gp_Pnt.hxx>
 #include <App/DocumentObjectExtension.h>
 #include <App/PropertyLinks.h>
 #include <App/PropertyStandard.h>
@@ -50,6 +52,9 @@ public:
 
 protected:
     void enableFeatureReferences();
+    void extensionOnChanged(const App::Property* property) override;
+    std::optional<gp_Pnt> referencePoint(const Base::Placement& frame) const;
+    virtual Base::Vector3d featureCenter() const;
 };
 
 }  // namespace Part

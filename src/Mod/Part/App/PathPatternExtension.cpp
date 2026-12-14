@@ -606,12 +606,20 @@ std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) c
 
     const gp_Pnt* anchor = relative ? &originPosition : nullptr;
 
+    const auto reference = referencePoint(bodyGlobal);
     if (positions) {
-        positions->reference = Base::convertTo<Base::Vector3d>(gp_Pnt().Transformed(bodyToTarget));
+        positions->reference = Base::convertTo<Base::Vector3d>(
+            reference.value_or(gp_Pnt()).Transformed(bodyToTarget)
+        );
         positions->target = Base::convertTo<Base::Vector3d>(originPosition.Transformed(bodyToTarget));
         return {};
     }
 
+    gp_Trsf offset;
+    if (reference) {
+        // Apply before the path frame so alignment rotates around the reference.
+        offset.SetTranslation(gp_Vec(*reference, relative ? originPosition : gp_Pnt()));
+    }
     std::list<gp_Trsf> transformations;
     for (std::size_t i = 0; i < distances.size(); ++i) {
         auto [frame, position, tangent] = frameAt(
@@ -626,7 +634,7 @@ std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) c
             anchor
         );
 
-        transformations.push_back(bodyToTarget * frame * targetToBody);
+        transformations.push_back(bodyToTarget * frame * offset * targetToBody);
     }
 
     return transformations;
@@ -664,7 +672,7 @@ void PathPatternExtension::extensionOnChanged(const App::Property* prop)
     if (prop == &SpacingMode || prop == &Align || prop == &RelativeToFirst) {
         updatePropertyStatus();
     }
-    App::DocumentObjectExtension::extensionOnChanged(prop);
+    PatternReferenceExtension::extensionOnChanged(prop);
 }
 
 void PathPatternExtension::updatePropertyStatus()

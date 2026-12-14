@@ -44,6 +44,21 @@ class TestLinkArrayPath(unittest.TestCase):
         for placement, point in zip(self.array.PlacementList, expected):
             self.assertLess((placement.Base - point).Length, 1e-7)
 
+    def testAlignRotatesAroundSelectedReference(self):
+        self.array.Count = 3
+        self.array.Align = True
+        self.array.Reference = (self.array.LinkedObject, ["Solid1"])
+        self.array.ReferenceMode = "Solid"
+        self.array.OriginPointIndex = 2
+        for relative in (False, True):
+            self.array.RelativeToFirst = relative
+            self.doc.recompute()
+            self.assertEqual(self.array.getStatusString(), "Valid")
+            self.assertEqual(self.array.ElementCount, 3)
+            for placement, target in zip(self.array.PlacementList, self.path.Shape.Vertexes):
+                center = placement.multVec(App.Vector(1, 1, 1))
+                self.assertLess((center - target.Point).Length, 1e-7)
+
     def testFixedSpacingAndOffsets(self):
         self.array.SpacingMode = "Fixed spacing"
         self.array.Spacing = 4

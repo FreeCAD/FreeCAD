@@ -39,6 +39,63 @@ class TestLinkArrayPoint(unittest.TestCase):
         for placement, point in zip(self.array.PlacementList, expected):
             self.assertAlmostEqual((placement.Base - point).Length, 0)
 
+    def testReferenceCentersLandOnTargets(self):
+        source = self.array.LinkedObject
+        self.doc.recompute()
+        for name, reference in (
+            ("Vertex1", source.Shape.Vertexes[0].Point),
+            ("Edge2", source.Shape.Edges[1].CenterOfMass),
+            ("Face3", source.Shape.Faces[2].CenterOfMass),
+            ("Solid1", source.Shape.Solids[0].CenterOfMass),
+        ):
+            with self.subTest(name=name):
+                self.array.Reference = (source, [name])
+                self.array.ReferenceMode = "Solid" if name == "Solid1" else "Reference"
+                for relative in (False, True):
+                    self.array.RelativeToFirst = relative
+                    self.array.OriginPointIndex = 1
+                    self.doc.recompute()
+                    self.assertEqual(self.array.getStatusString(), "Valid")
+                    self.assertEqual(self.array.ElementCount, 3)
+                    for placement, target in zip(
+                        self.array.PlacementList, self.points.Shape.Vertexes
+                    ):
+                        self.assertLess((placement.multVec(reference) - target.Point).Length, 1e-7)
+
+    def testPlacedSourceAndClearedReference(self):
+        source = self.array.LinkedObject
+        source.Placement = App.Placement(App.Vector(7, 4, 0), App.Rotation(App.Vector(0, 0, 1), 90))
+        self.doc.recompute()
+        self.array.Reference = (source, ["Solid1"])
+        self.array.ReferenceMode = "Solid"
+        self.doc.recompute()
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(len(self.array.Shape.Solids), 3)
+        for solid, target in zip(self.array.Shape.Solids, self.points.Shape.Vertexes):
+            self.assertLess((solid.CenterOfMass - target.Point).Length, 1e-7)
+
+        self.array.Reference = None
+        self.doc.recompute()
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.ReferenceMode, "Origin")
+        self.assertLess((self.array.PlacementList[0].Base - App.Vector(2, 3, 4)).Length, 1e-7)
+
+    def testLinkTransformRespectsReferenceWithAndWithoutElements(self):
+        source = self.array.LinkedObject
+        source.Placement = App.Placement(App.Vector(7, 4, 0), App.Rotation(App.Vector(0, 0, 1), 90))
+        self.array.LinkTransform = True
+        self.array.Reference = (source, ["Solid1"])
+        self.array.ReferenceMode = "Solid"
+        for show in (False, True):
+            with self.subTest(show=show):
+                self.array.ShowElement = show
+                self.doc.recompute()
+                self.assertEqual(self.array.getStatusString(), "Valid")
+                self.assertEqual(len(self.array.Shape.Solids), 3)
+                for solid, target in zip(self.array.Shape.Solids, self.points.Shape.Vertexes):
+                    expected = source.Placement.multVec(target.Point)
+                    self.assertLess((solid.CenterOfMass - expected).Length, 1e-7)
+
     def testDuplicateVerticesAreIgnored(self):
         self.points.Shape = Part.makeCompound(
             [

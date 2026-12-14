@@ -16,6 +16,11 @@ PointPattern::PointPattern()
     Part::PointPatternExtension::initExtension(this);
 }
 
+Base::Vector3d PointPattern::featureCenter() const
+{
+    return patternFeatureCenter(*this);
+}
+
 bool PointPattern::deleteOriginalTransformation() const
 {
     return identityTransformSuppressed();

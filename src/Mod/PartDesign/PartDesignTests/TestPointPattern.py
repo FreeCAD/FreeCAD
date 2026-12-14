@@ -45,6 +45,72 @@ class TestPointPattern(unittest.TestCase):
         self.assertAlmostEqual(pattern.Shape.BoundBox.YMax, 12)
         self.assertAlmostEqual(pattern.Shape.BoundBox.ZMax, 12)
 
+    def testPatternVolumeReferences(self):
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        points = body.newObject("PartDesign::Feature", "Points")
+        points.Shape = Part.makeCompound([Part.Vertex(FreeCAD.Vector(x, 0, 0)) for x in (50, 80)])
+        first = body.newObject("PartDesign::AdditiveBox", "First")
+        first.Length = 10
+        first.Width = first.Height = 2
+        self.doc.recompute()
+        second = body.newObject("PartDesign::AdditiveBox", "Second")
+        second.Length = 6
+        second.Width = second.Height = 2
+        second.Placement = FreeCAD.Placement(FreeCAD.Vector(8, 0, 0), FreeCAD.Rotation())
+        self.doc.recompute()
+        self.assertAlmostEqual(second.Shape.Volume, 56)
+
+        pattern = body.newObject("PartDesign::PointPattern", "PointPattern")
+        pattern.Originals = [second]
+        pattern.PointObject = points
+        # The second feature adds x=10..14. Its tool spans 8..14 and the body spans 0..14.
+        pattern.Reference = (second, [])
+        pattern.ReferenceMode = "Feature"
+        self.doc.recompute()
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertAlmostEqual(pattern.Shape.BoundBox.XMax, 82)
+
+        pattern.Reference = None
+        pattern.ReferenceMode = "Whole body"
+        self.doc.recompute()
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertAlmostEqual(pattern.Shape.BoundBox.XMax, 87)
+
+        pattern.Originals = [first, second]
+        pattern.ReferenceMode = "All features"
+        pattern.RelativeToFirst = True
+        pattern.OriginPointIndex = 1
+        self.doc.recompute()
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertAlmostEqual(pattern.Shape.BoundBox.XMin, 43)
+        self.assertAlmostEqual(pattern.Shape.BoundBox.XMax, 87)
+
+    def testSubtractiveReferenceUsesRemovedVolume(self):
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        points = body.newObject("PartDesign::Feature", "Points")
+        points.Shape = Part.makeCompound([Part.Vertex(FreeCAD.Vector(x, 1, 1)) for x in (2, 11)])
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length = 20
+        box.Width = box.Height = 2
+        self.doc.recompute()
+        tool = body.newObject("PartDesign::SubtractiveBox", "Tool")
+        tool.Length = 6
+        tool.Width = tool.Height = 2
+        tool.Placement = FreeCAD.Placement(FreeCAD.Vector(18, 0, 0), FreeCAD.Rotation())
+        self.doc.recompute()
+        self.assertAlmostEqual(tool.Shape.Volume, 72)
+
+        pattern = body.newObject("PartDesign::PointPattern", "PointPattern")
+        pattern.Originals = [tool]
+        pattern.PointObject = points
+        pattern.Reference = (tool, [])
+        pattern.ReferenceMode = "Feature"
+        self.doc.recompute()
+        # The removed volume is centered at x=19, so the two cuts span 1..7 and 10..16.
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertAlmostEqual(pattern.Shape.Volume, 32)
+        self.assertAlmostEqual(pattern.Shape.BoundBox.XMin, 0)
+
     def testPointPatternPreservesSourceOrientation(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         points = body.newObject("PartDesign::Feature", "Points")

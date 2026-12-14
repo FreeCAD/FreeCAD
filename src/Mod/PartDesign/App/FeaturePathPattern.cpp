@@ -23,6 +23,11 @@ const std::list<gp_Trsf> PathPattern::getTransformations(const std::vector<App::
     return calculateTransformations();
 }
 
+Base::Vector3d PathPattern::featureCenter() const
+{
+    return patternFeatureCenter(*this);
+}
+
 bool PathPattern::deleteOriginalTransformation() const
 {
     return identityTransformSuppressed();
