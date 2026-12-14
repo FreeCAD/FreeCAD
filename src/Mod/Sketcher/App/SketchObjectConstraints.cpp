@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <optional>
 
 #include <QCoreApplication>
 
@@ -33,6 +34,8 @@
 #include <Base/Console.h>
 #include <Base/Tools.h>
 #include <Base/Vector3D.h>
+#include <Mod/Part/App/Geometry.h>
+#include <Precision.hxx>
 
 #include <memory>
 #include <string>
@@ -168,6 +171,7 @@ SketchSolveStatus SketchObject::solve(bool updateGeoAfterSolving /*=true*/)
         if (updateGeoAfterSolving) {
             // set the newly solved geometry
             std::vector<Part::Geometry*> geomlist = solvedSketch.extractGeometry();
+            preserveAngleLabelDistances(geomlist);
             Part::PropertyGeometryList tmp;
             tmp.setValues(std::move(geomlist));
             Geometry.moveValues(std::move(tmp));
@@ -445,6 +449,104 @@ int SketchObject::getLabelDistance(int ConstrId, float& value)
 }
 
 
+// clang-format on
+namespace
+{
+std::optional<double> angleLabelExtension(
+    const Constraint& constraint,
+    const Part::Geometry* first,
+    const Part::Geometry* second
+)
+{
+    const auto* firstLine = freecad_cast<const Part::GeomLineSegment*>(first);
+    const auto* secondLine = freecad_cast<const Part::GeomLineSegment*>(second);
+    if (!firstLine || !secondLine) {
+        return std::nullopt;
+    }
+
+    const bool reverseFirst = constraint.FirstPos == PointPos::end;
+    const bool reverseSecond = constraint.SecondPos == PointPos::end;
+    const auto firstStart = reverseFirst ? firstLine->getEndPoint() : firstLine->getStartPoint();
+    const auto secondStart = reverseSecond ? secondLine->getEndPoint() : secondLine->getStartPoint();
+    const auto firstSpan =
+        (reverseFirst ? firstLine->getStartPoint() : firstLine->getEndPoint()) - firstStart;
+    const auto secondSpan =
+        (reverseSecond ? secondLine->getStartPoint() : secondLine->getEndPoint()) - secondStart;
+    const double firstLength = firstSpan.Length();
+    const double secondLength = secondSpan.Length();
+    if (firstLength <= Precision::Confusion() || secondLength <= Precision::Confusion()) {
+        return std::nullopt;
+    }
+
+    const auto firstDirection = firstSpan / firstLength;
+    const auto secondDirection = secondSpan / secondLength;
+    const double determinant = firstDirection.Cross(secondDirection).z;
+    if (std::abs(determinant) < 1e-10 || firstDirection.Dot(secondDirection) <= 0) {
+        return std::nullopt;
+    }
+
+    // The true vertex can travel far along the extended lines. Measure its signed
+    // distance to the finite segments along the bisector, where the label is drawn.
+    const auto betweenStarts = secondStart - firstStart;
+    const double firstVertex = betweenStarts.Cross(secondDirection).z / determinant;
+    const double secondVertex = betweenStarts.Cross(firstDirection).z / determinant;
+    const double firstExtension = std::clamp(firstVertex, 0., firstLength) - firstVertex;
+    const double secondExtension = std::clamp(secondVertex, 0., secondLength) - secondVertex;
+    return (firstExtension + secondExtension) * (firstDirection + secondDirection).Length() / 4;
+}
+}  // namespace
+
+float SketchObject::adjustedAngleLabelDistance(
+    const Constraint& constraint,
+    const Part::Geometry* first,
+    const Part::Geometry* second
+) const
+{
+    const auto* previousFirst = getGeometry(constraint.First);
+    const auto* previousSecond = getGeometry(constraint.Second);
+    if (constraint.LabelDistance <= 0 || (first == previousFirst && second == previousSecond)) {
+        return constraint.LabelDistance;
+    }
+
+    const auto previous = angleLabelExtension(constraint, previousFirst, previousSecond);
+    const auto current = angleLabelExtension(constraint, first, second);
+    if (!previous || !current || std::abs(*current - *previous) <= Precision::Confusion()) {
+        return constraint.LabelDistance;
+    }
+
+    // LabelDistance is half the drawn radius. Keep the existing sector if the
+    // new intersection lies beyond the label.
+    const auto adjusted = static_cast<float>(constraint.LabelDistance + (*current - *previous) / 2);
+    return adjusted > 0 && std::isfinite(adjusted) ? adjusted : constraint.LabelDistance;
+}
+
+void SketchObject::preserveAngleLabelDistances(const std::vector<Part::Geometry*>& geometry)
+{
+    const auto getSolvedGeometry = [this, &geometry](int id) -> const Part::Geometry* {
+        if (id < 0) {
+            return getGeometry(id);
+        }
+        return static_cast<std::size_t>(id) < geometry.size() ? geometry[id] : nullptr;
+    };
+    for (int i = 0; i < Constraints.getSize(); ++i) {
+        const auto* constraint = Constraints[i];
+        if (constraint->Type != Angle || constraint->Second == GeoEnum::GeoUndef
+            || constraint->Third != GeoEnum::GeoUndef) {
+            continue;
+        }
+
+        const float distance = adjustedAngleLabelDistance(
+            *constraint,
+            getSolvedGeometry(constraint->First),
+            getSolvedGeometry(constraint->Second)
+        );
+        if (distance != constraint->LabelDistance) {
+            setLabelDistance(i, distance);
+        }
+    }
+}
+
+// clang-format off
 /// Make all dimensionals Driving/non-Driving
 int SketchObject::setDatumsDriving(bool isdriving)
 {

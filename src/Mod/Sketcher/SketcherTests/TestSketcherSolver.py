@@ -20,6 +20,7 @@
 ################################################################################
 
 
+import math
 import os, re, tempfile, unittest, zipfile
 import FreeCAD, Part, Sketcher
 from Part import Precision
@@ -281,6 +282,45 @@ class TestSketcherSolver(unittest.TestCase):
         self.Box.addConstraint(Sketcher.Constraint("DistanceX", 1, 2, 90.0))
         self.Box.addConstraint(Sketcher.Constraint("DistanceY", 1, 2, -50.0))
         self.Doc.recompute()
+
+    def testAngleLabelStaysNearSeparatedSegments(self):
+        sketch = self.Doc.addObject("Sketcher::SketchObject", "Sketch")
+        angle = math.radians(5)
+        sketch.addGeometry(Part.LineSegment(vec(60, 0), vec(10, 0)))
+        sketch.addGeometry(Part.LineSegment(vec(60, 10), vec(10, 10 + 50 * math.tan(angle))))
+        sketch.addConstraint(Sketcher.Constraint("Block", 0))
+        sketch.addConstraint(Sketcher.Constraint("DistanceX", 1, 1, 60.0))
+        sketch.addConstraint(Sketcher.Constraint("DistanceX", 1, 2, 10.0))
+        datum = sketch.addConstraint(Sketcher.Constraint("Angle", 1, 0, angle))
+        self.Doc.recompute()
+
+        # Both rays point left. The label lies on the bisector of their extended lines.
+        def label_x():
+            upper = sketch.Geometry[1]
+            span = upper.EndPoint - upper.StartPoint
+            vertex_x = upper.StartPoint.x - upper.StartPoint.y * span.x / span.y
+            half_angle = sketch.Constraints[datum].Value / 2
+            return vertex_x - 2 * sketch.getLabelDistance(datum) * math.cos(half_angle)
+
+        sketch.setLabelDistance(datum, (60 + 10 / math.tan(angle) - 30) / (2 * math.cos(angle / 2)))
+
+        for degrees in (1, 6, 10):
+            with self.subTest(degrees=degrees):
+                sketch.setDatum(datum, App.Units.Quantity(f"{degrees} deg"))
+                self.Doc.recompute()
+                self.assertAlmostEqual(sketch.Constraints[datum].Value, math.radians(degrees))
+                self.assertAlmostEqual(label_x(), 30, delta=0.2)
+
+        endpoint = sketch.getPoint(1, 1)
+        sketch.moveGeometry(1, 1, endpoint + vec(0, 4))
+        self.Doc.recompute()
+        self.assertAlmostEqual(sketch.getPoint(1, 1).y, endpoint.y + 4)
+        self.assertAlmostEqual(label_x(), 30, delta=0.2)
+
+        sketch.setLabelDistance(datum, -2)
+        sketch.setDatum(datum, App.Units.Quantity("1 deg"))
+        self.Doc.recompute()
+        self.assertEqual(sketch.getLabelDistance(datum), -2)
 
     def testSlotCase(self):
         self.Slot = self.Doc.addObject("Sketcher::SketchObject", "SketchSlot")

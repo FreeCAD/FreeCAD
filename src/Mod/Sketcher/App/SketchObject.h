@@ -384,6 +384,13 @@ public:
     /// get the label distance of the constraint
     int getLabelDistance(int ConstrId, float& value);
 
+    /// Keep an acute angle label near its segment endpoints as the geometry changes.
+    float adjustedAngleLabelDistance(
+        const Constraint& constraint,
+        const Part::Geometry* first,
+        const Part::Geometry* second
+    ) const;
+
     /// Make all dimensionals Driving/non-Driving
     int setDatumsDriving(bool isdriving);
     /// Move Dimensional constraints at the end of the properties array
@@ -1168,6 +1175,7 @@ private:
     /// As getGeometry, but warns instead of quietly returning nullptr when @p geoId cannot be
     /// resolved, so that a constraint left without an orientation is traceable.
     const Part::Geometry* getGeometryOrWarn(int geoId) const;
+    void preserveAngleLabelDistances(const std::vector<Part::Geometry*>& geometry);
     void setOrientationDistance(Constraint* constr);
     void setOrientationTangent(Constraint* constr);
     /// Re-derive the orientation of every signed constraint that references one of

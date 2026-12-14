@@ -84,6 +84,7 @@ SketchSolveStatus SketchObject::moveGeometries(
 
     if (lastSolverStatus == GCS::SolveStatus::Success) {
         std::vector<Part::Geometry*> geomlist = solvedSketch.extractGeometry();
+        preserveAngleLabelDistances(geomlist);
         Geometry.setValues(geomlist);
         for (auto* geo : geomlist) {
             delete geo;

@@ -62,6 +62,7 @@
 #include <Mod/Sketcher/App/GeoEnum.h>
 #include <Mod/Sketcher/App/GeoList.h>
 #include <Mod/Sketcher/App/GeometryFacade.h>
+#include <Mod/Sketcher/App/SketchObject.h>
 #include <Mod/Sketcher/App/SolverGeometryExtension.h>
 
 #include "EditModeConstraintCoinManager.h"
@@ -1410,6 +1411,9 @@ Restart:
                             }
                             p0.setValue(intersection.x, intersection.y, 0.);
 
+                            distance = viewProvider.getSketchObject()->adjustedAngleLabelDistance(
+                                *Constr, line1, line2
+                            );
                             range = Constr->getValue();  // WYSIWYG
                             startangle = atan2(dir1.y, dir1.x);
                             Base::Vector3d vl1 = dir1 * 2 * distance - (pnt1 - intersection);
