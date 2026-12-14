@@ -38,6 +38,28 @@ def CompValue(val):
 class TestGenericSheetCutting(PathTestUtils.PathTestBase):
     """Test the GenericSheetCutting postprocessor unique functionality."""
 
+    def test_torch_lights_at_the_cut_with_a_moved_zero(self):
+        """The torch is decided before the path is measured from the zero, against the
+        operation's own heights."""
+        PostTestMocks.moveZero(self, self.job, 0, 0, 41)
+        self.profile_op.StartDepth = 2.0
+        self.profile_op.FinalDepth = 0.0
+        self.profile_op.Path = Path.Path(
+            [
+                Path.Command("G0", {"Z": 10.0}),
+                Path.Command("G0", {"Z": 2.0}),
+                Path.Command("G1", {"Z": 0.0, "F": 500}),
+                Path.Command("G1", {"X": 10.0, "Y": 10.0, "F": 1000}),
+                Path.Command("G0", {"Z": 10.0}),
+            ]
+        )
+        self._set_postprocessor_properties(cutter_control="Z_Control")
+        lines = self.post.export2()[0][1].splitlines()
+        torch = next(i for i, line in enumerate(lines) if line.startswith("M3"))
+        self.assertIn("Z-39.000", lines[torch - 1])
+        cut = next(line for line in lines[torch:] if line.startswith("G1"))
+        self.assertIn("Z-41.000", cut)
+
     @classmethod
     def setUpClass(cls):
         """setUpClass()...

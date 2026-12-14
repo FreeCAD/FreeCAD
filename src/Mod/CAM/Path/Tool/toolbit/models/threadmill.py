@@ -43,6 +43,6 @@ class ToolBitThreadMill(ToolBit, CuttingToolMixin, RotaryToolBitMixin):
         flutes = self.get_property("Flutes")
         cutting_angle = self.get_property_str("cuttingAngle", "?", precision=3)
 
-        return FreeCAD.Qt.translate(
-            "CAM", f"{diameter} thread mill, {flutes}-flute, {cutting_angle} cutting angle"
+        return FreeCAD.Qt.translate("CAM", "{0} thread mill, {1}-flute, {2} cutting angle").format(
+            diameter, flutes, cutting_angle
         )

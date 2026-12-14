@@ -450,8 +450,8 @@ App::DocumentObjectExecReturn* Transformed::execute()
 
     // Create an untransformed copy of the support shape. The original occurrence is already part
     // of this shape, so remove the actual material added or removed by each selected feature when
-    // occurrence zero is suppressed. Computing the delta from the feature's before/after shapes
-    // avoids cutting into the earlier support or restoring tool material that was never removed.
+    // original occurrence is absent or suppressed. The delta between the feature's before/after
+    // shapes preserves earlier support material and restores only material that was removed.
     Part::TopoShape supportShape(supportTopShape);
     Part::TopoShape resultShape(supportShape);
 
@@ -469,8 +469,10 @@ App::DocumentObjectExecReturn* Transformed::execute()
         return shape.makeElementTransform(trsfInv.Multiplied(location));
     };
 
-    if ((hasOriginalTransformation() && isTransformationSuppressed(0) && mode != Mode::WholeShape)
-        || deleteOriginalTransformation()) {
+    const int originalIndex = getOriginalTransformationIndex();
+    const bool removeOriginal = deleteOriginalTransformation()
+        || (hasOriginalTransformation() && isTransformationSuppressed(originalIndex));
+    if (removeOriginal && mode != Mode::WholeShape) {
         const auto sortedOriginals = getSortedOriginals();
         for (auto it = sortedOriginals.rbegin(); it != sortedOriginals.rend(); ++it) {
             auto* feature = freecad_cast<FeatureAddSub*>(*it);
@@ -506,7 +508,7 @@ App::DocumentObjectExecReturn* Transformed::execute()
             }
         }
     }
-    else if (hasOriginalTransformation() && isTransformationSuppressed(0) && mode == Mode::WholeShape) {
+    else if (removeOriginal) {
         // clear the result
         resultShape = Part::TopoShape();
     }
@@ -517,14 +519,13 @@ App::DocumentObjectExecReturn* Transformed::execute()
             shapes.push_back(resultShape);
         }
         TopoShape shape(origShape);
-        int idx = hasOriginalTransformation() ? 1 : 0;
+        int idx = 0;
         auto transformIter = transformations.cbegin();
-        std::advance(transformIter, idx);
         for (; transformIter != transformations.end(); transformIter++) {
             if (Base::Sequencer().wasCanceled()) {
                 return std::vector<TopoShape>();
             }
-            if (isTransformationSuppressed(idx)) {
+            if (idx == originalIndex || isTransformationSuppressed(idx)) {
                 ++idx;
                 continue;
             }

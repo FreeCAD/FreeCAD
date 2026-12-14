@@ -65,9 +65,8 @@ class CAMSanity:
         # set the filelocation to the parent of the output filename
         if not os.path.isdir(self.filelocation):
             raise ValueError(
-                translate(
-                    "CAM_Sanity",
-                    "output location {} doesn't exist".format(os.path.dirname(output_file)),
+                translate("CAM_Sanity", "output location {0} doesn't exist").format(
+                    os.path.dirname(output_file)
                 )
             )
 
@@ -80,13 +79,17 @@ class CAMSanity:
         """
 
         data = {}
-        data["baseData"] = self._baseObjectData()
-        data["designData"] = self._designData()
-        data["toolData"] = self._toolData()
-        data["runData"] = self._runData()
-        data["outputData"] = self._outputData()
-        data["fixtureData"] = self._fixtureData()
-        data["stockData"] = self._stockData()
+        try:
+            data["baseData"] = self._baseObjectData()
+            data["designData"] = self._designData()
+            data["toolData"] = self._toolData()
+            data["runData"] = self._runData()
+            data["outputData"] = self._outputData()
+            data["fixtureData"] = self._fixtureData()
+            data["stockData"] = self._stockData()
+        finally:
+            # the pictures are taken, or one failed: the document shows what it did again
+            self.image_builder.finish()
         # data["squawkData"] = self._squawkData()
 
         return data
@@ -312,12 +315,14 @@ class CAMSanity:
 
         data["cycletotal"] = str(obj.CycleTime)
         # Z in Job coordinates: an operation on a work plane stores its path
-        # in the plane's frame, so the placed path is the one that says where
-        # the tool goes. The Job's own Path is empty; its range is its
-        # operations'.
+        # in the plane's frame, so the path placed as the program has it is
+        # the one that says where the tool goes. The Job's own Path is empty;
+        # its range is its operations'.
+        from Path.Post.Processor import _program_placement
+
         placed = {}
         for op in obj.Operations.Group:
-            path = PathUtils.getPathWithPlacement(op)
+            path = PathUtils.applyPlacementToPath(_program_placement(obj, op), op.Path)
             if path.BoundBox.isValid():
                 placed[op.Name] = path.BoundBox
         if placed:

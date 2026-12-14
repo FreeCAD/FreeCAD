@@ -125,10 +125,8 @@ class ObjectPocket(PathPocketBase.ObjectPocket):
         """opUpdateDepths(obj) ... Implement special depths calculation."""
         # Set Final Depth to bottom of model if whole model is used
         if not obj.Base or len(obj.Base) == 0:
-            if len(self.job.Model.Group) == 1:
-                finDep = self.job.Model.Group[0].Shape.BoundBox.ZMin
-            else:
-                finDep = min([m.Shape.BoundBox.ZMin for m in self.job.Model.Group])
+            shapes = [self.shapeToFrame(model.Shape) for model in self.job.Model.Group]
+            finDep = min(shape.BoundBox.ZMin for shape in shapes)
             obj.setExpression("OpFinalDepth", "{} mm".format(finDep))
 
     def areaOpShapes(self, obj):
@@ -204,10 +202,8 @@ class ObjectPocket(PathPocketBase.ObjectPocket):
             Path.Log.debug("processing the whole job base object")
             for base in self.model:
                 if obj.ProcessStockArea is True:
-                    job = PathUtils.findParentJob(obj)
-
                     stockEnvShape = PathUtils.getEnvelope(
-                        job.Stock.Shape, subshape=None, depthparams=self.depthparams
+                        self.stock.Shape, subshape=None, depthparams=self.depthparams
                     )
 
                     rawRemovalShape = stockEnvShape.cut(base.Shape)
