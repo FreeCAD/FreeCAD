@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 # SPDX-FileNotice: Part of the FreeCAD project.
 
+from math import pi, sqrt
+
 import FreeCAD as App
 import Part
 import Sketcher
@@ -65,6 +67,55 @@ class TestConstraintCommandsGui(SketcherGuiTestCase):
         pos = self.viewport_to_qpoint(self.view, self.viewport, self.view.getPointOnScreen(point))
         self.move(self.viewport, pos)
         self.click(self.viewport, pos)
+
+    def test_constrained_arc_slot_offset_with_external_edges(self):
+        self.sketch.delGeometry(0)
+        normal = App.Vector(0, 0, 1)
+        center = App.Vector()
+        left_cap = App.Vector(-10, 10 * sqrt(3), 0)
+        right_cap = App.Vector(10, 10 * sqrt(3), 0)
+        arcs = (
+            Part.ArcOfCircle(Part.Circle(center, normal, 25), pi / 3, 2 * pi / 3),
+            Part.ArcOfCircle(Part.Circle(left_cap, normal, 5), 2 * pi / 3, 5 * pi / 3),
+            Part.ArcOfCircle(Part.Circle(center, normal, 15), pi / 3, 2 * pi / 3),
+            Part.ArcOfCircle(Part.Circle(right_cap, normal, 5), 4 * pi / 3, 7 * pi / 3),
+        )
+        source = self.doc.addObject("Part::Feature", "ArcSlot")
+        source.Shape = Part.makeCompound([arc.toShape() for arc in arcs])
+        self.doc.recompute()
+        for index in range(1, 5):
+            self.sketch.addExternal(source.Name, f"Edge{index}")
+        source.ViewObject.hide()
+        self.doc.recompute()
+        self.view.fitAll()
+        self.flush_gui(100)
+
+        self.select(*(f"ExternalEdge{index}" for index in range(1, 5)))
+        Gui.runCommand("Sketcher_Offset")
+        self.flush_gui(100)
+        self.key_click(self.viewport, QtCore.Qt.Key_J, "j")
+        self.click_world(App.Vector(0, 28, 0))
+
+        offset_arcs = [geo for geo in self.sketch.Geometry if isinstance(geo, Part.ArcOfCircle)]
+        self.assertEqual(len(offset_arcs), 4)
+        self.assertEqual(self.sketch.solve(), 0)
+        self.assertEqual(self.sketch.PartiallyRedundantConstraints, [])
+        self.assertEqual(self.sketch.DoF, 0)
+
+        offset_constraint = next(
+            i
+            for i, constraint in enumerate(self.sketch.Constraints)
+            if constraint.Type == "Distance"
+        )
+        self.sketch.setDatum(offset_constraint, App.Units.Quantity("2 mm"))
+        self.doc.recompute()
+        self.assertEqual(self.sketch.solve(), 0)
+        self.assertEqual(self.sketch.DoF, 0)
+        radii = sorted(
+            geo.Radius for geo in self.sketch.Geometry if isinstance(geo, Part.ArcOfCircle)
+        )
+        for actual, expected in zip(radii, (7, 7, 13, 27), strict=True):
+            self.assertAlmostEqual(actual, expected, places=6)
 
     def test_coordinate_distances_from_selection(self):
         for axis, value in (("X", 40), ("Y", 30)):

@@ -24,6 +24,8 @@
 
 #include <FCConfig.h>
 
+#include <algorithm>
+#include <array>
 #include <limits>
 
 #include <QApplication>
@@ -564,6 +566,78 @@ private:
         }
     }
 
+    bool makeArcSlotOffsetConstraint(const std::vector<int>& curve)
+    {
+        if (curve.size() != 4 || listOfGeoIds.size() != 4) {
+            return false;
+        }
+
+        auto* obj = sketchgui->getSketchObject();
+        std::array<Base::Vector3d, 4> centers;
+        std::array<int, 4> sourceIds;
+        const double distance = std::abs(offsetLength);
+        const double tolerance = Precision::Confusion();
+        for (size_t i = 0; i < curve.size(); ++i) {
+            const auto* arc = freecad_cast<const Part::GeomArcOfCircle*>(obj->getGeometry(curve[i]));
+            if (!arc || !areTangentCoincident(curve[i], curve[(i + 1) % curve.size()])) {
+                return false;
+            }
+
+            centers[i] = arc->getCenter();
+            const auto source = std::ranges::find_if(listOfGeoIds, [&](int geoId) {
+                const auto* original = freecad_cast<const Part::GeomArcOfCircle*>(
+                    obj->getGeometry(geoId)
+                );
+                return original && (original->getCenter() - centers[i]).Length() < tolerance
+                    && std::abs(std::abs(original->getRadius() - arc->getRadius()) - distance)
+                    < tolerance;
+            });
+            if (source == listOfGeoIds.end()
+                || std::find(sourceIds.begin(), sourceIds.begin() + i, *source)
+                    != sourceIds.begin() + i) {
+                return false;
+            }
+            sourceIds[i] = *source;
+        }
+
+        const size_t side = (centers[0] - centers[2]).Length() < tolerance ? 0 : 1;
+        const size_t cap = side + 1;
+        const size_t otherCap = (cap + 2) % curve.size();
+        if ((centers[side] - centers[side + 2]).Length() >= tolerance
+            || (centers[side] - centers[cap]).Length() < tolerance
+            || (centers[side] - centers[otherCap]).Length() < tolerance
+            || (centers[cap] - centers[otherCap]).Length() < tolerance) {
+            return false;
+        }
+
+        // The four tangencies and the concentric sides already determine the cap's
+        // radial position. A radial construction line fixes its remaining angular freedom.
+        auto radial = std::make_unique<Part::GeomLineSegment>();
+        radial->setPoints(centers[side], centers[cap]);
+        const int radialId = obj->addGeometry(std::move(radial), true);
+
+        std::stringstream stream;
+        stream << "conList = []\n";
+        for (size_t i = 0; i < curve.size(); ++i) {
+            if (i != cap) {
+                stream << "conList.append(Sketcher.Constraint('Coincident'," << curve[i] << ",3,"
+                       << sourceIds[i] << ",3))\n";
+            }
+        }
+        stream << "conList.append(Sketcher.Constraint('Coincident'," << radialId << ",1,"
+               << sourceIds[side] << ",3))\n";
+        stream << "conList.append(Sketcher.Constraint('Coincident'," << radialId << ",2,"
+               << sourceIds[cap] << ",3))\n";
+        stream << "conList.append(Sketcher.Constraint('PointOnObject'," << curve[cap] << ",3,"
+               << radialId << "))\n";
+        stream << "conList.append(Sketcher.Constraint('Distance'," << curve[side] << ",1,"
+               << sourceIds[side] << "," << distance << "))\n";
+        stream << Gui::Command::getObjectCmd(sketchgui->getObject()) << ".addConstraint(conList)\n";
+        stream << "del conList\n";
+        Gui::Command::doCommand(Gui::Command::Doc, stream.str().c_str());
+        return true;
+    }
+
     void makeOffsetConstraint(std::vector<int>& listOfOffsetGeoIds)
     {
         SketchObject* Obj = sketchgui->getSketchObject();
@@ -575,6 +649,9 @@ private:
         newLinesStream << "conList2 = []\n";
 
         vCCO = generatevCC(listOfOffsetGeoIds);
+        if (vCCO.size() == 1 && makeArcSlotOffsetConstraint(vCCO.front())) {
+            return;
+        }
 
         int geoIdCandidate1 {};
         int geoIdCandidate2 {};
