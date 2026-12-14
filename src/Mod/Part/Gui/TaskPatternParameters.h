@@ -26,6 +26,7 @@
 #include <QCoreApplication>
 
 #include <Mod/Part/App/LinearPatternExtension.h>
+#include <Mod/Part/App/PatternReferenceExtension.h>
 #include <Mod/Part/PartGlobal.h>
 
 #include <Base/Vector3D.h>
@@ -138,6 +139,10 @@ protected:
         const Base::Matrix4D& location,
         PatternInstanceControls* controls
     );
+    using ReferenceType = Part::PatternReferenceExtension::ReferenceType;
+    std::optional<ReferenceType> pendingReference;
+    bool selectPatternReference(App::DocumentObject* object, const std::string& subname);
+    virtual void cancelPatternSelection() = 0;
     void updateReferenceCombo();
     virtual bool patternUsesFeatures() const;
     void updatePatternParameterUI();

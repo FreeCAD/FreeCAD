@@ -116,6 +116,7 @@ PatternPathParametersWidget::PatternPathParametersWidget(QWidget* parent)
     connect(ui->relativeToFirst, &QCheckBox::toggled, this, [this](bool value) {
         if (!blockUpdate && relativeToFirstProperty) {
             relativeToFirstProperty->setValue(value);
+            updateVisibility();
             Q_EMIT pathWidget->parametersChanged();
         }
     });
@@ -282,6 +283,6 @@ void PatternPathParametersWidget::updateVisibility()
     ui->verticalAxisLabel->setVisible(ui->align->isChecked());
     ui->verticalAxis->setVisible(ui->align->isChecked());
     ui->flipVerticalAxis->setVisible(ui->align->isChecked());
-    ui->originPointIndexLabel->setVisible(ui->relativeToFirst->isChecked() || ui->align->isChecked());
-    ui->originPointIndex->setVisible(ui->relativeToFirst->isChecked() || ui->align->isChecked());
+    ui->originPointIndexLabel->setVisible(ui->relativeToFirst->isChecked());
+    ui->originPointIndex->setVisible(ui->relativeToFirst->isChecked());
 }

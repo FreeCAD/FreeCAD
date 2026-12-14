@@ -73,6 +73,7 @@ private:
         Part::LinearPatternDirection direction,
         bool allowEmpty = false
     ) override;
+    void cancelPatternSelection() override;
     void onReferenceSelectionRequested() override;
     void onPatternParametersChanged() override;
     void setupPatternTransaction() override;

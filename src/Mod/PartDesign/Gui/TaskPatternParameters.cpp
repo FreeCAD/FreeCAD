@@ -180,6 +180,10 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
         modeConnection = owner->signalChanged.connect(
             [this, owner](const App::DocumentObject&, const App::Property& property) {
                 if (&property == &owner->TransformMode) {
+                    auto* extension = getObject()->getExtension<Part::PatternReferenceExtension>();
+                    if (!patternUsesFeatures() && extension->ReferenceMode.isValue("All features")) {
+                        extension->ReferenceMode.setValue(static_cast<long>(ReferenceType::Origin));
+                    }
                     updateReferenceCombo();
                 }
             }
@@ -494,7 +498,21 @@ void TaskPatternParameters::enterReferenceSelectionMode()
     hideObject();  // Hide the pattern feature itself
     showBase();    // Show the base features/body
     Gui::Selection().clearSelection();
-    if (getObject()->isDerivedFrom<PartDesign::PointPattern>()) {
+    if (pendingReference == ReferenceType::Solid) {
+        addReferenceSelectionGate(AllowSelection::SOLID);
+        Gui::getMainWindow()->showMessage(tr("Select a face or edge of the reference solid"));
+    }
+    else if (pendingReference == ReferenceType::Feature) {
+        addReferenceSelectionGate(
+            AllowSelection::WHOLE | AllowSelection::FACE | AllowSelection::EDGE | AllowSelection::POINT
+        );
+        Gui::getMainWindow()->showMessage(tr("Select an additive or subtractive feature"));
+    }
+    else if (pendingReference == ReferenceType::Reference) {
+        addReferenceSelectionGate(AllowSelection::POINT | AllowSelection::EDGE | AllowSelection::FACE);
+        Gui::getMainWindow()->showMessage(tr("Select a reference vertex, edge or face"));
+    }
+    else if (getObject()->isDerivedFrom<PartDesign::PointPattern>()) {
         // Clicking visible sketch/shape geometry produces a subelement selection, even though
         // PointObject stores the whole object. Accept every shape subelement here and discard the
         // subelement below when assigning the property.
@@ -531,6 +549,14 @@ void TaskPatternParameters::exitReferenceSelectionMode()
 
 
 // --- SLOTS ---
+
+void TaskPatternParameters::cancelPatternSelection()
+{
+    if (selectionMode == SelectionMode::Reference) {
+        exitReferenceSelectionMode();
+        showObject();
+    }
+}
 
 void TaskPatternParameters::onReferenceSelectionRequested()
 {
@@ -588,6 +614,19 @@ void TaskPatternParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
             return tr("Invalid selection. Select an edge, planar face, or datum line.");
         }();
         Base::Console().warning("{}\n", warning.toUtf8().constData());
+        return;
+    }
+
+    if (pendingReference && selectionMode == SelectionMode::Reference) {
+        if (pendingReference == ReferenceType::Feature
+            && !selObj->isDerivedFrom<PartDesign::FeatureAddSub>()) {
+            return;
+        }
+        if (selectPatternReference(selObj, directions.empty() ? "" : directions.front())) {
+            exitReferenceSelectionMode();
+            recomputePatternFeature();
+            updatePatternParameterUI();
+        }
         return;
     }
 

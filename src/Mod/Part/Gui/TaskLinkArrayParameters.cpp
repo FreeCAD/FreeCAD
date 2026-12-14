@@ -771,6 +771,13 @@ void TaskLinkArrayParameters::transformPolarPatternAxis(gp_Ax2& axis) const
     }
 }
 
+void TaskLinkArrayParameters::cancelPatternSelection()
+{
+    if (referenceSelectionMode) {
+        exitReferenceSelectionMode();
+    }
+}
+
 void TaskLinkArrayParameters::onReferenceSelectionRequested()
 {
     enterReferenceSelectionMode();
@@ -786,6 +793,12 @@ void TaskLinkArrayParameters::enterReferenceSelectionMode()
     attachSelection();
     Gui::Selection().clearSelection();
     const QString message = [this]() {
+        if (pendingReference == ReferenceType::Solid) {
+            return tr("Select a face or edge of the reference solid");
+        }
+        if (pendingReference == ReferenceType::Reference) {
+            return tr("Select a reference vertex, edge or face");
+        }
         if (array->isDerivedFrom<Part::LinkArrayPath>()) {
             return tr("Select connected path edges");
         }
@@ -856,6 +869,14 @@ void TaskLinkArrayParameters::onSelectionChanged(const Gui::SelectionChanges& ms
     }
 
     subNames = cleanSubNames(std::move(subNames));
+    if (pendingReference) {
+        if (selectPatternReference(obj, subNames.empty() ? "" : subNames.front())) {
+            exitReferenceSelectionMode();
+            recomputePatternFeature();
+            updatePatternParameterUI();
+        }
+        return;
+    }
 
     setupPatternTransaction();
     App::PropertyLinkSub* reference = nullptr;

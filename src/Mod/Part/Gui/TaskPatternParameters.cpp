@@ -45,6 +45,7 @@
 #include <Standard_Failure.hxx>
 
 #include <Mod/Part/App/PolarPatternExtension.h>
+#include <Mod/Part/App/PartFeature.h>
 #include <Mod/Part/App/Tools.h>
 
 #include "PatternParametersWidget.h"
@@ -293,6 +294,10 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         &PartGui::PatternReferenceWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pathParametersWidget->getPathWidget();
             onReferenceSelectionRequested();
         }
@@ -302,6 +307,10 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         &PartGui::PatternReferenceWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pathParametersWidget->getTangentAxisWidget();
             onReferenceSelectionRequested();
         }
@@ -311,6 +320,10 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         &PartGui::PatternReferenceWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pathParametersWidget->getVerticalAxisWidget();
             onReferenceSelectionRequested();
         }
@@ -348,6 +361,10 @@ void TaskPatternParameters::setupPointPatternParameterUI(
         &PatternPointParametersWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pointParametersWidget;
             onReferenceSelectionRequested();
         }
@@ -471,7 +488,19 @@ void TaskPatternParameters::setupReferenceCombo(QComboBox* combo, QObject* conte
     updateReferenceCombo();
     QObject::connect(combo, &QComboBox::activated, context, [this](int index) {
         auto* extension = getPatternObject()->getExtension<Part::PatternReferenceExtension>();
+        if (!referenceCombo->itemData(index).isValid()) {
+            cancelPatternSelection();
+            updateReferenceCombo();
+            return;
+        }
         auto type = static_cast<Type>(referenceCombo->itemData(index).toInt());
+        cancelPatternSelection();
+        if (type == Type::Reference || type == Type::Solid || type == Type::Feature) {
+            pendingReference = type;
+            onReferenceSelectionRequested();
+            updateReferenceCombo();
+            return;
+        }
         setupPatternTransaction();
         extension->Reference.setValue(nullptr);
         extension->ReferenceMode.setValue(static_cast<long>(type));
@@ -496,11 +525,11 @@ void TaskPatternParameters::updateReferenceCombo()
             model->item(referenceCombo->count() - 1)->setEnabled(false);
         }
     };
-    add(Type::Reference, tr("Select Reference…"), false);
-    add(Type::Solid, tr("Select Solid…"), false);
+    add(Type::Reference, tr("Select Reference…"));
+    add(Type::Solid, tr("Select Solid…"));
     const bool body = extension->ReferenceMode.isPartOf("Feature");
     if (body) {
-        add(Type::Feature, tr("Select Feature…"), false);
+        add(Type::Feature, tr("Select Feature…"));
     }
     referenceCombo->insertSeparator(referenceCombo->count());
     add(Type::Origin, tr("Origin"));
@@ -508,7 +537,73 @@ void TaskPatternParameters::updateReferenceCombo()
         add(Type::WholeBody, tr("Whole body volume center"));
         add(Type::AllFeatures, tr("All selected features volume center"), patternUsesFeatures());
     }
-    referenceCombo->setCurrentIndex(referenceCombo->findData(static_cast<int>(current)));
+    if (pendingReference) {
+        referenceCombo->addItem(tr("Cancel Selection"));
+        referenceCombo->setCurrentIndex(referenceCombo->findData(static_cast<int>(*pendingReference)));
+    }
+    else if (
+        auto* object = extension->Reference.getValue();
+        object && (current == Type::Feature || current == Type::Solid || current == Type::Reference)
+    ) {
+        auto label = QString::fromUtf8(object->Label.getValue());
+        const auto& names = extension->Reference.getSubValues();
+        if (!names.empty() && !names.front().empty()) {
+            label += QStringLiteral(".") + QString::fromStdString(names.front());
+        }
+        referenceCombo->addItem(label);
+        referenceCombo->setCurrentIndex(referenceCombo->count() - 1);
+    }
+    else {
+        referenceCombo->setCurrentIndex(referenceCombo->findData(static_cast<int>(current)));
+    }
+}
+
+bool TaskPatternParameters::selectPatternReference(App::DocumentObject* object, const std::string& subname)
+{
+    auto* feature = freecad_cast<Part::Feature*>(object);
+    auto* pattern = getPatternObject();
+    if (!pendingReference || !feature || !pattern || object == pattern
+        || object->isInOutListRecursive(pattern)) {
+        return false;
+    }
+
+    std::vector<std::string> names;
+    if (*pendingReference != ReferenceType::Feature) {
+        const auto& shape = feature->Shape.getShape();
+        auto selected = subname.empty() ? shape.getShape() : shape.getSubShape(subname.c_str(), true);
+        if (selected.IsNull()) {
+            return false;
+        }
+        const auto kind = selected.ShapeType();
+        if (*pendingReference == ReferenceType::Solid) {
+            if (kind == TopAbs_SOLID) {
+                names.emplace_back(subname.empty() ? "Solid1" : subname);
+            }
+            else if (kind == TopAbs_FACE || kind == TopAbs_EDGE) {
+                const auto solids = shape.findAncestors(selected, TopAbs_SOLID);
+                if (solids.size() != 1 || solids.front() <= 0) {
+                    return false;
+                }
+                names.emplace_back("Solid" + std::to_string(solids.front()));
+            }
+            else {
+                return false;
+            }
+        }
+        else if (kind == TopAbs_VERTEX || kind == TopAbs_EDGE || kind == TopAbs_FACE) {
+            names.push_back(subname);
+        }
+        else {
+            return false;
+        }
+    }
+
+    setupPatternTransaction();
+    auto* extension = pattern->getExtension<Part::PatternReferenceExtension>();
+    extension->Reference.setValue(object, names);
+    extension->ReferenceMode.setValue(static_cast<long>(*pendingReference));
+    pendingReference.reset();
+    return true;
 }
 
 void TaskPatternParameters::updatePatternParameterUI()
@@ -791,6 +886,7 @@ PatternReferenceWidget* TaskPatternParameters::getActiveDirectionWidget() const
 void TaskPatternParameters::clearActiveDirectionWidget()
 {
     activeDirectionWidget = nullptr;
+    pendingReference.reset();
 }
 
 Base::Vector3d TaskPatternParameters::getPatternStartPoint() const
