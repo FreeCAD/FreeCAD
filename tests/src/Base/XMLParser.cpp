@@ -26,6 +26,12 @@ fs::path writeXMLFile(const std::string& content)
     fout.close();
     return tmpfile;
 }
+
+std::string fileUrl(const fs::path& path)
+{
+    const std::string name = path.generic_string();
+    return (name.starts_with('/') ? "file://" : "file:///") + name;
+}
 }  // namespace
 
 class XMLParserTest: public ::testing::Test
@@ -84,6 +90,27 @@ TEST_F(XMLParserTest, TestLoadInvalidPath)
         { auto parsedXML = Base::ParseXMLFile(Base::FileInfo::getTempFileName()); },
         Base::XMLBaseException
     );
+}
+
+TEST_F(XMLParserTest, TestLoadRejectsExternalEntity)
+{
+    const fs::path secret = writeXMLFile("secret");
+    const fs::path tmpfile = writeXMLFile(
+        R"(<!DOCTYPE FCParameters [<!ENTITY leak SYSTEM ")" + fileUrl(secret)
+        + R"(">]><FCParameters>&leak;</FCParameters>)"
+    );
+    EXPECT_THROW({ auto parsedXML = Base::ParseXMLFile(tmpfile); }, Base::XMLBaseException);
+    fs::remove(tmpfile);
+    fs::remove(secret);
+}
+
+TEST_F(XMLParserTest, TestLoadRejectsEntityExpansion)
+{
+    const fs::path tmpfile = writeXMLFile(
+        R"(<!DOCTYPE FCParameters [<!ENTITY a "aaaa">]><FCParameters>&a;</FCParameters>)"
+    );
+    EXPECT_THROW({ auto parsedXML = Base::ParseXMLFile(tmpfile); }, Base::XMLBaseException);
+    fs::remove(tmpfile);
 }
 
 TEST_F(XMLParserTest, TestCheckValidFile)
