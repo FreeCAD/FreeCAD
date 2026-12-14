@@ -23,6 +23,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <App/ObjectIdentifier.h>
 #include <QPalette>
@@ -54,6 +55,12 @@ public:
     virtual bool apply();
     bool hasExpression() const;
 
+    void deferExpressionChanges()
+    {
+        deferChanges = true;
+    }
+    void commitExpressionChange();
+
     // auto apply means that the python code is issued not only on apply() but
     // also on setExpression
     bool autoApply() const
@@ -81,8 +88,13 @@ protected:
     {}
 
 private:
+    void writeExpression(const std::shared_ptr<App::Expression>& expr);
+
     App::ObjectIdentifier path;
     std::shared_ptr<App::Expression> lastExpression;
+    // An engaged null pointer represents a pending reset.
+    std::optional<std::shared_ptr<App::Expression>> pendingExpression;
+    bool deferChanges {false};
 
 protected:
     void expressionChange(const App::ObjectIdentifier& id);

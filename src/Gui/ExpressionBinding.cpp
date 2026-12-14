@@ -23,6 +23,7 @@
 #include <QLineEdit>
 #include <QPixmapCache>
 #include <QStyle>
+#include <utility>
 
 #include "BitmapFactory.h"
 #include "Command.h"
@@ -59,6 +60,7 @@ void ExpressionBinding::unbind()
     objectdeleted.disconnect();
     documentdeleted.disconnect();
     path = App::ObjectIdentifier();
+    pendingExpression.reset();
 }
 
 void Gui::ExpressionBinding::setExpression(std::shared_ptr<Expression> expr)
@@ -73,7 +75,28 @@ void Gui::ExpressionBinding::setExpression(std::shared_ptr<Expression> expr)
         }
     }
 
-    lastExpression = getExpression();
+    if (deferChanges) {
+        pendingExpression = std::move(expr);
+        onChange();
+        return;
+    }
+
+    writeExpression(expr);
+}
+
+void ExpressionBinding::commitExpressionChange()
+{
+    if (pendingExpression) {
+        auto expression = std::move(*pendingExpression);
+        pendingExpression.reset();
+        writeExpression(expression);
+    }
+}
+
+void ExpressionBinding::writeExpression(const std::shared_ptr<App::Expression>& expr)
+{
+    DocumentObject* docObj = path.getDocumentObject();
+    lastExpression = docObj->getExpression(path).expression;
 
     bool transaction = docObj->getDocument()->getBookedTransactionID() == 0;
     if (transaction) {
@@ -98,6 +121,7 @@ void ExpressionBinding::bind(const App::ObjectIdentifier& _path)
     const Property* prop = _path.getProperty();
 
     Q_ASSERT(prop);
+    pendingExpression.reset();
 
     path = prop->canonicalPath(_path);
 
@@ -140,6 +164,9 @@ std::shared_ptr<App::Expression> ExpressionBinding::getExpression() const
 
     Q_ASSERT(isBound() && docObj);
 
+    if (pendingExpression) {
+        return *pendingExpression;
+    }
     return docObj->getExpression(path).expression;
 }
 

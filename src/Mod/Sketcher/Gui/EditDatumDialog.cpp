@@ -185,6 +185,7 @@ int EditDatumDialog::exec(bool atCursor)
         ui_ins_datum->labelEdit->pushToHistory();
         ui_ins_datum->labelEdit->selectNumber();
         ui_ins_datum->labelEdit->bind(sketch->Constraints.createPath(ConstrNbr));
+        ui_ins_datum->labelEdit->deferExpressionChanges();
         ui_ins_datum->name->setText(QString::fromStdString(Constr->Name));
 
         ui_ins_datum->cbDriving->setChecked(!Constr->isDriving);
@@ -278,6 +279,7 @@ void EditDatumDialog::accepted()
             }*/
 
             if (!ui_ins_datum->cbDriving->isChecked()) {
+                ui_ins_datum->labelEdit->commitExpressionChange();
                 if (ui_ins_datum->labelEdit->hasExpression()) {
                     ui_ins_datum->labelEdit->apply();
                 }

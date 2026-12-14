@@ -4,7 +4,7 @@
 import FreeCAD as App
 import Part
 import Sketcher
-from PySide import QtCore
+from PySide import QtCore, QtWidgets
 from SketcherTests.GuiTestCase import FreeCADGui as Gui, SketcherGuiTestCase
 
 
@@ -213,6 +213,58 @@ class TestConstraintCommandsGui(SketcherGuiTestCase):
                 self.assertEqual(self.sketch.solve(), 0)
                 self.doc.undo()
                 self.assertEqual(self.sketch.ConstraintCount, 0)
+
+    def test_radius_expression_waits_for_datum_dialog(self):
+        circle = self.sketch.addGeometry(Part.Circle(App.Vector(), App.Vector(0, 0, 1), 484), False)
+        constraint = self.sketch.addConstraint(Sketcher.Constraint("Radius", circle, 484))
+        path = f"Constraints[{constraint}]"
+        original = "22 * 22"
+        replacement = "22 * 23"
+        buttons = QtWidgets.QDialogButtonBox
+        constraints = Gui.getMainWindow().findChild(QtWidgets.QListWidget, "listWidgetConstraints")
+
+        for inner, outer, expected, radius in (
+            (buttons.Reset, buttons.Cancel, original, 484),
+            (buttons.Ok, buttons.Cancel, original, 484),
+            (buttons.Ok, buttons.Ok, replacement, 506),
+            (buttons.Reset, buttons.Ok, None, 484),
+        ):
+            with self.subTest(inner=inner, outer=outer):
+                self.sketch.setExpression(path, original)
+                self.doc.recompute()
+                self.flush_gui()
+                staged = []
+                errors = []
+
+                def edit_expression():
+                    datum = QtWidgets.QApplication.activeModalWidget()
+                    try:
+                        field = datum.findChild(QtWidgets.QAbstractSpinBox, "labelEdit")
+                        icon = next(
+                            label
+                            for label in field.findChildren(QtWidgets.QLabel)
+                            if label.metaObject().className() == "ExpressionLabel"
+                        )
+                        self.click(icon, icon.rect().center())
+                        editor = field.findChild(QtWidgets.QDialog, "DlgExpressionInput")
+                        editor.findChild(QtWidgets.QPlainTextEdit, "expression").setPlainText(
+                            replacement
+                        )
+                        editor.findChild(buttons, "buttonBox").button(inner).click()
+                        staged.append(dict(self.sketch.ExpressionEngine).get(path))
+                        datum.findChild(buttons, "buttonBox").button(outer).click()
+                    except Exception as error:
+                        errors.append(error)
+                        if datum is not None:
+                            datum.reject()
+
+                QtCore.QTimer.singleShot(0, edit_expression)
+                constraints.itemActivated.emit(constraints.item(0))
+                if errors:
+                    raise errors[0]
+                self.assertEqual(staged, [original])
+                self.assertEqual(dict(self.sketch.ExpressionEngine).get(path), expected)
+                self.assertAlmostEqual(self.sketch.getDatum(constraint).Value, radius)
 
     def test_multiple_radial_dimensions(self):
         circle = Part.Circle(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 10)
