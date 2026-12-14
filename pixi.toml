@@ -56,6 +56,7 @@ pyright = "*"
 pybind11 = "*"
 pycollada = "*"
 pyside6 = "*"
+pyshp = "*"
 python = ">=3.13,<3.14" ## VFX Platform for compatibity with Blender
 pyyaml = "*"
 qt6-main = ">=6.11.3,<6.12"
