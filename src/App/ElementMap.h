@@ -27,11 +27,18 @@
 #include "MappedElement.h"
 #include "StringHasher.h"
 
+#include <Base/ByteBuffer.h>
+#include <Base/BytesView.h>
+
 #include <cstring>
 #include <deque>
 #include <functional>
 #include <map>
 #include <memory>
+#include <string>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
 
 
 namespace Data
@@ -171,9 +178,28 @@ public:
                            std::ostringstream& ss,
                            ElementIDRefs* sids,
                            long masterTag,
-                           const char* postfix = nullptr,
+                           Base::BytesView postfix = {},
                            long tag = 0,
                            bool forceTag = false) const;
+
+    void encodeElementName(char element_type,
+                           MappedName& name,
+                           std::ostringstream& ss,
+                           ElementIDRefs* sids,
+                           long masterTag,
+                           const char* postfix,
+                           long tag = 0,
+                           bool forceTag = false) const
+    {
+        encodeElementName(element_type,
+                          name,
+                          ss,
+                          sids,
+                          masterTag,
+                          postfix ? Base::asBytes(postfix) : Base::BytesView{},
+                          tag,
+                          forceTag);
+    }
 
     /// Remove @p name from the map.
     void erase(const MappedName& name);
@@ -250,7 +276,7 @@ public:
         int offset;
         long tag;
         ElementMapPtr elementMap;
-        QByteArray postfix;
+        Base::ByteBuffer postfix;
         ElementIDRefs sids;
 
         // prefix() has been moved to ElementNamingUtils.h
@@ -304,6 +330,9 @@ public:
 
 
 private:
+    /// Postfix to save index; std::less<> allows lookup by std::string_view.
+    using PostfixMap = std::map<std::string, int, std::less<>>;
+
     /** Serialize this map
      * @param stream: serialized stream
      * @param childMapSet: where all child element maps are stored
@@ -312,7 +341,7 @@ private:
     void save(std::ostream& stream,
               int index,
               const std::map<const ElementMap*, int>& childMapSet,
-              const std::map<QByteArray, int>& postfixMap) const;
+              const PostfixMap& postfixMap) const;
 
     /** Deserialize and restore this map.
      * @param hasherRef: where all the StringIDs are stored
@@ -343,9 +372,9 @@ private:
     /** Utility function that adds \c postfix to \c postfixMap, and to \c postfixes
      * if it was not present in the map.
      */
-    static void addPostfix(const QByteArray& postfix,
-                           std::map<QByteArray, int>& postfixMap,
-                           std::vector<QByteArray>& postfixes);
+    static void addPostfix(Base::BytesView postfix,
+                           PostfixMap& postfixMap,
+                           std::vector<std::string>& postfixes);
 
     /* Note: the original proc passed `ComplexGeoData& master` for getting the `Tag`,
      *   now it just passes `long masterTag`.*/
@@ -375,8 +404,8 @@ private:
 
     void collectChildMaps(std::map<const ElementMap*, int>& childMapSet,
                           std::vector<const ElementMap*>& childMaps,
-                          std::map<QByteArray, int>& postfixMap,
-                          std::vector<QByteArray>& postfixes) const;
+                          PostfixMap& postfixMap,
+                          std::vector<std::string>& postfixes) const;
 
     struct CStringComp
     {
@@ -404,7 +433,15 @@ private:
         std::map<ElementMap*, int> mapIndices;
     };
 
-    QHash<QByteArray, ChildMapInfo> childElements;
+    struct ByteBufferHash
+    {
+        std::size_t operator()(const Base::ByteBuffer& bytes) const noexcept
+        {
+            return std::hash<std::string_view> {}(Base::asStringView(bytes.view()));
+        }
+    };
+
+    std::unordered_map<Base::ByteBuffer, ChildMapInfo, ByteBufferHash> childElements;
     std::size_t childElementSize = 0;
 
     mutable unsigned _id = 0;
