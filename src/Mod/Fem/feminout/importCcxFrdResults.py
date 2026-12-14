@@ -337,8 +337,19 @@ def _parse_frd_floats(line_tail, count=None):
             pos += 1
 
         if pos < n and line_tail[pos].isalpha():
+            alpha_start = pos
             while pos < n and line_tail[pos].isalpha():
                 pos += 1
+            if (
+                line_tail[alpha_start:pos].lower() == "nan"
+                and pos < n
+                and line_tail[pos] == "("
+            ):
+                close_pos = line_tail.find(")", pos + 1)
+                if close_pos != -1:
+                    pos = close_pos + 1
+                    values.append(float("nan"))
+                    continue
             values.append(float(line_tail[start:pos]))
             continue
 
@@ -466,7 +477,7 @@ def read_frd_result(frd_input):
             elements_found = True
         if elements_found and (line[1:3] == "-1"):
             # we found a first element line, lets extract element number
-            elem = int(line[4:13])
+            elem = int(line[3:13])
             elemType = int(line[14:18])
         if elements_found and (line[1:3] == "-2"):
             # we found a second element line, lets extract the elements
@@ -715,7 +726,7 @@ def read_frd_result(frd_input):
             # we found the new time step line
             # !!! be careful here, there is timetemp and timestep!
             # TODO: use more differ names
-            timetemp = _parse_frd_floats(line[13:], 1)[0]
+            timetemp = _parse_frd_floats(line[12:], 1)[0]
             if timetemp > timestep:
                 timestep = timetemp
                 mode_time_changed = True

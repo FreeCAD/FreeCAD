@@ -1995,9 +1995,9 @@ void readResults(
             sub = sub.substr(8 + 5, 4 * 5);
             std::string_view::iterator it1;
             std::vector<int>::iterator it2;
-            for (it1 = sub.begin(), it2 = et.begin(); it1 != sub.end() && it2 != et.end();
+            for (it1 = sub.begin(), it2 = et.begin(); it1 + 5 <= sub.end() && it2 != et.end();
                  (it1 += 5), ++it2) {
-                valueFromLine(it1, digits, *it2);
+                valueFromLine(it1, 5, *it2);
             }
 
             if (et[3] == 0) {
@@ -2022,6 +2022,7 @@ void readResults(
     std::vector<int> nodes;
     int countNodes = 0;
     size_t countScaPos {0};
+    bool skipInvalidNode {false};
     // result block could have both vector/matrix and scalar components
     // save each scalars entity in his own array
     auto scalarPos = identifyScalarEntities(entityTypes);
@@ -2075,6 +2076,7 @@ void readResults(
             vecValues.clear();
             scaValues.clear();
             countScaPos = 0;
+            skipInvalidNode = false;
             try {
                 // result nodes could not exist in .frd file due to element expansion
                 // so mapNodes.at() could throw an exception
@@ -2082,14 +2084,15 @@ void readResults(
                 appendValues(sub.substr(digits));
             }
             catch (const std::out_of_range&) {
+                skipInvalidNode = true;
                 Base::Console().warning("Invalid node: {}\n", node);
             }
             ++countNodes;
         }
-        else if (view.rfind(code2, 0) == 0) {
+        else if (!skipInvalidNode && view.rfind(code2, 0) == 0) {
             appendValues(view.substr(code2.length() + digits));
         }
-        if ((vecValues.size() + scaValues.size()) == numComps) {
+        if (!skipInvalidNode && (vecValues.size() + scaValues.size()) == numComps) {
             if (!vecValues.empty()) {
                 if (node == -1) {
                     throw Base::FileException("File to load not readable");

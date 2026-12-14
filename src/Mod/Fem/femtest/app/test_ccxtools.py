@@ -472,10 +472,10 @@ class TestCcxTools(unittest.TestCase):
             " -5  D3          1    2    3    0\n"
             " -5  ALL         1    2    0    0    1ALL\n"
             " -1         1-5.28012E-0033.06745E-003-7.70711E-003\n"
-            " -1         49.10251E-004    NAN(IND) 0.00000E+00\n"
+            " -1         49.10251E-004    NAN(IND)   -nan(ind)\n"
             " -3\n"
             "    1PSTEP                         1           1           1\n"
-            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            "  100CL  1012.50000E-002           2                     0    2           1\n"
             " -4  STRESS      6    1\n"
             " -5  SXX         1    4    1    1\n"
             " -5  SYY         1    4    2    2\n"
@@ -488,7 +488,7 @@ class TestCcxTools(unittest.TestCase):
             " -1         4 1.00000E+000 2.00000E+000 3.00000E+000"
             " 4.00000E+000 5.00000E+000 6.00000E+000\n"
             " -3\n"
-            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            "  100CL  1012.50000E-002           2                     0    2           1\n"
             " -4  TOSTRAIN    6    1\n"
             " -5  EXX         1    4    1    1\n"
             " -5  EYY         1    4    2    2\n"
@@ -501,19 +501,19 @@ class TestCcxTools(unittest.TestCase):
             " -1         4 1.00000E-004 2.00000E-004 3.00000E-004"
             " 4.00000E-004 5.00000E-004 6.00000E-004\n"
             " -3\n"
-            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            "  100CL  1012.50000E-002           2                     0    2           1\n"
             " -4  PE          1    1\n"
             " -5  PE          1    1    0    0\n"
             " -1         1-1.50000E-003\n"
             " -1         4 2.50000E-003\n"
             " -3\n"
-            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            "  100CL  1012.50000E-002           2                     0    2           1\n"
             " -4  NDTEMP      1    1\n"
             " -5  T           1    1    0    0\n"
             " -1         1 3.00000E+002\n"
             " -1         4-2.50000E+001\n"
             " -3\n"
-            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            "  100CL  1012.50000E-002           2                     0    2           1\n"
             " -4  FLUX        4    1\n"
             " -5  F1          1    2    1    0\n"
             " -5  F2          1    2    2    0\n"
@@ -522,13 +522,13 @@ class TestCcxTools(unittest.TestCase):
             " -1         1-1.10000E-0022.20000E-002-3.30000E-002\n"
             " -1         4 4.40000E-002 5.50000E-002 6.60000E-002\n"
             " -3\n"
-            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            "  100CL  1012.50000E-002           2                     0    2           1\n"
             " -4  MAFLOW      1    1\n"
             " -5  MF          1    1    0    0\n"
             " -1         1-1.25000E-003\n"
             " -1         4 2.50000E-003\n"
             " -3\n"
-            "  100CL  101 2.50000E-002           2                     0    1           1\n"
+            "  100CL  1012.50000E-002           2                     0    2           1\n"
             " -4  STPRES      1    1\n"
             " -5  PS          1    1    0    0\n"
             " -1         1 1.25000E+005\n"
@@ -543,6 +543,9 @@ class TestCcxTools(unittest.TestCase):
             with open(frd_path, "w", encoding="utf-8", newline="") as handle:
                 handle.write(frd_content.replace("\n", "\r\n"))
 
+            self.assertAlmostEqual(
+                importCcxFrdResults._parse_frd_floats("-1.25000E-0023.06745E-003", 2)[0], -1.25e-2
+            )
             parsed = importCcxFrdResults.read_frd_result(frd_path)
             self.assertAlmostEqual(parsed["Nodes"][1].x, -5.28012e-3)
             self.assertAlmostEqual(parsed["Nodes"][1].y, 3.06745e-3)
@@ -556,6 +559,7 @@ class TestCcxTools(unittest.TestCase):
             self.assertAlmostEqual(disp_res["disp"][1].z, -7.70711e-3)
             self.assertAlmostEqual(disp_res["disp"][4].x, 9.10251e-4)
             self.assertTrue(math.isnan(disp_res["disp"][4].y))
+            self.assertTrue(math.isnan(disp_res["disp"][4].z))
 
             step_res = parsed["Results"][1]
             self.assertAlmostEqual(step_res["time"], 2.5e-2)
@@ -587,10 +591,14 @@ class TestCcxTools(unittest.TestCase):
                 self.assertTrue(datasets)
                 vtu_arrays = {}
                 vtu_points = []
+                time_values = []
                 for ds in datasets:
                     vtu_path = join(tmp_dir, ds.attrib["file"])
                     self.assertTrue(os.path.exists(vtu_path))
                     vtu_root = ET.parse(vtu_path).getroot()
+                    tv = vtu_root.find(".//FieldData/DataArray[@Name='TimeValue']")
+                    if tv is not None and tv.text:
+                        time_values.extend(float(x) for x in tv.text.split())
                     if not vtu_points:
                         pts_node = vtu_root.find(".//Points/DataArray")
                         self.assertIsNotNone(pts_node)
@@ -600,6 +608,9 @@ class TestCcxTools(unittest.TestCase):
                         if name and arr.text:
                             vtu_arrays[name] = [float(x) for x in arr.text.split()]
 
+                self.assertEqual(len(time_values), 2)
+                self.assertAlmostEqual(time_values[0], -1.25e-2)
+                self.assertAlmostEqual(time_values[1], 2.5e-2)
                 for actual, expected in zip(
                     vtu_points,
                     (-5.28012e-3, 3.06745e-3, -7.70711e-3, 9.10251e-4, 0.0, 1.0),
@@ -610,6 +621,7 @@ class TestCcxTools(unittest.TestCase):
                 self.assertAlmostEqual(vtu_arrays["DISP"][2], -7.70711e-3)
                 self.assertAlmostEqual(vtu_arrays["DISP"][3], 9.10251e-4)
                 self.assertTrue(math.isnan(vtu_arrays["DISP"][4]))
+                self.assertTrue(math.isnan(vtu_arrays["DISP"][5]))
                 for actual, expected in zip(
                     vtu_arrays["STRESS"][:6],
                     (-100.0, -200.0, 300.0, -400.0, 500.0, -600.0),
