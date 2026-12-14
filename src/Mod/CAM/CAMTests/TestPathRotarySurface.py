@@ -28,6 +28,7 @@ import Part
 import Path
 import Path.Main.Job as PathJob
 import Path.Main.Stock as PathStock
+import Path.Main.Workplane as PathWorkplane
 from CAMTests.PathTestUtils import PathTestBase
 
 try:
@@ -491,3 +492,17 @@ class TestPathRotarySurface(PathTestBase):
         # produce F values spanning at least a 1.2x ratio between
         # smallest-radius and largest-radius cuts.
         self.assertGreater(max(feeds) / max(min(feeds), 1e-6), 1.2)
+
+    def test15_on_a_work_plane(self):
+        """The rotary axis is the work plane's X, not the Job's."""
+        job, _ = self._build_job(axis="X")
+        op = self._build_op(job, axis="X")
+        self.doc.recompute()
+        before = [c.toGCode() for c in op.Path.Commands]
+
+        plane = FreeCAD.Placement(FreeCAD.Vector(10, 5, -7), FreeCAD.Rotation())
+        for obj in job.Model.Group + [job.Stock]:
+            obj.Placement = plane.multiply(obj.Placement)
+        op.Workplane = PathWorkplane.createWorkplane(job, placement=plane)
+        self.doc.recompute()
+        self.assertEqual([c.toGCode() for c in op.Path.Commands], before)

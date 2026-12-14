@@ -170,11 +170,13 @@ class ObjectFace(PathPocketBase.ObjectPocket):
             faces = []
             holes = []
             holeEnvs = []
-            oneBase = [obj.Base[0][0], True]
-            sub0 = getattr(obj.Base[0][0].Shape, obj.Base[0][1][0])
+            # in the work plane's frame, as the path is
+            bases = list(self.baseShapes(obj))
+            oneBase = [bases[0][0], True]
+            sub0 = getattr(bases[0][0].Shape, bases[0][1][0])
             minHeight = sub0.BoundBox.ZMax
 
-            for b in obj.Base:
+            for b in bases:
                 for sub in b[1]:
                     shape = getattr(b[0].Shape, sub)
                     if isinstance(shape, Part.Face):
@@ -247,7 +249,7 @@ class ObjectFace(PathPocketBase.ObjectPocket):
                     )
                     env = env.cut(includedEnv)
         elif obj.BoundaryShape == "Stock":
-            stock = PathUtils.findParentJob(obj).Stock.Shape
+            stock = self.stock.Shape
             env = stock
 
             if obj.ExcludeRaisedAreas and oneBase[1]:
