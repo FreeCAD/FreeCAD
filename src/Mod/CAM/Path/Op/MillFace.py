@@ -283,10 +283,8 @@ class ObjectFace(PathPocketBase.ObjectPocket):
             ofstShape.translate(FreeCAD.Vector(0.0, 0.0, psZMin - ofstShape.BoundBox.ZMin))
 
             # Calculate custom depth params for removal shape envelope, with start and final depth buffers
-            custDepthparams = self._customDepthParams(
-                obj, obj.StartDepth.Value + 0.2, obj.FinalDepth.Value - 0.1
-            )  # only an envelope
-            ofstShapeEnv = PathUtils.getEnvelope(partshape=ofstShape, depthparams=custDepthparams)
+            d = PathUtils.depth_params(0, obj.SafeHeight.Value, 0, 1, 0, obj.FinalDepth.Value - 0.1)
+            ofstShapeEnv = PathUtils.getEnvelope(partshape=ofstShape, depthparams=d)
             if obj.ExcludeRaisedAreas:
                 env = ofstShapeEnv.cut(baseShape)
                 env.translate(

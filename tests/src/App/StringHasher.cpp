@@ -7,9 +7,15 @@
 #include <App/StringHasherPy.h>
 #include <App/StringIDPy.h>
 #include <Base/Interpreter.h>
+#include <Base/Reader.h>
+#include <Base/Writer.h>
 
 #include <QCryptographicHash>
 #include <array>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <vector>
 
 class StringIDTest: public ::testing::Test
 {
@@ -447,6 +453,19 @@ TEST_F(StringIDTest, dataToTextWithPostfix)  // NOLINT
 
     // Assert
     EXPECT_EQ(result, "data1postfix");
+}
+
+TEST_F(StringIDTest, dataToTextStopsAtEmbeddedNul)  // NOLINT
+{
+    // Arrange: text data is saved as C strings, so the text must match that
+    auto id = App::StringID(1, QByteArray("da\0ta", 5));
+    id.setPostfix(QByteArray("post\0fix", 8));
+
+    // Act
+    auto result = id.dataToText(1);
+
+    // Assert
+    EXPECT_EQ(result, "da1post");
 }
 
 TEST_F(StringIDTest, dataToBytesNoIndex)  // NOLINT
@@ -925,6 +944,24 @@ TEST_F(StringIDRefTest, dataToText)  // NOLINT
     EXPECT_FALSE(nonempty.empty());
 }
 
+TEST_F(StringIDRefTest, toBytesPreservesEmbeddedNul)  // NOLINT
+{
+    // Arrange
+    const std::string data {"da\0ta", 5};
+    const std::string postfix {"post"};
+    const std::string expected {"da\0ta2post", 10};
+    auto* stringID = new App::StringID {1, QByteArray(data.data(), static_cast<int>(data.size()))};
+    stringID->setPostfix(QByteArray(postfix.c_str()));
+    auto sid = App::StringIDRef(stringID, 2);
+
+    // Act
+    QByteArray bytes;
+    sid.toBytes(bytes);
+
+    // Assert
+    EXPECT_EQ(std::string(bytes.constData(), bytes.size()), expected);
+}
+
 TEST_F(StringIDRefTest, constData)  // NOLINT
 {
     // Arrange
@@ -1094,7 +1131,9 @@ protected:
     static Data::MappedName givenMappedName(const char* name, const char* postfix = nullptr)
     {
         QByteArray expectedPrefix {name, static_cast<int>(std::strlen(name))};
-        Data::MappedName mappedName(expectedPrefix);
+        Data::MappedName mappedName(
+            std::string_view(expectedPrefix.constData(), expectedPrefix.size())
+        );
         if (postfix) {
             QByteArray expectedPostfix {postfix, static_cast<int>(std::strlen(postfix))};
             Data::MappedName mappedNameA(mappedName, expectedPostfix.data());
@@ -1173,6 +1212,147 @@ TEST_F(StringHasherTest, RestoreDocFile)  // NOLINT
     // Arrange
     // Act
     // Assert
+}
+
+TEST_F(StringHasherTest, RestoreDocFileAcceptsUnpaddedBase64)  // NOLINT
+{
+    const std::vector<std::pair<std::string, std::string>> cases {
+        {"YQ", "a"},
+        {"YQ==", "a"},
+        {"YWI", "ab"},
+        {"YWJjZA", "abcd"},
+        {"YWJjZGU", "abcde"},
+        {"YQAA", std::string("a\0\0", 3)},
+    };
+
+    for (const auto& [encoded, expected] : cases) {
+        std::stringstream stream("StringTableStart v1 1\n1.1 0:" + encoded + "\n");
+        Base::Reader reader(stream, "StringTable", 2);
+
+        ASSERT_NO_THROW(Hasher()->RestoreDocFile(reader));
+        const auto id = Hasher()->getID(1);
+        ASSERT_TRUE(id);
+        EXPECT_EQ(std::string(id.deref().data().constData(), id.deref().data().size()), expected);
+    }
+}
+
+TEST_F(StringHasherTest, RestoreDocFileDecodesBase64LikeQt)  // NOLINT
+{
+    // Older versions decoded with QByteArray::fromBase64(), which never fails and
+    // skips any character outside the Base64 alphabet. Raw data saved by them
+    // must keep restoring to the same bytes. They passed a C string, so decoding
+    // stopped at an embedded NUL.
+    const std::vector<std::string> inputs {
+        "YQ=",
+        "Y!",
+        "YQ==A",
+        "A",
+        "YW=Jj",
+        "Y\x01W\xffJj",
+        "-_.,~",
+        std::string("\x9a\x02\x7f\xc3\x88\x10\xee\x41", 8),
+        std::string("YQ\0YWJj", 7),
+    };
+
+    for (const auto& encoded : inputs) {
+        std::stringstream stream("StringTableStart v1 1\n1.1 0:" + encoded + "\n");
+        Base::Reader reader(stream, "StringTable", 2);
+
+        ASSERT_NO_THROW(Hasher()->RestoreDocFile(reader));
+        const auto id = Hasher()->getID(1);
+        ASSERT_TRUE(id);
+        const QByteArray expected = QByteArray::fromBase64(encoded.c_str());
+        EXPECT_EQ(
+            std::string(id.deref().data().constData(), id.deref().data().size()),
+            std::string(expected.constData(), expected.size())
+        ) << encoded;
+    }
+}
+
+TEST_F(StringHasherTest, RestoreDocFileAcceptsEmptyBase64)  // NOLINT
+{
+    std::stringstream stream("StringTableStart v1 1\n1.1 0:\n");
+    Base::Reader reader(stream, "StringTable", 2);
+
+    ASSERT_NO_THROW(Hasher()->RestoreDocFile(reader));
+    const auto id = Hasher()->getID(1);
+    ASSERT_TRUE(id);
+    EXPECT_TRUE(id.deref().data().isEmpty());
+}
+
+TEST_F(StringHasherTest, pyGetIDFromBase64StoresDecodedBytes)  // NOLINT
+{
+    // The whole decoded buffer is stored as binary data, never hashed: the low
+    // threshold would hash all but the empty data if it were. Characters outside
+    // the Base64 alphabet are skipped by QByteArray::fromBase64().
+    Hasher()->setThreshold(2);
+    const std::vector<std::pair<const char*, std::string>> cases {
+        {"YWJj", "abc"},
+        {"AAEC", std::string("\0\1\2", 3)},
+        {"QUJD", "ABC"},
+        {"QVha", "AXZ"},
+        {"!!", std::string()},
+    };
+    Base::PyGILStateLocker lock;
+    Py::Object hasher(Hasher()->getPyObject(), true);
+
+    for (const auto& [encoded, expected] : cases) {
+        Py::Object result(PyObject_CallMethod(hasher.ptr(), "getID", "sO", encoded, Py_True), true);
+        ASSERT_TRUE(result.ptr()) << encoded;
+        ASSERT_TRUE(PyObject_TypeCheck(result.ptr(), &App::StringIDPy::Type));
+        const auto* sid = static_cast<App::StringIDPy*>(result.ptr())->getStringIDPtr();
+        EXPECT_TRUE(sid->isBinary());
+        EXPECT_FALSE(sid->isHashed());
+        EXPECT_EQ(std::string(sid->data().constData(), sid->data().size()), expected) << encoded;
+    }
+}
+
+TEST_F(StringHasherTest, pyGetIDReportsUnencodableText)  // NOLINT
+{
+    // A lone surrogate cannot be encoded as UTF-8; Python's error must be reported.
+    Base::PyGILStateLocker lock;
+    Py::Object hasher(Hasher()->getPyObject(), true);
+    Py::Object text(PyUnicode_FromOrdinal(0xDC80), true);
+
+    PyObject* result = PyObject_CallMethod(hasher.ptr(), "getID", "O", text.ptr());
+
+    EXPECT_EQ(result, nullptr);
+    EXPECT_TRUE(PyErr_ExceptionMatches(PyExc_UnicodeEncodeError));
+    Py_XDECREF(result);
+    PyErr_Clear();
+}
+
+TEST_F(StringHasherTest, SaveDocFileRoundTripsBinaryAndHashedData)  // NOLINT
+{
+    // Hashed and binary data are restored with Base64 decoding, which older
+    // versions do as well, so they must be saved Base64 encoded.
+    const QByteArray binary("abc\0def", 7);
+    const QByteArray longText(64, 'x');
+    Hasher()->setSaveAll(true);
+    Hasher()->setThreshold(10);
+    const auto binaryID = Hasher()->getID(binary, App::StringHasher::Option::Binary);
+    const auto hashedID = Hasher()->getID(longText, App::StringHasher::Option::Hashable);
+    ASSERT_TRUE(binaryID.isBinary());
+    ASSERT_TRUE(hashedID.isHashed());
+
+    Base::StringWriter writer;
+    Hasher()->SaveDocFile(writer);
+
+    std::stringstream stream(writer.getString());
+    Base::Reader reader(stream, "StringTable", 2);
+    App::StringHasherRef restored(new App::StringHasher);
+    ASSERT_NO_THROW(restored->RestoreDocFile(reader));
+    restored->setThreshold(10);
+
+    const auto restoredBinary = restored->getID(binaryID.value());
+    ASSERT_TRUE(restoredBinary);
+    EXPECT_TRUE(restoredBinary.isBinary());
+    EXPECT_EQ(restoredBinary.deref().data(), binaryID.deref().data());
+
+    const auto restoredHashed = restored->getID(hashedID.value());
+    ASSERT_TRUE(restoredHashed);
+    EXPECT_EQ(restoredHashed.deref().data(), hashedID.deref().data());
+    EXPECT_EQ(restored->getID(longText, App::StringHasher::Option::Hashable).value(), hashedID.value());
 }
 
 TEST_F(StringHasherTest, setPersistenceFileName)  // NOLINT
@@ -1322,7 +1502,7 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithoutPostfixWithoutIndex)  // NOLI
     // Arrange
     const char* name {"Face"};
     QByteArray expectedPrefix {name, static_cast<int>(std::strlen(name))};
-    Data::MappedName mappedName1(expectedPrefix);
+    Data::MappedName mappedName1(std::string_view(expectedPrefix.constData(), expectedPrefix.size()));
     QVector<App::StringIDRef> sids;
 
     // Act
@@ -1339,7 +1519,7 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithoutPostfixWithIndex)  // NOLINT
     QByteArray expectedPrefix {expectedName, static_cast<int>(std::strlen(expectedName))};
     const char* name {"Face3"};
     QByteArray prefix {name, static_cast<int>(std::strlen(name))};
-    Data::MappedName mappedName1(prefix);
+    Data::MappedName mappedName1(std::string_view(prefix.constData(), prefix.size()));
     QVector<App::StringIDRef> sids;
 
     // Act
@@ -1356,7 +1536,7 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithoutIndexWithPostfix)  // NOLINT
     QByteArray expectedPrefix {name, static_cast<int>(std::strlen(name))};
     const char* postfix {";:M;FUS;:Hb:7,F"};
     QByteArray expectedPostfix {postfix, static_cast<int>(std::strlen(postfix))};
-    Data::MappedName mappedName1(expectedPrefix);
+    Data::MappedName mappedName1(std::string_view(expectedPrefix.constData(), expectedPrefix.size()));
     Data::MappedName mappedName2(mappedName1, expectedPostfix.data());
     QVector<App::StringIDRef> sids;
 
@@ -1375,7 +1555,7 @@ TEST_F(StringHasherTest, getIDFromMappedNameWithIndexWithPostfix)  // NOLINT
     QByteArray expectedPrefix {name, static_cast<int>(std::strlen(name))};
     const char* postfix {";:M;FUS;:Hb:7,F"};
     QByteArray expectedPostfix {postfix, static_cast<int>(std::strlen(postfix))};
-    Data::MappedName mappedName1(expectedPrefix);
+    Data::MappedName mappedName1(std::string_view(expectedPrefix.constData(), expectedPrefix.size()));
     Data::MappedName mappedName2(mappedName1, expectedPostfix.data());
     QVector<App::StringIDRef> sids;
 
