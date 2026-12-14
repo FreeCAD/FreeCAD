@@ -1341,7 +1341,7 @@ Měřítko poznámek. Pokud je měřítko 1:100, multiplikátor je 100.</transla
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="63"/>
       <source>Shape Appearance</source>
-      <translation type="unfinished">Shape Appearance</translation>
+      <translation>Vzhled tvaru</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="395"/>
@@ -6852,7 +6852,7 @@ Objekty přidané do této vrstvy mohou sdílet vlastnosti zobrazení.</translat
     <message>
       <location filename="../../draftguitools/gui_clone.py" line="75"/>
       <source>Clone</source>
-      <translation>Klon</translation>
+      <translation>Klonovat</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_clone.py" line="76"/>

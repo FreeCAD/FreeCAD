@@ -10149,393 +10149,398 @@ Això no suprimirà les broques que conté.</translation>
       <translation>{diameter} punta, {taper_angle} angle cònic, {flutes}-talls de cònica arrodonida, {cutting_edge_height} aresta de tall</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
+      <location filename="../../../Path/Post/Processor.py" line="444"/>
       <source>File Extension</source>
       <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
       <translation>Extensió de fitxer</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
+      <location filename="../../../Path/Post/Processor.py" line="450"/>
       <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
       <translation>Extensió de fitxer per defecte dels fitxers de sortida (sense el punt). Extensions habituals: nc, gcode, tap, ngc, sbp, etc.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
+      <location filename="../../../Path/Post/Processor.py" line="456"/>
       <source>Tool Radius Compensation (G41/G42)</source>
       <translation>Compensació del radi de l'eina (G41/G42)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
+      <location filename="../../../Path/Post/Processor.py" line="462"/>
       <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
       <translation>Habiliteu-ho si aquest postprocessador admet les ordres de compensació del radi de l'eina G41/G42. Si està habilitat, el postprocessador pot emetre codis de compensació de l'eina de tall.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
+      <location filename="../../../Path/Post/Processor.py" line="468"/>
       <source>Supported G-code Commands</source>
       <translation>Ordres de G-code admeses</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
+      <location filename="../../../Path/Post/Processor.py" line="474"/>
       <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
       <translation>Llista d'ordres de G-code que admet aquest postprocessador (una per línia). Les ordres que no siguin a la llista es filtraran o generaran avisos.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
+      <location filename="../../../Path/Post/Processor.py" line="480"/>
       <source>Ignore G-code Commands</source>
       <translation>Ignora ordres de G-code</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
+      <location filename="../../../Path/Post/Processor.py" line="487"/>
       <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
       <translation>Llista d'ordres de G-code tolerades però ignorades per aquest postprocessador (una per línia). Les ordres d'aquesta llista es filtraran.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
+      <location filename="../../../Path/Post/Processor.py" line="493"/>
       <source>Drill Cycles to Translate</source>
       <translation>Cicles de perforació per traduir</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
+      <location filename="../../../Path/Post/Processor.py" line="500"/>
       <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
       <translation>Llista d'ordres de cicle de perforació que cal convertir en moviments G0/G1 (una per línia). Cicles de perforació estàndard: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Deixeu-ho buit si el postprocessador admet els cicles de perforació de manera nativa.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
+      <location filename="../../../Path/Post/Processor.py" line="506"/>
       <source>Preamble</source>
       <translation>Preàmbul</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
+      <location filename="../../../Path/Post/Processor.py" line="510"/>
       <source>G-code commands inserted at the start of the program after the header.</source>
       <translation>Ordres de G-code que s'insereixen a l'inici del programa, després de la capçalera.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
+      <location filename="../../../Path/Post/Processor.py" line="516"/>
       <source>Postamble</source>
       <translation>Postàmbul</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
+      <location filename="../../../Path/Post/Processor.py" line="518"/>
       <source>G-code commands inserted at the end of the program.</source>
       <translation>Ordres de G-code que s'insereixen al final del programa.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
+      <location filename="../../../Path/Post/Processor.py" line="524"/>
       <source>Safety Block</source>
       <translation>Bloc de seguretat</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
+      <location filename="../../../Path/Post/Processor.py" line="529"/>
       <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
       <translation>Ordres de seguretat per restablir la màquina a un estat segur conegut (p. ex., G40, G49, G80).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
+      <location filename="../../../Path/Post/Processor.py" line="535"/>
       <source>Pre-Job</source>
       <translation>Abans de la tasca</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
+      <location filename="../../../Path/Post/Processor.py" line="537"/>
       <source>G-code commands inserted before each Job.</source>
       <translation>Ordres de G-code inserides abans de cada tasca.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
+      <location filename="../../../Path/Post/Processor.py" line="543"/>
       <source>Post-Job</source>
       <translation>Després de la tasca</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
+      <location filename="../../../Path/Post/Processor.py" line="545"/>
       <source>G-code commands inserted after each Job.</source>
       <translation>Ordres de G-code inserides després de cada tasca.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
+      <location filename="../../../Path/Post/Processor.py" line="551"/>
       <source>Pre-Fixture</source>
       <translation>Abans de l'accessori</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
+      <location filename="../../../Path/Post/Processor.py" line="553"/>
       <source>G-code commands inserted before fixture change.</source>
       <translation>Ordres de G-code inserides abans del canvi d'accessori.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
+      <location filename="../../../Path/Post/Processor.py" line="559"/>
       <source>Post-Fixture</source>
       <translation>Després de l'accessori</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
+      <location filename="../../../Path/Post/Processor.py" line="561"/>
       <source>G-code commands inserted after fixture change.</source>
       <translation>Ordres de G-code inserides després del canvi d'accessori.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
+      <location filename="../../../Path/Post/Processor.py" line="567"/>
       <source>Pre-Operation</source>
       <translation>Abans de l'operació</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
+      <location filename="../../../Path/Post/Processor.py" line="569"/>
       <source>G-code commands inserted before each operation.</source>
       <translation>Ordres de G-code que s'insereixen abans de cada operació.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
+      <location filename="../../../Path/Post/Processor.py" line="575"/>
       <source>Post-Operation</source>
       <translation>Després de l'operació</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
       <source>G-code commands inserted after each operation.</source>
       <translation>Ordres de G-code que s'insereixen després de cada operació.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <location filename="../../../Path/Post/Processor.py" line="583"/>
       <source>Pre-Tool Change</source>
       <translation>Abans del canvi d'eina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
+      <location filename="../../../Path/Post/Processor.py" line="585"/>
       <source>G-code commands inserted before tool changes.</source>
       <translation>Ordres de G-code que s'insereixen abans dels canvis d'eina.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
+      <location filename="../../../Path/Post/Processor.py" line="591"/>
       <source>Post-Tool Change</source>
       <translation>Després del canvi d'eina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <location filename="../../../Path/Post/Processor.py" line="596"/>
       <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
       <translation>G-code que s'executa immediatament després d'un canvi d'eina (M6), abans que s'engegui el capçal. Useu-lo per a una rutina personalitzada de compensació de longitud de l'eina, una compensació de tallador personalitzada o un moviment de retorn abans que s'engegui el capçal.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
       <source>Tool Return after tool changes</source>
       <translation>Retorn de l'eina després dels canvis d'eina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
+      <location filename="../../../Path/Post/Processor.py" line="607"/>
       <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
       <translation>G-code que s'executa immediatament després que s'engegui el capçal després d'un canvi d'eina.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
       <source>Pre-Rotary Move</source>
       <translation>Abans del moviment rotatiu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
+      <location filename="../../../Path/Post/Processor.py" line="623"/>
       <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
       <translation>Ordres G-code inserides abans que es moguin els eixos de rotació: abans d'un moviment de posicionament de rotació i, quan el control posiciona els eixos, abans de definir un pla de treball inclinat. Introdueix aquí, en coordenades de màquina, els moviments que allunyen l'eina de la peça (per exemple, G53 G0 Z0); l'alçada de separació d'una operació es mesura en el seu propi pla de treball i no indica on és l'eina mentre gira la taula.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
       <source>Post-Rotary Move</source>
       <translation>Després del moviment rotatiu</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
       <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
       <translation>Ordres G-code inserides després que s’hagin mogut els eixos de rotació i després d'haver definit i alineat un pla de treball inclinat.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <location filename="../../../Path/Post/Processor.py" line="641"/>
       <source>Tilted work plane: control positions the rotaries</source>
       <translation>Pla de treball inclinat: el control posiciona els eixos de rotació</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
+      <location filename="../../../Path/Post/Processor.py" line="647"/>
       <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
       <translation>L'ordre del pla posiciona directament els eixos de rotació (G53.1, TURN). Si es desactiva, el programa els mou amb una ordre de rotació abans de definir el pla.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
       <source>Tilted work plane: declare</source>
       <translation>Pla de treball inclinat: definir</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
+      <location filename="../../../Path/Post/Processor.py" line="660"/>
       <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
       <translation>Línia que defineix un pla de treball inclinat: {x} {y} {z} són l'origen del pla i {a1} {a2} {a3} són els angles de l'ordre del pla. Si es deixa buida, s'utilitza el format propi de l'ordre del pla.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
+      <location filename="../../../Path/Post/Processor.py" line="666"/>
       <source>Tilted work plane: align</source>
       <translation>Pla de treball inclinat: alinear</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
+      <location filename="../../../Path/Post/Processor.py" line="672"/>
       <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
       <translation>Línia que orienta l'eina segons un pla definit quan el control posiciona els eixos de rotació. Si es deixa buida, s'utilitza el format propi de l'ordre del pla.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
+      <location filename="../../../Path/Post/Processor.py" line="678"/>
       <source>Tilted work plane: cancel</source>
       <translation>Pla de treball inclinat: cancel·lar</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
+      <location filename="../../../Path/Post/Processor.py" line="684"/>
       <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
       <translation>Línia que cancel·la un pla definit. Si es deixa buida, s'utilitza el format propi de l'ordre del pla.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
+      <location filename="../../../Path/Post/Processor.py" line="690"/>
       <source>Show Pre-processing Dialogs</source>
       <translation>Mostra els diàlegs de preprocessament</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
+      <location filename="../../../Path/Post/Processor.py" line="696"/>
       <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
       <translation>Mostra diàlegs interactius durant el postprocessament. Inhabiliteu-ho per a un funcionament automatitzat o per a proves.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
+      <location filename="../../../Path/Post/Processor.py" line="702"/>
       <source>Generated Parameter Order for GCode</source>
       <translation>Ordre dels paràmetres generats per al G-code</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
+      <location filename="../../../Path/Post/Processor.py" line="704"/>
       <source>Generated Parameter Order for GCode for output</source>
       <translation>Ordre dels paràmetres generats per al G-code de sortida</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
+      <location filename="../../../Path/Post/Processor.py" line="710"/>
       <source>TLO after tool-change</source>
       <translation>TLO després del canvi d'eina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
+      <location filename="../../../Path/Post/Processor.py" line="715"/>
       <source>Output a G43 TLO after tool-change</source>
       <translation>Emet un TLO G43 després del canvi d'eina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
+      <location filename="../../../Path/Post/Processor.py" line="721"/>
       <source>Axis precision in output</source>
       <translation>Precisió dels eixos a la sortida</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
+      <location filename="../../../Path/Post/Processor.py" line="726"/>
       <source>Decimals of precision for axis motion</source>
       <translation>Decimals de precisió per al moviment dels eixos</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
+      <location filename="../../../Path/Post/Processor.py" line="732"/>
       <source>Feedrate precision in output</source>
       <translation>Precisió de la velocitat d'avanç a la sortida</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
       <source>Decimals of precision for feedrate (F)</source>
       <translation>Decimals de precisió per a la velocitat d'avanç (F)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <location filename="../../../Path/Post/Processor.py" line="743"/>
       <source>Spindle-speed precision in output</source>
       <translation>Precisió de la velocitat del capçal a la sortida</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
+      <location filename="../../../Path/Post/Processor.py" line="748"/>
       <source>Decimals of precision for spindle-speed</source>
       <translation>Decimals de precisió per a la velocitat del capçal</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
+      <location filename="../../../Path/Post/Processor.py" line="754"/>
       <source>Output F parameter for G0 (rapid)</source>
       <translation>Emet el paràmetre F per a G0 (ràpid)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
+      <location filename="../../../Path/Post/Processor.py" line="759"/>
       <source>Whether to output the F parameter for G0 (rapid moves)</source>
       <translation>Indica si cal emetre el paràmetre F per a G0 (moviments ràpids)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
+      <location filename="../../../Path/Post/Processor.py" line="767"/>
       <source>Output non-engaging moves at the no-engagement feed rate</source>
       <translation>Emet els moviments sense contacte a la velocitat d'avanç sense contacte</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
+      <location filename="../../../Path/Post/Processor.py" line="772"/>
       <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
       <translation>Alguns G0 es converteixen en G1 per a les operacions que tenen &quot;Velocitat d&apos;avanç sense contacte&quot;</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
+      <location filename="../../../Path/Post/Processor.py" line="2131"/>
       <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
       <translation>{op} és en un pla de treball inclinat, però {machine} no té eixos de rotació per orientar-hi l’eina. Sense eixos de rotació, el pla de treball ha de ser paral·lel a la taula.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
+      <location filename="../../../Path/Post/Processor.py" line="2133"/>
       <source>the Job</source>
       <translation>la tasca</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
+      <location filename="../../../Path/Post/Processor.py" line="2152"/>
       <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
       <translation>{op} és en un pla de treball inclinat, però la màquina "{machine}" no especifica com gestiona la rotació. Defineix l’estratègia de rotació a l’Editor de màquines: DWO per a un control amb desplaçaments dinàmics de treball, o TWP per a un control amb una ordre de pla de treball inclinat.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation>{op} és en un pla de treball inclinat, però la màquina "{machine}" declara l’estratègia de transformació posterior, que encara no està disponible.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
+      <location filename="../../../Path/Post/Processor.py" line="2162"/>
       <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
       <translation>{op} és en un pla de treball inclinat, però aquest postprocessador no pot generar l’estratègia {strategy} declarada per la màquina "{machine}".</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
+      <location filename="../../../Path/Post/Processor.py" line="2325"/>
       <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
       <translation>{op} és al pla de treball "{plane}", al qual la màquina "{machine}" no pot indexar: {reason}. Els límits dels eixos de rotació són {limits}.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
+      <location filename="../../../Path/Post/Processor.py" line="2368"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
       <translation>El pla de treball "{plane}" indica "{fixture}" com a punt de referència, però no és un sistema de coordenades de treball (G54-G59.9 o G54.1 Pn).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
+      <location filename="../../../Path/Post/Processor.py" line="3510"/>
       <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
       <translation>Els eixos de rotació es mouen entre operacions, però la propietat "Moviment previ a la rotació" de la màquina "{machine}»"és buida. Introdueix-hi, en coordenades de màquina, els moviments que allunyen l'eina de la peça (per exemple, G53 G0 Z0).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
+      <location filename="../../../Path/Post/Processor.py" line="3530"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation>La màquina &apos;{machine}&apos; utilitza l'estratègia de rotació DWO i la propietat Moviment posterior a la rotació és buida. Cal indicar al control que torni a calcular el desplaçament de treball després que es moguin els eixos de rotació: posa-hi aquesta ordre (G54.2 P1 en un Fanuc o la crida a una macro que ho faci).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3546"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation>La màquina &apos;{machine}&apos; utilitza l'estratègia de rotació amb transformació al postprocessador: la trajectòria gira al voltant de l'origen del desplaçament de treball i el control no aplica cap desplaçament de pivot. Situa aquest origen ({fixtures}) sobre l'eix de rotació; en qualsevol altra posició, els talls es desplaçaran una distància de l’eix.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3594"/>
       <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
       <translation>El canvi d'eina &apos;T# M6&apos; i la preparació anticipada de l'eina estan habilitats tots dos. Segons la màquina, això pot fer que es carregui l'eina incorrecta</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
+      <location filename="../../../Path/Post/Processor.py" line="3607"/>
       <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
       <translation>La màquina &apos;{machine}&apos; utilitza "Exigeix la preparació de l'eina" sense "Preparació anticipada de l'eina". No s'escriurà cap ordre de preparació de l'eina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
+      <location filename="../../../Path/Post/Processor.py" line="3634"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
       <translation>El pla de treball "{plane}" indica "{fixture}" com a punt de referència, però no és un sistema de coordenades de treball (G54-G59.9 o G54.1 Pn). El postprocessador el rebutjarà.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
+      <location filename="../../../Path/Post/Processor.py" line="3646"/>
       <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
       <translation>El pla de treball "{plane}" selecciona {fixture}, que també és un dels punts de referència per als quals la tasca repeteix el programa. En cada repetició preval la selecció del pla.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
+      <location filename="../../../Path/Post/Processor.py" line="3791"/>
       <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
       <translation> (a l'operació personalitzada, desmarqueu Postprocessa la sortida o poseu &apos;!&apos; davant de l'ordre concreta)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
+      <location filename="../../../Path/Post/Processor.py" line="4139"/>
       <source>S parameter is required for a tapping operation</source>
       <translation>Cal el paràmetre S per a una operació de roscament</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
+      <location filename="../../../Path/Post/Processor.py" line="4147"/>
       <source>S parameter must be &gt; 0 for a tapping operation</source>
       <translation>El paràmetre S ha de ser &gt; 0 per a una operació de roscament</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
+      <location filename="../../../Path/Post/Processor.py" line="4378"/>
       <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
       <translation>{op} és en un pla de treball inclinat. El postprocessador llegat "{post}" no pot posicionar una màquina amb eixos de rotació; selecciona un postprocessador del tipus actual.</translation>
     </message>
@@ -10650,47 +10655,47 @@ Spindle_Control: les ordres M3/M5 s'emeten tal com són.</translation>
       <translation>Postprocessador genèric de tall de planxa</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
       <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
       <translation>G-code inserit abans que es moguin els eixos de rotació, abans de G255 i abans d'alinear un sistema de coordenades de característica amb G253. Introdueix aquí, en coordenades de màquina, els moviments que allunyen l'eina de la peça: G53 G0 Z0 puja l'eina fins a Z zero de màquina. No utilitzis G28 aquí; el control ignora un desplaçament dinàmic de treball per a aquesta ordre.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
       <translation>G-code inserit després que s'hagin mogut els eixos de rotació. Amb l'estratègia de rotació DWO, el postprocessador escriu G254 pel seu compte, abans d'aquest bloc. Normalment queda buit.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
       <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
       <translation>Línia que orienta el fus segons un sistema de coordenades de característica declarat. Si es deixa buida, s'utilitza G253, que mou els eixos de rotació segons el pla declarat per G268.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
       <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
       <translation>Número O que s'escriu després del signe % inicial, amb zeros al davant fins a 5 dígits. Amb 0 no s'escriu cap línia O. En carregar-lo, el control desa el programa amb aquest número. Del O09000 al O09999 estan reservats pel sistema de control.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
       <translation>Escriu la paraula P de G4 i dels cicles fixos amb pausa com un nombre enter de mil·lisegons. Un Haas llegeix una P sense punt decimal com a mil·lisegons i una amb punt decimal com a segons. Si es desactiva, P s'escriu en segons amb decimals.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
       <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
       <translation>Escriu S&lt;rpm&gt; en un bloc a part, immediatament abans de cada bloc G84 o G74, perquè el control sincronitzi el fus amb l'avanç. Un Haas no té cap paraula de mode de roscat rígid. Si es desactiva, la velocitat s'escriu al bloc del cicle. En tots dos casos, l'avanç és el pas de rosca multiplicat per la velocitat del fus.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
       <source>Haas post processor</source>
       <translation>Postprocessador Haas</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
       <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
       <translation>{cmd} necessita un número de desplaçament P d'1 a {max}; un Haas té G154 P1 fins a P{max}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
       <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
       <translation>La màquina declara l'estratègia de pla de treball inclinat, però el programa no escriu cap compensació de longitud d'eina. Un Haas necessita que G43 estigui actiu abans de G268.</translation>
     </message>
@@ -11072,47 +11077,52 @@ En tots dos casos, l'avanç és el pas de rosca multiplicat per la velocitat del
       <translation>Els números de seqüència arribarien a N{last}; un Dynapath s'atura a N{max}. Desactiveu la numeració de línies, reduïu l'increment o dividiu la sortida.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
       <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
       <translation>G-code inserit abans que es moguin els eixos de rotació i abans d'alinear un pla de treball inclinat amb G53.1. Introdueix aquí, en coordenades de màquina, els moviments que allunyen l'eina de la peça: G53 G0 Z0 puja la punta de l'eina fins a Z zero de màquina; amb la cinemàtica del LinuxCNC PR #4374, G53.5 G0 Z0 estaciona el carro Z independentment de la posició del capçal. Si es deixa buit, res no allunya l'eina de la peça abans que giri la taula, tal com indica la comprovació.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation>G-code inserit després que s'hagin mogut els eixos de rotació. Amb l'estratègia de rotació DWO, aquí és on es recalcula el desplaçament de treball per al nou angle de la taula: la crida al remapatge o a la macro O-word que ho fa. Amb TWP i la transformació al postprocessador, normalment es deixa buit.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
       <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
       <translation>Línia que orienta l'eina segons la normal d'un pla declarat. Si es deixa buida, s'utilitza G53.1, que mou només els eixos de rotació i permet que la punta de l'eina basculi: G53.1 P1 o P2 indica quina de les dues posicions s'utilitza, i Q1 permet que també hi intervingui la taula. En canvi, G53.6 manté el punt central de l'eina al mateix lloc.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
       <source>Path Blending Mode</source>
       <translation>Mode de suavitzat de trajectòria</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
       <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
       <translation>Mode de suavitzat de trajectòria: EXACT_PATH (G61) s'atura a cada punt, EXACT_STOP (G61.1) s'atura als finals de trajectòria, BLEND (G64) permet un moviment suau</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
       <source>Blend Tolerance</source>
       <translation>Tolerància de suavitzat</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
       <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
       <translation>Tolerància per al mode BLEND (valor P): 0 = sense tolerància (G64), &gt;0 = tolerància (G64 P-), en les unitats actuals</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
       <source>Tilted work plane: kinematics select</source>
       <translation>Pla de treball inclinat: selecció de la cinemàtica</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
       <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
       <translation>Línia que s'emet després de la capçalera quan la tasca conté una operació en un pla de treball inclinat. G53.1 requereix un tipus de cinemàtica amb marcs de referència que descriguin la màquina; en un mòdul commutable que s'inicia amb la cinemàtica d'identitat, aquí és on s'ha d'indicar G12.1 P1.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
       <source>LinuxCNC post processor</source>
       <translation>Postprocessador LinuxCNC</translation>
     </message>
@@ -12056,17 +12066,17 @@ Es poden utilitzar diverses operacions amb el mateix controlador d'eina i mode d
       <translation>(Postprocessador llegat)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
+      <location filename="../../../Path/Post/Processor.py" line="3411"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
       <translation>"{}" ordena una velocitat del fus de {} rpm, inferior al mínim de {} rpm de la màquina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
+      <location filename="../../../Path/Post/Processor.py" line="3423"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
       <translation>"{}" ordena una velocitat del fus de {} rpm, superior al màxim de {} rpm de la màquina</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
+      <location filename="../../../Path/Post/Processor.py" line="3447"/>
       <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
       <translation>La màquina defineix {} capçals d'eina; no s'ha comprovat la velocitat del fus respecte dels seus límits</translation>
     </message>
@@ -12958,7 +12968,7 @@ Número d'eina per a {}:</translation>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="179"/>
       <source>Feed rate for ramp and helical entry moves</source>
-      <translation type="unfinished">Feed rate for ramp and helical entry moves</translation>
+      <translation>Velocitat d'avanç per als moviments d’entrada en rampa i helicoidals</translation>
     </message>
     <message>
       <location filename="../panels/ToolControllerEdit.ui" line="201"/>
@@ -14468,7 +14478,7 @@ Podeu habilitar la característica Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1205"/>
       <source>Rotation Strategy</source>
       <translation>Estratègia de rotació</translation>
     </message>
@@ -14479,8 +14489,8 @@ Podeu habilitar la característica Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1359"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1508"/>
       <source>Role</source>
       <translation>Rol</translation>
     </message>
@@ -14491,15 +14501,15 @@ Podeu habilitar la característica Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1383"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1532"/>
       <source>Sequence</source>
       <translation>Seqüència</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1470"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1612"/>
       <source>Joint Origin</source>
       <translation>Origen de l'articulació</translation>
     </message>
@@ -14510,19 +14520,19 @@ Podeu habilitar la característica Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1625"/>
       <source>Solution Preference</source>
       <translation>Preferència de solució</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1633"/>
       <source>Allow Flip</source>
       <translation>Permet la inversió</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1655"/>
       <source>Wrap Strategy</source>
       <translation>Estratègia d'embolcall</translation>
     </message>
@@ -14589,7 +14599,7 @@ Podeu habilitar la característica Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2452"/>
       <source>Edit as Text</source>
       <translation>Edita com a text</translation>
     </message>
@@ -14702,164 +14712,164 @@ Podeu habilitar la característica Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation>Transformació posterior (encara no està disponible)</translation>
+      <source>Post transform</source>
+      <translation>Post transformació</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation>Com executa el control una operació en un pla de treball inclinat. DWO: el postprocessador ordena els eixos rotatius i el control aplica els desplaçaments dels pivots. TWP: el postprocessador declara el pla i el control posiciona els eixos rotatius. No es poden generar operacions d'aquest tipus per a una màquina amb eixos de rotació si no s'ha definit cap estratègia. L'ordre per declarar el pla depèn del postprocessador.</translation>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation>Com executa el control una operació en un pla de treball inclinat. DWO: el postprocessador ordena els eixos rotatius i el control aplica els desplaçaments dels pivots. TWP: el postprocessador declara el pla i el control posiciona els eixos rotatius. Post transformació: el postprocessador dona ordres als eixos de rotació i gira la trajectòria al voltant de l'origen del desplaçament de treball, que ha de situar-se sobre els eixos de rotació. No es poden generar operacions d'aquest tipus per a una màquina amb eixos de rotació si no s'ha definit cap estratègia. L'ordre per declarar el pla depèn del postprocessador.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1214"/>
       <source>Notes</source>
       <translation>Notes</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1220"/>
       <source>Axes</source>
       <translation>Eixos</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1248"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1249"/>
       <source>Add Toolhead</source>
       <translation>Afegeix un capçal</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1374"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1523"/>
       <source>Parent</source>
       <translation>Pare</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
       <source>Direction</source>
       <translation>Direcció</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1412"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1540"/>
       <source>Min Limit</source>
       <translation>Límit mínim</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1422"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1547"/>
       <source>Max Limit</source>
       <translation>Límit màxim</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1432"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1556"/>
       <source>Max Velocity</source>
       <translation>Velocitat màxima</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
       <source>Rotation Axis</source>
       <translation>Eix de rotació</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
       <source>Prefer Positive</source>
       <translation>Prefereix positiu</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2021"/>
       <source>Postprocessor Selection</source>
       <translation>Selecció del postprocessador</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2031"/>
       <source>Select the postprocessor file for this machine</source>
       <translation>Seleccioneu el fitxer de postprocessador per a aquesta màquina</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2057"/>
       <source>Post Processor:</source>
       <translation>Postprocessador:</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2063"/>
       <source>Postprocessor Configuration</source>
       <translation>Configuració del postprocessador</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2457"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2619"/>
       <source>JSON Error</source>
       <translation>Error de JSON</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2458"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2515"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2620"/>
       <source>Invalid JSON: {}</source>
       <translation>JSON no vàlid: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2463"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2626"/>
       <source>Error</source>
       <translation>Error</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2464"/>
       <source>Failed to parse data: {}</source>
       <translation>No s'han pogut analitzar les dades: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2477"/>
       <source>Edit as Form</source>
       <translation>Edita com a formulari</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2483"/>
       <source>Failed to generate JSON: {}</source>
       <translation>No s'ha pogut generar el JSON: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2514"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2537"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2553"/>
       <source>Validation</source>
       <translation>Validació</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2522"/>
       <source>This machine does not load: {}</source>
       <translation>Aquesta màquina no es carrega: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2538"/>
       <source>No problems found.</source>
       <translation>No s'ha trobat cap problema.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2544"/>
       <source>{} error(s) and {} warning(s) found.</source>
       <translation>S'han trobat {} error(s) i {} avís(os).</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2549"/>
       <source>{} warning(s) found.</source>
       <translation>S'han trobat {} avís(os).</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2593"/>
       <source>Duplicate Machine Name</source>
       <translation>Nom de màquina duplicat</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2597"/>
       <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
       <translation>Ja existeix una màquina amb el nom &apos;{}&apos;. Trieu un nom diferent.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2627"/>
       <source>Failed to save: {}</source>
       <translation>No s'ha pogut desar: {}</translation>
     </message>

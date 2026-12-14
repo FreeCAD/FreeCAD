@@ -1511,7 +1511,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5198"/>
       <source>Select either one point and several curves or one curve and several points for pointOnObject, or several points for coincidence, or several conics for concentricity.</source>
-      <translation>Изберете или една точка и няколко криви или една крива и няколко точки за ТочсаОтОбект, или няколко точки за съвпадение, или няколко конуси за концентричност.</translation>
+      <translation>Изберете или една точка и няколко криви или една крива и няколко точки за ТочкаОтОбект, или няколко точки за съвпадение, или няколко конуси за концентричност.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5461"/>
@@ -2098,7 +2098,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="115"/>
       <source>Geometric</source>
-      <translation>Геометричен</translation>
+      <translation>Геометрично</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="116"/>
@@ -2113,12 +2113,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="118"/>
       <source>Vertical</source>
-      <translation>По вертикалата</translation>
+      <translation>Вертикалност</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="119"/>
       <source>Horizontal</source>
-      <translation>По хоризонталата</translation>
+      <translation>Хоризонталност</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="120"/>
@@ -2163,7 +2163,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="128"/>
       <source>Internal Alignment</source>
-      <translation type="unfinished">Internal Alignment</translation>
+      <translation>Вътрешно подравняване</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="129"/>
@@ -2213,7 +2213,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="138"/>
       <source>Named</source>
-      <translation type="unfinished">Named</translation>
+      <translation>Имащи имена</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="139"/>
@@ -2223,12 +2223,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="140"/>
       <source>Selected constraints</source>
-      <translation type="unfinished">Selected constraints</translation>
+      <translation>Избрани ограничения</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="141"/>
       <source>Associated constraints</source>
-      <translation type="unfinished">Associated constraints</translation>
+      <translation>Свързани ограничения</translation>
     </message>
   </context>
   <context>
@@ -2286,7 +2286,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="133"/>
       <source>Vertical</source>
-      <translation>По вертикалата</translation>
+      <translation>Вертикалност</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="136"/>
@@ -2296,7 +2296,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="139"/>
       <source>PointOnObject</source>
-      <translation>ТочсаОтОбект</translation>
+      <translation>ТочкаОтОбект</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="142"/>
@@ -2381,7 +2381,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="661"/>
       <source>Edit Value</source>
-      <translation type="unfinished">Edit Value</translation>
+      <translation>Редактиране на стойността</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="696"/>
@@ -2566,7 +2566,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="72"/>
       <source>Vertical Constraint</source>
-      <translation type="unfinished">Vertical Constraint</translation>
+      <translation>Вертикалност</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="74"/>
@@ -2681,7 +2681,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="114"/>
       <source>Select Vertical Axis</source>
-      <translation type="unfinished">Select Vertical Axis</translation>
+      <translation>Изберете вертикална ос</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="766"/>
@@ -3002,12 +3002,12 @@ Requires to re-enter edit mode to take effect.</translation>
     <message>
       <location filename="../../SketcherSettings.ui" line="183"/>
       <source>Unifies the horizontal and vertical constraints to an automatic command</source>
-      <translation type="unfinished">Unifies the horizontal and vertical constraints to an automatic command</translation>
+      <translation>Уеднаквява прилагането на ограничение за хоризонталност и вертикалност в автоматична команда</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="186"/>
       <source>Unified tool for automatic horizontal/vertical constraints</source>
-      <translation type="unfinished">Unified tool for automatic horizontal/vertical constraints</translation>
+      <translation>Унифициран инструмент за автоматични ограничения хоризонталност/вертикалнност</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="202"/>
@@ -5092,7 +5092,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
       <location filename="../../EditDatumDialog.cpp" line="66"/>
       <location filename="../../EditDatumDialog.cpp" line="339"/>
       <source>Value Error</source>
-      <translation type="unfinished">Value Error</translation>
+      <translation>Грешка в стойността</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandler.cpp" line="1542"/>
@@ -6191,7 +6191,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4130"/>
       <source>Horizontal/Vertical Constraint</source>
-      <translation type="unfinished">Horizontal/Vertical Constraint</translation>
+      <translation>Ограничение Хоризонталност/Вертикалност</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4131"/>
@@ -6230,7 +6230,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4538"/>
       <source>Vertical Constraint</source>
-      <translation type="unfinished">Vertical Constraint</translation>
+      <translation>Вертикалност</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4539"/>
@@ -6477,12 +6477,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="10592"/>
       <source>Edit Value</source>
-      <translation type="unfinished">Edit Value</translation>
+      <translation>Редактиране на стойността</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10593"/>
       <source>Edits the value of a dimensional constraint</source>
-      <translation type="unfinished">Edits the value of a dimensional constraint</translation>
+      <translation>Редактира стойността на размерно ограничение</translation>
     </message>
   </context>
   <context>
@@ -6503,12 +6503,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="10801"/>
       <source>Toggle Constraints</source>
-      <translation type="unfinished">Toggle Constraints</translation>
+      <translation>Превключване на ограниченията</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10802"/>
       <source>Toggles the state of the selected constraints</source>
-      <translation type="unfinished">Toggles the state of the selected constraints</translation>
+      <translation>Превключва състоянието на избраните ограничения</translation>
     </message>
   </context>
   <context>
@@ -7366,12 +7366,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="571"/>
       <source>Select Vertical Axis</source>
-      <translation type="unfinished">Select Vertical Axis</translation>
+      <translation>Изберете вертикална ос</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="572"/>
       <source>Selects the local vertical axis of the sketch</source>
-      <translation type="unfinished">Selects the local vertical axis of the sketch</translation>
+      <translation>Избира локалната вертикална ос на скицата</translation>
     </message>
   </context>
   <context>
@@ -7444,12 +7444,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="879"/>
       <source>Select Associated Geometry</source>
-      <translation type="unfinished">Select Associated Geometry</translation>
+      <translation>Избиране на асоциирана геометрия</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="881"/>
       <source>Selects the geometrical elements associated with the selected constraints</source>
-      <translation type="unfinished">Selects the geometrical elements associated with the selected constraints</translation>
+      <translation>Избира геометричните елементи, свързани с избраните ограничения</translation>
     </message>
   </context>
   <context>
@@ -7897,7 +7897,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerFillet.h" line="303"/>
       <source>Value Error</source>
-      <translation type="unfinished">Value Error</translation>
+      <translation>Грешка в стойността</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerFillet.h" line="364"/>
@@ -8378,7 +8378,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
       <location filename="../../CommandConstraints.cpp" line="2698"/>
       <location filename="../../CommandConstraints.cpp" line="2814"/>
       <source>%1 switch to vertical</source>
-      <translation type="unfinished">%1 switch to vertical</translation>
+      <translation>%1 превклочете на вертикално</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="2676"/>

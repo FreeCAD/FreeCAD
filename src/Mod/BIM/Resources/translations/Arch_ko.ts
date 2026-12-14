@@ -11307,57 +11307,57 @@ Alt+PgUp으로 돌출부 확장, Alt+PgDown으로 돌출부 축소, Alt+/로 자
       <translation>시스템에 ifcopenshell이 설치되어 있지 않거나 FreeCAD에서 사용할 수 없습니다. 이 라이브러리는 FreeCAD의 IFC 지원을 담당하므로 현재 IFC 지원이 비활성화되어 있습니다. 자세한 정보를 확인하려면 %1을(를) 참조하십시오.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>시스템에 설치된 Ifcopenshell 버전을 분석할 수 없습니다</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>시스템에 설치된 Ifcopenshell 버전은 다음 스키마 버전의 파일을 생성합니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>다음 건물 객체가 어떤 사이트에도 포함되어 있지 않은 것으로 확인되었습니다. 모델에 사이트 객체가 없으면 사이트 객체를 생성하고 트리 보기에서 건물 객체를 끌어다 놓아 해결할 수 있습니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>다음 건물 층(IFC 역할이 "building storey"로 지정된 건물 파트) 객체가 어떤 건물에도 포함되어 있지 않은 것으로 확인되었습니다. 모델에 건물 객체가 없으면 건물 객체를 생성하고 트리 보기에서 건물 층 객체를 끌어다 놓아 해결하십시오:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>다음 BIM 객체가 어떤 건물 층(IFC 역할이 "building storey"로 지정된 건물 파트)에도 포함되어 있지 않은 것으로 확인되었습니다. 모델에 건물 층 객체가 없으면 건물 층 객체를 생성하고 트리 보기에서 이 객체들을 끌어다 놓아 해결하십시오:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>아래 객체에는 길이, 너비 또는 높이 속성이 있지만 이러한 속성은 IFC로 명시적으로 내보내지지 않습니다. 이러한 수량을 내보내려는 경우가 아니라면 반드시 문제는 아닙니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>이러한 수량의 내보내기를 활성화하려면 메뉴 관리 -&gt; IFC 수량 관리에 있는 IFC 수량 관리자 도구를 사용하십시오</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>이 객체에 공통 속성 세트을 추가하려면 메뉴 관리 -&gt; IFC 속성 관리에 있는 IFC 속성 관리자 도구를 사용하십시오</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>이 객체의 속성 세트을 수정하려면 메뉴 관리 -&gt; IFC 속성 관리에 있는 IFC 속성 관리자 도구를 사용하십시오</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>"TinyLinesResult"라는 추가 객체가 이 모델에 추가되어 선택되었습니다. 검사를 위해 발견된 모든 미세 선이 포함되어 있습니다. 완료 후 TinyLinesResult 객체를 반드시 삭제하십시오!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>다음 유형이 프로젝트에서 발견되지 않았습니다:</translation>
     </message>
@@ -11368,67 +11368,67 @@ Alt+PgUp으로 돌출부 확장, Alt+PgDown으로 돌출부 축소, Alt+/로 자
       <translation>테스트를 수행합니다</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>다음 BIM 객체의 유형이 "Undefined"입니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>다음 객체는 BIM 객체가 아닙니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>수정 -&gt; 구성요소 추가 도구를 사용하여 이 객체를 BIM 객체로 변환할 수 있습니다.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>다음 BIM 객체에 유효하지 않거나 솔리드가 아닌 지오메트리가 있습니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>아래 객체에는 정의된 IFC 유형이 있지만 관련 공통 속성 세트이 없습니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>아래 객체에는 공통 속성 세트이 있지만 해당 속성 세트에 필요한 모든 속성이 포함되어 있지 않습니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>%1에서 특정 속성 세트에 포함되어야 하는 속성을 확인하십시오</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>다음 BIM 객체에 재질가 지정되어 있지 않습니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>다음 BIM 객체에 정의된 표준 코드가 없습니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>다음 BIM 객체는 돌출이 아닙니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>다음 BIM 객체는 표준 사례가 아닙니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>아래 객체에는 1/32인치 또는 0.79mm보다 작은 선이 있습니다. 이는 Revit이 허용하는 최소 선 크기입니다. Revit으로 가져올 때 이 객체는 무시됩니다:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>팁: 결과는 와이어프레임 모드(메뉴 보기 -&gt; 그리기 스타일 -&gt; 와이어프레임)에서 가장 잘 보입니다</translation>
     </message>
@@ -12877,8 +12877,8 @@ FreeCAD 설치를 확인하거나, [환경 설정] → [가져오기/내보내�
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt;이 시스템에 없습니다. IfcOpenShell은 FreeCAD에서 IFC 파일을 가져오거나 내보내는 데 필요합니다. 자세한 내용은 &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;이 위키 페이지&lt;/a&gt;를 확인하거나 직접 &lt;a href="#install"&gt;다운로드하여 설치&lt;/a&gt;하십시오.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

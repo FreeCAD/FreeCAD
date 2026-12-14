@@ -99,12 +99,12 @@
       <translation>ייבא את כל הקישורים</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="839"/>
+      <location filename="../CommandStd.cpp" line="838"/>
       <source>Insert text document</source>
       <translation>הוסף מסמך טקסט</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1071"/>
+      <location filename="../CommandStd.cpp" line="1070"/>
       <source>Create Annotation Label</source>
       <translation>צור תווית הערות</translation>
     </message>
@@ -7247,7 +7247,6 @@ Specify another directory?</source>
     </message>
     <message>
       <location filename="Translator.cpp" line="241"/>
-      <location filename="Translator.cpp" line="279"/>
       <source>English</source>
       <translation>אנגלית</translation>
     </message>
@@ -7370,7 +7369,6 @@ Specify another directory?</source>
     </message>
     <message>
       <location filename="Translator.cpp" line="266"/>
-      <location filename="Translator.cpp" line="278"/>
       <source>Spanish</source>
       <translation>ספרדית</translation>
     </message>
@@ -7431,7 +7429,7 @@ Specify another directory?</source>
       <translation>עברית</translation>
     </message>
     <message>
-      <location filename="Translator.cpp" line="280"/>
+      <location filename="Translator.cpp" line="278"/>
       <source>Persian</source>
       <translation type="unfinished">Persian</translation>
     </message>
@@ -9466,12 +9464,12 @@ the current copy will be lost.
   <context>
     <name>StdCmdFreeCADForum</name>
     <message>
-      <location filename="../CommandStd.cpp" line="767"/>
+      <location filename="../CommandStd.cpp" line="766"/>
       <source>FreeCAD &amp;Forum</source>
       <translation>FreeCAD &amp;פורום</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="768"/>
+      <location filename="../CommandStd.cpp" line="767"/>
       <source>Opens the FreeCAD forum to find help from other users</source>
       <translation>פותח את פורום FreeCAD כדי למצוא עזרה ממשתמשים אחרים</translation>
     </message>
@@ -12070,12 +12068,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReloadStyleSheet</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1002"/>
+      <location filename="../CommandStd.cpp" line="1001"/>
       <source>&amp;Reload Stylesheet</source>
       <translation>&amp;טען מחדש גיליון סגנונות</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1003"/>
+      <location filename="../CommandStd.cpp" line="1002"/>
       <source>Reloads the current stylesheet</source>
       <translation>טוען מחדש את גיליון הסגנונות הנוכחי</translation>
     </message>
@@ -12400,12 +12398,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReportBug</name>
     <message>
-      <location filename="../CommandStd.cpp" line="798"/>
+      <location filename="../CommandStd.cpp" line="797"/>
       <source>Report an &amp;Issue</source>
       <translation>דווח על &amp;בעיה</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="799"/>
+      <location filename="../CommandStd.cpp" line="798"/>
       <source>Opens the bugtracker to report an issue</source>
       <translation>פותח את עוקב הבאגים כדי לדווח על בעיה</translation>
     </message>
@@ -13539,12 +13537,12 @@ Proceed?</source>
   <context>
     <name>StdCmdTextDocument</name>
     <message>
-      <location filename="../CommandStd.cpp" line="827"/>
+      <location filename="../CommandStd.cpp" line="826"/>
       <source>Te&amp;xt Document</source>
       <translation>מסמך טקסט</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="828"/>
+      <location filename="../CommandStd.cpp" line="827"/>
       <source>Adds a text document to the active document</source>
       <translation>הוספת מסמך טקסט למסמך הפעיל</translation>
     </message>
@@ -13552,12 +13550,12 @@ Proceed?</source>
   <context>
     <name>StdCmdUnitsCalculator</name>
     <message>
-      <location filename="../CommandStd.cpp" line="865"/>
+      <location filename="../CommandStd.cpp" line="864"/>
       <source>&amp;Units Converter</source>
       <translation>&amp;ממיר יחידות</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="867"/>
+      <location filename="../CommandStd.cpp" line="866"/>
       <source>Starts the units converter</source>
       <translation>מפעיל את ממיר היחידות</translation>
     </message>
@@ -13565,12 +13563,12 @@ Proceed?</source>
   <context>
     <name>StdCmdUserEditMode</name>
     <message>
-      <location filename="../CommandStd.cpp" line="906"/>
+      <location filename="../CommandStd.cpp" line="905"/>
       <source>Edit &amp;Mode</source>
       <translation>ערוך &amp;מצב</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="907"/>
+      <location filename="../CommandStd.cpp" line="906"/>
       <source>Defines behavior when editing an object from the tree view</source>
       <translation>מגדיר התנהגות בעת עריכת אובייקט מתצוגת העץ</translation>
     </message>
@@ -14927,17 +14925,17 @@ treated as shortcut key sequence 'F, F'.</source>
   <context>
     <name>StdCmdAnnotationLabel</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
+      <location filename="../CommandStd.cpp" line="1023"/>
       <source>Tools</source>
       <translation>כלים</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
+      <location filename="../CommandStd.cpp" line="1024"/>
       <source>Annotation Label</source>
       <translation>תווית הערות</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
+      <location filename="../CommandStd.cpp" line="1025"/>
       <source>Creates a new annotation label at the picked location in the 3D view</source>
       <translation>יוצר תווית הערה חדשה במיקום שנבחר בתצוגת התלת-ממד</translation>
     </message>

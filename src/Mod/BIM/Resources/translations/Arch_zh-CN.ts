@@ -11341,57 +11341,57 @@ Alt+/ 在自动和手动模式之间切换</translation>
       <translation>系统上未安装ifcopenshell或FreeCAD无法使用。此库负责FreeCAD中的IFC支持，因此IFC支持当前已禁用。检查%1以获取更多信息。</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>无法解析系统上安装的Ifcopenshell版本</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>系统上安装的Ifcopenshell版本将生成具有此模式版本的文件：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>发现以下建筑对象未包含在任何场地中。如果模型中不存在场地对象，您可以通过创建场地对象并在树视图中将建筑对象拖放其中来解决此情况：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>发现以下楼层（IFC角色设置为"building storey"的建筑部件）对象未包含在任何建筑物中。如果模型中不存在建筑物对象，您可以通过创建建筑物对象并在树视图中将楼层对象拖放其中来解决此情况：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>发现以下BIM对象未包含在任何楼层（IFC角色设置为"building storey"的建筑部件）中。如果模型中不存在楼层对象，您可以通过创建楼层对象并在树视图中将这些对象拖放其中来解决此情况：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>以下对象具有长度、宽度或高度属性，但这些属性不会显式导出到IFC。这不一定是问题，除非需要导出这些数量：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>要启用这些数量的导出，请使用位于菜单管理-&gt;管理IFC数量下的IFC数量管理器工具</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>要向这些对象添加通用属性集，请使用位于菜单管理-&gt;管理IFC属性下的IFC属性管理器工具</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>要修复这些对象的属性集，请使用位于菜单管理-&gt;管理IFC属性下的IFC属性管理器工具</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>一个名为"TinyLinesResult"的附加对象已添加到此模型并被选中。它包含所有找到的微小线条以供检查。完成后请务必删除TinyLinesResult对象！</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>项目中未找到以下类型：</translation>
     </message>
@@ -11402,67 +11402,67 @@ Alt+/ 在自动和手动模式之间切换</translation>
       <translation>执行测试</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>以下BIM对象具有"未定义"类型：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>以下对象不是BIM对象：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>您可以使用修改-&gt;添加组件工具将这些对象转换为BIM对象。</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>以下BIM对象具有无效或非实体几何体：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>以下对象具有定义的IFC类型但没有相关的通用属性集：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>以下对象具有通用属性集，但该属性集不包含所有必需的属性：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>在%1上验证特定属性集必须包含哪些属性</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>以下BIM对象没有分配材质：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>以下BIM对象没有定义标准代码：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>以下BIM对象不是拉伸体：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>以下BIM对象不是标准情况：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>以下对象的线条小于1/32英寸或0.79毫米，这是Revit接受的最小线条尺寸。这些对象在导入Revit时将被丢弃：</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>提示：在线框模式下查看结果最佳（菜单视图-&gt;绘制样式-&gt;线框）</translation>
     </message>
@@ -12910,8 +12910,8 @@ Please check your FreeCAD installation or provide a custom template under menu P
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt; 在您的系统中缺失。需要 IfcOpenShell 才能与 FreeCAD 导入或导出 IFC 文件。查看 &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;此 Wiki 页面&lt;/a&gt; 以了解更多信息，或直接 &lt;a href="#install"&gt;下载并安装它&lt;/a&gt;。&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation>您的系统缺少 &lt;b&gt;IfcOpenShell&lt;/b&gt;。需要 IfcOpenShell 才能在 FreeCAD 中导入或导出 IFC 文件。请查看 &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;此 wiki 页面&lt;/a&gt; 了解更多信息，或直接&lt;a href="#install"&gt;下载并安装它&lt;/a&gt;。&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

@@ -98,12 +98,12 @@
       <translation>ყველა ბმის შემოტანა</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="839"/>
+      <location filename="../CommandStd.cpp" line="838"/>
       <source>Insert text document</source>
       <translation>ტექსტური დოკუმენტის ჩასმა</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1071"/>
+      <location filename="../CommandStd.cpp" line="1070"/>
       <source>Create Annotation Label</source>
       <translation>ანოტაციის ჭდის შექმნა</translation>
     </message>
@@ -7248,7 +7248,6 @@ Specify another directory?</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="241"/>
-      <location filename="Translator.cpp" line="279"/>
       <source>English</source>
       <translation>ინგლისური</translation>
     </message>
@@ -7371,7 +7370,6 @@ Specify another directory?</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="266"/>
-      <location filename="Translator.cpp" line="278"/>
       <source>Spanish</source>
       <translation>ესპანური</translation>
     </message>
@@ -7432,7 +7430,7 @@ Specify another directory?</translation>
       <translation type="unfinished">Hebrew</translation>
     </message>
     <message>
-      <location filename="Translator.cpp" line="280"/>
+      <location filename="Translator.cpp" line="278"/>
       <source>Persian</source>
       <translation type="unfinished">Persian</translation>
     </message>
@@ -9471,12 +9469,12 @@ the current copy will be lost.
   <context>
     <name>StdCmdFreeCADForum</name>
     <message>
-      <location filename="../CommandStd.cpp" line="767"/>
+      <location filename="../CommandStd.cpp" line="766"/>
       <source>FreeCAD &amp;Forum</source>
       <translation>FreeCAD-ის &amp;ფორუმი</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="768"/>
+      <location filename="../CommandStd.cpp" line="767"/>
       <source>Opens the FreeCAD forum to find help from other users</source>
       <translation type="unfinished">Opens the FreeCAD forum to find help from other users</translation>
     </message>
@@ -12070,12 +12068,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReloadStyleSheet</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1002"/>
+      <location filename="../CommandStd.cpp" line="1001"/>
       <source>&amp;Reload Stylesheet</source>
       <translation>სტილების ცხრილის თავიდან ჩატვი&amp;რთვა</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1003"/>
+      <location filename="../CommandStd.cpp" line="1002"/>
       <source>Reloads the current stylesheet</source>
       <translation>თავიდან ჩატვირთავს მიმდინარე სტილების ცხრილს</translation>
     </message>
@@ -12399,12 +12397,12 @@ the region are non-opaque.</source>
   <context>
     <name>StdCmdReportBug</name>
     <message>
-      <location filename="../CommandStd.cpp" line="798"/>
+      <location filename="../CommandStd.cpp" line="797"/>
       <source>Report an &amp;Issue</source>
       <translation>ანგარ&amp;იში პრობლემის შესახებ</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="799"/>
+      <location filename="../CommandStd.cpp" line="798"/>
       <source>Opens the bugtracker to report an issue</source>
       <translation>გახსნის შეცდომების სიას პრობლემის აღწერისთვის</translation>
     </message>
@@ -13538,12 +13536,12 @@ Proceed?</translation>
   <context>
     <name>StdCmdTextDocument</name>
     <message>
-      <location filename="../CommandStd.cpp" line="827"/>
+      <location filename="../CommandStd.cpp" line="826"/>
       <source>Te&amp;xt Document</source>
       <translation>ტე&amp;ქსტური დოკუმენტი</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="828"/>
+      <location filename="../CommandStd.cpp" line="827"/>
       <source>Adds a text document to the active document</source>
       <translation>დაამატებს ტექსტურ დოკუმენტს აქტიურ დოკუმენტს</translation>
     </message>
@@ -13551,12 +13549,12 @@ Proceed?</translation>
   <context>
     <name>StdCmdUnitsCalculator</name>
     <message>
-      <location filename="../CommandStd.cpp" line="865"/>
+      <location filename="../CommandStd.cpp" line="864"/>
       <source>&amp;Units Converter</source>
       <translation>&amp;ერთეულების გადამყვანი</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="867"/>
+      <location filename="../CommandStd.cpp" line="866"/>
       <source>Starts the units converter</source>
       <translation>გაუშვებს საზომი ერთეულების გადამყვანს</translation>
     </message>
@@ -13564,12 +13562,12 @@ Proceed?</translation>
   <context>
     <name>StdCmdUserEditMode</name>
     <message>
-      <location filename="../CommandStd.cpp" line="906"/>
+      <location filename="../CommandStd.cpp" line="905"/>
       <source>Edit &amp;Mode</source>
       <translation>ჩასწორების რეჟი&amp;მი</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="907"/>
+      <location filename="../CommandStd.cpp" line="906"/>
       <source>Defines behavior when editing an object from the tree view</source>
       <translation>განსაზღვრავს ქცევას ობიექტის ხის ხედიდან ჩასწორებისას</translation>
     </message>
@@ -14927,17 +14925,17 @@ treated as shortcut key sequence 'F, F'.</source>
   <context>
     <name>StdCmdAnnotationLabel</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
+      <location filename="../CommandStd.cpp" line="1023"/>
       <source>Tools</source>
       <translation>ხელსაწყოები</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
+      <location filename="../CommandStd.cpp" line="1024"/>
       <source>Annotation Label</source>
       <translation>ანოტაციის ჭდე</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
+      <location filename="../CommandStd.cpp" line="1025"/>
       <source>Creates a new annotation label at the picked location in the 3D view</source>
       <translation type="unfinished">Creates a new annotation label at the picked location in the 3D view</translation>
     </message>

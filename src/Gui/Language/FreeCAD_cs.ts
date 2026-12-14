@@ -98,12 +98,12 @@
       <translation>Importovat všechny odkazy</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="839"/>
+      <location filename="../CommandStd.cpp" line="838"/>
       <source>Insert text document</source>
       <translation>Vložit textový dokument</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1071"/>
+      <location filename="../CommandStd.cpp" line="1070"/>
       <source>Create Annotation Label</source>
       <translation>Vytvořit poznámku</translation>
     </message>
@@ -875,7 +875,7 @@ while doing a left or right click and move the mouse up or down</source>
     <message>
       <location filename="../DemoMode.ui" line="115"/>
       <source>Maximum</source>
-      <translation>Maximum</translation>
+      <translation>Maximální</translation>
     </message>
     <message>
       <location filename="../DemoMode.ui" line="146"/>
@@ -7244,7 +7244,6 @@ Zadat jiný adresář?</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="241"/>
-      <location filename="Translator.cpp" line="279"/>
       <source>English</source>
       <translation>Angličtina</translation>
     </message>
@@ -7367,7 +7366,6 @@ Zadat jiný adresář?</translation>
     </message>
     <message>
       <location filename="Translator.cpp" line="266"/>
-      <location filename="Translator.cpp" line="278"/>
       <source>Spanish</source>
       <translation>Španělština</translation>
     </message>
@@ -7428,7 +7426,7 @@ Zadat jiný adresář?</translation>
       <translation>Hebrejština</translation>
     </message>
     <message>
-      <location filename="Translator.cpp" line="280"/>
+      <location filename="Translator.cpp" line="278"/>
       <source>Persian</source>
       <translation type="unfinished">Persian</translation>
     </message>
@@ -7934,7 +7932,7 @@ Zadat jiný adresář?</translation>
     <message>
       <location filename="../MainWindow.cpp" line="786"/>
       <source>Python Console</source>
-      <translation>Python konzola</translation>
+      <translation>Python konzole</translation>
     </message>
     <message>
       <location filename="../MainWindow.cpp" line="813"/>
@@ -9469,12 +9467,12 @@ na aktuální kopii budou ztraceny.
   <context>
     <name>StdCmdFreeCADForum</name>
     <message>
-      <location filename="../CommandStd.cpp" line="767"/>
+      <location filename="../CommandStd.cpp" line="766"/>
       <source>FreeCAD &amp;Forum</source>
       <translation>FreeCAD &amp;Forum</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="768"/>
+      <location filename="../CommandStd.cpp" line="767"/>
       <source>Opens the FreeCAD forum to find help from other users</source>
       <translation>Otevře FreeCAD fórum pro nalezení pomoci od ostatních uživatelů</translation>
     </message>
@@ -12075,12 +12073,12 @@ Nastavte na 0 pro vyplnění celého prostoru.</translation>
   <context>
     <name>StdCmdReloadStyleSheet</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1002"/>
+      <location filename="../CommandStd.cpp" line="1001"/>
       <source>&amp;Reload Stylesheet</source>
       <translation>&amp;Znovu načíst šablonu stylů</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1003"/>
+      <location filename="../CommandStd.cpp" line="1002"/>
       <source>Reloads the current stylesheet</source>
       <translation>Znovu načte aktuální šablonu stylů</translation>
     </message>
@@ -12404,12 +12402,12 @@ Nastavte na 0 pro vyplnění celého prostoru.</translation>
   <context>
     <name>StdCmdReportBug</name>
     <message>
-      <location filename="../CommandStd.cpp" line="798"/>
+      <location filename="../CommandStd.cpp" line="797"/>
       <source>Report an &amp;Issue</source>
       <translation>&amp;Náhlasit chybu</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="799"/>
+      <location filename="../CommandStd.cpp" line="798"/>
       <source>Opens the bugtracker to report an issue</source>
       <translation>Otevře stránku pro nahlášení problému</translation>
     </message>
@@ -13543,12 +13541,12 @@ Pokračovat?</translation>
   <context>
     <name>StdCmdTextDocument</name>
     <message>
-      <location filename="../CommandStd.cpp" line="827"/>
+      <location filename="../CommandStd.cpp" line="826"/>
       <source>Te&amp;xt Document</source>
       <translation>Te&amp;xtový dokument</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="828"/>
+      <location filename="../CommandStd.cpp" line="827"/>
       <source>Adds a text document to the active document</source>
       <translation>Přidá textový dokument do aktivního dokumentu</translation>
     </message>
@@ -13556,12 +13554,12 @@ Pokračovat?</translation>
   <context>
     <name>StdCmdUnitsCalculator</name>
     <message>
-      <location filename="../CommandStd.cpp" line="865"/>
+      <location filename="../CommandStd.cpp" line="864"/>
       <source>&amp;Units Converter</source>
       <translation>&amp;Převodník jednotek</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="867"/>
+      <location filename="../CommandStd.cpp" line="866"/>
       <source>Starts the units converter</source>
       <translation>Spustí převodník jednotek</translation>
     </message>
@@ -13569,12 +13567,12 @@ Pokračovat?</translation>
   <context>
     <name>StdCmdUserEditMode</name>
     <message>
-      <location filename="../CommandStd.cpp" line="906"/>
+      <location filename="../CommandStd.cpp" line="905"/>
       <source>Edit &amp;Mode</source>
       <translation>&amp;Režim úprav</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="907"/>
+      <location filename="../CommandStd.cpp" line="906"/>
       <source>Defines behavior when editing an object from the tree view</source>
       <translation>Definuje chování při úpravách objektu ze stromového zobrazení</translation>
     </message>
@@ -14932,17 +14930,17 @@ prodleva, bude považováno za sekvenci klávesové zkratky 'F, F'.</translation
   <context>
     <name>StdCmdAnnotationLabel</name>
     <message>
-      <location filename="../CommandStd.cpp" line="1024"/>
+      <location filename="../CommandStd.cpp" line="1023"/>
       <source>Tools</source>
       <translation>Nástroje</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1025"/>
+      <location filename="../CommandStd.cpp" line="1024"/>
       <source>Annotation Label</source>
       <translation>Popisek s poznámkou</translation>
     </message>
     <message>
-      <location filename="../CommandStd.cpp" line="1026"/>
+      <location filename="../CommandStd.cpp" line="1025"/>
       <source>Creates a new annotation label at the picked location in the 3D view</source>
       <translation>Vytvoří nový popisek poznámky na vybraném místě ve 3D pohledu</translation>
     </message>

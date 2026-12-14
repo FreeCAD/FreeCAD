@@ -7625,12 +7625,12 @@ Se eliminarán los volúmenes superpuestos de las figuras.</translation>
   <context>
     <name>Part::FaceMakerRing</name>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="367"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="369"/>
       <source>Ring facemaker</source>
       <translation>Constructor de caras. Anillo</translation>
     </message>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="372"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="374"/>
       <source>Supports making planar faces with holes and holes as faces</source>
       <translation>Soportes para la fabricación de caras planas con agujeros y agujeros como caras</translation>
     </message>
@@ -8054,6 +8054,14 @@ Se eliminarán los volúmenes superpuestos de las figuras.</translation>
     </message>
   </context>
   <context>
+    <name>Notifications</name>
+    <message>
+      <location filename="../../../App/AttachExtension.cpp" line="767"/>
+      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
+      <translation type="unfinished">Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternInstanceControls</name>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="226"/>
@@ -8202,79 +8210,79 @@ Se eliminarán los volúmenes superpuestos de las figuras.</translation>
       <translation>Matriz de enlaces lineal</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="321"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
       <source>Selecting…</source>
       <translation>Seleccionar…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="327"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
       <source>Select Object</source>
       <translation>Seleccionar objeto</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="345"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
       <source>Select an object to link</source>
       <translation>Seleccione un objeto a clonar</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="571"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
       <source>No reference</source>
       <translation>Sin referencia</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="577"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="595"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="610"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
       <source>Object X-axis</source>
       <translation>Eje X del objeto</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="581"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="598"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="616"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
       <source>Object Y-axis</source>
       <translation>Eje Y del objeto</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="587"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="619"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
       <source>Object Z-axis</source>
       <translation>Eje Z del objeto</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
       <source>Select reference…</source>
       <translation>Seleccionar referencia…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="754"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
       <source>Select connected path edges</source>
       <translation>Seleccione aristas de trayectoria conectadas</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="757"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
       <source>Select a sketch or shape containing points</source>
       <translation>Seleccione un croquis o una forma que contenga puntos</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="761"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
       <source>Select a rotation axis</source>
       <translation>Seleccione un eje de rotación</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="763"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
       <source>Select a direction reference</source>
       <translation>Seleccione una referencia de dirección</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="930"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
       <source>Input Error</source>
       <translation>Error de Entrada</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
       <source>Select an object to link.</source>
       <translation>Seleccione un objeto para enlazar.</translation>
     </message>

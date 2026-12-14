@@ -11346,57 +11346,57 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ifcopenshell ບໍ່ໄດ້ຖືກຕິດຕັ້ງໃນລະບົບ ຫຼື ບໍ່ພ້ອມໃຊ້ງານສຳລັບ FreeCAD. ຄັງ (library) ນີ້ເຮັດໜ້າທີ່ຮອງຮັບ IFC ໃນ FreeCAD, ດັ່ງນັ້ນການຮອງຮັບ IFC ຈຶ່ງຖືກປິດໄວ້ໃນຕອນນີ້. ກະລຸນາກວດສອບ %1 ເພື່ອເບິ່ງຂໍ້ມູນເພີ່ມເຕີມ.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>ບໍ່ສາມາດກວດສອບເວີຊັນຂອງ Ifcopenshell ທີ່ຕິດຕັ້ງໃນລະບົບໄດ້</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>ເວີຊັນຂອງ Ifcopenshell ທີ່ຕິດຕັ້ງໃນລະບົບຈະສ້າງໄຟລ໌ດ້ວຍເວີຊັນໂຄງສ້າງ (schema) ນີ້:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>ພົບວັດຖຸສິ່ງກໍ່ສ້າງຕໍ່ໄປນີ້ບໍ່ໄດ້ຢູ່ໃນພື້ນທີ່ (Site) ໃດໆ. ທ່ານສາມາດແກ້ໄຂໄດ້ໂດຍການສ້າງວັດຖຸພື້ນທີ່ (Site), ຖ້າຍັງບໍ່ມີໃນໂມເດວຂອງທ່ານ, ແລ້ວລາກວັດຖຸສິ່ງກໍ່ສ້າງໄປໃສ່ໃນມຸມມອງຕົ້ນໄມ້ (tree view):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>ພົບວັດຖຸຊັ້ນອາຄານຕໍ່ໄປນີ້ບໍ່ໄດ້ຢູ່ໃນອາຄານໃດໆ. ແກ້ໄຂໄດ້ໂດຍການສ້າງວັດຖຸອາຄານ, ຖ້າຍັງບໍ່ມີໃນໂມເດວ, ແລ້ວລາກວັດຖຸຊັ້ນອາຄານເຫຼົ່ານັ້ນໄປໃສ່ໃນມຸມມອງຕົ້ນໄມ້:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>ພົບວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ໄດ້ຢູ່ໃນຊັ້ນອາຄານໃດໆ. ແກ້ໄຂໄດ້ໂດຍການສ້າງວັດຖຸຊັ້ນອາຄານ, ຖ້າຍັງບໍ່ມີໃນໂມເດວ, ແລ້ວລາກວັດຖຸເຫຼົ່ານີ້ໄປໃສ່ໃນມຸມມອງຕົ້ນໄມ້:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ມີຄຸນສົມບັດ ຄວາມຍາວ, ຄວາມກວ້າງ ຫຼື ຄວາມສູງ, ແຕ່ຄຸນສົມບັດເຫຼົ່ານີ້ຈະບໍ່ຖືກສົ່ງອອກໄປຫາ IFC ໂດຍກົງ. ນີ້ບໍ່ແມ່ນບັນຫາໃຫຍ່, ຍົກເວັ້ນແຕ່ທ່ານຕ້ອງການສົ່ງອອກຄ່າເຫຼົ່ານັ້ນ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>ເພື່ອເປີດການສົ່ງອອກຄ່າເຫຼົ່ານີ້, ໃຫ້ໃຊ້ເຄື່ອງມືຈັດການຄ່າ IFC ທີ່ຢູ່ໃນເມນູ ຈັດການ (Manage) -&gt; ຈັດການຄ່າ IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>ເພື່ອເພີ່ມຊຸດຄຸນສົມບັດທົ່ວໄປໃຫ້ກັບວັດຖຸເຫຼົ່ານີ້, ໃຫ້ໃຊ້ເຄື່ອງມືຈັດການຄຸນສົມບັດ IFC ທີ່ຢູ່ໃນເມນູ ຈັດການ (Manage) -&gt; ຈັດການຄຸນສົມບັດ IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>ເພື່ອແກ້ໄຂຊຸດຄຸນສົມບັດຂອງວັດຖຸເຫຼົ່ານີ້, ໃຫ້ໃຊ້ເຄື່ອງມືຈັດການຄຸນສົມບັດ IFC ທີ່ຢູ່ໃນເມນູ ຈັດການ (Manage) -&gt; ຈັດການຄຸນສົມບັດ IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>ວັດຖຸເພີ່ມເຕີມທີ່ຊື່ວ່າ "TinyLinesResult" ໄດ້ຖືກເພີ່ມເຂົ້າໃນໂມເດວນີ້ ແລະ ຖືກເລືອກໄວ້. ມັນປະກອບມີເສັ້ນນ້ອຍໆທັງໝົດທີ່ກວດພົບເພື່ອໃຫ້ກວດສອບ. ຢ່າລືມລົບວັດຖຸ TinyLinesResult ນີ້ອອກເມື່ອກວດສອບແລ້ວ!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>ບໍ່ພົບປະເພດ (types) ຕໍ່ໄປນີ້ໃນໂຄງການ:</translation>
     </message>
@@ -11407,67 +11407,67 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ດຳເນີນການທົດສອບ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ມີປະເພດເປັນ "Undefined" (ບໍ່ໄດ້ກຳນົດ):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>ວັດຖຸຕໍ່ໄປນີ້ບໍ່ແມ່ນວັດຖຸ BIM:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>ທ່ານສາມາດປ່ຽນວັດຖຸເຫຼົ່ານີ້ໃຫ້ເປັນວັດຖຸ BIM ໄດ້ໂດຍການໃຊ້ເຄື່ອງມື ແກ້ໄຂ (Modify) -&gt; ເພີ່ມສ່ວນປະກອບ (Add Component).</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ມີຮູບຊົງທີ່ບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ແມ່ນຮູບຊົງຕັນ (non-solid):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ໄດ້ກຳນົດປະເພດ IFC ແລ້ວ ແຕ່ຍັງບໍ່ມີຊຸດຄຸນສົມບັດທົ່ວໄປທີ່ກ່ຽວຂ້ອງ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ມີຊຸດຄຸນສົມບັດທົ່ວໄປແລ້ວ ແຕ່ຊຸດຄຸນສົມບັດນັ້ນບໍ່ມີຄຸນສົມບັດທີ່ຈຳເປັນທັງໝົດ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>ກວດສອບວ່າຊຸດຄຸນສົມບັດໃດໜຶ່ງຕ້ອງມີຄຸນສົມບັດຫຍັງແດ່ຢູ່ທີ່ %1</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ໄດ້ມີການກຳນົດວັດສະດຸ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ໄດ້ກຳນົດລະຫັດມາດຕະຖານ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ແມ່ນຮູບຊົງຍືດ (extrusions):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ແມ່ນກໍລະນີມາດຕະຖານ (standard cases):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ມີເສັ້ນທີ່ນ້ອຍກວ່າ 1/32 ນິ້ວ ຫຼື 0.79 ມມ, ເຊິ່ງເປັນຂະໜາດເສັ້ນທີ່ນ້ອຍທີ່ສຸດທີ່ Revit ຮອງຮັບ. ວັດຖຸເຫຼົ່ານີ້ຈະຖືກຍົກເລີກເມື່ອນຳເຂົ້າສູ່ Revit:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>ຄຳແນະນຳ: ການເບິ່ງຜົນລັດຈະດີທີ່ສຸດໃນໂໝດ Wireframe (ເມນູ ມຸມມອງ (Views) -&gt; ຮູບແບບການແຕ້ມ -&gt; Wireframe)</translation>
     </message>
@@ -12916,8 +12916,8 @@ Please check your FreeCAD installation or provide a custom template under menu P
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt; ບໍ່ພົບໃນລະບົບຂອງທ່ານ. IfcOpenShell ແມ່ນຈຳເປັນໃນການນຳເຂົ້າ ຫຼື ສົ່ງອອກໄຟລ໌ IFC ໄປຍັງ/ຈາກ FreeCAD. ກວດເບິ່ງ &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;ໜ້າວິກິນີ້&lt;/a&gt; ເພື່ອສຶກສາເພີ່ມເຕີມ, ຫຼື &lt;a href="#install"&gt;ດາວໂຫຼດ ແລະ ຕິດຕັ້ງມັນ&lt;/a&gt; ໂດຍກົງ.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

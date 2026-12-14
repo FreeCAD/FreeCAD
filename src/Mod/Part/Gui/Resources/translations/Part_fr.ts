@@ -7672,12 +7672,12 @@ contrainte de coïncidence entre les sommets des courbes là où il est prévu d
   <context>
     <name>Part::FaceMakerRing</name>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="367"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="369"/>
       <source>Ring facemaker</source>
       <translation>Générateur d'anneaux</translation>
     </message>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="372"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="374"/>
       <source>Supports making planar faces with holes and holes as faces</source>
       <translation>Cela permet la création de faces planes avec des trous et des trous comme faces.</translation>
     </message>
@@ -8102,6 +8102,15 @@ manière arbitraire.</translation>
     </message>
   </context>
   <context>
+    <name>Notifications</name>
+    <message>
+      <location filename="../../../App/AttachExtension.cpp" line="767"/>
+      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
+      <translation>Modification de la position à l'ouverture : dans les versions de FreeCAD 1.1 à 26.3, l'orientation des objets ancrés à une ligne de référence ou à un axe pouvait être enregistrée de manière erronée. Vérifier l'ancrage, puis utiliser les commandes « Marquer pour actualiser » et
+« Recalculer » pour mettre à jour les objets dépendants.</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternInstanceControls</name>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="226"/>
@@ -8250,79 +8259,79 @@ manière arbitraire.</translation>
       <translation>Réseau de liens linéaires</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="321"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
       <source>Selecting…</source>
       <translation>Sélectionner…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="327"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
       <source>Select Object</source>
       <translation>Sélectionner un objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="345"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
       <source>Select an object to link</source>
       <translation>Sélectionner un objet à lier</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="571"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
       <source>No reference</source>
       <translation>Aucune référence</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="577"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="595"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="610"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
       <source>Object X-axis</source>
       <translation>Axe X de l'objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="581"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="598"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="616"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
       <source>Object Y-axis</source>
       <translation>Axe Y de l'objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="587"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="619"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
       <source>Object Z-axis</source>
       <translation>Axe Z de l'objet</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
       <source>Select reference…</source>
       <translation>Sélectionner une référence…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="754"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
       <source>Select connected path edges</source>
       <translation>Sélectionner les arêtes de la trajectoire connectée</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="757"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
       <source>Select a sketch or shape containing points</source>
       <translation>Sélectionner une esquisse ou une forme contenant des points</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="761"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
       <source>Select a rotation axis</source>
       <translation>Sélectionner un axe de rotation</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="763"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
       <source>Select a direction reference</source>
       <translation>Sélectionner une référence de direction</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="930"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
       <source>Input Error</source>
       <translation>Erreur de saisie</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
       <source>Select an object to link.</source>
       <translation>Sélectionner un objet à lier</translation>
     </message>

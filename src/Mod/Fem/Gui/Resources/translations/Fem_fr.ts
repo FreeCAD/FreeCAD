@@ -2629,7 +2629,7 @@ local.</translation>
     <message>
       <location filename="../ui/Material.ui" line="40"/>
       <source>Density</source>
-      <translation>Densité</translation>
+      <translation type="unfinished">Density</translation>
     </message>
     <message>
       <location filename="../ui/Material.ui" line="91"/>
@@ -3403,7 +3403,7 @@ avec un courant primaire harmonique/oscillant.</translation>
       <location filename="../ui/ElectricChargeDensity.ui" line="55"/>
       <location filename="../ui/ElectricChargeDensity.ui" line="98"/>
       <source>Density</source>
-      <translation>Densité</translation>
+      <translation type="unfinished">Density</translation>
     </message>
     <message>
       <location filename="../ui/ElectricChargeDensity.ui" line="93"/>

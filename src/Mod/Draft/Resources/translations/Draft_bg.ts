@@ -52,7 +52,7 @@
     <message>
       <location filename="../ui/dialogLayers.ui" line="57"/>
       <source>Isolate</source>
-      <translation>Изолиране</translation>
+      <translation type="unfinished">Isolate</translation>
     </message>
     <message>
       <location filename="../ui/dialogLayers.ui" line="77"/>
@@ -6220,7 +6220,7 @@ To enabled FreeCAD to download these libraries, answer Yes.</translation>
     <message>
       <location filename="../../draftguitools/gui_fillets.py" line="85"/>
       <source>Fillet</source>
-      <translation>Закрьгляване</translation>
+      <translation>Закръгляване</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_fillets.py" line="95"/>
@@ -6671,7 +6671,7 @@ If the "Copy" option is active, it will create rotated copies.</source>
     <message>
       <location filename="../../draftguitools/gui_fillets.py" line="68"/>
       <source>Fillet</source>
-      <translation>Закрьгляване</translation>
+      <translation>Закръгляване</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_fillets.py" line="71"/>

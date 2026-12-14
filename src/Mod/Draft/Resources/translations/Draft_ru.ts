@@ -3298,7 +3298,7 @@ if is the first point to set</source>
     <message>
       <location filename="../../DraftGui.py" line="731"/>
       <source>Enter Point</source>
-      <translation>Введите точку</translation>
+      <translation>Укажите точку</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="736"/>
@@ -3372,7 +3372,7 @@ Uncheck to use working plane coordinate system</source>
     <message>
       <location filename="../../DraftGui.py" line="732"/>
       <source>Enter a point with given coordinates</source>
-      <translation>Введите новую точку с заданными координатами</translation>
+      <translation>Укажите точку с заданными координатами</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="761"/>
@@ -4632,7 +4632,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="703"/>
       <source>Trimex: move the mouse into the 3D view before typing a value</source>
-      <translation type="unfinished">Trimex: move the mouse into the 3D view before typing a value</translation>
+      <translation>Обрезка/удлинение: переместите указатель мыши в 3D-вид, прежде чем вводить значение</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="714"/>
@@ -5003,12 +5003,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="80"/>
       <source>Select an object to mirror</source>
-      <translation>Выберите объект для отражения</translation>
+      <translation>Выберите объект для зеркального отражения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="96"/>
       <source>Pick start point of mirror line</source>
-      <translation>Выберите начальную точку линии отражения</translation>
+      <translation>Укажите начальную точку линии зеркального отражения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="124"/>
@@ -5019,7 +5019,7 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftguitools/gui_mirror.py" line="169"/>
       <location filename="../../draftguitools/gui_mirror.py" line="197"/>
       <source>Pick end point of mirror line</source>
-      <translation>Выберите конечную точку линии отражения</translation>
+      <translation>Укажите конечную точку линии зеркального отражения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="210"/>
@@ -5807,7 +5807,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftfunctions/mirror.py" line="103"/>
       <source>mirrored</source>
-      <translation>зеркально</translation>
+      <translation>отражение</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="546"/>

@@ -10139,393 +10139,398 @@ This will not delete the toolbits contained within it.</source>
       <translation>{diameter}チップ、{taper_angle}テーパー、{flutes}- フルートテーパーボールノーズ、{cutting_edge_height}切れ刃</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
+      <location filename="../../../Path/Post/Processor.py" line="444"/>
       <source>File Extension</source>
       <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
       <translation>ファイル拡張子</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
+      <location filename="../../../Path/Post/Processor.py" line="450"/>
       <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
       <translation>出力ファイルの既定のファイル拡張子 (ドットなし)。一般的な拡張子: nc、gcode、tap、ngc、sbp など。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
+      <location filename="../../../Path/Post/Processor.py" line="456"/>
       <source>Tool Radius Compensation (G41/G42)</source>
       <translation>工具半径補正(G41/G42)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
+      <location filename="../../../Path/Post/Processor.py" line="462"/>
       <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
       <translation>このポストプロセッサが G41/G42 工具半径補正コマンドをサポートする場合に有効にします。有効にすると、ポストプロセッサはカッター補正コードを出力できます。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
+      <location filename="../../../Path/Post/Processor.py" line="468"/>
       <source>Supported G-code Commands</source>
       <translation>サポートされているGコードコマンド</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
+      <location filename="../../../Path/Post/Processor.py" line="474"/>
       <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
       <translation>このポストプロセッサーでサポートされているGコードコマンドのリスト（1行1コマンド）。このリストにないコマンドは除外されるか警告を引き起こします。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
+      <location filename="../../../Path/Post/Processor.py" line="480"/>
       <source>Ignore G-code Commands</source>
       <translation>Gコードコマンドを無視</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
+      <location filename="../../../Path/Post/Processor.py" line="487"/>
       <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
       <translation>G コード コマンドのリスト。このポストプロセッサでは許容されますが無視されます (一行に 一つ)。このリスト内のコマンドはフィルターで除外されます。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
+      <location filename="../../../Path/Post/Processor.py" line="493"/>
       <source>Drill Cycles to Translate</source>
       <translation>変換するドリル サイクル</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
+      <location filename="../../../Path/Post/Processor.py" line="500"/>
       <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
       <translation>G0/G1の移動指令に展開する穴あけサイクルの一覧（一行につき一つ）。標準の穴あけサイクル：{&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}。ポストプロセッサが穴あけサイクルに対応している場合は空欄にしてください。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
+      <location filename="../../../Path/Post/Processor.py" line="506"/>
       <source>Preamble</source>
       <translation>前文</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
+      <location filename="../../../Path/Post/Processor.py" line="510"/>
       <source>G-code commands inserted at the start of the program after the header.</source>
       <translation>G コード コマンドは、プログラムの先頭のヘッダーの後に挿入されます。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
+      <location filename="../../../Path/Post/Processor.py" line="516"/>
       <source>Postamble</source>
       <translation>ポストアンブル</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
+      <location filename="../../../Path/Post/Processor.py" line="518"/>
       <source>G-code commands inserted at the end of the program.</source>
       <translation>プログラムの最後に挿入される G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
+      <location filename="../../../Path/Post/Processor.py" line="524"/>
       <source>Safety Block</source>
       <translation>セーフティブロック</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
+      <location filename="../../../Path/Post/Processor.py" line="529"/>
       <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
       <translation>機械を既知の安全な状態にリセットするための安全コマンド (G40、G49、G80 など)。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
+      <location filename="../../../Path/Post/Processor.py" line="535"/>
       <source>Pre-Job</source>
       <translation>プレジョブ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
+      <location filename="../../../Path/Post/Processor.py" line="537"/>
       <source>G-code commands inserted before each Job.</source>
       <translation>各ジョブの前に挿入される G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
+      <location filename="../../../Path/Post/Processor.py" line="543"/>
       <source>Post-Job</source>
       <translation>就職後</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
+      <location filename="../../../Path/Post/Processor.py" line="545"/>
       <source>G-code commands inserted after each Job.</source>
       <translation>各ジョブの後に挿入される G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
+      <location filename="../../../Path/Post/Processor.py" line="551"/>
       <source>Pre-Fixture</source>
       <translation>プレフィクスチャ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
+      <location filename="../../../Path/Post/Processor.py" line="553"/>
       <source>G-code commands inserted before fixture change.</source>
       <translation>フィクスチャ変更前に挿入された G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
+      <location filename="../../../Path/Post/Processor.py" line="559"/>
       <source>Post-Fixture</source>
       <translation>ポストフィクスチャ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
+      <location filename="../../../Path/Post/Processor.py" line="561"/>
       <source>G-code commands inserted after fixture change.</source>
       <translation>フィクスチャ変更後に挿入された G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
+      <location filename="../../../Path/Post/Processor.py" line="567"/>
       <source>Pre-Operation</source>
       <translation>手術前</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
+      <location filename="../../../Path/Post/Processor.py" line="569"/>
       <source>G-code commands inserted before each operation.</source>
       <translation>各操作の前に挿入される G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
+      <location filename="../../../Path/Post/Processor.py" line="575"/>
       <source>Post-Operation</source>
       <translation>手術後</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
       <source>G-code commands inserted after each operation.</source>
       <translation>各操作の後に挿入される G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <location filename="../../../Path/Post/Processor.py" line="583"/>
       <source>Pre-Tool Change</source>
       <translation>工具交換前</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
+      <location filename="../../../Path/Post/Processor.py" line="585"/>
       <source>G-code commands inserted before tool changes.</source>
       <translation>ツールを変更する前に G コード コマンドが挿入されました。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
+      <location filename="../../../Path/Post/Processor.py" line="591"/>
       <source>Post-Tool Change</source>
       <translation>工具交換後</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <location filename="../../../Path/Post/Processor.py" line="596"/>
       <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
       <translation>工具交換直後 (M6)、主軸がオンになる前に実行する G コード。カスタム工具長オフセット ルーチン、カスタム カッター補正、またはスピンドル開始前の戻り動作に使用します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
       <source>Tool Return after tool changes</source>
       <translation>工具交換後の工具復帰</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
+      <location filename="../../../Path/Post/Processor.py" line="607"/>
       <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
       <translation>工具交換後に主軸がオンになった直後に実行される G コード。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
       <source>Pre-Rotary Move</source>
       <translation>回転前の移動</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
+      <location filename="../../../Path/Post/Processor.py" line="623"/>
       <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
       <translation>回転軸が移動する前、つまり回転位置決め移動の前、およびコントロールが軸自体を位置決めするときに傾斜した作業平面が宣言される前に、G コード コマンドが挿入されます。工具を部品から遠ざける移動をここに機械座標で入力します (例: G53 G0 Z0)。オペレーション&apos;のクリアランス高さは、それ自体の作業平面で測定され、テーブルが回転している間は工具については何も言われません。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
       <source>Post-Rotary Move</source>
       <translation>回転後の移動</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
       <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
       <translation>回転軸が移動した後、傾斜した作業平面が宣言されて位置合わせされた後に挿入される G コード コマンド。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <location filename="../../../Path/Post/Processor.py" line="641"/>
       <source>Tilted work plane: control positions the rotaries</source>
       <translation>傾斜した作業面: ロータリーの位置を制御します</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
+      <location filename="../../../Path/Post/Processor.py" line="647"/>
       <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
       <translation>平面コマンドは回転軸自体の位置を決めます (G53.1、TURN)。オフの場合、プログラムは飛行機を宣言する前に回転移動を命令します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
       <source>Tilted work plane: declare</source>
       <translation>傾斜した作業平面: 宣言します</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
+      <location filename="../../../Path/Post/Processor.py" line="660"/>
       <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
       <translation>傾斜した作業平面を宣言する行。{x}{y}{z}は平面&apos;の原点、{a1}{a2}{a3}は平面コマンド&apos;の角度を表します。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
+      <location filename="../../../Path/Post/Processor.py" line="666"/>
       <source>Tilted work plane: align</source>
       <translation>傾斜した作業平面: 位置合わせ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
+      <location filename="../../../Path/Post/Processor.py" line="672"/>
       <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
       <translation>コントロールが回転軸自体を配置するときに、宣言された平面に沿ってツールを指す線。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
+      <location filename="../../../Path/Post/Processor.py" line="678"/>
       <source>Tilted work plane: cancel</source>
       <translation>傾斜した作業平面: キャンセル</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
+      <location filename="../../../Path/Post/Processor.py" line="684"/>
       <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
       <translation>宣言された飛行機をキャンセルする行。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
+      <location filename="../../../Path/Post/Processor.py" line="690"/>
       <source>Show Pre-processing Dialogs</source>
       <translation>前処理ダイアログを表示する</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
+      <location filename="../../../Path/Post/Processor.py" line="696"/>
       <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
       <translation>後処理中に対話型ダイアログを表示します。自動操作またはテストの場合は無効にします。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
+      <location filename="../../../Path/Post/Processor.py" line="702"/>
       <source>Generated Parameter Order for GCode</source>
       <translation>GCode の生成されたパラメータの順序</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
+      <location filename="../../../Path/Post/Processor.py" line="704"/>
       <source>Generated Parameter Order for GCode for output</source>
       <translation>出力用の GCode の生成されたパラメーターの順序</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
+      <location filename="../../../Path/Post/Processor.py" line="710"/>
       <source>TLO after tool-change</source>
       <translation>工具交換後のTLO</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
+      <location filename="../../../Path/Post/Processor.py" line="715"/>
       <source>Output a G43 TLO after tool-change</source>
       <translation>工具交換後に G43 TLO を出力する</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
+      <location filename="../../../Path/Post/Processor.py" line="721"/>
       <source>Axis precision in output</source>
       <translation>出力の軸精度</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
+      <location filename="../../../Path/Post/Processor.py" line="726"/>
       <source>Decimals of precision for axis motion</source>
       <translation>軸の動きの精度の小数点</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
+      <location filename="../../../Path/Post/Processor.py" line="732"/>
       <source>Feedrate precision in output</source>
       <translation>出力での送り速度の精度</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
       <source>Decimals of precision for feedrate (F)</source>
       <translation>送り速度の小数点以下の精度 (F)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <location filename="../../../Path/Post/Processor.py" line="743"/>
       <source>Spindle-speed precision in output</source>
       <translation>出力の主軸速度精度</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
+      <location filename="../../../Path/Post/Processor.py" line="748"/>
       <source>Decimals of precision for spindle-speed</source>
       <translation>主軸速度の小数点以下の精度</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
+      <location filename="../../../Path/Post/Processor.py" line="754"/>
       <source>Output F parameter for G0 (rapid)</source>
       <translation>G0のFパラメータを出力（高速）</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
+      <location filename="../../../Path/Post/Processor.py" line="759"/>
       <source>Whether to output the F parameter for G0 (rapid moves)</source>
       <translation>G0（早送り）のFパラメータを出力するかどうか</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
+      <location filename="../../../Path/Post/Processor.py" line="767"/>
       <source>Output non-engaging moves at the no-engagement feed rate</source>
       <translation>非噛み合い送り速度で非噛み合い移動を出力します</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
+      <location filename="../../../Path/Post/Processor.py" line="772"/>
       <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
       <translation>特定の G0&apos;は、&quot;非係合送り速度&quot;の操作では G1 になります</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
+      <location filename="../../../Path/Post/Processor.py" line="2131"/>
       <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
       <translation>{op}は傾斜した作業平面上にあり、{machine}にはそれに沿って工具を向けるための回転軸がありません。回転軸がない場合、作業面はテーブルと平行でなければなりません。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
+      <location filename="../../../Path/Post/Processor.py" line="2133"/>
       <source>the Job</source>
       <translation>ジョブ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
+      <location filename="../../../Path/Post/Processor.py" line="2152"/>
       <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
       <translation>{op}は傾斜した作業平面上にあり、マシン&apos;{machine}&apos;は回転をどのように処理するかを示しません。マシン エディタで回転戦略を設定します。動的作業オフセットを持つコントロールの場合は DWO、傾斜した作業平面コマンドを持つコントロールの場合は TWP です。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation>{op}は傾斜した作業平面上にあり、マシン&apos;{machine}&apos;は変換後戦略を宣言していますが、これはまだ使用できません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
+      <location filename="../../../Path/Post/Processor.py" line="2162"/>
       <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
       <translation>{op}は傾斜した作業平面上にあり、このポストプロセッサは{strategy}戦略マシン&apos;{machine}&apos;宣言を発行できません。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
+      <location filename="../../../Path/Post/Processor.py" line="2325"/>
       <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
       <translation>{op}は作業平面&apos;{plane}&apos;上にありますが、このマシン&apos;{machine}&apos;は{reason}にインデックスを付けることができません。その回転限界は{limits}です。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
+      <location filename="../../../Path/Post/Processor.py" line="2368"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
       <translation>作業平面&apos;{plane}&apos;は、治具として&apos;{fixture}&apos;という名前を付けますが、これはワーク座標系 (G54-G59.9、または G54.1 Pn) ではありません。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
+      <location filename="../../../Path/Post/Processor.py" line="3510"/>
       <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
       <translation>回転軸は操作間で移動しますが、マシン&apos;{machine}&apos;の Pre-Rotary Move プロパティは空です。工具を部品から遠ざける移動を機械座標に入力します (例: G53 G0 Z0)。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
+      <location filename="../../../Path/Post/Processor.py" line="3530"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3546"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3594"/>
       <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
       <translation>&apos;T# M6&apos;工具交換と初期工具準備の両方が有効になります。マシンによっては、これにより間違ったツールがロードされる可能性があります</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
+      <location filename="../../../Path/Post/Processor.py" line="3607"/>
       <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
       <translation>マシン&apos;{machine}&apos;は、早期ツール準備なしでアサート ツール準備を使用します。ツール準備コマンドは書き込まれません</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
+      <location filename="../../../Path/Post/Processor.py" line="3634"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
       <translation>作業平面&apos;{plane}&apos;は、治具として&apos;{fixture}&apos;という名前を付けますが、これはワーク座標系 (G54-G59.9、または G54.1 Pn) ではありません。ポストはそれを拒否します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
+      <location filename="../../../Path/Post/Processor.py" line="3646"/>
       <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
       <translation>作業平面&apos;{plane}&apos;は{fixture}を選択します。これは、ジョブがプログラムを繰り返すフィクスチャの 一つでもあります。各繰り返し内では、平面&apos;の選択が優先されます。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
+      <location filename="../../../Path/Post/Processor.py" line="3791"/>
       <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
       <translation> (カスタム操作では、ポストプロセス出力のチェックを外すか、特定のコマンドの前に&apos;!&apos;を置きます)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
+      <location filename="../../../Path/Post/Processor.py" line="4139"/>
       <source>S parameter is required for a tapping operation</source>
       <translation>タップ操作にはSパラメータが必要です</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
+      <location filename="../../../Path/Post/Processor.py" line="4147"/>
       <source>S parameter must be &gt; 0 for a tapping operation</source>
       <translation>タッピング操作の場合、S パラメータは&gt;0 である必要があります</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
+      <location filename="../../../Path/Post/Processor.py" line="4378"/>
       <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
       <translation>{op}は傾斜した作業平面上にあります。従来のポストプロセッサ&apos;{post}&apos;は回転マシンの位置を決めることができません。現在の種類のポストプロセッサを選択します。</translation>
     </message>
@@ -10640,47 +10645,47 @@ Spindle_Control: M3/M5 コマンドがそのまま出力されます。</transla
       <translation>汎用シートカッティングポストプロセッサー</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
       <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
       <translation>回転軸が移動する前、G255 の前、およびフィーチャ座標系が G253 と位置合わせされる前に挿入される G コード。工具を部品から遠ざける動きをここに機械座標で入力します。 G53 G0 Z0 は工具を機械 Z ゼロまで持ち上げます。ここでは G28 を使用しないでください。コントロールは、その動的な作業オフセットを無視します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
       <translation>回転軸が移動した後に挿入される G コード。 DWO ローテーション戦略では、ポストはこのブロックの前に G254 自体を書き込みます。通常は空です。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
       <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
       <translation>宣言されたフィーチャー座標系に沿ってスピンドルを指す線。空は G253 で、G268 で宣言された平面の回転軸を移動します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
       <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
       <translation>先頭の % マークの後に書かれる O の数値。ゼロ埋めされて 5 桁になります。 0 は O 行を書き込みません。制御は、プログラムがロードされるときに、この番号の下にプログラムをファイルします。 O09000 ～ O09999 はコントロールによって予約されています。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
       <translation>G4 および常駐の固定サイクルの P ワードをミリ秒の整数として書き込みます。 Haas は、小数点のない P をミリ秒として読み取り、小数点付きの P を秒として読み取ります。オフの場合、P は秒単位で小数点で書き込まれます。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
       <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
       <translation>各 G84 または G74 ブロックの直前に独自のブロックに S&lt;rpm&gt;を書き込むと、制御はスピンドルと送りを同期させます。 Haas にはリジッドタップ モード ワードがありません。オフの場合、速度はサイクル ブロックに書き込まれます。どちらの場合も、送りはピッチと主軸速度の積になります。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
       <source>Haas post processor</source>
       <translation>Haas ポストプロセッサー</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
       <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
       <translation>{cmd}には、1 から{max}までのオフセット番号 P が必要です。 Haas には G154 P1 ～ P{max}があります</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
       <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
       <translation>機械は傾斜作業平面戦略を宣言しますが、プログラムは工具長オフセットを書き込みません。 Haas では、G268 の前に G43 をアクティブにする必要があります。</translation>
     </message>
@@ -11060,47 +11065,52 @@ The feed is pitch times spindle speed in either case</source>
       <translation>シーケンス番号は N{last}に達します。 Dynapath は N{max}で停止します。行番号をオフにするか、増分を下げるか、出力を分割してください。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
       <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
       <translation>回転軸が移動する前、および傾斜した作業平面が G53.1 に合わせられる前に、G コードが挿入されます。工具を部品から遠ざける動きをここに機械座標で入れます。 G53 G0 Z0 は工具先端を機械 Z ゼロまで持ち上げます。 LinuxCNC プル リクエスト #4374 の運動学では、G53.5 G0 Z0 はヘッドが何をしていても Z スライドをパークします。空のままにすると、テーブルが回転する前にパーツをクリアすることができず、健全性チェックでそのように表示されます。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
       <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
       <translation>指定平面の‘法線方向&apos;に工具を向ける指令です。空欄の場合はG53.1を使用し、回転軸だけを動かして工具先端を旋回させます。G53.1 P1またはP2で二通りの姿勢から選択し、Q1でテーブルも動かします。G53.6では、工具中心点の位置を維持します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
       <source>Path Blending Mode</source>
       <translation>パスブレンディングモード</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
       <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
       <translation>パス ブレンディング モード: EXACT_PATH (G61) は各点で停止、EXACT_STOP (G61.1) はパスの終点で停止、BLEND (G64) はスムーズなモーションを可能にします</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
       <source>Blend Tolerance</source>
       <translation>ブレンド許容値</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
       <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
       <translation>ブレンド モードの許容差 (P 値): 0 = 許容差なし (G64)、&gt;0 = 許容差 (G64 P-)、現在の単位で</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
       <source>Tilted work plane: kinematics select</source>
       <translation>傾斜した作業平面: キネマティクスの選択</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
       <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
       <translation>ジョブが傾斜した作業平面上で操作を行う場合に、プリアンブルの後に出力される行。 G53.1 には、フレームがマシンを記述する運動学タイプが必要です。アイデンティティキネマティクスで始まる切り替え可能なモジュールでは、これが G12.1 P1 の目的です。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
       <source>LinuxCNC post processor</source>
       <translation>LinuxCNCポストプロセッサ</translation>
     </message>
@@ -12045,17 +12055,17 @@ Several operations can be used with identical tool controller and coolant mode</
       <translation>(レガシーポストプロセッサー)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
+      <location filename="../../../Path/Post/Processor.py" line="3411"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
       <translation>&apos;{}&apos;は、機械の最小値{}rpm を下回る主軸速度{}rpm を指令します</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
+      <location filename="../../../Path/Post/Processor.py" line="3423"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
       <translation>&apos;{}&apos;は、機械の最大値{}rpm を上回る主軸速度{}rpm を指令します</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
+      <location filename="../../../Path/Post/Processor.py" line="3447"/>
       <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
       <translation>機械に{}個のツールヘッドが定義されているため、それぞれの主軸回転速度の上限は確認されませんでした</translation>
     </message>
@@ -14458,7 +14468,7 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1205"/>
       <source>Rotation Strategy</source>
       <translation>ローテーション戦略</translation>
     </message>
@@ -14469,8 +14479,8 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1359"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1508"/>
       <source>Role</source>
       <translation>役割</translation>
     </message>
@@ -14481,15 +14491,15 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1383"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1532"/>
       <source>Sequence</source>
       <translation>シーケンス</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1470"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1612"/>
       <source>Joint Origin</source>
       <translation>ジョイント原点</translation>
     </message>
@@ -14500,19 +14510,19 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1625"/>
       <source>Solution Preference</source>
       <translation>ソリューションの好み</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1633"/>
       <source>Allow Flip</source>
       <translation>反転を許可</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1655"/>
       <source>Wrap Strategy</source>
       <translation>ラップ戦略</translation>
     </message>
@@ -14579,7 +14589,7 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2452"/>
       <source>Edit as Text</source>
       <translation>テキストとして編集</translation>
     </message>
@@ -14692,164 +14702,164 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation>変換後 (まだ利用できません)</translation>
+      <source>Post transform</source>
+      <translation type="unfinished">Post transform</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation>コントロールが傾斜した作業平面上で操作を実行する方法。 DWO: ポストは回転軸を指令し、コントロールはそのピボット オフセットを適用します。 TWP: ポストは平面を宣言し、コントロールは回転軸を位置決めします。回転軸を持ち、戦略のないマシンでは、そのような操作を実行できません。飛行機が宣言されるコマンドはポストプロセッサーから来ます。</translation>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1214"/>
       <source>Notes</source>
       <translation>メモ</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1220"/>
       <source>Axes</source>
       <translation>軸</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1248"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1249"/>
       <source>Add Toolhead</source>
       <translation>ツールヘッドの追加</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1374"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1523"/>
       <source>Parent</source>
       <translation>親</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
       <source>Direction</source>
       <translation>方向</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1412"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1540"/>
       <source>Min Limit</source>
       <translation>最小制限</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1422"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1547"/>
       <source>Max Limit</source>
       <translation>最大制限</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1432"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1556"/>
       <source>Max Velocity</source>
       <translation>最大速度</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
       <source>Rotation Axis</source>
       <translation>回転軸</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
       <source>Prefer Positive</source>
       <translation>ポジティブを好む</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2021"/>
       <source>Postprocessor Selection</source>
       <translation>ポストプロセッサーの選択</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2031"/>
       <source>Select the postprocessor file for this machine</source>
       <translation>このマシン用のポストプロセッサーファイルを選択</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2057"/>
       <source>Post Processor:</source>
       <translation>ポストプロセッサー:</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2063"/>
       <source>Postprocessor Configuration</source>
       <translation>ポストプロセッサーの設定</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2457"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2619"/>
       <source>JSON Error</source>
       <translation>JSONエラー</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2458"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2515"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2620"/>
       <source>Invalid JSON: {}</source>
       <translation>無効な JSON:{}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2463"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2626"/>
       <source>Error</source>
       <translation>エラー</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2464"/>
       <source>Failed to parse data: {}</source>
       <translation>データの解析に失敗しました:{}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2477"/>
       <source>Edit as Form</source>
       <translation>フォームで編集</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2483"/>
       <source>Failed to generate JSON: {}</source>
       <translation>JSON の生成に失敗しました:{}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2514"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2537"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2553"/>
       <source>Validation</source>
       <translation>検証</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2522"/>
       <source>This machine does not load: {}</source>
       <translation>このマシンはロードされません:{}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2538"/>
       <source>No problems found.</source>
       <translation>問題は検出されませんでした。</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2544"/>
       <source>{} error(s) and {} warning(s) found.</source>
       <translation>処理結果にエラー（{}件）と警告（{}件）がありました。</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2549"/>
       <source>{} warning(s) found.</source>
       <translation>処理結果に警告（{}件）がありました。</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2593"/>
       <source>Duplicate Machine Name</source>
       <translation>マシン名を複製</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2597"/>
       <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
       <translation>&apos;{}&apos;という名前のマシンはすでに存在します。別の名前を選択してください。</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2627"/>
       <source>Failed to save: {}</source>
       <translation>保存に失敗しました:{}</translation>
     </message>

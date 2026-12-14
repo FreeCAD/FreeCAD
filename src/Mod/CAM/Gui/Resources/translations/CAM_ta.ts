@@ -10149,393 +10149,398 @@ This will not delete the toolbits contained within it.</source>
       <translation>{diameter} முனை, {taper_angle} டேப்பர், {flutes}-புல்லாங்குழல் குறுகலான பந்து மூக்கு, {cutting_edge_height} வெட்டு விளிம்பு</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
+      <location filename="../../../Path/Post/Processor.py" line="444"/>
       <source>File Extension</source>
       <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
       <translation>கோப்பு நீட்டிப்பு</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
+      <location filename="../../../Path/Post/Processor.py" line="450"/>
       <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
       <translation>வெளியீட்டு கோப்புகளுக்கான இயல்புநிலை கோப்பு நீட்டிப்பு (புள்ளி இல்லாமல்). பொதுவான நீட்டிப்புகள்: nc, gcode, tap, ngc, sbp போன்றவை.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
+      <location filename="../../../Path/Post/Processor.py" line="456"/>
       <source>Tool Radius Compensation (G41/G42)</source>
       <translation>கருவி ஆரம் இழப்பீடு (G41/G42)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
+      <location filename="../../../Path/Post/Processor.py" line="462"/>
       <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
       <translation>இந்த பிந்தைய செயலி G41/G42 கருவி ஆரம் இழப்பீட்டு கட்டளைகளை ஆதரிக்கிறதா என்பதை இயக்கவும். இயக்கப்பட்டால், போச்ட் ப்ராசசர் கட்டர் இழப்பீட்டுக் குறியீடுகளை வெளியிடலாம்.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
+      <location filename="../../../Path/Post/Processor.py" line="468"/>
       <source>Supported G-code Commands</source>
       <translation>ஆதரிக்கப்படும் சி-குறியீடு கட்டளைகள்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
+      <location filename="../../../Path/Post/Processor.py" line="474"/>
       <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
       <translation>இந்த பிந்தைய செயலி ஆதரிக்கும் G-குறியீட்டு கட்டளைகளின் பட்டியல் (ஒரு வரிக்கு ஒன்று). இந்தப் பட்டியலில் இல்லாத கட்டளைகள் வடிகட்டப்படும் அல்லது எச்சரிக்கைகளை ஏற்படுத்தும்.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
+      <location filename="../../../Path/Post/Processor.py" line="480"/>
       <source>Ignore G-code Commands</source>
       <translation type="unfinished">Ignore G-code Commands</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
+      <location filename="../../../Path/Post/Processor.py" line="487"/>
       <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
       <translation type="unfinished">List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
+      <location filename="../../../Path/Post/Processor.py" line="493"/>
       <source>Drill Cycles to Translate</source>
       <translation>டிரில் சுழற்சிகள் மொழிபெயர்க்க</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
+      <location filename="../../../Path/Post/Processor.py" line="500"/>
       <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
       <translation type="unfinished">List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
+      <location filename="../../../Path/Post/Processor.py" line="506"/>
       <source>Preamble</source>
       <translation>முன்னுரை</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
+      <location filename="../../../Path/Post/Processor.py" line="510"/>
       <source>G-code commands inserted at the start of the program after the header.</source>
       <translation>G-code கட்டளைகள் தலைப்புக்குப் பிறகு நிரலின் தொடக்கத்தில் செருகப்பட்டன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
+      <location filename="../../../Path/Post/Processor.py" line="516"/>
       <source>Postamble</source>
       <translation>தபால்தலை</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
+      <location filename="../../../Path/Post/Processor.py" line="518"/>
       <source>G-code commands inserted at the end of the program.</source>
       <translation>நிரலின் முடிவில் சி-கோட் கட்டளைகள் செருகப்பட்டன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
+      <location filename="../../../Path/Post/Processor.py" line="524"/>
       <source>Safety Block</source>
       <translation>பாதுகாப்புத் தொகுதி</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
+      <location filename="../../../Path/Post/Processor.py" line="529"/>
       <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
       <translation>அறியப்பட்ட பாதுகாப்பான நிலைக்கு இயந்திரத்தை மீட்டமைப்பதற்கான பாதுகாப்பு கட்டளைகள் (எ.கா., G40, G49, G80).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
+      <location filename="../../../Path/Post/Processor.py" line="535"/>
       <source>Pre-Job</source>
       <translation>முன் வேலை</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
+      <location filename="../../../Path/Post/Processor.py" line="537"/>
       <source>G-code commands inserted before each Job.</source>
       <translation>ஒவ்வொரு வேலைக்கும் முன்பு G-code கட்டளைகள் செருகப்பட்டன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
+      <location filename="../../../Path/Post/Processor.py" line="543"/>
       <source>Post-Job</source>
       <translation>பிந்தைய வேலை</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
+      <location filename="../../../Path/Post/Processor.py" line="545"/>
       <source>G-code commands inserted after each Job.</source>
       <translation>ஒவ்வொரு வேலைக்கும் பிறகு சி-கோட் கட்டளைகள் செருகப்படுகின்றன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
+      <location filename="../../../Path/Post/Processor.py" line="551"/>
       <source>Pre-Fixture</source>
       <translation>முன் பொருத்துதல்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
+      <location filename="../../../Path/Post/Processor.py" line="553"/>
       <source>G-code commands inserted before fixture change.</source>
       <translation>சி-கோட் கட்டளைகள் பொருத்துதல் மாற்றத்திற்கு முன் செருகப்பட்டன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
+      <location filename="../../../Path/Post/Processor.py" line="559"/>
       <source>Post-Fixture</source>
       <translation>பிந்தைய பொருத்தம்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
+      <location filename="../../../Path/Post/Processor.py" line="561"/>
       <source>G-code commands inserted after fixture change.</source>
       <translation>சி-கோட் கட்டளைகள் பொருத்துதல் மாற்றத்திற்குப் பிறகு செருகப்பட்டன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
+      <location filename="../../../Path/Post/Processor.py" line="567"/>
       <source>Pre-Operation</source>
       <translation>முன் ஆபரேசன்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
+      <location filename="../../../Path/Post/Processor.py" line="569"/>
       <source>G-code commands inserted before each operation.</source>
       <translation>ஒவ்வொரு செயல்பாட்டிற்கு முன்பும் சி-கோட் கட்டளைகள் செருகப்பட்டன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
+      <location filename="../../../Path/Post/Processor.py" line="575"/>
       <source>Post-Operation</source>
       <translation>அறுவை சிகிச்சைக்குப் பின்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
       <source>G-code commands inserted after each operation.</source>
       <translation>ஒவ்வொரு செயல்பாட்டிற்கும் பிறகு சி-கோட் கட்டளைகள் செருகப்படுகின்றன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <location filename="../../../Path/Post/Processor.py" line="583"/>
       <source>Pre-Tool Change</source>
       <translation>முன் கருவி மாற்றம்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
+      <location filename="../../../Path/Post/Processor.py" line="585"/>
       <source>G-code commands inserted before tool changes.</source>
       <translation>கருவி மாற்றங்களுக்கு முன் G-code கட்டளைகள் செருகப்பட்டன.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
+      <location filename="../../../Path/Post/Processor.py" line="591"/>
       <source>Post-Tool Change</source>
       <translation>பிந்தைய கருவி மாற்றம்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <location filename="../../../Path/Post/Processor.py" line="596"/>
       <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
       <translation type="unfinished">G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
       <source>Tool Return after tool changes</source>
       <translation>கருவி மாற்றங்களுக்குப் பிறகு கருவி திரும்பும்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
+      <location filename="../../../Path/Post/Processor.py" line="607"/>
       <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
       <translation type="unfinished">G-code to execute immediately after the spindle is turned on after a tool change.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
       <source>Pre-Rotary Move</source>
       <translation>ப்ரீ-ரோட்டரி மூவ்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
+      <location filename="../../../Path/Post/Processor.py" line="623"/>
       <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
       <translation type="unfinished">G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
       <source>Post-Rotary Move</source>
       <translation>பிந்தைய ரோட்டரி நகர்வு</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
       <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
       <translation type="unfinished">G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <location filename="../../../Path/Post/Processor.py" line="641"/>
       <source>Tilted work plane: control positions the rotaries</source>
       <translation type="unfinished">Tilted work plane: control positions the rotaries</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
+      <location filename="../../../Path/Post/Processor.py" line="647"/>
       <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
       <translation type="unfinished">The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
       <source>Tilted work plane: declare</source>
       <translation type="unfinished">Tilted work plane: declare</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
+      <location filename="../../../Path/Post/Processor.py" line="660"/>
       <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
       <translation type="unfinished">The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
+      <location filename="../../../Path/Post/Processor.py" line="666"/>
       <source>Tilted work plane: align</source>
       <translation type="unfinished">Tilted work plane: align</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
+      <location filename="../../../Path/Post/Processor.py" line="672"/>
       <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
       <translation type="unfinished">The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
+      <location filename="../../../Path/Post/Processor.py" line="678"/>
       <source>Tilted work plane: cancel</source>
       <translation type="unfinished">Tilted work plane: cancel</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
+      <location filename="../../../Path/Post/Processor.py" line="684"/>
       <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
       <translation type="unfinished">The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
+      <location filename="../../../Path/Post/Processor.py" line="690"/>
       <source>Show Pre-processing Dialogs</source>
       <translation>முன் செயலாக்க உரையாடல்களைக் காட்டு</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
+      <location filename="../../../Path/Post/Processor.py" line="696"/>
       <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
       <translation>பிந்தைய செயலாக்கத்தின் போது ஊடாடும் உரையாடல்களைக் காட்டு. தானியங்கு செயல்பாடு அல்லது சோதனைக்கு முடக்கு.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
+      <location filename="../../../Path/Post/Processor.py" line="702"/>
       <source>Generated Parameter Order for GCode</source>
       <translation>GCodeக்கான அளவுரு வரிசையை உருவாக்கியது</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
+      <location filename="../../../Path/Post/Processor.py" line="704"/>
       <source>Generated Parameter Order for GCode for output</source>
       <translation>வெளியீட்டிற்கான GCodeக்கான அளவுரு வரிசையை உருவாக்கியது</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
+      <location filename="../../../Path/Post/Processor.py" line="710"/>
       <source>TLO after tool-change</source>
       <translation>கருவி மாற்றத்திற்குப் பிறகு TLO</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
+      <location filename="../../../Path/Post/Processor.py" line="715"/>
       <source>Output a G43 TLO after tool-change</source>
       <translation>கருவி மாற்றத்திற்குப் பிறகு G43 TLO ஐ வெளியிடவும்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
+      <location filename="../../../Path/Post/Processor.py" line="721"/>
       <source>Axis precision in output</source>
       <translation type="unfinished">Axis precision in output</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
+      <location filename="../../../Path/Post/Processor.py" line="726"/>
       <source>Decimals of precision for axis motion</source>
       <translation>அச்சு இயக்கத்திற்கான துல்லியத்தின் தசமங்கள்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
+      <location filename="../../../Path/Post/Processor.py" line="732"/>
       <source>Feedrate precision in output</source>
       <translation type="unfinished">Feedrate precision in output</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
       <source>Decimals of precision for feedrate (F)</source>
       <translation>ஃபீட்ரேட்டிற்கான துல்லியத்தின் தசமங்கள் (F)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <location filename="../../../Path/Post/Processor.py" line="743"/>
       <source>Spindle-speed precision in output</source>
       <translation type="unfinished">Spindle-speed precision in output</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
+      <location filename="../../../Path/Post/Processor.py" line="748"/>
       <source>Decimals of precision for spindle-speed</source>
       <translation>சுழல்-வேகத்திற்கான துல்லியத்தின் தசமங்கள்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
+      <location filename="../../../Path/Post/Processor.py" line="754"/>
       <source>Output F parameter for G0 (rapid)</source>
       <translation type="unfinished">Output F parameter for G0 (rapid)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
+      <location filename="../../../Path/Post/Processor.py" line="759"/>
       <source>Whether to output the F parameter for G0 (rapid moves)</source>
       <translation type="unfinished">Whether to output the F parameter for G0 (rapid moves)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
+      <location filename="../../../Path/Post/Processor.py" line="767"/>
       <source>Output non-engaging moves at the no-engagement feed rate</source>
       <translation type="unfinished">Output non-engaging moves at the no-engagement feed rate</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
+      <location filename="../../../Path/Post/Processor.py" line="772"/>
       <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
       <translation type="unfinished">Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
+      <location filename="../../../Path/Post/Processor.py" line="2131"/>
       <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
       <translation type="unfinished">{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
+      <location filename="../../../Path/Post/Processor.py" line="2133"/>
       <source>the Job</source>
       <translation type="unfinished">the Job</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
+      <location filename="../../../Path/Post/Processor.py" line="2152"/>
       <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
       <translation type="unfinished">{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation type="unfinished">{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
+      <location filename="../../../Path/Post/Processor.py" line="2162"/>
       <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
       <translation type="unfinished">{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
+      <location filename="../../../Path/Post/Processor.py" line="2325"/>
       <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
       <translation type="unfinished">{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
+      <location filename="../../../Path/Post/Processor.py" line="2368"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
       <translation type="unfinished">Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
+      <location filename="../../../Path/Post/Processor.py" line="3510"/>
       <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
       <translation type="unfinished">The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
+      <location filename="../../../Path/Post/Processor.py" line="3530"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3546"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3594"/>
       <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
       <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
+      <location filename="../../../Path/Post/Processor.py" line="3607"/>
       <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
       <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
+      <location filename="../../../Path/Post/Processor.py" line="3634"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
       <translation type="unfinished">Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
+      <location filename="../../../Path/Post/Processor.py" line="3646"/>
       <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
       <translation type="unfinished">Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
+      <location filename="../../../Path/Post/Processor.py" line="3791"/>
       <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
       <translation type="unfinished"> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
+      <location filename="../../../Path/Post/Processor.py" line="4139"/>
       <source>S parameter is required for a tapping operation</source>
       <translation type="unfinished">S parameter is required for a tapping operation</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
+      <location filename="../../../Path/Post/Processor.py" line="4147"/>
       <source>S parameter must be &gt; 0 for a tapping operation</source>
       <translation type="unfinished">S parameter must be &gt; 0 for a tapping operation</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
+      <location filename="../../../Path/Post/Processor.py" line="4378"/>
       <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
       <translation type="unfinished">{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</translation>
     </message>
@@ -10650,47 +10655,47 @@ Spindle_Control: Any M3/M5 commands are output as-is.</translation>
       <translation type="unfinished">Generic Sheet Cutting post processor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
       <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
       <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
       <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
       <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
       <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
       <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
       <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
       <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
       <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
       <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
       <source>Haas post processor</source>
       <translation type="unfinished">Haas post processor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
       <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
       <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
       <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
       <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
     </message>
@@ -11070,47 +11075,52 @@ The feed is pitch times spindle speed in either case</translation>
       <translation type="unfinished">Sequence numbers would reach N{last}; a Dynapath stops at N{max}. Turn line numbers off, lower the increment, or split the output.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
       <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
       <translation type="unfinished">G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
       <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
       <translation type="unfinished">The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
       <source>Path Blending Mode</source>
       <translation>பாதை கலப்பு முறை</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
       <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
       <translation>பாதை கலப்பு முறை: EXACT_PATH (G61) ஒவ்வொரு புள்ளியிலும் நிறுத்தப்படும், EXACT_STOP (G61.1) பாதை முனைகளில் நிறுத்தப்படும், BLEND (G64) மென்மையான இயக்கத்தை அனுமதிக்கிறது</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
       <source>Blend Tolerance</source>
       <translation>சகிப்புத்தன்மையை கலக்கவும்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
       <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
       <translation>BLEND பயன்முறைக்கான சகிப்புத்தன்மை (P மதிப்பு): 0 = சகிப்புத்தன்மை இல்லை (G64), &gt;0 = சகிப்புத்தன்மை (G64 P-), தற்போதைய அலகுகளில்</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
       <source>Tilted work plane: kinematics select</source>
       <translation type="unfinished">Tilted work plane: kinematics select</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
       <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
       <translation type="unfinished">A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
       <source>LinuxCNC post processor</source>
       <translation>LinuxCNC போச்ட் செயலி</translation>
     </message>
@@ -12054,17 +12064,17 @@ Several operations can be used with identical tool controller and coolant mode</
       <translation type="unfinished">(Legacy post-processor)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
+      <location filename="../../../Path/Post/Processor.py" line="3411"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
       <translation type="unfinished">&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
+      <location filename="../../../Path/Post/Processor.py" line="3423"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
       <translation type="unfinished">&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
+      <location filename="../../../Path/Post/Processor.py" line="3447"/>
       <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
       <translation type="unfinished">Machine defines {} toolheads; spindle speed was not checked against their limits</translation>
     </message>
@@ -14467,7 +14477,7 @@ You can enable feature Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1205"/>
       <source>Rotation Strategy</source>
       <translation type="unfinished">Rotation Strategy</translation>
     </message>
@@ -14478,8 +14488,8 @@ You can enable feature Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1359"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1508"/>
       <source>Role</source>
       <translation>பங்கு</translation>
     </message>
@@ -14490,15 +14500,15 @@ You can enable feature Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1383"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1532"/>
       <source>Sequence</source>
       <translation>வரிசை</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1470"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1612"/>
       <source>Joint Origin</source>
       <translation>கூட்டு தோற்றம்</translation>
     </message>
@@ -14509,19 +14519,19 @@ You can enable feature Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1625"/>
       <source>Solution Preference</source>
       <translation>தீர்வு விருப்பம்</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1633"/>
       <source>Allow Flip</source>
       <translation>புரட்டலை அனுமதிக்கவும்</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1655"/>
       <source>Wrap Strategy</source>
       <translation>மடக்கு உத்தி</translation>
     </message>
@@ -14588,7 +14598,7 @@ You can enable feature Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2452"/>
       <source>Edit as Text</source>
       <translation>உரையாக திருத்து</translation>
     </message>
@@ -14701,164 +14711,164 @@ You can enable feature Close Open Path</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation type="unfinished">Post transform (not available yet)</translation>
+      <source>Post transform</source>
+      <translation type="unfinished">Post transform</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1214"/>
       <source>Notes</source>
       <translation>குறிப்புகள்</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1220"/>
       <source>Axes</source>
       <translation>அச்சுகள்</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1248"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1249"/>
       <source>Add Toolhead</source>
       <translation>டூல்எட் சேர்க்கவும்</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1374"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1523"/>
       <source>Parent</source>
       <translation>பெற்றோர்</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
       <source>Direction</source>
       <translation>திசை</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1412"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1540"/>
       <source>Min Limit</source>
       <translation>குறைந்தபட்ச வரம்பு</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1422"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1547"/>
       <source>Max Limit</source>
       <translation>அதிகபட்ச வரம்பு</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1432"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1556"/>
       <source>Max Velocity</source>
       <translation>அதிகபட்ச விரைவு</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
       <source>Rotation Axis</source>
       <translation>சுழற்சி அச்சு</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
       <source>Prefer Positive</source>
       <translation>நேர்மறையை விரும்பு</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2021"/>
       <source>Postprocessor Selection</source>
       <translation>பிந்தைய செயலி தேர்வு</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2031"/>
       <source>Select the postprocessor file for this machine</source>
       <translation>இந்த இயந்திரத்திற்கான பிந்தைய செயலி கோப்பைத் தேர்ந்தெடுக்கவும்</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2057"/>
       <source>Post Processor:</source>
       <translation>அஞ்சல் செயலி:</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2063"/>
       <source>Postprocessor Configuration</source>
       <translation>பிந்தைய செயலி கட்டமைப்பு</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2457"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2619"/>
       <source>JSON Error</source>
       <translation>சாதொபொகு பிழை</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2458"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2515"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2620"/>
       <source>Invalid JSON: {}</source>
       <translation>தவறான JSON: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2463"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2626"/>
       <source>Error</source>
       <translation>பிழை</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2464"/>
       <source>Failed to parse data: {}</source>
       <translation>தரவை அலசுவதில் தோல்வி: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2477"/>
       <source>Edit as Form</source>
       <translation>படிவமாக திருத்தவும்</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2483"/>
       <source>Failed to generate JSON: {}</source>
       <translation>சாதொபொகு ஐ உருவாக்க முடியவில்லை: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2514"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2537"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2553"/>
       <source>Validation</source>
       <translation type="unfinished">Validation</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2522"/>
       <source>This machine does not load: {}</source>
       <translation type="unfinished">This machine does not load: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2538"/>
       <source>No problems found.</source>
       <translation type="unfinished">No problems found.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2544"/>
       <source>{} error(s) and {} warning(s) found.</source>
       <translation type="unfinished">{} error(s) and {} warning(s) found.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2549"/>
       <source>{} warning(s) found.</source>
       <translation type="unfinished">{} warning(s) found.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2593"/>
       <source>Duplicate Machine Name</source>
       <translation>இயந்திரத்தின் பெயர் நகல்</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2597"/>
       <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
       <translation>&apos;{}&apos; என்ற பெயரில் ஒரு இயந்திரம் ஏற்கனவே உள்ளது. தயவுசெய்து வேறு பெயரைத் தேர்ந்தெடுக்கவும்.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2627"/>
       <source>Failed to save: {}</source>
       <translation>சேமிக்க முடியவில்லை: {}</translation>
     </message>

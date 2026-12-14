@@ -352,7 +352,7 @@ sera lancée.</translation>
     <message>
       <location filename="../../TaskMassProperties.ui" line="200"/>
       <source>Density</source>
-      <translation>Densité</translation>
+      <translation>Masse volumique</translation>
     </message>
     <message>
       <location filename="../../TaskMassProperties.ui" line="214"/>

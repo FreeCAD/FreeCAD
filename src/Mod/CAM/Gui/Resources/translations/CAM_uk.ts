@@ -10149,393 +10149,398 @@ This will not delete the toolbits contained within it.</source>
       <translation>Вістря {diameter}, конусність {taper_angle}, конічна кульова фреза, зубів: {flutes}, різальна кромка {cutting_edge_height}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
+      <location filename="../../../Path/Post/Processor.py" line="444"/>
       <source>File Extension</source>
       <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
       <translation>Розширення файлу</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
+      <location filename="../../../Path/Post/Processor.py" line="450"/>
       <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
       <translation>Типове розширення вихідних файлів (без крапки). Поширені розширення: nc, gcode, tap, ngc, sbp тощо.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
+      <location filename="../../../Path/Post/Processor.py" line="456"/>
       <source>Tool Radius Compensation (G41/G42)</source>
       <translation>Корекція радіуса інструмента (G41/G42)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
+      <location filename="../../../Path/Post/Processor.py" line="462"/>
       <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
       <translation>Увімкніть, якщо цей постпроцесор підтримує команди корекції радіуса інструмента G41/G42. Коли увімкнено, постпроцесор може виводити коди корекції на радіус різця.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
+      <location filename="../../../Path/Post/Processor.py" line="468"/>
       <source>Supported G-code Commands</source>
       <translation>Підтримувані команди G-коду</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
+      <location filename="../../../Path/Post/Processor.py" line="474"/>
       <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
       <translation>Список команд G-коду, які підтримує цей постпроцесор (по одній у рядку). Команди, яких немає в списку, буде відфільтровано або вони спричинять попередження.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
+      <location filename="../../../Path/Post/Processor.py" line="480"/>
       <source>Ignore G-code Commands</source>
       <translation>Ігноровані команди G-коду</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
+      <location filename="../../../Path/Post/Processor.py" line="487"/>
       <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
       <translation>Список команд G-коду, які цей постпроцесор допускає, але ігнорує (по одній у рядку). Команди з цього списку буде відфільтровано.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
+      <location filename="../../../Path/Post/Processor.py" line="493"/>
       <source>Drill Cycles to Translate</source>
       <translation>Цикли свердління для перетворення</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
+      <location filename="../../../Path/Post/Processor.py" line="500"/>
       <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
       <translation>Список команд циклів свердління, які слід перетворювати на переміщення G0/G1 (по одній у рядку). Стандартні цикли свердління: {', '.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Залиште порожнім, якщо постпроцесор підтримує цикли свердління безпосередньо.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
+      <location filename="../../../Path/Post/Processor.py" line="506"/>
       <source>Preamble</source>
       <translation>Преамбула</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
+      <location filename="../../../Path/Post/Processor.py" line="510"/>
       <source>G-code commands inserted at the start of the program after the header.</source>
       <translation>Команди G-коду, що вставляються на початку програми після заголовка.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
+      <location filename="../../../Path/Post/Processor.py" line="516"/>
       <source>Postamble</source>
       <translation>Постамбула</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
+      <location filename="../../../Path/Post/Processor.py" line="518"/>
       <source>G-code commands inserted at the end of the program.</source>
       <translation>Команди G-коду, що вставляються наприкінці програми.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
+      <location filename="../../../Path/Post/Processor.py" line="524"/>
       <source>Safety Block</source>
       <translation>Блок безпеки</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
+      <location filename="../../../Path/Post/Processor.py" line="529"/>
       <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
       <translation>Команди безпеки для повернення верстата у відомий безпечний стан (наприклад, G40, G49, G80).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
+      <location filename="../../../Path/Post/Processor.py" line="535"/>
       <source>Pre-Job</source>
       <translation>Перед завданням</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
+      <location filename="../../../Path/Post/Processor.py" line="537"/>
       <source>G-code commands inserted before each Job.</source>
       <translation>Команди G-коду, що вставляються перед кожним завданням.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
+      <location filename="../../../Path/Post/Processor.py" line="543"/>
       <source>Post-Job</source>
       <translation>Після завдання</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
+      <location filename="../../../Path/Post/Processor.py" line="545"/>
       <source>G-code commands inserted after each Job.</source>
       <translation>Команди G-коду, що вставляються після кожного завдання.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
+      <location filename="../../../Path/Post/Processor.py" line="551"/>
       <source>Pre-Fixture</source>
       <translation>Перед зміною системи координат</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
+      <location filename="../../../Path/Post/Processor.py" line="553"/>
       <source>G-code commands inserted before fixture change.</source>
       <translation>Команди G-коду, що вставляються перед зміною робочої системи координат.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
+      <location filename="../../../Path/Post/Processor.py" line="559"/>
       <source>Post-Fixture</source>
       <translation>Після зміни системи координат</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
+      <location filename="../../../Path/Post/Processor.py" line="561"/>
       <source>G-code commands inserted after fixture change.</source>
       <translation>Команди G-коду, що вставляються після зміни робочої системи координат.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
+      <location filename="../../../Path/Post/Processor.py" line="567"/>
       <source>Pre-Operation</source>
       <translation>Перед операцією</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
+      <location filename="../../../Path/Post/Processor.py" line="569"/>
       <source>G-code commands inserted before each operation.</source>
       <translation>Команди G-коду, що вставляються перед кожною операцією.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
+      <location filename="../../../Path/Post/Processor.py" line="575"/>
       <source>Post-Operation</source>
       <translation>Після операції</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
       <source>G-code commands inserted after each operation.</source>
       <translation>Команди G-коду, що вставляються після кожної операції.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <location filename="../../../Path/Post/Processor.py" line="583"/>
       <source>Pre-Tool Change</source>
       <translation>Перед зміною інструмента</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
+      <location filename="../../../Path/Post/Processor.py" line="585"/>
       <source>G-code commands inserted before tool changes.</source>
       <translation>Команди G-коду, що вставляються перед зміною інструмента.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
+      <location filename="../../../Path/Post/Processor.py" line="591"/>
       <source>Post-Tool Change</source>
       <translation>Після зміни інструмента</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <location filename="../../../Path/Post/Processor.py" line="596"/>
       <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
       <translation>G-код, що виконується одразу після зміни інструмента (M6), до ввімкнення шпинделя. Використовуйте для власної процедури зміщення довжини інструмента, власної корекції на радіус різця або зворотного руху перед запуском шпинделя.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
       <source>Tool Return after tool changes</source>
       <translation>Повернення інструмента після зміни</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
+      <location filename="../../../Path/Post/Processor.py" line="607"/>
       <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
       <translation>G-код, що виконується одразу після ввімкнення шпинделя після зміни інструмента.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
       <source>Pre-Rotary Move</source>
       <translation>Перед поворотом осі</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
+      <location filename="../../../Path/Post/Processor.py" line="623"/>
       <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
       <translation>Команди G-коду, що вставляються перед рухом поворотних осей: перед поворотним позиціюванням і перед оголошенням нахиленої робочої площини, коли система ЧПК позиціює осі сама. Розмістіть тут переміщення, що виводять інструмент від деталі, у координатах верстата (наприклад, G53 G0 Z0); висота переходу операції вимірюється в її власній робочій площині й нічого не каже про інструмент під час повороту столу.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
       <source>Post-Rotary Move</source>
       <translation>Після повороту осі</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
       <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
       <translation>Команди G-коду, що вставляються після руху поворотних осей, а також після оголошення нахиленої робочої площини й вирівнювання за нею.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <location filename="../../../Path/Post/Processor.py" line="641"/>
       <source>Tilted work plane: control positions the rotaries</source>
       <translation>Нахилена робоча площина: ЧПК позиціює поворотні осі</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
+      <location filename="../../../Path/Post/Processor.py" line="647"/>
       <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
       <translation>Команда площини сама позиціює поворотні осі (G53.1, TURN). Якщо вимкнено, програма повертає їх поворотним переміщенням перед оголошенням площини.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
       <source>Tilted work plane: declare</source>
       <translation>Нахилена робоча площина: оголошення</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
+      <location filename="../../../Path/Post/Processor.py" line="660"/>
       <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
       <translation>Рядок, що оголошує нахилену робочу площину, де {x} {y} {z} — початок площини, а {a1} {a2} {a3} — кути команди площини. Порожньо — використовується власна форма команди площини.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
+      <location filename="../../../Path/Post/Processor.py" line="666"/>
       <source>Tilted work plane: align</source>
       <translation>Нахилена робоча площина: вирівнювання</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
+      <location filename="../../../Path/Post/Processor.py" line="672"/>
       <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
       <translation>Рядок, що спрямовує інструмент уздовж оголошеної площини, коли ЧПК позиціює поворотні осі сама. Порожньо — використовується власна форма команди площини.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
+      <location filename="../../../Path/Post/Processor.py" line="678"/>
       <source>Tilted work plane: cancel</source>
       <translation>Нахилена робоча площина: скасування</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
+      <location filename="../../../Path/Post/Processor.py" line="684"/>
       <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
       <translation>Рядок, що скасовує оголошену площину. Порожньо — використовується власна форма команди площини.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
+      <location filename="../../../Path/Post/Processor.py" line="690"/>
       <source>Show Pre-processing Dialogs</source>
       <translation>Показувати діалоги попередньої обробки</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
+      <location filename="../../../Path/Post/Processor.py" line="696"/>
       <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
       <translation>Показувати інтерактивні діалоги під час постобробки. Вимкніть для автоматизованої роботи або тестування.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
+      <location filename="../../../Path/Post/Processor.py" line="702"/>
       <source>Generated Parameter Order for GCode</source>
       <translation>Згенерований порядок параметрів G-коду</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
+      <location filename="../../../Path/Post/Processor.py" line="704"/>
       <source>Generated Parameter Order for GCode for output</source>
       <translation>Згенерований порядок параметрів G-коду для виводу</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
+      <location filename="../../../Path/Post/Processor.py" line="710"/>
       <source>TLO after tool-change</source>
       <translation>TLO після зміни інструмента</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
+      <location filename="../../../Path/Post/Processor.py" line="715"/>
       <source>Output a G43 TLO after tool-change</source>
       <translation>Виводити G43 TLO після зміни інструмента</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
+      <location filename="../../../Path/Post/Processor.py" line="721"/>
       <source>Axis precision in output</source>
       <translation>Точність осей у виводі</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
+      <location filename="../../../Path/Post/Processor.py" line="726"/>
       <source>Decimals of precision for axis motion</source>
       <translation>Кількість знаків після коми для руху осей</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
+      <location filename="../../../Path/Post/Processor.py" line="732"/>
       <source>Feedrate precision in output</source>
       <translation>Точність подачі у виводі</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
       <source>Decimals of precision for feedrate (F)</source>
       <translation>Кількість знаків після коми для подачі (F)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <location filename="../../../Path/Post/Processor.py" line="743"/>
       <source>Spindle-speed precision in output</source>
       <translation>Точність частоти обертання шпинделя у виводі</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
+      <location filename="../../../Path/Post/Processor.py" line="748"/>
       <source>Decimals of precision for spindle-speed</source>
       <translation>Кількість знаків після коми для частоти обертання шпинделя</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
+      <location filename="../../../Path/Post/Processor.py" line="754"/>
       <source>Output F parameter for G0 (rapid)</source>
       <translation>Виводити параметр F для G0 (прискорене переміщення)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
+      <location filename="../../../Path/Post/Processor.py" line="759"/>
       <source>Whether to output the F parameter for G0 (rapid moves)</source>
       <translation>Чи виводити параметр F для G0 (прискорених переміщень)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
+      <location filename="../../../Path/Post/Processor.py" line="767"/>
       <source>Output non-engaging moves at the no-engagement feed rate</source>
       <translation>Виводити переміщення поза матеріалом з подачею поза матеріалом</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
+      <location filename="../../../Path/Post/Processor.py" line="772"/>
       <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
       <translation>Для операцій з "No-Engagement Feedrate" деякі G0 стають G1</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
+      <location filename="../../../Path/Post/Processor.py" line="2131"/>
       <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
       <translation>{op} лежить на нахиленій робочій площині, а {machine} не має поворотних осей, щоб спрямувати інструмент уздовж неї. Без поворотних осей робоча площина має бути паралельною столу.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
+      <location filename="../../../Path/Post/Processor.py" line="2133"/>
       <source>the Job</source>
       <translation>завдання</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
+      <location filename="../../../Path/Post/Processor.py" line="2152"/>
       <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
       <translation>{op} лежить на нахиленій робочій площині, а верстат '{machine}' не вказує, як він обробляє поворот. Задайте його стратегію повороту в редакторі верстата: DWO для ЧПК з динамічними робочими зміщеннями, TWP — для ЧПК з командою нахиленої робочої площини.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation>{op} лежить на нахиленій робочій площині, а верстат '{machine}' оголошує стратегію пост-перетворення, яка ще недоступна.</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
+      <location filename="../../../Path/Post/Processor.py" line="2162"/>
       <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
       <translation>{op} лежить на нахиленій робочій площині, а цей постпроцесор не може виводити стратегію {strategy}, оголошену верстатом '{machine}'.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
+      <location filename="../../../Path/Post/Processor.py" line="2325"/>
       <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
       <translation>{op} лежить на робочій площині '{plane}', до якої верстат '{machine}' не може повернутися: {reason}. Межі його поворотних осей: {limits}.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
+      <location filename="../../../Path/Post/Processor.py" line="2368"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
       <translation>Робоча площина '{plane}' називає своєю системою координат '{fixture}', яка не є робочою системою координат (G54-G59.9 або G54.1 Pn).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
+      <location filename="../../../Path/Post/Processor.py" line="3510"/>
       <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
       <translation>Поворотні осі рухаються між операціями, а властивість Pre-Rotary Move верстата '{machine}' порожня. Розмістіть там переміщення, що виводять інструмент від деталі, у координатах верстата (наприклад, G53 G0 Z0).</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
+      <location filename="../../../Path/Post/Processor.py" line="3530"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3546"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3594"/>
       <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
       <translation type="unfinished">&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
+      <location filename="../../../Path/Post/Processor.py" line="3607"/>
       <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
       <translation type="unfinished">Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
+      <location filename="../../../Path/Post/Processor.py" line="3634"/>
       <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
       <translation>Робоча площина '{plane}' називає своєю системою координат '{fixture}', яка не є робочою системою координат (G54-G59.9 або G54.1 Pn). Постпроцесор її не прийме.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
+      <location filename="../../../Path/Post/Processor.py" line="3646"/>
       <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
       <translation>Робоча площина '{plane}' вибирає {fixture}, яка також є однією з робочих систем координат, для яких завдання повторює програму. Усередині кожного повторення діє вибір площини.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
+      <location filename="../../../Path/Post/Processor.py" line="3791"/>
       <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
       <translation> (в операції 'Власний' зніміть позначку 'Постобробка виводу' або поставте '!' перед конкретною командою)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
+      <location filename="../../../Path/Post/Processor.py" line="4139"/>
       <source>S parameter is required for a tapping operation</source>
       <translation>Для операції нарізання різьби потрібен параметр S</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
+      <location filename="../../../Path/Post/Processor.py" line="4147"/>
       <source>S parameter must be &gt; 0 for a tapping operation</source>
       <translation>Для операції нарізання різьби параметр S має бути &gt; 0</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
+      <location filename="../../../Path/Post/Processor.py" line="4378"/>
       <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
       <translation>{op} лежить на нахиленій робочій площині. Застарілий постпроцесор '{post}' не вміє позиціювати поворотний верстат; виберіть постпроцесор поточного типу.</translation>
     </message>
@@ -10650,47 +10655,47 @@ Spindle_Control: усі команди M3/M5 виводяться без змі�
       <translation>Загальний постпроцесор для листового різання</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
       <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
       <translation type="unfinished">G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
       <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
       <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
       <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
       <translation type="unfinished">The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
       <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
       <translation type="unfinished">The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
       <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
       <translation type="unfinished">Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
       <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
       <translation type="unfinished">Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
       <source>Haas post processor</source>
       <translation type="unfinished">Haas post processor</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
       <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
       <translation type="unfinished">{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
       <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
       <translation type="unfinished">The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</translation>
     </message>
@@ -11070,47 +11075,52 @@ The feed is pitch times spindle speed in either case</translation>
       <translation>Номери кадрів досягли б N{last}; Dynapath зупиняється на N{max}. Вимкніть номери рядків, зменште крок або розділіть вивід.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
       <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
       <translation>G-код, що вставляється перед рухом поворотних осей і перед вирівнюванням за нахиленою робочою площиною командою G53.1. Розмістіть тут переміщення, що виводять інструмент від деталі, у координатах верстата: G53 G0 Z0 піднімає вершину інструмента до нуля Z верстата; з кінематикою з pull request LinuxCNC #4374 G53.5 G0 Z0 паркує повзун Z незалежно від положення головки. Якщо порожньо, перед поворотом столу ніщо не відводить інструмент від деталі, про що повідомляє перевірка завдання.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
       <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
       <translation>Рядок, що спрямовує інструмент уздовж нормалі оголошеної площини. Порожньо — G53.1, що рухає лише поворотні осі й дає вершині інструмента відхилятися: G53.1 P1 або P2 вибирає одну з двох поз, Q1 дозволяє брати участь столу. G53.6 натомість утримує центральну точку інструмента на місці.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
       <source>Path Blending Mode</source>
       <translation>Режим згладжування траєкторії</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
       <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
       <translation>Режим згладжування траєкторії: EXACT_PATH (G61) зупиняється в кожній точці, EXACT_STOP (G61.1) зупиняється на кінцях траєкторії, BLEND (G64) дає плавний рух</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
       <source>Blend Tolerance</source>
       <translation>Допуск згладжування</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
       <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
       <translation>Допуск для режиму BLEND (значення P): 0 = без допуску (G64), &gt;0 = допуск (G64 P-), у поточних одиницях</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
       <source>Tilted work plane: kinematics select</source>
       <translation>Нахилена робоча площина: вибір кінематики</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
       <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
       <translation>Рядок, що виводиться після преамбули, коли завдання має операцію на нахиленій робочій площині. G53.1 потребує типу кінематики, системи координат якого описують верстат; на перемикному модулі, що запускається з тотожною кінематикою, сюди ставиться G12.1 P1.</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
       <source>LinuxCNC post processor</source>
       <translation>Постпроцесор LinuxCNC</translation>
     </message>
@@ -12054,17 +12064,17 @@ Several operations can be used with identical tool controller and coolant mode</
       <translation>(Застарілий постпроцесор)</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
+      <location filename="../../../Path/Post/Processor.py" line="3411"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
       <translation>'{}' задає частоту обертання шпинделя {} об/хв, нижчу за мінімум верстата {} об/хв</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
+      <location filename="../../../Path/Post/Processor.py" line="3423"/>
       <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
       <translation>'{}' задає частоту обертання шпинделя {} об/хв, вищу за максимум верстата {} об/хв</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
+      <location filename="../../../Path/Post/Processor.py" line="3447"/>
       <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
       <translation>Верстат визначає {} головок; частоту обертання шпинделя не перевірено щодо їхніх меж</translation>
     </message>
@@ -14467,7 +14477,7 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1205"/>
       <source>Rotation Strategy</source>
       <translation>Стратегія повороту</translation>
     </message>
@@ -14478,8 +14488,8 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1359"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1508"/>
       <source>Role</source>
       <translation>Роль</translation>
     </message>
@@ -14490,15 +14500,15 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1383"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1532"/>
       <source>Sequence</source>
       <translation>Послідовність</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1470"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1612"/>
       <source>Joint Origin</source>
       <translation>Початок шарніра</translation>
     </message>
@@ -14509,19 +14519,19 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1625"/>
       <source>Solution Preference</source>
       <translation>Перевага розв'язку</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1633"/>
       <source>Allow Flip</source>
       <translation>Дозволити перевертання</translation>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1655"/>
       <source>Wrap Strategy</source>
       <translation>Стратегія згортання</translation>
     </message>
@@ -14588,7 +14598,7 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2452"/>
       <source>Edit as Text</source>
       <translation>Редагувати як текст</translation>
     </message>
@@ -14701,164 +14711,164 @@ You can enable feature Close Open Path</source>
     </message>
     <message>
       <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation>Пост-перетворення (ще недоступне)</translation>
+      <source>Post transform</source>
+      <translation type="unfinished">Post transform</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation>Як ЧПК виконує операцію на нахиленій робочій площині. DWO: постпроцесор задає поворотні осі, а ЧПК застосовує зміщення точки повороту. TWP: постпроцесор оголошує площину, а ЧПК позиціює поворотні осі. Верстат з поворотними осями без стратегії не може виконати постобробку такої операції. Команда оголошення площини визначається постпроцесором.</translation>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1214"/>
       <source>Notes</source>
       <translation>Примітки</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1220"/>
       <source>Axes</source>
       <translation>Осі</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1248"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1249"/>
       <source>Add Toolhead</source>
       <translation>Додати головку</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1374"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1523"/>
       <source>Parent</source>
       <translation>Батьківський</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
       <source>Direction</source>
       <translation>Напрямок</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1412"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1540"/>
       <source>Min Limit</source>
       <translation>Мін. межа</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1422"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1547"/>
       <source>Max Limit</source>
       <translation>Макс. межа</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1432"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1556"/>
       <source>Max Velocity</source>
       <translation>Макс. швидкість</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
       <source>Rotation Axis</source>
       <translation>Вісь обертання</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
       <source>Prefer Positive</source>
       <translation>Перевага додатних</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2021"/>
       <source>Postprocessor Selection</source>
       <translation>Вибір постпроцесора</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2031"/>
       <source>Select the postprocessor file for this machine</source>
       <translation>Виберіть файл постпроцесора для цього верстата</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2057"/>
       <source>Post Processor:</source>
       <translation>Постпроцесор:</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2063"/>
       <source>Postprocessor Configuration</source>
       <translation>Конфігурація постпроцесора</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2457"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2619"/>
       <source>JSON Error</source>
       <translation>Помилка JSON</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2458"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2515"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2620"/>
       <source>Invalid JSON: {}</source>
       <translation>Некоректний JSON: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2463"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2626"/>
       <source>Error</source>
       <translation>Помилка</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2464"/>
       <source>Failed to parse data: {}</source>
       <translation>Не вдалося розібрати дані: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2477"/>
       <source>Edit as Form</source>
       <translation>Редагувати як форму</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2483"/>
       <source>Failed to generate JSON: {}</source>
       <translation>Не вдалося згенерувати JSON: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2514"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2521"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2537"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2553"/>
       <source>Validation</source>
       <translation>Перевірка</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2522"/>
       <source>This machine does not load: {}</source>
       <translation>Цей верстат не завантажується: {}</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2538"/>
       <source>No problems found.</source>
       <translation>Проблем не знайдено.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2544"/>
       <source>{} error(s) and {} warning(s) found.</source>
       <translation>Знайдено помилок: {}, попереджень: {}.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2549"/>
       <source>{} warning(s) found.</source>
       <translation>Знайдено попереджень: {}.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2593"/>
       <source>Duplicate Machine Name</source>
       <translation>Дублікат назви верстата</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2597"/>
       <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
       <translation>Верстат з назвою '{}' уже існує. Виберіть іншу назву.</translation>
     </message>
     <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2627"/>
       <source>Failed to save: {}</source>
       <translation>Не вдалося зберегти: {}</translation>
     </message>

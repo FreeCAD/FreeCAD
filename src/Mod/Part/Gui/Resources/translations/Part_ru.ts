@@ -4383,12 +4383,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="139"/>
       <source>Applies these tessellation settings to all objects in currently open documents</source>
-      <translation type="unfinished">Applies these tessellation settings to all objects in currently open documents</translation>
+      <translation>Применяет эти параметры тесселяции ко всем объектам в открытых документах</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="142"/>
       <source>Apply to Open Documents</source>
-      <translation type="unfinished">Apply to Open Documents</translation>
+      <translation>Применить к открытым документам</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPartImp.cpp" line="94"/>
@@ -4621,17 +4621,17 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="58"/>
       <source>Refines Part Boolean results by removing redundant edges and merging adjacent faces</source>
-      <translation type="unfinished">Refines Part Boolean results by removing redundant edges and merging adjacent faces</translation>
+      <translation>Уточняет результат булевых операций Part, удаляя лишние рёбра и объединяя смежные грани</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="80"/>
       <source>Automatic refinement of Part Design features</source>
-      <translation type="unfinished">Automatic refinement of Part Design features</translation>
+      <translation>Автоматическое уточнение элементов Part Design</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="83"/>
       <source>Refines Part Design features after creation by removing unnecessary edges</source>
-      <translation type="unfinished">Refines Part Design features after creation by removing unnecessary edges</translation>
+      <translation>Уточняет элементы Part Design после создания, удаляя лишние рёбра</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="108"/>
@@ -5065,7 +5065,7 @@ the sketch plane's normal vector will be used</source>
     <message>
       <location filename="../../Mirroring.ui" line="166"/>
       <source>Mirror plane reference</source>
-      <translation>Привязка плоскости симметрии</translation>
+      <translation>Опорная плоскость симметрии</translation>
     </message>
     <message>
       <location filename="../../Mirroring.cpp" line="236"/>
@@ -5080,7 +5080,7 @@ the sketch plane's normal vector will be used</source>
     <message>
       <location filename="../../Mirroring.cpp" line="319"/>
       <source>No such document '%1'.</source>
-      <translation>Нет такого документа '%1'.</translation>
+      <translation>Такого документа нет '%1'.</translation>
     </message>
   </context>
   <context>
@@ -6242,12 +6242,12 @@ Continue?</source>
     <message>
       <location filename="../../Command.cpp" line="2545"/>
       <source>Select at most one object to array.</source>
-      <translation type="unfinished">Select at most one object to array.</translation>
+      <translation>Выберите не более одного объекта для создания массива.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2555"/>
       <source>Select one object from the active document.</source>
-      <translation type="unfinished">Select one object from the active document.</translation>
+      <translation>Выберите один объект из активного документа.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2274"/>
@@ -7652,12 +7652,12 @@ Overlapping volumes of the shapes will be removed.</source>
   <context>
     <name>Part::FaceMakerRing</name>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="367"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="369"/>
       <source>Ring facemaker</source>
       <translation>Кольцевая грань</translation>
     </message>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="372"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="374"/>
       <source>Supports making planar faces with holes and holes as faces</source>
       <translation>Поддерживает создание плоских граней с отверстиями и отверстиями в качестве граней</translation>
     </message>
@@ -7843,7 +7843,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="161"/>
       <source>Preview requires a Part-based view provider; none found for %1.</source>
-      <translation type="unfinished">Preview requires a Part-based view provider; none found for %1.</translation>
+      <translation>Для предварительного просмотра требуется поставщик представления на основе Part; для %1 он не найден.</translation>
     </message>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="162"/>
@@ -7870,12 +7870,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
       <source>Linked object</source>
-      <translation type="unfinished">Linked object</translation>
+      <translation>Связанный объект</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
       <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
+      <translation>Выбрать объект</translation>
     </message>
   </context>
   <context>
@@ -7903,7 +7903,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
       <source>Concentric circles</source>
-      <translation type="unfinished">Concentric circles</translation>
+      <translation>Концентрические окружности</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
@@ -7913,17 +7913,17 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
       <source>Start at selected shape</source>
-      <translation type="unfinished">Start at selected shape</translation>
+      <translation>Начать с выбранной формы</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
       <source>Binormal axis</source>
-      <translation type="unfinished">Binormal axis</translation>
+      <translation>Ось бинормали</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
       <source>Flip binormal direction</source>
-      <translation type="unfinished">Flip binormal direction</translation>
+      <translation>Обратить направление бинормали</translation>
     </message>
   </context>
   <context>
@@ -7942,12 +7942,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="36"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>Относительно первого экземпляра</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="46"/>
       <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
+      <translation>Индекс исходной точки</translation>
     </message>
   </context>
   <context>
@@ -7966,7 +7966,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="31"/>
       <source>Spacing mode</source>
-      <translation type="unfinished">Spacing mode</translation>
+      <translation>Режим задания шага</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="41"/>
@@ -7981,72 +7981,72 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="65"/>
       <source>Start offset</source>
-      <translation type="unfinished">Start offset</translation>
+      <translation>Начальное смещение</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="79"/>
       <source>End offset</source>
-      <translation type="unfinished">End offset</translation>
+      <translation>Конечное смещение</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="93"/>
       <source>Reverse path</source>
-      <translation type="unfinished">Reverse path</translation>
+      <translation>Обратить направление траектории</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="100"/>
       <source>Align to path</source>
-      <translation type="unfinished">Align to path</translation>
+      <translation>Ориентировать по траектории</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="107"/>
       <source>Tangent Axis</source>
-      <translation type="unfinished">Tangent Axis</translation>
+      <translation>Ось касательной</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="117"/>
       <source>Flip tangent axis</source>
-      <translation type="unfinished">Flip tangent axis</translation>
+      <translation>Обратить направление оси касательной</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="124"/>
       <source>Vertical axis</source>
-      <translation type="unfinished">Vertical axis</translation>
+      <translation>Вертикальная ось</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="134"/>
       <source>Flip vertical axis</source>
-      <translation type="unfinished">Flip vertical axis</translation>
+      <translation>Обратить направление вертикальной оси</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="141"/>
       <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
+      <translation>Индекс исходной точки</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="151"/>
       <source>Total offset</source>
-      <translation type="unfinished">Total offset</translation>
+      <translation>Суммарное смещение</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.ui" line="161"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>Относительно первого экземпляра</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
       <source>Fixed count</source>
-      <translation type="unfinished">Fixed count</translation>
+      <translation>Фиксированное количество</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
       <source>Fixed spacing</source>
-      <translation type="unfinished">Fixed spacing</translation>
+      <translation>Фиксированный шаг</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
       <source>Fixed count and spacing</source>
-      <translation type="unfinished">Fixed count and spacing</translation>
+      <translation>Фиксированные количество и шаг</translation>
     </message>
     <message>
       <location filename="../../PatternPathParametersWidget.cpp" line="252"/>
@@ -8081,16 +8081,24 @@ Overlapping volumes of the shapes will be removed.</source>
     </message>
   </context>
   <context>
+    <name>Notifications</name>
+    <message>
+      <location filename="../../../App/AttachExtension.cpp" line="767"/>
+      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
+      <translation>Размещение изменено при открытии: версии FreeCAD с 1.1 по 26.3 могли сохранять неверное направление объектов, прикреплённых к опорной линии или оси. Проверьте прикрепление, затем пометьте объекты для пересчёта и выполните пересчёт, чтобы обновить зависимые объекты.</translation>
+    </message>
+  </context>
+  <context>
     <name>PartGui::PatternInstanceControls</name>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="226"/>
       <source>Restores this instance</source>
-      <translation type="unfinished">Restores this instance</translation>
+      <translation>Восстанавливает этот экземпляр</translation>
     </message>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="231"/>
       <source>Suppresses this instance</source>
-      <translation type="unfinished">Suppresses this instance</translation>
+      <translation>Подавляет этот экземпляр</translation>
     </message>
   </context>
   <context>
@@ -8108,7 +8116,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2630"/>
       <source>Creates a concentric circular array of linked objects</source>
-      <translation type="unfinished">Creates a concentric circular array of linked objects</translation>
+      <translation>Создаёт концентрический круговой массив связанных объектов</translation>
     </message>
   </context>
   <context>
@@ -8126,7 +8134,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2665"/>
       <source>Creates an array of linked objects along a path</source>
-      <translation type="unfinished">Creates an array of linked objects along a path</translation>
+      <translation>Создаёт массив связанных объектов вдоль траектории</translation>
     </message>
   </context>
   <context>
@@ -8144,7 +8152,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2700"/>
       <source>Creates an array of linked objects at each point of a sketch or shape</source>
-      <translation type="unfinished">Creates an array of linked objects at each point of a sketch or shape</translation>
+      <translation>Создаёт массив связанных объектов в каждой точке эскиза или формы</translation>
     </message>
   </context>
   <context>
@@ -8162,7 +8170,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2735"/>
       <source>Creates a linear array of linked objects</source>
-      <translation type="unfinished">Creates a linear array of linked objects</translation>
+      <translation>Создаёт линейный массив связанных объектов</translation>
     </message>
   </context>
   <context>
@@ -8180,7 +8188,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2770"/>
       <source>Creates a polar array of linked objects</source>
-      <translation type="unfinished">Creates a polar array of linked objects</translation>
+      <translation>Создаёт полярный массив связанных объектов</translation>
     </message>
   </context>
   <context>
@@ -8193,12 +8201,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2942"/>
       <source>Link Arrays</source>
-      <translation type="unfinished">Link Arrays</translation>
+      <translation>Массивы ссылок</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2943"/>
       <source>Creates link arrays</source>
-      <translation type="unfinished">Creates link arrays</translation>
+      <translation>Создаёт массивы ссылок</translation>
     </message>
   </context>
   <context>
@@ -8229,81 +8237,81 @@ Overlapping volumes of the shapes will be removed.</source>
       <translation>Линейный массив ссылок</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="321"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="351"/>
       <source>Selecting…</source>
       <translation>Выбор…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="327"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="357"/>
       <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
+      <translation>Выбрать объект</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="345"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="375"/>
       <source>Select an object to link</source>
       <translation>Выберите объект для связывания</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="571"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="601"/>
       <source>No reference</source>
-      <translation type="unfinished">No reference</translation>
+      <translation>Нет ссылки</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="577"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="595"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="610"/>
-      <source>Object X-axis</source>
-      <translation type="unfinished">Object X-axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="581"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="598"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="616"/>
-      <source>Object Y-axis</source>
-      <translation type="unfinished">Object Y-axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="587"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="619"/>
-      <source>Object Z-axis</source>
-      <translation type="unfinished">Object Z-axis</translation>
-    </message>
-    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="607"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="640"/>
+      <source>Object X-axis</source>
+      <translation>Ось X объекта</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="611"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="628"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="646"/>
+      <source>Object Y-axis</source>
+      <translation>Ось Y объекта</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="617"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="632"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="649"/>
+      <source>Object Z-axis</source>
+      <translation>Ось Z объекта</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="655"/>
       <source>Select reference…</source>
       <translation>Выберите ориентир…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="754"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="784"/>
       <source>Select connected path edges</source>
-      <translation type="unfinished">Select connected path edges</translation>
+      <translation>Выберите соединённые рёбра траектории</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="757"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="787"/>
       <source>Select a sketch or shape containing points</source>
-      <translation type="unfinished">Select a sketch or shape containing points</translation>
+      <translation>Выберите эскиз или форму, содержащую точки</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="761"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="791"/>
       <source>Select a rotation axis</source>
-      <translation type="unfinished">Select a rotation axis</translation>
+      <translation>Выберите ось вращения</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="763"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="793"/>
       <source>Select a direction reference</source>
-      <translation type="unfinished">Select a direction reference</translation>
+      <translation>Выберите опорный элемент для направления</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="930"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="961"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="944"/>
       <source>Select an object to link.</source>
-      <translation type="unfinished">Select an object to link.</translation>
+      <translation>Выберите объект для создания ссылки.</translation>
     </message>
   </context>
   <context>

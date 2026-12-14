@@ -11481,64 +11481,64 @@ charge des IFC dans FreeCAD, et par conséquent, la prise en charge des IFC est 
 plus d'informations.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>La version d'Ifcopenshell installée dans le système n'a pas pu être analysée.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>La version d'Ifcopenshell installée sur le système produira des fichiers avec cette version de schéma :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>Les objets de construction suivants ne sont inclus dans aucun site. Vous pouvez résoudre ce problème en créant un objet Site, s'il n'en
 existe aucun dans votre modèle, puis en y faisant glisser les objets de construction dans l'arborescence :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>Les objets suivants (éléments de construction dont le rôle IFC est défini comme « niveau de bâtiment ») n'ont été trouvés dans aucun
 bâtiment. Pour résoudre le problème, créer un bâtiment, s'il n'en existe aucun dans le modèle, puis en y glisser-déposer les niveaux du
 bâtiment dans l'arborescence :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>Les objets BIM suivants n'ont pas été trouvés dans aucun niveau du bâtiment (éléments de bâtiment dont le rôle IFC est défini comme
 « niveau du bâtiment »). Pour résoudre le problème, créer un niveau de bâtiment, s'il n'en existe aucun dans le modèle, puis glisser-
 déposer ces objets dans l'arborescence :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>Les objets ci-dessous ont des propriétés de longueur, largeur ou hauteur, mais ces propriétés ne seront pas explicitement exportées
 en IFC. Cela ne pose pas nécessairement de problème, sauf si vous souhaitez exporter ces quantités :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>Pour permettre l'exportation de ces quantités, utiliser l'outil de gestion des quantités IFC par le menu : Gestion → Gérer les quantités IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>Pour ajouter des jeux de propriétés communs à ces objets, utiliser l'outil de gestion des propriétés IFC par le menu : Gestion → Gérer les propriétés IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>Pour corriger les propriétés de ces objets, utiliser l'outil de gestion des propriétés IFC par le menu : Gestion → Gérer les propriétés IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>Un objet supplémentaire, appelé « TinyLinesResult », a été ajouté à ce modèle et sélectionné. Il contient toutes les petites lignes
 détectées, à des fins d'inspection. Veiller à supprimer l'objet TinyLinesResult une fois terminé !</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>Les types suivants n'ont pas été trouvés dans le projet :</translation>
     </message>
@@ -11549,67 +11549,67 @@ détectées, à des fins d'inspection. Veiller à supprimer l'objet TinyLinesRes
       <translation>Effectue le test.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>Les objets BIM suivants ont leur type "Non défini" :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>Les objets suivants ne sont pas des objets BIM :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>Vous pouvez transformer ces objets en objets BIM en utilisant l'outil : Modification → Ajouter un composant.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>Les objets BIM suivants ont une géométrie non valide ou non solide :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>Les objets ci-dessous ont un type IFC défini mais n'ont pas le jeu commun de propriétés associé :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>Les objets ci-dessous ont un jeu de propriétés commun mais ce jeu de propriétés ne contient pas toutes les propriétés nécessaires :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>Vérifier quelles sont les propriétés qu'un certain ensemble de propriétés doit contenir sur %1</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>Les objets BIM suivants n'ont aucun matériau attribué :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>Les objets BIM suivants n'ont pas de code standard défini :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>Les objets BIM suivants ne sont pas des extrusions :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>Les objets BIM suivants ne sont pas des cas standards :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>Les objets ci-dessous ont des lignes plus petites que 1/32 pouce ou 0,79 mm, qui est la plus petite dimension de ligne acceptée par Revit. Ces objets seront refusés lorsqu'ils seront importés dans Revit :</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>Astuce : il est préférable de visualiser les résultats en mode Filaire (menu : Affichage → Style de représentation → Filaire)</translation>
     </message>
@@ -13078,8 +13078,9 @@ Emplacement dans les préférences : &lt;Draft → Textes et Dimensions → Nom 
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt; est absent de votre système. IfcOpenShell est nécessaire pour importer ou exporter des fichiers IFC vers/depuis FreeCAD. Voir &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;cette page wiki&lt;/a&gt; pour en savoir plus, ou &lt;a href="#install"&gt;télécharger et installer-le&lt;/a&gt; directement.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt; est absent de votre système. IfcOpenShell est nécessaire pour importer ou exporter des fichiers IFC vers/depuis FreeCAD.
+Consultez &lt;a href="https://wiki.freecad.org/Arch_IFC/fr"&gt;cette page du wiki&lt;/a&gt; pour en savoir plus, ou &lt;a href="#install"&gt;téléchargez-le et installez-le&lt;/a&gt; directement.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

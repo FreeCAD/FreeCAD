@@ -11346,57 +11346,57 @@ Alt+PgUp chun easbhrú a shíneadhAlt+PgDown chun easbhrú a chrapadhAlt+/ chun 
       <translation>Níl ifcopenshell suiteáilte ar an gcóras nó níl sé ar fáil do FreeCAD. Tá an leabharlann seo freagrach as tacaíocht IFC i FreeCAD, agus dá bhrí sin tá tacaíocht IFC díchumasaithe faoi láthair. Seiceáil %1 chun tuilleadh eolais a fháil.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>Níorbh fhéidir an leagan de Ifcopenshell atá suiteáilte ar an gcóras a pharsáil</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>Ginfidh an leagan de Ifcopenshell atá suiteáilte ar an gcóras comhaid leis an leagan scéime seo:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>Fuarthas amach nach bhfuil na réada foirgnimh seo a leanas san áireamh in aon Suíomh. Is féidir leat an scéal a réiteach trí réad Suímh a chruthú, mura bhfuil aon cheann i do mhúnla, agus na réada foirgnimh a tharraingt agus a scaoileadh isteach ann sa radharc crainn:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>Fuarthas amach nach bhfuil na réada stór foirgnimh seo a leanas (codanna foirgnimh a bhfuil a ról IFC socraithe mar "stór foirgnimh") san áireamh in aon fhoirgneamh. Réitigh an scéal trí réad foirgnimh a chruthú, mura bhfuil aon cheann i láthair sa mhúnla, agus tarraing agus scaoil na réada stór foirgnimh isteach ann sa radharc crainn:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>Fuarthas amach nach bhfuil na réada BIM seo a leanas san áireamh in aon urlár foirgnimh (codanna foirgnimh a bhfuil a ról IFC socraithe mar "urlár foirgnimh"). Réitigh an scéal trí réad urláir foirgnimh a chruthú, mura bhfuil aon cheann i láthair sa mhúnla, agus na réada seo a tharraingt agus a scaoileadh isteach ann sa radharc crainn:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>Tá airíonna faid, leithead nó airde ag na réada thíos, ach ní dhéanfar na hairíonna seo a onnmhairiú go sainráite chuig IFC. Ní fadhb í seo i gcónaí, mura bhfuiltear ag iarraidh na cainníochtaí seo a onnmhairiú:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>Chun onnmhairiú na gcainníochtaí seo a chumasú, bain úsáid as an uirlis bhainisteora cainníochtaí IFC atá suite faoin roghchlár Bainistigh -&gt; Bainistigh Cainníochtaí IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>Chun tacair airíonna coitianta a chur leis na réada seo, bain úsáid as an uirlis bainisteoir airíonna IFC atá suite faoin roghchlár Bainistigh -&gt; Bainistigh Airíonna IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>Chun tacair airíonna na réad seo a shocrú, bain úsáid as an uirlis bainisteoir airíonna IFC atá suite faoin roghchlár Bainistigh -&gt; Bainistigh Airíonna IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>Tá réad breise, ar a dtugtar "TinyLinesResult", curtha leis an tsamhail seo, agus roghnaithe. Tá na línte beaga bídeacha go léir a fuarthas ann, le haghaidh iniúchta. Bí cinnte an réad TinyLinesResult a scriosadh nuair a bheidh tú críochnaithe!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>Ní bhfuarthas na cineálacha seo a leanas sa tionscadal:</translation>
     </message>
@@ -11407,67 +11407,67 @@ Alt+PgUp chun easbhrú a shíneadhAlt+PgDown chun easbhrú a chrapadhAlt+/ chun 
       <translation>Déanann an tástáil</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>Tá an cineál "Gan Sainmhíniú" ag na réada BIM seo a leanas:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>Ní réada BIM iad na réada seo a leanas:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>Is féidir leat na rudaí seo a thiontú ina rudaí BIM trí úsáid a bhaint as an uirlis Modify -&gt; Add Component.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>Tá geoiméadracht neamhbhailí nó neamh-sholadach ag na réada BIM seo a leanas:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>Tá cineál IFC sainithe ag na réada thíos ach níl an tacar airíonna coiteanna gaolmhara acu:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>Tá tacar airíonna coiteann ag na réada thíos ach níl na hairíonna riachtanacha go léir sa tacar airíonna sin:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>Fíoraigh cé na hairíonna a chaithfidh a bheith i sraith airíonna áirithe ar %1</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>Níl aon ábhar curtha i leith na réada BIM seo a leanas:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>Níl aon chód caighdeánach sainithe ag na réada BIM seo a leanas:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>Ní easbhrúiteáin iad na réada BIM seo a leanas:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>Ní cásanna caighdeánacha iad na réada BIM seo a leanas:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>Tá línte níos lú ná 1/32 orlach nó 0.79 mm ag na réada thíos, arb é an méid líne is lú a nglacann Revit leis. Caithfear na réada seo amach nuair a allmhairítear isteach i Revit iad:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>Leid: Is fearr a fheictear na torthaí i mód Sreangfhráma (roghchlár Amharc -&gt; Stíl Tarraingthe -&gt; Sreangfhráma)</translation>
     </message>
@@ -12916,8 +12916,8 @@ Seiceáil do shuiteáil FreeCAD nó cuir teimpléad saincheaptha ar fáil faoin 
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>Tá &lt;b&gt;IfcOpenShell&lt;/b&gt; ar iarraidh ar do chóras. Tá IfcOpenShell ag teastáil chun comhaid IFC a allmhairiú nó a easpórtáil chuig/ó FreeCAD. Seiceáil &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;an leathanach vicí seo&lt;/a&gt; le tuilleadh eolais a fháil, nó &lt;a href="#install"&gt;íoslódáil agus suiteáil é&lt;/a&gt; go díreach.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation>Tá &lt;b&gt;IfcOpenShell&lt;/b&gt; ar iarraidh ar do chóras. Tá gá le IfcOpenShell chun comhaid IFC a iompórtáil isteach i FreeCAD nó a onnmhairiú uaidh. Féach ar &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;an leathanach vicí seo&lt;/a&gt; chun tuilleadh eolais a fháil, nó &lt;a href="#install"&gt;íoslódáil agus suiteáil é&lt;/a&gt; go díreach.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

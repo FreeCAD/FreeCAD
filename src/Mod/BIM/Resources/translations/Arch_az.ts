@@ -11354,57 +11354,57 @@ Alt+PgUp - ekstruziyanı uzatmaqAlt+PgDown - ekstruziyanı qısaltmaqAlt+/ - avt
       <translation>ifcopenshell sistemdə quraşdırılmayıb və ya FreeCAD üçün əlçatan deyil. Bu kitabxana FreeCAD-də IFC dəstəyinə cavabdehdir, buna görə də IFC dəstəyi hazırda söndürülüb. Ətraflı məlumat almaq üçün %1 ünvanına baxın.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>Sistemdə quraşdırılmış Ifcopenshell versiyasını müəyyən etmək mümkün olmadı</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>Sistemdə quraşdırılmış Ifcopenshell versiyası bu sxem versiyası ilə fayllar yaradacaq:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>Aşağıdakı bina obyektlərinin heç bir Tikinti sahəsinə daxil olmadığı aşkar edildi. Modelinizdə Tikinti sahəsi obyekti yoxdursa, onu yaradıb ağac görünüşündə bina obyektlərini sürükləyib onun içinə ataraq vəziyyəti həll edə bilərsiniz:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>Aşağıdakı mərtəbə obyektlərinin (IFC rolu "building storey" olaraq təyin edilmiş bina hissələri) heç bir binaya daxil olmadığı aşkar edildi. Modeldə bina obyekti yoxdursa, onu yaradıb ağac görünüşündə mərtəbə obyektlərini sürükləyib onun içinə ataraq vəziyyəti həll edin:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>Aşağıdakı BIM obyektlərinin heç bir mərtəbəyə (IFC rolu "building storey" olaraq təyin edilmiş bina hissələri) daxil olmadığı aşkar edildi. Modeldə mərtəbə obyekti yoxdursa, onu yaradıb ağac görünüşündə bu obyektləri sürükləyib onun içinə ataraq vəziyyəti həll edin:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>Aşağıdakı obyektlərin uzunluq, en və ya hündürlük xüsusiyyətləri var, lakin bu xüsusiyyətlər IFC-yə açıq şəkildə ixrac edilməyəcək. Bu kəmiyyətlərin ixrac edilməsi tələb olunmursa, bu mütləq problem deyil:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>Bu kəmiyyətlərin ixracını aktiv etmək üçün Manage -&gt; Manage IFC Quantities menyusunda yerləşən IFC kəmiyyətləri meneceri alətindən istifadə edin</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>Bu obyektlərə ümumi xüsusiyyətlər dəstləri əlavə etmək üçün Manage -&gt; Manage IFC Properties menyusunda yerləşən IFC xüsusiyyətləri meneceri alətindən istifadə edin</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>Bu obyektlərin xüsusiyyətlər dəstlərini düzəltmək üçün Manage -&gt; Manage IFC Properties menyusunda yerləşən IFC xüsusiyyətləri meneceri alətindən istifadə edin</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>Bu modelə "TinyLinesResult" adlı əlavə obyekt əlavə edilib və seçilib. O, yoxlama üçün tapılmış bütün kiçik xətləri ehtiva edir. İşi bitirdikdən sonra TinyLinesResult obyektini silməyi unutmayın!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>Aşağıdakı tiplər layihədə tapılmadı:</translation>
     </message>
@@ -11415,67 +11415,67 @@ Alt+PgUp - ekstruziyanı uzatmaqAlt+PgDown - ekstruziyanı qısaltmaqAlt+/ - avt
       <translation>Yoxlamanı icra edir</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>Aşağıdakı BIM obyektlərinin tipi "Undefined"-dir:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>Aşağıdakı obyektlər BIM obyektləri deyil:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>Modify -&gt; Add Component alətindən istifadə edərək bu obyektləri BIM obyektlərinə çevirə bilərsiniz.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>Aşağıdakı BIM obyektlərinin həndəsəsi yanlışdır və ya bərk cisim deyil:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>Aşağıdakı obyektlərin müəyyən edilmiş IFC tipi var, lakin onlarla əlaqəli ümumi xüsusiyyətlər dəsti yoxdur:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>Aşağıdakı obyektlərin ümumi xüsusiyyətlər dəsti var, lakin həmin dəst bütün lazımi xüsusiyyətləri ehtiva etmir:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>Müəyyən xüsusiyyətlər dəstinin hansı xüsusiyyətləri ehtiva etməli olduğunu %1 ünvanında yoxlayın</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>Aşağıdakı BIM obyektlərinə material təyin edilməyib:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>Aşağıdakı BIM obyektlərinin müəyyən edilmiş standart kodu yoxdur:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>Aşağıdakı BIM obyektləri ekstruziya deyil:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>Aşağıdakı BIM obyektləri standart hal deyil:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>Aşağıdakı obyektlərdə 1/32 düymdən və ya 0.79 mm-dən kiçik xətlər var; bu, Revit-in qəbul etdiyi ən kiçik xətt ölçüsüdür. Bu obyektlər Revit-ə idxal edilərkən atılacaq:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>Məsləhət: nəticələrə ən yaxşı Wireframe rejimində baxmaq olar (menyu Views -&gt; Draw Style -&gt; Wireframe)</translation>
     </message>
@@ -12924,8 +12924,8 @@ FreeCAD quraşdırmanızı yoxlayın və ya Preferences → Import-Export → We
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt; sisteminizdə yoxdur. FreeCAD-ə/FreeCAD-dən IFC fayllarını idxal və ya ixrac etmək üçün IfcOpenShell lazımdır. Ətraflı öyrənmək üçün &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;bu wiki səhifəsinə&lt;/a&gt; baxın və ya onu birbaşa &lt;a href="#install"&gt;yükləyib quraşdırın&lt;/a&gt;.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

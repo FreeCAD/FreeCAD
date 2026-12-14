@@ -318,7 +318,7 @@
     <message>
       <location filename="../../CommandAnnotate.cpp" line="1251"/>
       <source>Edit Line Appearance</source>
-      <translation type="unfinished">Edit Line Appearance</translation>
+      <translation>Upravit vzhled čáry</translation>
     </message>
     <message>
       <location filename="../../CommandAnnotate.cpp" line="1252"/>
@@ -10445,7 +10445,7 @@ there is an open task dialog.</translation>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="54"/>
       <source>View Appearance</source>
-      <translation type="unfinished">View Appearance</translation>
+      <translation>Zobrazit vzhled</translation>
     </message>
     <message>
       <location filename="../../TaskSpreadsheetView.ui" line="60"/>

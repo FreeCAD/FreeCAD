@@ -11347,57 +11347,57 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <translation>ha a copenshell nincs telepítve a rendszeren, vagy nem elérhető a FreeCAD számára. Ez a könyvtár felelős a FreeCAD IFC-támogatásáért, ezért az IFC-támogatás jelenleg ki van kapcsolva. További információkért ellenőrizze a %1-et.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>A rendszerre telepített Ifcopenshell verzióját nem lehetett elemezni</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>A rendszeren telepített Ifcopenshell verziója fogja létrehozni az adott séma verziójával rendelkező fájlokat:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>A következő épület objektumokat nem találták meg egyetlen helyszínen sem. A helyzetet azzal tudja megoldani, ha létrehoz egy helyszín objektumot, ha az nem található meg a modelljében, és áthúzza az építési objektumokat a fában:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>A következő épületemelet (az épületrészek, amelyek IFC szerepe "épületemelet") objektumokat nem találták meg egyik épületben sem. A helyzet megoldásához hozzon létre egy épület objektumot, ha a modellben nincs, majd húzza és ejtse az épületemelet objektumokat a fanézetben:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>A következő BIM objektumokat nem találták meg egyetlen épület emeleten sem (épület részek, amelyek IFC szerepe „épület emelet”). Oldja meg a helyzetet azzal, hogy létrehoz egy épület emelet objektumot, ha a modellben nincs jelen, majd húzza és tegye ezeket az objektumokat a fanézetben:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>Az alábbi objektumoknak hosszúsági, szélességi vagy magassági tulajdonságaik vannak, de ezeket a tulajdonságokat nem exportálják kifejezetten az IFC-be. Ez nem feltétlenül probléma, hacsak ezekre a mennyiségekre nem kívánják az exportálást:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>A mennyiségek exportálásának engedélyezéséhez használja az IFC mennyiségek kezelésére szolgáló eszközt, amely a Kezelés menü -&gt; IFC mennyiségek kezelése alatt található</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>A közös tulajdonságkészletek hozzáadásához ezekhez az objektumokhoz használja az IFC tulajdonságkezelő eszközt, amely a Kezelés -&gt; IFC tulajdonságok kezelése menüben található</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>Ezeknek a objektumoknak a tulajdonságkészleteinek javításához használja az IFC tulajdonságkezelő eszközt, amely a Fájl menü Kezelés -&gt; IFC tulajdonságok kezelése alatt található</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>Egy további objektum, amelyet "TinyLinesResult"-nak hívnak, hozzáadódott ehhez a modellhez, és kivlasztásra került. Tartalmazza az összes megtalált kicsi vonalat, az ellenőrzéshez. Ne felejtsd el törölni a TinyLinesResult objektumot, amikor végeztél!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>A következő típusokat nem találtuk a tervben:</translation>
     </message>
@@ -11408,67 +11408,67 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <translation type="unfinished">Performs the test</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>A következő BIM objektumok "Meghatározatlan" típussal rendelkeznek:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>A következő objektumok nem BIM objektumok:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>Ezeket az objektumokat a Módosítás -&gt; Komponens hozzáadása eszközzel BIM objektumokká alakíthatja.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>A következő BIM objektumok érvénytelenek vagy nem szilárd geometriájúak:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>Az alábbi objektumok egy meghatározott IFC típussal rendelkeznek, de nem rendelkeznek a hozzájuk tartozó általános tulajdonságokkal:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>Az alábbi objektumok általános tulajdonsághalmazt tartalmaznak, de a tulajdonságkészlet nem tartalmazza az összes szükséges tulajdonságot:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>Ellenőrizze, hogy egy bizonyos tulajdonságkészletnek milyen tulajdonságokat kell tartalmaznia %1-en</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>A következő BIM objektumokhoz nem tartozik anyag:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>A következő BIM objektumok nem rendelkeznek meghatározott szabványos kóddal:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>A következő BIM objektumok nincsenek kihúzva:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>A következő BIM objektumok nem alap esetek:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>A lenti objektumok kisebb, mint 1/32-es vagy 0,79 mm-es vonalúak, ami a Revit által elfogadott legkisebb vonalméret. A Revit programba való importálás során ezek az objektumok elvesznek:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>Tipp: Az eredményeket legjobban a Drótváz módban lehet megtekinteni (Menü: Nézet -&gt; Rajzstílus -&gt; Drótváz)</translation>
     </message>
@@ -12917,8 +12917,8 @@ Kérem, ellenőrizze a FreeCAD telepítését, vagy adjon meg egyéni sablont az
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt;hiányzik a rendszeredről. Az IfcOpenShell szükséges az IFC fájlok FreeCAD-be történő importálásához vagy exportálásához. Ellenőrizd ezt a wiki &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt; oldal&lt;/a&gt;, tudásbázisként, vagy &lt;a href="https://wiki.freecad.org/Installing_additional_components"&gt; a közvetlen letöltés és &lt;/a&gt; telepítéshez.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation>&lt;b&gt;Az IfcOpenShell&lt;/b&gt; hiányzik a rendszeredről. Az IfcOpenShell szükséges az IFC-fájlok FreeCAD-be történő importálásához, illetve onnan történő exportálásához. További információkért nézd meg &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;ezt a wiki-oldalt&lt;/a&gt;, vagy &lt;a href="#install"&gt;töltsd le és telepítsd&lt;/a&gt; közvetlenül.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

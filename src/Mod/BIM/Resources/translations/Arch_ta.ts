@@ -11355,57 +11355,57 @@ Alt+, இடது Alt+ சுழற்ற. வலது சுழற்ற வ�
       <translation>ifcopenshell கணினியில் நிறுவப்படவில்லை அல்லது FreeCAD க்கு கிடைக்கவில்லை. FreeCAD இல் IFC ஆதரவுக்கு இந்த நூலகம் பொறுப்பாகும், எனவே IFC உதவி தற்போது முடக்கப்பட்டுள்ளது. மேலும் தகவலைப் பெற % 1ஐச் சரிபார்க்கவும்.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>கணினியில் நிறுவப்பட்ட Ifcopenshell இன் பதிப்பை பாகுபடுத்த முடியவில்லை</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>கணினியில் நிறுவப்பட்ட Ifcopenshell இன் பதிப்பு, இந்த ச்கீமா பதிப்பைக் கொண்ட கோப்புகளை உருவாக்கும்:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>பின்வரும் கட்டிடப் பொருட்கள் எந்த தளத்திலும் சேர்க்கப்படவில்லை என கண்டறியப்பட்டுள்ளது. உங்கள் மாதிரியில் எதுவும் இல்லை என்றால், தளப் பொருளை உருவாக்குவதன் மூலம் நிலைமையைத் தீர்க்கலாம், மேலும் கட்டிடப் பொருட்களை மரக் காட்சியில் இழுத்து விடவும்:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>பின்வரும் கட்டிடத் தளம் (அவற்றின் IFC பாத்திரம் "கட்டிட மாடி" ​​என அமைக்கப்பட்ட கட்டிட பாகங்கள்) எந்த கட்டிடத்திலும் சேர்க்கப்படவில்லை என கண்டறியப்பட்டுள்ளது. மாதிரியில் எதுவும் இல்லை என்றால், கட்டிடப் பொருளை உருவாக்குவதன் மூலம் நிலைமையைத் தீர்க்கவும், மேலும் கட்டிடத்தின் மாடிப் பொருள்களை மரக் காட்சியில் இழுத்து விடவும்:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>பின்வரும் BIM பொருள்கள் எந்த கட்டிடத் தளத்திலும் சேர்க்கப்படவில்லை என்பது கண்டறியப்பட்டது (கட்டுமானப் பாகங்கள் அவற்றின் IFC பங்கு "கட்டிட மாடி" ​​என அமைக்கப்பட்டது). மாதிரியில் எதுவும் இல்லை என்றால், ஒரு கட்டிட மாடிப் பொருளை உருவாக்குவதன் மூலம் நிலைமையைத் தீர்க்கவும், மேலும் இந்த பொருட்களை மரக் காட்சியில் இழுத்து விடவும்:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>கீழே உள்ள பொருட்களுக்கு நீளம், அகலம் அல்லது உயரம் பண்புகள் உள்ளன, ஆனால் இந்த பண்புகள் வெளிப்படையாக IFCக்கு ஏற்றுமதி செய்யப்படாது. இந்த அளவுகளை ஏற்றுமதி செய்ய விரும்பினால் தவிர, இது ஒரு பிரச்சினையாக இருக்க வேண்டிய அவசியமில்லை:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>இந்த அளவுகளை ஏற்றுமதி செய்வதை இயக்க, பட்டியல் நிர்வகி -&gt; IFC அளவுகளை நிர்வகித்தல் என்பதன் கீழ் உள்ள IFC அளவுகள் மேலாளர் கருவியைப் பயன்படுத்தவும்.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>இந்த பொருள்களுக்கு பொதுவான சொத்து தொகுப்புகளைச் சேர்க்க, மெனுவின் கீழ் உள்ள IFC பண்புகள் மேலாளர் கருவியைப் பயன்படுத்தவும் நிர்வகி -&gt; IFC பண்புகளை நிர்வகி</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>இந்த பொருள்களின் சொத்து தொகுப்புகளை சரிசெய்ய, மெனுவின் கீழ் உள்ள IFC பண்புகள் மேலாளர் கருவியைப் பயன்படுத்தவும் நிர்வகி -&gt; IFC பண்புகளை நிர்வகி</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>இந்த மாதிரியில் "TinyLinesResult" என்ற கூடுதல் பொருள் சேர்க்கப்பட்டது மற்றும் தேர்ந்தெடுக்கப்பட்டது. இது ஆய்வுக்காக கண்டுபிடிக்கப்பட்ட அனைத்து சிறிய கோடுகளையும் கொண்டுள்ளது. முடிந்ததும் TinyLinesResult பொருளை நீக்குவதை உறுதிசெய்யவும்!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>திட்டத்தில் பின்வரும் வகைகள் காணப்படவில்லை:</translation>
     </message>
@@ -11416,67 +11416,67 @@ Alt+, இடது Alt+ சுழற்ற. வலது சுழற்ற வ�
       <translation>சோதனை நடத்துகிறது</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>பின்வரும் BIM பொருள்கள் "வரையறுக்கப்படாத" வகையைக் கொண்டுள்ளன:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>பின்வரும் பொருள்கள் BIM பொருள்கள் அல்ல:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>மாற்றியமை -&gt; கூறுகளைச் சேர் கருவியைப் பயன்படுத்தி இந்த பொருட்களை BIM பொருள்களாக மாற்றலாம்.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>பின்வரும் BIM பொருள்கள் தவறான அல்லது திடமற்ற வடிவவியலைக் கொண்டுள்ளன:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>கீழே உள்ள பொருள்கள் வரையறுக்கப்பட்ட IFC வகையைக் கொண்டுள்ளன, ஆனால் அதனுடன் தொடர்புடைய பொதுவான சொத்து தொகுப்பு இல்லை:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>கீழே உள்ள பொருட்களுக்கு பொதுவான சொத்து தொகுப்பு உள்ளது, ஆனால் அந்த சொத்து தொகுப்பில் தேவையான அனைத்து பண்புகளும் இல்லை:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>% 1 இல் ஒரு குறிப்பிட்ட சொத்துத் தொகுப்பில் எந்தப் பண்புகள் இருக்க வேண்டும் என்பதைச் சரிபார்க்கவும்</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>பின்வரும் BIM பொருள்களுக்கு எந்தப் பொருளும் இல்லை:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>பின்வரும் BIM பொருள்களுக்கு வரையறுக்கப்பட்ட நிலையான குறியீடு இல்லை:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>பின்வரும் BIM பொருள்கள் வெளியேற்றங்கள் அல்ல:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>பின்வரும் BIM பொருள்கள் நிலையான வழக்குகள் அல்ல:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>கீழே உள்ள பொருட்களில் 1/32 இன்ச் அல்லது 0.79 மிமீ விட சிறிய கோடுகள் உள்ளன, இது ரெவிட் ஏற்றுக்கொள்ளும் மிகச்சிறிய கோடு அளவாகும். Revit இல் இறக்குமதி செய்யும்போது இந்தப் பொருள்கள் நிராகரிக்கப்படும்:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>உதவிக்குறிப்பு: முடிவுகள் வயர்ஃப்ரேம் பயன்முறையில் சிறப்பாகப் பார்க்கப்படுகின்றன (மெனு காட்சிகள் -&gt; டிரா பாணி ​​-&gt; வயர்ஃப்ரேம்)</translation>
     </message>
@@ -12925,8 +12925,8 @@ Please check your FreeCAD installation or provide a custom template under menu P
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>உங்கள் கணினியில் &lt;b&gt;IfcOpenShell&lt;/b&gt; இல்லை. FreeCADக்கு/இலிருந்து IFC கோப்புகளை இறக்குமதி செய்ய அல்லது ஏற்றுமதி செய்ய IfcOpenShell தேவை. மேலும் அறிய &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;இந்த விக்கி பக்கத்தைப்&lt;/a&gt; பார்க்கவும் அல்லது &lt;a href="#install"&gt;இதை நேரடியாக பதிவிறக்கி நிறுவவும்&lt;/a&gt;.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>

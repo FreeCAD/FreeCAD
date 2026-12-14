@@ -253,7 +253,7 @@ When dealing with native IFC objects, you can use FreeCAD properties name, ex: '
     <message>
       <location filename="../ui/ArchSchedule.ui" line="205"/>
       <source>Add Selection</source>
-      <translation>Добави селекция</translation>
+      <translation>Добавяне на избор</translation>
     </message>
     <message>
       <location filename="../ui/ArchSchedule.ui" line="90"/>
@@ -316,7 +316,7 @@ of that project, no matter if they are expanded or not.</source>
 Оставете празно, за да се използват всички обекти от документа.
 
 Ако документът е IFC проект, всички IFC обекти от документа ще бъдат използвани, независимо дали са разгънати
-в FreeCAD или не.
+във FreeCAD или не.
 
 Използвайте името на IFC проекта, за да получите всички IFC обекти от този проект, независимо дали са разгънати или не.</translation>
     </message>
@@ -556,12 +556,12 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogConvertDocument.ui" line="33"/>
       <source>Also create a default structure</source>
-      <translation>Съдо създай структура по подразбиране</translation>
+      <translation>Също създаване на структура по подразбиране</translation>
     </message>
     <message>
       <location filename="../ui/dialogConvertDocument.ui" line="40"/>
       <source>Prevents further prompts when creating new FreeCAD documents. New documents will not be converted to IFC automatically, but conversion remains possible later via Utils → Create IFC Project.</source>
-      <translation>Предотвратява допълнителни подсказки при създаване на нови документи в FreeCAD. Новите документи няма да се конвертират автоматично в IFC, но конверсията остава възможна по-късно чрез Utils → Create IFC Project.</translation>
+      <translation>Предотвратява допълнителни подсказки при създаване на нови документи във FreeCAD. Новите документи няма да се конвертират автоматично в IFC, но конверсията остава възможна по-късно чрез Utils → Create IFC Project.</translation>
     </message>
     <message>
       <location filename="../ui/dialogConvertDocument.ui" line="43"/>
@@ -799,7 +799,7 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="14"/>
       <source>BIM Project Setup</source>
-      <translation>Настройка на BIM проект</translation>
+      <translation>Настройване на BIM проект</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="154"/>
@@ -809,12 +809,12 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="179"/>
       <source>Create Site</source>
-      <translation>Създай сайт</translation>
+      <translation>Създаване на местоположение</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="164"/>
       <source>Unnamed</source>
-      <translation>Безименно</translation>
+      <translation>БезИме</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="206"/>
@@ -829,17 +829,17 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="229"/>
       <source>Declination</source>
-      <translation>Отклонение</translation>
+      <translation>Деклинация</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="239"/>
       <source>Default Site</source>
-      <translation>Сайт по подразбиране</translation>
+      <translation>Местоположение по подразбиране</translation>
     </message>
     <message>
       <location filename="../ui/dialogAddPSet.ui" line="14"/>
       <source>Add standard IFC PSet</source>
-      <translation>Добави стандартен IFC PSet</translation>
+      <translation>Добавяне на стандартен IFC PSet</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="246"/>
@@ -867,7 +867,7 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="59"/>
       <source>Save Preset</source>
-      <translation>Запази предварителна настройка</translation>
+      <translation>Запис на настройките</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="87"/>
@@ -877,22 +877,22 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="90"/>
       <source>Create a New BIM Project</source>
-      <translation>Създай нов BIM проект</translation>
+      <translation>Създаване на нов BIM проект</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="102"/>
       <source>A new BIM project will be created, either as a new FreeCAD document or as a Native IFC project</source>
-      <translation>Ще се създаде нов BIM проект, или като нов документ на FreeCAD, или като Native IFC проект</translation>
+      <translation>Ще се създаде нов BIM проект, или като нов документ на FreeCAD, или като натурален IFC проект</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="114"/>
       <source>This will create a new FreeCAD document for the construction of a BIM model, but initially with no specific IFC structure. This is the most flexible option when starting working on a BIM project. This project can be converted to IFC anytime later.</source>
-      <translation>Това ще създаде нов документ в FreeCAD за изграждане на BIM модел, но първоначално без конкретна IFC структура. Това е най-гъвкавият вариант, когато започвате работа по BIM проект. Този проект може да бъде конвертиран в IFC по всяко време по-късно.</translation>
+      <translation>Това ще създаде нов документ във FreeCAD за изграждане на BIM модел, но първоначално без конкретна IFC структура. Това е най-гъвкавият вариант, когато започвате работа по BIM проект. Този проект може да бъде конвертиран в IFC по всяко време по-късно.</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="117"/>
       <source>Create a new document without IFC support</source>
-      <translation>Създава нов документ без подкрепа от IFC</translation>
+      <translation>Нов документ без поддържане на IFC</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="127"/>
@@ -902,17 +902,17 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="130"/>
       <source>Create a native IFC project in the current document</source>
-      <translation>Създай роден IFC проект в текущия документ</translation>
+      <translation>Натурален IFC проект в текущия документ</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="140"/>
       <source>The new IFC project will be created as a new FreeCAD document. In that mode, the IFC project is the FreeCAD document, anything created in that document becomes part of the IFC project. This is extremely restrictive as no non-IFC object can be added to the document.</source>
-      <translation>Новият IFC проект ще бъде създаден като нов документ в FreeCAD. В този режим IFC проектът е самият FreeCAD документ, всичко, което се създаде в този документ, става част от IFC проекта. Това е доста ограничително, защото няма как да се добави обект, който не е IFC, в документа.</translation>
+      <translation>Новият IFC проект ще бъде създаден като нов документ във FreeCAD. В този режим IFC проектът е самият FreeCAD документ, всичко, което се създаде в този документ, става част от IFC проекта. Това е доста ограничително, защото няма как да се добави обект, който не е IFC, в документа.</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="143"/>
       <source>Create a locked native IFC project as a new document</source>
-      <translation>Създай заключен роден IFC проект като нов документ</translation>
+      <translation>Заключен натурален IFC проект като нов документ</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="161"/>
@@ -922,12 +922,12 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="176"/>
       <source>Create a new site</source>
-      <translation>Създай нов сайт</translation>
+      <translation>Създаване на ново местоположение</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="191"/>
       <source>The site object contains all the data relative to the project location. Later on, is it possible to attach a physical object representing the terrain.</source>
-      <translation>Обектът на сайта съдържа всички данни, свързани с местоположението на проекта. По-късно е възможно да се прикрепи физически обект, представляващ терена.</translation>
+      <translation>Обектът местоположение съдържа всички данни, свързани с местоположението на проекта. По-късно е възможно да се прикрепи физически обект, представляващ терена.</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="203"/>
@@ -937,12 +937,12 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="236"/>
       <source>A name for this site</source>
-      <translation>Име за този сайт</translation>
+      <translation>Име за това местоположение</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="253"/>
       <source>The difference between the up direction of this site and the true north direction</source>
-      <translation>Разликата между посоката нагоре на този сайт и истинската северна посока</translation>
+      <translation>Разликата между посоката нагоре на това местоположение и истинската северна посока</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="256"/>
@@ -962,7 +962,7 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="283"/>
       <source>The physical (postal) address of this site</source>
-      <translation>Физическият (пощенски) адрес на този сайт</translation>
+      <translation>Физическият (пощенски) адрес на това местоположение</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="290"/>
@@ -992,7 +992,7 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="331"/>
       <source>Create Building</source>
-      <translation>Създай зграда</translation>
+      <translation>Създаване на сграда</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="340"/>
@@ -1002,7 +1002,7 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="373"/>
       <source>Default building</source>
-      <translation>Зграда по подразбиране</translation>
+      <translation>Сграда по подразбиране</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="427"/>
@@ -1022,7 +1022,7 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="454"/>
       <source>An estimate building width. Keep the value as 0 to not specify this now.</source>
-      <translation>Примерна ширина на сградата. Оставете стойността на 0, ако не искате да я задавате сега.</translation>
+      <translation>Оцнка за ширината на сградата. Оставете стойността на 0, ако не искате да я зададете сега.</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="467"/>
@@ -1032,22 +1032,22 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="477"/>
       <source>Distance between vertical axes</source>
-      <translation type="unfinished">Distance between vertical axes</translation>
+      <translation>Разстояние между вертикалните оси</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="490"/>
       <source>An estimate building length. Keep the value as 0 to not specify this now.</source>
-      <translation type="unfinished">An estimate building length. Keep the value as 0 to not specify this now.</translation>
+      <translation>Оценка за дължината на сградата. Запазете стойността като 0, за да не посочите това сега.</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="503"/>
       <source>Distance between horizontal axes</source>
-      <translation type="unfinished">Distance between horizontal axes</translation>
+      <translation>Разстояние между хоризонталните оси</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="634"/>
       <source>Default groups to be added to each level. Default groups such as walls and windows are useful to organize the different building elements inside a level.</source>
-      <translation type="unfinished">Default groups to be added to each level. Default groups such as walls and windows are useful to organize the different building elements inside a level.</translation>
+      <translation>Групите по подразбиране, които да се добавят към всяко ниво. Групите по подразбиране като стени и прозорци са полезни за организиране на различните строителни елементи вътре в нивото.</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="644"/>
@@ -1072,87 +1072,87 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="352"/>
       <source>Gross building length</source>
-      <translation type="unfinished">Gross building length</translation>
+      <translation>Брутна дължина на сградата</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="20"/>
       <source>This dialog assists in creating and configuring a new BIM project in FreeCAD</source>
-      <translation type="unfinished">This dialog assists in creating and configuring a new BIM project in FreeCAD</translation>
+      <translation>Този диалогов прозорец помага за създаването и конфигурирането на нов BIM проект във FreeCAD</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="359"/>
       <source>Gross building width</source>
-      <translation type="unfinished">Gross building width</translation>
+      <translation>Брутна ширина на сградата</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="380"/>
       <source>Number of H axes</source>
-      <translation type="unfinished">Number of H axes</translation>
+      <translation>Брой на хоризонталните оси</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="387"/>
       <source>Distance between H axes</source>
-      <translation type="unfinished">Distance between H axes</translation>
+      <translation>Разстояние между хоризонталните оси</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="394"/>
       <source>Number of V axes</source>
-      <translation type="unfinished">Number of V axes</translation>
+      <translation>Брой на вертикалните оси</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="407"/>
       <source>The primary function of this building</source>
-      <translation type="unfinished">The primary function of this building</translation>
+      <translation>Основната функция на тази сграда</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="417"/>
       <source>Distance between V axes</source>
-      <translation type="unfinished">Distance between V axes</translation>
+      <translation>Разстояние между вертикалните оси</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="516"/>
       <source>Axes line width</source>
-      <translation type="unfinished">Axes line width</translation>
+      <translation>Ширина на линията на осите</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="523"/>
       <source>The color of axes</source>
-      <translation type="unfinished">The color of axes</translation>
+      <translation>Цветът на осите</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="537"/>
       <source>Axes color</source>
-      <translation type="unfinished">Axes color</translation>
+      <translation>Цвят на осите</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="549"/>
       <source>Add a human figure to the document</source>
-      <translation type="unfinished">Add a human figure to the document</translation>
+      <translation>Добавяне на човешка фигура към документа</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="552"/>
       <source>Add Human Figure</source>
-      <translation type="unfinished">Add Human Figure</translation>
+      <translation>Добавяне на човешка фигура</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="561"/>
       <source>A human figure will be added to the document, which helps give a sense of scale</source>
-      <translation type="unfinished">A human figure will be added to the document, which helps give a sense of scale</translation>
+      <translation>Към документа ще бъде добавена човешка фигура, което помага да се даде усещане за мащаб</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="574"/>
       <source>Levels</source>
-      <translation type="unfinished">Levels</translation>
+      <translation>Нива</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="580"/>
       <source>BIM projects are typically organized into levels that represent the different storeys of a building. Although it is not mandatory to work with levels in FreeCAD, the default levels can be set here.</source>
-      <translation type="unfinished">BIM projects are typically organized into levels that represent the different storeys of a building. Although it is not mandatory to work with levels in FreeCAD, the default levels can be set here.</translation>
+      <translation>BIM проектите обикновено са организирани на нива, които представляват различните етажи на една сграда. Въпреки че не е задължително да се работи с нива във FreeCAD, нивата по подразбиране могат да бъдат зададени тук.</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="592"/>
       <source>The number of levels to create</source>
-      <translation type="unfinished">The number of levels to create</translation>
+      <translation>Брой на нивата, които да се създадат</translation>
     </message>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="605"/>
@@ -1167,7 +1167,7 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="625"/>
       <source>Number of levels</source>
-      <translation type="unfinished">Number of levels</translation>
+      <translation>Брой на нивата</translation>
     </message>
     <message>
       <location filename="../ui/dialogPhases.ui" line="20"/>
@@ -1178,7 +1178,7 @@ of that project, no matter if they are expanded or not.</source>
       <location filename="../ui/dialogProjectManager.ui" line="665"/>
       <location filename="../ui/dialogPhases.ui" line="48"/>
       <source>Add</source>
-      <translation>Добави</translation>
+      <translation>Добавяне</translation>
     </message>
     <message>
       <location filename="../ui/dialogQuantitySurveying.ui" line="62"/>
@@ -1304,12 +1304,12 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogSpaces.ui" line="179"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>Ниво</translation>
     </message>
     <message>
       <location filename="../ui/dialogSpaces.ui" line="186"/>
       <source>Level name</source>
-      <translation type="unfinished">Level name</translation>
+      <translation>Име на нивото</translation>
     </message>
     <message>
       <location filename="../ui/dialogSpaces.ui" line="205"/>
@@ -1344,42 +1344,42 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="71"/>
       <source>Welcome to the BIM workbench!</source>
-      <translation type="unfinished">Welcome to the BIM workbench!</translation>
+      <translation>Добре дошли на работна маса BIM!</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="78"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This appears to be the first time BIM workbench is used. Selecting OK will open a setup screen with a few recommended FreeCAD options tailored for BIM workflows. These settings can be modified later under &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; BIM Setup…&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This appears to be the first time BIM workbench is used. Selecting OK will open a setup screen with a few recommended FreeCAD options tailored for BIM workflows. These settings can be modified later under &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; BIM Setup…&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Това изглежда е първият път, когато се използва работна маса BIM. Натискането на бутон Добре ще отвори екран за настройка с няколко препоръчителни опции на FreeCAD, пригодени за работни потоци за BIM. Тези настройки могат да бъдат променени по-късно праз &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; BIM Setup…&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="100"/>
       <source>FreeCAD is a complex application. For those new to FreeCAD, or without prior experience in 3D modelling or BIM, it is recommended to begin with the &lt;a href="https://wiki.freecad.org/BIM_ingame_tutorial"&gt;BIM tutorial&lt;/a&gt;. This can also be accessed under menu &lt;span style=" font-weight:600;"&gt;Help -&amp;gt; BIM Tutorial&lt;/span&gt;.</source>
-      <translation type="unfinished">FreeCAD is a complex application. For those new to FreeCAD, or without prior experience in 3D modelling or BIM, it is recommended to begin with the &lt;a href="https://wiki.freecad.org/BIM_ingame_tutorial"&gt;BIM tutorial&lt;/a&gt;. This can also be accessed under menu &lt;span style=" font-weight:600;"&gt;Help -&amp;gt; BIM Tutorial&lt;/span&gt;.</translation>
+      <translation>FreeCAD е сложно приложение. За тези, които са нови във FreeCAD, или без предишен опит в 3D моделирането или BIM, се препоръчва да започнат с &lt;a href="https://wiki.freecad.org/BIM_ingame_tutorial"&gt;BIM tutorial&lt;/a&gt;, който е достъпен и от меню &lt;span style=" font-weight:600;"&gt;Помощ -&amp;gt; BIM Tutorial&lt;/span&gt;.</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="110"/>
       <source>The BIM workbench also has a &lt;a href="https://wiki.freecad.org/BIM_Workbench"&gt;complete documentation&lt;/a&gt; available under the Help menu. The "What's This?" button will open the help page of any tool from the toolbars.</source>
-      <translation type="unfinished">The BIM workbench also has a &lt;a href="https://wiki.freecad.org/BIM_Workbench"&gt;complete documentation&lt;/a&gt; available under the Help menu. The "What's This?" button will open the help page of any tool from the toolbars.</translation>
+      <translation>Работна маса BIM има също и &lt;a href="https://wiki.freecad.org/BIM_Workbench/bg"&gt;пълна документация&lt;/a&gt; на разположение под менюто Помощ. Бутон "Какво е това?" ще отвори помощната страница на всеки инструмент от лентите с инструменти.</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="120"/>
       <source>A good way to start building a BIM model is by setting up basic characteristics of the project, under menu &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Project setup&lt;/span&gt;. Different floor plans for the project can be configured via &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Levels.&lt;/span&gt;</source>
-      <translation type="unfinished">A good way to start building a BIM model is by setting up basic characteristics of the project, under menu &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Project setup&lt;/span&gt;. Different floor plans for the project can be configured via &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Levels.&lt;/span&gt;</translation>
+      <translation>Добър начин да започнете да изграждате BIM модел е чрез настройка на основни характеристики на проекта, през менюто &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Project setup&lt;/span&gt;. Различните етажни планове за проекта могат да бъдат конфигурирани чрез &lt;span style=" font-weight:600;"&gt;Manage -&amp;gt; Levels.&lt;/span&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="130"/>
       <source>There is no required workflow; walls and columns can be created directly, with levels organised later if preferred.</source>
-      <translation type="unfinished">There is no required workflow; walls and columns can be created directly, with levels organised later if preferred.</translation>
+      <translation>Няма задължителен работен процес; стени и колони могат да бъдат създадени директно, като нивата се организират по-късно, ако бъде предпочетено.</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="140"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;An existing floor plan or 3D model created in another application can also be used as a starting point. Under menu &lt;span style=" font-weight:600;"&gt;File -&amp;gt; Import&lt;/span&gt;, a wide range of file formats that can be imported into FreeCAD is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;An existing floor plan or 3D model created in another application can also be used as a starting point. Under menu &lt;span style=" font-weight:600;"&gt;File -&amp;gt; Import&lt;/span&gt;, a wide range of file formats that can be imported into FreeCAD is available.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Съществуващ етажен план или 3D модел, създаден в друго приложение, може да се използва и като отправна точка. От менюто &lt;span style=" font-weight:600;"&gt;Файл -&amp;gt; Импортиране...&lt;/span&gt;, широка гама от файлови формати могат да бъдат импортирани във FreeCAD.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogWelcome.ui" line="93"/>
       <source>How to get started?</source>
-      <translation type="unfinished">How to get started?</translation>
+      <translation>Как да започнете?</translation>
     </message>
     <message>
       <location filename="../ui/dialogConvertType.ui" line="14"/>
@@ -1580,7 +1580,7 @@ of that project, no matter if they are expanded or not.</source>
       <location filename="../ui/dialogCustomProperties.ui" line="71"/>
       <location filename="../ui/ArchMultiMaterial.ui" line="68"/>
       <source>Add</source>
-      <translation>Добави</translation>
+      <translation>Добавяне</translation>
     </message>
     <message>
       <location filename="../ui/ArchMultiMaterial.ui" line="75"/>
@@ -3773,7 +3773,7 @@ The default template is located at:
       <location filename="../../ArchStructure.py" line="451"/>
       <location filename="../../Arch.py" line="2580"/>
       <source>Column</source>
-      <translation type="unfinished">Column</translation>
+      <translation>Колона</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="2629"/>
@@ -3926,7 +3926,7 @@ The default template is located at:
     <message>
       <location filename="../../ArchStructure.py" line="280"/>
       <source>Base Point of Column</source>
-      <translation type="unfinished">Base Point of Column</translation>
+      <translation>Базова точка на колоната</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="295"/>
@@ -4532,7 +4532,7 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <location filename="../../ArchSpace.py" line="949"/>
       <location filename="../../ArchWindow.py" line="1734"/>
       <source>Add</source>
-      <translation>Добави</translation>
+      <translation>Добавяне</translation>
     </message>
     <message>
       <location filename="../../ArchSite.py" line="1053"/>
@@ -4795,7 +4795,7 @@ The ladybug or pysolar Python module is required.</translation>
       <location filename="../../ArchAxis.py" line="998"/>
       <location filename="../../Arch.py" line="102"/>
       <source>Axes</source>
-      <translation type="unfinished">Axes</translation>
+      <translation>Оси</translation>
     </message>
     <message>
       <location filename="../../ArchAxisSystem.py" line="340"/>
@@ -4991,12 +4991,12 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchGrid.py" line="493"/>
       <source>Add Column</source>
-      <translation type="unfinished">Add Column</translation>
+      <translation>Добавяне на колона</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="494"/>
       <source>Delete Column</source>
-      <translation type="unfinished">Delete Column</translation>
+      <translation>Изтриване на колона</translation>
     </message>
     <message>
       <location filename="../../ArchGrid.py" line="495"/>
@@ -5032,7 +5032,7 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchGrid.py" line="503"/>
       <source>Columns</source>
-      <translation type="unfinished">Columns</translation>
+      <translation>Колони</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1249"/>
@@ -5042,7 +5042,7 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchPrecast.py" line="1250"/>
       <source>Slab type</source>
-      <translation type="unfinished">Slab type</translation>
+      <translation>Тип плоча</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1251"/>
@@ -5067,7 +5067,7 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../ArchPrecast.py" line="1255"/>
       <source>Slab base</source>
-      <translation type="unfinished">Slab base</translation>
+      <translation>База на плоча</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1256"/>
@@ -5158,7 +5158,7 @@ The ladybug or pysolar Python module is required.</translation>
       <location filename="../../ArchPrecast.py" line="1723"/>
       <location filename="../../Arch.py" line="205"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>Ниво</translation>
     </message>
     <message>
       <location filename="../../ArchPrecast.py" line="1724"/>
@@ -5262,7 +5262,7 @@ The ladybug or pysolar Python module is required.</translation>
     <message>
       <location filename="../../Arch.py" line="362"/>
       <source>Curtain Wall</source>
-      <translation type="unfinished">Curtain Wall</translation>
+      <translation>Окачена фасада</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTruss.py" line="58"/>
@@ -5274,7 +5274,7 @@ The ladybug or pysolar Python module is required.</translation>
       <location filename="../../bimcommands/BimCurtainwall.py" line="64"/>
       <location filename="../../bimcommands/BimCurtainwall.py" line="125"/>
       <source>Create Curtain Wall</source>
-      <translation type="unfinished">Create Curtain Wall</translation>
+      <translation>Създаване на окачена фасада</translation>
     </message>
     <message>
       <location filename="../../ArchReport.py" line="436"/>
@@ -6194,7 +6194,7 @@ Floor creation aborted.</translation>
     <message>
       <location filename="../../ArchComponent.py" line="2550"/>
       <source>Add property</source>
-      <translation>Добави свойство</translation>
+      <translation>Добавяне на свойство</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2554"/>
@@ -6458,7 +6458,7 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../Arch.py" line="1731"/>
       <source>Wall</source>
-      <translation type="unfinished">Wall</translation>
+      <translation>Стена</translation>
     </message>
     <message>
       <location filename="../../Arch.py" line="1742"/>
@@ -6470,12 +6470,12 @@ Building creation aborted.</translation>
       <location filename="../../bimcommands/BimWall.py" line="409"/>
       <location filename="../../bimcommands/BimWall.py" line="657"/>
       <source>Create Wall</source>
-      <translation type="unfinished">Create Wall</translation>
+      <translation>Създаване на стена</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="143"/>
       <source>First Point of Wall</source>
-      <translation type="unfinished">First Point of Wall</translation>
+      <translation>Първа точка от стената</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="485"/>
@@ -6534,7 +6534,7 @@ Building creation aborted.</translation>
       <location filename="../../ArchWall.py" line="1802"/>
       <location filename="../../bimcommands/BimWall.py" line="480"/>
       <source>Wall Options</source>
-      <translation type="unfinished">Wall Options</translation>
+      <translation>Опции на стената</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="1838"/>
@@ -6546,7 +6546,7 @@ Building creation aborted.</translation>
       <location filename="../../bimcommands/BimArchUtils.py" line="581"/>
       <location filename="../../bimcommands/BimArchUtils.py" line="606"/>
       <source>Merge Walls</source>
-      <translation type="unfinished">Merge Walls</translation>
+      <translation>Обединяване на стени</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="1615"/>
@@ -6739,7 +6739,7 @@ Building creation aborted.</translation>
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="57"/>
       <source>Create Level</source>
-      <translation type="unfinished">Create Level</translation>
+      <translation>Създаване на ниво</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimFence.py" line="60"/>
@@ -7600,7 +7600,7 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
     <message>
       <location filename="../../ArchBuildingPart.py" line="557"/>
       <source>An optional unit to express levels</source>
-      <translation type="unfinished">An optional unit to express levels</translation>
+      <translation>Незадължителна мерна единица която да изразява нива</translation>
     </message>
     <message>
       <location filename="../../ArchBuildingPart.py" line="565"/>
@@ -9788,7 +9788,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchCovering.py" line="254"/>
       <source>The area of discarded material (Gross - Net)</source>
-      <translation type="unfinished">The area of discarded material (Gross - Net)</translation>
+      <translation>Площ на изхвърления материал (Брута - Нето)</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="261"/>
@@ -9900,7 +9900,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../InitGui.py" line="527"/>
       <source>Drafting Tools</source>
-      <translation type="unfinished">Drafting Tools</translation>
+      <translation>Чертожни инструменти</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="528"/>
@@ -9910,7 +9910,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../InitGui.py" line="529"/>
       <source>3D/BIM Tools</source>
-      <translation type="unfinished">3D/BIM Tools</translation>
+      <translation>Инструменти за 3D/BIM</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="530"/>
@@ -10011,7 +10011,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimSite.py" line="45"/>
       <source>Creates a site including selected objects</source>
-      <translation type="unfinished">Creates a site including selected objects</translation>
+      <translation>Създава местоположение, включващо избрани обекти</translation>
     </message>
   </context>
   <context>
@@ -10128,7 +10128,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimSpace.py" line="44"/>
       <source>Creates a space object from selected boundary objects</source>
-      <translation type="unfinished">Creates a space object from selected boundary objects</translation>
+      <translation>Създава обект пространство от избрани гранични обекти</translation>
     </message>
   </context>
   <context>
@@ -10326,12 +10326,12 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimCurtainwall.py" line="40"/>
       <source>Curtain Wall</source>
-      <translation type="unfinished">Curtain Wall</translation>
+      <translation>Окачена фасада</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimCurtainwall.py" line="45"/>
       <source>Creates a curtain wall object from selected line or from scratch</source>
-      <translation type="unfinished">Creates a curtain wall object from selected line or from scratch</translation>
+      <translation>Създава обект окачена фасада от избрана линия или от нулата</translation>
     </message>
   </context>
   <context>
@@ -10391,7 +10391,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../ArchFloor.py" line="123"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>Ниво</translation>
     </message>
     <message>
       <location filename="../../ArchFloor.py" line="128"/>
@@ -10467,7 +10467,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="77"/>
       <source>Creates a building object</source>
-      <translation type="unfinished">Creates a building object</translation>
+      <translation>Създаване на обект сграда</translation>
     </message>
   </context>
   <context>
@@ -10475,7 +10475,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="56"/>
       <source>Wall</source>
-      <translation type="unfinished">Wall</translation>
+      <translation>Стена</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWall.py" line="61"/>
@@ -10488,7 +10488,7 @@ Ignored if this wall is based on a solid.</translation>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="543"/>
       <source>Merge Walls</source>
-      <translation type="unfinished">Merge Walls</translation>
+      <translation>Обединяване на стени</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimArchUtils.py" line="546"/>
@@ -10692,12 +10692,12 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../InitGui.py" line="697"/>
       <source>2D Drafting</source>
-      <translation type="unfinished">2D Drafting</translation>
+      <translation>2D чертане</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="698"/>
       <source>3D/BIM Geometry</source>
-      <translation type="unfinished">3D/BIM Geometry</translation>
+      <translation>Геометрия за 3D/BIM</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="699"/>
@@ -10954,7 +10954,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="129"/>
       <source>Add property</source>
-      <translation>Добави свойство</translation>
+      <translation>Добавяне на свойство</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcProperties.py" line="131"/>
@@ -11350,57 +11350,57 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <translation type="unfinished">ifcopenshell is not installed on the system or not available to FreeCAD. This library is responsible for IFC support in FreeCAD, and therefore IFC support is currently disabled. Check %1 to obtain more information.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation type="unfinished">The version of Ifcopenshell installed on the system could not be parsed</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation type="unfinished">The version of Ifcopenshell installed on the system will produce files with this schema version:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation type="unfinished">The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation type="unfinished">The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation type="unfinished">The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation type="unfinished">The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation type="unfinished">To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation type="unfinished">To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation type="unfinished">To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation type="unfinished">An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation type="unfinished">The following types were not found in the project:</translation>
     </message>
@@ -11411,67 +11411,67 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
       <translation type="unfinished">Performs the test</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation type="unfinished">The following BIM objects have the "Undefined" type:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation type="unfinished">The following objects are not BIM objects:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation type="unfinished">You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation type="unfinished">The following BIM objects have an invalid or non-solid geometry:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation type="unfinished">The objects below have a defined IFC type but do not have the associated common property set:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation type="unfinished">The objects below have a common property set but that property set doesn't contain all the needed properties:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation type="unfinished">Verify which properties a certain property set must contain on %1</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation type="unfinished">The following BIM objects have no material attributed:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation type="unfinished">The following BIM objects have no defined standard code:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation type="unfinished">The following BIM objects are not extrusions:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation type="unfinished">The following BIM objects are not standard cases:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation type="unfinished">The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation type="unfinished">Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</translation>
     </message>
@@ -11493,7 +11493,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="341"/>
       <source>Vertical Axes</source>
-      <translation type="unfinished">Vertical Axes</translation>
+      <translation>Вертикални оси</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="352"/>
@@ -11503,7 +11503,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="362"/>
       <source>Axes</source>
-      <translation type="unfinished">Axes</translation>
+      <translation>Оси</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="373"/>
@@ -11513,7 +11513,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="374"/>
       <source>Level height is zero. No levels will be created.</source>
-      <translation type="unfinished">Level height is zero. No levels will be created.</translation>
+      <translation>Височината на нивото е нула. Няма да се създават ниво.</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="377"/>
@@ -11523,12 +11523,12 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="387"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>Ниво</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="448"/>
       <source>Save Preset</source>
-      <translation>Запази предварителна настройка</translation>
+      <translation>Запис на настройките</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="449"/>
@@ -11604,17 +11604,17 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="56"/>
       <source>Select a planar object</source>
-      <translation type="unfinished">Select a planar object</translation>
+      <translation>Избиране на равнинен обект</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="59"/>
       <source>%1 select a planar object</source>
-      <translation type="unfinished">%1 select a planar object</translation>
+      <translation>%1 изберете равнинен обект</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="82"/>
       <source>Slab</source>
-      <translation type="unfinished">Slab</translation>
+      <translation>Плоча</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimTDPage.py" line="58"/>
@@ -11664,7 +11664,7 @@ Alt+PgUp to extend extrusionAlt+PgDown to shrink extrusionAlt+/ to switch betwee
     <message>
       <location filename="../../bimcommands/BimViews.py" line="102"/>
       <source>Isolate</source>
-      <translation>Изолиране</translation>
+      <translation type="unfinished">Isolate</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimViews.py" line="134"/>
@@ -12074,7 +12074,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimBeam.py" line="47"/>
       <source>Creates a beam between two points</source>
-      <translation type="unfinished">Creates a beam between two points</translation>
+      <translation>Създава греда между две точки</translation>
     </message>
   </context>
   <context>
@@ -12095,12 +12095,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="43"/>
       <source>Level</source>
-      <translation type="unfinished">Level</translation>
+      <translation>Ниво</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="47"/>
       <source>Creates a building part object that represents a level</source>
-      <translation type="unfinished">Creates a building part object that represents a level</translation>
+      <translation>Създава обект на строителна част, който представлява ниво</translation>
     </message>
   </context>
   <context>
@@ -12121,12 +12121,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimColumn.py" line="46"/>
       <source>Column</source>
-      <translation type="unfinished">Column</translation>
+      <translation>Колона</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimColumn.py" line="47"/>
       <source>Creates a column at a specified location</source>
-      <translation type="unfinished">Creates a column at a specified location</translation>
+      <translation>Създава колона в определено място</translation>
     </message>
   </context>
   <context>
@@ -12485,7 +12485,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimSketch.py" line="38"/>
       <source>Creates a new sketch in the current working plane</source>
-      <translation type="unfinished">Creates a new sketch in the current working plane</translation>
+      <translation>Създава нова скица в текущата работна равнина</translation>
     </message>
   </context>
   <context>
@@ -12493,12 +12493,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="39"/>
       <source>Slab</source>
-      <translation type="unfinished">Slab</translation>
+      <translation>Плоча</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="40"/>
       <source>Creates a slab from a planar shape</source>
-      <translation type="unfinished">Creates a slab from a planar shape</translation>
+      <translation>Създава плоча от равнинна форма</translation>
     </message>
   </context>
   <context>
@@ -12727,7 +12727,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="17"/>
       <source>BIM Setup</source>
-      <translation type="unfinished">BIM Setup</translation>
+      <translation>Настройки за BIM</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="230"/>
@@ -12812,7 +12812,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="253"/>
       <source>3D View background</source>
-      <translation type="unfinished">3D View background</translation>
+      <translation>Цвят на фона на 3D изгледа</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="290"/>
@@ -12859,22 +12859,22 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="405"/>
       <source>Gradient top</source>
-      <translation type="unfinished">Gradient top</translation>
+      <translation>Преливка горе</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="412"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The top color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The top color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Най-горния цвят на преливката за фон на 3D изгледа. Местоположение в предпочитанията: &lt;span style=" font-weight:600;"&gt;Визуализиране &amp;gt; Цветове &amp;gt; Линейно преливане&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="426"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The bottom color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The bottom color of the 3D View background gradient. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Linear gradient&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Долният цвят на преливката за фон на 3D изгледа. Местоположение в предпочитанията: &lt;span style=" font-weight:600;"&gt;Визуализиране &amp;gt; Цветове &amp;gt; Линейно преливане&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="447"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The 3D View background color when simple color is enabled. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Simple color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The 3D View background color when simple color is enabled. Location in preferences: &lt;span style=" font-weight:600;"&gt;Display &amp;gt; Colors &amp;gt; Simple color&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Цвят на фона на 3D изгледа, когато е зададен равен цвят. Местоположение в предпочитанията: &lt;span style=" font-weight:600;"&gt;Визуализиране &amp;gt; Цветове &amp;gt; Равен цвят&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="454"/>
@@ -12920,8 +12920,8 @@ Please check your FreeCAD installation or provide a custom template under menu P
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>
@@ -12931,22 +12931,22 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="23"/>
       <source>This dialog will help set FreeCAD up for efficient BIM workflow by setting a couple FreeCAD options. This dialog can be accessed again anytime from menu Manage -&gt; Setup, and more options are available under the edit -&gt; preferences menu.</source>
-      <translation type="unfinished">This dialog will help set FreeCAD up for efficient BIM workflow by setting a couple FreeCAD options. This dialog can be accessed again anytime from menu Manage -&gt; Setup, and more options are available under the edit -&gt; preferences menu.</translation>
+      <translation>Този диалогов прозорец ще ви помогне да настроите FreeCAD за ефективен работен поток за BIM, като зададете няколко опции на FreeCAD. Този диалогов прозорец може да бъде достъпен отново по всяко време от менюто Manage -&gt; Настройки за BIB, а повече опции са налични в менюто Редактиране -&gt; Предпочитания.</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="33"/>
       <source>Hover the mouse on each setting for additional info</source>
-      <translation type="unfinished">Hover the mouse on each setting for additional info</translation>
+      <translation>Задръжте курсора на мишката върху всяка настройка за допълнителна информация</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="81"/>
       <source>Choose one of the presets in this list to fill all the settings below with predetermined values</source>
-      <translation type="unfinished">Choose one of the presets in this list to fill all the settings below with predetermined values</translation>
+      <translation>Изберете една от готовите настройки в този списък, за да попълните всички настройки по-долу с предварително определени стойности</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="85"/>
       <source>Choose the preferred working unit</source>
-      <translation type="unfinished">Choose the preferred working unit</translation>
+      <translation>Изберете предпочитани мерни единици</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="100"/>
@@ -12996,12 +12996,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="363"/>
       <source>Construction</source>
-      <translation>Конструиране</translation>
+      <translation>Конструктивна</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="370"/>
       <source>Helpers</source>
-      <translation type="unfinished">Helpers</translation>
+      <translation>Помощници</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="377"/>
@@ -13011,17 +13011,17 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="391"/>
       <source>Lines</source>
-      <translation type="unfinished">Lines</translation>
+      <translation>Линии</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="419"/>
       <source>Gradient bottom</source>
-      <translation type="unfinished">Gradient bottom</translation>
+      <translation>Преливка долу</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="433"/>
       <source>Plain background</source>
-      <translation type="unfinished">Plain background</translation>
+      <translation>Едноцветен фон</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="440"/>
@@ -13086,19 +13086,19 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="244"/>
       <source>Fill with default values</source>
-      <translation type="unfinished">Fill with default values</translation>
+      <translation>Попълване със стойностите по позразбиране</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="90"/>
       <location filename="../ui/dialogSetup.ui" line="124"/>
       <source>Centimeters</source>
-      <translation type="unfinished">Centimeters</translation>
+      <translation>Сантиметри</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="95"/>
       <location filename="../ui/dialogSetup.ui" line="129"/>
       <source>Meters</source>
-      <translation type="unfinished">Meters</translation>
+      <translation>Метри</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="216"/>
@@ -13113,7 +13113,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../ui/dialogSetup.ui" line="267"/>
       <source>Geometry color</source>
-      <translation type="unfinished">Geometry color</translation>
+      <translation>Цвят на геометрията</translation>
     </message>
   </context>
   <context>
@@ -13319,7 +13319,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="50"/>
       <source>Setup Project</source>
-      <translation type="unfinished">Setup Project</translation>
+      <translation>Настройване на проект</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimProjectManager.py" line="51"/>
@@ -13358,7 +13358,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="39"/>
       <source>BIM Setup</source>
-      <translation type="unfinished">BIM Setup</translation>
+      <translation>Настройки за BIM</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSetup.py" line="42"/>
@@ -13416,12 +13416,12 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../../bimcommands/BimWelcome.py" line="36"/>
       <source>BIM Welcome Screen</source>
-      <translation type="unfinished">BIM Welcome Screen</translation>
+      <translation>Екран Добре дошли в BIM</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimWelcome.py" line="37"/>
       <source>Shows the BIM workbench welcome screen</source>
-      <translation type="unfinished">Shows the BIM workbench welcome screen</translation>
+      <translation>Показва екрана Добре дошли в BIM</translation>
     </message>
   </context>
   <context>
@@ -13651,7 +13651,7 @@ select both the view and the page before executing the command.</translation>
     <message>
       <location filename="../../InitGui.py" line="251"/>
       <source>Spline Tools</source>
-      <translation type="unfinished">Spline Tools</translation>
+      <translation>Инструменти за сплайни</translation>
     </message>
   </context>
   <context>

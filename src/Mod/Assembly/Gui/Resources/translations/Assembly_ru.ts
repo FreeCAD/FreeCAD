@@ -277,7 +277,7 @@
     <message>
       <location filename="../../../CommandCreateBom.py" line="384"/>
       <source>Only parts: adds only part containers and sub-assemblies to the bill of materials. Solids like Part Design bodies, fasteners, or Part workbench primitives are ignored.</source>
-      <translation>Только детали: добавляет в спецификацию материалов только контейнеры деталей и сборочных узлов. Твёрдые тела, такие как тела Проектной Детали (Part Design), крепёжные детали или примитивы верстака Деталь (Part), игнорируются.</translation>
+      <translation>Только детали: добавляет в спецификацию материалов только контейнеры деталей и сборочных узлов. Твёрдые тела, такие как тела Проектной Детали, крепёжные детали или примитивы верстака Деталь, игнорируются.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateBom.py" line="386"/>
@@ -307,7 +307,7 @@
     <message>
       <location filename="../../../CommandCreateBom.py" line="393"/>
       <source>Auto columns :  (Index, Quantity, Name...) are populated automatically. Any modification you make will be overridden. These columns cannot be renamed.</source>
-      <translation>Автостолбцы: (Индекс, Количество, Имя...) заполняются автоматически. Любые внесённые вами изменения будут отменены. Эти столбцы нельзя переименовать.</translation>
+      <translation>Автостолбцы: (Индекс, Количество, Название...) заполняются автоматически. Любые внесённые вами изменения будут перезаписаны. Эти столбцы нельзя переименовать.</translation>
     </message>
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="108"/>
@@ -364,7 +364,7 @@
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="548"/>
       <source>In capital are variables that you need to replace with actual values. 'initialValue' is dynamically replaced by the current angle or distance. More details about each example in its tooltip.</source>
-      <translation>Заглавными выделены переменные, которые необходимо заменить фактическими значениями. 'initialValue' динамически заменяется текущим углом или расстоянием. Подробнее о каждом примере в подсказке.</translation>
+      <translation>Заглавными выделены переменные, которые необходимо заменить фактическими значениями. 'Начальное значение' динамически заменяется текущим углом или расстоянием. Подробнее о каждом примере в подсказке.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="551"/>
@@ -499,7 +499,7 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1093"/>
       <source>Pillow (PIL) is not installed. It is required for video export.</source>
-      <translation>Pillow (PIL) не установлен. Требуется для экспорта видео.</translation>
+      <translation>Pillow (PIL) не установлен. Эта библиотека требуется для экспорта видео.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1100"/>
@@ -584,12 +584,12 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateView.py" line="990"/>
       <source>Angle of this exploded-view move</source>
-      <translation>Угол этого перемещения во взрыв-сцене</translation>
+      <translation>Угол этого перемещения в разнесённом виде</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="1000"/>
       <source>Distance of this exploded-view move</source>
-      <translation>Расстояние этого перемещения во взрыв-сцене</translation>
+      <translation>Расстояние этого перемещения в разнесённом виде</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="1040"/>
@@ -1591,7 +1591,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateView.py" line="59"/>
       <source>Creates an exploded view of the current assembly</source>
-      <translation>Создаёт разнесённый (разборную схему) вид текущей сборки</translation>
+      <translation>Создаёт разнесённый вид текущей сборки</translation>
     </message>
   </context>
   <context>

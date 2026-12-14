@@ -2633,7 +2633,7 @@ that "MAXGS" needs to be increased.</translation>
     <message>
       <location filename="../ui/Material.ui" line="40"/>
       <source>Density</source>
-      <translation type="unfinished">Density</translation>
+      <translation>Hustota</translation>
     </message>
     <message>
       <location filename="../ui/Material.ui" line="91"/>
@@ -2653,7 +2653,7 @@ that "MAXGS" needs to be increased.</translation>
     <message>
       <location filename="../ui/Material.ui" line="263"/>
       <source>Thermal conductivity</source>
-      <translation type="unfinished">Thermal conductivity</translation>
+      <translation>Tepelná vodivost</translation>
     </message>
     <message>
       <location filename="../ui/Material.ui" line="303"/>
@@ -2663,7 +2663,7 @@ that "MAXGS" needs to be increased.</translation>
     <message>
       <location filename="../ui/Material.ui" line="343"/>
       <source>Reference temperature</source>
-      <translation type="unfinished">Reference temperature</translation>
+      <translation>Referenční teplota</translation>
     </message>
     <message>
       <location filename="../ui/Material.ui" line="386"/>
@@ -3407,7 +3407,7 @@ with harmonic/oscillating driving current</translation>
       <location filename="../ui/ElectricChargeDensity.ui" line="55"/>
       <location filename="../ui/ElectricChargeDensity.ui" line="98"/>
       <source>Density</source>
-      <translation type="unfinished">Density</translation>
+      <translation>Hustota</translation>
     </message>
     <message>
       <location filename="../ui/ElectricChargeDensity.ui" line="93"/>
@@ -4559,7 +4559,7 @@ Notes:
     <message>
       <location filename="../ui/ResultShow.ui" line="201"/>
       <source>Maximum</source>
-      <translation>Maximum</translation>
+      <translation>Maximální</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="237"/>
@@ -7986,7 +7986,7 @@ Leave blank to use default Python executable</translation>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="314"/>
       <source>Maximum</source>
-      <translation>Maximum</translation>
+      <translation>Maximální</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="353"/>

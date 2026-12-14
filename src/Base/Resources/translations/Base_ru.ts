@@ -6,17 +6,17 @@
     <message>
       <location filename="../../UnitsSchemasData.h" line="94"/>
       <source>Standard (mm, kg, s, °)</source>
-      <translation>Стандартная система мер (мм, кг, сек, °)</translation>
+      <translation>Стандартная система измерения (мм, кг, сек, °)</translation>
     </message>
     <message>
       <location filename="../../UnitsSchemasData.h" line="355"/>
       <source>MKS (m, kg, s, °)</source>
-      <translation>МКС (м, кг, сек, °)</translation>
+      <translation>Международная система единиц (м, кг, сек, °)</translation>
     </message>
     <message>
       <location filename="../../UnitsSchemasData.h" line="779"/>
       <source>US customary (in, lb)</source>
-      <translation>Американская традиционная система мер (дюймы, фунты)</translation>
+      <translation>Американская традиционная система измерения (дюймы, фунты)</translation>
     </message>
     <message>
       <location filename="../../UnitsSchemasData.h" line="839"/>
@@ -51,7 +51,7 @@
     <message>
       <location filename="../../UnitsSchemasData.h" line="62"/>
       <source>Meter decimal (m, m², m³)</source>
-      <translation>Метрическая десятичная (м, м2, м3)</translation>
+      <translation>Метрическая десятичная (м, м², м²)</translation>
     </message>
   </context>
   <context>
@@ -74,7 +74,7 @@
     <message>
       <location filename="../../Exception.cpp" line="326"/>
       <source>File format not supported</source>
-      <translation>Формат файла не поддерживается</translation>
+      <translation>Неподдерживаемый формат файла</translation>
     </message>
     <message>
       <location filename="../../Exception.cpp" line="327"/>

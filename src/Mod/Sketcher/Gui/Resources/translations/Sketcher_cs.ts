@@ -193,7 +193,7 @@
     <message>
       <location filename="../../Command.cpp" line="1255"/>
       <source>Merge Sketches</source>
-      <translation>Sloučit náčrtky</translation>
+      <translation>Sloučit náčrty</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1256"/>

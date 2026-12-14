@@ -440,7 +440,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="188"/>
       <source>Mirror Mesh Feature</source>
-      <translation>Зеркально отразить сетку</translation>
+      <translation>Зеркально отразить полигональную сетку</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="191"/>

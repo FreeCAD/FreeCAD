@@ -1639,7 +1639,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4211"/>
       <source>Select geometry from a single sketch.</source>
-      <translation type="unfinished">Select geometry from a single sketch.</translation>
+      <translation>Выберите геометрию одного эскиза.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4268"/>
@@ -1662,42 +1662,42 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="5593"/>
       <location filename="../../CommandConstraints.cpp" line="5600"/>
       <source>Coincident constraint not added</source>
-      <translation type="unfinished">Coincident constraint not added</translation>
+      <translation>Ограничение совпадения не добавлено</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5572"/>
       <source>The selected points are already coincident.</source>
-      <translation type="unfinished">The selected points are already coincident.</translation>
+      <translation>Выбранные точки уже совпадают.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5578"/>
       <source>Cannot add a coincident constraint because it would collapse geometry to zero length.</source>
-      <translation type="unfinished">Cannot add a coincident constraint because it would collapse geometry to zero length.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку длина геометрического элемента станет равной нулю.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5594"/>
       <source>Cannot add the coincident constraint because it would conflict with existing constraints.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because it would conflict with existing constraints.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку оно противоречит существующим ограничениям.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5601"/>
       <source>Cannot add the coincident constraint because it would over-constrain the sketch.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because it would over-constrain the sketch.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку оно переопределит эскиз.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5608"/>
       <source>Cannot add the coincident constraint because the sketch has malformed constraints.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because the sketch has malformed constraints.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку эскиз содержит некорректно заданные ограничения.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5615"/>
       <source>Cannot add the coincident constraint because the solver failed to converge.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because the solver failed to converge.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку решатель не достиг сходимости.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5622"/>
       <source>Cannot add the coincident constraint because the sketch contains constraints that refer to invalid geometry.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because the sketch contains constraints that refer to invalid geometry.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку эскиз содержит ограничения, ссылающиеся на недопустимую геометрию.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="6947"/>
@@ -1886,7 +1886,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="170"/>
       <source>None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</source>
-      <translation type="unfinished">None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</translation>
+      <translation>Ни один из выбранных элементов не может быть преобразован. Выберите рёбра, не являющиеся B-сплайнами или внутренней геометрией.</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="451"/>
@@ -4166,7 +4166,7 @@ This is done by analyzing the sketch geometries and constraints.</source>
     <message>
       <location filename="../../ViewProviderSketch.cpp" line="5048"/>
       <source>Missing external geometry</source>
-      <translation type="unfinished">Missing external geometry</translation>
+      <translation>Отсутствует внешняя геометрия</translation>
     </message>
   </context>
   <context>
@@ -4820,12 +4820,12 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="246"/>
       <source>Minor grid line width in pixels</source>
-      <translation type="unfinished">Minor grid line width in pixels</translation>
+      <translation>Толщина вспомогательных линий сетки в пикселях</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="384"/>
       <source>Major grid line width in pixels</source>
-      <translation type="unfinished">Major grid line width in pixels</translation>
+      <translation>Толщина основных линий сетки в пикселях</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="271"/>
