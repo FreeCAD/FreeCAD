@@ -1132,6 +1132,7 @@ SET(Widget_CPP_SRCS
     ElideCheckBox.cpp
     FontScaledSVG.cpp
     SplitButton.cpp
+    LargeComboBoxFilterModel.cpp
 )
 if(WIN32)
     SET(Widget_CPP_SRCS
@@ -1165,6 +1166,7 @@ SET(Widget_HPP_SRCS
     ElideCheckBox.h
     FontScaledSVG.h
     SplitButton.h
+    LargeComboBoxFilterModel.h
 )
 SET(Widget_SRCS
     ${Widget_CPP_SRCS}
