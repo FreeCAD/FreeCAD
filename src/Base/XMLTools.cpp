@@ -22,13 +22,52 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <xercesc/dom/DOMConfiguration.hpp>
+#include <xercesc/dom/DOMLSParser.hpp>
 #include <xercesc/framework/MemoryManager.hpp>
+#include <xercesc/parsers/XercesDOMParser.hpp>
 #include <xercesc/util/OutOfMemoryException.hpp>
+#include <xercesc/util/SecurityManager.hpp>
+#include <xercesc/util/XMLUni.hpp>
 
 #include "Exception.h"
 #include "XMLTools.h"
 
 using namespace XERCES_CPP_NAMESPACE;
+
+namespace
+{
+class NoEntityExpansion: public SecurityManager
+{
+public:
+    NoEntityExpansion()
+    {
+        SecurityManager::setEntityExpansionLimit(0);
+    }
+};
+
+SecurityManager* noEntityExpansion()
+{
+    // Xerces does not take ownership, so this has to outlive every parser.
+    static NoEntityExpansion manager;
+    return &manager;
+}
+}  // namespace
+
+void XMLTools::disableEntities(XercesDOMParser& parser)
+{
+    parser.setDisableDefaultEntityResolution(true);
+    parser.setLoadExternalDTD(false);
+    parser.setSecurityManager(noEntityExpansion());
+}
+
+void XMLTools::disableEntities(DOMLSParser& parser)
+{
+    DOMConfiguration* config = parser.getDomConfig();
+    config->setParameter(XMLUni::fgXercesDisableDefaultEntityResolution, true);
+    config->setParameter(XMLUni::fgXercesLoadExternalDTD, false);
+    config->setParameter(XMLUni::fgXercesSecurityManager, noEntityExpansion());
+}
 
 std::unique_ptr<XMLTranscoder> XMLTools::transcoder;  // NOLINT
 
