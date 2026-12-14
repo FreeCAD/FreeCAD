@@ -185,22 +185,7 @@ class _ToggleOperation:
         }
 
     def IsActive(self):
-        selection = FreeCADGui.Selection.getSelection()
-        if not selection:
-            return False
-
-        if len(selection) == 1:
-            # allows to toggle all operations in Job
-            sel = selection[0]
-            if hasattr(sel, "Group"):
-                return True
-
-        for sel in selection:
-            baseOp = Path.Dressup.Utils.baseOp(sel)
-            if not hasattr(baseOp, "Active"):
-                return False
-
-        return True
+        return bool(FreeCADGui.Selection.getSelection())
 
     def Activated(self):
         selection = FreeCADGui.Selection.getSelection()
@@ -211,11 +196,12 @@ class _ToggleOperation:
             elif hasattr(sel, "Path"):
                 operations.append(sel)
 
-        activeStates = sum(1 for op in operations if Path.Dressup.Utils.baseOp(op).Active)
+        operations = [Path.Dressup.Utils.baseOp(op) for op in operations]
+        operations = [op for op in operations if hasattr(op, "Active")]
+        activeStates = sum(1 for op in operations if op.Active)
         setAllTrue = activeStates != len(operations)
         for op in operations:
-            baseOp = Path.Dressup.Utils.baseOp(op)
-            baseOp.Active = setAllTrue or not baseOp.Active
+            op.Active = setAllTrue or not op.Active
 
         FreeCAD.ActiveDocument.recompute()
 

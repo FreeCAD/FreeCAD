@@ -269,7 +269,7 @@ class CAMSanity:
         deleted op (Path.Op.Base.RemovedOp) generates no toolpath, so the program is
         missing its moves and the squawk is a CAUTION."""
         squawks = []
-        for op in self.job.Operations.Group:
+        for op in PathUtils.getOperations(self.job):
             base_op = PathDressup.baseOp(op)
             proxy = getattr(base_op, "Proxy", None)
             if not hasattr(proxy, "opDeprecationNotice"):

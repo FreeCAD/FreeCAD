@@ -701,9 +701,11 @@ class ObjectJob:
         if getattr(obj, "Operations", None):
             # the first to tear down are the ops, they depend on other resources
             Path.Log.debug("taking down ops: %s" % [o.Name for o in self.allOperations()])
-            while getOperations(obj, True):
-                op = getOperations(obj, True)[-1]
-                if op.ViewObject and hasattr(op.ViewObject.Proxy, "onDelete"):
+            while getOperations(obj, addGroups=True):
+                op = getOperations(obj, addGroups=True)[-1]
+                if getattr(op.ViewObject, "Proxy", None) and hasattr(
+                    op.ViewObject.Proxy, "onDelete"
+                ):
                     proceed = op.ViewObject.Proxy.onDelete(op.ViewObject, ())
                 elif hasattr(op, "Proxy") and hasattr(op.Proxy, "onDelete"):
                     # no GUI: let the dressup return its base to the group
@@ -1091,26 +1093,27 @@ class ObjectJob:
             for candidate in op.InList:
                 if op in getattr(candidate, "Group", []):
                     return candidate
+                else:
+                    return getGroup(candidate)
             return self.job.Operations
 
         if op in getOperations(self.obj):
             return
 
         if before:  # insert op before "before"
-            objGroup = getGroup(before)
-            groupList = objGroup.Group
-            try:
-                groupList.insert(groupList.index(before), op)
-                if removeBefore:
-                    groupList.remove(before)
-            except Exception as e:
-                Path.Log.error(e)
-                groupList.append(op)
-            objGroup.Group = groupList
+            parentGroup = getGroup(before)
+            group = parentGroup.Group
+            if before in group:  # 'before' can be under dressup
+                group.insert(group.index(before), op)
+            else:
+                group.append(op)
+            if removeBefore:
+                group.remove(before)
+            parentGroup.Group = group
         else:  # insert op in the end of job Operations group
-            groupList = self.obj.Operations.Group
-            groupList.append(op)
-            self.obj.Operations.Group = groupList
+            group = self.obj.Operations.Group
+            group.append(op)
+            self.obj.Operations.Group = group
         # op.Path.Center = self.obj.Operations.Path.Center
 
     def getMachine(self):
