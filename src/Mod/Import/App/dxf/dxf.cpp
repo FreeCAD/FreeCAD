@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-License-Identifier: BSD-3-Clause
 // SPDX-FileCopyrightText: 2009 Dan Heeks
 // SPDX-FileCopyrightText: 2018 Wandererfan
 // SPDX-FileNotice: Part of the FreeCAD project.
