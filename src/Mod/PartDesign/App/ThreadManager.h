@@ -24,14 +24,8 @@
 
 #pragma once
 
-#include <BRepAdaptor_Curve.hxx>
-
+#include <Mod/Part/App/TopoShape.h>
 #include <Mod/PartDesign/PartDesignGlobal.h>
-
-namespace App
-{
-class VarSet;
-}
 
 namespace PartDesign
 {

@@ -22,6 +22,7 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <BRepAdaptor_Curve.hxx>
 #include <TopoDS.hxx>
 #include <BRepBuilderAPI_Copy.hxx>
 #include <BRepTools_WireExplorer.hxx>

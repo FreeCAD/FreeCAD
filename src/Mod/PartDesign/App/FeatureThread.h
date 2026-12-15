@@ -38,18 +38,10 @@ class PartDesignExport Thread: public DressUp
 public:
     Thread();
 
-    enum ThreadType
-    {
-        Metric,
-        MetricFine
-    };
-
     App::PropertyLinkSub LateralFace;
     App::PropertyLinkSub StartPlane;
     App::PropertyLinkSub UpToGeometry;
     App::PropertyLength Depth;
-    App::PropertyLength ThreadDepth;
-    App::PropertyLength ThreadDiameter;
     App::PropertyLength Diameter;
     App::PropertyEnumeration ThreadType;
     App::PropertyEnumeration ThreadTypeName;
@@ -57,10 +49,8 @@ public:
     App::PropertyEnumeration ThreadSeries;
     App::PropertyEnumeration ThreadPitch;
     App::PropertyEnumeration ThreadClass;
-    App::PropertyEnumeration ThreadFit;
     App::PropertyEnumeration DepthType;
     App::PropertyEnumeration ThreadDirection;
-    App::PropertyEnumeration ThreadDepthType;
     App::PropertyString ThreadDesignation;
     App::PropertyBool UseCustomThreadClearance;
     App::PropertyLength CustomThreadClearance;
@@ -72,7 +62,6 @@ public:
     App::PropertyBool ModelThread;
     App::PropertyBool CosmeticThread;
     App::PropertyBool IsInternal;
-
 
     /** @name methods override feature */
     //@{

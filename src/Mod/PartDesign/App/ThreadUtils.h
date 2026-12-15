@@ -26,6 +26,10 @@
 
 #include "ThreadManager.h"
 
+class BRepAdaptor_Curve;
+class gp_Lin;
+class gp_Pln;
+
 namespace PartDesign
 {
 class PartDesignExport ThreadUtils

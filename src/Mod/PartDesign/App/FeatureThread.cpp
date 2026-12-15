@@ -22,6 +22,8 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <gp_Ax1.hxx>
+#include <gp_Ax2.hxx>
 #include <Mod/Part/App/TopoShapeOpCode.h>
 
 #include "FeatureThread.h"
@@ -51,14 +53,6 @@ Thread::Thread()
         QT_TRANSLATE_NOOP("App::Property", "Thread type name")
     );
     ThreadTypeName.setEnums(threadManager.getThreadTypeNameEnums());
-
-    ADD_PROPERTY_TYPE(
-        ThreadDiameter,
-        (0.0),
-        "Thread",
-        App::Prop_None,
-        QT_TRANSLATE_NOOP("App::Property", "Thread major diameter")
-    );
 
     ADD_PROPERTY_TYPE(
         ThreadSize,

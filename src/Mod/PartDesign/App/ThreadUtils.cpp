@@ -22,6 +22,7 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <BRepAdaptor_Curve.hxx>
 #include <BRepTools.hxx>
 #include <BRepBndLib.hxx>
 #include <Geom_Plane.hxx>
@@ -1106,8 +1107,6 @@ gp_Pnt ThreadUtils::getPlaneLineIntersection(const gp_Pln& plane, const gp_Lin& 
     double numerator = planeNormal.X() * dx + planeNormal.Y() * dy + planeNormal.Z() * dz;
     double t = numerator / denominator;
     gp_Pnt intersection = lineOrigin.Translated(gp_Vec(lineDir) * t);
-
-    double distanceToPlane = plane.Distance(intersection);
     return intersection;
 }
 
