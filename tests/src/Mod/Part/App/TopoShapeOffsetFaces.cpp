@@ -985,4 +985,68 @@ TEST_F(TopoShapeOffsetFacesTest, RejectedLeavesThisUnchanged)
     EXPECT_EQ(elementNames(box), namesBefore);
 }
 
+TEST_F(TopoShapeOffsetFacesTest, NamesMappedOnBoxTop)
+{
+    // Arrange
+    TopoShape box = namedBox();
+    TopoShape top(planeFace(box.getShape(), gp_Dir(0, 0, 1), 30));
+
+    // Act
+    TopoShape result;
+    result.makeElementOffsetFaces(box, {top}, 2.0);
+
+    // Assert: every face, edge and vertex has a name, and every face name carries the op code
+    auto names = PartTestHelpers::elementMap(result);
+    int faces = 0;
+    int edges = 0;
+    int vertices = 0;
+    for (const auto& [index, name] : names) {
+        std::string type = index.getType();
+        faces += type == "Face";
+        edges += type == "Edge";
+        vertices += type == "Vertex";
+        if (type == "Face") {
+            EXPECT_NE(name.toString().find("OFC"), std::string::npos) << name.toString();
+        }
+    }
+    EXPECT_EQ(faces, 6);
+    EXPECT_EQ(edges, 12);
+    EXPECT_EQ(vertices, 8);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, NamesRepeatable)
+{
+    // Arrange
+    TopoShape box = namedBox();
+    TopoShape top(planeFace(box.getShape(), gp_Dir(0, 0, 1), 30));
+    TopoShape first;
+    first.makeElementOffsetFaces(box, {top}, 2.0);
+    std::vector<std::string> expected = elementNames(first);
+    ASSERT_FALSE(expected.empty());
+
+    // Act and assert
+    for (int run = 0; run < 10; ++run) {
+        TopoShape again;
+        again.makeElementOffsetFaces(box, {top}, 2.0);
+        EXPECT_EQ(elementNames(again), expected) << "run " << run;
+    }
+}
+
+TEST_F(TopoShapeOffsetFacesTest, NamesStableAcrossDistance)
+{
+    // Arrange
+    TopoShape box = namedBox();
+    TopoShape top(planeFace(box.getShape(), gp_Dir(0, 0, 1), 30));
+
+    // Act
+    TopoShape two;
+    two.makeElementOffsetFaces(box, {top}, 2.0);
+    TopoShape three;
+    three.makeElementOffsetFaces(box, {top}, 3.0);
+
+    // Assert
+    EXPECT_EQ(elementNames(two), elementNames(three));
+    EXPECT_NE(volume(two.getShape()), volume(three.getShape()));
+}
+
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)

@@ -79,6 +79,7 @@
 #include <Base/Exception.h>
 
 #include "TopoShape.h"
+#include "TopoShapeOpCode.h"
 #include "TopoShapeOffsetFaces.h"
 
 FC_LOG_LEVEL_INIT("TopoShape", true, true)  // NOLINT
@@ -1383,6 +1384,32 @@ OffsetFacesResult applyOffsetFaces(
     return built;
 }
 
+namespace
+{
+
+/// Names the elements of the result by the history of the modifier: an element of the result is
+/// the modified shape of the source element of the same type.
+struct OffsetFacesMapper: TopoShape::Mapper
+{
+    std::shared_ptr<BRepTools_Modifier> modifier;
+
+    explicit OffsetFacesMapper(std::shared_ptr<BRepTools_Modifier> modifier)
+        : modifier(std::move(modifier))
+    {}
+
+    const std::vector<TopoDS_Shape>& modified(const TopoDS_Shape& shape) const override
+    {
+        _res.clear();
+        TopoDS_Shape result = modifier->ModifiedShape(shape);
+        if (!result.IsNull() && !result.IsSame(shape)) {
+            _res.push_back(result);
+        }
+        return _res;
+    }
+};
+
+}  // namespace
+
 TopoShape& TopoShape::makeElementOffsetFaces(
     const TopoShape& source,
     const std::vector<TopoShape>& faces,
@@ -1404,7 +1431,7 @@ TopoShape& TopoShape::makeElementOffsetFaces(
 TopoShape& TopoShape::makeElementOffsetFaces(
     const TopoShape& source,
     const std::vector<std::pair<TopoShape, double>>& faceDistances,
-    const char* /*op*/,
+    const char* op,
     const OffsetFacesHooks* testHooks
 )
 {
@@ -1449,7 +1476,12 @@ TopoShape& TopoShape::makeElementOffsetFaces(
 
         // assigned only when the element map succeeded too, so that `*this` is unchanged on a throw
         TopoShape result(Tag, Hasher ? Hasher : source.Hasher);
-        result.setShape(built.shape);
+        result.makeShapeWithElementMap(
+            built.shape,
+            OffsetFacesMapper(built.modifier),
+            {source},
+            op ? op : Part::OpCodes::OffsetFaces
+        );
         *this = result;
     }
     catch (const Standard_Failure& e) {

@@ -105,6 +105,7 @@ class TopoShapeSolid(TopoShape):
         offsetFaces(facesTuple, offset) -> Solid
         or
         offsetFaces(dict) -> Solid
+        Raises an exception for a request that cannot be built into a valid solid.
         --
         Example:
         solid.offsetFaces((solid.Faces[0],solid.Faces[1]), 1.5)

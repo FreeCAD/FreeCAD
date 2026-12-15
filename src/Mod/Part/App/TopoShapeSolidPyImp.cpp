@@ -27,11 +27,8 @@
 #include <BRepClass3d.hxx>
 #include <BRepGProp.hxx>
 #include <BRepLib.hxx>
-#include <BRepOffset_MakeOffset.hxx>
 #include <GProp_GProps.hxx>
 #include <GProp_PrincipalProps.hxx>
-#include <Precision.hxx>
-#include <TopExp_Explorer.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_CompSolid.hxx>
 #include <TopoDS_Shell.hxx>
@@ -249,36 +246,24 @@ PyObject* TopoShapeSolidPy::offsetFaces(PyObject* args) const
     PyObject* obj;
     Standard_Real offset;
 
-    const TopoDS_Shape& shape = getTopoShapePtr()->getShape();
-    BRepOffset_MakeOffset builder;
-    // Set here an offset value higher than the tolerance
-    builder.Initialize(
-        shape,
-        1.0,
-        Precision::Confusion(),
-        BRepOffset_Skin,
-        Standard_False,
-        Standard_False,
-        GeomAbs_Intersection
-    );
-    TopExp_Explorer xp(shape, TopAbs_FACE);
-    while (xp.More()) {
-        // go through all faces and set offset to zero
-        builder.SetOffsetOnFace(TopoDS::Face(xp.Current()), 0.0);
-        xp.Next();
-    }
+    std::vector<std::pair<TopoShape, double>> faceDistances;
+    auto addFace = [&](PyObject* item, double distance) {
+        if (!PyObject_TypeCheck(item, &(Part::TopoShapePy::Type))) {
+            throw Py::TypeError("offsetFaces: the selection must contain only faces");
+        }
+        const TopoShape& face = *static_cast<TopoShapePy*>(item)->getTopoShapePtr();
+        if (face.isNull() || face.getShape().ShapeType() != TopAbs_FACE) {
+            throw Py::TypeError("offsetFaces: the selection must contain only faces");
+        }
+        faceDistances.emplace_back(face, distance);
+    };
 
     bool paramOK = false;
     if (PyArg_ParseTuple(args, "Od", &obj, &offset)) {
         paramOK = true;
         Py::Sequence list(obj);
         for (Py::Sequence::iterator it = list.begin(); it != list.end(); ++it) {
-            if (PyObject_TypeCheck((*it).ptr(), &(Part::TopoShapePy::Type))) {
-                // set offset of the requested faces
-                const TopoDS_Shape& face
-                    = static_cast<TopoShapePy*>((*it).ptr())->getTopoShapePtr()->getShape();
-                builder.SetOffsetOnFace(TopoDS::Face(face), offset);
-            }
+            addFace((*it).ptr(), offset);
         }
     }
 
@@ -287,13 +272,7 @@ PyObject* TopoShapeSolidPy::offsetFaces(PyObject* args) const
         paramOK = true;
         Py::Dict dict(obj);
         for (Py::Dict::iterator it = dict.begin(); it != dict.end(); ++it) {
-            if (PyObject_TypeCheck((*it).first.ptr(), &(Part::TopoShapePy::Type))) {
-                // set offset of the requested faces
-                const TopoDS_Shape& face
-                    = static_cast<TopoShapePy*>((*it).first.ptr())->getTopoShapePtr()->getShape();
-                Standard_Real value = (double)Py::Float((*it).second.ptr());
-                builder.SetOffsetOnFace(TopoDS::Face(face), value);
-            }
+            addFace((*it).first.ptr(), (double)Py::Float((*it).second.ptr()));
         }
     }
 
@@ -303,10 +282,8 @@ PyObject* TopoShapeSolidPy::offsetFaces(PyObject* args) const
     }
 
     try {
-        builder.MakeOffsetShape();
-        const TopoDS_Shape& offsetshape = builder.Shape();
-        TopoShape res;
-        res.setShape(offsetshape);
+        TopoShape res(0);
+        res.makeElementOffsetFaces(*getTopoShapePtr(), faceDistances);
         return Py::new_reference_to(shape2pyshape(res));
     }
     catch (Standard_Failure& e) {
