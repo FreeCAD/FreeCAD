@@ -38,6 +38,7 @@ are ready to be projected onto the 3D model by the OCL drop-cutter engine.
 """
 
 import math
+import numpy as np
 import Path
 import Part
 import FreeCAD
@@ -373,56 +374,48 @@ def fast_generate_pattern(
 # ---------------------------------------------------------------------------
 
 
-def _reorient_wire_start(wire, start_point):
+def _ring_points(wire, sample_interval, start_point=None):
+    """Points along a ring every sample_interval (or a little less), as (x, y)
+    tuples in the wire's direction. A closed ring starts at its point nearest
+    to start_point and ends where it began.
+
+    Part.Wire.discretize(Distance=...), and rebuilding a wire to move its start,
+    both slow down sharply on rings made of many short edges, as offsets of
+    polygon boundaries are. So the wire is discretized once by deflection, and
+    its points are resampled evenly along it with numpy.
     """
-    Rebuilds a closed wire so that its first edge begins at the vertex
-    closest to the provided start_point.
+    points = np.asarray([(p.x, p.y) for p in wire.discretize(Deflection=0.001)], dtype=float)
 
-    This is a travel-distance heuristic only (minimize rapid movement
-    between successive offset rings) — unlike Waterline's loop-start
-    search, there's no retract to avoid here, so the *exact* nearest
-    point doesn't matter, only a reasonable approximation of it. The
-    boundary face this wire comes from is always a flat 2D projection
-    onto the XY plane (see create_boundary_face), so Z is constant and
-    can be dropped from the comparison. We also compare squared distance
-    directly instead of true distance, since we only need the arg-min,
-    not the distance value itself — this skips a sqrt() per edge.
-    """
-    if not wire.isClosed():
-        return wire
+    if len(points) < 2:
+        return []
 
-    edges = wire.Edges
-    if not edges:
-        return wire
+    if wire.isClosed():
+        # Drop the closing point; it is added back once the ring is rotated.
+        if np.hypot(*(points[0] - points[-1])) < 1e-6:
+            points = points[:-1]
 
-    closest_idx = 0
-    min_dist_sq = float("inf")
-    sx, sy = start_point.x, start_point.y
+        # Start at the point nearest to the tool. On a small ring any start will
+        # do. The boundary is flat, so Z does not matter.
+        if start_point is not None and wire.BoundBox.DiagonalLength > 2.0:
+            dx = points[:, 0] - start_point.x
+            dy = points[:, 1] - start_point.y
+            points = np.roll(points, -int(np.argmin(dx * dx + dy * dy)), axis=0)
 
-    for i, edge in enumerate(edges):
-        if not edge.Vertexes:
-            continue
+        points = np.vstack([points, points[:1]])
 
-        v_start = edge.Vertexes[0].Point
-        dx = v_start.x - sx
-        dy = v_start.y - sy
-        dist_sq = dx * dx + dy * dy
+    # Resample evenly along the ring's length.
+    along = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(points, axis=0).T))])
+    length = along[-1]
 
-        if dist_sq < min_dist_sq:
-            min_dist_sq = dist_sq
-            closest_idx = i
+    if length <= 0.0:
+        return []
 
-    if closest_idx == 0:
-        return wire
+    count = max(int(np.ceil(length / sample_interval)) + 1, 2)
+    spaced = np.linspace(0.0, length, count)
+    xs = np.interp(spaced, along, points[:, 0])
+    ys = np.interp(spaced, along, points[:, 1])
 
-    reordered_edges = edges[closest_idx:] + edges[:closest_idx]
-
-    try:
-        new_wire = Part.Wire(reordered_edges)
-        return new_wire
-    except Exception as e:
-        Path.Log.debug(f"surface_pattern._reorient_wire_start: Failed to reorient wire: {e}")
-        return wire
+    return list(zip(xs.tolist(), ys.tolist()))
 
 
 def _collect_offset_levels(face, stepover, tool_diam):
@@ -515,19 +508,14 @@ def _emit_zones_nearest_neighbor(chains, sample_interval, climb, current_start_p
         remaining.remove(chain)
 
         for wire, _center in chain:
-            if current_start_pt and wire.isClosed() and wire.BoundBox.DiagonalLength > 2.0:
-                wire = _reorient_wire_start(wire, current_start_pt)
-
-            pts = wire.discretize(Distance=sample_interval)
+            pts = _ring_points(wire, sample_interval, current_start_pt)
             if len(pts) < 2:
                 continue
             if climb:
                 pts.reverse()
-            if wire.isClosed() and (pts[0] - pts[-1]).Length > 1e-5:
-                pts.append(pts[0])
 
-            current_start_pt = FreeCAD.Vector(pts[-1].x, pts[-1].y, 0.0)
-            region_lines.append([(p.x, p.y, 0.0) for p in pts])
+            current_start_pt = FreeCAD.Vector(pts[-1][0], pts[-1][1], 0.0)
+            region_lines.append([(x, y, 0.0) for x, y in pts])
 
     return region_lines, current_start_pt
 
@@ -613,7 +601,7 @@ def generate_offset_scan_lines(
             region = regions.pop(0)
         else:
             # Nearest remaining region to the tool's last position; the exact
-            # entry point is refined afterwards by _reorient_wire_start.
+            # entry point is refined afterwards by _ring_points.
             region = min(regions, key=lambda f: (f.BoundBox.Center - current_start_pt).Length)
             regions.remove(region)
 
