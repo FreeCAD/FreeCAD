@@ -312,7 +312,7 @@ def _shape_to_stl(
     if _HAS_CPP and use_cpp:
         try:
             verts, faces = _shape_to_stl_cpp(shape, linear_deflection, angular_deflection)
-        except RuntimeError as e:
+        except Exception as e:
             Path.Log.warning(
                 f"High-speed mesh generation failed. Falling back to the slower standard method. (Error: {e})"
             )
