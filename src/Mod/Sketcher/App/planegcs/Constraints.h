@@ -1299,6 +1299,13 @@ class ConstraintEqualLineLength: public Constraint
 private:
     Line l1;
     Line l2;
+    struct AxisDirections
+    {
+        bool horizontal;
+        double firstSign;
+        double secondSign;
+    };
+    std::optional<AxisDirections> preferredDirections;
     // writes pointers in pvec to the parameters of line1, line2
     void reconstructGeomPointers() override;
     void errorgrad(double* err, double* grad, double* param) override;
@@ -1306,6 +1313,11 @@ private:
 public:
     ConstraintEqualLineLength(Line& l1, Line& l2);
     ConstraintType getTypeId() override;
+    bool preferCurrentAxisDirections();
+    void clearPreferredAxisDirections()
+    {
+        preferredDirections.reset();
+    }
 };
 
 class ConstraintC2CDistance: public Constraint

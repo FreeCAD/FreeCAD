@@ -2825,6 +2825,34 @@ ConstraintType ConstraintEqualLineLength::getTypeId()
     return EqualLineLength;
 }
 
+bool ConstraintEqualLineLength::preferCurrentAxisDirections()
+{
+    const bool horizontal = l1.p1.y == l1.p2.y && l2.p1.y == l2.p2.y;
+    const bool vertical = l1.p1.x == l1.p2.x && l2.p1.x == l2.p2.x;
+    if (!horizontal && !vertical) {
+        return false;
+    }
+
+    // Redirection can already have moved a vertex onto a new driving coordinate.
+    int index = 0;
+    Line original1 = l1;
+    Line original2 = l2;
+    original1.ReconstructOnNewPvec(origpvec, index);
+    original2.ReconstructOnNewPvec(origpvec, index);
+    const auto axisComponent = [horizontal](const Line& line) {
+        return horizontal ? *line.p1.x - *line.p2.x : *line.p1.y - *line.p2.y;
+    };
+    const double first = axisComponent(original1);
+    const double second = axisComponent(original2);
+    if (first == 0. || second == 0.) {
+        return false;
+    }
+
+    preferredDirections
+        = AxisDirections {horizontal, std::copysign(1.0, first), std::copysign(1.0, second)};
+    return true;
+}
+
 void ConstraintEqualLineLength::errorgrad(double* err, double* grad, double* param)
 {
     DeriVector2 p1(l1.p1, param);
@@ -2834,6 +2862,18 @@ void ConstraintEqualLineLength::errorgrad(double* err, double* grad, double* par
 
     DeriVector2 v1 = p1.subtr(p2);
     DeriVector2 v2 = p3.subtr(p4);
+
+    if (preferredDirections) {
+        const auto [horizontal, firstSign, secondSign] = *preferredDirections;
+        if (err) {
+            *err = secondSign * (horizontal ? v2.x : v2.y) - firstSign * (horizontal ? v1.x : v1.y);
+        }
+        if (grad) {
+            *grad = secondSign * (horizontal ? v2.dx : v2.dy)
+                - firstSign * (horizontal ? v1.dx : v1.dy);
+        }
+        return;
+    }
 
     double length1, dlength1;
     length1 = v1.length(dlength1);

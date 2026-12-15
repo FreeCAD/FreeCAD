@@ -2262,7 +2262,7 @@ SolveStatus System::solve_LM(SubSystem* subsys, bool isRedundantsolving)
     return (stop == 1) ? SolveStatus::Success : SolveStatus::Failed;
 }
 
-SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
+SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving, bool preferEqualLengthDirections)
 {
 #ifdef _GCS_EXTRACT_SOLVER_SUBSYSTEM_
     extractSubsystem(subsys, isRedundantsolving);
@@ -2310,6 +2310,33 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
     Eigen::VectorXd g(xsize), h_sd(xsize), h_gn(xsize), h_dl(xsize);
 
     subsys->redirectParams();
+
+    std::vector<ConstraintEqualLineLength*> orientedLengths;
+    const auto clearDirections = [&orientedLengths]() {
+        for (auto* equalLength : orientedLengths) {
+            equalLength->clearPreferredAxisDirections();
+        }
+        orientedLengths.clear();
+    };
+    const Base::ScopeGuard restoreParams([&]() {
+        clearDirections();
+        subsys->revertParams();
+    });
+
+    // A dimension change can move an equal-length line onto the opposite branch.
+    if (preferEqualLengthDirections && !isRedundantsolving && xsize == csize) {
+        std::vector<Constraint*> constraints;
+        subsys->getConstraintList(constraints);
+        for (auto* constraint : constraints) {
+            if (constraint->getTypeId() == EqualLineLength) {
+                auto* equalLength = static_cast<ConstraintEqualLineLength*>(constraint);
+                orientedLengths.push_back(equalLength);
+                if (!equalLength->preferCurrentAxisDirections()) {
+                    orientedLengths.pop_back();
+                }
+            }
+        }
+    }
 
     double err;
     subsys->getParams(x);
@@ -2465,7 +2492,11 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
         iter++;
     }
 
-    subsys->revertParams();
+    if (stop != 1 && !orientedLengths.empty()) {
+        // Other driving constraints can require reversing one line.
+        clearDirections();
+        return solve_DL(subsys, isRedundantsolving, false);
+    }
 
     if (debugMode == IterationLevel) {
         std::stringstream stream;

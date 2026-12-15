@@ -146,7 +146,11 @@ private:
 
     SolveStatus solve_BFGS(SubSystem* subsys, bool isRedundantsolving = false);
     SolveStatus solve_LM(SubSystem* subsys, bool isRedundantsolving = false);
-    SolveStatus solve_DL(SubSystem* subsys, bool isRedundantsolving = false);
+    SolveStatus solve_DL(
+        SubSystem* subsys,
+        bool isRedundantsolving,
+        bool preferEqualLengthDirections = true
+    );
 
     void makeReducedJacobian(
         Eigen::MatrixXd& J,
