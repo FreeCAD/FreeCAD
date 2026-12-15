@@ -83,6 +83,27 @@ class TopoShapeTest(unittest.TestCase, TopoShapeAssertions):
     def tearDown(self):
         App.closeDocument("TopoShape")
 
+    def testTessellateTrimmedExtrusion(self):
+        surface = Part.SurfaceOfExtrusion(Part.Ellipse(App.Vector(), 70, 53.5), App.Vector(0, 0, 1))
+        # The angled trim can leave long interior triangles on the curved face.
+        outline = [(0, -19), (3, -18), (2.6, 0), (3, 18), (0, 19)]
+        corners = [App.Base.Vector2d(*point) for point in outline]
+        edges = [
+            Part.Geom2d.Line2dSegment(start, end).toShape(surface)
+            for start, end in zip(corners, corners[1:] + corners[:1])
+        ]
+        face = Part.Face(surface, Part.Wire(edges))
+        face.fix(1e-7, 1e-7, 1e-4)
+
+        tolerance = 0.1
+        points, triangles = face.tessellate(tolerance)
+        self.assertTrue(triangles)
+        maximum = max(
+            Part.Vertex((points[a] + points[b] + points[c]) / 3).distToShape(face)[0]
+            for a, b, c in triangles
+        )
+        self.assertLessEqual(maximum, tolerance)
+
     def testTopoShapeBox(self):
         # Arrange our test TopoShape
         box2_toposhape = self.doc.Box2.Shape

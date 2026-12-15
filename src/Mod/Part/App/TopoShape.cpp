@@ -3610,6 +3610,14 @@ void TopoShape::
         defaultAngularDeflection(accuracy),
         /*isInParallel*/ true
     );
+    if (!BRepTools::Triangulation(this->_Shape, accuracy)) {
+        // OCCT can leave the face interior above the requested deflection.
+        auto& params = aMesh.ChangeParameters();
+        params.DeflectionInterior = std::max(Precision::Confusion(), accuracy / 10);
+        params.ForceFaceDeflection = true;
+        aMesh.Perform();
+    }
+
     std::vector<Domain> domains;
     getDomains(domains);
     getFacesFromDomains(domains, aPoints, aTopo);
