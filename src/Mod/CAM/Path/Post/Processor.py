@@ -2960,6 +2960,9 @@ class PostProcessor:
             if not item.path:
                 return None, None  # no-edit, not used
 
+            # collapse_g0 runs per item, with a fresh MachineState, so a
+            # chain can never cross a postable boundary; items without a
+            # path (blocks/literals) are skipped above.
             item.Path = Path.Path(list(collapse_g0(item.path.Commands)))
             return None, None  # updated item.Path, in place
 

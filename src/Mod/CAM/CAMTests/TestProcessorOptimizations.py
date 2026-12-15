@@ -705,20 +705,8 @@ class TestModalGCode(unittest.TestCase):
 
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
-# New test class for CAMTests/TestProcessorOptimizations.py (append to that
-# file; it needs one extra import at the top of the file:
-#     from Path.Post.PostList import Postable
-#     from Path.Post.Processor import PostProcessor
-# ).
-#
 # Regression tests for https://github.com/FreeCAD/FreeCAD/issues/31965
-# "Filter Inefficient Moves Discards XY Before Z after tool change".
-#
-# On the original code every test below fails: Processor._optimize_g0 was
-# never called from export2(), did not import collapse_g0, referenced an
-# undefined name, and called _edit_item_list() with a wrong argument list,
-# so invoking it raised TypeError. With the fix it runs, gated by
-# FILTER_INEFFICIENT_MOVES.
+# ("Filter Inefficient Moves Discards XY Before Z after tool change").
 
 
 class TestOptimizeG0(unittest.TestCase):
@@ -811,4 +799,50 @@ class TestOptimizeG0(unittest.TestCase):
         self.assertTrue(
             _pathcommand_eq(result[1], dog_leg),
             f"\nExpected\n{dog_leg}\nSaw:\n{result[1]}",
+        )
+
+    def test_no_collapse_across_postables_or_literals(self):
+        """A G0 chain must not cross a postable boundary or a literal block.
+
+        collapse_g0() runs once per postable, with a fresh MachineState, so
+        the Z-chain at the end of one postable and the Z-chain at the start
+        of the next stay separate: merged into one call, they would collapse
+        to a single G0 Z20 and the first postable's G0 Z10 would vanish.
+        The second postable is preserved whole: a G0 before any other move
+        in the same collapse_g0() call can never chain (no starting
+        position yet), so its opening G0 Z15 survives even though the
+        previous postable ended on the same axis. A string postable (a
+        block/literal, path None) between them is skipped untouched.
+        """
+        first = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z5"),
+            Path.Command("G0 X0 Y0 Z10"),
+        ]
+        second = [
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G0 X0 Y0 Z20"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        items = [
+            Postable("operation", "op0", Path.Path(list(first)), None),
+            Postable("str", "literal", None, None),
+            Postable("operation", "op1", Path.Path(list(second)), None),
+        ]
+        postables = [("section", items)]
+        self._processor(True)._optimize_g0(postables)
+        self.assertTrue(
+            _pathcommand_eq(
+                items[0].path.Commands,
+                [
+                    Path.Command("G1 X0 Y0 Z0"),
+                    Path.Command("G0 X0 Y0 Z10"),
+                ],
+            ),
+            f"\nExpected first postable to keep G0 Z10\nSaw:\n{items[0].path.Commands}",
+        )
+        self.assertIsNone(items[1].path)
+        self.assertTrue(
+            _pathcommand_eq(items[2].path.Commands, second),
+            f"\nExpected second postable preserved whole\nSaw:\n{items[2].path.Commands}",
         )
