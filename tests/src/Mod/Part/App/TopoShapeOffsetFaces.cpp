@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include <cmath>
+#include <regex>
+#include <sstream>
 #include <functional>
 #include <limits>
 #include <string>
@@ -16,6 +18,7 @@
 #include <BRepAlgoAPI_Cut.hxx>
 #include <BRepBndLib.hxx>
 #include <Bnd_Box.hxx>
+#include <gp_Pln.hxx>
 #include <BRepGProp.hxx>
 #include <GProp_GProps.hxx>
 #include <Geom2d_Curve.hxx>
@@ -23,7 +26,18 @@
 #include <BRepTools.hxx>
 #include <BRepAdaptor_Surface.hxx>
 #include <BRepAlgoAPI_Fuse.hxx>
+#include <BRepBuilderAPI_MakeEdge.hxx>
+#include <BRepBuilderAPI_MakePolygon.hxx>
+#include <BRepAlgoAPI_Common.hxx>
+#include <BRepFilletAPI_MakeChamfer.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
+#include <BRepBuilderAPI_MakeWire.hxx>
+#include <BRepCheck_Analyzer.hxx>
+#include <BRepPrimAPI_MakePrism.hxx>
+#include <GeomAPI_Interpolate.hxx>
+#include <GeomAPI_ProjectPointOnSurf.hxx>
+#include <Geom_BSplineCurve.hxx>
+#include <TColgp_HArray1OfPnt.hxx>
 #include <BRepFilletAPI_MakeFillet.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
 #include <BRepPrimAPI_MakeCone.hxx>
@@ -31,6 +45,7 @@
 #include <BRepPrimAPI_MakeSphere.hxx>
 #include <BRepPrimAPI_MakeTorus.hxx>
 #include <GeomLProp_SLProps.hxx>
+#include <Geom_ConicalSurface.hxx>
 #include <Geom_CylindricalSurface.hxx>
 #include <Geom_Plane.hxx>
 #include <Geom_SphericalSurface.hxx>
@@ -52,6 +67,7 @@
 #include <Mod/Part/App/FeaturePartCommon.h>
 #include <Mod/Part/App/TopoShape.h>
 #include <Mod/Part/App/TopoShapeOffsetFaces.h>
+#include <Mod/Part/App/TopoShapeOpCode.h>
 
 #include "PartTestHelpers.h"
 
@@ -198,6 +214,49 @@ double maxEdgeTolerance(const TopoDS_Shape& shape)
     return largest;
 }
 
+// the shape passes the full check (BRepCheck and the boolean argument analyzer)
+bool passesAnalyze(const TopoShape& shape)
+{
+    std::ostringstream os;
+    return shape.analyze(true, os);
+}
+
+int countSolids(const TopoDS_Shape& shape)
+{
+    int solids = 0;
+    for (TopExp_Explorer it(shape, TopAbs_SOLID); it.More(); it.Next()) {
+        ++solids;
+    }
+    return solids;
+}
+
+// a closed profile with one periodic BSpline edge (interpolated through 10 points) extruded by 8
+TopoDS_Shape splineSolid()
+{
+    Handle(TColgp_HArray1OfPnt) points = new TColgp_HArray1OfPnt(1, 10);
+    for (int k = 0; k < 10; ++k) {
+        double t = 2 * M_PI * k / 10;
+        points->SetValue(k + 1, gp_Pnt(12 * std::cos(t), 7 * std::sin(t), 0));
+    }
+    GeomAPI_Interpolate interpolate(points, Standard_True, 1e-9);
+    interpolate.Perform();
+    TopoDS_Edge edge = BRepBuilderAPI_MakeEdge(interpolate.Curve()).Edge();
+    TopoDS_Face profile = BRepBuilderAPI_MakeFace(BRepBuilderAPI_MakeWire(edge).Wire()).Face();
+    return BRepPrimAPI_MakePrism(profile, gp_Vec(0, 0, 8)).Shape();
+}
+
+TopoDS_Face nonPlanarFace(const TopoDS_Shape& shape)
+{
+    for (TopExp_Explorer it(shape, TopAbs_FACE); it.More(); it.Next()) {
+        const TopoDS_Face& face = TopoDS::Face(it.Current());
+        if (BRepAdaptor_Surface(face).GetType() != GeomAbs_Plane) {
+            return face;
+        }
+    }
+    ADD_FAILURE() << "no non-planar face";
+    return {};
+}
+
 TopoDS_Shape moveFaces(const TopoDS_Shape& source, const FaceDistances& selection)
 {
     return applyOffsetFaces(source, expandSmoothGroups(source, selection)).shape;
@@ -238,6 +297,108 @@ std::string errorMessage(const std::function<void()>& call)
     return {};
 }
 
+
+// polygon of (x, z) points in the XZ plane extruded by depth along +Y, as a positive solid
+TopoDS_Shape prismXZ(const std::vector<std::pair<double, double>>& points, double depth)
+{
+    BRepBuilderAPI_MakePolygon polygon;
+    for (const auto& [x, z] : points) {
+        polygon.Add(gp_Pnt(x, 0, z));
+    }
+    polygon.Close();
+    TopoDS_Shape solid
+        = BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(polygon.Wire()).Face(), gp_Vec(0, depth, 0))
+              .Shape();
+    if (volume(solid) < 0) {
+        solid.Reverse();
+    }
+    return solid;
+}
+
+TopoDS_Shape firstSolid(const TopoDS_Shape& shape)
+{
+    return TopExp_Explorer(shape, TopAbs_SOLID).Current();
+}
+
+// box 30 x 30 x 10 with a through hole r = 5 on (15, 15)
+TopoDS_Shape holedBox()
+{
+    return BRepAlgoAPI_Cut(
+               makeBox(30, 30, 10),
+               BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(15, 15, 0), gp_Dir(0, 0, 1)), 5.0, 10.0).Shape()
+    )
+        .Shape();
+}
+
+// box 40 x 30 x 10 with a 5 deep slot of width 6 between two r = 3 round ends, built without refine
+TopoDS_Shape slotPlate()
+{
+    TopoDS_Shape slot
+        = BRepAlgoAPI_Fuse(
+              makeBox(16, 6, 5, gp_Pnt(12, 12, 5)),
+              BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(12, 15, 5), gp_Dir(0, 0, 1)), 3.0, 5.0).Shape()
+        )
+              .Shape();
+    slot = BRepAlgoAPI_Fuse(
+               slot,
+               BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(28, 15, 5), gp_Dir(0, 0, 1)), 3.0, 5.0).Shape()
+    )
+               .Shape();
+    return firstSolid(BRepAlgoAPI_Cut(makeBox(40, 30, 10), slot).Shape());
+}
+
+// box 20 x 20 x 10 with the 4 top edges chamfered by 2
+TopoDS_Shape chamferedBox()
+{
+    TopoDS_Shape box = makeBox(20, 20, 10);
+    BRepFilletAPI_MakeChamfer maker(box);
+    TopTools_IndexedMapOfShape edges;
+    TopExp::MapShapes(box, TopAbs_EDGE, edges);
+    for (int i = 1; i <= edges.Extent(); ++i) {
+        TopoDS_Vertex v1;
+        TopoDS_Vertex v2;
+        TopExp::Vertices(TopoDS::Edge(edges(i)), v1, v2);
+        if (std::abs(BRep_Tool::Pnt(v1).Z() - 10) < 1e-9
+            && std::abs(BRep_Tool::Pnt(v2).Z() - 10) < 1e-9) {
+            maker.Add(2.0, TopoDS::Edge(edges(i)));
+        }
+    }
+    maker.Build();
+    return maker.Shape();
+}
+
+// The message of the rejection of moving face by distance, after the checks every rejection shares:
+// it names an element or the failed result check, ends with the remedy, leaves the source volume
+// unchanged and gives no shape.
+std::string rejection(
+    const TopoDS_Shape& source,
+    const TopoDS_Face& face,
+    double distance,
+    const std::string& remedy
+)
+{
+    double before = volume(source);
+    TopoShape result;
+    std::string message = errorMessage([&] {
+        result.makeElementOffsetFaces(TopoShape(source), {TopoShape(face)}, distance);
+    });
+    EXPECT_TRUE(result.isNull());
+    EXPECT_DOUBLE_EQ(volume(source), before);
+    EXPECT_TRUE(
+        std::regex_search(
+            message,
+            std::regex("^Offset faces: ((Face|Edge|Vertex)[0-9]+[: ]|result check failed: )")
+        )
+    ) << message;
+    EXPECT_GE(message.size(), remedy.size()) << message;
+    EXPECT_EQ(message.substr(message.size() - std::min(message.size(), remedy.size())), remedy)
+        << message;
+    return message;
+}
+
+const std::string radiusRemedyText = "use a distance smaller in magnitude than the limiting radius";
+const std::string retryRemedyText = "use a different distance or select different faces";
+const std::string refineRemedyText = "refine the base shape";
 
 }  // namespace
 
@@ -1047,6 +1208,326 @@ TEST_F(TopoShapeOffsetFacesTest, NamesStableAcrossDistance)
     // Assert
     EXPECT_EQ(elementNames(two), elementNames(three));
     EXPECT_NE(volume(two.getShape()), volume(three.getShape()));
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RoundedBoxVolume)
+{
+    // Arrange: box 40 x 30 x 10 with the 4 vertical edges filleted r = 3
+    TopoDS_Shape shape = roundedBox();
+    TopoDS_Face side = planeFace(shape, gp_Dir(1, 0, 0), 40);
+
+    // Act
+    TopoShape outward = offsetOf(shape, side, 1.0);
+    TopoShape inward = offsetOf(shape, side, -1.0);
+
+    // Assert: the 4 sides and 4 fillets all moved, and the faces stay 8 + 2
+    EXPECT_NEAR(volume(outward.getShape()), 13302.655, 1e-3);
+    EXPECT_NEAR(volume(inward.getShape()), 10605.664, 1e-3);
+    EXPECT_NE(volume(outward.getShape()), volume(shape));
+    EXPECT_EQ(countFaces(outward.getShape()), 10);
+    EXPECT_TRUE(passesAnalyze(outward));
+    EXPECT_TRUE(passesAnalyze(inward));
+}
+
+TEST_F(TopoShapeOffsetFacesTest, FilletedRimVolume)
+{
+    // Arrange: box 40 x 30 x 10 with the 4 top edges filleted r = 2
+    auto onTop = [](const gp_Pnt& a, const gp_Pnt& b) {
+        return std::abs(a.Z() - 10) < 1e-9 && std::abs(b.Z() - 10) < 1e-9;
+    };
+    TopoDS_Shape rim = fillet(makeBox(40, 30, 10), 2.0, onTop);
+    TopoDS_Shape expected = fillet(makeBox(44, 34, 12, gp_Pnt(-2, -2, 0)), 4.0, [](auto& a, auto& b) {
+        return std::abs(a.Z() - 12) < 1e-9 && std::abs(b.Z() - 12) < 1e-9;
+    });
+
+    // Act
+    TopoShape result = offsetOf(rim, planeFace(rim, gp_Dir(0, 0, 1), 10), 2.0);
+
+    // Assert
+    EXPECT_NEAR(volume(result.getShape()), volume(expected), 1e-3);
+    EXPECT_NE(volume(result.getShape()), volume(rim));
+    EXPECT_EQ(countFaces(result.getShape()), 10);
+    EXPECT_TRUE(passesAnalyze(result));
+}
+
+TEST_F(TopoShapeOffsetFacesTest, SplitCoplanarTopVolume)
+{
+    // Arrange: two boxes fused without refine, the top face is split in two coplanar faces
+    TopoDS_Shape fused
+        = BRepAlgoAPI_Fuse(makeBox(5, 20, 30), makeBox(5, 20, 30, gp_Pnt(5, 0, 0))).Shape();
+    TopoDS_Face top;
+    for (TopExp_Explorer it(fused, TopAbs_FACE); it.More(); it.Next()) {
+        BRepAdaptor_Surface surface(TopoDS::Face(it.Current()));
+        if (surface.GetType() == GeomAbs_Plane
+            && std::abs(surface.Plane().Location().Z() - 30) < 1e-9) {
+            top = TopoDS::Face(it.Current());
+            break;
+        }
+    }
+    ASSERT_FALSE(top.IsNull());
+
+    // Act
+    TopoShape result = offsetOf(fused, top, 2.0);
+
+    // Assert: both halves moved
+    EXPECT_NEAR(volume(result.getShape()), 6400.0, 1e-6);
+    EXPECT_TRUE(passesAnalyze(result));
+}
+
+TEST_F(TopoShapeOffsetFacesTest, AnalyticSurfaceVolume)
+{
+    // Arrange
+    struct Case
+    {
+        const char* name;
+        TopoDS_Shape shape;
+        GeomAbs_SurfaceType type;
+        double distance;
+        double expected;
+    };
+    std::vector<Case> cases {
+        {"cylinder", BRepPrimAPI_MakeCylinder(5.0, 10.0).Shape(), GeomAbs_Cylinder, 1.5, 1327.323},
+        {"cone", BRepPrimAPI_MakeCone(10.0, 5.0, 20.0).Shape(), GeomAbs_Cone, 1.0, 4703.434},
+        {"apex cone", BRepPrimAPI_MakeCone(10.0, 0.0, 20.0).Shape(), GeomAbs_Cone, 1.0, 2878.343},
+        {"sphere", BRepPrimAPI_MakeSphere(10.0).Shape(), GeomAbs_Sphere, 2.0, 7238.229},
+        {"torus", BRepPrimAPI_MakeTorus(10.0, 3.0).Shape(), GeomAbs_Torus, 1.0, 3158.273},
+    };
+
+    for (const Case& c : cases) {
+        // Act
+        TopoShape result = offsetOf(c.shape, faceOfType(c.shape, c.type), c.distance);
+
+        // Assert
+        EXPECT_NEAR(volume(result.getShape()), c.expected, 1e-3) << c.name;
+        EXPECT_NE(volume(result.getShape()), volume(c.shape)) << c.name;
+        EXPECT_EQ(countSolids(result.getShape()), 1) << c.name;
+        EXPECT_TRUE(passesAnalyze(result)) << c.name;
+        EXPECT_LE(maxEdgeTolerance(result.getShape()), 1e-7) << c.name;
+    }
+}
+
+TEST_F(TopoShapeOffsetFacesTest, SpindleTorusCornerVolume)
+{
+    // Arrange: plate 60 x 40 x 10 with vertical edges r = 4 and rim r = 2: the corners are tori
+    // with major radius 2 and minor radius 2, which become minor radius 3 > major radius 2
+    auto build = [](double grow) {
+        auto atTop = [grow](const gp_Pnt& a, const gp_Pnt& b) {
+            return std::abs(a.Z() - (10 + grow)) < 1e-9 && std::abs(b.Z() - (10 + grow)) < 1e-9;
+        };
+        TopoDS_Shape plate = fillet(
+            makeBox(60 + 2 * grow, 40 + 2 * grow, 10 + grow, gp_Pnt(-grow, -grow, 0)),
+            4.0 + grow,
+            isVertical
+        );
+        return fillet(plate, 2.0 + grow, atTop);
+    };
+    TopoDS_Shape plate = build(0.0);
+
+    // Act
+    TopoShape result = offsetOf(plate, planeFace(plate, gp_Dir(0, 0, 1), 10), 1.0);
+
+    // Assert
+    EXPECT_NEAR(volume(result.getShape()), volume(build(1.0)), 1e-3);
+    EXPECT_GT(volume(result.getShape()), volume(plate));
+    EXPECT_TRUE(passesAnalyze(result));
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ApexConeApexVolume)
+{
+    // Arrange
+    TopoDS_Shape cone = BRepPrimAPI_MakeCone(10.0, 0.0, 20.0).Shape();
+
+    // Act
+    TopoShape result = offsetOf(cone, faceOfType(cone, GeomAbs_Cone), 1.0);
+
+    // Assert: the apex moves along the axis by 1 / sin(half angle)
+    Bnd_Box bounds;
+    BRepBndLib::AddOptimal(result.getShape(), bounds, false, false);
+    EXPECT_NEAR(bounds.CornerMax().Z(), 20.0 + std::sqrt(5.0), 1e-3);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, BSplineSideSampled)
+{
+    // Arrange
+    TopoDS_Shape solid = splineSolid();
+    TopoDS_Face side = nonPlanarFace(solid);
+    ASSERT_EQ(countFaces(solid), 3);
+    Handle(Geom_Surface) original = BRep_Tool::Surface(side);
+
+    for (double distance : {0.5, -0.5}) {
+        // Act
+        TopoShape result = offsetOf(solid, side, distance);
+
+        // Assert
+        EXPECT_EQ(countSolids(result.getShape()), 1) << distance;
+        EXPECT_TRUE(passesAnalyze(result)) << distance;
+        EXPECT_LE(maxEdgeTolerance(result.getShape()), 1e-4) << distance;
+        EXPECT_EQ(volume(result.getShape()) > volume(solid), distance > 0) << distance;
+        TopoDS_Face movedFace = nonPlanarFace(result.getShape());
+        Handle(Geom_Surface) moved = BRep_Tool::Surface(movedFace);
+        double u0 {};
+        double u1 {};
+        double v0 {};
+        double v1 {};
+        BRepTools::UVBounds(movedFace, u0, u1, v0, v1);
+        for (int i = 0; i < 25; ++i) {
+            for (int j = 0; j < 25; ++j) {
+                gp_Pnt point
+                    = moved->Value(u0 + (u1 - u0) * (i + 0.5) / 25, v0 + (v1 - v0) * (j + 0.5) / 25);
+                GeomAPI_ProjectPointOnSurf projection(point, original);
+                ASSERT_GT(projection.NbPoints(), 0);
+                EXPECT_NEAR(projection.LowerDistance(), std::abs(distance), 1e-3)
+                    << "distance " << distance << " sample " << i << "," << j;
+            }
+        }
+    }
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsRoundedBoxSideCurvature)
+{
+    // Arrange: the side face is one group with the r = 3 fillets, -3 reaches their radius
+    TopoDS_Shape shape = roundedBox();
+    TopoDS_Face side = planeFace(shape, gp_Dir(1, 0, 0), 40);
+
+    // Act
+    std::string message = rejection(shape, side, -3.0, radiusRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("reaches the curvature radius 3;"), std::string::npos) << message;
+    EXPECT_NE(message.find("distance -3"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsHolePlusFiveCurvature)
+{
+    // Arrange: the hole r = 5 closes at +5
+    TopoDS_Shape shape = holedBox();
+
+    // Act
+    std::string message = rejection(shape, cylinderFaceAt(shape, 15, 15), 5.0, radiusRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("reaches the curvature radius 5;"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsCylinderCurvatureBoundary)
+{
+    // Arrange: cylinder r = 10, h = 10
+    TopoDS_Shape cylinder = BRepPrimAPI_MakeCylinder(10.0, 10.0).Shape();
+    TopoDS_Face lateral = faceOfType(cylinder, GeomAbs_Cylinder);
+
+    // Act
+    std::string message = rejection(cylinder, lateral, -10.0, radiusRemedyText);
+
+    // Assert: -10 reaches the radius, -9 does not
+    EXPECT_NE(message.find("reaches the curvature radius 10;"), std::string::npos) << message;
+    EXPECT_NEAR(volume(offsetOf(cylinder, lateral, -9.0).getShape()), 31.416, 1e-3);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsTorusCurvature)
+{
+    // Arrange: torus R = 10, r = 3
+    TopoDS_Shape torus = BRepPrimAPI_MakeTorus(10.0, 3.0).Shape();
+
+    // Act
+    std::string message = rejection(torus, faceOfType(torus, GeomAbs_Torus), 8.0, radiusRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("reaches the curvature radius"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsSphereCapConsumed)
+{
+    // Arrange: the cap of a sphere r = 10 above z = 5
+    TopoDS_Shape cap = firstSolid(BRepAlgoAPI_Common(
+                                      BRepPrimAPI_MakeSphere(10.0).Shape(),
+                                      makeBox(40, 40, 20, gp_Pnt(-20, -20, 5))
+    )
+                                      .Shape());
+
+    // Act
+    std::string message = rejection(cap, faceOfType(cap, GeomAbs_Sphere), -5.0, retryRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("cannot compute"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsSlotWallRefine)
+{
+    // Arrange: the slot wall at y = 12, a coplanar split of the floor needs a topology change
+    TopoDS_Shape plate = slotPlate();
+
+    // Act
+    std::string message
+        = rejection(plate, planeFace(plate, gp_Dir(0, 1, 0), 12), 1.0, refineRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("moved vertex leaves an adjacent edge"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsChamferFaceRefine)
+{
+    // Arrange: moving the chamfer face alone leaves its vertices off the neighbour edges
+    TopoDS_Shape box = chamferedBox();
+    TopoDS_Face chamfer = planeFace(box, gp_Dir(1, 0, 1), 28 / std::sqrt(2.0));
+
+    // Act
+    std::string message = rejection(box, chamfer, 0.5, refineRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("moved vertex leaves an adjacent edge"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsChannelFloorFillFlush)
+{
+    // Arrange: U channel, the floor at z = 5 moved up 15 meets the prong tops at z = 20
+    TopoDS_Shape channel
+        = prismXZ({{0, 0}, {30, 0}, {30, 20}, {20, 20}, {20, 5}, {10, 5}, {10, 20}, {0, 20}}, 10);
+
+    // Act
+    std::string message
+        = rejection(channel, planeFace(channel, gp_Dir(0, 0, 1), 5), 15.0, radiusRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("edge inverts or collapses"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsTrapezoidTopPastApex)
+{
+    // Arrange: the top of a trapezoid prism moved past the apex of its slanted sides
+    TopoDS_Shape trapezoid = prismXZ({{0, 0}, {30, 0}, {22, 10}, {8, 10}}, 20);
+
+    // Act
+    std::string message
+        = rejection(trapezoid, planeFace(trapezoid, gp_Dir(0, 0, 1), 10), 10.0, radiusRemedyText);
+
+    // Assert
+    EXPECT_NE(message.find("edge inverts or collapses"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsHoleBreakingThroughWalls)
+{
+    // Arrange: the hole r = 5 widened to r = 20 breaks through the 30 x 30 walls
+    TopoDS_Shape shape = holedBox();
+
+    // Act
+    std::string message = rejection(shape, cylinderFaceAt(shape, 15, 15), -15.0, retryRemedyText);
+
+    // Assert
+    EXPECT_EQ(message.rfind("Offset faces: result check failed", 0), 0U) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsChannelFloorThroughBottom)
+{
+    // Arrange: the floor at z = 5 moved down 5 reaches the bottom and splits the solid
+    TopoDS_Shape channel
+        = prismXZ({{0, 0}, {30, 0}, {30, 20}, {20, 20}, {20, 5}, {10, 5}, {10, 20}, {0, 20}}, 10);
+
+    // Act
+    std::string message
+        = rejection(channel, planeFace(channel, gp_Dir(0, 0, 1), 5), -5.0, retryRemedyText);
+
+    // Assert
+    EXPECT_EQ(message.rfind("Offset faces: result check failed", 0), 0U) << message;
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
