@@ -79,6 +79,7 @@ public:
     static constexpr const char* Chamfer = "CHF";
     static constexpr const char* Thicken = "THK";
     static constexpr const char* Offset = "OFS";
+    static constexpr const char* OffsetFaces = "OFC";
     static constexpr const char* Offset2D = "OFF";
     static constexpr const char* Revolve = "RVL";
     static constexpr const char* Loft = "LFT";
