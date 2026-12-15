@@ -51,6 +51,7 @@ known issues:
 """
 
 
+import re
 import zipfile
 import xml.dom.minidom
 import FreeCAD as App
@@ -314,11 +315,100 @@ def getText(nodelist):
 
 def handleWorkSheet(theDom, actSheet, strList):
     rows = theDom.getElementsByTagName("row")
-    for row in rows:
-        handleCells(row.getElementsByTagName("c"), actSheet, strList)
+    cells = [cell for row in rows for cell in row.getElementsByTagName("c")]
+    handleCells(cells, actSheet, strList, collectSharedFormulas(cells))
 
 
-def handleCells(cellList, actCellSheet, sList):
+# A cell reference like A1, $A1, A$1 or $A$1, that is not part of a longer
+# name and not followed by "!" (sheet name) or "(" (function name).
+cellRefPattern = re.compile(r"(?<![A-Za-z0-9_.$])(\$?)([A-Z]{1,3})(\$?)([0-9]+)(?![A-Za-z0-9_.!(])")
+
+
+def splitCellRef(ref):
+    """Return the column and row numbers of a reference like "B3", both 1-based."""
+    match = cellRefPattern.match(ref)
+    column = 0
+    for letter in match.group(2):
+        column = column * 26 + ord(letter) - ord("A") + 1
+    return column, int(match.group(4))
+
+
+def columnName(column):
+    """Return the column letters of a 1-based column number."""
+    name = ""
+    while column > 0:
+        column, remainder = divmod(column - 1, 26)
+        name = chr(ord("A") + remainder) + name
+    return name
+
+
+def shiftFormula(theFormula, rowOffset, colOffset):
+    """Move the relative references of a formula by the given offsets."""
+
+    def shiftRef(match):
+        colAbs, colName, rowAbs, rowNumber = match.groups()
+        column, row = splitCellRef(colName + rowNumber)
+        if not colAbs:
+            column += colOffset
+        if not rowAbs:
+            row += rowOffset
+        if column < 1 or row < 1:
+            return match.group(0)
+        return colAbs + columnName(column) + rowAbs + str(row)
+
+    # Leave string literals and quoted sheet names alone
+    parts = re.split(r"(\"[^\"]*\"|'[^']*')", theFormula)
+    for index in range(0, len(parts), 2):
+        parts[index] = cellRefPattern.sub(shiftRef, parts[index])
+    return "".join(parts)
+
+
+def collectSharedFormulas(cells):
+    """Return the shared formulas of a sheet, keyed by their index.
+
+    Excel stores a formula that was dragged to neighbouring cells once, in the
+    cell it was typed in, and lets the other cells refer to it by index only.
+    """
+    sharedFormulas = {}
+    for cell in cells:
+        formulas = cell.getElementsByTagName("f")
+        if len(formulas) != 1:
+            continue
+        attributes = formulas[0].attributes
+        formula = getText(formulas[0].childNodes)
+        typeRef = attributes.getNamedItem("t")
+        indexRef = attributes.getNamedItem("si")
+        rangeRef = attributes.getNamedItem("ref")
+        if not formula or not typeRef or not indexRef or not rangeRef:
+            continue
+        if getText(typeRef.childNodes) != "shared":
+            continue
+        sharedFormulas[getText(indexRef.childNodes)] = (
+            getText(rangeRef.childNodes).split(":")[0],
+            formula,
+        )
+    return sharedFormulas
+
+
+def sharedFormulaText(formulaElement, ref, sharedFormulas):
+    """Return the formula of a cell that only refers to a shared formula."""
+    attributes = formulaElement.attributes
+    typeRef = attributes.getNamedItem("t")
+    indexRef = attributes.getNamedItem("si")
+    if not typeRef or not indexRef or getText(typeRef.childNodes) != "shared":
+        return ""
+    sharedFormula = sharedFormulas.get(getText(indexRef.childNodes))
+    if not sharedFormula:
+        return ""
+    masterRef, formula = sharedFormula
+    masterColumn, masterRow = splitCellRef(masterRef)
+    column, row = splitCellRef(ref)
+    return shiftFormula(formula, row - masterRow, column - masterColumn)
+
+
+def handleCells(cellList, actCellSheet, sList, sharedFormulas=None):
+    if sharedFormulas is None:
+        sharedFormulas = {}
     for cell in cellList:
         cellAtts = cell.attributes
         refRef = cellAtts.getNamedItem("r")
@@ -345,18 +435,14 @@ def handleCells(cellList, actCellSheet, sList):
         formulaRef = cell.getElementsByTagName("f")
         if len(formulaRef) == 1:
             theFormula = getText(formulaRef[0].childNodes)
+            if not theFormula:
+                theFormula = sharedFormulaText(formulaRef[0], ref, sharedFormulas)
             if theFormula:
                 # print("theFormula: ", theFormula)
                 fTrans = FormulaTranslator()
                 actCellSheet.set(ref, fTrans.translateForm(theFormula))
             else:
-                attrs = formulaRef[0].attributes
-                attrRef = attrs.getNamedItem("t")
-                attrName = getText(attrRef.childNodes)
-                indexRef = attrs.getNamedItem("si")
-                indexName = getText(indexRef.childNodes)
-                content = "<f t='{}' si='{}'/>".format(attrName, indexName)
-                print(f"Unsupported formula in cell {ref}: {content}")
+                print(f"Unsupported formula in cell {ref}")
 
         else:
             valueRef = cell.getElementsByTagName("v")
