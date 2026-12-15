@@ -97,8 +97,17 @@ public:
     /// moves.
     void computeEdge(const TopoDS_Edge& edge);
 
+    /// Rules 5 and 6: the new position of a vertex adjacent to a moved face.
+    void computeVertex(const TopoDS_Vertex& vertex);
+
+    /// Rule 7: the parameter range of a recomputed edge between its new vertices.
+    void computeParams(const TopoDS_Edge& edge);
+
     /// Rule 8: the curve of the (recomputed) edge on the current surface of the face.
     Handle(Geom2d_Curve) projectPCurve(const TopoDS_Edge& edge, const TopoDS_Face& face) const;
+
+    /// Moves every face, then recomputes vertices, edges and parameter ranges.
+    void build();
 
     bool NewSurface(
         const TopoDS_Face& face,
@@ -164,20 +173,25 @@ private:
 
     struct VertexInfo
     {
+        gp_Pnt point;
         bool moved = false;
     };
 
     int faceIndex(const TopoDS_Shape& face) const;
     int edgeIndex(const TopoDS_Shape& edge) const;
     int vertexIndex(const TopoDS_Shape& vertex) const;
+    bool anyMoved(const TopTools_ListOfShape& faces) const;
     Handle(Geom_Curve) curveOf(const TopoDS_Edge& edge) const;
     gp_Vec guess(const gp_Pnt& point, const TopTools_ListOfShape& faces) const;
     Handle(Geom_Curve) intersect(const TopoDS_Edge& edge, EdgeInfo& info) const;
+    double projectParameter(const TopoDS_Edge& edge, const TopoDS_Vertex& vertex) const;
 
     TopTools_IndexedMapOfShape faceMap_;
     TopTools_IndexedMapOfShape edgeMap_;
     TopTools_IndexedMapOfShape vertexMap_;
     TopTools_IndexedDataMapOfShapeListOfShape edgeFaces_;
+    TopTools_IndexedDataMapOfShapeListOfShape vertexFaces_;
+    TopTools_IndexedDataMapOfShapeListOfShape vertexEdges_;
     std::vector<FaceInfo> faces_;
     std::vector<EdgeInfo> edges_;
     std::vector<VertexInfo> vertices_;
