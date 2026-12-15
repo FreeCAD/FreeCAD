@@ -724,9 +724,11 @@ class _ArchReport:
                 f"Report '{getattr(obj, 'Label', '')}': No target spreadsheet found.\n"
             )
             return
-        # Save column widths before clearing so user adjustments survive recomputes.
+        # Save column widths and cell alignments before clearing so user
+        # adjustments survive recomputes.
         used_range = sp.getUsedRange()
         saved_widths = {}
+        saved_alignments = {}
         if used_range:
             first_col = ord(used_range[0].rstrip("0123456789"))
             last_col = ord(used_range[1].rstrip("0123456789"))
@@ -735,6 +737,11 @@ class _ArchReport:
             first_row = int(used_range[0].lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
             last_row = int(used_range[1].lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
             for row in range(first_row, last_row + 1):
+                for col in range(first_col, last_col + 1):
+                    cell = f"{chr(col)}{row}"
+                    alignment = sp.getAlignment(cell)
+                    if alignment:
+                        saved_alignments[cell] = alignment
                 # Splitting the 1st cell in each row is enough.
                 sp.splitCell("A" + str(row))
             sp.clear(f"{used_range[0]}:{used_range[1]}")
@@ -761,6 +768,9 @@ class _ArchReport:
 
         for col, width in saved_widths.items():
             sp.setColumnWidth(col, width)
+        for cell, alignment in saved_alignments.items():
+            for value in alignment:
+                sp.setAlignment(cell, value)
         sp.recompute()
         sp.purgeTouched()
 

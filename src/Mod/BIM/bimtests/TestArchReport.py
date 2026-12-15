@@ -307,6 +307,22 @@ class TestArchReport(TestArchBase.TestArchBase):
                 )
                 self.assertIsNotNone(error, f"Query '{query}' should have returned an error.")
 
+    def test_report_keeps_cell_alignment(self):
+        """Cell alignment set by the user survives a recompute of the report."""
+        report = Arch.makeReport()
+        report.Proxy.hydrate_live_statements(report)
+        report.Proxy.live_statements[0].query_string = "SELECT * FROM document"
+        report.Proxy.commit_statements()
+        self.doc.recompute()
+
+        sheet = report.Target
+        cell = sheet.getUsedRange()[0]
+        sheet.setAlignment(cell, "center")
+
+        report.Proxy.execute(report)
+
+        self.assertEqual(sheet.getAlignment(cell), {"center"})
+
     def test_report_no_target(self):
         try:
             report = Arch.makeReport()
