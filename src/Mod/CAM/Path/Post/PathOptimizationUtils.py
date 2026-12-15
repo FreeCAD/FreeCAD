@@ -30,6 +30,12 @@ def modal_axis(
         new_params = {}
 
         parameter_modal = command.Annotations.get("PARAMETER_MODAL", False)
+        same_modal_cycle = (
+            parameter_modal
+            and previous_command is not None
+            and previous_command.Name == command.Name
+            and previous_command.Annotations.get("PARAMETER_MODAL", False)
+        )
 
         # Normal non-modal commands remain barriers.
         if command.Name in Constants.NOT_PARAMETER_MODAL and not parameter_modal:
@@ -44,6 +50,12 @@ def modal_axis(
             )
 
             for parameter, value in command.Parameters.items():
+
+                # The first block of a cycle, or a different cycle type,
+                # must include its complete parameter set.
+                if parameter_modal and not same_modal_cycle:
+                    new_params[parameter] = value
+                    continue
 
                 # Coordinate axes are modal across motion commands.
                 is_coordinate = parameter in {"X", "Y", "Z", "A", "B", "C"}

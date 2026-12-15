@@ -1301,6 +1301,7 @@ class PostProcessor:
         duplicates = getattr(output_options, "duplicates", object())
         self.values["OUTPUT_DUPLICATE_COMMANDS"] = getattr(duplicates, "commands", True)
         self.values["OUTPUT_DOUBLES"] = getattr(duplicates, "parameters", False)
+        self.values["MODAL_CANNED_CYCLES"] = getattr(duplicates, "modal_canned_cycles", False)
 
         # Processing options
         for option in (
@@ -3172,7 +3173,17 @@ class PostProcessor:
                 # Deriving it from a name-stripped command instead makes every
                 # other duplicate compare unequal and re-emit its gcode word.
                 next_previous, axis_command = modal_axis(cmd, section_state["previous"])
-                new_command = axis_command if not self.values["OUTPUT_DOUBLES"] else cmd
+                new_command = (
+                    axis_command
+                    if (
+                        not self.values["OUTPUT_DOUBLES"]
+                        or (
+                            cmd.Annotations.get("PARAMETER_MODAL", False)
+                            and not cmd.Annotations.get(Constants.ANNOT_MODAL_BARRIER, False)
+                        )
+                    )
+                    else cmd
+                )
 
                 # Modal GCode
                 if not self.values["OUTPUT_DUPLICATE_COMMANDS"] and new_command is not None:

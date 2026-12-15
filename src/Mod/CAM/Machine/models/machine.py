@@ -140,6 +140,7 @@ class DuplicateOptions:
 
     commands: bool = True  # When False, suppress repeated G/M codes (modal)
     parameters: bool = True  # When False, suppress repeated parameter values (modal)
+    modal_canned_cycles: bool = False  # Allow modal drilling-cycle parameters
 
 
 @dataclass
@@ -1222,6 +1223,7 @@ class Machine:
             "duplicates": {
                 "commands": self.output.duplicates.commands,
                 "parameters": self.output.duplicates.parameters,
+                "modal_canned_cycles": self.output.duplicates.modal_canned_cycles,
             },
         }
 
@@ -1618,6 +1620,7 @@ class Machine:
             duplicates_data = output_data.get("duplicates", {})
             config.output.duplicates.commands = duplicates_data.get("commands", True)
             config.output.duplicates.parameters = duplicates_data.get("parameters", True)
+            config.output.duplicates.modal_canned_cycles = duplicates_data.get("modal_canned_cycles", False)
 
         # Load processing options
         processing_data = data.get("processing", {})

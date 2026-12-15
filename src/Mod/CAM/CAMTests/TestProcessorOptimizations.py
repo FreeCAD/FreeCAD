@@ -245,6 +245,35 @@ class TestModalAxis(unittest.TestCase):
         previous_command, result = modal_axis(command, previous_command)
         self.assertEqual(result.Parameters, {"Z": -18.0, "R": 2.0})
 
+
+    def test_modal_cycle_parameters_reset_at_boundaries(self):
+        """Cycle parameters are modal only within a consecutive run of one cycle."""
+        cycle = {"PARAMETER_MODAL": True}
+        commands = [
+            Path.Command("G81", {"X": 1, "Y": 2, "Z": -10, "R": 2, "F": 100}, cycle),
+            Path.Command("G81", {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100}, cycle),
+            Path.Command("G80"),
+            Path.Command("G81", {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100}, cycle),
+            Path.Command("G0", {"X": 5, "Y": 5, "Z": 5}),
+            Path.Command("G81", {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100}, cycle),
+            Path.Command("G83", {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100}, cycle),
+        ]
+
+        _, results = self._list_modal_axis(commands)
+
+        self.assertEqual(
+            [command.Parameters for command in results],
+            [
+                {"X": 1, "Y": 2, "Z": -10, "R": 2, "F": 100},
+                {"Z": -12},
+                {},
+                {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100},
+                {"X": 5, "Y": 5, "Z": 5},
+                {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100},
+                {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100},
+            ],
+        )
+
 class TestCollapseG0(unittest.TestCase):
     """Test the collaps_g0 function."""
 
