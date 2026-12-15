@@ -217,10 +217,6 @@ void TaskPatternParameters::setupCircularPatternParameterUI(
             }
         );
         QObject::connect(direction, &PatternReferenceWidget::parametersChanged, signalContext, [this]() {
-            if (pendingReference && circularParametersWidget->startAtShape()) {
-                cancelPatternSelection();
-                updateReferenceCombo();
-            }
             onPatternParametersChanged();
         });
     }

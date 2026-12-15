@@ -49,8 +49,6 @@ PatternCircularParametersWidget::PatternCircularParametersWidget(QWidget* parent
         this,
         &PatternCircularParametersWidget::onSymmetryChanged
     );
-    connect(ui->centerAroundFeature, &QCheckBox::toggled, ui->referenceCombo, &QWidget::setDisabled);
-    connect(ui->centerAroundFeature, &QCheckBox::toggled, ui->referenceLabel, &QWidget::setDisabled);
     connect(
         ui->centerAroundFeature,
         &QCheckBox::toggled,

@@ -79,6 +79,16 @@ class TestCircularPattern(unittest.TestCase):
             target = FreeCAD.Vector(x, y, 0)
             self.assertLess(min((c - target).Length for c in centers), 1e-7)
 
+        pattern.StartAtShape = True
+        pattern.TangentialDistance = 9
+        self.doc.recompute()
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        centers = [solid.CenterOfMass for solid in pattern.Shape.Solids]
+        self.assertEqual(len(centers), 4)
+        for x, y in ((2, 6), (-6, 2), (-2, -6), (6, -2)):
+            target = FreeCAD.Vector(x, y, 1)
+            self.assertLess(min((c - target).Length for c in centers), 1e-7)
+
     def testCircularPatternInMultiTransform(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         box = self.doc.addObject("PartDesign::AdditiveBox", "Box")

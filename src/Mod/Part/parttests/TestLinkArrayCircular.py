@@ -108,23 +108,56 @@ class TestLinkArrayCircular(unittest.TestCase):
             self.assertAlmostEqual(point.z, 2)
             self.assertAlmostEqual((point - App.Vector(3, 4, 2)).Length, radius)
 
-    def testStartAtShapeIgnoresReference(self):
-        self.array.NumberCircles = 1
+    def testStartAtShapeUsesReferenceRadius(self):
+        axis = self.doc.addObject("Part::Feature", "Axis")
+        axis.Shape = Part.makeLine(App.Vector(2, 1, -7), App.Vector(2, 1, 3))
+        self.array.Axis = (axis, ["Edge1"])
+        self.array.NumberCircles = 2
+        self.array.TangentialDistance = 5
+        self.array.Symmetry = 2
         self.array.BinormalAxis = (None, ["X_Axis"])
         self.array.StartAtShape = True
+        self.array.ReferenceMode = "Whole shape"
         self.doc.recompute()
-        original = self.array.PlacementList
+
+        # The center (5, 5, 5) lies 5 mm from the axis, independent of its height.
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        center = self.array.LinkedObject.Shape.CenterOfMass
+        placements = self.array.PlacementList
+        self.assertEqual(len(placements), 6 + 18)
+        self.assertLess((placements[0].multVec(center) - center).Length, 1e-7)
+        for i, placement in enumerate(placements):
+            point = placement.multVec(center)
+            self.assertAlmostEqual(point.z, 5)
+            self.assertAlmostEqual((point - App.Vector(2, 1, 5)).Length, 5 if i < 6 else 15)
+            if i:
+                self.assertGreater((point - center).Length, 1e-7)
+
         self.array.Reference = (self.array.LinkedObject, ["Face1"])
         self.doc.recompute()
         self.assertEqual(self.array.getStatusString(), "Valid")
-        self.assertEqual(self.array.PlacementList, original)
+        self.assertEqual(self.array.ElementCount, 4 + 18)
 
+        self.array.Axis = (None, ["Z_Axis"])
         self.array.StartAtShape = False
         self.doc.recompute()
         self.assertEqual(self.array.getStatusString(), "Valid")
         face = self.array.LinkedObject.Shape.Faces[0]
         point = self.array.PlacementList[1].multVec(face.CenterOfMass)
         self.assertLess((point - App.Vector(10, 0, 0)).Length, 1e-7)
+
+    def testStartOnAxisKeepsOneOriginal(self):
+        self.array.StartAtShape = True
+        self.array.ReferenceMode = "Whole shape"
+        axis = self.doc.addObject("Part::Feature", "Axis")
+        axis.Shape = Part.makeLine(App.Vector(5, 5, 0), App.Vector(5, 5, 10))
+        self.array.Axis = (axis, ["Edge1"])
+        self.array.NumberCircles = 2
+        self.doc.recompute()
+
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.ElementCount, 1 + 4)
+        self.assertEqual(self.array.PlacementList[0], App.Placement())
 
     def testAxisReferenceOrientsTheCircles(self):
         axis = self.doc.addObject("Part::Feature", "Axis")
