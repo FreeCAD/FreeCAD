@@ -5,10 +5,16 @@
 #include <string>
 
 #include <gtest/gtest.h>
+#include <BRep_TEdge.hxx>
+#include <Geom2d_Line.hxx>
+#include <gp_Vec2d.hxx>
 
+#include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
+#include <BRepAlgoAPI_Cut.hxx>
 #include <BRepGProp.hxx>
 #include <GProp_GProps.hxx>
+#include <Geom2d_Curve.hxx>
 #include <Standard_Failure.hxx>
 #include <BRepTools.hxx>
 #include <BRepAdaptor_Surface.hxx>
@@ -173,6 +179,15 @@ double volume(const TopoDS_Shape& shape)
     GProp_GProps props;
     BRepGProp::VolumeProperties(shape, props);
     return props.Mass();
+}
+
+double maxEdgeTolerance(const TopoDS_Shape& shape)
+{
+    double largest = 0.0;
+    for (TopExp_Explorer it(shape, TopAbs_EDGE); it.More(); it.Next()) {
+        largest = std::max(largest, BRep_Tool::Tolerance(TopoDS::Edge(it.Current())));
+    }
+    return largest;
 }
 
 TopoDS_Shape moveFaces(const TopoDS_Shape& source, const FaceDistances& selection)
@@ -442,6 +457,27 @@ TEST_F(TopoShapeOffsetFacesTest, RejectsEdgeCollapse)
     EXPECT_NEAR(volume(moveFaces(box, {{top, -29.0}})), 200.0, 1e-6);
 }
 
+TEST_F(TopoShapeOffsetFacesTest, RejectsBreakthrough)
+{
+    // Arrange: a plate with a hole that grows through its side walls
+    TopoDS_Shape plate = makeBox(30, 30, 10);
+    TopoDS_Shape pin
+        = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(15, 15, -1), gp_Dir(0, 0, 1)), 5.0, 12.0).Shape();
+    TopoDS_Shape drilled = BRepAlgoAPI_Cut(plate, pin).Shape();
+    TopoDS_Face hole = faceOfType(drilled, GeomAbs_Cylinder);
+
+    // Act
+    std::string message = errorMessage([&] { moveFaces(drilled, {{hole, -12.0}}); });
+
+    // Assert
+    EXPECT_EQ(message.rfind("Offset faces: result check failed", 0), 0U) << message;
+    EXPECT_TRUE(message.find("Face") != std::string::npos || message.find("Edge") != std::string::npos)
+        << message;
+    EXPECT_NE(message.find("; use a different distance"), std::string::npos) << message;
+    // the same hole moved by an amount that stays inside the plate is fine
+    EXPECT_GT(volume(moveFaces(drilled, {{hole, -3.0}})), 0.0);
+}
+
 TEST_F(TopoShapeOffsetFacesTest, ModifierFailureMapped)
 {
     // Arrange
@@ -466,6 +502,134 @@ TEST_F(TopoShapeOffsetFacesTest, ModifierFailureMapped)
     EXPECT_EQ(thrown, "Offset faces: modifier exploded");
     EXPECT_EQ(failed.rfind("Offset faces: ", 0), 0U) << failed;
     EXPECT_NE(failed.find("modifier failed"), std::string::npos) << failed;
+}
+
+// A box whose first edge has its curve on the first face displaced by the given distance, so that
+// the measured deviation of the edge from its face is that distance.
+TopoDS_Shape boxWithDisplacedPCurve(double displacement)
+{
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoDS_Face face = TopoDS::Face(TopExp_Explorer(box, TopAbs_FACE).Current());
+    TopoDS_Edge edge = TopoDS::Edge(TopExp_Explorer(face, TopAbs_EDGE).Current());
+    double first {};
+    double last {};
+    Handle(Geom2d_Curve) curve = BRep_Tool::CurveOnSurface(edge, face, first, last);
+    Handle(Geom2d_Line) line = Handle(Geom2d_Line)::DownCast(curve);
+    gp_Vec2d normal(-line->Direction().Y(), line->Direction().X());
+    BRep_Builder().UpdateEdge(
+        edge,
+        Handle(Geom2d_Curve)::DownCast(curve->Translated(normal * displacement)),
+        face,
+        1e-7
+    );
+    return box;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, GateBoundaryTolerance)
+{
+    // Arrange: the gate measures the deviation of every edge from its faces and gives the edge
+    // 1.05 times that tolerance, so these edges end at 1e-4 and at 1.1025e-4
+    TopoDS_Shape atLimit = boxWithDisplacedPCurve(1e-4 / 1.05);
+    TopoDS_Shape aboveLimit = boxWithDisplacedPCurve(1.05e-4);
+
+    // Act
+    std::string message = errorMessage([&] { validateOffsetResult(aboveLimit); });
+
+    // Assert: the limit itself passes, above it throws with the measured tolerance
+    EXPECT_NO_THROW(validateOffsetResult(atLimit));
+    double largest = 0.0;
+    for (TopExp_Explorer it(atLimit, TopAbs_EDGE); it.More(); it.Next()) {
+        largest = std::max(largest, BRep_Tool::Tolerance(TopoDS::Edge(it.Current())));
+    }
+    EXPECT_NEAR(largest, 1e-4, 1e-8);
+    EXPECT_EQ(message.rfind("Offset faces: result check failed: ", 0), 0U) << message;
+    EXPECT_NE(message.find("tolerance 0.00011025"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, GateUnevaluablePCurveRemoved)
+{
+    // Arrange: the circle edge of a cylinder without its curve on the lateral face (a planar face
+    // would recompute the curve)
+    TopoDS_Shape cylinder = BRepPrimAPI_MakeCylinder(5.0, 10.0).Shape();
+    TopoDS_Face lateral = faceOfType(cylinder, GeomAbs_Cylinder);
+    TopoDS_Edge circle;
+    for (TopExp_Explorer it(lateral, TopAbs_EDGE); it.More(); it.Next()) {
+        TopoDS_Edge candidate = TopoDS::Edge(it.Current());
+        if (!BRep_Tool::IsClosed(candidate, lateral) && !BRep_Tool::Degenerated(candidate)) {
+            circle = candidate;
+            break;
+        }
+    }
+    ASSERT_FALSE(circle.IsNull());
+    TopLoc_Location location;
+    Handle(Geom_Surface) surface = BRep_Tool::Surface(lateral, location);
+    auto& representations = Handle(BRep_TEdge)::DownCast(circle.TShape())->ChangeCurves();
+    for (auto it = std::decay_t<decltype(representations)>::Iterator(representations); it.More();
+         it.Next()) {
+        if (it.Value()->IsCurveOnSurface(surface, location)) {
+            representations.Remove(it);
+            break;
+        }
+    }
+    double first {};
+    double last {};
+    ASSERT_TRUE(BRep_Tool::CurveOnSurface(circle, lateral, first, last).IsNull());
+
+    // Act
+    std::string message = errorMessage([&] { validateOffsetResult(cylinder); });
+
+    // Assert
+    EXPECT_EQ(message.rfind("Offset faces: result check failed: ", 0), 0U) << message;
+    EXPECT_NE(message.find("cannot be checked against Face"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, GateAnalyzerThrows)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    OffsetFacesHooks brep;
+    brep.brepCheck = [](const TopoDS_Shape&) -> bool {
+        throw std::runtime_error("brep check exploded");
+    };
+    OffsetFacesHooks bop;
+    bop.bopCheck = [](const TopoDS_Shape&, std::ostream&) -> bool {
+        throw Standard_Failure("bop check exploded");
+    };
+    OffsetFacesHooks rejecting;
+    rejecting.bopCheck = [](const TopoDS_Shape&, std::ostream& os) {
+        os << "Error in Face: Self-intersection\n";
+        return false;
+    };
+
+    // Act
+    std::string brepMessage = errorMessage([&] { validateOffsetResult(box, brep); });
+    std::string bopMessage = errorMessage([&] { validateOffsetResult(box, bop); });
+    std::string rejected = errorMessage([&] { validateOffsetResult(box, rejecting); });
+
+    // Assert: an exception is a fault with its cause, never a pass
+    EXPECT_EQ(brepMessage.rfind("Offset faces: result check failed: brep check exploded", 0), 0U)
+        << brepMessage;
+    EXPECT_EQ(bopMessage.rfind("Offset faces: result check failed: bop check exploded", 0), 0U)
+        << bopMessage;
+    EXPECT_NE(rejected.find("Error in Face: Self-intersection"), std::string::npos) << rejected;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, GateRejectsFaceToleranceAboveLimit)
+{
+    // Arrange: a face with the tolerance 5e-4 on a box whose edges have 1e-7; the edges of that
+    // face take the tolerance of their face (BRepLib::SameParameter, BRepLib::UpdateTolerances)
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    BRep_Builder().UpdateFace(planeFace(box, gp_Dir(0, 0, 1), 30), 5e-4);
+    ASSERT_LE(maxEdgeTolerance(box), 1e-7);
+
+    // Act
+    std::string message = errorMessage([&] { validateOffsetResult(box); });
+
+    // Assert
+    EXPECT_EQ(
+        message.rfind("Offset faces: result check failed: an edge needs the tolerance 0.0005", 0),
+        0U
+    ) << message;
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)

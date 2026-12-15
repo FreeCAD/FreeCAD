@@ -28,6 +28,7 @@
 #define PART_TOPOSHAPEOFFSETFACES_H
 
 #include <functional>
+#include <iosfwd>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -214,9 +215,14 @@ struct OffsetFacesHooks
     std::function<
         std::shared_ptr<BRepTools_Modifier>(const TopoDS_Shape&, const Handle(BRepTools_Modification) &)>
         modify;
+    /// Replaces BRepCheck_Analyzer::IsValid.
+    std::function<bool(const TopoDS_Shape&)> brepCheck;
+    /// Replaces TopoShape::analyze(true, os).
+    std::function<bool(const TopoDS_Shape&, std::ostream&)> bopCheck;
 };
 
-/** Builds the offset shape: moves the expanded faces (build) and applies the modification.
+/** Builds the offset shape: moves the expanded faces (build), applies the modification and
+ * validates the result.
  *
  * @throw Base::CADKernelError "Offset faces: ..." on every failure, including OCCT exceptions
  */
@@ -225,6 +231,13 @@ PartExport OffsetFacesResult applyOffsetFaces(
     const FaceDistances& expanded,
     const OffsetFacesHooks& hooks = {}
 );
+
+/** Rule 9: the whole result solid must be valid, have edge tolerances of at most 1e-4 and pass the
+ * BOP check of Check Geometry. A check that cannot be evaluated is a fault.
+ *
+ * @throw Base::CADKernelError "Offset faces: result check failed: <cause>; <remedy>"
+ */
+PartExport void validateOffsetResult(const TopoDS_Shape& result, const OffsetFacesHooks& hooks = {});
 
 }  // namespace Part
 

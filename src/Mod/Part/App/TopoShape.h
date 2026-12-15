@@ -530,6 +530,8 @@ public:
     bool isValid() const;
     bool isEmpty() const;
     bool analyze(bool runBopCheck, std::ostream&) const;
+    /// Only the BOP argument check of analyze(true, ...), for a caller that has already run BRepCheck
+    bool bopCheck(std::ostream&) const;
     bool isClosed() const;
     bool isCoplanar(const TopoShape& other, double tol = -1) const;
     bool findPlane(gp_Pln& plane, double tol = -1, double atol = -1) const;

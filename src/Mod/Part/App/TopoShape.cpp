@@ -1472,6 +1472,51 @@ std::vector<std::string> buildBOPCheckResultVector()
 }
 }  // namespace Part
 
+bool TopoShape::bopCheck(std::ostream& str) const
+{
+    if (this->_Shape.IsNull()) {
+        return true;
+    }
+
+    TopoDS_Shape BOPCopy = BRepBuilderAPI_Copy(this->_Shape).Shape();
+    BOPAlgo_ArgumentAnalyzer BOPCheck;
+    BOPCheck.SetShape1(BOPCopy);
+    // all settings are false by default. so only turn on what we want.
+    BOPCheck.ArgumentTypeMode() = true;
+    BOPCheck.SelfInterMode() = true;
+    BOPCheck.SmallEdgeMode() = true;
+    BOPCheck.RebuildFaceMode() = true;
+    BOPCheck.ContinuityMode() = true;
+    BOPCheck.SetParallelMode(true);  // this doesn't help for speed right now(occt 6.9.1).
+    BOPCheck.SetRunParallel(true);   // performance boost, use all available cores
+    BOPCheck.TangentMode() = true;   // these 4 new tests add about 5% processing time.
+    BOPCheck.MergeVertexMode() = true;
+    BOPCheck.CurveOnSurfaceMode() = true;
+    BOPCheck.MergeEdgeMode() = true;
+    BOPCheck.Perform();
+    if (!BOPCheck.HasFaulty()) {
+        return true;
+    }
+
+    str << "BOP check found the following errors:" << std::endl;
+    static std::vector<std::string> shapeEnumToString = buildShapeEnumVector();
+    static std::vector<std::string> bopEnumToString = buildBOPCheckResultVector();
+    const BOPAlgo_ListOfCheckResult& BOPResults = BOPCheck.GetCheckResult();
+    BOPAlgo_ListIteratorOfListOfCheckResult BOPResultsIt(BOPResults);
+    for (; BOPResultsIt.More(); BOPResultsIt.Next()) {
+        const BOPAlgo_CheckResult& current = BOPResultsIt.Value();
+
+        const TopTools_ListOfShape& faultyShapes1 = current.GetFaultyShapes1();
+        TopTools_ListIteratorOfListOfShape faultyShapes1It(faultyShapes1);
+        for (; faultyShapes1It.More(); faultyShapes1It.Next()) {
+            const TopoDS_Shape& faultyShape = faultyShapes1It.Value();
+            str << "Error in " << shapeEnumToString[faultyShape.ShapeType()] << ": ";
+            str << bopEnumToString[current.GetCheckStatus()] << std::endl;
+        }
+    }
+    return false;
+}
+
 bool TopoShape::analyze(bool runBopCheck, std::ostream& str) const
 {
     if (!this->_Shape.IsNull()) {
@@ -1654,44 +1699,7 @@ bool TopoShape::analyze(bool runBopCheck, std::ostream& str) const
             return false;  // errors detected
         }
         else if (runBopCheck) {
-
-            TopoDS_Shape BOPCopy = BRepBuilderAPI_Copy(this->_Shape).Shape();
-            BOPAlgo_ArgumentAnalyzer BOPCheck;
-            BOPCheck.SetShape1(BOPCopy);
-            // all settings are false by default. so only turn on what we want.
-            BOPCheck.ArgumentTypeMode() = true;
-            BOPCheck.SelfInterMode() = true;
-            BOPCheck.SmallEdgeMode() = true;
-            BOPCheck.RebuildFaceMode() = true;
-            BOPCheck.ContinuityMode() = true;
-            BOPCheck.SetParallelMode(true);  // this doesn't help for speed right now(occt 6.9.1).
-            BOPCheck.SetRunParallel(true);   // performance boost, use all available cores
-            BOPCheck.TangentMode() = true;   // these 4 new tests add about 5% processing time.
-            BOPCheck.MergeVertexMode() = true;
-            BOPCheck.CurveOnSurfaceMode() = true;
-            BOPCheck.MergeEdgeMode() = true;
-            BOPCheck.Perform();
-            if (!BOPCheck.HasFaulty()) {
-                return true;
-            }
-
-            str << "BOP check found the following errors:" << std::endl;
-            static std::vector<std::string> shapeEnumToString = buildShapeEnumVector();
-            static std::vector<std::string> bopEnumToString = buildBOPCheckResultVector();
-            const BOPAlgo_ListOfCheckResult& BOPResults = BOPCheck.GetCheckResult();
-            BOPAlgo_ListIteratorOfListOfCheckResult BOPResultsIt(BOPResults);
-            for (; BOPResultsIt.More(); BOPResultsIt.Next()) {
-                const BOPAlgo_CheckResult& current = BOPResultsIt.Value();
-
-                const TopTools_ListOfShape& faultyShapes1 = current.GetFaultyShapes1();
-                TopTools_ListIteratorOfListOfShape faultyShapes1It(faultyShapes1);
-                for (; faultyShapes1It.More(); faultyShapes1It.Next()) {
-                    const TopoDS_Shape& faultyShape = faultyShapes1It.Value();
-                    str << "Error in " << shapeEnumToString[faultyShape.ShapeType()] << ": ";
-                    str << bopEnumToString[current.GetCheckStatus()] << std::endl;
-                }
-            }
-            return false;
+            return bopCheck(str);
         }
     }
     return true;
