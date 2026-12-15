@@ -1,34 +1,33 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2019 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2019 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
-from PySide import QtGui
-from PySide.QtCore import QT_TRANSLATE_NOOP
 import FreeCAD
 import FreeCADGui
+from PySide import QtGui
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 import Path
 import Path.Dressup.Boundary as PathDressupPathBoundary
+import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
-import PathGui
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -40,7 +39,7 @@ else:
 translate = FreeCAD.Qt.translate
 
 
-class TaskPanel(object):
+class TaskPanel:
     def __init__(self, obj, viewProvider):
         self.obj = obj
         self.viewProvider = viewProvider
@@ -113,7 +112,6 @@ class TaskPanel(object):
 
     def updateStockEditor(self, index, force=False):
         import Path.Main.Gui.Job as PathJobGui
-        import Path.Main.Stock as PathStock
 
         def setupFromBaseEdit():
             Path.Log.track(index, force)
@@ -201,21 +199,7 @@ class TaskPanel(object):
         self.form.stockCylinderHeight.textChanged.connect(self.setDirty)
 
 
-class DressupPathBoundaryViewProvider(object):
-    def __init__(self, vobj):
-        self.attach(vobj)
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def attach(self, vobj):
-        self.vobj = vobj
-        self.obj = vobj.Object
-        self.panel = None
-
+class DressupPathBoundaryViewProvider(PathDressupGui.ViewProvider):
     def claimChildren(self):
         return [self.obj.Base, self.obj.Stock]
 
@@ -225,38 +209,21 @@ class DressupPathBoundaryViewProvider(object):
         return True
 
     def setEdit(self, vobj, mode=0):
-        panel = TaskPanel(vobj.Object, self)
-        self.setupTaskPanel(panel)
+        if mode == 0:
+            self.panel = TaskPanel(vobj.Object, self)
+            super().setEdit(vobj, mode)
+            self.panel.setupUi()
         return True
 
-    def unsetEdit(self, vobj, mode=0):
-        if self.panel:
-            self.panel.abort()
 
-    def setupTaskPanel(self, panel):
-        self.panel = panel
-        FreeCADGui.Control.closeDialog()
-        FreeCADGui.Control.showDialog(panel)
-        panel.setupUi()
-
-    def clearTaskPanel(self):
-        self.panel = None
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
-
-
-def Create(base, name="DressupPathBoundary"):
+def Create(base, name="DressupPathBoundary", mode=0):
     FreeCAD.ActiveDocument.openTransaction("Create a Boundary dressup")
     obj = PathDressupPathBoundary.Create(base, name)
-    obj.ViewObject.Proxy = DressupPathBoundaryViewProvider(obj.ViewObject)
+    DressupPathBoundaryViewProvider(obj.ViewObject)
     obj.Base.ViewObject.Visibility = False
     obj.Stock.ViewObject.Visibility = False
     FreeCAD.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, 0)
+    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
     return obj
 
 
@@ -276,12 +243,7 @@ class CommandPathDressupPathBoundary:
         if not op:
             return False
         baseOp = PathDressup.baseOp(op)
-        if not hasattr(baseOp, "ClearanceHeight"):
-            return False
-        if not hasattr(baseOp, "SafeHeight"):
-            return False
-
-        return True
+        return hasattr(baseOp, "ClearanceHeight") and hasattr(baseOp, "SafeHeight")
 
     def Activated(self):
         # check that the selection contains exactly what we want

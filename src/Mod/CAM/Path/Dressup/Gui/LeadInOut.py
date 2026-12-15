@@ -24,15 +24,16 @@ import Constants
 import FreeCAD as App
 import FreeCADGui
 import Part
-import Path
-from Path.Base.Generator import leadinout
-from Path.Base.Generator import linking
-from Path.Base.Gui.Util import QuantitySpinBox
-from Path.Base.Util import toolControllerForOp
-from Path.Dressup import Utils as PathDressup
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
+
+import Path
+import Path.Dressup.Gui.Base as PathDressupGui
+from Path.Base.Generator import leadinout, linking
+from Path.Base.Gui.Util import QuantitySpinBox
 from Path.Base.MachineState import MachineState
+from Path.Base.Util import toolControllerForOp
+from Path.Dressup import Utils as PathDressup
 
 __doc__ = """LeadInOut Dressup USE ROLL-ON ROLL-OFF to profile"""
 
@@ -765,63 +766,11 @@ class TaskDressupLeadInOut(SimpleEditPanel):
         self.updateLeadVisibility(style, "out")
 
 
-class ViewProviderDressup:
-    def __init__(self, vobj):
-        self.obj = vobj.Object
-        vobj.Proxy = self
-
-    def attach(self, vobj):
-        self.obj = vobj.Object
-        self.panel = None
-
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group") and self.obj.Base.Name in [o.Name for o in i.Group]:
-                    i.Group = [o for o in i.Group if o.Name != self.obj.Base.Name]
-            if self.obj.Base.ViewObject:
-                self.obj.Base.ViewObject.Visibility = False
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
+class ViewProviderDressup(PathDressupGui.ViewProvider):
     def setEdit(self, vobj, mode=0):
-        if mode == 1:
-            FreeCADGui.runCommand("Std_TransformManip")
-        elif mode == 0:
-            FreeCADGui.Control.closeDialog()
-            panel = TaskDressupLeadInOut(vobj.Object, self)
-            FreeCADGui.Control.showDialog(panel)
-        return True
-
-    def unsetEdit(self, vobj, mode=0):
-        if mode == 0 and self.panel:
-            self.panel.abort()
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def clearTaskPanel(self):
-        self.panel = None
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+        if mode == 0:
+            self.panel = TaskDressupLeadInOut(vobj.Object, self)
+        return super().setEdit(vobj, mode)
 
 
 class CommandPathDressup:
@@ -859,7 +808,7 @@ def Create(baseObject, name="DressupLeadInOut", mode=0):
 
     import Path.Dressup.Gui.LeadInOut as lead
     lead.Create(basePath)  # to show Task panel
-    lead.Create(basePath, 2)  # to skip Task panel
+    lead.Create(basePath, mode=2)  # to skip Task panel
     """
     if not baseObject.isDerivedFrom("Path::Feature"):
         Path.Log.error(

@@ -2,55 +2,17 @@
 
 import FreeCAD
 import FreeCADGui
-import Path
-import Path.Dressup.Array as DressupArray
-import Path.Dressup.Utils as PathDressup
-
 from PySide.QtCore import QT_TRANSLATE_NOOP
+
+import Path.Dressup.Array as DressupArray
+import Path.Dressup.Gui.Base as PathDressupGui
+import Path.Dressup.Utils as PathDressup
 
 translate = FreeCAD.Qt.translate
 
 
-class DressupArrayViewProvider(object):
-    def __init__(self, vobj):
-        self.attach(vobj)
-
-    def dumps(self):
-        return None
-
-    def loads(self, state):
-        return None
-
-    def attach(self, vobj):
-        self.vobj = vobj
-        self.obj = vobj.Object
-        self.panel = None
-
-    def claimChildren(self):
-        return [self.obj.Base]
-
-    def onDelete(self, vobj, args=None):
-        if proxy := getattr(vobj.Object, "Proxy", None):
-            proxy.onDelete(vobj.Object, args)
-        return True
-
-    def setEdit(self, vobj, mode=0):
-        return True
-
-    def unsetEdit(self, vobj, mode=0):
-        pass
-
-    def setupTaskPanel(self, panel):
-        pass
-
-    def clearTaskPanel(self):
-        pass
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
+class DressupArrayViewProvider(PathDressupGui.ViewProvider):
+    pass
 
 
 class CommandPathDressupArray:
@@ -85,7 +47,7 @@ class CommandPathDressupArray:
 def Create(base, name="DressupPathArray"):
     FreeCAD.ActiveDocument.openTransaction("Create an Array dressup")
     obj = DressupArray.Create(base, name)
-    obj.ViewObject.Proxy = DressupArrayViewProvider(obj.ViewObject)
+    DressupArrayViewProvider(obj.ViewObject)
     obj.Base.ViewObject.Visibility = False
     FreeCAD.ActiveDocument.commitTransaction()
     return obj
