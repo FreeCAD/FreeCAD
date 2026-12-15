@@ -9,8 +9,8 @@
 #include <BRep_Tool.hxx>
 #include <BRepGProp.hxx>
 #include <GProp_GProps.hxx>
+#include <Standard_Failure.hxx>
 #include <BRepTools.hxx>
-#include <BRepTools_Modifier.hxx>
 #include <BRepAdaptor_Surface.hxx>
 #include <BRepAlgoAPI_Fuse.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
@@ -177,10 +177,7 @@ double volume(const TopoDS_Shape& shape)
 
 TopoDS_Shape moveFaces(const TopoDS_Shape& source, const FaceDistances& selection)
 {
-    Handle(OffsetFacesModification)
-        modification = new OffsetFacesModification(source, expandSmoothGroups(source, selection));
-    modification->build();
-    return BRepTools_Modifier(source, modification).ModifiedShape(source);
+    return applyOffsetFaces(source, expandSmoothGroups(source, selection)).shape;
 }
 
 int countFaces(const TopoDS_Shape& shape)
@@ -443,6 +440,32 @@ TEST_F(TopoShapeOffsetFacesTest, RejectsEdgeCollapse)
     std::string message = errorMessage([&] { moveFaces(box, {{top, -30.0}}); });
     EXPECT_EQ(message.rfind("Offset faces: ", 0), 0U) << message;
     EXPECT_NEAR(volume(moveFaces(box, {{top, -29.0}})), 200.0, 1e-6);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ModifierFailureMapped)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    FaceDistances expanded = expandSmoothGroups(box, {{planeFace(box, gp_Dir(0, 0, 1), 30), 2.0}});
+    OffsetFacesHooks throwing;
+    throwing.modify =
+        [](const TopoDS_Shape&,
+           const Handle(BRepTools_Modification) &) -> std::shared_ptr<BRepTools_Modifier> {
+        throw Standard_Failure("modifier exploded");
+    };
+    OffsetFacesHooks notDone;
+    notDone.modify = [](const TopoDS_Shape&, const Handle(BRepTools_Modification) &) {
+        return std::make_shared<BRepTools_Modifier>();
+    };
+
+    // Act
+    std::string thrown = errorMessage([&] { applyOffsetFaces(box, expanded, throwing); });
+    std::string failed = errorMessage([&] { applyOffsetFaces(box, expanded, notDone); });
+
+    // Assert
+    EXPECT_EQ(thrown, "Offset faces: modifier exploded");
+    EXPECT_EQ(failed.rfind("Offset faces: ", 0), 0U) << failed;
+    EXPECT_NE(failed.find("modifier failed"), std::string::npos) << failed;
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
