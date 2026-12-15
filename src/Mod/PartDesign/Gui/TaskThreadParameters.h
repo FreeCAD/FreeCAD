@@ -47,7 +47,6 @@ class GizmoContainer;
 
 namespace PartDesignGui
 {
-
 class TaskThreadParameters: public TaskDressUpParameters
 {
     Q_OBJECT
@@ -89,10 +88,11 @@ protected:
     void populateTruncatedCheck();
     void populateSizeTypeCombo();
     bool isSizeTypeAvailable() const;
-    void arrangeThreadTypeRows(bool seriesFirst);
+    void arrangeThreadTypeRows(bool isSeriesFirst);
     int findNearestSizeIndex(int threadType, double diameter) const;
     void populateSizeCombo();
     void populateSeriesCombo();
+    void populatePitchCombo();
     void updateCustomFields();
     std::vector<int> getSizeGroupMembers() const;
     double getCurrentSizeDiameter() const;
@@ -105,8 +105,9 @@ private Q_SLOTS:
     void threadTruncatedChanged(bool checked);
     void threadSizeTypeChanged(int index);
     void threadSizeChanged(int index);
+    void customSizeCheckToggled(bool checked);
     void threadSeriesChanged(int index);
-    void threadSizePitchChanged(int index);
+    void threadPitchChanged(int index);
     void customThreadSizeChanged(double value);
     void customThreadPitchChanged(double value);
     void depthChanged(double value);

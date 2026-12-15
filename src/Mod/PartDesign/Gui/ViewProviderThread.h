@@ -107,8 +107,6 @@ private:
     void syncExternalPreviewVisibility();
     void restoreBaseVisibility();
     std::optional<gp_Dir> getThreadNormal(const PartDesign::Thread* thread) const;
-    std::optional<gp_Pnt> getThreadOrigin(const PartDesign::Thread* thread) const;
-    std::vector<gp_Pnt> getThreadLocations(const PartDesign::Thread* thread) const;
     App::Material getGlobalMaterial();
     TopoDS_Shape getCurrentlyVisibleShape(const PartDesign::Thread* thread) const;
     void updateThreadClipper(const gp_Pnt& origin, const gp_Dir& direction, double length);

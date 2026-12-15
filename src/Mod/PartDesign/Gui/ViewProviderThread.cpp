@@ -142,12 +142,10 @@ void ViewProviderThread::updateData(const App::Property* prop)
         return;
     }
 
-    if (prop == &thread->CosmeticThread || prop == &thread->ModelThread
-        || prop == &thread->LateralFace
-        || prop == &thread->StartPlane || prop == &thread->UpToGeometry
-        || prop == &thread->DepthType || prop == &thread->Depth || prop == &thread->Diameter
-        || prop == &thread->ThreadSize || prop == &thread->ThreadSizePitch
-        || prop == &thread->ThreadType || prop == &thread->Shape) {
+    if (prop == &thread->CosmeticThread || prop == &thread->ModelThread || prop == &thread->LateralFace
+        || prop == &thread->StartPlane || prop == &thread->UpToGeometry || prop == &thread->DepthType
+        || prop == &thread->Depth || prop == &thread->Diameter || prop == &thread->ThreadSize
+        || prop == &thread->ThreadPitch || prop == &thread->ThreadType || prop == &thread->Shape) {
         if (thread->getParents().empty()) {
             return;
         }
@@ -196,7 +194,7 @@ void ViewProviderThread::updatePreview()
     PartGui::ViewProviderPreviewExtension::updatePreview();
 
     auto* thread = getObject<PartDesign::Thread>();
-    Part::TopoShape reducedBase = thread ? thread->getReducedBasePreviewShape() : Part::TopoShape();
+    Part::TopoShape reducedBase = thread ? thread->getPreviewBaseShape() : Part::TopoShape();
     PartGui::ViewProviderPartExt::setupCoinGeometry(
         reducedBase.getShape(),
         pcReducedBasePreview,
@@ -250,7 +248,7 @@ void ViewProviderThread::syncExternalPreviewVisibility()
     auto* thread = getObject<PartDesign::Thread>();
     const bool replaceBase = thread && isPreviewEnabled() && !Visibility.getValue()
         && thread->ModelThread.getValue() && !thread->IsInternal.getValue()
-        && !thread->getReducedBasePreviewShape().isNull();
+        && !thread->getPreviewBaseShape().isNull();
 
     pcReducedBaseToggle->on = replaceBase;
 
@@ -267,7 +265,6 @@ void ViewProviderThread::syncExternalPreviewVisibility()
 
 SoSeparator* ViewProviderThread::createThreadTextureSeparator()
 {
-
     auto* thread = getObject<PartDesign::Thread>();
     if (!thread) {
         return nullptr;
@@ -415,20 +412,7 @@ void ViewProviderThread::updateThreadClipper(const gp_Pnt& origin, const gp_Dir&
 
 std::optional<gp_Dir> ViewProviderThread::getThreadNormal(const PartDesign::Thread* thread) const
 {
-    return thread ? thread->getThreadNormal() : std::nullopt;
-}
-
-std::optional<gp_Pnt> ViewProviderThread::getThreadOrigin(const PartDesign::Thread* thread) const
-{
-    return thread ? thread->getThreadOrigin() : std::nullopt;
-}
-
-std::vector<gp_Pnt> ViewProviderThread::getThreadLocations(const PartDesign::Thread* thread) const
-{
-    if (!thread) {
-        return {};
-    }
-    return thread->getThreadLocations();
+    return thread ? std::optional<gp_Dir>(thread->getThreadNormal()) : std::nullopt;
 }
 
 namespace
@@ -520,7 +504,6 @@ std::vector<TopoDS_Face> ViewProviderThread::collectBoreFaces(
 
 App::Material ViewProviderThread::getGlobalMaterial()
 {
-
     if (auto* materialProp = dynamic_cast<App::PropertyMaterial*>(getPropertyByName("Material"))) {
         return materialProp->getValue();
     }
@@ -645,7 +628,6 @@ bool ViewProviderThread::generateBoreMeshData(
     std::vector<SbVec2f>& uvs
 ) const
 {
-
     const double threadPitch = thread->getThreadPitch();
     if (!std::isfinite(threadPitch) || threadPitch <= Precision::Confusion()) {
         return false;
@@ -724,7 +706,6 @@ bool ViewProviderThread::isHoleThreadVisible() const
 
 bool ViewProviderThread::isThreadVisible() const
 {
-
     auto* thread = getObject<PartDesign::Thread>();
     if (!thread) {
         return false;
@@ -766,7 +747,6 @@ bool ViewProviderThread::isThreadVisible() const
 
 void ViewProviderThread::updateOverlay()
 {
-
     auto* thread = getObject<PartDesign::Thread>();
     if (!thread) {
         return;

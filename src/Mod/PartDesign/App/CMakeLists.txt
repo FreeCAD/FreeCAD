@@ -106,6 +106,8 @@ SET(FeaturesSketchBased_SRCS
     FeatureHelix.cpp
     FeatureThread.h
     FeatureThread.cpp
+    ThreadManager.cpp
+    ThreadManager.h
     ThreadUtils.cpp
     ThreadUtils.h
 )

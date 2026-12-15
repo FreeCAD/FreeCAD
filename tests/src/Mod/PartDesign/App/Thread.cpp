@@ -424,24 +424,24 @@ TEST_F(ThreadTest, ThreadProfileLoaderCopiesValidNormalizedProfile)
         }
     );
 
-    PartDesign::ThreadUtils::ThreadDefinition definition;
-    PartDesign::ThreadUtils::findThreadProfiles(getDocument(), definition, "profile-test");
+    PartDesign::ThreadDefinition definition;
+    PartDesign::ThreadManager::findThreadProfiles(getDocument(), definition, "profile-test");
 
-    using Status = PartDesign::ThreadUtils::ThreadDefinition::ProfileStatus;
-    ASSERT_EQ(definition.profileStatus, Status::Valid) << definition.profileDiagnostic;
-    ASSERT_TRUE(definition.profile.has_value());
-    EXPECT_EQ(definition.externalProfileStatus, Status::Missing);
-    EXPECT_TRUE(definition.externalProfileDiagnostic.find("was not found") != std::string::npos);
-    EXPECT_NEAR(definition.profile->minX, -0.75, 1e-9);
-    EXPECT_NEAR(definition.profile->maxX, 0.0, 1e-9);
-    EXPECT_NEAR(definition.profile->minY, 0.001, 1e-9);
-    EXPECT_NEAR(definition.profile->maxY, 0.999, 1e-9);
-    EXPECT_TRUE(definition.profile->wire.isClosed());
+    using Status = PartDesign::ThreadDefinition::ProfileStatus;
+    ASSERT_EQ(definition.profile.status, Status::Valid) << definition.profile.error;
+    ASSERT_FALSE(definition.profile.wire.isNull());
+    EXPECT_EQ(definition.externalProfile.status, Status::Missing);
+    EXPECT_TRUE(definition.externalProfile.error.find("was not found") != std::string::npos);
+    EXPECT_NEAR(definition.profile.minX, -0.75, 1e-9);
+    EXPECT_NEAR(definition.profile.maxX, 0.0, 1e-9);
+    EXPECT_NEAR(definition.profile.minY, 0.001, 1e-9);
+    EXPECT_NEAR(definition.profile.maxY, 0.999, 1e-9);
+    EXPECT_TRUE(definition.profile.wire.isClosed());
 
     getDocument()->removeObject("ThreadProfile");
     getDocument()->recompute();
-    EXPECT_FALSE(definition.profile->wire.isNull());
-    EXPECT_TRUE(definition.profile->wire.isValid());
+    EXPECT_FALSE(definition.profile.wire.isNull());
+    EXPECT_TRUE(definition.profile.wire.isValid());
 }
 
 TEST_F(ThreadTest, ThreadProfileLoaderReadsOptionalExternalProfile)
@@ -459,16 +459,14 @@ TEST_F(ThreadTest, ThreadProfileLoaderReadsOptionalExternalProfile)
     externalProfile[3].x = -0.8;
     createThreadProfile("ExternalThreadProfile", externalProfile);
 
-    PartDesign::ThreadUtils::ThreadDefinition definition;
-    PartDesign::ThreadUtils::findThreadProfiles(getDocument(), definition, "profile-test");
+    PartDesign::ThreadDefinition definition;
+    PartDesign::ThreadManager::findThreadProfiles(getDocument(), definition, "profile-test");
 
-    using Status = PartDesign::ThreadUtils::ThreadDefinition::ProfileStatus;
-    ASSERT_EQ(definition.profileStatus, Status::Valid) << definition.profileDiagnostic;
-    ASSERT_EQ(definition.externalProfileStatus, Status::Valid)
-        << definition.externalProfileDiagnostic;
-    ASSERT_TRUE(definition.externalProfile.has_value());
-    EXPECT_NEAR(definition.externalProfile->minX, -0.8, 1e-9);
-    EXPECT_EQ(definition.sketches.size(), 2);
+    using Status = PartDesign::ThreadDefinition::ProfileStatus;
+    ASSERT_EQ(definition.profile.status, Status::Valid) << definition.profile.error;
+    ASSERT_EQ(definition.externalProfile.status, Status::Valid) << definition.externalProfile.error;
+    ASSERT_FALSE(definition.externalProfile.wire.isNull());
+    EXPECT_NEAR(definition.externalProfile.minX, -0.8, 1e-9);
 }
 
 TEST_F(ThreadTest, ThreadProfileLoaderRejectsOpenProfile)
@@ -484,13 +482,13 @@ TEST_F(ThreadTest, ThreadProfileLoaderRejectsOpenProfile)
         false
     );
 
-    PartDesign::ThreadUtils::ThreadDefinition definition;
-    PartDesign::ThreadUtils::findThreadProfiles(getDocument(), definition, "profile-test");
+    PartDesign::ThreadDefinition definition;
+    PartDesign::ThreadManager::findThreadProfiles(getDocument(), definition, "profile-test");
 
-    using Status = PartDesign::ThreadUtils::ThreadDefinition::ProfileStatus;
-    EXPECT_EQ(definition.profileStatus, Status::Invalid);
-    EXPECT_FALSE(definition.profile.has_value());
-    EXPECT_TRUE(definition.profileDiagnostic.find("closed wire") != std::string::npos);
+    using Status = PartDesign::ThreadDefinition::ProfileStatus;
+    EXPECT_EQ(definition.profile.status, Status::Invalid);
+    EXPECT_TRUE(definition.profile.wire.isNull());
+    EXPECT_TRUE(definition.profile.error.find("closed wire") != std::string::npos);
 }
 
 TEST_F(ThreadTest, ThreadEndTrimsFollowMetricProfileSupportIntersection)
@@ -508,15 +506,20 @@ TEST_F(ThreadTest, ThreadEndTrimsFollowMetricProfileSupportIntersection)
     constexpr double pitch = 2.0;
     constexpr double expectedPhase = 1.0 / 8.0;
     constexpr double supportX = -0.75 + 0.75 * (expectedPhase - 0.001) / (0.4375 - 0.001);
-    const PartDesign::ThreadUtils::NormalizedThreadSupport support {supportX, 0.0};
-    const auto trims = PartDesign::ThreadUtils::calculateThreadEndTrims(
+    double nearEnd = 0.0;
+    double farEnd = 0.0;
+    PartDesign::ThreadUtils::calculateThreadEndTrims(
         getProfileWire(profile),
         pitch,
-        support,
-        support
+        supportX,
+        0.0,
+        supportX,
+        0.0,
+        nearEnd,
+        farEnd
     );
-    EXPECT_NEAR(trims.nearEnd, pitch / 8.0, 1e-9);
-    EXPECT_NEAR(trims.farEnd, pitch / 8.0, 1e-9);
+    EXPECT_NEAR(nearEnd, pitch / 8.0, 1e-9);
+    EXPECT_NEAR(farEnd, pitch / 8.0, 1e-9);
 }
 
 TEST_F(ThreadTest, ThreadEndTrimsFollowRoundedWhitworthRootIntersection)
@@ -524,13 +527,20 @@ TEST_F(ThreadTest, ThreadEndTrimsFollowRoundedWhitworthRootIntersection)
     constexpr double pitch = 25.4 / 11.0;
     constexpr double radialOverlap = 0.005;
     constexpr double finishedRoot = -2.0 * 0.960491 / 3.0;
-    const PartDesign::ThreadUtils::NormalizedThreadSupport support {
-        finishedRoot + radialOverlap / pitch,
-        0.0
-    };
+    const double supportX = finishedRoot + radialOverlap / pitch;
     const TopoDS_Wire profile = makeRoundedWhitworthRootProfile();
-    const auto trims
-        = PartDesign::ThreadUtils::calculateThreadEndTrims(profile, pitch, support, support);
+    double nearEnd = 0.0;
+    double farEnd = 0.0;
+    PartDesign::ThreadUtils::calculateThreadEndTrims(
+        profile,
+        pitch,
+        supportX,
+        0.0,
+        supportX,
+        0.0,
+        nearEnd,
+        farEnd
+    );
 
     BRepTools_WireExplorer explorer(profile);
     ASSERT_TRUE(explorer.More());
@@ -538,14 +548,14 @@ TEST_F(ThreadTest, ThreadEndTrimsFollowRoundedWhitworthRootIntersection)
     ASSERT_EQ(rootArc.GetType(), GeomAbs_Circle);
 
     const gp_Circ rootCircle = rootArc.Circle();
-    const double radialDistance = support.xAtYZero - rootCircle.Location().X();
+    const double radialDistance = supportX - rootCircle.Location().X();
     const double intersectionTerm = rootCircle.Radius() * rootCircle.Radius()
         - radialDistance * radialDistance;
     ASSERT_GT(intersectionTerm, 0.0);
 
     const double expected = (rootCircle.Location().Y() + std::sqrt(intersectionTerm)) * pitch;
-    EXPECT_NEAR(trims.nearEnd, expected, 1e-6);
-    EXPECT_NEAR(trims.farEnd, expected, 1e-6);
+    EXPECT_NEAR(nearEnd, expected, 1e-6);
+    EXPECT_NEAR(farEnd, expected, 1e-6);
     EXPECT_NEAR(expected, 0.0558318, 1e-6);
 }
 
@@ -571,14 +581,20 @@ TEST_F(ThreadTest, ThreadEndTrimsSupportTaperedIntersectionLines)
     const auto upperProfileX = [](double phase) {
         return -0.75 + 0.75 * (0.999 - phase) / (0.999 - 0.5625);
     };
-    const auto trims = PartDesign::ThreadUtils::calculateThreadEndTrims(
+    double nearEnd = 0.0;
+    double farEnd = 0.0;
+    PartDesign::ThreadUtils::calculateThreadEndTrims(
         getProfileWire(profile),
         pitch,
-        {lowerProfileX(nearPhase) - slope * nearPhase, slope},
-        {upperProfileX(farPhase) - slope * farPhase, slope}
+        lowerProfileX(nearPhase) - slope * nearPhase,
+        slope,
+        upperProfileX(farPhase) - slope * farPhase,
+        slope,
+        nearEnd,
+        farEnd
     );
-    EXPECT_NEAR(trims.nearEnd, nearPhase * pitch, 1e-9);
-    EXPECT_NEAR(trims.farEnd, (1.0 - farPhase) * pitch, 1e-9);
+    EXPECT_NEAR(nearEnd, nearPhase * pitch, 1e-9);
+    EXPECT_NEAR(farEnd, (1.0 - farPhase) * pitch, 1e-9);
 }
 
 TEST_F(ThreadTest, ThreadExtentDimensionAndThroughAllRespectStartPlane)
@@ -721,9 +737,9 @@ TEST_F(ThreadTest, InternalThreadModeledM30x3_5)
     ASSERT_GE(sizeIdx, 0) << "30mm Diameter was not found in enum";
     thread->ThreadSize.setValue(sizeIdx);
 
-    const int pitchIdx = findEnumIndex(thread->ThreadSizePitch.getEnumVector(), "3.5");
+    const int pitchIdx = findEnumIndex(thread->ThreadPitch.getEnumVector(), "3.5");
     ASSERT_GE(pitchIdx, 0) << "3.5mm Pitch was not found in enum";
-    thread->ThreadSizePitch.setValue(pitchIdx);
+    thread->ThreadPitch.setValue(pitchIdx);
 
     thread->UseCustomThreadClearance.setValue(true);
     thread->CustomThreadClearance.setValue(0.0);
@@ -768,9 +784,9 @@ TEST_F(ThreadTest, ExternalCosmeticThreadPreservesBase)
     ASSERT_GE(sizeIdx, 0);
     thread->ThreadSize.setValue(sizeIdx);
 
-    int pitchIdx = findEnumIndex(thread->ThreadSizePitch.getEnumVector(), "3");
+    int pitchIdx = findEnumIndex(thread->ThreadPitch.getEnumVector(), "3");
     ASSERT_GE(pitchIdx, 0);
-    thread->ThreadSizePitch.setValue(pitchIdx);
+    thread->ThreadPitch.setValue(pitchIdx);
 
     thread->ModelThread.setValue(false);
     thread->CosmeticThread.setValue(true);
@@ -781,7 +797,7 @@ TEST_F(ThreadTest, ExternalCosmeticThreadPreservesBase)
     EXPECT_FALSE(thread->IsInternal.getValue());
     ASSERT_FALSE(thread->Shape.getValue().IsNull());
     EXPECT_TRUE(thread->AddSubShape.getValue().IsNull());
-    EXPECT_TRUE(thread->getReducedBasePreviewShape().isNull());
+    EXPECT_TRUE(thread->getPreviewBaseShape().isNull());
 
     const auto baseSignature = getThreadShapeSignature(pad->Shape.getValue());
     const auto threadSignature = getThreadShapeSignature(thread->Shape.getValue());
@@ -846,9 +862,9 @@ TEST_F(ThreadTest, ExternalThreadModeledOnCone)
     ASSERT_GE(sizeIdx, 0);
     thread->ThreadSize.setValue(sizeIdx);
 
-    const int pitchIdx = findEnumIndex(thread->ThreadSizePitch.getEnumVector(), "3");
+    const int pitchIdx = findEnumIndex(thread->ThreadPitch.getEnumVector(), "3");
     ASSERT_GE(pitchIdx, 0);
-    thread->ThreadSizePitch.setValue(pitchIdx);
+    thread->ThreadPitch.setValue(pitchIdx);
 
     thread->DepthType.setValue("Dimension");
     thread->Depth.setValue(length);
@@ -872,7 +888,7 @@ TEST_F(ThreadTest, ExternalThreadModeledOnCone)
     EXPECT_EQ(solids, 1);
     ASSERT_FALSE(thread->AddSubShape.getShape().isNull());
 
-    const auto& reducedBase = thread->getReducedBasePreviewShape();
+    const auto& reducedBase = thread->getPreviewBaseShape();
     ASSERT_FALSE(reducedBase.isNull());
     GProp_GProps baseVolume;
     GProp_GProps reducedBaseVolume;
@@ -909,9 +925,9 @@ TEST_F(ThreadTest, ExternalThreadModeledM24Signature)
     ASSERT_GE(sizeIdx, 0) << "24mm Diameter was not found in enum";
     thread->ThreadSize.setValue(sizeIdx);
 
-    int pitchIdx = findEnumIndex(thread->ThreadSizePitch.getEnumVector(), "3");
+    int pitchIdx = findEnumIndex(thread->ThreadPitch.getEnumVector(), "3");
     ASSERT_GE(pitchIdx, 0) << "3mm Pitch was not found in enum";
-    thread->ThreadSizePitch.setValue(pitchIdx);
+    thread->ThreadPitch.setValue(pitchIdx);
 
     thread->UseCustomThreadClearance.setValue(true);
     thread->CustomThreadClearance.setValue(0.0);
@@ -978,9 +994,9 @@ TEST_F(ThreadTest, ExternalThreadModeledBSPHalfInchSignature)
     ASSERT_GE(sizeIdx, 0) << "BSP 1/2 was not found in enum";
     thread->ThreadSize.setValue(sizeIdx);
 
-    int pitchIdx = findEnumIndex(thread->ThreadSizePitch.getEnumVector(), "1.814");
+    int pitchIdx = findEnumIndex(thread->ThreadPitch.getEnumVector(), "1.814");
     ASSERT_GE(pitchIdx, 0) << "BSP 1/2 pitch was not found in enum";
-    thread->ThreadSizePitch.setValue(pitchIdx);
+    thread->ThreadPitch.setValue(pitchIdx);
 
     thread->UseCustomThreadClearance.setValue(true);
     thread->CustomThreadClearance.setValue(0.0);

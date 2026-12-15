@@ -22,22 +22,15 @@
  *                                                                          *
  ***************************************************************************/
 
-
 #pragma once
 
-
-#include <App/PropertyStandard.h>
 #include <App/PropertyUnits.h>
-
-#include <gp_Dir.hxx>
-#include <gp_Pnt.hxx>
 
 #include "FeatureDressUp.h"
 #include "ThreadUtils.h"
 
 namespace PartDesign
 {
-
 class PartDesignExport Thread: public DressUp
 {
     PROPERTY_HEADER_WITH_OVERRIDE(PartDesign::Thread);
@@ -45,29 +38,19 @@ class PartDesignExport Thread: public DressUp
 public:
     Thread();
 
-    enum ThreadType
-    {
-        Metric,
-        MetricFine
-    };
-
     App::PropertyLinkSub LateralFace;
     App::PropertyLinkSub StartPlane;
     App::PropertyLinkSub UpToGeometry;
     App::PropertyLength Depth;
-    App::PropertyLength ThreadDepth;
-    App::PropertyLength ThreadDiameter;
     App::PropertyLength Diameter;
     App::PropertyEnumeration ThreadType;
     App::PropertyEnumeration ThreadTypeName;
     App::PropertyEnumeration ThreadSize;
     App::PropertyEnumeration ThreadSeries;
-    App::PropertyEnumeration ThreadSizePitch;
+    App::PropertyEnumeration ThreadPitch;
     App::PropertyEnumeration ThreadClass;
-    App::PropertyEnumeration ThreadFit;
     App::PropertyEnumeration DepthType;
     App::PropertyEnumeration ThreadDirection;
-    App::PropertyEnumeration ThreadDepthType;
     App::PropertyString ThreadDesignation;
     App::PropertyBool UseCustomThreadClearance;
     App::PropertyLength CustomThreadClearance;
@@ -80,11 +63,11 @@ public:
     App::PropertyBool CosmeticThread;
     App::PropertyBool IsInternal;
 
-
     /** @name methods override feature */
     //@{
     /// recalculate the feature
     App::DocumentObjectExecReturn* execute() override;
+    short mustExecute() const override;
 
     /// returns the type name of the view provider
     const char* getViewProviderName() const override
@@ -104,43 +87,18 @@ public:
     /// Throws when the selected geometry or length specification is invalid.
     ThreadExtent resolveThreadExtent();
 
-    Base::Vector3d guessNormalDirection() const;
-    std::vector<gp_Pnt> getThreadLocations() const;
     double getThreadPitch() const;
-    std::optional<gp_Pnt> getThreadOrigin() const;
-    std::optional<gp_Dir> getThreadNormal() const;
-    const Part::TopoShape& getReducedBasePreviewShape() const;
+    gp_Dir getThreadNormal() const;
+    const Part::TopoShape& getPreviewBaseShape() const;
 
-    bool isPitchSelectable() const;
-    bool allowsLeftHand() const;
-    bool allowsCustomPitch() const;
-    bool allowsCustomSize() const;
-    bool allowsTruncation() const;
-    bool isThreadTruncated() const;
-    bool isSeriesFirst() const;
-    std::vector<std::string> getThreadSeriesNames(int threadType) const;
-    bool hasThreadClasses() const;
-    std::vector<int> getThreadTypeGroupMembers(int threadType) const;
-    std::vector<int> getThreadSeriesGroupMembers(int threadType) const;
-    std::string getThreadStandardName(int threadType) const;
-    std::vector<double> getThreadDiameterValues(int threadType) const;
-    std::vector<std::string> getThreadDiameterLabels(int threadType) const;
-    std::vector<std::string> getThreadSeriesForSize(int threadType, int sizeIndex) const;
-    std::string getPitchUnit() const;
-    std::string getCustomSizeUnit() const;
-    ThreadUtils::CustomThreadValues getCustomThreadValues() const;
-    int getRTypeVariant(int threadType) const;
-    int getRTypeBase(int threadType) const;
-    int getDecimalVariant(int threadType) const;
-    int getDecimalBase(int threadType) const;
-
-    enum class FaceKind
+    const ThreadManager& getThreadManager() const
     {
-        None,
-        Cylinder,
-        Cone
-    };
-    FaceKind getLateralFaceKind() const;
+        return threadManager;
+    }
+
+    bool isThreadTruncated() const;
+    CustomThreadValues getCustomThreadValues() const;
+
     bool threadTypeMatchesFace(int threadType) const;
 
 protected:
@@ -149,21 +107,21 @@ protected:
     void updatePreviewShape() override;
 
 private:
-    void updateThreadTypeEnums();
     void updateThreadDesignation();
     void updateThreadClasses();
     void updateThreadSeries();
-    void updateThreadSizePitches();
-    void updateCustomPropertyStatus();
-    void updateTruncationStatus(bool applyDefault);
+    void updateThreadPitches();
+    void updateProperties();
     void roundCustomThreadSize();
-    void syncThreadTypeName();
-    void seedCustomThreadValues();
+    void updateThreadTypeName();
+    void initCustomThreadValues();
     std::string getThreadSeriesName() const;
-    ThreadExtent resolveThreadExtent(const Part::TopoShape& base);
-    ThreadUtils threadUtils;
+    double getThreadClassClearance() const;
+    ThreadExtent resolveThreadExtent(const Part::TopoShape& base, double& faceHeight, double& startOffset);
+    static constexpr double supportDiameterTolerance = 0.001;
+    const ThreadManager& threadManager = ThreadManager::instance();
+    ThreadUtils threadUtils {&threadManager};
     Part::TopoShape reducedBasePreviewShape;
-    std::string truncationStandard;
 };
 
 }  // namespace PartDesign
