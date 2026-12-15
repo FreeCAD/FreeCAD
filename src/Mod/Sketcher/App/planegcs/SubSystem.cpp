@@ -23,6 +23,7 @@
 # pragma warning(disable : 4251)
 #endif
 
+#include <cstddef>
 #include <iostream>
 #include <iterator>
 
@@ -264,6 +265,57 @@ void SubSystem::calcJacobi(VEC_pD& params, Eigen::MatrixXd& jacobi)
 void SubSystem::calcJacobi(Eigen::MatrixXd& jacobi)
 {
     calcJacobi(plist, jacobi);
+}
+
+void SubSystem::calcSparseJacobi(Eigen::SparseMatrix<double>& jacobi)
+{
+    if (psize == 0 || csize == 0) {
+        jacobi.resize(csize, psize);
+        jacobi.makeCompressed();
+        return;
+    }
+
+    if (jacobi.rows() != csize || jacobi.cols() != psize || !jacobi.isCompressed()) {
+        std::vector<std::vector<int>> colRows(psize);
+        const double* base = pvals.data();
+        for (int i = 0; i < csize; ++i) {
+            auto it = c2p.find(clist[i]);
+            if (it == c2p.end()) {
+                continue;
+            }
+            for (double* p : it->second) {
+                const std::ptrdiff_t j = p - base;
+                if (j >= 0 && j < psize) {
+                    colRows[j].push_back(i);
+                }
+            }
+        }
+
+        Eigen::VectorXi colSizes(psize);
+        for (int j = 0; j < psize; ++j) {
+            colSizes[j] = static_cast<int>(colRows[j].size());
+        }
+
+        jacobi.resize(csize, psize);
+        jacobi.reserve(colSizes);
+        for (int j = 0; j < psize; ++j) {
+            double* p = &pvals[j];
+            for (int i : colRows[j]) {
+                // Insert every structural entry (even if grad == 0 at iter 0) so the CSC
+                // sparsity pattern remains invariant for in-place updates on later iterations.
+                jacobi.insert(i, j) = clist[i]->grad(p);
+            }
+        }
+        jacobi.makeCompressed();
+        return;
+    }
+
+    for (int j = 0; j < psize; ++j) {
+        double* p = &pvals[j];
+        for (Eigen::SparseMatrix<double>::InnerIterator it(jacobi, j); it; ++it) {
+            it.valueRef() = clist[it.row()]->grad(p);
+        }
+    }
 }
 
 void SubSystem::calcGrad(VEC_pD& params, Eigen::VectorXd& grad)

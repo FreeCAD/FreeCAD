@@ -46,10 +46,12 @@
 #endif
 
 #include <algorithm>
+#include <cmath>
 #include <future>
 #include <iostream>
 #include <limits>
 #include <numbers>
+#include <optional>
 #include <utility>
 
 #include <Base/Tools.h>
@@ -2262,6 +2264,117 @@ SolveStatus System::solve_LM(SubSystem* subsys, bool isRedundantsolving)
     return (stop == 1) ? SolveStatus::Success : SolveStatus::Failed;
 }
 
+namespace
+{
+
+struct DogLegGaussNewtonSolver
+{
+#ifdef EIGEN_SPARSEQR_COMPATIBLE
+    Eigen::SparseLU<Eigen::SparseMatrix<double>> sparseLU;
+    Eigen::SimplicialLDLT<Eigen::SparseMatrix<double>> sparseLDLT;
+    bool luAnalyzed {false};
+    bool ldltAnalyzed {false};
+#endif
+
+    static bool solveDense(
+        const Eigen::MatrixXd& Jx,
+        const Eigen::VectorXd& fx,
+        DogLegGaussStep mode,
+        Eigen::VectorXd& h_gn
+    )
+    {
+        switch (mode) {
+            case FullPivLU:
+                if (Jx.rows() > Jx.cols()) {
+                    h_gn = Jx.colPivHouseholderQr().solve(-fx);
+                }
+                else {
+                    h_gn = Jx.fullPivLu().solve(-fx);
+                }
+                break;
+            case LeastNormFullPivLU:
+                h_gn = Jx.adjoint() * (Jx * Jx.adjoint()).fullPivLu().solve(-fx);
+                break;
+            case LeastNormLdlt:
+                h_gn = Jx.adjoint() * (Jx * Jx.adjoint()).ldlt().solve(-fx);
+                break;
+        }
+        return h_gn.allFinite();
+    }
+
+#ifdef EIGEN_SPARSEQR_COMPATIBLE
+    bool solveSparse(
+        const Eigen::SparseMatrix<double>& SJ,
+        const Eigen::VectorXd& fx,
+        const Eigen::VectorXd& g,
+        DogLegGaussStep mode,
+        Eigen::VectorXd& h_gn
+    )
+    {
+        const int csize = static_cast<int>(SJ.rows());
+        const int xsize = static_cast<int>(SJ.cols());
+        const double rhsNorm = std::max(1.0, fx.norm());
+
+        if (csize == xsize && mode == FullPivLU) {
+            if (!luAnalyzed) {
+                sparseLU.analyzePattern(SJ);
+                luAnalyzed = true;
+            }
+            sparseLU.factorize(SJ);
+            if (sparseLU.info() == Eigen::Success) {
+                h_gn = sparseLU.solve(-fx);
+                if (h_gn.allFinite() && (SJ * h_gn + fx).norm() <= 1e-6 * rhsNorm) {
+                    return true;
+                }
+            }
+        }
+        else if (csize <= xsize) {
+            Eigen::SparseMatrix<double> G = SJ * SJ.transpose();
+            G.makeCompressed();
+            if (!ldltAnalyzed) {
+                sparseLDLT.analyzePattern(G);
+                ldltAnalyzed = true;
+            }
+            sparseLDLT.factorize(G);
+            if (sparseLDLT.info() == Eigen::Success && sparseLDLT.vectorD().size() == csize) {
+                const auto& d = sparseLDLT.vectorD();
+                if (d.minCoeff() > 1e-14 * std::max(1.0, d.maxCoeff())) {
+                    const Eigen::VectorXd y = sparseLDLT.solve(-fx);
+                    h_gn = SJ.transpose() * y;
+                    if (h_gn.allFinite() && (SJ * h_gn + fx).norm() <= 1e-6 * rhsNorm) {
+                        return true;
+                    }
+                }
+            }
+        }
+        else {
+            Eigen::SparseMatrix<double> N = SJ.transpose() * SJ;
+            N.makeCompressed();
+            if (!ldltAnalyzed) {
+                sparseLDLT.analyzePattern(N);
+                ldltAnalyzed = true;
+            }
+            sparseLDLT.factorize(N);
+            if (sparseLDLT.info() == Eigen::Success && sparseLDLT.vectorD().size() == xsize) {
+                const auto& d = sparseLDLT.vectorD();
+                if (d.minCoeff() > 1e-14 * std::max(1.0, d.maxCoeff())) {
+                    h_gn = sparseLDLT.solve(g);
+                    if (h_gn.allFinite() && h_gn.dot(g) > 0.0) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        // Fall back to dense LU/LDLT on singular or ill-conditioned steps to preserve semantics.
+        Eigen::MatrixXd Jdense(SJ);
+        return solveDense(Jdense, fx, mode, h_gn);
+    }
+#endif
+};
+
+}  // namespace
+
 SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
 {
 #ifdef _GCS_EXTRACT_SOLVER_SUBSYSTEM_
@@ -2271,7 +2384,7 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
     int xsize = subsys->pSize();
     int csize = subsys->cSize();
 
-    if (xsize == 0) {
+    if (xsize == 0 || csize == 0) {
         return SolveStatus::Success;
     }
 
@@ -2306,28 +2419,76 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
 
     Eigen::VectorXd x(xsize), x_new(xsize);
     Eigen::VectorXd fx(csize), fx_new(csize);
-    Eigen::MatrixXd Jx(csize, xsize), Jx_new(csize, xsize);
+    Eigen::VectorXd Jg(csize), J_hdl(csize);
     Eigen::VectorXd g(xsize), h_sd(xsize), h_gn(xsize), h_dl(xsize);
+    Eigen::MatrixXd Jx;
+#ifdef EIGEN_SPARSEQR_COMPATIBLE
+    const bool useSparse = (std::max(xsize, csize) >= 64);
+    std::optional<Eigen::SparseMatrix<double>> SJ;
+    std::optional<DogLegGaussNewtonSolver> sparseSolver;
+    if (useSparse) {
+        SJ.emplace();
+        sparseSolver.emplace();
+    }
+#else
+    constexpr bool useSparse = false;
+#endif
+    if (!useSparse) {
+        Jx.resize(csize, xsize);
+    }
+
+    auto updateJacobianAndGrad = [&]() {
+#ifdef EIGEN_SPARSEQR_COMPATIBLE
+        if (useSparse) {
+            subsys->calcSparseJacobi(*SJ);
+            g.noalias() = SJ->transpose() * (-fx);
+            return;
+        }
+#endif
+        subsys->calcJacobi(Jx);
+        g.noalias() = Jx.transpose() * (-fx);
+    };
+
+    auto mulJacobi = [&](const Eigen::VectorXd& vec, Eigen::VectorXd& out) {
+#ifdef EIGEN_SPARSEQR_COMPATIBLE
+        if (useSparse) {
+            out.noalias() = (*SJ) * vec;
+            return;
+        }
+#endif
+        out.noalias() = Jx * vec;
+    };
+
+    auto computeGaussNewtonStep = [&]() -> bool {
+#ifdef EIGEN_SPARSEQR_COMPATIBLE
+        if (useSparse) {
+            return sparseSolver->solveSparse(*SJ, fx, g, dogLegGaussStep, h_gn);
+        }
+#endif
+        return DogLegGaussNewtonSolver::solveDense(Jx, fx, dogLegGaussStep, h_gn);
+    };
 
     subsys->redirectParams();
 
-    double err;
+    double err = 0.0;
     subsys->getParams(x);
     subsys->calcResidual(fx, err);
-    subsys->calcJacobi(Jx);
-
-    g = Jx.transpose() * (-fx);
+    updateJacobianAndGrad();
 
     // get the infinity norm fx_inf and g_inf
     double g_inf = g.lpNorm<Eigen::Infinity>();
     double fx_inf = fx.lpNorm<Eigen::Infinity>();
 
-    double divergingLim = 1e6 * err + 1e12;
+    const double divergingLim = 1e6 * err + 1e12;
 
     double delta = 0.1;
-    double alpha = 0.;
-    double nu = 2.;
-    int iter = 0, stop = 0, reduce = 0;
+    double alpha = 0.0;
+    double nu = 2.0;
+    double h_sd_norm = 0.0;
+    double h_gn_norm = 0.0;
+    int iter = 0;
+    int stop = 0;
+    bool stepAccepted = true;
     while (!stop) {
         // check if finished
         if (fx_inf <= tolf) {
@@ -2347,107 +2508,109 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
             stop = 4;
             break;
         }
-        else if (err > divergingLim || err != err) {
+        else if (err > divergingLim || !std::isfinite(err)) {
             // check for diverging and NaN
             stop = 6;
             break;
         }
 
-        // get the steepest descent direction
-        alpha = g.squaredNorm() / (Jx * g).squaredNorm();
-        h_sd = alpha * g;
+        // Steepest-descent and Gauss-Newton directions depend only on the accepted state (x, Jx,
+        // fx); reuse them on rejected trust-region steps when only delta shrinks.
+        if (stepAccepted) {
+            mulJacobi(g, Jg);
+            const double Jg_sq = Jg.squaredNorm();
+            if (Jg_sq <= 0.0 || !std::isfinite(Jg_sq)) {
+                stop = 2;
+                break;
+            }
+            alpha = g.squaredNorm() / Jg_sq;
+            h_sd = alpha * g;
+            h_sd_norm = h_sd.norm();
 
-        // get the gauss-newton step
-        // https://forum.freecad.org/viewtopic.php?f=10&t=12769&start=50#p106220
-        // https://forum.kde.org/viewtopic.php?f=74&t=129439#p346104
-        switch (dogLegGaussStep) {
-            case FullPivLU:
-                h_gn = Jx.fullPivLu().solve(-fx);
+            // get the gauss-newton step
+            // https://forum.freecad.org/viewtopic.php?f=10&t=12769&start=50#p106220
+            // https://forum.kde.org/viewtopic.php?f=74&t=129439#p346104
+            if (!computeGaussNewtonStep()) {
                 break;
-            case LeastNormFullPivLU:
-                h_gn = Jx.adjoint() * (Jx * Jx.adjoint()).fullPivLu().solve(-fx);
-                break;
-            case LeastNormLdlt:
-                h_gn = Jx.adjoint() * (Jx * Jx.adjoint()).ldlt().solve(-fx);
-                break;
-        }
+            }
 
-        double rel_error = (Jx * h_gn + fx).norm() / fx.norm();
-        if (rel_error > 1e15) {
-            break;
+            mulJacobi(h_gn, J_hdl);
+            const double fx_norm = fx.norm();
+            if (fx_norm > 0.0 && (J_hdl + fx).norm() / fx_norm > 1e15) {
+                break;
+            }
+            if (h_gn.dot(g) <= 0.0) {
+                h_gn = h_sd;
+            }
+            h_gn_norm = h_gn.norm();
         }
 
         // compute the dogleg step
-        if (h_gn.norm() < delta) {
+        if (h_gn_norm < delta) {
             h_dl = h_gn;
             if (h_dl.norm() <= tolx * (tolx + x.norm())) {
                 stop = 5;
                 break;
             }
         }
-        else if (alpha * g.norm() >= delta) {
-            h_dl = (delta / (alpha * g.norm())) * h_sd;
+        else if (h_sd_norm >= delta) {
+            h_dl = (delta / h_sd_norm) * h_sd;
         }
         else {
-            // compute beta
-            double beta = 0;
-            Eigen::VectorXd b = h_gn - h_sd;
-            double bb = (b.transpose() * b).norm();
-            double gb = (h_sd.transpose() * b).norm();
-            double c = (delta + h_sd.norm()) * (delta - h_sd.norm());
-
-            if (gb > 0) {
-                beta = c / (gb + sqrt(gb * gb + c * bb));
+            // compute beta along the dogleg chord b = h_gn - h_sd using the signed inner product gb
+            // = h_sd.dot(b)
+            const Eigen::VectorXd b = h_gn - h_sd;
+            const double bb = b.squaredNorm();
+            const double gb = h_sd.dot(b);
+            const double c = (delta + h_sd_norm) * (delta - h_sd_norm);
+            double beta = 0.0;
+            if (bb > 0.0) {
+                const double disc = std::sqrt(std::max(0.0, gb * gb + c * bb));
+                beta = (gb > 0.0) ? (c / (gb + disc)) : ((disc - gb) / bb);
             }
-            else {
-                beta = (sqrt(gb * gb + c * bb) - gb) / bb;
-            }
-
-            // and update h_dl and dL with beta
             h_dl = h_sd + beta * b;
         }
 
-        // get the new values
-        double err_new;
+        // evaluate the trial step
+        double err_new = 0.0;
         x_new = x + h_dl;
         subsys->setParams(x_new);
         subsys->calcResidual(fx_new, err_new);
-        subsys->calcJacobi(Jx_new);
 
-        // calculate the linear model and the update ratio
-        double dL = err - 0.5 * (fx + Jx * h_dl).squaredNorm();
-        double dF = err - err_new;
-        double rho = dL / dF;
+        // calculate linear model predicted reduction dL and actual reduction dF
+        mulJacobi(h_dl, J_hdl);
+        const double dL = err - 0.5 * (fx + J_hdl).squaredNorm();
+        const double dF = err - err_new;
+        const double h_dl_norm = h_dl.norm();
 
-        if (dF > 0 && dL > 0) {
+        if (dF > 0.0 && dL > 0.0 && std::isfinite(err_new)) {
+            const double rho = dF / dL;
             x = x_new;
-            Jx = Jx_new;
             fx = fx_new;
             err = err_new;
-
-            g = Jx.transpose() * (-fx);
+            updateJacobianAndGrad();
 
             // get infinity norms
             g_inf = g.lpNorm<Eigen::Infinity>();
             fx_inf = fx.lpNorm<Eigen::Infinity>();
-        }
-        else {
-            rho = -1;
-        }
+            stepAccepted = true;
 
-        // update delta
-        if (fabs(rho - 1.) < 0.2 && h_dl.norm() > delta / 3. && reduce <= 0) {
-            delta = 3 * delta;
-            nu = 2;
-            reduce = 0;
-        }
-        else if (rho < 0.25) {
-            delta = delta / nu;
-            nu = 2 * nu;
-            reduce = 2;
+            if (rho > 0.75) {
+                delta = std::max(delta, 3.0 * h_dl_norm);
+                nu = 2.0;
+            }
+            else if (rho < 0.25) {
+                delta /= nu;
+                nu *= 2.0;
+            }
+            else {
+                nu = 2.0;
+            }
         }
         else {
-            reduce--;
+            stepAccepted = false;
+            delta /= nu;
+            nu *= 2.0;
         }
 
         if (debugMode == IterationLevel) {
@@ -2465,6 +2628,9 @@ SolveStatus System::solve_DL(SubSystem* subsys, bool isRedundantsolving)
         iter++;
     }
 
+    if (!stepAccepted) {
+        subsys->setParams(x);
+    }
     subsys->revertParams();
 
     if (debugMode == IterationLevel) {
