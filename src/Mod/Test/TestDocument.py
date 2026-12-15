@@ -66,6 +66,16 @@ class DocumentBasicCases(unittest.TestCase):
         self.Doc = FreeCAD.open(SaveName)
         return self.Doc
 
+    def testCloseDocumentWithUnsanitizedName(self):
+        """Issue #15966: closeDocument() must accept the name that was passed
+        to newDocument(), which stores a sanitized form of it."""
+        doc = FreeCAD.newDocument("Document-With-Minus")
+        name = doc.Name
+
+        FreeCAD.closeDocument("Document-With-Minus")
+
+        self.assertNotIn(name, FreeCAD.listDocuments())
+
     def testIssue18601(self):
         lnk = self.Doc.addObject("App::FeaturePython", "MyLink")
         obj = self.Doc.addObject("App::FeaturePython", "MyFeature")

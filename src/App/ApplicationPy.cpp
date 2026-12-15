@@ -31,6 +31,7 @@
 #include <Base/Parameter.h>
 #include <Base/PyWrapParseTupleAndKeywords.h>
 #include <Base/Sequencer.h>
+#include <Base/Tools.h>
 
 #include "Application.h"
 #include "ApplicationPy.h"
@@ -222,6 +223,14 @@ PyObject* ApplicationPy::sCloseDocument(PyObject* /*self*/, PyObject* args)
     if (PyArg_ParseTuple(args, "s", &pstr)) {
         Document* doc = GetApplication().getDocument(pstr);
         if (!doc) {
+            // newDocument() stores the sanitized form of the name it is given,
+            // so close the document the caller created with that same name.
+            std::string identifier = Base::Tools::getIdentifier(pstr);
+            if (identifier != pstr) {
+                doc = GetApplication().getDocument(identifier.c_str());
+            }
+        }
+        if (!doc) {
             PyErr_Format(PyExc_NameError, "Unknown document '%s'", pstr);
             return nullptr;
         }
@@ -230,7 +239,7 @@ PyObject* ApplicationPy::sCloseDocument(PyObject* /*self*/, PyObject* args)
             return nullptr;
         }
 
-        if (!GetApplication().closeDocument(pstr)) {
+        if (!GetApplication().closeDocument(doc)) {
             PyErr_Format(PyExc_RuntimeError, "Closing the document '%s' failed", pstr);
             return nullptr;
         }
