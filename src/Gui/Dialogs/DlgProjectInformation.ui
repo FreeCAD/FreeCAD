@@ -389,32 +389,12 @@
        <number>0</number>
       </property>
       <item>
-       <widget class="QCheckBox" name="checkBoxRememberAuthor">
+       <widget class="QCheckBox" name="checkBoxRememberSettings">
         <property name="toolTip">
-         <string>Uses the creator entered above as the default creator for new documents</string>
+         <string>Uses the creator, company/organization, and license entered above as the defaults for new documents</string>
         </property>
         <property name="text">
-         <string>Remember the creator as the default for new documents</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QCheckBox" name="checkBoxRememberCompany">
-        <property name="toolTip">
-         <string>Uses the company/organization entered above as the default for new documents</string>
-        </property>
-        <property name="text">
-         <string>Remember the company/organization as the default for new documents</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QCheckBox" name="checkBoxRememberLicense">
-        <property name="toolTip">
-         <string>Uses the license selected above as the default license for new documents</string>
-        </property>
-        <property name="text">
-         <string>Remember the license as the default for new documents</string>
+         <string>Remember these settings for new documents</string>
         </property>
        </widget>
       </item>
