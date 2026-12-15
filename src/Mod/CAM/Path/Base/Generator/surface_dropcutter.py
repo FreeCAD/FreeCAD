@@ -201,27 +201,19 @@ def adaptive_path_dropcutter(stl, cutter, polylines, min_z, sampling, min_sampli
 # ---------------------------------------------------------------------------
 # Refine Path: probe the steps that fall between two samples
 # ---------------------------------------------------------------------------
-#
+
 # Where two neighbouring drop-cutter samples fall either side of a wall edge, the
 # straight move between them cuts through the wall's corner, as deep as the wall.
 # The same happens, less deeply, wherever the cutter height kinks between samples.
-# refine_steps() finds those gaps and adds drop-cutter points inside them, until
-# the straight moves follow the cutter height within a tolerance.
-
-
-def _xy_distance(a, b):
-    return math.hypot(b[0] - a[0], b[1] - a[1])
-
-
-def _step_gaps(scan_lines, min_step):
-    """(line, index) of every pair of neighbouring samples whose heights differ
-    by more than min_step: the only places a step or a steep kink can hide."""
-    return [
-        (n, i)
-        for n, line in enumerate(scan_lines)
-        for i in range(len(line) - 1)
-        if abs(line[i][2] - line[i + 1][2]) > min_step
-    ]
+#
+# refine_steps() finds those gaps and halves them with the drop cutter until
+# the straight moves follow the cutter height within a tolerance:
+#
+#   1. Open every gap whose height changes (a step or a kink can only hide there).
+#   2. Each round (_refine_round) drops the cutter at the middle of every open
+#      gap. A middle that lies off the straight move is kept, and each half is
+#      a gap of its own for the next round.
+#   3. Put the probed points back into the scan lines (_insert_chains).
 
 
 class DropProber:
@@ -237,127 +229,120 @@ class DropProber:
         """Cutter heights at points [(x, y), ...]; returns [(x, y, z), ...]."""
         if not points:
             return []
+
         ocl = _get_ocl()
+
+        # Build the drop cutter, and with it the search tree, on the first call.
         if self._pdc is None:
             self._pdc = ocl.PathDropCutter()
             self._pdc.setSTL(self.stl)
             self._pdc.setCutter(self.cutter)
             self._pdc.setZ(self.min_z)
-            # So far apart that each line of the path gives only its two ends.
+            # A sampling distance this long makes each line give only its two ends.
             self._pdc.setSampling(1e9)
+
+        # Drop along a polyline through the points (a single point is a line of
+        # length zero).
         corners = list(points) if len(points) > 1 else [points[0], points[0]]
         path = ocl.Path()
         for (x0, y0), (x1, y1) in zip(corners, corners[1:]):
             path.append(ocl.Line(ocl.Point(x0, y0, self.min_z), ocl.Point(x1, y1, self.min_z)))
         self._pdc.setPath(path)
         self._pdc.run()
+
+        # Each line gives its start and its end: take every start, then the last end.
         found = self._pdc.getCLPoints()
-        ends = found[0::2] + found[-1:]  # the start of each line, then the last end
+        ends = found[0::2] + found[-1:]
+
         return [(p.x, p.y, max(p.z, self.min_z)) for p in ends[: len(points)]]
 
 
-def _probe_spans(prober, spans, count):
-    """Drop the cutter at count - 1 evenly spaced points inside each span (a, b).
-    Returns one list of points per span."""
-    inside = []
-    for a, b in spans:
-        for k in range(1, count):
-            t = k / count
-            inside.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
-    points = prober.drop(inside)
-    return [points[k * (count - 1) : (k + 1) * (count - 1)] for k in range(len(spans))]
+def _refine_round(prober, chains, open_gaps, tolerance, min_step):
+    """Probe the middle of every open gap once.
 
+    open_gaps lists (chain index, start index) of the gaps to probe. Returns the
+    gaps for the next round."""
+    # Drop the cutter at the middle of every open gap at once.
+    middles = []
+    # The middle of each open gap, in XY.
+    for chain_index, index in open_gaps:
+        start, end = chains[chain_index][index], chains[chain_index][index + 1]
+        middles.append(((start[0] + end[0]) / 2.0, (start[1] + end[1]) / 2.0))
 
-def _off_chord(a, b, points, tolerance):
-    """True when a probed point lies farther than tolerance from the straight
-    move a -> b, so the move does not follow the cutter height there."""
-    length = _xy_distance(a, b) or 1.0
-    for p in points:
-        on_chord = a[2] + (b[2] - a[2]) * _xy_distance(a, p) / length
-        if abs(p[2] - on_chord) > tolerance:
-            return True
-    return not points
-
-
-def _splice(chain, probed, tolerance):
-    """Insert the probed points into the chain, for the gaps they do not lie
-    straight across. probed maps a gap's start index to its points.
-
-    Returns the new chain and, for each gap that got points, the range of its
-    new sub-gaps (first, last)."""
-    new, spliced = [], []
-    for j, p in enumerate(chain):
-        new.append(p)
-        points = probed.get(j)
-        if points is None or not _off_chord(p, chain[j + 1], points, tolerance):
-            continue
-        first = len(new) - 1
-        new.extend(points)
-        spliced.append((first, first + len(points) + 1))
-    return new, spliced
-
-
-def _kinked_gaps(chain, first, last, tolerance):
-    """Sub-gaps in chain[first:last] that need another round: wider than the
-    tolerance, and their slope changes against a neighbouring gap (a step or a
-    kink) by more than 8 * tolerance in height, which is about one tolerance of
-    chord error."""
-    rise = [chain[q + 1][2] - chain[q][2] for q in range(len(chain) - 1)]
-    kinked = []
-    for q in range(first, last):
-        if _xy_distance(chain[q], chain[q + 1]) <= tolerance:
-            continue
-        before = abs(rise[q] - rise[q - 1]) if q > 0 else 0.0
-        after = abs(rise[q] - rise[q + 1]) if q + 1 < len(rise) else 0.0
-        if max(before, after) > 8.0 * tolerance:
-            kinked.append(q)
-    return kinked
-
-
-def _refine_round(prober, chains, active, count, tolerance):
-    """Probe the active gaps of every chain once; returns the gaps for the next round."""
-    order = [(c, j) for c in sorted(active) for j in active[c]]
-    found = _probe_spans(prober, [(chains[c][j], chains[c][j + 1]) for c, j in order], count)
     probed = {}
-    for (c, j), points in zip(order, found):
-        probed.setdefault(c, {})[j] = points
+    # Hand each chain the probed middles of its gaps, by the gap's start index.
+    for (chain_index, index), middle in zip(open_gaps, prober.drop(middles)):
+        probed.setdefault(chain_index, {})[index] = middle
 
-    next_round = {}
-    for c, by_start in probed.items():
-        chains[c], spliced = _splice(chains[c], by_start, tolerance)
-        again = [
-            q for first, last in spliced for q in _kinked_gaps(chains[c], first, last, tolerance)
-        ]
-        if again:
-            next_round[c] = again
+    next_round = []
+    # Rebuild every chain that was probed this round.
+    for chain_index, middles_by_start in probed.items():
+        chain, new = chains[chain_index], []
+        # Copy each point, followed by its gap's middle if the middle is kept.
+        for index, start in enumerate(chain):
+            new.append(start)
+            middle = middles_by_start.get(index)
+            if middle is None:
+                continue  # this gap was not probed in this round
+
+            # The straight move start -> end passes the middle at their average
+            # height. Close to it, the move already follows the cutter height.
+            end = chain[index + 1]
+            if abs(middle[2] - (start[2] + end[2]) / 2.0) <= tolerance:
+                continue
+
+            # Keep the middle. Each half is a gap of its own: it stays open while
+            # its height still changes and it is wider than the tolerance.
+            new.append(middle)
+            # The two halves: start -> middle, then middle -> end.
+            for a, b, a_index in ((start, middle, len(new) - 2), (middle, end, len(new) - 1)):
+                width = math.hypot(b[0] - a[0], b[1] - a[1])
+                if abs(b[2] - a[2]) > min_step and width > tolerance:
+                    next_round.append((chain_index, a_index))
+        chains[chain_index] = new
+
     return next_round
 
 
 def _insert_chains(scan_lines, gaps, chains):
-    """Put each refined gap's inner points back into its scan line."""
+    """Put each refined gap's inner points back into its scan line.
+
+    gaps[k] is (line index, sample index) of a gap's first sample, and
+    chains[k] is that gap refined: its two samples with the probed points
+    between them.
+    """
     inserts = {}
-    for (n, i), chain in zip(gaps, chains):
-        inserts.setdefault(n, {})[i] = chain[1:-1]
+
+    # Collect, per scan line, the points to add after each sample: the chain
+    # without its two ends, which are samples already in the line.
+    for (line_index, sample_index), chain in zip(gaps, chains):
+        inserts.setdefault(line_index, {})[sample_index] = chain[1:-1]
+
     refined = []
-    for n, line in enumerate(scan_lines):
-        if n not in inserts:
+    # Rebuild the scan lines in their original order.
+    for line_index, line in enumerate(scan_lines):
+        # A line with no refined gaps is kept as it is.
+        if line_index not in inserts:
             refined.append(line)
             continue
+
         new = []
-        for i, p in enumerate(line):
-            new.append(p)
-            new.extend(inserts[n].get(i, ()))
+        # Copy each sample, followed by the points probed in the gap after it.
+        for sample_index, point in enumerate(line):
+            new.append(point)
+            new.extend(inserts[line_index].get(sample_index, ()))
         refined.append(new)
+
     return refined
 
 
 def refine_steps(scan_lines, prober, tolerance=0.005, min_step=0.05):
     """Probe the gaps where the cutter height steps or kinks between two samples.
 
-    Every gap with a height change above min_step gets one probe at its middle.
+    Every gap with a height change above min_step gets a probe at its middle.
     A gap whose probe lies on its straight move is left alone. Otherwise the probe
-    is kept, and each sub-gap where the slope changes is probed again (three
-    points at a time) until it is narrower than the tolerance.
+    is kept and both halves are treated the same way, until they are narrower
+    than the tolerance or their height no longer changes.
 
     Args:
         scan_lines: List of scan lines, each a list of (x, y, z) drop-cutter points.
@@ -368,16 +353,22 @@ def refine_steps(scan_lines, prober, tolerance=0.005, min_step=0.05):
     Returns:
         The scan lines with the probed points added.
     """
-    gaps = _step_gaps(scan_lines, min_step)
+    gaps = []  # (line index, sample index) of each gap's first sample
+    chains = []  # each gap's points: its two samples, with the probes added between them
+
+    # Only a gap whose height changes can hide a step or a steep kink.
+    for line_index, line in enumerate(scan_lines):
+        for sample_index, (start, end) in enumerate(zip(line, line[1:])):
+            if abs(end[2] - start[2]) > min_step:
+                gaps.append((line_index, sample_index))
+                chains.append([start, end])
+
     if not gaps:
         return scan_lines
 
-    # One chain of points per gap, refined in rounds.
-    chains = [[scan_lines[n][i], scan_lines[n][i + 1]] for n, i in gaps]
-    active = {c: [0] for c in range(len(chains))}
-    count = 2  # the first round is one probe at the middle of each gap
-    while active:
-        active = _refine_round(prober, chains, active, count, tolerance)
-        count = 4
+    # Halve the open gaps round by round until none is left open.
+    open_gaps = [(chain_index, 0) for chain_index in range(len(chains))]
+    while open_gaps:
+        open_gaps = _refine_round(prober, chains, open_gaps, tolerance, min_step)
 
     return _insert_chains(scan_lines, gaps, chains)

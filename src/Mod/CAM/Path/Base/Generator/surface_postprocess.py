@@ -281,16 +281,6 @@ def _optimize_travel(
     return []
 
 
-def _feed_along(prev, cur, horiz_feed, vert_feed):
-    """The feed for the move prev -> cur: the horizontal feed, blending to the
-    vertical feed as the move goes down more steeply (as in the cutting moves)."""
-    drop = prev[2] - cur[2]
-    length = math.dist(prev, cur)
-    if drop <= 0.0 or length <= 1e-9 or not vert_feed:
-        return horiz_feed
-    return horiz_feed - (horiz_feed - vert_feed) * drop / length
-
-
 def _dropcutter_transition(
     start,
     end,
@@ -311,8 +301,8 @@ def _dropcutter_transition(
     anywhere along its length higher than the 'threshold' value.
 
     With safe_prober, the steps between the probes are probed too
-    (refine_steps), so the link does not cut a corner. Moves
-    going down blend toward vert_feed (horiz_feed when not given).
+    (refine_steps), so the link does not cut a corner. The link is fed like a
+    cutting move without the volumetric boost (vert_feed defaults to horiz_feed).
     """
     ocl = _get_ocl()
     path = ocl.Path()
@@ -347,24 +337,22 @@ def _dropcutter_transition(
     # Use a math-based "z-floor" to prevent the tool from diving into holes or off edges
     z_floor = min(start[2], end[2])
 
-    # Probed surface, skipping the first and last point to avoid duplicating
-    # moves, then the exact start of the next cutting pass.
-    route = [
-        (x, y, max(z, z_floor) + depth_offset)  # Plus a small buffer for Multi-pass
-        for x, y, z in probed[1:-1]
-    ]
-    route.append((end[0], end[1], end[2] + depth_offset))
+    # Probed surface between the current position and the exact start of the
+    # next cutting pass (the probes at both ends would duplicate those moves).
+    route = [(x, y, max(z, z_floor)) for x, y, z in probed[1:-1]]
+    route.append(tuple(end))
+    if any(z > start_z for _, _, z in route):
+        Path.Log.debug("Keep-Tool-Down move aborted: Link above start depth")
+        return None
 
-    commands = []
-    prev = (start[0], start[1], start[2] + depth_offset)
-    for cur in route:
-        if cur[2] > start_z + depth_offset:
-            Path.Log.debug("Keep-Tool-Down move aborted: Link above start depth")
-            return None
-        feed = _feed_along(prev, cur, horiz_feed, vert_feed)
-        commands.append(Path.Command("G1", {"X": cur[0], "Y": cur[1], "Z": cur[2], "F": feed}))
-        prev = cur
-    return commands
+    # Feed the link like a cutting move without the volumetric boost: moves going
+    # down blend toward the vertical feed, braking ahead of steep drops. The first
+    # command only goes to the current position, so it is left out.
+    moves = [tuple(start)] + route
+    commands = _generate_volumetric_cut_commands(
+        moves, depth_offset, horiz_feed, vert_feed or horiz_feed, start_z, start_z, 0.0
+    )
+    return commands[1:]
 
 
 def _make_safe_pdc(safe_stl, cutter, final_z, sample_interval):
