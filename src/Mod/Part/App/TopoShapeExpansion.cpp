@@ -2719,8 +2719,8 @@ static TopoShape makeOffsetShapeWithoutTinyJoins(
 
     Handle(ShapeBuild_ReShape) reshape = new ShapeBuild_ReShape;
     bool changed = false;
-    for (const auto& sourceVertex : sourceVertices) {
-        for (const auto& generated : maker.Generated(sourceVertex)) {
+    for (int index = 1; index <= sourceVertices.Extent(); ++index) {
+        for (const auto& generated : maker.Generated(sourceVertices.FindKey(index))) {
             if (!resultEdges.Contains(generated)) {
                 continue;
             }
