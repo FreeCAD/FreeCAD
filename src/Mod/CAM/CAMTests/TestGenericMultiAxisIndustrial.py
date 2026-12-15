@@ -325,7 +325,6 @@ class TestGenericMultiAxisIndustrial(IndustrialPostTestBase):
             self.assertIn(word, holes[2], holes[2])
         self.assertIn("Q3.000", holes[1], holes[1])
 
-
     def test_dwell_cycle_p_is_in_milliseconds(self):
         lines = self.lines(["G0 X0 Y0 Z10", "G82 X5 Y5 Z-10 R2 P0.5 F5"])
         cycle = next(l for l in lines if l.startswith("G82"))

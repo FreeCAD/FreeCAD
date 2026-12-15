@@ -199,16 +199,12 @@ class TestModalAxis(unittest.TestCase):
         previous_command = None
 
         # First drilling cycle: both Z and R must be output.
-        command = Path.Command(
-            "G83", {"Z": -10.0, "R": 2.0}, {"PARAMETER_MODAL": True}
-        )
+        command = Path.Command("G83", {"Z": -10.0, "R": 2.0}, {"PARAMETER_MODAL": True})
         previous_command, result = modal_axis(command, previous_command)
         self.assertEqual(result.Parameters, {"Z": -10.0, "R": 2.0})
 
         # Same retract plane: R can be omitted from the next drilling cycle.
-        command = Path.Command(
-            "G83", {"Z": -12.0, "R": 2.0}, {"PARAMETER_MODAL": True}
-        )
+        command = Path.Command("G83", {"Z": -12.0, "R": 2.0}, {"PARAMETER_MODAL": True})
         previous_command, result = modal_axis(command, previous_command)
         self.assertEqual(result.Parameters, {"Z": -12.0})
 
@@ -218,16 +214,12 @@ class TestModalAxis(unittest.TestCase):
         self.assertEqual(result.Parameters, {"X": 20.0, "Y": 20.0, "R": 50.0})
 
         # The drilling R differs from the arc radius, so it must be output again.
-        command = Path.Command(
-            "G83", {"Z": -14.0, "R": 2.0}, {"PARAMETER_MODAL": True}
-        )
+        command = Path.Command("G83", {"Z": -14.0, "R": 2.0}, {"PARAMETER_MODAL": True})
         previous_command, result = modal_axis(command, previous_command)
         self.assertEqual(result.Parameters, {"Z": -14.0, "R": 2.0})
 
         # The drilling R is now unchanged, so it can be omitted again.
-        command = Path.Command(
-            "G83", {"Z": -16.0, "R": 2.0}, {"PARAMETER_MODAL": True}
-        )
+        command = Path.Command("G83", {"Z": -16.0, "R": 2.0}, {"PARAMETER_MODAL": True})
         previous_command, result = modal_axis(command, previous_command)
         self.assertEqual(result.Parameters, {"Z": -16.0})
 
@@ -244,7 +236,6 @@ class TestModalAxis(unittest.TestCase):
         )
         previous_command, result = modal_axis(command, previous_command)
         self.assertEqual(result.Parameters, {"Z": -18.0, "R": 2.0})
-
 
     def test_modal_cycle_parameters_reset_at_boundaries(self):
         """Cycle parameters are modal only within a consecutive run of one cycle."""
@@ -273,6 +264,7 @@ class TestModalAxis(unittest.TestCase):
                 {"X": 1, "Y": 2, "Z": -12, "R": 2, "F": 100},
             ],
         )
+
 
 class TestCollapseG0(unittest.TestCase):
     """Test the collaps_g0 function."""
