@@ -27,10 +27,13 @@
 #ifndef PART_TOPOSHAPEOFFSETFACES_H
 #define PART_TOPOSHAPEOFFSETFACES_H
 
+#include <functional>
+#include <memory>
 #include <utility>
 #include <vector>
 
 #include <BRepTools_Modification.hxx>
+#include <BRepTools_Modifier.hxx>
 #include <Geom2d_Curve.hxx>
 #include <GeomAbs_Shape.hxx>
 #include <Geom_Curve.hxx>
@@ -196,6 +199,32 @@ private:
     std::vector<EdgeInfo> edges_;
     std::vector<VertexInfo> vertices_;
 };
+
+/// The built shape and the modifier that produced it (the element map reads its history).
+struct OffsetFacesResult
+{
+    TopoDS_Shape shape;
+    std::shared_ptr<BRepTools_Modifier> modifier;
+};
+
+/// Test injection: an empty function means the real step runs.
+struct OffsetFacesHooks
+{
+    /// Replaces the construction of the BRepTools_Modifier.
+    std::function<
+        std::shared_ptr<BRepTools_Modifier>(const TopoDS_Shape&, const Handle(BRepTools_Modification) &)>
+        modify;
+};
+
+/** Builds the offset shape: moves the expanded faces (build) and applies the modification.
+ *
+ * @throw Base::CADKernelError "Offset faces: ..." on every failure, including OCCT exceptions
+ */
+PartExport OffsetFacesResult applyOffsetFaces(
+    const TopoDS_Shape& source,
+    const FaceDistances& expanded,
+    const OffsetFacesHooks& hooks = {}
+);
 
 }  // namespace Part
 
