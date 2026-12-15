@@ -118,29 +118,48 @@ class TestArchStructureGui(TestArchBaseGui.TestArchBaseGui):
                 else:
                     stack.callback(prefs.RemString, key)
                 prefs.RemString(key)
+            prefs.SetString("StructurePreset", "Precast_I-Beam")
 
             beam = self._open_taskbox(stack, StructureMode.BEAM)
+            self.assertIsNone(beam.Profile)
             beam.valuec.setCurrentIndex(1)
             self.assertEqual(beam.Profile, "Precast_Beam")
+            with self.subTest(category="Beam"):
+                self.assertEqual(
+                    [beam.vPresets.itemText(i) for i in range(beam.vPresets.count())],
+                    ["Beam", "I-Beam", "Panel", "Slab", "Stairs"],
+                )
+            beam.vPresets.setCurrentText("Panel")
+            self.assertEqual(beam.Profile, "Precast_Panel")
 
             column = self._open_taskbox(stack, StructureMode.COLUMN)
             self.assertIsNone(column.Profile)
             column.valuec.setCurrentIndex(1)
             self.assertEqual(column.vPresets.currentText(), "Pillar")
             self.assertEqual(column.Profile, "Precast_Pillar")
-            self.assertEqual(
-                [column.vPresets.itemText(i) for i in range(column.vPresets.count())],
-                column.precast.PrecastTypes,
-            )
-            column.vPresets.setCurrentText("Panel")
-            self.assertEqual(column.Profile, "Precast_Panel")
+            with self.subTest(category="Column"):
+                self.assertEqual(
+                    [column.vPresets.itemText(i) for i in range(column.vPresets.count())],
+                    ["Pillar"],
+                )
 
-            self.assertEqual(self._open_taskbox(stack, StructureMode.BEAM).Profile, "Precast_Beam")
+            self.assertEqual(self._open_taskbox(stack, StructureMode.BEAM).Profile, "Precast_Panel")
             reopened_column = self._open_taskbox(stack, StructureMode.COLUMN)
-            self.assertEqual(reopened_column.Profile, "Precast_Panel")
+            self.assertEqual(reopened_column.Profile, "Precast_Pillar")
             reopened_column.valuec.setCurrentIndex(0)
+            self.assertIsNone(reopened_column.Profile)
             self.assertIsNone(self._open_taskbox(stack, StructureMode.COLUMN).Profile)
-            self.assertEqual(self._open_taskbox(stack, StructureMode.BEAM).Profile, "Precast_Beam")
+            self.assertEqual(self._open_taskbox(stack, StructureMode.BEAM).Profile, "Precast_Panel")
+
+            for mode, key, incompatible, fallback in (
+                (StructureMode.BEAM, "BeamPreset", "Precast_Pillar", "Precast_Beam"),
+                (StructureMode.COLUMN, "ColumnPreset", "Precast_Panel", "Precast_Pillar"),
+            ):
+                with self.subTest(incompatible=incompatible, key=key):
+                    prefs.SetString(key, incompatible)
+                    reopened = self._open_taskbox(stack, mode)
+                    self.assertEqual(reopened.Profile, fallback)
+                    self.assertEqual(prefs.GetString(key), fallback)
 
     def test_precast_beam_preview_centers_on_cross_section(self):
         """A precast beam's preview must be centered on the picked line, not
