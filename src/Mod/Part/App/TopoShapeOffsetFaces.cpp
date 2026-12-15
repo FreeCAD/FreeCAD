@@ -22,6 +22,7 @@
  ***************************************************************************/
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <numeric>
@@ -29,21 +30,31 @@
 #include <string>
 #include <vector>
 
+#include <BRepLib.hxx>
+#include <BRepLib_MakeEdge.hxx>
 #include <BRepOffset.hxx>
 #include <BRepOffset_Status.hxx>
 #include <BRepTools.hxx>
 #include <BRep_Tool.hxx>
+#include <Geom2d_Line.hxx>
+#include <GeomAPI.hxx>
+#include <GeomAPI_ProjectPointOnCurve.hxx>
 #include <GeomAPI_ProjectPointOnSurf.hxx>
+#include <GeomInt_IntSS.hxx>
+#include <GeomProjLib.hxx>
 #include <GeomLProp_SLProps.hxx>
 #include <Geom_ConicalSurface.hxx>
 #include <Geom_CylindricalSurface.hxx>
 #include <Geom_Curve.hxx>
 #include <Geom_OffsetSurface.hxx>
+#include <Geom_Plane.hxx>
 #include <Geom_RectangularTrimmedSurface.hxx>
 #include <Geom_SphericalSurface.hxx>
 #include <Geom_Surface.hxx>
 #include <Geom_ToroidalSurface.hxx>
+#include <Geom_TrimmedCurve.hxx>
 #include <Precision.hxx>
+#include <Standard_Failure.hxx>
 #include <TopExp.hxx>
 #include <TopExp_Explorer.hxx>
 #include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
@@ -52,7 +63,9 @@
 #include <TopoDS_Edge.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Pnt.hxx>
+#include <gp_Pnt2d.hxx>
 #include <gp_Vec.hxx>
+#include <gp_Vec2d.hxx>
 
 #include <Base/Console.h>
 #include <Base/Exception.h>
@@ -257,6 +270,126 @@ Handle(
     return nullptr;
 }
 
+// A curve lies on a surface when its sample points are closer than this.
+constexpr double maxEdgeTolerance = 1e-4;
+// Tangent normals of two faces at a vertex are one normal when they are parallel to this angle.
+constexpr double parallelAngle = 1e-3;
+
+Handle(Geom_Curve) basisCurve(const Handle(Geom_Curve) & curve)
+{
+    Handle(Geom_TrimmedCurve) trimmed = Handle(Geom_TrimmedCurve)::DownCast(curve);
+    return trimmed.IsNull() ? curve : trimmed->BasisCurve();
+}
+
+bool isAnalytic(const Handle(Geom_Surface) & surface)
+{
+    Handle(Geom_Surface) basis = basisSurface(surface);
+    return basis->IsKind(STANDARD_TYPE(Geom_Plane))
+        || basis->IsKind(STANDARD_TYPE(Geom_CylindricalSurface))
+        || basis->IsKind(STANDARD_TYPE(Geom_ConicalSurface))
+        || basis->IsKind(STANDARD_TYPE(Geom_SphericalSurface))
+        || basis->IsKind(STANDARD_TYPE(Geom_ToroidalSurface));
+}
+
+/// The displacement x of least norm with normals[i] . x == distances[i] (at most 3 independent
+/// normals are used).
+gp_Vec leastNormDisplacement(const std::vector<gp_Vec>& normals, const std::vector<double>& distances)
+{
+    if (normals.empty()) {
+        return gp_Vec(0, 0, 0);
+    }
+    // Solve the Gram system G a = d by Gauss-Jordan elimination, then x = sum a_i N_i.
+    const int n = static_cast<int>(std::min<std::size_t>(3, normals.size()));
+    std::array<std::array<double, 3>, 3> gram {};
+    std::array<double, 3> rhs {};
+    for (int i = 0; i < n; ++i) {
+        rhs[i] = distances[i];
+        for (int j = 0; j < n; ++j) {
+            gram[i][j] = normals[i].Dot(normals[j]);
+        }
+    }
+    for (int c = 0; c < n; ++c) {
+        int pivot = c;
+        for (int r = c + 1; r < n; ++r) {
+            if (std::abs(gram[r][c]) > std::abs(gram[pivot][c])) {
+                pivot = r;
+            }
+        }
+        if (std::abs(gram[pivot][c]) < 1e-12) {
+            return normals[0] * distances[0];
+        }
+        std::swap(gram[c], gram[pivot]);
+        std::swap(rhs[c], rhs[pivot]);
+        for (int r = 0; r < n; ++r) {
+            if (r == c) {
+                continue;
+            }
+            double factor = gram[r][c] / gram[c][c];
+            for (int j = 0; j < n; ++j) {
+                gram[r][j] -= factor * gram[c][j];
+            }
+            rhs[r] -= factor * rhs[c];
+        }
+    }
+    gp_Vec x(0, 0, 0);
+    for (int i = 0; i < n; ++i) {
+        x += normals[i] * (rhs[i] / gram[i][i]);
+    }
+    return x;
+}
+
+/// The curve of an edge on a moved face whose normal field the edge shares: the pcurve of the edge
+/// mapped onto the new surface.
+Handle(
+    Geom_Curve
+) mapPCurve(const TopoDS_Edge& edge, const TopoDS_Face& face, const Handle(Geom_Surface) & surface)
+{
+    double first {};
+    double last {};
+    Handle(Geom2d_Curve) pcurve = BRep_Tool::CurveOnSurface(edge, face, first, last);
+    if (Handle(Geom_Plane) plane = Handle(Geom_Plane)::DownCast(basisSurface(surface));
+        !plane.IsNull()) {
+        return GeomAPI::To3d(pcurve, plane->Pln());
+    }
+    if (Handle(Geom2d_Line) line = Handle(Geom2d_Line)::DownCast(pcurve); !line.IsNull()) {
+        // an iso curve of the surface
+        constexpr double isoTolerance = 1e-12;
+        if (std::abs(line->Direction().Y()) < isoTolerance) {
+            return surface->VIso(line->Location().Y());
+        }
+        if (std::abs(line->Direction().X()) < isoTolerance) {
+            return surface->UIso(line->Location().X());
+        }
+    }
+    TopoDS_Edge approximated = BRepLib_MakeEdge(pcurve, surface, first, last);
+    BRepLib::BuildCurves3d(approximated, minimumTolerance);
+    double curveFirst {};
+    double curveLast {};
+    return BRep_Tool::Curve(approximated, curveFirst, curveLast);
+}
+
+/// True if the pcurve, evaluated on the surface, follows the curve at sample points. (A nearest
+/// point search on the surface is not used: it evaluates points that a general offset surface,
+/// such as a torus whose minor radius exceeds its major radius, cannot evaluate.)
+bool curveLiesOnSurface(
+    const Handle(Geom_Curve) & curve,
+    const Handle(Geom2d_Curve) & pcurve,
+    double first,
+    double last,
+    const Handle(Geom_Surface) & surface
+)
+{
+    constexpr int samples = 5;
+    for (int k = 0; k < samples; ++k) {
+        double t = first + (last - first) * (k + 0.5) / samples;
+        gp_Pnt2d uv = pcurve->Value(t);
+        if (surface->Value(uv.X(), uv.Y()).Distance(curve->Value(t)) > maxEdgeTolerance) {
+            return false;
+        }
+    }
+    return true;
+}
+
 }  // namespace
 
 FaceDistances expandSmoothGroups(const TopoDS_Shape& source, const FaceDistances& selection)
@@ -325,11 +458,19 @@ FaceDistances expandSmoothGroups(const TopoDS_Shape& source, const FaceDistances
 OffsetFacesModification::OffsetFacesModification(const TopoDS_Shape& source, const FaceDistances& expanded)
 {
     TopExp::MapShapes(source, TopAbs_FACE, faceMap_);
+    TopExp::MapShapes(source, TopAbs_EDGE, edgeMap_);
+    TopExp::MapShapes(source, TopAbs_VERTEX, vertexMap_);
+    TopExp::MapShapesAndUniqueAncestors(source, TopAbs_EDGE, TopAbs_FACE, edgeFaces_);
 
     faces_.resize(faceMap_.Extent());
     for (int i = 1; i <= faceMap_.Extent(); ++i) {
         faces_[i - 1].surface = BRep_Tool::Surface(TopoDS::Face(faceMap_(i)));
     }
+    edges_.resize(edgeMap_.Extent());
+    for (int i = 1; i <= edgeMap_.Extent(); ++i) {
+        edges_[i - 1].tolerance = BRep_Tool::Tolerance(TopoDS::Edge(edgeMap_(i)));
+    }
+    vertices_.resize(vertexMap_.Extent());
     for (const auto& [face, distance] : expanded) {
         FaceInfo& info = faces_[faceIndex(face)];
         info.distance = distance;
@@ -342,6 +483,24 @@ int OffsetFacesModification::faceIndex(const TopoDS_Shape& face) const
     int index = faceMap_.FindIndex(face);
     if (index == 0) {
         FC_THROWM(Base::CADKernelError, "Offset faces: selected face is not part of the source shape");
+    }
+    return index - 1;
+}
+
+int OffsetFacesModification::edgeIndex(const TopoDS_Shape& edge) const
+{
+    int index = edgeMap_.FindIndex(edge);
+    if (index == 0) {
+        FC_THROWM(Base::CADKernelError, "Offset faces: edge is not part of the source shape");
+    }
+    return index - 1;
+}
+
+int OffsetFacesModification::vertexIndex(const TopoDS_Shape& vertex) const
+{
+    int index = vertexMap_.FindIndex(vertex);
+    if (index == 0) {
+        FC_THROWM(Base::CADKernelError, "Offset faces: vertex is not part of the source shape");
     }
     return index - 1;
 }
@@ -468,9 +627,270 @@ bool OffsetFacesModification::NewSurface(
     return true;
 }
 
-bool OffsetFacesModification::NewCurve(const TopoDS_Edge&, Handle(Geom_Curve) &, TopLoc_Location&, double&)
+Handle(Geom_Curve) OffsetFacesModification::curveOf(const TopoDS_Edge& edge) const
 {
-    return false;
+    const EdgeInfo& info = edges_[edgeIndex(edge)];
+    if (info.isNew) {
+        return info.curve;
+    }
+    double first {};
+    double last {};
+    return BRep_Tool::Curve(edge, first, last);
+}
+
+gp_Vec OffsetFacesModification::guess(const gp_Pnt& point, const TopTools_ListOfShape& faces) const
+{
+    std::vector<gp_Vec> normals;
+    std::vector<double> distances;
+    for (const TopoDS_Shape& shape : faces) {
+        gp_Dir normal;
+        if (!faceNormalAt(TopoDS::Face(shape), point, normal)) {
+            continue;
+        }
+        // tangent faces give one condition
+        bool duplicate = std::any_of(normals.begin(), normals.end(), [&](const gp_Vec& other) {
+            return other.IsParallel(gp_Vec(normal), parallelAngle);
+        });
+        if (!duplicate) {
+            normals.emplace_back(normal);
+            distances.push_back(faces_[faceIndex(shape)].distance);
+        }
+    }
+    return leastNormDisplacement(normals, distances);
+}
+
+void OffsetFacesModification::computeEdge(const TopoDS_Edge& edge)
+{
+    EdgeInfo& info = edges_[edgeIndex(edge)];
+    if (BRep_Tool::Degenerated(edge)) {
+        info.degenerate = true;
+        return;
+    }
+    double first {};
+    double last {};
+    Handle(Geom_Curve) original = BRep_Tool::Curve(edge, first, last);
+    TopoDS_Vertex vertex1;
+    TopoDS_Vertex vertex2;
+    TopExp::Vertices(edge, vertex1, vertex2);
+    bool vertexMoved = vertices_[vertexIndex(vertex1)].moved || vertices_[vertexIndex(vertex2)].moved;
+    const TopTools_ListOfShape& faces = edgeFaces_.FindFromKey(edge);
+    const TopoDS_Face& face1 = TopoDS::Face(faces.First());
+    const TopoDS_Face& face2 = TopoDS::Face(faces.Last());
+    bool seam = faces.Extent() == 1;
+    const FaceInfo& data1 = faces_[faceIndex(face1)];
+    const FaceInfo& data2 = faces_[faceIndex(face2)];
+
+    if (!data1.moved && !data2.moved) {
+        if (vertexMoved) {
+            info.curve = basisCurve(original);
+            info.isNew = true;
+        }
+        return;
+    }
+    if (seam
+        || (data1.moved && data2.moved && std::abs(data1.distance - data2.distance) < sameDistance
+            && isSmoothEdge(edge, face1, face2))) {
+        // both sides have the same normal field: the edge is its pcurve mapped onto the new surface
+        info.curve = mapPCurve(edge, face1, data1.surface);
+        if (!info.curve.IsNull()) {
+            // keep the direction of the edge (iso curves may run the other way)
+            gp_Pnt middle;
+            gp_Vec tangent;
+            original->D1(0.5 * (first + last), middle, tangent);
+            GeomAPI_ProjectPointOnCurve projection(middle, info.curve);
+            if (projection.NbPoints() > 0) {
+                gp_Pnt point;
+                gp_Vec newTangent;
+                info.curve->D1(projection.LowerDistanceParameter(), point, newTangent);
+                if (newTangent.Dot(tangent) < 0) {
+                    info.curve = info.curve->Reversed();
+                }
+            }
+        }
+    }
+    else {
+        info.curve = intersect(edge, info);
+    }
+    if (info.curve.IsNull()) {
+        FC_THROWM(
+            Base::CADKernelError,
+            "Offset faces: "
+                << elementName(edgeMap_, edge, "Edge")
+                << ": cannot compute the new curve of the edge between the moved faces; " << retryRemedy
+        );
+    }
+    info.isNew = true;
+    info.tolerance = std::max(info.tolerance, minimumTolerance);
+}
+
+Handle(Geom_Curve) OffsetFacesModification::intersect(const TopoDS_Edge& edge, EdgeInfo& info) const
+{
+    const TopTools_ListOfShape& faces = edgeFaces_.FindFromKey(edge);
+    const Handle(Geom_Surface) & surface1 = faces_[faceIndex(faces.First())].surface;
+    const Handle(Geom_Surface) & surface2 = faces_[faceIndex(faces.Last())].surface;
+    double first {};
+    double last {};
+    Handle(Geom_Curve) original = BRep_Tool::Curve(edge, first, last);
+    gp_Pnt middle;
+    gp_Vec tangent;
+    original->D1(0.5 * (first + last), middle, tangent);
+    gp_Pnt expected = middle.Translated(guess(middle, faces));
+
+    // non-analytic surfaces: ask for the curves on both surfaces and use the reached tolerance, as
+    // BRepOffset does
+    bool analytic = isAnalytic(surface1) && isAnalytic(surface2);
+    GeomInt_IntSS intersection(surface1, surface2, minimumTolerance, true, !analytic, !analytic);
+    if (!intersection.IsDone() || intersection.NbLines() == 0) {
+        return nullptr;
+    }
+    // the branch nearest to where the edge is expected
+    Handle(Geom_Curve) best;
+    double bestDistance = std::numeric_limits<double>::max();
+    double bestParameter = 0.0;
+    int bestLine = 0;
+    for (int i = 1; i <= intersection.NbLines(); ++i) {
+        GeomAPI_ProjectPointOnCurve projection(expected, intersection.Line(i));
+        if (projection.NbPoints() > 0 && projection.LowerDistance() < bestDistance) {
+            bestDistance = projection.LowerDistance();
+            bestParameter = projection.LowerDistanceParameter();
+            best = intersection.Line(i);
+            bestLine = i;
+        }
+    }
+    if (best.IsNull()) {
+        return nullptr;
+    }
+    Handle(Geom2d_Curve) pcurve1;
+    Handle(Geom2d_Curve) pcurve2;
+    if (!analytic && intersection.HasLineOnS1(bestLine) && intersection.HasLineOnS2(bestLine)) {
+        pcurve1 = intersection.LineOnS1(bestLine);
+        pcurve2 = intersection.LineOnS2(bestLine);
+    }
+    best = basisCurve(best);
+    gp_Pnt point;
+    gp_Vec bestTangent;
+    best->D1(bestParameter, point, bestTangent);
+    if (bestTangent.Dot(tangent) < 0) {
+        best = best->Reversed();
+        if (!pcurve1.IsNull()) {
+            pcurve1 = pcurve1->Reversed();
+            pcurve2 = pcurve2->Reversed();
+        }
+    }
+    if (!pcurve1.IsNull()) {
+        info.face1 = faces.First();
+        info.face2 = faces.Last();
+        info.pcurve1 = pcurve1;
+        info.pcurve2 = pcurve2;
+        info.tolerance = std::max(info.tolerance, intersection.TolReached3d());
+    }
+    constexpr double farBranch = 1e-3;
+    if (bestDistance > farBranch * (1 + middle.Distance(expected)) + farBranch) {
+        FC_LOG(
+            "Offset faces: " << elementName(edgeMap_, edge, "Edge")
+                             << " intersection branch is far from the expected position: " << bestDistance
+        );
+    }
+    return best;
+}
+
+Handle(
+    Geom2d_Curve
+) OffsetFacesModification::projectPCurve(const TopoDS_Edge& edge, const TopoDS_Face& face) const
+{
+    const EdgeInfo& info = edges_[edgeIndex(edge)];
+    const Handle(Geom_Surface) & surface = faces_[faceIndex(face)].surface;
+    double first {};
+    double last {};
+    Handle(Geom2d_Curve) original = BRep_Tool::CurveOnSurface(edge, face, first, last);
+    if (original.IsNull()) {
+        BRep_Tool::Range(edge, first, last);
+    }
+    const double originalFirst = first;
+    const double originalLast = last;
+    if (info.isNew) {
+        first = info.first;
+        last = info.last;
+    }
+
+    Handle(Geom2d_Curve) result;
+    if (info.isNew && !info.pcurve1.IsNull() && (face.IsSame(info.face1) || face.IsSame(info.face2))) {
+        // the intersection computed the curves on both surfaces
+        result = Handle(Geom2d_Curve)::DownCast(
+            (face.IsSame(info.face1) ? info.pcurve1 : info.pcurve2)->Copy()
+        );
+    }
+    else {
+        Handle(Geom_Curve) curve = curveOf(edge);
+        try {
+            double tolerance = minimumTolerance;
+            result = GeomProjLib::Curve2d(
+                new Geom_TrimmedCurve(curve, first, last),
+                first,
+                last,
+                surface,
+                tolerance
+            );
+        }
+        catch (const Standard_Failure&) {
+            result.Nullify();
+        }
+        if (result.IsNull() || !curveLiesOnSurface(curve, result, first, last, surface)) {
+            FC_THROWM(
+                Base::CADKernelError,
+                "Offset faces: " << elementName(edgeMap_, edge, "Edge")
+                                 << ": cannot project the edge onto "
+                                 << elementName(faceMap_, face, "Face") << "; " << retryRemedy
+            );
+        }
+    }
+
+    // put the curve in the period window of the original one
+    if (!original.IsNull()) {
+        Handle(Geom_Surface) basis = basisSurface(surface);
+        gp_Pnt2d reference = original->Value(0.5 * (originalFirst + originalLast));
+        gp_Pnt2d current = result->Value(0.5 * (first + last));
+        double periodU = basis->IsUPeriodic() ? basis->UPeriod() : 0.0;
+        double periodV = basis->IsVPeriodic() ? basis->VPeriod() : 0.0;
+        double shiftU = 0.0;
+        double shiftV = 0.0;
+        double nearest = std::numeric_limits<double>::max();
+        constexpr int windows = 2;
+        for (int i = -windows; i <= windows; ++i) {
+            for (int j = -windows; j <= windows; ++j) {
+                if ((i != 0 && periodU == 0.0) || (j != 0 && periodV == 0.0)) {
+                    continue;
+                }
+                gp_Pnt2d shifted(current.X() + i * periodU, current.Y() + j * periodV);
+                if (shifted.Distance(reference) < nearest) {
+                    nearest = shifted.Distance(reference);
+                    shiftU = i * periodU;
+                    shiftV = j * periodV;
+                }
+            }
+        }
+        if (shiftU != 0.0 || shiftV != 0.0) {
+            result->Translate(gp_Vec2d(shiftU, shiftV));
+        }
+    }
+    return result;
+}
+
+bool OffsetFacesModification::NewCurve(
+    const TopoDS_Edge& edge,
+    Handle(Geom_Curve) & curve,
+    TopLoc_Location& location,
+    double& tolerance
+)
+{
+    const EdgeInfo& info = edges_[edgeIndex(edge)];
+    if (!info.isNew) {
+        return false;
+    }
+    curve = info.curve;
+    location = TopLoc_Location();
+    tolerance = info.tolerance;
+    return true;
 }
 
 bool OffsetFacesModification::NewPoint(const TopoDS_Vertex&, gp_Pnt&, double&)
@@ -479,15 +899,39 @@ bool OffsetFacesModification::NewPoint(const TopoDS_Vertex&, gp_Pnt&, double&)
 }
 
 bool OffsetFacesModification::NewCurve2d(
+    const TopoDS_Edge& edge,
+    const TopoDS_Face& face,
     const TopoDS_Edge&,
     const TopoDS_Face&,
-    const TopoDS_Edge&,
-    const TopoDS_Face&,
-    Handle(Geom2d_Curve) &,
-    double&
+    Handle(Geom2d_Curve) & curve,
+    double& tolerance
 )
 {
-    return false;
+    const EdgeInfo& info = edges_[edgeIndex(edge)];
+    const FaceInfo& data = faces_[faceIndex(face)];
+    tolerance = std::max(info.tolerance, minimumTolerance);
+    if (info.degenerate) {
+        if (!data.moved) {
+            return false;
+        }
+        double first {};
+        double last {};
+        curve = BRep_Tool::CurveOnSurface(edge, face, first, last);
+        // the degenerated edge of a moved cone stays at its apex: v such that R + v sin(a) = 0
+        Handle(Geom_ConicalSurface)
+            cone = Handle(Geom_ConicalSurface)::DownCast(basisSurface(data.surface));
+        Handle(Geom2d_Line) line = Handle(Geom2d_Line)::DownCast(curve);
+        if (!cone.IsNull() && !line.IsNull()) {
+            double apexV = -cone->RefRadius() / std::sin(cone->SemiAngle());
+            curve = new Geom2d_Line(gp_Pnt2d(line->Location().X(), apexV), line->Direction());
+        }
+        return true;
+    }
+    if (!info.isNew) {
+        return false;
+    }
+    curve = projectPCurve(edge, face);
+    return true;
 }
 
 bool OffsetFacesModification::NewParameter(const TopoDS_Vertex&, const TopoDS_Edge&, double&, double&)
