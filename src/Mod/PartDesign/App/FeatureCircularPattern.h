@@ -23,6 +23,7 @@ public:
     }
 
     const std::list<gp_Trsf> getTransformations(const std::vector<App::DocumentObject*>) override;
+    Base::Vector3d featureCenter() const override;
     std::optional<gp_Ax2> getAxis(const App::PropertyLinkSub& property) const override;
 };
 

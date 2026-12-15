@@ -26,7 +26,9 @@ class TestLinkArrayGui(unittest.TestCase):
         Gui.Selection.addSelection(self.source)
         Gui.runCommand(command)
         Gui.updateGui()
-        array = self.doc.ActiveObject
+        arrays = self.doc.findObjects("Part::LinkArray")
+        self.assertEqual(len(arrays), 1)
+        array = arrays[0]
         self.assertEqual(array.ReferenceMode, "Whole shape")
         combo = Gui.getMainWindow().findChild(QtWidgets.QComboBox, "referenceCombo")
         self.assertIsNotNone(combo)
@@ -36,6 +38,9 @@ class TestLinkArrayGui(unittest.TestCase):
         self.assertEqual(array.ReferenceMode, "Origin")
         combo.activated.emit(default)
         self.assertEqual(array.ReferenceMode, "Whole shape")
+
+    def testCircularArrayReference(self):
+        self.checkReference("Part_LinkArrayCircular")
 
     def testPathArrayReference(self):
         self.checkReference("Part_LinkArrayPath")

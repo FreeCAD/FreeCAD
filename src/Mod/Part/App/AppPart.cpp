@@ -461,10 +461,10 @@ PyMOD_INIT_FUNC(Part)
     Part::PreviewExtension      ::init();
     Part::PreviewExtensionPython::init();
     Part::PrismExtension        ::init();
+    Part::PatternReferenceExtension::init();
     Part::CircularPatternExtension::init();
     Part::LinearPatternExtension::init();
     Part::PolarPatternExtension ::init();
-    Part::PatternReferenceExtension::init();
     Part::PathPatternExtension  ::init();
     Part::LinkArray             ::init();
     Part::LinkArrayCircular     ::init();

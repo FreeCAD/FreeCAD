@@ -299,6 +299,29 @@ class TestPatternReferences(unittest.TestCase):
         Gui.updateGui()
         self.assertEqual(self.body.Tip.ReferenceMode, "Whole body")
 
+    def testCircularReferenceSelection(self):
+        Gui.Selection.addSelection(self.box)
+        Gui.runCommand("PartDesign_CircularPattern")
+        Gui.updateGui()
+        pattern = self.body.Tip
+        window = Gui.getMainWindow()
+        combo = window.findChild(QtGui.QComboBox, "referenceCombo")
+        start = window.findChild(QtGui.QCheckBox, "centerAroundFeature")
+        self.assertTrue(start.isChecked())
+        self.assertFalse(combo.isEnabled())
+        start.click()
+        self.assertTrue(combo.isEnabled())
+        index = pattern.getEnumerationsOfProperty("ReferenceMode").index("Solid")
+        combo.activated.emit(combo.findData(index))
+        Gui.Selection.addSelection(self.box, "Face1")
+        self.assertEqual(pattern.ReferenceMode, "Solid")
+        start.click()
+        self.assertFalse(combo.isEnabled())
+        start.click()
+        self.assertTrue(combo.isEnabled())
+        self.assertEqual(pattern.ReferenceMode, "Solid")
+        self.assertEqual(pattern.Reference, (self.box, ["Solid1"]))
+
     def testReferenceSelectionPreview(self):
         Gui.Selection.addSelection(self.box)
         Gui.runCommand("PartDesign_PointPattern")

@@ -89,6 +89,43 @@ class TestLinkArrayCircular(unittest.TestCase):
         self.assertAlmostEqual(self.array.PlacementList[1].Base.Length, 10)
         self.assertAlmostEqual(self.array.PlacementList[5].Base.Length, 20)
 
+    def testWholeShapeCenterOnOffsetRings(self):
+        axis = self.doc.addObject("Part::Feature", "Axis")
+        axis.Shape = Part.makeLine(App.Vector(3, 4, 2), App.Vector(3, 4, 12))
+        self.array.Axis = (axis, ["Edge1"])
+        self.array.BinormalAxis = (None, ["X_Axis"])
+        self.array.ReferenceMode = "Whole shape"
+        self.doc.recompute()
+
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        center = self.array.LinkedObject.Shape.CenterOfMass
+        placements = self.array.PlacementList
+        self.assertEqual(len(placements), 33)
+        self.assertLess((placements[0].multVec(center) - center).Length, 1e-7)
+        for index, placement in enumerate(placements[1:], 1):
+            point = placement.multVec(center)
+            radius = 10 if index < 5 else 20 if index < 17 else 30
+            self.assertAlmostEqual(point.z, 2)
+            self.assertAlmostEqual((point - App.Vector(3, 4, 2)).Length, radius)
+
+    def testStartAtShapeIgnoresReference(self):
+        self.array.NumberCircles = 1
+        self.array.BinormalAxis = (None, ["X_Axis"])
+        self.array.StartAtShape = True
+        self.doc.recompute()
+        original = self.array.PlacementList
+        self.array.Reference = (self.array.LinkedObject, ["Face1"])
+        self.doc.recompute()
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.PlacementList, original)
+
+        self.array.StartAtShape = False
+        self.doc.recompute()
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        face = self.array.LinkedObject.Shape.Faces[0]
+        point = self.array.PlacementList[1].multVec(face.CenterOfMass)
+        self.assertLess((point - App.Vector(10, 0, 0)).Length, 1e-7)
+
     def testAxisReferenceOrientsTheCircles(self):
         axis = self.doc.addObject("Part::Feature", "Axis")
         axis.Shape = Part.makeLine(App.Vector(5, 0, 0), App.Vector(5, 10, 0))

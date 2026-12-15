@@ -8,17 +8,16 @@
 #include <string>
 
 #include <BRepAdaptor_Curve.hxx>
-#include <gp.hxx>
 #include <gp_Ax1.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Vec.hxx>
 #include <Precision.hxx>
 #include <TopoDS.hxx>
 #include <TopoDS_Edge.hxx>
-#include <gp_Quaternion.hxx>
 
 #include <App/Datums.h>
 #include <App/DocumentObject.h>
+#include <App/GeoFeature.h>
 #include <Base/Axis.h>
 #include <Base/Exception.h>
 #include <Base/Placement.h>
@@ -128,7 +127,7 @@ std::optional<gp_Ax2> Part::getAxis(
     return gp_Ax2(base, direction);
 }
 
-EXTENSION_PROPERTY_SOURCE(Part::CircularPatternExtension, App::DocumentObjectExtension)
+EXTENSION_PROPERTY_SOURCE(Part::CircularPatternExtension, Part::PatternReferenceExtension)
 
 const App::PropertyIntegerConstraint::Constraints CircularPatternExtension::intNumberCircles
     = {1, std::numeric_limits<int>::max(), 1};
@@ -199,11 +198,26 @@ CircularPatternExtension::CircularPatternExtension()
     );
 }
 
+std::optional<PatternReferenceExtension::Positions> CircularPatternExtension::getReferencePositions() const
+{
+    if (StartAtShape.getValue()) {
+        return std::nullopt;
+    }
+    std::optional<Positions> positions;
+    evaluatePattern(&positions);
+    return positions;
+}
+
 std::list<gp_Trsf> CircularPatternExtension::calculateTransformations() const
+{
+    return evaluatePattern(nullptr);
+}
+
+std::list<gp_Trsf> CircularPatternExtension::evaluatePattern(std::optional<Positions>* positions) const
 {
     const double radialDistance = RadialDistance.getValue();
     const double tangentialDistance = TangentialDistance.getValue();
-    int circleCount = NumberCircles.getValue();
+    const int circleCount = NumberCircles.getValue();
     const int symmetry = std::max(1, static_cast<int>(Symmetry.getValue()));
 
     if (!std::isfinite(radialDistance) || radialDistance <= Precision::Confusion()) {
@@ -244,19 +258,19 @@ std::list<gp_Trsf> CircularPatternExtension::calculateTransformations() const
     }
     radialDirection.Normalize();
 
-    gp_Dir lead = gp::DY();
-    if (std::abs(axis.Direction().X()) <= Precision::Confusion()
-        && std::abs(axis.Direction().Z()) <= Precision::Confusion()) {
-        lead = gp::DX();
+    // Keep the original instance at index zero. Only offset the generated
+    // rings when the axis defines their center and a source reference is set.
+    const bool startAtShape = StartAtShape.getValue();
+    std::optional<gp_Pnt> reference;
+    if (!startAtShape && referenceType() != ReferenceType::Origin) {
+        reference = referencePoint(App::GeoFeature::getGlobalPlacement(getExtendedObject()));
     }
+    const gp_Vec offset = reference ? gp_Vec(*reference, center) : gp_Vec();
 
     std::list<gp_Trsf> transformations;
 
-    // If StartAtShape is false, the original object is the center,
-    // and we start creating rings from radius = radialDistance.
-    // If true, the original object is part of the first ring (radius = 0).
-    int startCircle = !StartAtShape.getValue() ? 1 : 0;
-    int endCircle = !StartAtShape.getValue() ? circleCount : circleCount - 1;
+    const int startCircle = startAtShape ? 0 : 1;
+    const int endCircle = startCircle + circleCount - 1;
 
     transformations.emplace_back();
 
@@ -297,6 +311,17 @@ std::list<gp_Trsf> CircularPatternExtension::calculateTransformations() const
             );
         }
 
+        const gp_Vec displacement = offset + radialDirection * ringRadius;
+        if (positions) {
+            const auto source = reference.value_or(gp_Pnt());
+            *positions = Positions {
+                Base::convertTo<Base::Vector3d>(source),
+                Base::convertTo<Base::Vector3d>(source.Translated(displacement))
+            };
+            return {};
+        }
+        gp_Trsf translation;
+        translation.SetTranslation(displacement);
         const double angularStep = fullCircle / elementCount;
 
         for (int element = 0; element < elementCount; ++element) {
@@ -304,9 +329,6 @@ std::list<gp_Trsf> CircularPatternExtension::calculateTransformations() const
                 transformations.emplace_back();
                 continue;
             }
-
-            gp_Trsf translation;
-            translation.SetTranslation(radialDirection * ringRadius);
 
             gp_Trsf rotation;
             rotation.SetRotation(gp_Ax1(center, axis.Direction()), element * angularStep);
@@ -337,5 +359,7 @@ std::optional<gp_Ax2> CircularPatternExtension::getAxis(const App::PropertyLinkS
 short CircularPatternExtension::extensionMustExecute()
 {
     return Axis.isTouched() || RadialDistance.isTouched() || TangentialDistance.isTouched()
-        || NumberCircles.isTouched() || Symmetry.isTouched();
+        || NumberCircles.isTouched() || Symmetry.isTouched() || StartAtShape.isTouched()
+        || BinormalAxis.isTouched() || FlipBinormalAxis.isTouched()
+        || PatternReferenceExtension::extensionMustExecute();
 }

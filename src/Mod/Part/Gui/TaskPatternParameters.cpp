@@ -179,6 +179,7 @@ void TaskPatternParameters::setupCircularPatternParameterUI(
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(circularParametersWidget);
+    setupReferenceCombo(circularParametersWidget->referenceCombo(), signalContext);
 
     fillDirectionCombo(
         circularParametersWidget->getAxisWidget()->dirLinks,
@@ -199,36 +200,30 @@ void TaskPatternParameters::setupCircularPatternParameterUI(
         flipBinormalAxis
     );
 
-    QObject::connect(
-        circularParametersWidget->getAxisWidget(),
-        &PartGui::PatternReferenceWidget::requestReferenceSelection,
-        signalContext,
-        [this]() {
-            activeDirectionWidget = circularParametersWidget->getAxisWidget();
-            onReferenceSelectionRequested();
-        }
-    );
-    QObject::connect(
-        circularParametersWidget->getBinormalAxisWidget(),
-        &PartGui::PatternReferenceWidget::requestReferenceSelection,
-        signalContext,
-        [this]() {
-            activeDirectionWidget = circularParametersWidget->getBinormalAxisWidget();
-            onReferenceSelectionRequested();
-        }
-    );
-    QObject::connect(
-        circularParametersWidget->getAxisWidget(),
-        &PartGui::PatternReferenceWidget::parametersChanged,
-        signalContext,
-        [this]() { onPatternParametersChanged(); }
-    );
-    QObject::connect(
-        circularParametersWidget->getBinormalAxisWidget(),
-        &PartGui::PatternReferenceWidget::parametersChanged,
-        signalContext,
-        [this]() { onPatternParametersChanged(); }
-    );
+    for (auto* direction :
+         {circularParametersWidget->getAxisWidget(),
+          circularParametersWidget->getBinormalAxisWidget()}) {
+        QObject::connect(
+            direction,
+            &PatternReferenceWidget::requestReferenceSelection,
+            signalContext,
+            [this, direction]() {
+                if (pendingReference) {
+                    cancelPatternSelection();
+                    updateReferenceCombo();
+                }
+                activeDirectionWidget = direction;
+                onReferenceSelectionRequested();
+            }
+        );
+        QObject::connect(direction, &PatternReferenceWidget::parametersChanged, signalContext, [this]() {
+            if (pendingReference && circularParametersWidget->startAtShape()) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
+            onPatternParametersChanged();
+        });
+    }
 
     setupUpdateViewTimer(signalContext);
 }

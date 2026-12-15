@@ -50,6 +50,35 @@ class TestCircularPattern(unittest.TestCase):
         self.assertFalse(pattern.Shape.isNull())
         self.assertGreater(pattern.Shape.Volume, box.Shape.Volume)
 
+    def testCircularReferenceOnPlacedFeature(self):
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length = 4
+        box.Width = box.Height = 2
+        box.Placement = FreeCAD.Placement(
+            FreeCAD.Vector(3, 4, 0), FreeCAD.Rotation(FreeCAD.Vector(0, 0, 1), 90)
+        )
+        self.doc.recompute()
+
+        pattern = body.newObject("PartDesign::CircularPattern", "CircularPattern")
+        pattern.Originals = [box]
+        pattern.Axis = (self.doc.Z_Axis, [""])
+        pattern.BinormalAxis = (self.doc.X_Axis, [""])
+        pattern.RadialDistance = 20
+        pattern.TangentialDistance = 30
+        pattern.NumberCircles = 1
+        pattern.Symmetry = 4
+        pattern.ReferenceMode = "All features"
+        self.doc.recompute()
+
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        centers = [solid.CenterOfMass for solid in pattern.Shape.Solids]
+        self.assertEqual(len(centers), 5)
+        self.assertLess(min((c - box.Shape.CenterOfMass).Length for c in centers), 1e-7)
+        for x, y in ((20, 0), (0, 20), (-20, 0), (0, -20)):
+            target = FreeCAD.Vector(x, y, 0)
+            self.assertLess(min((c - target).Length for c in centers), 1e-7)
+
     def testCircularPatternInMultiTransform(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         box = self.doc.addObject("PartDesign::AdditiveBox", "Box")
