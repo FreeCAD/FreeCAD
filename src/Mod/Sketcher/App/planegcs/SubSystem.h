@@ -24,6 +24,9 @@
 #undef min
 #undef max
 
+#include <unordered_map>
+#include <vector>
+
 #include <Eigen/Core>
 
 #include "Constraints.h"
@@ -41,8 +44,10 @@ private:
     MAP_pD_pD pmap;  // redirection map from the original parameters to pvals
     VEC_D pvals;     // current variables vector (psize)
                      //        JacobianMatrix jacobi;  // jacobi matrix of the residuals
-    std::map<Constraint*, VEC_pD> c2p;                // constraint to parameter adjacency list
-    std::map<double*, std::vector<Constraint*>> p2c;  // parameter to constraint adjacency list
+    std::map<Constraint*, VEC_pD> c2p;                     // constraint to parameter adjacency list
+    std::map<double*, std::vector<Constraint*>> p2c;       // parameter to constraint adjacency list
+    std::unordered_map<double*, std::vector<int>> p2cIdx;  // parameter to constraint index list
+    std::vector<std::vector<int>> col2cIdx;  // column-indexed constraint indices into clist
     void initialize(VEC_pD& params, MAP_pD_pD& reductionmap);  // called by the constructors
 public:
     SubSystem(std::vector<Constraint*>& clist_, VEC_pD& params);
