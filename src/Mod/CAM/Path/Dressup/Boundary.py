@@ -171,13 +171,13 @@ class DressupPathBoundary(object):
 
     def onDelete(self, obj, args):
         if obj.Base:
-            job = PathUtils.findParentJob(obj)
-            if job:
-                job.Proxy.addOperation(obj.Base, obj)
+            if job := PathUtils.findParentJob(obj):
+                before = None if "group_recursive_deletion" in args else obj
+                job.Proxy.addOperation(obj.Base, before=before)
             if obj.Base.ViewObject:
                 obj.Base.ViewObject.Visibility = True
             obj.Base = None
-        if hasattr(obj, "Stock") and obj.Stock:
+        if getattr(obj, "Stock", None):
             obj.Document.removeObject(obj.Stock.Name)
             obj.Stock = None
         return True
