@@ -1415,7 +1415,8 @@ def zlevel_hybrid_to_gcode(
                 # Grab the exact first vertex of the rotated wire
                 start_p = wire.Vertexes[0].Point if wire.Vertexes else current_peri_start
 
-                # Generate the wire-following path
+                # Generate the wire-following path. Reverse changes the pattern's cut order,
+                # never a wall's milling direction: that comes from Cut Mode alone.
                 commands.extend(
                     _generate_wire_path(
                         wire,
@@ -1425,7 +1426,7 @@ def zlevel_hybrid_to_gcode(
                         feed_params,
                         keep_tool_down,
                         keep_down_ratio,
-                        reverse_pattern,
+                        False,  # reverse_pattern = False
                         cut_climb,
                         sort_mode=0,
                     )
@@ -1543,7 +1544,9 @@ def _generate_wire_path(
         feed_params (dict): Dictionary containing 'horizFeed' and 'vertFeed' values.
         keep_tool_down (bool): If True, minimizes Z-retractions between disconnected paths.
         keep_down_ratio (float): The threshold distance for keeping the tool down.
-        reverse_pattern (bool): If True, reverses the toolpath orientation (e.g., Inside-Out).
+        reverse_pattern (bool): The pattern is cut in reverse order (e.g., Inside-Out), which
+            flips the loop direction for Climb. Wall passes pass False: their direction
+            depends on Cut Mode alone.
         cut_climb (bool): If True, uses Climb milling; otherwise, Conventional.
         sort_mode (int): The native FreeCAD sorting mode (0 = None, 1 = Inside-Out,
             2 = Outside-In, 3 = Nearest Neighbor).
