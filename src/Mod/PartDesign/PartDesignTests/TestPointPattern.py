@@ -59,6 +59,30 @@ class TestPointPattern(unittest.TestCase):
         self.assertAlmostEqual(pattern.Shape.BoundBox.YMax, 12)
         self.assertAlmostEqual(pattern.Shape.BoundBox.ZMax, 12)
 
+    def testSuppressionFollowsDistanceBasedIndex(self):
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        points = body.newObject("PartDesign::Feature", "Points")
+        points.Shape = Part.makeCompound(
+            [Part.Vertex(FreeCAD.Vector(x, 0, 0)) for x in (80, 20, 50)]
+        )
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        self.doc.recompute()
+        pattern = body.newObject("PartDesign::PointPattern", "PointPattern")
+        pattern.Originals = [box]
+        pattern.PointObject = points
+        pattern.ReferenceMode = "All features"
+        pattern.SuppressedIndices = [0]
+
+        for by_distance, expected in ((False, [20, 50]), (True, [50, 80])):
+            with self.subTest(by_distance=by_distance):
+                pattern.DistanceBasedIndex = by_distance
+                self.doc.recompute()
+                self.assertEqual(pattern.getStatusString(), "Valid")
+                centers = sorted(solid.CenterOfMass.x for solid in pattern.Shape.Solids)
+                self.assertEqual(len(centers), 2)
+                for actual, x in zip(centers, expected):
+                    self.assertAlmostEqual(actual, x)
+
     def testPatternVolumeReferences(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         points = body.newObject("PartDesign::Feature", "Points")

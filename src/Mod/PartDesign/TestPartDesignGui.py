@@ -299,6 +299,43 @@ class TestPatternReferences(unittest.TestCase):
         Gui.updateGui()
         self.assertEqual(self.body.Tip.ReferenceMode, "Whole body")
 
+    def testPointPatternShowsOnlySourceReference(self):
+        pattern = self.body.newObject("PartDesign::PointPattern", "PointPattern")
+        pattern.PointObject = self.box
+        self.checkSourceReferenceMarker(pattern)
+
+    def testPathPatternShowsOnlySourceReference(self):
+        pattern = self.body.newObject("PartDesign::PathPattern", "PathPattern")
+        pattern.Path = (self.box, ["Edge1"])
+        pattern.Count = 2
+        self.checkSourceReferenceMarker(pattern)
+
+    def checkSourceReferenceMarker(self, pattern):
+        from pivy import coin
+
+        pattern.Originals = [self.box]
+        pattern.ReferenceMode = "All features"
+        self.doc.recompute()
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertTrue(Gui.activeDocument().setEdit(pattern.Name))
+        Gui.updateGui()
+
+        viewer = Gui.activeDocument().activeView().getViewer()
+        search = coin.SoSearchAction()
+        search.setType(coin.SoMarkerSet.getClassTypeId())
+        search.setInterest(coin.SoSearchAction.ALL)
+        search.apply(viewer.getSoRenderManager().getSceneGraph())
+        markers = [
+            path
+            for path in search.getPaths()
+            if path.getNodeFromTail(1).isOfType(coin.SoAnnotation.getClassTypeId())
+        ]
+        self.assertEqual(len(markers), 1)
+        group = markers[0].getNodeFromTail(1)
+        index = group.findChild(markers[0].getTail())
+        point = App.Vector(*group.getChild(index - 1).point[0].getValue())
+        self.assertLess((point - self.box.Shape.CenterOfMass).Length, 1e-6)
+
     def testCircularReferenceSelection(self):
         Gui.Selection.addSelection(self.box)
         Gui.runCommand("PartDesign_CircularPattern")

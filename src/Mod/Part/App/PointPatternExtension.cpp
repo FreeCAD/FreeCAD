@@ -78,11 +78,6 @@ std::list<gp_Trsf> PointPatternExtension::evaluatePattern(Positions* positions) 
         throw Base::ValueError("Point object shape is empty");
     }
 
-    // Vertex positions already include the point object's local Placement so only the object's
-    // parent transform needs to be applied
-    const Base::Placement pointParentGlobal = feature->globalPlacement()
-        * feature->Placement.getValue().inverse();
-
     const auto* target = getExtendedObject();
     Base::Placement targetGlobal = App::GeoFeature::getGlobalPlacement(target);
     // Link arrays apply their own placement to the generated elements.
@@ -90,6 +85,18 @@ std::list<gp_Trsf> PointPatternExtension::evaluatePattern(Positions* positions) 
         targetGlobal = targetGlobal * array->Placement.getValue().inverse();
     }
 
+    const gp_Pnt coordinateOrigin(0.0, 0.0, 0.0);
+    const gp_Pnt reference = referencePoint(targetGlobal).value_or(coordinateOrigin);
+    if (positions) {
+        // The point order determines suppression indices, not a distinguished target.
+        *positions = Positions {Base::convertTo<Base::Vector3d>(reference), std::nullopt};
+        return {};
+    }
+
+    // Vertex positions already include the point object's local Placement so only the object's
+    // parent transform needs to be applied
+    const Base::Placement pointParentGlobal = feature->globalPlacement()
+        * feature->Placement.getValue().inverse();
     const gp_Trsf pointToTarget = Base::convertTo<gp_Trsf>(targetGlobal.inverse() * pointParentGlobal);
 
     std::vector<gp_Pnt> points;
@@ -115,8 +122,6 @@ std::list<gp_Trsf> PointPatternExtension::evaluatePattern(Positions* positions) 
         throw Base::ValueError("Point object does not contain vertices");
     }
 
-    const gp_Pnt coordinateOrigin(0.0, 0.0, 0.0);
-
     if (DistanceBasedIndex.getValue()) {
         std::stable_sort(
             points.begin(),
@@ -125,13 +130,6 @@ std::list<gp_Trsf> PointPatternExtension::evaluatePattern(Positions* positions) 
                 return a.SquareDistance(coordinateOrigin) < b.SquareDistance(coordinateOrigin);
             }
         );
-    }
-
-    const gp_Pnt reference = referencePoint(targetGlobal).value_or(coordinateOrigin);
-    if (positions) {
-        positions->reference = Base::convertTo<Base::Vector3d>(reference);
-        positions->target = Base::convertTo<Base::Vector3d>(points.front());
-        return {};
     }
 
     std::list<gp_Trsf> transformations;

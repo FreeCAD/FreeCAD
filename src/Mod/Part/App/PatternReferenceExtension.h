@@ -33,7 +33,7 @@ public:
     struct Positions
     {
         Base::Vector3d reference;
-        Base::Vector3d target;
+        std::optional<Base::Vector3d> target;
     };
 
     /// Positions in pattern coordinates, before transforming the source geometry.

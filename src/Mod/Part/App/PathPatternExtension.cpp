@@ -8,6 +8,7 @@
 #include <cmath>
 #include <limits>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <BRepAdaptor_Curve.hxx>
@@ -267,7 +268,7 @@ std::vector<double> calculateDistances(
  * perpendicular to X to define Z. If they are parallel, a world axis supplies a stable fallback. Y
  * completes a right-handed frame.
  */
-std::tuple<gp_Trsf, gp_Pnt, gp_Vec> frameAt(
+std::pair<gp_Trsf, gp_Vec> frameAt(
     const std::vector<TopoDS_Edge>& edges,
     const std::vector<double>& ends,
     double distance,
@@ -363,7 +364,7 @@ std::tuple<gp_Trsf, gp_Pnt, gp_Vec> frameAt(
     // toOrigin -> rotationTransform -> toTarget
     const gp_Trsf frame = toTarget * rotationTransform * toOrigin;
 
-    return {frame, position, currentTangent};
+    return {frame, currentTangent};
 }
 
 }  // namespace
@@ -497,6 +498,14 @@ std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) c
         : localPlacement(target);
     const gp_Trsf targetToBody = Base::convertTo<gp_Trsf>(targetPlacement);
     const gp_Trsf bodyToTarget = targetToBody.Inverted();
+    const gp_Pnt reference = referencePoint(bodyGlobal).value_or(gp_Pnt());
+    if (positions) {
+        *positions = Positions {
+            Base::convertTo<Base::Vector3d>(reference.Transformed(bodyToTarget)),
+            std::nullopt
+        };
+        return {};
+    }
 
     auto edges = getPathEdges(Path);
     const gp_Trsf pathToBody = Base::convertTo<gp_Trsf>(
@@ -579,7 +588,7 @@ std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) c
         wantedVertical.Reverse();
     }
 
-    auto [originFrame, originPosition, originTangent]
+    auto [originFrame, originTangent]
         = frameAt(edges, ends, distances.front(), Align.getValue(), wantedVertical, pathToBody);
 
     const auto wantedTangentOpt = getWantedDirection(TangentAxis);
@@ -595,16 +604,9 @@ std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) c
     );
     const gp_Quaternion tangentCorrection(wantedVertical, angle);
 
-    const gp_Pnt reference = referencePoint(bodyGlobal).value_or(gp_Pnt());
-    if (positions) {
-        positions->reference = Base::convertTo<Base::Vector3d>(reference.Transformed(bodyToTarget));
-        positions->target = Base::convertTo<Base::Vector3d>(originPosition.Transformed(bodyToTarget));
-        return {};
-    }
-
     std::list<gp_Trsf> transformations;
     for (std::size_t i = 0; i < distances.size(); ++i) {
-        auto [frame, position, tangent] = frameAt(
+        auto [frame, tangent] = frameAt(
             edges,
             ends,
             distances[i],

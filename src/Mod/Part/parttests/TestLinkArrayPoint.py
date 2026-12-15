@@ -92,6 +92,25 @@ class TestLinkArrayPoint(unittest.TestCase):
         for placement, x in zip(self.array.PlacementList, (2, 5, 8)):
             self.assertLess((placement.multVec(center) - App.Vector(x, 0, 0)).Length, 1e-7)
 
+    def testSuppressionFollowsDistanceBasedIndex(self):
+        self.points.Shape = Part.makeCompound(
+            [Part.Vertex(App.Vector(x, 0, 0)) for x in (80, 20, 50)]
+        )
+        self.array.ShowElement = True
+        self.array.ReferenceMode = "Whole shape"
+        self.doc.recompute()
+        self.array.ElementList[0].Suppressed = True
+
+        for by_distance, expected in ((False, [20, 50]), (True, [50, 80])):
+            with self.subTest(by_distance=by_distance):
+                self.array.DistanceBasedIndex = by_distance
+                self.doc.recompute()
+                self.assertEqual(self.array.getStatusString(), "Valid")
+                centers = sorted(solid.CenterOfMass.x for solid in self.array.Shape.Solids)
+                self.assertEqual(len(centers), 2)
+                for actual, x in zip(centers, expected):
+                    self.assertAlmostEqual(actual, x)
+
     def testPlacedSourceAndClearedReference(self):
         source = self.array.LinkedObject
         source.Placement = App.Placement(App.Vector(7, 4, 0), App.Rotation(App.Vector(0, 0, 1), 90))

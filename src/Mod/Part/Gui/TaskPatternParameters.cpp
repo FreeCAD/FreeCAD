@@ -449,14 +449,26 @@ void TaskPatternParameters::updateReferenceMarkers(
         markers = std::make_unique<Gui::PointMarkers>(viewer);
     }
     using Gui::Inventor::MarkerBitmaps;
-    const auto target = location * positions->target;
-    const auto reference = location * positions->reference;
-    markers->setMarkers({
-        {target, SbColor(0, 1, 0), MarkerBitmaps::getMarkerIndex("PLUS", 15)},
-        {reference, SbColor(1, 1, 0), MarkerBitmaps::getMarkerIndex("SQUARE_LINE", 20)},
-    });
+    std::vector<Gui::PointMarkers::Marker> visibleMarkers;
+    if (positions->target) {
+        visibleMarkers.push_back(
+            {location * positions->target.value(),
+             SbColor(0, 1, 0),
+             MarkerBitmaps::getMarkerIndex("PLUS", 15)}
+        );
+    }
+    visibleMarkers.push_back(
+        {location * positions->reference,
+         SbColor(1, 1, 0),
+         MarkerBitmaps::getMarkerIndex("SQUARE_LINE", 20)}
+    );
+    markers->setMarkers(visibleMarkers);
     if (controls) {
-        controls->setMarkerPositions({target, reference});
+        std::vector<Base::Vector3d> markerPositions;
+        for (const auto& marker : visibleMarkers) {
+            markerPositions.push_back(marker.position);
+        }
+        controls->setMarkerPositions(markerPositions);
     }
 }
 
