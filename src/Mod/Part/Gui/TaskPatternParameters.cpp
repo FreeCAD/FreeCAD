@@ -527,11 +527,11 @@ void TaskPatternParameters::updateReferenceCombo()
     referenceCombo->insertSeparator(referenceCombo->count());
     add(Type::Origin, tr("Origin"));
     if (body) {
-        add(Type::WholeBody, tr("Whole body volume center"));
-        add(Type::AllFeatures, tr("All selected features volume center"), patternUsesFeatures());
+        add(Type::WholeBody, tr("Body center"));
+        add(Type::AllFeatures, tr("Selected features center"), patternUsesFeatures());
     }
     else {
-        add(Type::WholeShape, tr("Whole shape volume center"));
+        add(Type::WholeShape, tr("Shape center"));
     }
     if (pendingReference) {
         referenceCombo->addItem(tr("Cancel Selection"));
