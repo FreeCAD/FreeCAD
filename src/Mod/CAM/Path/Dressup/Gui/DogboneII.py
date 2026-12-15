@@ -1,34 +1,34 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2022 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2022 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
-from PySide import QtCore
-from PySide.QtCore import QT_TRANSLATE_NOOP
 import FreeCAD
 import FreeCADGui
+from PathScripts import PathUtils
+from PySide import QtCore
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 import Path
-import Path.Dressup.DogboneII as DogboneII
+import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
-import PathScripts.PathUtils as PathUtils
+from Path.Dressup import DogboneII
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -39,7 +39,7 @@ else:
 translate = FreeCAD.Qt.translate
 
 
-class Marker(object):
+class Marker:
     def __init__(self, pt, r, h, ena):
         if Path.Geom.isRoughly(h, 0):
             h = 0.1
@@ -95,11 +95,11 @@ class Marker(object):
         return self._colorDisabled(id)
 
 
-class TaskPanel(object):
+class TaskPanel:
     DataIds = QtCore.Qt.ItemDataRole.UserRole
     DataState = QtCore.Qt.ItemDataRole.UserRole + 1
 
-    def __init__(self, viewProvider, obj):
+    def __init__(self, obj, viewProvider):
         self.viewProvider = viewProvider
         self.obj = obj
         self.form = FreeCADGui.PySideUic.loadUi(":/panels/DogboneEdit.ui")
@@ -137,7 +137,7 @@ class TaskPanel(object):
         self.obj.Incision = str(self.form.incisionCombo.currentText())
         self.obj.Custom = self.form.custom.value()
         blacklist = []
-        for i in range(0, self.form.bones.count()):
+        for i in range(self.form.bones.count()):
             item = self.form.bones.item(i)
             if item.checkState() == QtCore.Qt.CheckState.Unchecked:
                 blacklist.extend(item.data(self.DataIds))
@@ -237,7 +237,7 @@ class TaskPanel(object):
             m.setSelected(i == index)
 
 
-class SelObserver(object):
+class SelObserver:
     def __init__(self):
         import Path.Op.Gui.Selection as PST
 
@@ -254,22 +254,9 @@ class SelObserver(object):
         FreeCADGui.updateGui()
 
 
-class ViewProviderDressup(object):
-    def __init__(self, vobj):
-        self.vobj = vobj
-        self.obj = None
-
+class ViewProviderDressup(PathDressupGui.ViewProvider):
     def attach(self, vobj):
-        self.obj = vobj.Object
-        if self.obj and self.obj.Base:
-            for i in self.obj.Base.InList:
-                if hasattr(i, "Group"):
-                    group = i.Group
-                    for g in group:
-                        if g.Name == self.obj.Base.Name:
-                            group.remove(g)
-                    i.Group = group
-            # FreeCADGui.ActiveDocument.getObject(obj.Base.Name).Visibility = False
+        super().attach(vobj)
         self.switch = coin.SoSwitch()
         vobj.RootNode.addChild(self.switch)
 
@@ -277,41 +264,15 @@ class ViewProviderDressup(object):
         sw = coin.SO_SWITCH_ALL if on else coin.SO_SWITCH_NONE
         self.switch.whichChild = sw
 
-    def claimChildren(self):
-        return [self.obj.Base]
-
     def setEdit(self, vobj, mode=0):
-        FreeCADGui.Control.closeDialog()
-        panel = TaskPanel(self, vobj.Object)
-        FreeCADGui.Control.showDialog(panel)
-        panel.setupUi()
+        if mode == 0:
+            self.panel = TaskPanel(vobj.Object, self)
+            super().setEdit(vobj, mode)
+            self.panel.setupUi()
         return True
 
-    def dumps(self):
-        return None
 
-    def loads(self, state):
-        return None
-
-    def onDelete(self, vobj=None, args=None):
-        """this makes sure that the base operation is added back to the project and visible"""
-        Path.Log.debug("Deleting Dressup")
-        if base := getattr(vobj.Object, "Base", None):
-            base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
-                before = None if "group_recursive_deletion" in args else vobj.Object
-                job.Proxy.addOperation(base, before=before)
-            vobj.Object.Base = None
-        return True
-
-    def getIcon(self):
-        if getattr(PathDressup.baseOp(self.obj), "Active", True):
-            return ":/icons/CAM_Dressup.svg"
-        else:
-            return ":/icons/CAM_OpActive.svg"
-
-
-def Create(base, name="DressupDogbone"):
+def Create(base, name="DressupDogbone", mode=0):
     """
     Create(obj, name='DressupDogbone')… dresses the given Path.Op.Profile object with dogbones.
     """
@@ -319,14 +280,15 @@ def Create(base, name="DressupDogbone"):
     job = PathUtils.findParentJob(base)
     job.Proxy.addOperation(obj, base)
 
-    if FreeCAD.GuiUp:
-        obj.ViewObject.Proxy = ViewProviderDressup(obj.ViewObject)
-        obj.Base.ViewObject.Visibility = False
+    ViewProviderDressup(obj.ViewObject)
+    obj.Base.ViewObject.Visibility = False
+    FreeCAD.ActiveDocument.recompute()
+    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
 
     return obj
 
 
-class CommandDressupDogboneII(object):
+class CommandDressupDogboneII:
     def GetResources(self):
         return {
             "Pixmap": "CAM_Dressup",
@@ -357,8 +319,8 @@ class CommandDressupDogboneII(object):
 
 if FreeCAD.GuiUp:
     import FreeCADGui
-    from PySide import QtGui
     from pivy import coin
+    from PySide import QtGui
 
     FreeCADGui.addCommand("CAM_DressupDogbone", CommandDressupDogboneII())
 
