@@ -219,6 +219,11 @@ struct OffsetFacesHooks
     std::function<bool(const TopoDS_Shape&)> brepCheck;
     /// Replaces TopoShape::analyze(true, os).
     std::function<bool(const TopoDS_Shape&, std::ostream&)> bopCheck;
+    /// Replaces expandSmoothGroups in TopoShape::makeElementOffsetFaces.
+    std::function<FaceDistances(const TopoDS_Shape&, const FaceDistances&)> expand;
+    /// Called with the offset shape just before TopoShape::makeElementOffsetFaces assigns its
+    /// result.
+    std::function<void(const TopoDS_Shape&)> elementMap;
 };
 
 /** Builds the offset shape: moves the expanded faces (build), applies the modification and

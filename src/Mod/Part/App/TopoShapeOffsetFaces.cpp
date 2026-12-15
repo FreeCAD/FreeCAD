@@ -1383,5 +1383,82 @@ OffsetFacesResult applyOffsetFaces(
     return built;
 }
 
+TopoShape& TopoShape::makeElementOffsetFaces(
+    const TopoShape& source,
+    const std::vector<TopoShape>& faces,
+    double distance,
+    const char* op
+)
+{
+    if (!std::isfinite(distance)) {
+        FC_THROWM(Base::CADKernelError, "Offset faces: distance is not finite");
+    }
+    std::vector<std::pair<TopoShape, double>> faceDistances;
+    faceDistances.reserve(faces.size());
+    for (const TopoShape& face : faces) {
+        faceDistances.emplace_back(face, distance);
+    }
+    return makeElementOffsetFaces(source, faceDistances, op);
+}
+
+TopoShape& TopoShape::makeElementOffsetFaces(
+    const TopoShape& source,
+    const std::vector<std::pair<TopoShape, double>>& faceDistances,
+    const char* /*op*/,
+    const OffsetFacesHooks* testHooks
+)
+{
+    const OffsetFacesHooks hooks = testHooks ? *testHooks : OffsetFacesHooks {};
+    for (const auto& entry : faceDistances) {
+        if (!std::isfinite(entry.second)) {
+            FC_THROWM(Base::CADKernelError, "Offset faces: distance is not finite");
+        }
+    }
+    if (source.isNull()) {
+        FC_THROWM(Base::CADKernelError, "Offset faces: source shape is null");
+    }
+    if (faceDistances.empty()) {
+        FC_THROWM(Base::CADKernelError, "Offset faces: no faces selected");
+    }
+    int solids = 0;
+    for (TopExp_Explorer it(source.getShape(), TopAbs_SOLID); it.More(); it.Next()) {
+        ++solids;
+    }
+    if (solids != 1) {
+        FC_THROWM(Base::CADKernelError, "Offset faces: source is not a single solid");
+    }
+    try {
+        FaceDistances selection;
+        selection.reserve(faceDistances.size());
+        for (const auto& [face, distance] : faceDistances) {
+            if (face.isNull() || face.getShape().ShapeType() != TopAbs_FACE) {
+                FC_THROWM(Base::CADKernelError, "Offset faces: selection contains a non-face element");
+            }
+            selection.emplace_back(TopoDS::Face(face.getShape()), distance);
+        }
+
+        OffsetFacesResult built = applyOffsetFaces(
+            source.getShape(),
+            hooks.expand ? hooks.expand(source.getShape(), selection)
+                         : expandSmoothGroups(source.getShape(), selection),
+            hooks
+        );
+        if (hooks.elementMap) {
+            hooks.elementMap(built.shape);
+        }
+
+        // assigned only when the element map succeeded too, so that `*this` is unchanged on a throw
+        TopoShape result(Tag, Hasher ? Hasher : source.Hasher);
+        result.setShape(built.shape);
+        *this = result;
+    }
+    catch (const Standard_Failure& e) {
+        FC_THROWM(
+            Base::CADKernelError,
+            "Offset faces: " << (*e.what() ? e.what() : "an OCCT operation raised an exception")
+        );
+    }
+    return *this;
+}
 
 }  // namespace Part
