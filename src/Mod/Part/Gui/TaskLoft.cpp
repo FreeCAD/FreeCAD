@@ -126,7 +126,10 @@ void LoftWidget::findShapes()
                 break;
             }
         }
-        if (wireCount == 1 && allClosed) {
+        const bool annularFace = wireCount == 2 && !xp.More()
+            && topoShape.countSubShapes(TopAbs_FACE) == 1
+            && topoShape.getSubTopoShape(TopAbs_FACE, 1).countSubShapes(TopAbs_WIRE) == 2;
+        if (allClosed && (wireCount == 1 || annularFace)) {
             viable = true;
         }
         else if (!wireCount) {

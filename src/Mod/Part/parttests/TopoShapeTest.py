@@ -3,6 +3,7 @@
 import FreeCAD as App
 import Part
 
+import math
 import unittest
 
 
@@ -416,6 +417,28 @@ class TopoShapeTest(unittest.TestCase, TopoShapeAssertions):
             self.assertEqual(solid1.ElementMapSize, 24)
         # Assert Shape
         self.assertBounds(solid1, App.BoundBox(0, 0, 0, 1, 2, 2))
+
+    def testSolidLoftPreservesBoreOfAnnularProfiles(self):
+        sections = []
+        for z, outer, inner in ((0, 4, 1.5), (20, 7, 2.5)):
+            center = App.Vector(0, 0, z)
+            wires = [Part.Wire([Part.makeCircle(radius, center)]) for radius in (outer, inner)]
+            section = self.doc.addObject("Part::Feature", "Ring")
+            section.Shape = Part.makeFace(wires, "Part::FaceMakerBullseye")
+            sections.append(section)
+
+        loft = self.doc.addObject("Part::Loft", "Loft")
+        loft.Sections = sections
+        loft.Solid = True
+        self.doc.recompute()
+
+        shape = loft.Shape
+        self.assertTrue(shape.isValid())
+        self.assertEqual(len(shape.Solids), 1)
+        self.assertFalse(shape.isInside(App.Vector(0, 0, 10), 1e-6, False))
+        self.assertTrue(shape.isInside(App.Vector(3, 0, 10), 1e-6, False))
+        expected_volume = math.pi * 20 / 3 * (4**2 + 4 * 7 + 7**2 - 1.5**2 - 1.5 * 2.5 - 2.5**2)
+        self.assertAlmostEqual(shape.Volume, expected_volume, delta=expected_volume * 1e-5)
 
     def testAppPartMakeSplitShape(self):
         # Todo: Refine this test after all TNP code in place to eliminate warnings.

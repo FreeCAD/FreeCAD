@@ -22,6 +22,7 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <sstream>
@@ -4522,6 +4523,57 @@ TopoShape& TopoShape::makeElementLoft(
 
     if (!op) {
         op = Part::OpCodes::Loft;
+    }
+
+    if (isSolid == IsSolid::solid && isClosed == IsClosed::notClosed && shapes.size() > 1
+        && std::ranges::all_of(shapes, [](const TopoShape& shape) {
+               return shape.countSubShapes(TopAbs_FACE) == 1
+                   && shape.getSubTopoShape(TopAbs_FACE, 1).countSubShapes(TopAbs_WIRE) == 2;
+           })) {
+        std::vector<TopoShape> outerWires;
+        std::vector<TopoShape> innerWires;
+        outerWires.reserve(shapes.size());
+        innerWires.reserve(shapes.size());
+        for (const auto& shape : shapes) {
+            auto face = shape.getSubTopoShape(TopAbs_FACE, 1);
+            std::vector<TopoShape> holes;
+            auto outer = face.splitWires(&holes);
+            if (outer.isNull() || holes.size() != 1) {
+                FC_THROWM(Base::CADKernelError, "Invalid annular loft profile");
+            }
+            outerWires.push_back(std::move(outer));
+            innerWires.push_back(std::move(holes.front()));
+        }
+
+        // ThruSections takes one wire per section. Sew the two walls to the original end faces.
+        std::vector<TopoShape> shellParts {
+            TopoShape(0, Hasher)
+                .makeElementLoft(outerWires, IsSolid::notSolid, isRuled, isClosed, maxDegree, op),
+            TopoShape(0, Hasher)
+                .makeElementLoft(innerWires, IsSolid::notSolid, isRuled, isClosed, maxDegree, op),
+            shapes.front().getSubTopoShape(TopAbs_FACE, 1),
+            shapes.back().getSubTopoShape(TopAbs_FACE, 1),
+        };
+        BRepBuilderAPI_Sewing sewer(Precision::Confusion());
+        for (const auto& part : shellParts) {
+            sewer.Add(part.getShape());
+        }
+        sewer.Perform();
+
+        const auto& shell = sewer.SewedShape();
+        if (shell.IsNull() || shell.ShapeType() != TopAbs_SHELL || !BRep_Tool::IsClosed(shell)) {
+            FC_THROWM(Base::CADKernelError, "Annular loft did not form a closed shell");
+        }
+
+        TopoShape sewed(0, Hasher);
+        sewed.makeShapeWithElementMap(shell, MapperSewing(sewer), shellParts, Part::OpCodes::Sewing);
+        TopoShape solid(Tag, Hasher);
+        solid.makeElementSolid(sewed, op);
+        if (!BRepCheck_Analyzer(solid.getShape()).IsValid()) {
+            FC_THROWM(Base::CADKernelError, "Annular loft did not form a valid solid");
+        }
+        *this = std::move(solid);
+        return *this;
     }
 
     // http://opencascade.blogspot.com/2010/01/surface-modeling-part5.html
