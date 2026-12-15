@@ -87,17 +87,10 @@ DlgProjectInformationImp::DlgProjectInformationImp(App::Document* doc, QWidget* 
     ui->lineEditName->setText(QString::fromUtf8(doc->Label.getValue()));
     ui->lineEditPath->setText(QString::fromUtf8(doc->FileName.getValue()));
     ui->lineEditUuid->setText(QString::fromUtf8(doc->Uid.getValueStr().c_str()));
-    // A document that has never been saved or loaded carries no program version yet,
-    // so show the version that saving it would write.
+    // A document that has never been saved or loaded carries no program version yet
     QString programVersion = QString::fromUtf8(doc->getProgramVersion());
     if (programVersion.isEmpty()) {
-        auto config = App::Application::Config();
-        programVersion = QStringLiteral("%1.%2R%3")
-                             .arg(
-                                 QString::fromStdString(config["BuildVersionMajor"]),
-                                 QString::fromStdString(config["BuildVersionMinor"]),
-                                 QString::fromStdString(config["BuildRevision"])
-                             );
+        programVersion = QString::fromStdString(App::Application::getVersionString());
     }
     ui->lineEditProgramVersion->setText(programVersion);
     ui->lineEditCreator->setText(QString::fromUtf8(doc->CreatedBy.getValue()));
@@ -246,7 +239,7 @@ void DlgProjectInformationImp::reject()
 /**
  * Stores the creator, the company and the license as defaults for new documents, and
  * suppresses this dialog for future new documents, according to the options the user
- * selected. Each option is applied independently of the others.
+ * selected. The two options are applied independently of each other.
  */
 void DlgProjectInformationImp::applyNewDocumentOptions()
 {
@@ -254,19 +247,13 @@ void DlgProjectInformationImp::applyNewDocumentOptions()
         return;
     }
 
-    ParameterGrp::handle paramGrp {
-        App::GetApplication().GetParameterGroupByPath("User parameter:BaseApp/Preferences/Document")
-    };
-
-    if (ui->checkBoxRememberAuthor->isChecked()) {
+    if (ui->checkBoxRememberSettings->isChecked()) {
+        ParameterGrp::handle paramGrp {App::GetApplication().GetParameterGroupByPath(
+            "User parameter:BaseApp/Preferences/Document"
+        )};
         paramGrp->SetASCII("prefAuthor", ui->lineEditCreator->text().toUtf8());
-    }
-
-    if (ui->checkBoxRememberCompany->isChecked()) {
         paramGrp->SetASCII("prefCompany", ui->lineEditCompany->text().toUtf8());
-    }
 
-    if (ui->checkBoxRememberLicense->isChecked()) {
         // A license the document carries but that FreeCAD does not know about is appended
         // after the known ones, and has no index that the preference can refer to.
         const int index = ui->comboLicense->currentIndex();
