@@ -345,7 +345,7 @@ class TestSurfaceZLevel(PathTestUtils.PathTestBase):
                 self.assertEqual(boss, "CW" if climb else "CCW", "boss wall, " + case)
                 self.assertEqual(inside, "CCW" if climb else "CW", "pocket wall, " + case)
 
-     # -- Fill Hole Masks Tests --
+    # -- Fill Hole Masks Tests --
 
     def test40_fuse_coplanar_masks(self):
         """
