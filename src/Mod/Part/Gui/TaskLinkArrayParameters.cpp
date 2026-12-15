@@ -256,6 +256,7 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
             &path->EndOffset,
             &path->CyclicOffset,
             &path->ReversePath,
+            &path->ProjectPoint,
             &path->Align,
             &path->TangentAxis,
             &path->FlipTangentAxis,

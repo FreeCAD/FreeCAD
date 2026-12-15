@@ -88,6 +88,7 @@ PatternPathParametersWidget::PatternPathParametersWidget(QWidget* parent)
             Q_EMIT pathWidget->parametersChanged();
         }
     });
+    connect(ui->projectPoint, &QCheckBox::clicked, this, &PatternPathParametersWidget::projectPointChanged);
     connect(ui->align, &QCheckBox::toggled, this, [this](bool value) {
         if (!blockUpdate && alignProperty) {
             updateVisibility();
@@ -120,6 +121,7 @@ void PatternPathParametersWidget::bindProperties(
     App::PropertyLength* endOffset,
     App::PropertyDistance* cyclicOffset,
     App::PropertyBool* reversePath,
+    App::PropertyBool* projectPoint,
     App::PropertyBool* align,
     App::PropertyLinkSub* tangentAxis,
     App::PropertyBool* flipTangentAxis,
@@ -137,6 +139,7 @@ void PatternPathParametersWidget::bindProperties(
     startOffsetProperty = startOffset;
     endOffsetProperty = endOffset;
     reversePathProperty = reversePath;
+    projectPointProperty = projectPoint;
     alignProperty = align;
     cyclicOffsetProperty = cyclicOffset;
     tangentAxisProperty = tangentAxis;
@@ -181,10 +184,16 @@ void PatternPathParametersWidget::updateUI()
     ui->endOffset->setValue(endOffsetProperty->getValue());
     ui->cyclicOffset->setValue(cyclicOffsetProperty->getValue());
     ui->reversePath->setChecked(reversePathProperty->getValue());
+    ui->projectPoint->setChecked(projectPointProperty->getValue());
     ui->align->setChecked(alignProperty->getValue());
     ui->flipTangentAxis->setChecked(flipTangentAxisProperty->getValue());
     ui->flipVerticalAxis->setChecked(flipVerticalAxisProperty->getValue());
     updateVisibility();
+}
+
+bool PatternPathParametersWidget::getProjectPoint() const
+{
+    return ui->projectPoint->isChecked();
 }
 
 bool PatternPathParametersWidget::getFlipTangentAxis() const

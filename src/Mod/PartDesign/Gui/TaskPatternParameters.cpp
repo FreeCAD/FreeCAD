@@ -210,6 +210,7 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
             &path->EndOffset,
             &path->CyclicOffset,
             &path->ReversePath,
+            &path->ProjectPoint,
             &path->Align,
             &path->TangentAxis,
             &path->FlipTangentAxis,

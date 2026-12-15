@@ -116,6 +116,7 @@ protected:
         App::PropertyLength* endOffset,
         App::PropertyDistance* cyclicOffset,
         App::PropertyBool* reversePath,
+        App::PropertyBool* projectPoint,
         App::PropertyBool* align,
         App::PropertyLinkSub* tangentAxis,
         App::PropertyBool* flipTangentAxis,

@@ -236,6 +236,7 @@ void TaskPatternParameters::setupPathPatternParameterUI(
     App::PropertyLength* endOffset,
     App::PropertyDistance* cyclicOffset,
     App::PropertyBool* reversePath,
+    App::PropertyBool* projectPoint,
     App::PropertyBool* align,
     App::PropertyLinkSub* tangentAxis,
     App::PropertyBool* flipTangentAxis,
@@ -269,6 +270,7 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         endOffset,
         cyclicOffset,
         reversePath,
+        projectPoint,
         align,
         tangentAxis,
         flipTangentAxis,
@@ -276,6 +278,16 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         flipVerticalAxis
     );
 
+    QObject::connect(
+        pathParametersWidget,
+        &PatternPathParametersWidget::projectPointChanged,
+        signalContext,
+        [this, projectPoint](bool value) {
+            setupPatternTransaction();
+            projectPoint->setValue(value);
+            onPatternParametersChanged();
+        }
+    );
     QObject::connect(
         pathParametersWidget->getPathWidget(),
         &PartGui::PatternReferenceWidget::requestReferenceSelection,
@@ -689,6 +701,7 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         App::DocumentObject* object = nullptr;
         pathParametersWidget->getPath(object, subnames);
         FCMD_OBJ_CMD(pattern, "Path = " << patternReferenceCommand(object, subnames));
+        FCMD_OBJ_CMD(pattern, "ProjectPoint = " << pathParametersWidget->getProjectPoint());
         pathParametersWidget->getTangentAxisWidget()->getAxis(object, subnames);
         std::string direction = buildDirectionReferencePythonString(object, subnames);
         FCMD_OBJ_CMD(pattern, "TangentAxis = " << direction.c_str());

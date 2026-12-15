@@ -45,5 +45,32 @@ class TestLinkArrayGui(unittest.TestCase):
     def testPathArrayReference(self):
         self.checkReference("Part_LinkArrayPath")
 
+    def testProjectPointAcceptAndCancel(self):
+        array = self.doc.addObject("Part::LinkArrayPath", "Array")
+        array.LinkedObject = self.source
+        array.Path = (self.source, ["Edge1"])
+        array.ReferenceMode = "Whole shape"
+        self.doc.recompute()
+
+        def editProjection():
+            self.assertTrue(array.ViewObject.doubleClicked())
+            Gui.updateGui()
+            return Gui.getMainWindow().findChild(QtWidgets.QCheckBox, "projectPoint")
+
+        checkbox = editProjection()
+        self.assertFalse(checkbox.isChecked())
+        checkbox.click()
+        Gui.Control.activeTaskDialog().accept()
+        Gui.updateGui()
+        self.assertTrue(array.ProjectPoint)
+
+        checkbox = editProjection()
+        self.assertTrue(checkbox.isChecked())
+        checkbox.click()
+        self.assertFalse(array.ProjectPoint)
+        Gui.Control.activeTaskDialog().reject()
+        Gui.updateGui()
+        self.assertTrue(array.ProjectPoint)
+
     def testPointArrayReference(self):
         self.checkReference("Part_LinkArrayPoint")

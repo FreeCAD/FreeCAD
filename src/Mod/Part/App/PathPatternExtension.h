@@ -40,6 +40,7 @@ public:
     App::PropertyLength EndOffset;
     App::PropertyDistance CyclicOffset;
     App::PropertyBool ReversePath;
+    App::PropertyBool ProjectPoint;
     App::PropertyBool Align;
     App::PropertyLinkSub VerticalAxis;
     App::PropertyBool FlipVerticalAxis;

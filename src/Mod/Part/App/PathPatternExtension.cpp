@@ -12,12 +12,16 @@
 #include <vector>
 
 #include <BRepAdaptor_Curve.hxx>
+#include <BRepBuilderAPI_MakeVertex.hxx>
+#include <BRepExtrema_DistShapeShape.hxx>
+#include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepTools_WireExplorer.hxx>
 #include <GCPnts_AbscissaPoint.hxx>
 #include <Precision.hxx>
 #include <TopExp.hxx>
 #include <TopoDS.hxx>
+#include <TopoDS_Compound.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Vertex.hxx>
 #include <gp_Mat.hxx>
@@ -160,6 +164,28 @@ std::vector<TopoDS_Edge> getPathEdges(const App::PropertyLinkSub& pathProperty)
     }
 
     return result;
+}
+
+gp_Pnt closestPointOnPath(
+    const gp_Pnt& reference,
+    const std::vector<TopoDS_Edge>& edges,
+    const gp_Trsf& pathToBody
+)
+{
+    // Use only the selected, bounded edges so end points are candidates too.
+    BRep_Builder builder;
+    TopoDS_Compound path;
+    builder.MakeCompound(path);
+    for (const auto& edge : edges) {
+        builder.Add(path, edge);
+    }
+
+    const auto point = reference.Transformed(pathToBody.Inverted());
+    BRepExtrema_DistShapeShape distance(BRepBuilderAPI_MakeVertex(point).Vertex(), path);
+    if (!distance.IsDone() || distance.NbSolution() == 0) {
+        throw Base::ValueError("Cannot project the reference point onto the path");
+    }
+    return distance.PointOnShape2(1).Transformed(pathToBody);
 }
 
 double edgeLength(const TopoDS_Edge& edge)
@@ -426,6 +452,13 @@ PathPatternExtension::PathPatternExtension()
         "Traverses the path in reverse."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
+        ProjectPoint,
+        (false),
+        "PathPattern",
+        App::Prop_None,
+        "Projects the reference point onto the closest point on the path to preserve its offset."
+    );
+    EXTENSION_ADD_PROPERTY_TYPE(
         Align,
         (false),
         "PathPattern",
@@ -511,6 +544,8 @@ std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) c
     const gp_Trsf pathToBody = Base::convertTo<gp_Trsf>(
         bodyGlobal.inverse() * parentGlobalPlacement(Path.getValue())
     );
+    const gp_Pnt anchor = ProjectPoint.getValue() ? closestPointOnPath(reference, edges, pathToBody)
+                                                  : reference;
     if (reversed) {
         std::reverse(edges.begin(), edges.end());
         for (auto& edge : edges) {
@@ -615,7 +650,7 @@ std::list<gp_Trsf> PathPatternExtension::evaluatePattern(Positions* positions) c
             pathToBody,
             Align.getValue() ? &originTangent : nullptr,
             Align.getValue() ? &tangentCorrection : nullptr,
-            &reference
+            &anchor
         );
 
         transformations.push_back(bodyToTarget * frame * targetToBody);
@@ -646,8 +681,8 @@ short PathPatternExtension::extensionMustExecute()
 {
     return Path.isTouched() || Count.isTouched() || SpacingMode.isTouched() || Spacing.isTouched()
         || StartOffset.isTouched() || EndOffset.isTouched() || ReversePath.isTouched()
-        || Align.isTouched() || VerticalAxis.isTouched() || FlipVerticalAxis.isTouched()
-        || TangentAxis.isTouched() || FlipTangentAxis.isTouched()
+        || ProjectPoint.isTouched() || Align.isTouched() || VerticalAxis.isTouched()
+        || FlipVerticalAxis.isTouched() || TangentAxis.isTouched() || FlipTangentAxis.isTouched()
         || PatternReferenceExtension::extensionMustExecute();
 }
 

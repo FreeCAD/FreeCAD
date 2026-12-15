@@ -39,6 +39,7 @@ public:
         App::PropertyLength* endOffset,
         App::PropertyDistance* cyclicOffset,
         App::PropertyBool* reversePath,
+        App::PropertyBool* projectPoint,
         App::PropertyBool* align,
         App::PropertyLinkSub* tangentAxis,
         App::PropertyBool* flipTangentAxis,
@@ -48,6 +49,7 @@ public:
     void updateUI();
     void applyQuantitySpinboxes() const;
     void getPath(App::DocumentObject*& object, std::vector<std::string>& subnames) const;
+    bool getProjectPoint() const;
     bool getFlipVerticalAxis() const;
     bool getFlipTangentAxis() const;
     QComboBox* referenceCombo() const;
@@ -65,6 +67,9 @@ public:
         return verticalAxisWidget;
     }
 
+Q_SIGNALS:
+    void projectPointChanged(bool value);
+
 private:
     void updateVisibility();
     void updatePathButton();
@@ -78,6 +83,7 @@ private:
     App::PropertyLength* endOffsetProperty = nullptr;
     App::PropertyDistance* cyclicOffsetProperty = nullptr;
     App::PropertyBool* reversePathProperty = nullptr;
+    App::PropertyBool* projectPointProperty = nullptr;
     App::PropertyBool* alignProperty = nullptr;
     App::PropertyLinkSub* tangentAxisProperty = nullptr;
     App::PropertyBool* flipTangentAxisProperty = nullptr;

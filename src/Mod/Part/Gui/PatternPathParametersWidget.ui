@@ -158,6 +158,16 @@
    <item row="13" column="1">
     <widget class="QComboBox" name="referenceCombo"/>
    </item>
+   <item row="14" column="0" colspan="2">
+    <widget class="QCheckBox" name="projectPoint">
+     <property name="toolTip">
+      <string>Keeps the offset between the reference point and the closest point on the path</string>
+     </property>
+     <property name="text">
+      <string>Project point</string>
+     </property>
+    </widget>
+   </item>
   </layout>
  </widget>
  <customwidgets>

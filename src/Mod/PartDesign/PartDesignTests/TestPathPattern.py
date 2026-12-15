@@ -95,6 +95,31 @@ class TestPathPattern(unittest.TestCase):
             distance = min((s.CenterOfMass - target.Point).Length for s in pattern.Shape.Solids)
             self.assertLess(distance, 1e-7)
 
+    def testProjectPointRotatesOffsetOnCircle(self):
+        body = self.doc.addObject("PartDesign::Body", "Body")
+        path = body.newObject("PartDesign::Feature", "Path")
+        path.Shape = Part.makeCircle(10)
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        box.Length = box.Width = box.Height = 2
+        box.Placement = FreeCAD.Placement(FreeCAD.Vector(13, -1, 0), FreeCAD.Rotation())
+        self.doc.recompute()
+
+        pattern = body.newObject("PartDesign::PathPattern", "PathPattern")
+        pattern.Originals = [box]
+        pattern.Path = (path, ["Edge1"])
+        pattern.ReferenceMode = "All features"
+        pattern.ProjectPoint = True
+        pattern.Align = True
+        pattern.Count = 4
+        self.doc.recompute()
+
+        self.assertEqual(pattern.getStatusString(), "Valid")
+        self.assertEqual(len(pattern.Shape.Solids), 4)
+        for x, y in ((14, 0), (0, 14), (-14, 0), (0, -14)):
+            expected = FreeCAD.Vector(x, y, 1)
+            distance = min((s.CenterOfMass - expected).Length for s in pattern.Shape.Solids)
+            self.assertLess(distance, 1e-7)
+
     def testSubShapeBinderCanProvidePath(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         path = body.newObject("PartDesign::Feature", "Path")
