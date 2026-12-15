@@ -70,14 +70,18 @@
 #include <GeomConvert.hxx>
 #include <GeomFill_BezierCurves.hxx>
 #include <GeomFill_BSplineCurves.hxx>
+#include <NCollection_IndexedMap.hxx>
 #include <Precision.hxx>
 #include <ShapeAnalysis_FreeBounds.hxx>
 #include <ShapeBuild_ReShape.hxx>
+#include <ShapeBuild_Vertex.hxx>
 #include <ShapeConstruct_Curve.hxx>
 #include <ShapeUpgrade_ShellSewing.hxx>
 #include <TopTools_HSequenceOfShape.hxx>
 #include <ShapeFix_Shape.hxx>
 #include <ShapeFix_ShapeTolerance.hxx>
+#include <TopTools_ShapeMapHasher.hxx>
+#include <gp_Circ.hxx>
 #include <gp_Pln.hxx>
 
 #include <boost/algorithm/string/predicate.hpp>
@@ -2701,6 +2705,73 @@ TopoShape& TopoShape::makeElementOffsetFace(
     return makeElementCompound(res, "", SingleShapeCompoundCreationPolicy::returnShape);
 }
 
+static TopoShape makeOffsetShapeWithoutTinyJoins(
+    const TopoShape& source,
+    BRepOffsetAPI_MakeOffsetFix& maker,
+    const char* op
+)
+{
+    const auto& result = maker.Shape();
+    NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> resultEdges;
+    TopExp::MapShapes(result, TopAbs_EDGE, resultEdges);
+    NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> sourceVertices;
+    TopExp::MapShapes(source.getShape(), TopAbs_VERTEX, sourceVertices);
+
+    Handle(ShapeBuild_ReShape) reshape = new ShapeBuild_ReShape;
+    bool changed = false;
+    for (const auto& sourceVertex : sourceVertices) {
+        for (const auto& generated : maker.Generated(sourceVertex)) {
+            if (!resultEdges.Contains(generated)) {
+                continue;
+            }
+            const auto& edge = TopoDS::Edge(generated);
+            if (!BRep_Tool::IsGeometric(edge)) {
+                continue;
+            }
+            const BRepAdaptor_Curve curve(edge);
+            const double angle = curve.LastParameter() - curve.FirstParameter();
+            // At nearly tangent corners, OCCT can insert a round join that is too short
+            // for a sweep. Limit the repair by both the turn and the length of the join.
+            if (curve.GetType() != GeomAbs_Circle || angle > 1.0e-5
+                || curve.Circle().Radius() * angle > 10.0 * Precision::Approximation()) {
+                continue;
+            }
+            TopoDS_Vertex first;
+            TopoDS_Vertex last;
+            TopExp::Vertices(edge, first, last);
+            if (first.IsNull() || last.IsNull() || first.IsSame(last) || reshape->IsRecorded(first)
+                || reshape->IsRecorded(last)) {
+                continue;
+            }
+            const auto vertex = ShapeBuild_Vertex().CombineVertex(first, last);
+            reshape->Replace(first, vertex.Oriented(first.Orientation()));
+            reshape->Replace(last, vertex.Oriented(last.Orientation()));
+            reshape->Remove(edge);
+            changed = true;
+        }
+    }
+    if (!changed) {
+        return source.makeElementShape(maker, op);
+    }
+
+    const auto repaired = reshape->Apply(result);
+    if (repaired.IsNull() || !BRepCheck_Analyzer(repaired).IsValid()) {
+        return source.makeElementShape(maker, op);
+    }
+    for (TopExp_Explorer wire(repaired, TopAbs_WIRE); wire.More(); wire.Next()) {
+        if (!BRep_Tool::IsClosed(wire.Current())) {
+            return source.makeElementShape(maker, op);
+        }
+    }
+
+    TopTools_ListOfShape arguments;
+    arguments.Append(source.getShape());
+    Handle(BRepTools_History) history = new BRepTools_History(arguments, maker);
+    history->Merge(reshape->History());
+    return TopoShape(0, source.Hasher)
+        .makeShapeWithElementMap(repaired, MapperHistory(history), {source}, op);
+}
+
 TopoShape& TopoShape::makeElementOffset2D(
     const TopoShape& shape,
     double offset,
@@ -2855,9 +2926,12 @@ TopoShape& TopoShape::makeElementOffset2D(
                 FC_THROWM(NullShapeException, "makeOffset2D: result of offsetting is null!");
             }
 
+            offsetShape = joinType == JoinType::arc && allowOpenResult == OpenResult::noOpenResult
+                ? makeOffsetShapeWithoutTinyJoins(shape, mkOffset, op)
+                : shape.makeElementShape(mkOffset, op);
             // Copying shape to fix strange orientation behavior, OCC7.0.0. See bug #2699
             //  https://tracker.freecad.org/view.php?id=2699
-            offsetShape = shape.makeElementShape(mkOffset, op).makeElementCopy();
+            offsetShape = offsetShape.makeElementCopy();
         }
         else {
             offsetShape = TopoShape(Tag, Hasher)
@@ -4997,7 +5071,37 @@ TopoShape& TopoShape::makeElementFace(
 
         ShapeFix_Shape fixer(getShape());
         fixer.Perform();
-        setShape(fixer.Shape(), false);
+        if (plane && elementMapPolicy == ElementMapPolicy::Propagate) {
+            // Planar repair can reorder the wire. Follow the repair history so
+            // existing names stay on the boundary elements they referenced.
+            const TopoShape original(*this);
+            const MapperHistory mapper(fixer);
+            makeShapeWithElementMap(fixer.Shape(), mapper, {original}, op);
+            for (const auto type : {TopAbs_VERTEX, TopAbs_EDGE, TopAbs_FACE}) {
+                const auto count = static_cast<int>(original.countSubShapes(type));
+                const auto& nameType = shapeName(type);
+                for (int i = 1; i <= count; ++i) {
+                    const auto& modified = mapper.modified(original.getSubShape(type, i));
+                    if (modified.size() != 1 || modified.front().ShapeType() != type) {
+                        continue;
+                    }
+                    const int index = findShape(modified.front());
+                    if (!index) {
+                        continue;
+                    }
+                    const auto from = Data::IndexedName::fromConst(nameType.c_str(), i);
+                    const auto to = Data::IndexedName::fromConst(nameType.c_str(), index);
+                    bool replace = true;
+                    for (const auto& [name, sids] : original.getElementMappedNames(from)) {
+                        ensureElementMap()->setElementName(to, name, Tag, &sids, replace);
+                        replace = false;
+                    }
+                }
+            }
+        }
+        else {
+            setShape(fixer.Shape(), false);
+        }
 
         if (!isValid()) {
             FC_WARN("makeElementFace: resulting face is invalid");

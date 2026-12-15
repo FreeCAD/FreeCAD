@@ -85,6 +85,37 @@ class TestSubShapeBinder(unittest.TestCase):
 
         self.assertAlmostEqual(binder.Shape.Length, 80)
 
+    def testArcOffsetAtNearlyTangentCorners(self):
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        corners = (
+            (42.8 - 3.18, 23.81, 4.8e-6, math.pi / 2),
+            (-42.8 + 3.18, 23.81, math.pi / 2, math.pi),
+            (-42.8 + 3.18, -23.81, math.pi + 1.3e-6, 3 * math.pi / 2),
+            (42.8 - 3.18, -23.81, 3 * math.pi / 2, 2 * math.pi),
+        )
+        arcs = [
+            Part.ArcOfCircle(
+                Part.Circle(Base.Vector(x, y, 0), Base.Vector(0, 0, 1), 3.18), start, end
+            )
+            for x, y, start, end in corners
+        ]
+        geometry = []
+        for arc, following in zip(arcs, arcs[1:] + arcs[:1]):
+            geometry.extend((arc, Part.LineSegment(arc.EndPoint, following.StartPoint)))
+        sketch.addGeometry(geometry, False)
+
+        binder = body.newObject("PartDesign::SubShapeBinder", "Binder")
+        binder.Support = sketch
+        binder.Offset = 0.5
+        self.Doc.recompute()
+
+        shape = binder.Shape
+        self.assertEqual(len(shape.Edges), 8)
+        self.assertEqual(len(shape.Faces), 1)
+        self.assertTrue(shape.Wires[0].isClosed())
+        shape.check(True)
+
     def testBinderBeforeOrAfterPad(self):
         """Test case for PR #8763"""
         body = self.Doc.addObject("PartDesign::Body", "Body")
