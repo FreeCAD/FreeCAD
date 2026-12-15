@@ -690,7 +690,7 @@ def makePanelCut(panel, name=None):
         "Part::FeaturePython",
         baseClassName="PanelCut",
         internalName="PanelCut",
-        defaultLabel=name if name else translate("Arch", f"View of {panel.Label}"),
+        defaultLabel=name if name else translate("Arch", "View of {0}").format(panel.Label),
         moduleName="ArchPanel",
         viewProviderName="ViewProviderPanelCut",
     )
