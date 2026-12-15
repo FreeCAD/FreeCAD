@@ -346,7 +346,11 @@ class _ArchSchedule:
                 objs = self.expandArrays(objs)
                 # Remove included objects (e.g. walls that are part of another wall,
                 # base geometry, etc)
-                objs = Arch.pruneIncluded(objs, strict=True, silent=True)
+                pruned = Arch.pruneIncluded(objs, strict=True, silent=True)
+                # Merged elements, such as a wall added as a component of another wall,
+                # are pruned above but are still elements of their own
+                merged = [o for o in objs if o not in pruned and self.isMergedElement(o, objs)]
+                objs = pruned + merged
                 # Remove all schedules and spreadsheets:
                 objs = [
                     o for o in objs if Draft.get_type(o) not in ["Schedule", "Spreadsheet::Sheet"]
@@ -686,6 +690,20 @@ class _ArchSchedule:
                 elementCount += o.Count
 
         return elementCount
+
+    def isMergedElement(self, obj, objs):
+        """Checks whether an object is merged into an element of the same type
+
+        Objects merged into another object (e.g. a wall added as a component of
+        another wall) are pruned from a schedule as included geometry, but they
+        are architectural elements of their own and belong in the schedule.
+        """
+        import Draft
+
+        objtype = Draft.get_type(obj)
+        if not objtype:
+            return False
+        return any(parent in objs and Draft.get_type(parent) == objtype for parent in obj.InList)
 
     def expandArrays(self, objs):
         """Expands array elements in the given list of objects"""

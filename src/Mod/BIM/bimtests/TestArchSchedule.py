@@ -20,10 +20,29 @@
 ################################################################################
 
 import Arch
+import FreeCAD
 from bimtests import TestArchBase
 
 
 class TestArchSchedule(TestArchBase.TestArchBase):
+
+    def test_schedule_includes_merged_walls(self):
+        """A wall merged into another wall is still part of the schedule."""
+        wall1 = Arch.makeWall(None, length=4000, width=200, height=3000)
+        wall2 = Arch.makeWall(None, length=2000, width=200, height=3000)
+        wall2.Placement.Base = FreeCAD.Vector(4000, 0, 0)
+        wall1.Additions = [wall2]
+        self.document.recompute()
+
+        schedule = Arch.makeSchedule()
+        schedule.Operation = ["Wall length"]
+        schedule.Value = ["Length"]
+        schedule.Unit = ["m"]
+        schedule.Objects = [""]
+        schedule.Filter = [""]
+        self.document.recompute()
+
+        self.assertEqual(schedule.Proxy.data.get("B2"), "6.0")
 
     def test_makeSchedule(self):
         """Test the makeSchedule function."""
