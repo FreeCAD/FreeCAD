@@ -180,10 +180,6 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
         modeConnection = owner->signalChanged.connect(
             [this, owner](const App::DocumentObject&, const App::Property& property) {
                 if (&property == &owner->TransformMode) {
-                    auto* extension = getObject()->getExtension<Part::PatternReferenceExtension>();
-                    if (!patternUsesFeatures() && extension->ReferenceMode.isValue("All features")) {
-                        extension->ReferenceMode.setValue(static_cast<long>(ReferenceType::Origin));
-                    }
                     updateReferenceCombo();
                 }
             }
@@ -495,6 +491,7 @@ void TaskPatternParameters::enterReferenceSelectionMode()
         return;
     }
 
+    restoreFinalResult = getTopTransformedView()->isVisible();
     hideObject();  // Hide the pattern feature itself
     showBase();    // Show the base features/body
     Gui::Selection().clearSelection();
@@ -540,9 +537,11 @@ void TaskPatternParameters::enterReferenceSelectionMode()
 
 void TaskPatternParameters::exitReferenceSelectionMode()
 {
+    if (selectionMode == SelectionMode::Reference && restoreFinalResult && getTopTransformedView()) {
+        showObject();
+    }
     exitSelectionMode();
 
-    hideBase();
     Gui::getMainWindow()->showMessage(QString());
     clearActiveDirectionWidget();
 }
@@ -554,7 +553,6 @@ void TaskPatternParameters::cancelPatternSelection()
 {
     if (selectionMode == SelectionMode::Reference) {
         exitReferenceSelectionMode();
-        showObject();
     }
 }
 

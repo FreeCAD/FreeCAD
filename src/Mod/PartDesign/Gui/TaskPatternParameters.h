@@ -102,6 +102,7 @@ private:
 
     Base::Vector3d getStartPoint() const;
 
+    bool restoreFinalResult = false;
     fastsignals::scoped_connection modeConnection;
     std::unique_ptr<Ui_TaskPatternParameters> ui;
     std::unique_ptr<PartGui::PatternInstanceControls> instanceControls;

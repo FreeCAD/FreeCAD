@@ -39,8 +39,10 @@
 #include <Gui/Selection/Selection.h>
 #include <Gui/Command.h>
 #include <Gui/Tools.h>
+#include <Mod/Part/App/PatternReferenceExtension.h>
 #include <Mod/PartDesign/App/Body.h>
 #include <Mod/PartDesign/App/FeatureAddSub.h>
+#include <Mod/PartDesign/App/FeatureMultiTransform.h>
 #include <Mod/PartDesign/App/FeatureTransformed.h>
 
 #include "ui_TaskTransformedParameters.h"
@@ -310,6 +312,14 @@ bool TaskTransformedParameters::isEnabledTransaction() const
     return enableTransaction;
 }
 
+void TaskTransformedParameters::setDefaultReference(App::DocumentObject* pattern, bool usesFeatures)
+{
+    if (pattern->getExtension<Part::PatternReferenceExtension>()) {
+        const char* center = usesFeatures ? "All features" : "Whole body";
+        FCMD_OBJ_CMD(pattern, "ReferenceMode = '" << center << "'");
+    }
+}
+
 void TaskTransformedParameters::onModeChanged(int mode_id)
 {
     if (mode_id < 0) {
@@ -317,10 +327,28 @@ void TaskTransformedParameters::onModeChanged(int mode_id)
     }
 
     auto pcTransformed = getObject<PartDesign::Transformed>();
-    pcTransformed->TransformMode.setValue(mode_id);
-
     using Mode = PartDesign::Transformed::Mode;
     Mode const mode = static_cast<Mode>(mode_id);
+
+    // Update every pattern, including MultiTransform steps whose panel is closed.
+    if (pcTransformed->TransformMode.getValue() != mode_id) {
+        const auto updateCenter = [mode](App::DocumentObject* pattern) {
+            auto* ref = pattern ? pattern->getExtension<Part::PatternReferenceExtension>() : nullptr;
+            const bool usesFeatures = mode == Mode::Features;
+            if (ref && ref->ReferenceMode.isValue(usesFeatures ? "Whole body" : "All features")) {
+                setDefaultReference(pattern, usesFeatures);
+            }
+        };
+        if (auto* multi = freecad_cast<PartDesign::MultiTransform*>(pcTransformed)) {
+            for (auto* step : multi->Transformations.getValues()) {
+                updateCenter(step);
+            }
+        }
+        else {
+            updateCenter(pcTransformed);
+        }
+    }
+    pcTransformed->TransformMode.setValue(mode_id);
 
     ui->groupFeatureList->setEnabled(mode == Mode::Features);
     if (mode == Mode::WholeShape) {
