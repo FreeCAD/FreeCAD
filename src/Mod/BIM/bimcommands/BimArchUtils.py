@@ -83,18 +83,8 @@ class Arch_Add:
                 FreeCADGui.doCommand(
                     "Arch.addComponents(" + ss + ",FreeCAD.ActiveDocument." + host.Name + ")"
                 )
-                if Draft.getType(host) == "Wall":
-                    # Record the wall shape and the window's Hosts change in one undo step.
-                    doc = FreeCAD.ActiveDocument
-                    try:
-                        doc.recompute()
-                    except Exception:
-                        doc.abortTransaction()
-                        raise
-                    doc.commitTransaction()
-                    return
-        FreeCAD.ActiveDocument.commitTransaction()
         FreeCAD.ActiveDocument.recompute()
+        FreeCAD.ActiveDocument.commitTransaction()
 
 
 class Arch_Remove:
