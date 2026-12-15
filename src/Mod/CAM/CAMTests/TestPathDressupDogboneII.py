@@ -665,3 +665,33 @@ class TestDressupDogboneII(PathTestUtils.PathTestBase):
         link = Path.Command("G1X-1Y-1")
         link.Annotations = {"type": "linking"}
         self.assertEqual(bones([link]), bones(plunge))
+
+
+class TestDressupDogboneIICreate(PathTestUtils.PathTestBase):
+    """Verify headless App-level DogboneII.Create replaces base op in Job.Operations."""
+
+    def setUp(self):
+        import Part
+        import Path.Main.Job as PathJob
+
+        self.doc = FreeCAD.newDocument("TestDressupDogboneIICreate")
+        box = self.doc.addObject("Part::Feature", "Box")
+        box.Shape = Part.makeBox(20, 20, 10)
+        self.doc.recompute()
+        self.job = PathJob.Create("Job", [box], None)
+
+    def tearDown(self):
+        FreeCAD.closeDocument(self.doc.Name)
+
+    def test_create_replaces_base_in_job_operations(self):
+        import Path.Op.Profile as PathProfile
+
+        self.assertFalse(FreeCAD.GuiUp)
+        op1 = PathProfile.Create("ProfileFirst", parentJob=self.job)
+        op2 = PathProfile.Create("ProfileSecond", parentJob=self.job)
+        self.doc.recompute()
+
+        dressup = Path.Dressup.DogboneII.Create(op1)
+        self.doc.recompute()
+
+        self.assertEqual(self.job.Operations.Group, [dressup, op2])
