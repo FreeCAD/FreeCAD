@@ -28,6 +28,7 @@ import FreeCADGui
 import Path
 import Path.Main.Gui.JobDlg as PathJobDlg
 import Path.Main.Job as PathJob
+import Path.Main.Stock as PathStock
 import json
 import os
 
@@ -172,13 +173,13 @@ class CommandJobTemplateExport:
         stockAttrs = None
         if dialog:
             if dialog.includeStock():
-                stockAttrs = PathJob.stockTemplateAttrs(
-                    job,
+                stockAttrs = PathStock.TemplateAttributes(
+                    job.Stock,
                     dialog.includeStockExtent(),
                     dialog.includeStockPlacement(),
                 )
         else:
-            stockAttrs = PathJob.stockTemplateAttrs(job)
+            stockAttrs = PathStock.TemplateAttributes(job.Stock)
         if stockAttrs:
             attrs[PathJob.JobTemplate.Stock] = stockAttrs
 
@@ -198,7 +199,6 @@ class CommandJobTemplateExport:
             attrs[PathJob.JobTemplate.SetupSheet] = setupSheetAttrs
 
         encoded = job.Proxy.setupSheet.encodeTemplateAttributes(attrs)
-
         # write template
         with open(str(path), "w") as fp:
             json.dump(encoded, fp, sort_keys=True, indent=2)

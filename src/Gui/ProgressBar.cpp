@@ -240,10 +240,6 @@ void SequencerBar::nextStep(bool canAbort)
 
 void SequencerBar::setProgress(size_t step)
 {
-    if (d->measureTime.elapsed() < d->bar->minimumDuration()) {
-        return;
-    }
-
     QThread* currentThread = QThread::currentThread();
     QThread* thr = d->bar->thread();  // this is the main thread
     if (thr != currentThread) {

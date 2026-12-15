@@ -462,13 +462,12 @@ class PathGeometryGenerator:
 
 
 class ProcessSelectedFaces:
-    """ProcessSelectedFaces(op, obj) class.
-    This class processes the `obj.Base` object for selected geometery, taking it, the model and
-    the stock from op, the operation's proxy: in its work plane's frame while it executes.
+    """ProcessSelectedFaces(JOB, obj) class.
+    This class processes the `obj.Base` object for selected geometery.
     Calling the preProcessModel(module) method returns
     two compound objects as a tuple: (FACES, VOIDS) or False."""
 
-    def __init__(self, op, obj):
+    def __init__(self, JOB, obj):
         self.modelSTLs = []
         self.profileShapes = []
         self.tempGroup = False
@@ -485,7 +484,7 @@ class ProcessSelectedFaces:
             + "\n"
         )
         self.msgNoFaces += " " + translate("PathSurfaceSupport", "Ignoring selected faces.") + "\n"
-        self.op = op
+        self.JOB = JOB
         self.obj = obj
         self.profileEdges = "None"
 
@@ -493,7 +492,7 @@ class ProcessSelectedFaces:
             self.profileEdges = obj.ProfileEdges
 
         # Setup STL, model type, and bound box containers for each model in Job
-        for m in range(0, len(op.model)):
+        for m in range(0, len(JOB.Model.Group)):
             self.modelSTLs.append(False)
             self.profileShapes.append(False)
 
@@ -531,7 +530,7 @@ class ProcessSelectedFaces:
         VOIDS = []
         fShapes = []
         vShapes = []
-        GRP = self.op.model
+        GRP = self.JOB.Model.Group
         lenGRP = len(GRP)
         proceed = False
 
@@ -572,7 +571,7 @@ class ProcessSelectedFaces:
                 if self.obj.BoundBox == "BaseBoundBox":
                     base = GRP[m]
                 elif self.obj.BoundBox == "Stock":
-                    base = self.op.stock
+                    base = self.JOB.Stock
 
                 pPEB = self._preProcessEntireBase(base, m)
                 if pPEB is False:
@@ -638,18 +637,18 @@ class ProcessSelectedFaces:
 
     def _identifyFacesAndVoids(self, F, V):
         TUPS = []
-        GRP = self.op.model
+        GRP = self.JOB.Model.Group
         lenGRP = len(GRP)
         hasFace = False
         hasVoid = False
 
         # Separate selected faces into (base, face) tuples and flag model(s) for STL creation
-        for bs, SBS in self.op.baseShapes(self.obj):
+        for bs, SBS in self.obj.Base:
             for sb in SBS:
                 # Flag model for STL creation
                 mdlIdx = None
                 for m in range(0, lenGRP):
-                    if bs == GRP[m]:
+                    if bs is GRP[m]:
                         self.modelSTLs[m] = True
                         mdlIdx = m
                         break
@@ -930,11 +929,11 @@ class ProcessSelectedFaces:
     def _calculateOffsetValue(self, isHole, isVoid=False):
         """_calculateOffsetValue(self.obj, isHole, isVoid) ... internal function.
         Calculate the offset for the Path.Area() function."""
-        JOB = PathUtils.findParentJob(self.obj)
+        self.JOB = PathUtils.findParentJob(self.obj)
         # We need to offset by at least our linear tessellation deflection
         # (default GeometryTolerance / 4) to avoid false retracts at the
         # boundaries.
-        tolrnc = max(JOB.GeometryTolerance.Value / 10.0, self.obj.LinearDeflection.Value)
+        tolrnc = max(self.JOB.GeometryTolerance.Value / 10.0, self.obj.LinearDeflection.Value)
 
         if isVoid is False:
             if isHole is True:
@@ -1151,25 +1150,25 @@ def getSliceFromEnvelope(env):
     return tf
 
 
-def _prepareModelSTLs(self, obj, m, ocl):
+def _prepareModelSTLs(self, JOB, obj, m, ocl):
     """Tessellate model shapes or copy existing meshes into ocl.STLSurf
     objects"""
     if self.modelSTLs[m] is True:
-        model = self.model[m]
+        model = JOB.Model.Group[m]
         self.modelSTLs[m] = _makeSTL(model, obj, ocl, self.modelTypes[m])
 
 
-def _makeSafeSTL(self, obj, mdlIdx, faceShapes, voidShapes, ocl):
-    """_makeSafeSTL(obj, mdlIdx, faceShapes, voidShapes)...
+def _makeSafeSTL(self, JOB, obj, mdlIdx, faceShapes, voidShapes, ocl):
+    """_makeSafeSTL(JOB, obj, mdlIdx, faceShapes, voidShapes)...
     Creates and OCL.stl object with combined data with waste stock,
     model, and avoided faces.  Travel lines can be checked against this
     STL object to determine minimum travel height to clear stock and model."""
     Path.Log.debug("_makeSafeSTL()")
 
     fuseShapes = []
-    Mdl = self.model[mdlIdx]
+    Mdl = JOB.Model.Group[mdlIdx]
     mBB = Mdl.Shape.BoundBox
-    sBB = self.stock.Shape.BoundBox
+    sBB = JOB.Stock.Shape.BoundBox
 
     # add Model shape to safeSTL shape
     fuseShapes.append(Mdl.Shape)
@@ -1200,7 +1199,7 @@ def _makeSafeSTL(self, obj, mdlIdx, faceShapes, voidShapes, ocl):
                 Path.Log.error(str(eee))
 
         if cont:
-            stckWst = self.stock.Shape.cut(envBB)
+            stckWst = JOB.Stock.Shape.cut(envBB)
             if obj.BoundaryAdjustment > 0.0:
                 cmpndFS = Part.makeCompound(faceShapes)
                 baBB = PathUtils.getEnvelope(
@@ -1216,11 +1215,11 @@ def _makeSafeSTL(self, obj, mdlIdx, faceShapes, voidShapes, ocl):
     else:
         # If boundbox is Job.Stock, add hidden pad under stock as base plate
         toolDiam = self.cutter.getDiameter()
-        zMin = self.stock.Shape.BoundBox.ZMin
-        xMin = self.stock.Shape.BoundBox.XMin - toolDiam
-        yMin = self.stock.Shape.BoundBox.YMin - toolDiam
-        bL = self.stock.Shape.BoundBox.XLength + (2 * toolDiam)
-        bW = self.stock.Shape.BoundBox.YLength + (2 * toolDiam)
+        zMin = JOB.Stock.Shape.BoundBox.ZMin
+        xMin = JOB.Stock.Shape.BoundBox.XMin - toolDiam
+        yMin = JOB.Stock.Shape.BoundBox.YMin - toolDiam
+        bL = JOB.Stock.Shape.BoundBox.XLength + (2 * toolDiam)
+        bW = JOB.Stock.Shape.BoundBox.YLength + (2 * toolDiam)
         bH = 1.0
         crnr = FreeCAD.Vector(xMin, yMin, zMin - 1.0)
         B = Part.makeBox(bL, bW, bH, crnr, FreeCAD.Vector(0, 0, 1))

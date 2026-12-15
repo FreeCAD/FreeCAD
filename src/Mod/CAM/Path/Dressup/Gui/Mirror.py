@@ -22,7 +22,6 @@ import Constants
 import FreeCAD
 import FreeCADGui
 import Path
-import Path.Base.Util as PathUtil
 import Path.Dressup.Utils as PathDressup
 from PathScripts import PathUtils
 
@@ -167,15 +166,13 @@ class ObjectDressup:
         offsetY = obj.Offset.y
         offsetZ = obj.Offset.z
         if bb:
-            # in the base operation's frame, as the path is
-            center = PathUtil.workplaneForOp(obj).inverse().multVec(bb.Center)
             if obj.MirrorAxis == "Y":
-                offsetX += 2 * center.x
+                offsetX += 2 * bb.Center.x
             elif obj.MirrorAxis == "X":
-                offsetY += 2 * center.y
+                offsetY += 2 * bb.Center.y
             else:
-                offsetX += 2 * center.x
-                offsetY += 2 * center.y
+                offsetX += 2 * bb.Center.x
+                offsetY += 2 * bb.Center.y
 
         commands = obj.Base.Path.Commands
         for cmd in commands:

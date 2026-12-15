@@ -1087,13 +1087,12 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
         self.obj.Locations = locations
 
     def addLocation(self):
-        self.getPoint.getPoint(self.addLocationAt, frame=PathUtil.workplaneForOp(self.obj))
+        self.getPoint.getPoint(self.addLocationAt)
 
     def addLocationAt(self, point, obj):
         if point:
             locations = self.obj.Locations
-            # the point is the document's, the locations are in the operation's frame
-            locations.append(PathUtil.workplaneForOp(self.obj).inverse().multVec(point))
+            locations.append(point)
             self.obj.Locations = locations
             FreeCAD.ActiveDocument.recompute()
 
@@ -1104,13 +1103,11 @@ class TaskPanelBaseLocationPage(TaskPanelPage):
             self.editRow = row
             x = self.formLoc.baseList.item(row, 0).data(self.DataLocation)
             y = self.formLoc.baseList.item(row, 1).data(self.DataLocation)
-            frame = PathUtil.workplaneForOp(self.obj)
-            start = frame.multVec(FreeCAD.Vector(x, y, 0))
-            self.getPoint.getPoint(self.editLocationAt, start, frame)
+            start = FreeCAD.Vector(x, y, 0)
+            self.getPoint.getPoint(self.editLocationAt, start)
 
     def editLocationAt(self, point, obj):
         if point:
-            point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
             self.formLoc.baseList.item(self.editRow, 0).setData(self.DataLocation, point.x)
             self.formLoc.baseList.item(self.editRow, 1).setData(self.DataLocation, point.y)
             self.updateLocations()
@@ -1249,11 +1246,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
             combo.addItem(translate("CAM_Operation", "None (Job XY)"), "")
             job = PathUtils.findParentJob(obj)
             group = getattr(job, "Workplanes", None) if job else None
-            # the Job's zero is what None measures from: offered only to an operation already on it
-            zero = getattr(job, "Zero", None) if job else None
             for workplane in getattr(group, "Group", []) or []:
-                if workplane == zero and getattr(obj, "Workplane", None) != zero:
-                    continue
                 combo.addItem(workplane.Label, workplane.Name)
         finally:
             combo.blockSignals(False)

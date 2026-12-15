@@ -28,7 +28,6 @@ import Part
 import Path
 import Path.Main.Job as PathJob
 import Path.Main.Stock as PathStock
-import Path.Main.Workplane as PathWorkplane
 from CAMTests.PathTestUtils import PathTestBase
 
 try:
@@ -77,12 +76,16 @@ def _make_tapered_part(doc, length=40.0, r0=8.0, r1=12.0, axis="X"):
 def _setup_cyl_stock_along_axis(job, radius, length, axis):
     """Replace the Job's stock with a CreateCylinder oriented along axis."""
     if axis == "X":
-        placement = FreeCAD.Placement(FreeCAD.Vector(-length / 2.0, 0, 0), FreeCAD.Rotation())
+        placement = FreeCAD.Placement(
+            FreeCAD.Vector(-length / 2.0, 0, 0),
+            FreeCAD.Rotation(FreeCAD.Vector(0, 1, 0), 90.0),
+        )
     else:
-        placement = FreeCAD.Placement(FreeCAD.Vector(0, -length / 2.0, 0), FreeCAD.Rotation())
-    new_stock = PathStock.CreateCylinder(
-        job, radius=radius, height=length, placement=placement, axis=axis
-    )
+        placement = FreeCAD.Placement(
+            FreeCAD.Vector(0, -length / 2.0, 0),
+            FreeCAD.Rotation(FreeCAD.Vector(1, 0, 0), -90.0),
+        )
+    new_stock = PathStock.CreateCylinder(job, radius=radius, height=length, placement=placement)
     # Drop the auto-created stock; install ours.
     if job.Stock and job.Stock is not new_stock:
         try:
@@ -384,7 +387,7 @@ class TestPathRotarySurface(PathTestBase):
 
     def test10_centerline_feed_clamp_logs(self):
         """rotary_spiral.generate logs when the rotary feed is clamped."""
-        from Path.Base.Generator import rotary_spiral
+        import Path.Base.Generator.rotary_spiral as rotary_spiral
 
         # 12-step grid, all radii ~0.5 mm — small enough that the
         # effective rotary feed F * 360/(2π·r) blows past max_feed.
@@ -488,17 +491,3 @@ class TestPathRotarySurface(PathTestBase):
         # produce F values spanning at least a 1.2x ratio between
         # smallest-radius and largest-radius cuts.
         self.assertGreater(max(feeds) / max(min(feeds), 1e-6), 1.2)
-
-    def test15_on_a_work_plane(self):
-        """The rotary axis is the work plane's X, not the Job's."""
-        job, _ = self._build_job(axis="X")
-        op = self._build_op(job, axis="X")
-        self.doc.recompute()
-        before = [c.toGCode() for c in op.Path.Commands]
-
-        plane = FreeCAD.Placement(FreeCAD.Vector(10, 5, -7), FreeCAD.Rotation())
-        for obj in job.Model.Group + [job.Stock]:
-            obj.Placement = plane.multiply(obj.Placement)
-        op.Workplane = PathWorkplane.createWorkplane(job, placement=plane)
-        self.doc.recompute()
-        self.assertEqual([c.toGCode() for c in op.Path.Commands], before)

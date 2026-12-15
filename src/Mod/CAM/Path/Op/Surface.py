@@ -732,10 +732,14 @@ class ObjectSurface(PathOp.ObjectOp):
         elif self.job:
             if hasattr(obj, "BoundBox"):
                 if obj.BoundBox == "BaseBoundBox":
-                    shapes = [self.shapeToFrame(model.Shape) for model in self.job.Model.Group]
-                    obj.OpFinalDepth = min(shape.BoundBox.ZMin for shape in shapes)
+                    models = self.job.Model.Group
+                    zmin = models[0].Shape.BoundBox.ZMin
+                    for M in models:
+                        zmin = min(zmin, M.Shape.BoundBox.ZMin)
+                    obj.OpFinalDepth = zmin
                 if obj.BoundBox == "Stock":
-                    obj.OpFinalDepth = self.shapeToFrame(self.job.Stock.Shape).BoundBox.ZMin
+                    models = self.job.Stock
+                    obj.OpFinalDepth = self.job.Stock.Shape.BoundBox.ZMin
 
     def opExecute(self, obj):
         """opExecute(obj) ... process surface operation"""
@@ -783,7 +787,7 @@ class ObjectSurface(PathOp.ObjectOp):
         if JOB is None:
             Path.Log.error(translate("PathSurface", "No job"))
             return
-        self.stockZMin = self.stock.Shape.BoundBox.ZMin
+        self.stockZMin = JOB.Stock.Shape.BoundBox.ZMin
 
         # set cut mode; reverse as needed
         if obj.CutMode == "Climb":
@@ -886,7 +890,7 @@ class ObjectSurface(PathOp.ObjectOp):
                 modelVisibility.append(FreeCADGui.ActiveDocument.getObject(mNm).Visibility)
 
         # Setup STL, model type, and bound box containers for each model in Job
-        for model in self.model:
+        for model in JOB.Model.Group:
             self.modelSTLs.append(False)
             self.safeSTLs.append(False)
             self.profileShapes.append(False)
@@ -900,12 +904,12 @@ class ObjectSurface(PathOp.ObjectOp):
                     self.boundBoxes.append(model.Shape.BoundBox)
             elif obj.BoundBox == "Stock":
                 self.modelTypes.append("S")  # Solid
-                self.boundBoxes.append(self.stock.Shape.BoundBox)
+                self.boundBoxes.append(JOB.Stock.Shape.BoundBox)
 
         # ######  MAIN COMMANDS FOR OPERATION ######
 
         # Begin processing obj.Base data and creating GCode
-        PSF = PathSurfaceSupport.ProcessSelectedFaces(self, obj)
+        PSF = PathSurfaceSupport.ProcessSelectedFaces(JOB, obj)
         PSF.setShowDebugObjects(tempGroup, self.showDebugObjects)
         PSF.radius = self.radius
         PSF.depthParams = self.depthParams
@@ -918,10 +922,10 @@ class ObjectSurface(PathOp.ObjectOp):
             self.modelSTLs = PSF.modelSTLs
             self.profileShapes = PSF.profileShapes
 
-            for idx, model in enumerate(self.model):
+            for idx, model in enumerate(JOB.Model.Group):
                 Path.Log.debug(idx)
                 # Create OCL.stl model objects
-                PathSurfaceSupport._prepareModelSTLs(self, obj, idx, ocl)
+                PathSurfaceSupport._prepareModelSTLs(self, JOB, obj, idx, ocl)
 
                 if FACES[idx]:
                     Path.Log.debug("Working on Model.Group[{}]: {}".format(idx, model.Label))
@@ -935,7 +939,9 @@ class ObjectSurface(PathOp.ObjectOp):
                             )
                         )
                     # make stock-model-voidShapes STL model for avoidance detection on transitions
-                    PathSurfaceSupport._makeSafeSTL(self, obj, idx, FACES[idx], VOIDS[idx], ocl)
+                    PathSurfaceSupport._makeSafeSTL(
+                        self, JOB, obj, idx, FACES[idx], VOIDS[idx], ocl
+                    )
                     # Process model/faces - OCL objects must be ready
                     CMDS.extend(self._processCutAreas(JOB, obj, idx, FACES[idx], VOIDS[idx]))
                 else:

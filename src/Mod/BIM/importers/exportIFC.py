@@ -749,13 +749,7 @@ def export(exportList, filename, colors=None, preferences=None):
         if hasattr(obj, "Subtractions") and (shapetype in ["extrusion", "no shape"]):
             for o in obj.Subtractions + guests:
                 r2, p2, c2 = getRepresentation(
-                    ifcfile,
-                    context,
-                    o,
-                    subtraction=True,
-                    colors=colors,
-                    preferences=preferences,
-                    host=obj,
+                    ifcfile, context, o, subtraction=True, colors=colors, preferences=preferences
                 )
                 if preferences["DEBUG"]:
                     print("      subtracting ", c2, " : ", o.Label)
@@ -2026,7 +2020,6 @@ def getRepresentation(
     preferences=None,
     forceclone=False,
     skipshape=False,
-    host=None,
 ):
     """returns an IfcShapeRepresentation object or None. forceclone can be False (does nothing),
     "store" or True (stores the object as clone base) or a Placement (creates a clone)"""
@@ -2241,7 +2234,7 @@ def getRepresentation(
             if subtraction:
                 if hasattr(obj, "Proxy"):
                     if hasattr(obj.Proxy, "getSubVolume"):
-                        fcshape = obj.Proxy.getSubVolume(obj, host=host)
+                        fcshape = obj.Proxy.getSubVolume(obj)
             if not fcshape:
                 if obj.isDerivedFrom("Part::Feature"):
                     # if hasattr(obj,"Base") and hasattr(obj,"Additions")and hasattr(obj,"Subtractions"):

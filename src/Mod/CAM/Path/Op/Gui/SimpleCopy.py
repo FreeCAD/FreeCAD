@@ -95,12 +95,7 @@ class CommandPathSimpleCopy:
         )
         FreeCADGui.doCommand("obj.ToolController = Path.Base.Util.toolControllerForOp(sel[0])")
         FreeCADGui.doCommand("obj.CoolantMode = Path.Base.Util.coolantModeForOp(sel[0])")
-        # in the copy's own frame, which positions it
-        FreeCADGui.addModule("Path.Base.Util")
-        FreeCADGui.doCommand("frame = Path.Base.Util.workplaneForOp(obj).inverse()")
-        FreeCADGui.doCommand(
-            "paths = [PathUtils.applyPlacementToPath(frame * s.Placement, s.Path) for s in sel]"
-        )
+        FreeCADGui.doCommand("paths = [PathUtils.getPathWithPlacement(s) for s in sel]")
         FreeCADGui.doCommand("obj.Gcode = [c.toGCode() for path in paths for c in path.Commands]")
         FreeCADGui.doCommand("obj.ViewObject.Proxy.setDeleteObjectsOnReject(False)")
         FreeCAD.ActiveDocument.commitTransaction()

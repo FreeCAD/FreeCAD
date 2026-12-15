@@ -277,12 +277,10 @@ class PathDressupTagTaskPanel:
 
     def addNewTag(self):
         self.tags = self.getTags(True)
-        self.getPoint.getPoint(self.addNewTagAt, frame=PathUtil.workplaneForOp(self.obj))
+        self.getPoint.getPoint(self.addNewTagAt)
 
     def editTagAt(self, point, obj):
         Path.Log.track(point, obj)
-        if point:
-            point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
         if point and self.obj.Proxy.pointIsOnPath(self.obj, point):
             tags = []
             for i, (x, y, enabled) in enumerate(self.tags):
@@ -299,8 +297,7 @@ class PathDressupTagTaskPanel:
             x = item.data(self.DataX)
             y = item.data(self.DataY)
             z = item.data(self.DataZ)
-            frame = PathUtil.workplaneForOp(self.obj)
-            self.getPoint.getPoint(self.editTagAt, frame.multVec(FreeCAD.Vector(x, y, z)), frame)
+            self.getPoint.getPoint(self.editTagAt, FreeCAD.Vector(x, y, z))
 
     def editSelectedTag(self):
         self.editTag(self.form.lwTags.currentItem())
