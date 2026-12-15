@@ -45,7 +45,14 @@ from .importToolsFem import get_MaxDimElementFromList
 ENCODING_ASCII = "ASCII"
 ENCODING_HDF5 = "HDF5"
 
-FreeCAD_Group_Dimensions = {"Vertex": 0, "Edge": 1, "Face": 2, "Volume": 3}
+FreeCAD_Group_Dimensions = {
+    "Node": 0,
+    "Vertex": 0,
+    "0DElement": 0,
+    "Edge": 1,
+    "Face": 2,
+    "Volume": 3,
+}
 
 FreeCAD_to_Fenics_XDMF_dict = {
     ("Node", 1): ("Polyvertex", 1),
@@ -268,13 +275,15 @@ def write_fenics_mesh_xdmf(fem_mesh_obj, outputfile, group_values_dict={}, encod
 
     for g in gmshgroups:
         mesh_function_type = fem_mesh.getGroupElementType(g)
-        mesh_function_codim = dim_cell - FreeCAD_Group_Dimensions[mesh_function_type]
+        # groups of a type not listed above cover the whole mesh
+        mesh_function_dimension = FreeCAD_Group_Dimensions.get(mesh_function_type, dim_cell)
+        mesh_function_codim = dim_cell - mesh_function_dimension
         mesh_function_name = fem_mesh.getGroupName(g)
 
         Console.PrintMessage(
             f"group id: {g} (label: {mesh_function_name})"
             + f" with element type {mesh_function_type} and"
-            + " codim {mesh_function_codim}\n"
+            + f" codim {mesh_function_codim}\n"
         )
 
         mesh_function_grid = ET.SubElement(
