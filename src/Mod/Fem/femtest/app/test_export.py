@@ -88,9 +88,7 @@ class TestExportXDMF(unittest.TestCase):
 
     def test_export_mesh_with_node_group(self):
         """A group of nodes is written as its own grid."""
-        writeFenicsXDMF.write_fenics_mesh_xdmf(
-            self.mesh_obj, self.filename, {self.group: (1, 0)}
-        )
+        writeFenicsXDMF.write_fenics_mesh_xdmf(self.mesh_obj, self.filename, {self.group: (1, 0)})
 
         domain = ET.parse(self.filename).getroot().find("Domain")
         grids = {grid.get("Name"): grid for grid in domain.findall("Grid")}
