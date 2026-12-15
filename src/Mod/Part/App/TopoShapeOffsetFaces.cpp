@@ -24,17 +24,22 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <iostream>
 #include <limits>
+#include <exception>
 #include <numeric>
 #include <sstream>
 #include <string>
 #include <vector>
 
+#include <BRepCheck_Analyzer.hxx>
 #include <BRepLib.hxx>
+#include <BRepLib_CheckCurveOnSurface.hxx>
 #include <BRepLib_MakeEdge.hxx>
 #include <BRepOffset.hxx>
 #include <BRepOffset_Status.hxx>
 #include <BRepTools.hxx>
+#include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <Geom2d_Line.hxx>
 #include <GeomAPI.hxx>
@@ -278,7 +283,8 @@ Handle(
 constexpr double vertexOnCurveTolerance = 1e-6;
 // An edge whose new parameter range is shorter than this has collapsed.
 constexpr double collapsedRange = 1e-9;
-// A curve lies on a surface when its sample points are closer than this.
+// A curve lies on a surface when its sample points are closer than this. This is also the largest
+// edge tolerance the validation gate accepts.
 constexpr double maxEdgeTolerance = 1e-4;
 // Tangent normals of two faces at a vertex are one normal when they are parallel to this angle.
 constexpr double parallelAngle = 1e-3;
@@ -1220,6 +1226,130 @@ GeomAbs_Shape OffsetFacesModification::Continuity(
     return BRep_Tool::Continuity(edge, face1, face2);
 }
 
+namespace
+{
+
+/// Raises the tolerance of every edge to its measured deviation from its faces. Throws for an edge
+/// that cannot be evaluated.
+void measureEdgeTolerances(const TopoDS_Shape& result)
+{
+    TopTools_IndexedMapOfShape edgeMap;
+    TopExp::MapShapes(result, TopAbs_EDGE, edgeMap);
+    TopTools_IndexedMapOfShape faceMap;
+    TopExp::MapShapes(result, TopAbs_FACE, faceMap);
+    TopTools_IndexedDataMapOfShapeListOfShape edgeFaces;
+    TopExp::MapShapesAndUniqueAncestors(result, TopAbs_EDGE, TopAbs_FACE, edgeFaces);
+    BRep_Builder builder;
+    for (int i = 1; i <= edgeFaces.Extent(); ++i) {
+        const TopoDS_Edge& edge = TopoDS::Edge(edgeFaces.FindKey(i));
+        if (BRep_Tool::Degenerated(edge)) {
+            continue;
+        }
+        double deviation = 0.0;
+        for (const TopoDS_Shape& face : edgeFaces.FindFromIndex(i)) {
+            bool done = false;
+            double distance = 0.0;
+            try {
+                BRepLib_CheckCurveOnSurface check(edge, TopoDS::Face(face));
+                check.Perform();
+                done = check.IsDone();
+                distance = check.MaxDistance();
+            }
+            catch (const Standard_Failure&) {
+                done = false;  // an edge without its curve on the face raises
+            }
+            if (!done) {
+                throw std::runtime_error(
+                    elementName(edgeMap, edge, "Edge") + " cannot be checked against "
+                    + elementName(faceMap, face, "Face")
+                );
+            }
+            deviation = std::max(deviation, distance);
+        }
+        if (deviation > BRep_Tool::Tolerance(edge)) {
+            builder.UpdateEdge(edge, deviation * 1.05);
+        }
+    }
+}
+
+/// The largest edge tolerance of the result.
+double largestEdgeTolerance(const TopoDS_Shape& result)
+{
+    double largest = 0.0;
+    for (TopExp_Explorer it(result, TopAbs_EDGE); it.More(); it.Next()) {
+        largest = std::max(largest, BRep_Tool::Tolerance(TopoDS::Edge(it.Current())));
+    }
+    return largest;
+}
+
+/// Names of the faces and edges BRepCheck reports invalid.
+std::string invalidElements(const TopoDS_Shape& result)
+{
+    BRepCheck_Analyzer analyzer(result);
+    std::string names;
+    for (TopAbs_ShapeEnum type : {TopAbs_FACE, TopAbs_EDGE}) {
+        TopTools_IndexedMapOfShape map;
+        TopExp::MapShapes(result, type, map);
+        for (int i = 1; i <= map.Extent(); ++i) {
+            if (!analyzer.IsValid(map(i))) {
+                names += (names.empty() ? "" : ", ")
+                    + elementName(map, map(i), type == TopAbs_FACE ? "Face" : "Edge");
+            }
+        }
+    }
+    return names;
+}
+
+/// The cause of the first fault of the result, empty if it passes.
+std::string firstFault(const TopoDS_Shape& result, const OffsetFacesHooks& hooks)
+{
+    BRepLib::SameParameter(result, parametrisationTolerance, true);
+    measureEdgeTolerances(result);
+    BRepLib::UpdateTolerances(result);
+    double largest = largestEdgeTolerance(result);
+
+    bool valid = hooks.brepCheck ? hooks.brepCheck(result) : BRepCheck_Analyzer(result).IsValid();
+    if (!valid) {
+        std::string names = hooks.brepCheck ? std::string() : invalidElements(result);
+        return "the result is not a valid shape"
+            + (names.empty() ? std::string() : " (" + names + ")");
+    }
+    if (largest > maxEdgeTolerance) {
+        return "an edge needs the tolerance " + format(largest) + ", above the limit "
+            + format(maxEdgeTolerance);
+    }
+    std::ostringstream report;
+    // BRepCheck has already passed above; bopCheck is only the BOP part of analyze(true)
+    bool passed = hooks.bopCheck ? hooks.bopCheck(result, report)
+                                 : TopoShape(result).bopCheck(report);
+    if (!passed) {
+        std::string text = report.str();
+        std::replace(text.begin(), text.end(), '\n', ' ');
+        return "the result self-intersects, breaks through a wall or is invalid: " + text;
+    }
+    return {};
+}
+
+}  // namespace
+
+void validateOffsetResult(const TopoDS_Shape& result, const OffsetFacesHooks& hooks)
+{
+    std::string cause;
+    try {
+        cause = firstFault(result, hooks);
+    }
+    catch (const std::exception& e) {
+        // OCCT exceptions (Standard_Failure) are std::exception; some carry no message
+        cause = *e.what() ? e.what() : "the check raised an exception without a message";
+    }
+    if (!cause.empty()) {
+        FC_THROWM(
+            Base::CADKernelError,
+            "Offset faces: result check failed: " << cause << "; " << retryRemedy
+        );
+    }
+}
+
 OffsetFacesResult applyOffsetFaces(
     const TopoDS_Shape& source,
     const FaceDistances& expanded,
@@ -1249,6 +1379,7 @@ OffsetFacesResult applyOffsetFaces(
             "Offset faces: " << (*e.what() ? e.what() : "the shape modifier raised an exception")
         );
     }
+    validateOffsetResult(built.shape, hooks);
     return built;
 }
 
