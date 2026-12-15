@@ -26,6 +26,7 @@
 #include <TopExp_Explorer.hxx>
 #include <TopTools_IndexedMapOfShape.hxx>
 #include <TopoDS.hxx>
+#include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Vertex.hxx>
 #include <gp_Dir.hxx>
@@ -390,6 +391,28 @@ TEST_F(TopoShapeOffsetFacesTest, ParamNotPreservedRejected)
         modification->requireParamPreserved(plane, unrelated, face, 1.0);
     });
     EXPECT_NE(message.find("does not keep the face parametrisation"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, PCurveProjectionRejected)
+{
+    // Arrange: an edge of the top face and the bottom face, which the edge does not lie on
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoDS_Face top = planeFace(box, gp_Dir(0, 0, 1), 30);
+    TopoDS_Face bottom = planeFace(box, gp_Dir(0, 0, -1), 0);
+    TopExp_Explorer edges(top, TopAbs_EDGE);
+    TopoDS_Edge edge = TopoDS::Edge(edges.Current());
+    Handle(OffsetFacesModification) modification = modificationFor(box, top, 2.0);
+
+    // Act
+    std::string message = errorMessage([&] { modification->projectPCurve(edge, bottom); });
+
+    // Assert
+    EXPECT_NE(message.find("cannot project the edge"), std::string::npos) << message;
+    EXPECT_EQ(message.rfind("Offset faces: Edge", 0), 0U) << message;
+    EXPECT_NE(message.find("Face"), std::string::npos);
+
+    // the edge does project onto a face it lies on
+    EXPECT_FALSE(modification->projectPCurve(edge, top).IsNull());
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
