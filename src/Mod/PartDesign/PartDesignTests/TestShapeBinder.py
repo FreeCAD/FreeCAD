@@ -23,6 +23,7 @@
 
 import unittest
 import math
+import tempfile
 
 import FreeCAD
 from FreeCAD import Base
@@ -62,6 +63,56 @@ class TestSubShapeBinder(unittest.TestCase):
 
     def tearDown(self):
         FreeCAD.closeDocument("PartDesignTestSubShapeBinder")
+
+    def testCopyOnChangeForMultipleSubobjects(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = self.Doc.addObject("App::Part", "Source")
+            source.addProperty("App::PropertyLength", "Size", "Parameters")
+            source.Size = 10
+            source.setPropertyStatus("Size", "CopyOnChange")
+            boxes = [source.newObject("Part::Box", name) for name in ("First", "Second")]
+            for box in boxes:
+                box.setExpression("Length", "href(Source.Size)")
+            self.Doc.recompute()
+            self.Doc.saveAs(directory + "/PartDesignTestSubShapeBinder.FCStd")
+
+            binders = []
+            for box in boxes:
+                binder = self.Doc.addObject("PartDesign::SubShapeBinder", "Binder")
+                binder.Support = [(source, [box.Name + "."])]
+                binder.BindCopyOnChange = "Enabled"
+                binders.append(binder)
+            self.Doc.recompute()
+
+            for binder, size in zip(binders, (12, 14)):
+                binder.Size = size
+                self.Doc.recompute()
+                self.assertAlmostEqual(binder.Shape.BoundBox.XLength, size)
+            self.assertAlmostEqual(binders[0].Shape.BoundBox.XLength, 12)
+            self.assertAlmostEqual(source.Size.Value, 10)
+
+            self.Doc.save()
+            FreeCAD.closeDocument(self.Doc.Name)
+            self.Doc = FreeCAD.openDocument(directory + "/PartDesignTestSubShapeBinder.FCStd")
+            self.Doc.recompute()
+            self.assertAlmostEqual(self.Doc.Binder.Shape.BoundBox.XLength, 12)
+            self.assertAlmostEqual(self.Doc.Binder001.Shape.BoundBox.XLength, 14)
+
+            self.Doc.Binder001.Size = 15
+            self.Doc.recompute()
+            self.assertAlmostEqual(self.Doc.Binder001.Shape.BoundBox.XLength, 15)
+            copy_name = self.Doc.Binder001._CopiedLink[0].Document.Name
+            FreeCAD.closeDocument(copy_name)
+            replacement = FreeCAD.newDocument(copy_name)
+            try:
+                self.Doc.removeObject("Binder001")
+                self.assertIs(FreeCAD.getDocument(copy_name), replacement)
+            finally:
+                if copy_name in FreeCAD.listDocuments():
+                    FreeCAD.closeDocument(copy_name)
+            self.Doc.Binder.Size = 16
+            self.Doc.recompute()
+            self.assertAlmostEqual(self.Doc.Binder.Shape.BoundBox.XLength, 16)
 
     def testOffsetBinder(self):
         # See PR 7445

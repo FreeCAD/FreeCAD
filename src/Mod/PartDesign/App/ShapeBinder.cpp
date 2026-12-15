@@ -566,7 +566,7 @@ void SubShapeBinder::setupCopyOnChange()
             [this](const App::DocumentObject&, const App::Property& prop) {
                 if (!prop.testStatus(App::Property::Output)
                     && !prop.testStatus(App::Property::PropOutput)) {
-                    if (!this->_CopiedObjs.empty()) {
+                    if (this->_CopyDocument) {
                         FC_LOG(
                             "Clear binder " << getFullName() << " cache on change of "
                                             << prop.getFullName()
@@ -581,15 +581,14 @@ void SubShapeBinder::setupCopyOnChange()
 
 void SubShapeBinder::clearCopiedObjects()
 {
-    std::vector<App::DocumentObjectT> objs;
-    objs.swap(_CopiedObjs);
-    for (auto& o : objs) {
-        auto obj = o.getObject();
-        if (obj) {
-            obj->getDocument()->removeObject(obj->getNameInDocument());
+    _CopiedLink.setValue(nullptr);
+    if (_CopyDocument) {
+        auto doc = **_CopyDocument;
+        _CopyDocument.reset();
+        if (doc) {
+            App::GetApplication().closeDocument(doc);
         }
     }
-    _CopiedLink.setValue(nullptr);
 }
 
 void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
@@ -693,9 +692,7 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
         App::DocumentObject* copied = nullptr;
 
         if (BindCopyOnChange.getValue() == 2 && Support.getSubListValues().size() == 1) {
-            if (!_CopiedObjs.empty()) {
-                copied = _CopiedObjs.front().getObject();
-            }
+            copied = _CopiedLink.getValue();
 
             bool recomputeCopy = false;
             int copyerror = 0;
@@ -704,12 +701,12 @@ void SubShapeBinder::update(SubShapeBinder::UpdateOption options)
                 clearCopiedObjects();
 
                 App::DocumentInitFlags initFlags {.createView = false, .temporary = true};
-                auto tmpDoc = App::GetApplication().newDocument("_tmp_binder", nullptr, initFlags);
+                auto& app = App::GetApplication();
+                auto name = app.getUniqueDocumentName("_tmp_binder");
+                auto tmpDoc = app.newDocument(name.c_str(), nullptr, initFlags);
+                _CopyDocument.emplace(tmpDoc);
                 auto objs = tmpDoc->copyObject({obj}, true, true);
                 if (!objs.empty()) {
-                    for (auto it = objs.rbegin(); it != objs.rend(); ++it) {
-                        _CopiedObjs.emplace_back(*it);
-                    }
                     copied = objs.back();
                     // IMPORTANT! must make a recomputation first before any
                     // further change so that we can generate the correct

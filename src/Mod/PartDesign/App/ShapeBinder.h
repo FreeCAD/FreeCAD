@@ -25,6 +25,8 @@
 
 #pragma once
 
+#include <optional>
+
 #include <App/PropertyLinks.h>
 #include <App/DocumentObserver.h>
 #include <App/FeaturePython.h>
@@ -177,7 +179,7 @@ protected:
     bool hasCopyOnChange = true;
 
     App::PropertyXLinkSub _CopiedLink;
-    std::vector<App::DocumentObjectT> _CopiedObjs;
+    std::optional<App::DocumentWeakPtrT> _CopyDocument;
 };
 
 using SubShapeBinderPython = App::FeaturePythonT<SubShapeBinder>;
