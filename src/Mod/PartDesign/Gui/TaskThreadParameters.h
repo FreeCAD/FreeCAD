@@ -92,6 +92,7 @@ protected:
     int findNearestSizeIndex(int threadType, double diameter) const;
     void populateSizeCombo();
     void populateSeriesCombo();
+    void populatePitchCombo();
     void updateCustomFields();
     std::vector<int> getSizeGroupMembers() const;
     double getCurrentSizeDiameter() const;
@@ -104,6 +105,7 @@ private Q_SLOTS:
     void threadTruncatedChanged(bool checked);
     void threadSizeTypeChanged(int index);
     void threadSizeChanged(int index);
+    void customSizeCheckToggled(bool checked);
     void threadSeriesChanged(int index);
     void threadPitchChanged(int index);
     void customThreadSizeChanged(double value);

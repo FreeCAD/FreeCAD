@@ -274,8 +274,20 @@ std::vector<std::string> ThreadManager::getThreadTypeNameEnums() const
 
 std::vector<double> ThreadManager::getThreadSizeValues(const ThreadDefinition& definition)
 {
-    std::set<double> uniqueDiameters;
     size_t rowCount = std::min(definition.sizes.size(), definition.pitches.size());
+    if (definition.useDesignationAsSize) {
+        std::vector<double> diameters;
+        diameters.reserve(rowCount);
+        for (size_t row = 0; row < rowCount; ++row) {
+            diameters.push_back(parseThreadValue(definition.sizes[row]));
+        }
+        if (diameters.empty()) {
+            return {6.0};
+        }
+        return diameters;
+    }
+
+    std::set<double> uniqueDiameters;
     for (size_t row = 0; row < rowCount; ++row) {
         uniqueDiameters.insert(parseThreadValue(definition.sizes[row]));
     }
@@ -295,16 +307,30 @@ std::vector<std::string> ThreadManager::getThreadSizeLabels(int threadType) cons
 {
     const auto& definition = checkThreadDefinition(threadType);
     std::vector<double> diameters = getThreadSizeValues(definition);
-    bool nominalLabels = isUnifiedThread(definition.id) || isAnsiPipeThread(definition.id)
-        || isWhitworthThread(definition.id);
     size_t rowCount = std::min(definition.sizes.size(), definition.pitches.size());
 
     std::vector<std::string> labels;
     labels.reserve(diameters.size());
 
+    if (definition.useDesignationAsSize) {
+        for (size_t row = 0; row < rowCount; ++row) {
+            std::string label;
+            if (row < definition.designations.size() && !definition.designations[row].empty()) {
+                label = definition.designations[row];
+            }
+            else {
+                std::ostringstream oss;
+                oss << std::noshowpoint << diameters[row] << " mm";
+                label = oss.str();
+            }
+            labels.push_back(std::move(label));
+        }
+        return labels;
+    }
+
     for (double diameter : diameters) {
         std::string label;
-        if (nominalLabels) {
+        if (definition.sizeUnit == "in") {
             for (size_t row = 0; row < rowCount && row < definition.designations.size(); ++row) {
                 if (parseThreadValue(definition.sizes[row]) == diameter) {
                     label = definition.designations[row];
@@ -604,6 +630,13 @@ std::vector<std::pair<double, size_t>> ThreadManager::getThreadPitchRows(
     }
     double targetDiameter = diameters[threadDiameter];
     size_t rowCount = std::min(definition.sizes.size(), definition.pitches.size());
+    if (definition.useDesignationAsSize) {
+        const auto row = static_cast<size_t>(threadDiameter);
+        if (row < rowCount && definition.matchesSeries(row, series)) {
+            return {{parseThreadValue(definition.pitches[row]), row}};
+        }
+        return {};
+    }
     std::vector<std::pair<double, size_t>> rows;
     for (size_t row = 0; row < rowCount; ++row) {
         if (!definition.matchesSeries(row, series)) {
@@ -1534,6 +1567,7 @@ std::optional<ThreadDefinition> ThreadManager::findMetadata(App::Document* doc)
     );
     readVarSetValue<App::PropertyString>(varset, "DecimalOf", definition.decimalOf, "string");
     readVarSetValue<App::PropertyBool>(varset, "SeriesFirst", definition.isSeriesFirst, "bool");
+    readVarSetValue<App::PropertyBool>(varset, "SizeByDesignation", definition.useDesignationAsSize, "bool");
     definition.hasTruncatedDefault = readVarSetValue<App::PropertyBool>(
         varset,
         "Truncated",
@@ -1555,6 +1589,28 @@ std::optional<ThreadDefinition> ThreadManager::findMetadata(App::Document* doc)
                 definition.pitchUnit.c_str()
             );
         }
+    }
+
+    std::string sizeUnit;
+    if (readVarSetValue<App::PropertyString>(varset, "SizeUnit", sizeUnit, "string")) {
+        if (sizeUnit == "mm" || sizeUnit == "in") {
+            definition.sizeUnit = sizeUnit;
+        }
+        else {
+            Base::Console().warning(
+                "Thread definition '%s': property 'SizeUnit' has unsupported value '%s'. Using "
+                "'%s'.\n",
+                definition.id.c_str(),
+                sizeUnit.c_str(),
+                definition.sizeUnit.c_str()
+            );
+        }
+    }
+    else if (
+        isUnifiedThread(definition.id) || isAnsiPipeThread(definition.id)
+        || isWhitworthThread(definition.id)
+    ) {
+        definition.sizeUnit = "in";
     }
 
     std::string customSizeUnit;

@@ -80,6 +80,8 @@ public:
     std::string standard;
     bool hasCustomPitch {false};
     std::string pitchUnit {"mm"};
+    std::string sizeUnit {"mm"};
+    bool useDesignationAsSize {false};
     bool hasCustomSize {false};
     std::string customSizeUnit {"mm"};
     std::string customSeriesDesignation;

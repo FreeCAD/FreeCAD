@@ -32,11 +32,14 @@
 #include <QCompleter>
 #include <QEvent>
 #include <QFormLayout>
+#include <QLocale>
 #include <QLineEdit>
 #include <QVariant>
 
 #include <App/Document.h>
 #include <App/DocumentObject.h>
+#include <Base/Quantity.h>
+#include <Base/UnitsApi.h>
 #include <Gui/Application.h>
 #include <Gui/Selection/Selection.h>
 #include <Gui/ViewProvider.h>
@@ -126,10 +129,7 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
 
     populateSeriesCombo();
 
-    ui->pitchCombo->clear();
-    const std::vector<std::string> cursorPitch = thread->ThreadPitch.getEnumVector();
-    addComboBoxItems(ui->pitchCombo, cursorPitch);
-    ui->pitchCombo->setCurrentIndex(thread->ThreadPitch.getValue());
+    populatePitchCombo();
 
     ui->customPitchField->setRange(0.001, 1000.0);
     updateCustomFields();
@@ -192,6 +192,8 @@ TaskThreadParameters::TaskThreadParameters(ViewProviderDressUp* threadView, QWid
         this,
         &TaskThreadParameters::threadSizeChanged
     );
+
+    connect(ui->customSizeCheck, &QCheckBox::toggled, this, &TaskThreadParameters::customSizeCheckToggled);
 
     connect(
         sizeCompleter,
@@ -652,14 +654,26 @@ void TaskThreadParameters::threadSizeChanged(int index)
         return;
     }
 
-    const QVariant data = ui->diameterCombo->itemData(index);
-    setupTransaction();
-    if (!data.isValid()) {
-        thread->UseCustomThreadSize.setValue(true);
+    const QVariant sizeIndexData = ui->diameterCombo->itemData(index, Qt::UserRole + 1);
+    if (sizeIndexData.isValid()) {
+        setupTransaction();
+        if (thread->UseCustomThreadSize.getValue()) {
+            thread->UseCustomThreadSize.setValue(false);
+        }
+        const int sizeIndex = sizeIndexData.toInt();
+        if (sizeIndex >= 0 && sizeIndex != thread->ThreadSize.getValue()) {
+            thread->ThreadSize.setValue(sizeIndex);
+        }
         recomputeFeature();
         return;
     }
 
+    const QVariant data = ui->diameterCombo->itemData(index);
+    if (!data.isValid()) {
+        return;
+    }
+
+    setupTransaction();
     const double diameter = data.toDouble();
     if (thread->UseCustomThreadSize.getValue()) {
         thread->UseCustomThreadSize.setValue(false);
@@ -682,6 +696,36 @@ void TaskThreadParameters::threadSizeChanged(int index)
     if (sizeIndex >= 0 && sizeIndex != thread->ThreadSize.getValue()) {
         thread->ThreadSize.setValue(sizeIndex);
     }
+    recomputeFeature();
+}
+
+void TaskThreadParameters::customSizeCheckToggled(bool checked)
+{
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread || thread->CustomThreadSize.isReadOnly()) {
+        return;
+    }
+
+    const double currentDiameter = getCurrentSizeDiameter();
+    double currentPitch = 0.0;
+    try {
+        currentPitch = thread->getThreadPitch();
+    }
+    catch (const Base::Exception&) {
+    }
+
+    setupTransaction();
+    if (checked) {
+        if (thread->CustomThreadSize.getValue() <= 0.0 && currentDiameter > 0.0) {
+            thread->CustomThreadSize.setValue(currentDiameter);
+        }
+        if (thread->CustomThreadPitch.getValue() <= 0.0 && currentPitch > 0.0) {
+            thread->CustomThreadPitch.setValue(currentPitch);
+        }
+    }
+    thread->UseCustomThreadSize.setValue(checked);
+    updateCustomFields();
+    updateFieldVisibility();
     recomputeFeature();
 }
 
@@ -1213,11 +1257,29 @@ void TaskThreadParameters::populateSizeCombo()
     const auto* leader = thread->ThreadType.isValid()
         ? manager.findSeries(thread->ThreadType.getValue())
         : nullptr;
-    const bool isSeriesFirst = leader && leader->isSeriesFirst;
-    const bool customAllowed = !isSeriesFirst && !thread->CustomThreadSize.isReadOnly();
-    if (customAllowed) {
-        ui->diameterCombo->addItem(tr("Custom"));
+    const auto* sizeDef = leader
+        ? leader
+        : (thread->ThreadType.isValid() ? manager.findThreadDefinition(thread->ThreadType.getValue())
+                                        : nullptr);
+    if (sizeDef && sizeDef->useDesignationAsSize) {
+        const int threadType = thread->ThreadType.getValue();
+        const std::vector<double> values = manager.getThreadSizeValues(threadType);
+        const std::vector<std::string> labels = manager.getThreadSizeLabels(threadType);
+        const long currentSizeIndex = thread->ThreadSize.isValid() ? thread->ThreadSize.getValue()
+                                                                   : -1;
+        int selected = -1;
+        for (size_t index = 0; index < values.size() && index < labels.size(); ++index) {
+            const int item = ui->diameterCombo->count();
+            ui->diameterCombo->addItem(QString::fromStdString(labels[index]), QVariant(values[index]));
+            ui->diameterCombo->setItemData(item, QVariant(static_cast<int>(index)), Qt::UserRole + 1);
+            if (static_cast<long>(index) == currentSizeIndex) {
+                selected = item;
+            }
+        }
+        ui->diameterCombo->setCurrentIndex(selected);
+        return;
     }
+    const bool isSeriesFirst = leader && leader->isSeriesFirst;
 
     const std::vector<int> sizeMembers = isSeriesFirst
         ? std::vector<int> {static_cast<int>(thread->ThreadType.getValue())}
@@ -1245,15 +1307,23 @@ void TaskThreadParameters::populateSizeCombo()
     const double currentDiameter = getCurrentSizeDiameter();
     int selected = -1;
     for (const auto& [diameter, label] : sizes) {
-        ui->diameterCombo->addItem(QString::fromStdString(label), QVariant(diameter));
+        QString itemText = QString::fromStdString(label);
+        if (sizeDef && sizeDef->sizeUnit == "mm" && itemText.endsWith(QLatin1String(" mm"))) {
+            bool ok = false;
+            QLocale::c().toDouble(itemText.chopped(3).trimmed(), &ok);
+            if (ok) {
+                itemText = QString::fromStdString(
+                               Base::Quantity(diameter, Base::Unit::One).getUserString()
+                           )
+                    + QStringLiteral(" mm");
+            }
+        }
+        ui->diameterCombo->addItem(itemText, QVariant(diameter));
         if (std::abs(diameter - currentDiameter) < tolerance) {
             selected = ui->diameterCombo->count() - 1;
         }
     }
 
-    if (customAllowed && thread->getCustomThreadValues().size) {
-        selected = 0;
-    }
     ui->diameterCombo->setCurrentIndex(selected);
 }
 
@@ -1341,6 +1411,42 @@ void TaskThreadParameters::populateSeriesCombo()
     ui->seriesCombo->setCurrentIndex(selected);
 }
 
+void TaskThreadParameters::populatePitchCombo()
+{
+    auto thread = getObject<PartDesign::Thread>();
+    if (!thread) {
+        return;
+    }
+
+    QSignalBlocker blocker(ui->pitchCombo);
+    ui->pitchCombo->clear();
+
+    for (const std::string& pitch : thread->ThreadPitch.getEnumVector()) {
+        QString itemText = QString::fromStdString(pitch);
+        bool ok = false;
+        if (itemText.endsWith(QLatin1String(" mm"))) {
+            const double value = QLocale::c().toDouble(itemText.chopped(3).trimmed(), &ok);
+            if (ok && std::isfinite(value)) {
+                itemText = QString::fromStdString(
+                               Base::Quantity(value, Base::Unit::One).getUserString()
+                           )
+                    + QStringLiteral(" mm");
+            }
+        }
+        else if (itemText.endsWith(QLatin1String(" TPI"))) {
+            const double value = QLocale::c().toDouble(itemText.chopped(4).trimmed(), &ok);
+            if (ok && std::isfinite(value)) {
+                itemText = QString::fromStdString(
+                               Base::Quantity(value, Base::Unit::One).getUserString()
+                           )
+                    + QStringLiteral(" TPI");
+            }
+        }
+        ui->pitchCombo->addItem(itemText);
+    }
+    ui->pitchCombo->setCurrentIndex(thread->ThreadPitch.getValue());
+}
+
 void TaskThreadParameters::updateCustomFields()
 {
     constexpr int millimeterSchema = 6;
@@ -1366,7 +1472,7 @@ void TaskThreadParameters::updateCustomFields()
         const bool threadsPerInch = leader && leader->pitchUnit == "tpi";
         const double pitch = thread->CustomThreadPitch.getValue();
         ui->customPitchField->setSuffix(threadsPerInch ? tr(" TPI") : QStringLiteral(" mm"));
-        ui->customPitchField->setDecimals(threadsPerInch ? 3 : 4);
+        ui->customPitchField->setDecimals(Base::UnitsApi::getDecimals());
         ui->customPitchField->setValue(threadsPerInch && pitch > 0.0 ? 25.4 / pitch : pitch);
     }
 }
@@ -1424,9 +1530,16 @@ void TaskThreadParameters::updateFieldVisibility()
     const bool truncatedVisible = !thread->ThreadTruncated.isReadOnly();
     const bool sizeTypeVisible = isSizeTypeAvailable() && (isSeriesFirst || !hasCustomSize);
     const bool sizeListVisible = !(isSeriesFirst && hasCustomSize);
+    const bool customSizeAllowed = !isSeriesFirst && !thread->CustomThreadSize.isReadOnly();
 
     ui->labelDiameter->setVisible(sizeListVisible);
-    ui->diameterCombo->setVisible(sizeListVisible);
+    ui->diameterWidget->setVisible(sizeListVisible);
+    ui->diameterCombo->setEnabled(!hasCustomSize);
+    {
+        QSignalBlocker blocker(ui->customSizeCheck);
+        ui->customSizeCheck->setVisible(customSizeAllowed);
+        ui->customSizeCheck->setChecked(hasCustomSize);
+    }
     ui->labelCustomSize->setVisible(isSeriesFirst && hasCustomSize);
     ui->customSizeField->setVisible(hasCustomSize);
 
@@ -1493,11 +1606,7 @@ void TaskThreadParameters::changedObject(const App::Document&, const App::Proper
         populateStandardCombo();
         populateSizeCombo();
         populateSeriesCombo();
-        updateComboBoxItems(
-            ui->pitchCombo,
-            thread->ThreadPitch.getEnumVector(),
-            thread->ThreadPitch.getValue()
-        );
+        populatePitchCombo();
         updateCustomFields();
 
         std::vector<std::string> translatedClassTypes;
@@ -1541,22 +1650,14 @@ void TaskThreadParameters::changedObject(const App::Document&, const App::Proper
     else if (&property == &thread->ThreadSize) {
         populateSizeCombo();
         populateSeriesCombo();
-        updateComboBoxItems(
-            ui->pitchCombo,
-            thread->ThreadPitch.getEnumVector(),
-            thread->ThreadPitch.getValue()
-        );
+        populatePitchCombo();
 
         ui->designationEdit->setText(thread->ThreadDesignation.getValue());
         updateFieldVisibility();
     }
     else if (&property == &thread->ThreadSeries) {
         populateSeriesCombo();
-        updateComboBoxItems(
-            ui->pitchCombo,
-            thread->ThreadPitch.getEnumVector(),
-            thread->ThreadPitch.getValue()
-        );
+        populatePitchCombo();
         updateFieldVisibility();
     }
     else if (

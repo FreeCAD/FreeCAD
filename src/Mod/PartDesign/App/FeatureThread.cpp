@@ -400,6 +400,13 @@ App::DocumentObjectExecReturn* Thread::execute()
             }
             definedDiameter = diameters[nearestSize];
             hasSizeMismatch = nearestSize != ThreadSize.getValue();
+            if (hasSizeMismatch) {
+                const int selectedSize = ThreadSize.getValue();
+                if (selectedSize >= 0 && selectedSize < static_cast<int>(diameters.size())
+                    && std::abs(diameters[selectedSize] - diameter) <= supportDiameterTolerance) {
+                    hasSizeMismatch = false;
+                }
+            }
         }
         else {
             auto threadInfo = threadManager.findNearestMinorThreadSize(
