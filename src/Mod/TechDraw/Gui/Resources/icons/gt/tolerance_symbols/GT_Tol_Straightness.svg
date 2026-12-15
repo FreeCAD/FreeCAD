@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Straightness</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8,32 L56,32"/>
+  </g>
+</svg>

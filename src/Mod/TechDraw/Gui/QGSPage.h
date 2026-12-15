@@ -57,6 +57,7 @@ class DrawLeaderLine;
 class DrawViewBalloon;
 class DrawRichAnno;
 class DrawWeldSymbol;
+class DrawGeomTolerance;
 }// namespace TechDraw
 
 namespace TechDrawGui
@@ -95,6 +96,7 @@ public:
     QGIView* addViewLeader(TechDraw::DrawLeaderLine* leaderFeat);
     QGIView* addRichAnno(TechDraw::DrawRichAnno* richFeat);
     QGIView* addWeldSymbol(TechDraw::DrawWeldSymbol* weldFeat);
+    QGIView* addGeomTolerance(TechDraw::DrawGeomTolerance* tolFeat);
 
     void addChildrenToPage();
     void fixOrphans(bool force = false);
@@ -111,6 +113,7 @@ public:
 
     void addBalloonToParent(QGIViewBalloon* balloon, QGIView* parent);
     void createBalloon(QPointF origin, TechDraw::DrawView* parent);
+    void createGeomTolerance(QPointF origin, TechDraw::DrawView* parent);
 
     void addDimToParent(QGIViewDimension* dim, QGIView* parent);
     void addLeaderToParent(QGILeaderLine* leader, QGIView* parent);

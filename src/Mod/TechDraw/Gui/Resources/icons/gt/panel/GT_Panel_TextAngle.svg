@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Frame angle</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58,56 L7,56 L38,16" stroke-width="4.5"/>
+    <path d="M37,55 C37,49.5 35.5,45 32.5,40.5" stroke="#3465a4" stroke-width="4.5"/>
+    <path d="M25.5,32.5 L38.68,36.03 L29.74,45.47 Z" fill="#3465a4" stroke="#3465a4" stroke-width="1.2"/>
+    <path d="M42,28 L50,8 L58,28 M44.9,21.2 L55.1,21.2" fill="none" stroke="#2e3436" stroke-width="4.5"/>
+  </g>
+</svg>
