@@ -581,7 +581,7 @@ class ViewProviderDressup:
         Path.Log.debug("Deleting Dressup")
         if base := getattr(vobj.Object, "Base", None):
             base.Visibility = True
-            if job := PathUtils.findParentJob(self.obj):
+            if job := PathUtils.findParentJob(vobj.Object.Base):
                 before = None if "group_recursive_deletion" in args else vobj.Object
                 job.Proxy.addOperation(base, before=before)
             vobj.Object.Base = None
