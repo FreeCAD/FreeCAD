@@ -2381,31 +2381,50 @@ TopoShape& TopoShape::makeElementCompound(
     return *this;
 }
 
+/**
+ * @brief Reduce a shape to the single wire or vertex used as a loft or sweep profile.
+ *
+ * @param[in] shape The candidate profile shape.
+ * @return The wire or vertex and its kind, or a null shape and @c ProfileKind::Unusable.
+ */
+static std::pair<TopoShape, ProfileKind> prepareProfile(TopoShape shape)
+{
+    if (shape.countSubShapes(TopAbs_FACE) == 1) {
+        shape = shape.getSubTopoShape(TopAbs_FACE, 1).splitWires();
+    }
+    else if (shape.countSubShapes(TopAbs_WIRE) == 0 && shape.countSubShapes(TopAbs_EDGE) > 0) {
+        shape = shape.makeElementWires();
+    }
+
+    if (shape.countSubShapes(TopAbs_WIRE) == 1) {
+        auto wire = shape.getSubTopoShape(TopAbs_WIRE, 1);
+        auto kind = BRep_Tool::IsClosed(wire.getShape()) ? ProfileKind::ClosedWire
+                                                         : ProfileKind::OpenWire;
+        return {wire, kind};
+    }
+    if (shape.countSubShapes(TopAbs_VERTEX) == 1) {
+        return {shape.getSubTopoShape(TopAbs_VERTEX, 1), ProfileKind::Vertex};
+    }
+    return {TopoShape {}, ProfileKind::Unusable};
+}
+
+ProfileKind classifyProfile(const TopoShape& shape)
+{
+    return prepareProfile(shape).second;
+}
+
 static std::vector<TopoShape> prepareProfiles(const std::vector<TopoShape>& shapes, size_t offset = 0)
 {
     std::vector<TopoShape> ret;
     for (size_t i = offset; i < shapes.size(); ++i) {
-        auto shape = shapes[i];
-        if (shape.isNull()) {
+        if (shapes[i].isNull()) {
             FC_THROWM(NullShapeException, "Null input shape");
         }
-        if (shape.countSubShapes(TopAbs_FACE) == 1) {
-            shape = shape.getSubTopoShape(TopAbs_FACE, 1).splitWires();
+        auto [profile, kind] = prepareProfile(shapes[i]);
+        if (kind == ProfileKind::Unusable) {
+            FC_THROWM(Base::CADKernelError, "Profile shape is not a single vertex, edge, wire nor face.");
         }
-        else if (shape.countSubShapes(TopAbs_WIRE) == 0 && shape.countSubShapes(TopAbs_EDGE) > 0) {
-            shape = shape.makeElementWires();
-        }
-
-        if (shape.countSubShapes(TopAbs_WIRE) == 1) {
-            ret.push_back(shape.getSubTopoShape(TopAbs_WIRE, 1));
-            continue;
-        }
-        else if (shape.countSubShapes(TopAbs_VERTEX) == 1) {
-            ret.push_back(shape.getSubTopoShape(TopAbs_VERTEX, 1));
-            continue;
-        }
-
-        FC_THROWM(Base::CADKernelError, "Profile shape is not a single vertex, edge, wire nor face.");
+        ret.push_back(profile);
     }
     if (ret.empty()) {
         FC_THROWM(Base::CADKernelError, "No profile");

@@ -23,11 +23,9 @@
  ***************************************************************************/
 
 
-#include <BRep_Tool.hxx>
 #include <QMessageBox>
 #include <QTextStream>
 #include <QTreeWidget>
-#include <TopoDS.hxx>
 
 
 #include <App/Application.h>
@@ -52,38 +50,7 @@ using namespace PartGui;
 namespace
 {
 
-enum class ProfileKind
-{
-    Unusable,
-    Vertex,
-    OpenWire,
-    ClosedWire,
-};
-
 constexpr int profileKindRole = Qt::UserRole + 1;
-
-/// Determine the profile kind for the purposes of Lofting
-ProfileKind classifyProfile(const Part::TopoShape& shape)
-{
-    // NOTE: These tests must match up with the different lofting mechanisms allowed by
-    // prepareProfiles() in Part/App/TopoShapeExpansion.cpp
-    Part::TopoShape profile = shape;
-    if (profile.countSubShapes(TopAbs_FACE) == 1) {
-        profile = profile.getSubTopoShape(TopAbs_FACE, 1).splitWires();
-    }
-    else if (profile.countSubShapes(TopAbs_WIRE) == 0 && profile.countSubShapes(TopAbs_EDGE) > 0) {
-        profile = profile.makeElementWires();
-    }
-
-    if (profile.countSubShapes(TopAbs_WIRE) == 1) {
-        TopoDS_Wire wire = TopoDS::Wire(profile.getSubShape(TopAbs_WIRE, 1));
-        return BRep_Tool::IsClosed(wire) ? ProfileKind::ClosedWire : ProfileKind::OpenWire;
-    }
-    if (profile.countSubShapes(TopAbs_VERTEX) == 1) {
-        return ProfileKind::Vertex;
-    }
-    return ProfileKind::Unusable;
-}
 
 }  // namespace
 
@@ -147,8 +114,8 @@ void LoftWidget::findShapes()
             continue;
         }
 
-        ProfileKind kind = classifyProfile(topoShape);
-        if (kind == ProfileKind::Unusable) {
+        Part::ProfileKind kind = Part::classifyProfile(topoShape);
+        if (kind == Part::ProfileKind::Unusable) {
             continue;
         }
 
@@ -209,9 +176,9 @@ bool LoftWidget::accept()
         QString name = child->data(0, Qt::UserRole).toString();
         str << "App.getDocument('" << d->document.c_str() << "')." << name << ", ";
 
-        auto kind = static_cast<ProfileKind>(child->data(0, profileKindRole).toInt());
-        hasOpenWire = hasOpenWire || kind == ProfileKind::OpenWire;
-        hasClosedWire = hasClosedWire || kind == ProfileKind::ClosedWire;
+        auto kind = static_cast<Part::ProfileKind>(child->data(0, profileKindRole).toInt());
+        hasOpenWire = hasOpenWire || kind == Part::ProfileKind::OpenWire;
+        hasClosedWire = hasClosedWire || kind == Part::ProfileKind::ClosedWire;
     }
     if (hasOpenWire && hasClosedWire) {
         QMessageBox::critical(
