@@ -57,6 +57,28 @@ class TestLinkArrayPoint(unittest.TestCase):
                 for placement, target in zip(self.array.PlacementList, self.points.Shape.Vertexes):
                     self.assertLess((placement.multVec(reference) - target.Point).Length, 1e-7)
 
+    def testWholeShapeUsesAllSolidVolumes(self):
+        source = self.doc.addObject("Part::Feature", "Compound")
+        source.Shape = Part.makeCompound(
+            [Part.makeBox(2, 2, 2), Part.makeBox(4, 2, 2, App.Vector(8, 0, 0))]
+        )
+        self.array.LinkedObject = source
+        self.array.ReferenceMode = "Whole shape"
+        self.doc.recompute()
+
+        # The solids have centers x=1 and x=10 and volumes 8 and 16.
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.ElementCount, 3)
+        for placement, target in zip(self.array.PlacementList, self.points.Shape.Vertexes):
+            center = placement.multVec(App.Vector(7, 1, 1))
+            self.assertLess((center - target.Point).Length, 1e-7)
+
+        self.array.LinkedObject = self.doc.Source
+        self.doc.recompute()
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        center = self.array.PlacementList[0].multVec(self.doc.Source.Shape.CenterOfMass)
+        self.assertLess((center - self.points.Shape.Vertexes[0].Point).Length, 1e-7)
+
     def testDistanceBasedIndexOrdersReferenceCenters(self):
         self.points.Shape = Part.makeCompound([Part.Vertex(App.Vector(x, 0, 0)) for x in (8, 2, 5)])
         self.array.Reference = (self.array.LinkedObject, ["Solid1"])

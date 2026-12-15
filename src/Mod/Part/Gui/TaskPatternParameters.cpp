@@ -496,7 +496,7 @@ void TaskPatternParameters::setupReferenceCombo(QComboBox* combo, QObject* conte
         }
         setupPatternTransaction();
         extension->Reference.setValue(nullptr);
-        extension->ReferenceMode.setValue(static_cast<long>(type));
+        extension->setReferenceType(type);
         updateReferenceCombo();
         onPatternParametersChanged();
     });
@@ -509,7 +509,7 @@ void TaskPatternParameters::updateReferenceCombo()
     }
     using Type = Part::PatternReferenceExtension::ReferenceType;
     auto* extension = getPatternObject()->getExtension<Part::PatternReferenceExtension>();
-    const auto current = static_cast<Type>(extension->ReferenceMode.getValue());
+    const auto current = extension->referenceType();
     referenceCombo->clear();
     const auto add = [this](Type type, const QString& text, bool enabled = true) {
         referenceCombo->addItem(text, static_cast<int>(type));
@@ -529,6 +529,9 @@ void TaskPatternParameters::updateReferenceCombo()
     if (body) {
         add(Type::WholeBody, tr("Whole body volume center"));
         add(Type::AllFeatures, tr("All selected features volume center"), patternUsesFeatures());
+    }
+    else {
+        add(Type::WholeShape, tr("Whole shape volume center"));
     }
     if (pendingReference) {
         referenceCombo->addItem(tr("Cancel Selection"));
@@ -594,7 +597,7 @@ bool TaskPatternParameters::selectPatternReference(App::DocumentObject* object, 
     setupPatternTransaction();
     auto* extension = pattern->getExtension<Part::PatternReferenceExtension>();
     extension->Reference.setValue(object, names);
-    extension->ReferenceMode.setValue(static_cast<long>(*pendingReference));
+    extension->setReferenceType(*pendingReference);
     pendingReference.reset();
     return true;
 }

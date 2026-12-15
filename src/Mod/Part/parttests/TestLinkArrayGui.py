@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
+import unittest
+
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtWidgets
+
+
+class TestLinkArrayGui(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(Gui.activateWorkbench, Gui.activeWorkbench().name())
+        Gui.activateWorkbench("PartWorkbench")
+        self.doc = App.newDocument("LinkArrayReference")
+        self.source = self.doc.addObject("Part::Box", "Source")
+        self.doc.recompute()
+        Gui.Selection.clearSelection()
+
+    def tearDown(self):
+        if dialog := Gui.Control.activeTaskDialog():
+            dialog.reject()
+        Gui.Selection.clearSelection()
+        App.closeDocument(self.doc.Name)
+
+    def checkReference(self, command):
+        Gui.Selection.addSelection(self.source)
+        Gui.runCommand(command)
+        Gui.updateGui()
+        array = self.doc.ActiveObject
+        self.assertEqual(array.ReferenceMode, "Whole shape")
+        combo = Gui.getMainWindow().findChild(QtWidgets.QComboBox, "referenceCombo")
+        self.assertIsNotNone(combo)
+        default = combo.currentIndex()
+        self.assertGreaterEqual(default, 0)
+        combo.activated.emit(combo.findData(0))  # Origin
+        self.assertEqual(array.ReferenceMode, "Origin")
+        combo.activated.emit(default)
+        self.assertEqual(array.ReferenceMode, "Whole shape")
+
+    def testPathArrayReference(self):
+        self.checkReference("Part_LinkArrayPath")
+
+    def testPointArrayReference(self):
+        self.checkReference("Part_LinkArrayPoint")

@@ -57,6 +57,23 @@ class TestLinkArrayPath(unittest.TestCase):
         direction = self.array.PlacementList[-1].Rotation.multVec(App.Vector(1, 0, 0))
         self.assertLess((direction - App.Vector(0, 1, 0)).Length, 1e-7)
 
+    def testWholeShapeCenterWithPlacedSource(self):
+        source = self.array.LinkedObject
+        source.Placement = App.Placement(App.Vector(7, 4, 0), App.Rotation(App.Vector(0, 0, 1), 90))
+        self.array.Count = 3
+        self.array.Align = True
+        self.array.LinkTransform = True
+        self.array.ReferenceMode = "Whole shape"
+        for show in (False, True):
+            with self.subTest(show=show):
+                self.array.ShowElement = show
+                self.doc.recompute()
+                self.assertEqual(self.array.getStatusString(), "Valid")
+                self.assertEqual(len(self.array.Shape.Solids), 3)
+                for solid, target in zip(self.array.Shape.Solids, self.path.Shape.Vertexes):
+                    expected = source.Placement.multVec(target.Point)
+                    self.assertLess((solid.CenterOfMass - expected).Length, 1e-7)
+
     def testReversedPathWithOffsets(self):
         self.array.Count = 3
         self.array.StartOffset = 2

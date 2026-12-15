@@ -26,7 +26,8 @@ public:
         Solid,
         Feature,
         WholeBody,
-        AllFeatures
+        AllFeatures,
+        WholeShape
     };
 
     struct Positions
@@ -45,6 +46,9 @@ public:
 
     App::PropertyLinkSub Reference;
     App::PropertyEnumeration ReferenceMode;
+
+    ReferenceType referenceType() const;
+    void setReferenceType(ReferenceType type);
 
     short extensionMustExecute() override;
 
