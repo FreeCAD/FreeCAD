@@ -187,16 +187,14 @@ def make_ocl_cutter(
     elif cutter_name == "ConeCutter":
         if not 0 < edge_angle < 180:
             Path.Log.error(
-                "ConeCutter requires an edge_angle between 0 and 180, got {}".format(edge_angle)
+                f"ConeCutter requires an edge_angle between 0 and 180, got {edge_angle}"
             )
             return None
         half_angle = math.radians(edge_angle / 2.0)
         if tip_diameter > 0:
             if tip_diameter >= diameter:
                 Path.Log.error(
-                    "Tip diameter {} must be smaller than the diameter {}".format(
-                        tip_diameter, diameter
-                    )
+                    f"Tip diameter {tip_diameter} must be smaller than the diameter {diameter}"
                 )
                 return None
             # OCL CylConeCutter(tip diameter, diameter, half angle in radians):
