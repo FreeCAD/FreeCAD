@@ -249,9 +249,7 @@ void TaskPatternParameters::setupPathPatternParameterUI(
     App::PropertyLinkSub* tangentAxis,
     App::PropertyBool* flipTangentAxis,
     App::PropertyLinkSub* verticalAxis,
-    App::PropertyBool* flipVerticalAxis,
-    App::PropertyInteger* originPointIndex,
-    App::PropertyBool* relativeToFirst
+    App::PropertyBool* flipVerticalAxis
 )
 {
     pathParametersWidget = new PatternPathParametersWidget(parent);
@@ -284,9 +282,7 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         tangentAxis,
         flipTangentAxis,
         verticalAxis,
-        flipVerticalAxis,
-        originPointIndex,
-        relativeToFirst
+        flipVerticalAxis
     );
 
     QObject::connect(
@@ -343,8 +339,6 @@ void TaskPatternParameters::setupPointPatternParameterUI(
     QWidget* placeholder,
     QObject* signalContext,
     App::PropertyLinkSub* pointObject,
-    App::PropertyBool* relativeToFirst,
-    App::PropertyInteger* originPointIndex,
     App::PropertyBool* distanceBasedIndex
 )
 {
@@ -353,8 +347,7 @@ void TaskPatternParameters::setupPointPatternParameterUI(
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(pointParametersWidget);
     setupReferenceCombo(pointParametersWidget->referenceCombo(), signalContext);
-    pointParametersWidget
-        ->bindProperty(pointObject, relativeToFirst, originPointIndex, distanceBasedIndex);
+    pointParametersWidget->bindProperty(pointObject, distanceBasedIndex);
 
     QObject::connect(
         pointParametersWidget,
@@ -698,8 +691,6 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         direction = buildDirectionReferencePythonString(object, subnames);
         FCMD_OBJ_CMD(pattern, "VerticalAxis = " << direction.c_str());
         FCMD_OBJ_CMD(pattern, "FlipVerticalAxis = " << pathParametersWidget->getFlipVerticalAxis());
-        FCMD_OBJ_CMD(pattern, "RelativeToFirst = " << pathParametersWidget->getRelativeToFirst());
-        FCMD_OBJ_CMD(pattern, "OriginPointIndex = " << pathParametersWidget->getOriginPointIndex());
         pathParametersWidget->applyQuantitySpinboxes();
         return;
     }
@@ -709,8 +700,6 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         std::vector<std::string> subnames;
         pointParametersWidget->getPointObject(object, subnames);
         FCMD_OBJ_CMD(pattern, "PointObject = " + patternReferenceCommand(object, subnames));
-        FCMD_OBJ_CMD(pattern, "RelativeToFirst = " << pointParametersWidget->getRelativeToFirst());
-        FCMD_OBJ_CMD(pattern, "OriginPointIndex = " << pointParametersWidget->getOriginPointIndex());
         FCMD_OBJ_CMD(pattern, "DistanceBasedIndex = " << pointParametersWidget->getDistanceBasedIndex());
         return;
     }

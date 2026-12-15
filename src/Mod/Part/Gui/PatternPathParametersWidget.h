@@ -43,9 +43,7 @@ public:
         App::PropertyLinkSub* tangentAxis,
         App::PropertyBool* flipTangentAxis,
         App::PropertyLinkSub* verticalAxis,
-        App::PropertyBool* flipVerticalAxis,
-        App::PropertyInteger* originPointIndex,
-        App::PropertyBool* relativeToFirst
+        App::PropertyBool* flipVerticalAxis
     );
     void updateUI();
     void applyQuantitySpinboxes() const;
@@ -53,8 +51,6 @@ public:
     bool getFlipVerticalAxis() const;
     bool getFlipTangentAxis() const;
     QComboBox* referenceCombo() const;
-    int getOriginPointIndex() const;
-    bool getRelativeToFirst() const;
 
     inline PatternReferenceWidget* getPathWidget() const
     {
@@ -87,8 +83,6 @@ private:
     App::PropertyBool* flipTangentAxisProperty = nullptr;
     App::PropertyLinkSub* verticalAxisProperty = nullptr;
     App::PropertyBool* flipVerticalAxisProperty = nullptr;
-    App::PropertyInteger* originPointIndexProperty = nullptr;
-    App::PropertyBool* relativeToFirstProperty = nullptr;
     bool blockUpdate = false;
 
     PatternReferenceWidget* pathWidget = nullptr;

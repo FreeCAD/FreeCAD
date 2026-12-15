@@ -21,7 +21,6 @@ class TestLinkArrayPath(unittest.TestCase):
         self.array.LinkedObject = source
         self.array.ShowElement = False
         self.array.Path = (self.path, ["Edge1", "Edge2"])
-        self.array.RelativeToFirst = False
 
     def tearDown(self):
         App.closeDocument(self.doc.Name)
@@ -49,15 +48,44 @@ class TestLinkArrayPath(unittest.TestCase):
         self.array.Align = True
         self.array.Reference = (self.array.LinkedObject, ["Solid1"])
         self.array.ReferenceMode = "Solid"
-        self.array.OriginPointIndex = 2
-        for relative in (False, True):
-            self.array.RelativeToFirst = relative
-            self.doc.recompute()
-            self.assertEqual(self.array.getStatusString(), "Valid")
-            self.assertEqual(self.array.ElementCount, 3)
-            for placement, target in zip(self.array.PlacementList, self.path.Shape.Vertexes):
-                center = placement.multVec(App.Vector(1, 1, 1))
-                self.assertLess((center - target.Point).Length, 1e-7)
+        self.doc.recompute()
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.ElementCount, 3)
+        for placement, target in zip(self.array.PlacementList, self.path.Shape.Vertexes):
+            center = placement.multVec(App.Vector(1, 1, 1))
+            self.assertLess((center - target.Point).Length, 1e-7)
+        direction = self.array.PlacementList[-1].Rotation.multVec(App.Vector(1, 0, 0))
+        self.assertLess((direction - App.Vector(0, 1, 0)).Length, 1e-7)
+
+    def testReversedPathWithOffsets(self):
+        self.array.Count = 3
+        self.array.StartOffset = 2
+        self.array.EndOffset = 4
+        self.array.ReversePath = True
+        self.doc.recompute()
+
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.ElementCount, 3)
+        for placement, (x, y) in zip(self.array.PlacementList, [(10, 6), (9, 0), (2, 0)]):
+            self.assertLess((placement.Base - App.Vector(x, y, 0)).Length, 1e-7)
+
+    def testClosedPathKeepsCyclicOffset(self):
+        self.path.Shape = Part.makePolygon(
+            [App.Vector(x, y, 0) for x, y in [(0, 0), (10, 0), (10, 10), (0, 10), (0, 0)]]
+        )
+        self.array.Path = (self.path, ["Edge1", "Edge2", "Edge3", "Edge4"])
+        self.array.Count = 4
+        self.array.CyclicOffset = 2
+        self.array.Reference = (self.array.LinkedObject, ["Solid1"])
+        self.array.ReferenceMode = "Solid"
+        self.doc.recompute()
+
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.ElementCount, 4)
+        expected = [(2, 0), (10, 2), (8, 10), (0, 8)]
+        for placement, (x, y) in zip(self.array.PlacementList, expected):
+            center = placement.multVec(App.Vector(1, 1, 1))
+            self.assertLess((center - App.Vector(x, y, 0)).Length, 1e-7)
 
     def testFixedSpacingAndOffsets(self):
         self.array.SpacingMode = "Fixed spacing"

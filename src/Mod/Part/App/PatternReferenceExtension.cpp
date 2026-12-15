@@ -2,7 +2,6 @@
 
 #include "PatternReferenceExtension.h"
 
-
 #include <BRep_Tool.hxx>
 #include <TopoDS.hxx>
 
@@ -36,20 +35,6 @@ PatternReferenceExtension::PatternReferenceExtension()
         App::Prop_None,
         "Geometry used to locate the reference point."
     );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        RelativeToFirst,
-        (false),
-        "Reference",
-        App::Prop_None,
-        "Moves all transformations relative to the first one."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        OriginPointIndex,
-        (0),
-        "Reference",
-        App::Prop_None,
-        "The origin point index, used for the identity transformation."
-    );
 }
 
 void PatternReferenceExtension::enableFeatureReferences()
@@ -61,8 +46,7 @@ void PatternReferenceExtension::enableFeatureReferences()
 
 short PatternReferenceExtension::extensionMustExecute()
 {
-    return Reference.isTouched() || ReferenceMode.isTouched() || OriginPointIndex.isTouched()
-        || RelativeToFirst.isTouched();
+    return Reference.isTouched() || ReferenceMode.isTouched();
 }
 
 void PatternReferenceExtension::extensionOnChanged(const App::Property* property)

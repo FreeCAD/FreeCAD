@@ -51,16 +51,24 @@ class TestLinkArrayPoint(unittest.TestCase):
             with self.subTest(name=name):
                 self.array.Reference = (source, [name])
                 self.array.ReferenceMode = "Solid" if name == "Solid1" else "Reference"
-                for relative in (False, True):
-                    self.array.RelativeToFirst = relative
-                    self.array.OriginPointIndex = 1
-                    self.doc.recompute()
-                    self.assertEqual(self.array.getStatusString(), "Valid")
-                    self.assertEqual(self.array.ElementCount, 3)
-                    for placement, target in zip(
-                        self.array.PlacementList, self.points.Shape.Vertexes
-                    ):
-                        self.assertLess((placement.multVec(reference) - target.Point).Length, 1e-7)
+                self.doc.recompute()
+                self.assertEqual(self.array.getStatusString(), "Valid")
+                self.assertEqual(self.array.ElementCount, 3)
+                for placement, target in zip(self.array.PlacementList, self.points.Shape.Vertexes):
+                    self.assertLess((placement.multVec(reference) - target.Point).Length, 1e-7)
+
+    def testDistanceBasedIndexOrdersReferenceCenters(self):
+        self.points.Shape = Part.makeCompound([Part.Vertex(App.Vector(x, 0, 0)) for x in (8, 2, 5)])
+        self.array.Reference = (self.array.LinkedObject, ["Solid1"])
+        self.array.ReferenceMode = "Solid"
+        self.array.DistanceBasedIndex = True
+        self.doc.recompute()
+
+        self.assertEqual(self.array.getStatusString(), "Valid")
+        self.assertEqual(self.array.ElementCount, 3)
+        center = self.array.LinkedObject.Shape.Solids[0].CenterOfMass
+        for placement, x in zip(self.array.PlacementList, (2, 5, 8)):
+            self.assertLess((placement.multVec(center) - App.Vector(x, 0, 0)).Length, 1e-7)
 
     def testPlacedSourceAndClearedReference(self):
         source = self.array.LinkedObject

@@ -120,17 +120,13 @@ protected:
         App::PropertyLinkSub* tangentAxis,
         App::PropertyBool* flipTangentAxis,
         App::PropertyLinkSub* verticalAxis,
-        App::PropertyBool* flipVerticalAxis,
-        App::PropertyInteger* originPointIndex,
-        App::PropertyBool* relativeToFirst
+        App::PropertyBool* flipVerticalAxis
     );
     void setupPointPatternParameterUI(
         QWidget* parent,
         QWidget* placeholder,
         QObject* signalContext,
         App::PropertyLinkSub* pointObject,
-        App::PropertyBool* relativeToFirst,
-        App::PropertyInteger* originPointIndex,
         App::PropertyBool* distanceBasedIndex
     );
 

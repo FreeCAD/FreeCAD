@@ -32,11 +32,8 @@ public:
     bool identityTransformSuppressed() const;
     short extensionMustExecute() override;
 
-    void extensionOnChanged(const App::Property* prop) override;
-
 private:
     std::list<gp_Trsf> evaluatePattern(Positions* positions) const;
-    void updatePropertyStatus();
 };
 
 }  // namespace Part

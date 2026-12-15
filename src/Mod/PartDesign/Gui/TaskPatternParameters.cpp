@@ -193,8 +193,6 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
             ui->parametersWidgetPlaceholder,
             this,
             &point->PointObject,
-            &point->RelativeToFirst,
-            &point->OriginPointIndex,
             &point->DistanceBasedIndex
         );
     }
@@ -216,9 +214,7 @@ void TaskPatternParameters::setupParameterUI(QWidget* widget)
             &path->TangentAxis,
             &path->FlipTangentAxis,
             &path->VerticalAxis,
-            &path->FlipVerticalAxis,
-            &path->OriginPointIndex,
-            &path->RelativeToFirst
+            &path->FlipVerticalAxis
         );
     }
     else if (auto* circular = freecad_cast<PartDesign::CircularPattern*>(getObject())) {

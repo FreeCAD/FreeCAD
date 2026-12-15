@@ -87,8 +87,6 @@ class TestPathPattern(unittest.TestCase):
         pattern.Align = True
         pattern.Reference = (box, ["Solid1"])
         pattern.ReferenceMode = "Solid"
-        pattern.RelativeToFirst = True
-        pattern.OriginPointIndex = 1
         self.doc.recompute()
 
         self.assertEqual(pattern.getStatusString(), "Valid")

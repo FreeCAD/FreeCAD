@@ -45,8 +45,6 @@ public:
 
     App::PropertyLinkSub Reference;
     App::PropertyEnumeration ReferenceMode;
-    App::PropertyInteger OriginPointIndex;
-    App::PropertyBool RelativeToFirst;
 
     short extensionMustExecute() override;
 

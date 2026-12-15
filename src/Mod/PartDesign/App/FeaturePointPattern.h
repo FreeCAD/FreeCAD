@@ -25,7 +25,6 @@ public:
     Base::Vector3d featureCenter() const override;
     bool deleteOriginalTransformation() const override;
     bool hasOriginalTransformation() const override;
-    void Restore(Base::XMLReader&) override;
 };
 
 }  // namespace PartDesign

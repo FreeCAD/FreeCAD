@@ -13,6 +13,20 @@ class TestPointPattern(unittest.TestCase):
     def tearDown(self):
         FreeCAD.closeDocument(self.doc.Name)
 
+    def testPatternReferenceProperties(self):
+        for kind in ("PointPattern", "PathPattern"):
+            with self.subTest(kind=kind):
+                pattern = self.doc.addObject("PartDesign::" + kind, kind)
+                self.assertIn("Reference", pattern.PropertiesList)
+                self.assertIn("ReferenceMode", pattern.PropertiesList)
+                for name in (
+                    "RelativeToTarget",
+                    "TargetPointIndex",
+                    "RelativeToFirst",
+                    "OriginPointIndex",
+                ):
+                    self.assertFalse(hasattr(pattern, name))
+
     def testPointPatternCreatesCopiesAtPointCoordinates(self):
         body = self.doc.addObject("PartDesign::Body", "Body")
         points = body.newObject("PartDesign::Feature", "Points")
@@ -78,8 +92,6 @@ class TestPointPattern(unittest.TestCase):
 
         pattern.Originals = [first, second]
         pattern.ReferenceMode = "All features"
-        pattern.RelativeToFirst = True
-        pattern.OriginPointIndex = 1
         self.doc.recompute()
         self.assertEqual(pattern.getStatusString(), "Valid")
         self.assertAlmostEqual(pattern.Shape.BoundBox.XMin, 43)

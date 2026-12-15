@@ -107,19 +107,6 @@ PatternPathParametersWidget::PatternPathParametersWidget(QWidget* parent)
             Q_EMIT pathWidget->parametersChanged();
         }
     });
-    connect(ui->originPointIndex, &QSpinBox::valueChanged, this, [this](int value) {
-        if (!blockUpdate && originPointIndexProperty) {
-            originPointIndexProperty->setValue(value);
-            Q_EMIT pathWidget->parametersChanged();
-        }
-    });
-    connect(ui->relativeToFirst, &QCheckBox::toggled, this, [this](bool value) {
-        if (!blockUpdate && relativeToFirstProperty) {
-            relativeToFirstProperty->setValue(value);
-            updateVisibility();
-            Q_EMIT pathWidget->parametersChanged();
-        }
-    });
 }
 
 PatternPathParametersWidget::~PatternPathParametersWidget() = default;
@@ -137,9 +124,7 @@ void PatternPathParametersWidget::bindProperties(
     App::PropertyLinkSub* tangentAxis,
     App::PropertyBool* flipTangentAxis,
     App::PropertyLinkSub* verticalAxis,
-    App::PropertyBool* flipVerticalAxis,
-    App::PropertyInteger* originPointIndex,
-    App::PropertyBool* relativeToFirst
+    App::PropertyBool* flipVerticalAxis
 )
 {
     tangentAxisWidget->bindReference(tangentAxis);
@@ -158,8 +143,6 @@ void PatternPathParametersWidget::bindProperties(
     flipTangentAxisProperty = flipTangentAxis;
     verticalAxisProperty = verticalAxis;
     flipVerticalAxisProperty = flipVerticalAxis;
-    originPointIndexProperty = originPointIndex;
-    relativeToFirstProperty = relativeToFirst;
 
     {
         const QSignalBlocker countBlocker(ui->count);
@@ -201,8 +184,6 @@ void PatternPathParametersWidget::updateUI()
     ui->align->setChecked(alignProperty->getValue());
     ui->flipTangentAxis->setChecked(flipTangentAxisProperty->getValue());
     ui->flipVerticalAxis->setChecked(flipVerticalAxisProperty->getValue());
-    ui->relativeToFirst->setChecked(relativeToFirstProperty->getValue());
-    ui->originPointIndex->setValue(originPointIndexProperty->getValue());
     updateVisibility();
 }
 
@@ -219,16 +200,6 @@ bool PatternPathParametersWidget::getFlipVerticalAxis() const
 QComboBox* PatternPathParametersWidget::referenceCombo() const
 {
     return ui->referenceCombo;
-}
-
-int PatternPathParametersWidget::getOriginPointIndex() const
-{
-    return ui->originPointIndex->value();
-}
-
-bool PatternPathParametersWidget::getRelativeToFirst() const
-{
-    return ui->relativeToFirst->isChecked();
 }
 
 void PatternPathParametersWidget::getPath(
@@ -283,6 +254,4 @@ void PatternPathParametersWidget::updateVisibility()
     ui->verticalAxisLabel->setVisible(ui->align->isChecked());
     ui->verticalAxis->setVisible(ui->align->isChecked());
     ui->flipVerticalAxis->setVisible(ui->align->isChecked());
-    ui->originPointIndexLabel->setVisible(ui->relativeToFirst->isChecked());
-    ui->originPointIndex->setVisible(ui->relativeToFirst->isChecked());
 }

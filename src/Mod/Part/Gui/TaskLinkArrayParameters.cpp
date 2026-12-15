@@ -260,9 +260,7 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
             &path->TangentAxis,
             &path->FlipTangentAxis,
             &path->VerticalAxis,
-            &path->FlipVerticalAxis,
-            &path->OriginPointIndex,
-            &path->RelativeToFirst
+            &path->FlipVerticalAxis
         );
         setupInstanceControls(viewer);
         return;
@@ -274,8 +272,6 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
             ui->parametersWidgetPlaceholder,
             this,
             &point->PointObject,
-            &point->RelativeToFirst,
-            &point->OriginPointIndex,
             &point->DistanceBasedIndex
         );
         setupInstanceControls(viewer);

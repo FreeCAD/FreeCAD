@@ -2582,8 +2582,6 @@ void CmdPartDesignPathPattern::activated(int iMsg)
 
     auto worker =
         [cmd = this](App::DocumentObject* feat, std::vector<App::DocumentObject*> /*features*/) {
-            FCMD_OBJ_CMD(feat, "RelativeToFirst = True");
-
             finishTransformed(cmd, feat);
         };
     prepareTransformed(pcActiveBody, this, "PathPattern", worker);
