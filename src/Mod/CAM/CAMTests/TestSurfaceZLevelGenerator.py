@@ -313,8 +313,20 @@ class TestSurfaceZLevel(PathTestUtils.PathTestBase):
 
         def ring_directions(climb, reverse):
             commands = _generatePattern(
-                square, "Offset", 0.0, climb, reverse, 5.0, 4.0, False, 0.0, None, 3.0,
-                {"horizFeed": 300, "vertFeed": 100}, 25.0, 6.0,
+                square,
+                "Offset",
+                0.0,
+                climb,
+                reverse,
+                5.0,
+                4.0,
+                False,
+                0.0,
+                None,
+                3.0,
+                {"horizFeed": 300, "vertFeed": 100},
+                25.0,
+                6.0,
             )
             # Split the cutting moves into rings at the rapid moves between them.
             rings, ring = [], []
@@ -327,14 +339,18 @@ class TestSurfaceZLevel(PathTestUtils.PathTestBase):
             rings.append(ring)
             directions = set()
             for ring in (r for r in rings if len(r) > 2):
-                area2 = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))
+                area2 = sum(
+                    x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1])
+                )
                 directions.add("CCW" if area2 > 0 else "CW")
             return directions
 
         for climb in (True, False):
             for reverse in (False, True):
                 want = "CW" if climb != reverse else "CCW"
-                self.assertEqual(ring_directions(climb, reverse), {want}, f"climb={climb}, reverse={reverse}")
+                self.assertEqual(
+                    ring_directions(climb, reverse), {want}, f"climb={climb}, reverse={reverse}"
+                )
 
     # -- Fill Hole Masks Tests --
 
