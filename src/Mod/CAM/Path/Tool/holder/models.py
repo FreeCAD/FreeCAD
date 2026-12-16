@@ -156,14 +156,15 @@ class ToolHolderOutlineSerializer(AssetSerializer):
 
 
 def available_holders(asset_manager=None) -> Dict[str, ToolHolder]:
-    """Return every holder by id: the built-in ones and those in the CAM asset folder, which
-    replace a built-in one with the same id. A holder that cannot be read is skipped with a
-    warning."""
+    """Return every holder by id from the stores of the configured search order (by default
+    the CAM asset folder, then the built-in holders). A holder in an earlier store replaces one
+    with the same id in a later store. A holder that cannot be read is skipped with a warning."""
     if asset_manager is None:
         from ..camassets import cam_assets as asset_manager
 
     holders: Dict[str, ToolHolder] = {}
-    for store in ("builtin", "local"):
+    # Read the last store first, so that a holder of an earlier store replaces it.
+    for store in reversed(tuple(asset_manager.get_default_search_stores())):
         for uri in asset_manager.list_assets(asset_type=ToolHolderOutline.asset_type, store=store):
             try:
                 holder = asset_manager.get(uri, store=store)

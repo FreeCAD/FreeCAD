@@ -787,6 +787,9 @@ public:
     /// Get the home path of the application.
     static std::string getHomePath();
 
+    /// Get the absolute path of the running executable.
+    static std::string getExecutablePath();
+
     /// Get the exectuable name of the application.
     static std::string getExecutableName();
 

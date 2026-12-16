@@ -595,7 +595,6 @@ std::list<std::string> Workbench::listCommandbars() const
     qApp->translate("Workbench", "Standard &Views");
     qApp->translate("Workbench", "Individual Views");
     qApp->translate("Workbench", "A&xonometric");
-    qApp->translate("Workbench", "&Stereo");
     qApp->translate("Workbench", "&Zoom");
     qApp->translate("Workbench", "V&isibility");
     qApp->translate("Workbench", "&View");
@@ -609,6 +608,7 @@ std::list<std::string> Workbench::listCommandbars() const
     qApp->translate("Workbench", "Macro");
     qApp->translate("Workbench", "View");
     qApp->translate("Workbench", "Special Ops");
+    qApp->translate("Workbench", "Create");
     // needed for Structure toolbar
     qApp->translate("Workbench", "Link Actions");
 #endif
