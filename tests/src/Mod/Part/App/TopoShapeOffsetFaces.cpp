@@ -2,7 +2,9 @@
 
 #include <cmath>
 #include <functional>
+#include <limits>
 #include <string>
+#include <vector>
 
 #include <gtest/gtest.h>
 #include <BRep_TEdge.hxx>
@@ -12,6 +14,8 @@
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepAlgoAPI_Cut.hxx>
+#include <BRepBndLib.hxx>
+#include <Bnd_Box.hxx>
 #include <BRepGProp.hxx>
 #include <GProp_GProps.hxx>
 #include <Geom2d_Curve.hxx>
@@ -35,6 +39,7 @@
 #include <TopExp_Explorer.hxx>
 #include <TopTools_IndexedMapOfShape.hxx>
 #include <TopoDS.hxx>
+#include <TopoDS_Compound.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Vertex.hxx>
@@ -43,6 +48,9 @@
 
 #include "src/App/InitApplication.h"
 #include <Base/Exception.h>
+#include <Mod/Part/App/FeaturePartBox.h>
+#include <Mod/Part/App/FeaturePartCommon.h>
+#include <Mod/Part/App/TopoShape.h>
 #include <Mod/Part/App/TopoShapeOffsetFaces.h>
 
 #include "PartTestHelpers.h"
@@ -195,6 +203,22 @@ TopoDS_Shape moveFaces(const TopoDS_Shape& source, const FaceDistances& selectio
     return applyOffsetFaces(source, expandSmoothGroups(source, selection)).shape;
 }
 
+TopoShape offsetOf(const TopoDS_Shape& source, const TopoDS_Face& face, double distance)
+{
+    TopoShape result;
+    result.makeElementOffsetFaces(TopoShape(source), {TopoShape(face)}, distance);
+    return result;
+}
+
+std::vector<std::string> elementNames(const TopoShape& shape)
+{
+    std::vector<std::string> names;
+    for (const auto& element : shape.getElementMap()) {
+        names.push_back(element.name.toString() + "=" + element.index.toString());
+    }
+    return names;
+}
+
 int countFaces(const TopoDS_Shape& shape)
 {
     TopTools_IndexedMapOfShape faces;
@@ -228,6 +252,23 @@ protected:
     void SetUp() override
     {
         createTestDoc();
+    }
+
+    // a 10 x 20 x 30 solid with element names: the common of two identical boxes
+    TopoShape namedBox() const
+    {
+        auto makeBox = [&] {
+            auto* box = _doc->addObject<Part::Box>();
+            box->Length.setValue(10);
+            box->Width.setValue(20);
+            box->Height.setValue(30);
+            return box;
+        };
+        auto* common = _doc->addObject<Part::Common>();
+        common->Base.setValue(makeBox());
+        common->Tool.setValue(makeBox());
+        common->execute();
+        return common->Shape.getShape();
     }
 };
 
@@ -630,6 +671,318 @@ TEST_F(TopoShapeOffsetFacesTest, GateRejectsFaceToleranceAboveLimit)
         message.rfind("Offset faces: result check failed: an edge needs the tolerance 0.0005", 0),
         0U
     ) << message;
+}
+
+// The message of moving the top face of a box with the hooks, leaving the target unchanged
+std::string failureOf(const OffsetFacesHooks& hooks)
+{
+    TopoShape box(makeBox(10, 20, 30));
+    TopoShape target;
+    std::string message = errorMessage([&] {
+        target.makeElementOffsetFaces(
+            box,
+            {{TopoShape(planeFace(box.getShape(), gp_Dir(0, 0, 1), 30)), 2.0}},
+            nullptr,
+            &hooks
+        );
+    });
+    // an OCCT exception leaves the target unchanged, like every other rejection
+    EXPECT_TRUE(target.isNull());
+    return message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ExpansionFailureMapped)
+{
+    // Arrange
+    OffsetFacesHooks hooks;
+    hooks.expand = [](const TopoDS_Shape&, const FaceDistances&) -> FaceDistances {
+        throw Standard_Failure("expansion exploded");
+    };
+
+    // Act / Assert
+    EXPECT_EQ(failureOf(hooks), "Offset faces: expansion exploded");
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ElementMapFailureMapped)
+{
+    // Arrange
+    OffsetFacesHooks hooks;
+    hooks.elementMap = [](const TopoDS_Shape&) {
+        throw Standard_Failure("element map exploded");
+    };
+
+    // Act / Assert
+    EXPECT_EQ(failureOf(hooks), "Offset faces: element map exploded");
+}
+
+TEST_F(TopoShapeOffsetFacesTest, BoxTopAndSide)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+
+    // Act
+    TopoShape top = offsetOf(box, planeFace(box, gp_Dir(0, 0, 1), 30), 2.0);
+    TopoShape side = offsetOf(box, planeFace(box, gp_Dir(1, 0, 0), 10), 1.5);
+    TopoShape shorter = offsetOf(box, planeFace(box, gp_Dir(0, 0, 1), 30), -3.0);
+
+    // Assert
+    EXPECT_NEAR(volume(top.getShape()), 6400.0, 1e-6);
+    EXPECT_NEAR(volume(side.getShape()), 6900.0, 1e-6);
+    EXPECT_NEAR(volume(shorter.getShape()), 5400.0, 1e-6);
+    Bnd_Box bounds;
+    BRepBndLib::Add(top.getShape(), bounds);
+    EXPECT_NEAR(bounds.CornerMax().Z(), 32.0, 1e-6);
+    EXPECT_NEAR(bounds.CornerMin().Z(), 0.0, 1e-6);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ZeroDistanceKeepsVolume)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+
+    // Act
+    TopoShape result = offsetOf(box, planeFace(box, gp_Dir(0, 0, 1), 30), 0.0);
+
+    // Assert
+    EXPECT_NEAR(volume(result.getShape()), 6000.0, 1e-6);
+    EXPECT_EQ(countFaces(result.getShape()), 6);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, SourceUnchanged)
+{
+    // Arrange: volume, faces and the tolerance of every edge and vertex of the rounded source
+    TopoDS_Shape source = roundedBox();
+    auto tolerances = [&] {
+        std::vector<double> values;
+        for (TopExp_Explorer it(source, TopAbs_EDGE); it.More(); it.Next()) {
+            values.push_back(BRep_Tool::Tolerance(TopoDS::Edge(it.Current())));
+        }
+        for (TopExp_Explorer it(source, TopAbs_VERTEX); it.More(); it.Next()) {
+            values.push_back(BRep_Tool::Tolerance(TopoDS::Vertex(it.Current())));
+        }
+        return values;
+    };
+    std::vector<double> before = tolerances();
+    double volumeBefore = volume(source);
+    int facesBefore = countFaces(source);
+
+    // Act
+    TopoShape result = offsetOf(source, planeFace(source, gp_Dir(1, 0, 0), 40), 1.0);
+
+    // Assert
+    EXPECT_NEAR(volume(result.getShape()), 13302.655, 1e-3);
+    EXPECT_NEAR(volume(source), volumeBefore, 1e-9);
+    EXPECT_EQ(countFaces(source), facesBefore);
+    EXPECT_EQ(tolerances(), before);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, EmptyFacesThrows)
+{
+    // Arrange
+    TopoShape box(makeBox(10, 20, 30));
+
+    // Act and assert
+    TopoShape result;
+    EXPECT_THROW(
+        result.makeElementOffsetFaces(box, std::vector<TopoShape> {}, 1.0),
+        Base::CADKernelError
+    );
+    EXPECT_THROW(
+        result.makeElementOffsetFaces(box, std::vector<std::pair<TopoShape, double>> {}),
+        Base::CADKernelError
+    );
+}
+
+TEST_F(TopoShapeOffsetFacesTest, NullSourceThrows)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoShape face(planeFace(box, gp_Dir(0, 0, 1), 30));
+
+    // Act and assert
+    TopoShape result;
+    EXPECT_THROW(result.makeElementOffsetFaces(TopoShape(), {face}, 1.0), Base::CADKernelError);
+    std::vector<std::pair<TopoShape, double>> pairs {{face, 1.0}};
+    EXPECT_THROW(result.makeElementOffsetFaces(TopoShape(), pairs), Base::CADKernelError);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, PerFaceDistancesVolume)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    std::vector<std::pair<TopoShape, double>> distances {
+        {TopoShape(planeFace(box, gp_Dir(1, 0, 0), 10)), 1.0},
+        {TopoShape(planeFace(box, gp_Dir(0, 0, 1), 30)), 2.0},
+    };
+
+    // Act
+    TopoShape result;
+    result.makeElementOffsetFaces(TopoShape(box), distances);
+
+    // Assert: 11 x 20 x 32
+    EXPECT_NEAR(volume(result.getShape()), 7040.0, 1e-6);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ConflictingDistancesRejectedByOperation)
+{
+    // Arrange: the side x = 40 and the fillet next to it are one group
+    TopoDS_Shape source = roundedBox();
+    std::vector<std::pair<TopoShape, double>> distances {
+        {TopoShape(planeFace(source, gp_Dir(1, 0, 0), 40)), 2.0},
+        {TopoShape(cylinderFaceAt(source, 37, 27)), 1.0},
+    };
+
+    // Act
+    TopoShape result;
+    std::string message = errorMessage([&] {
+        result.makeElementOffsetFaces(TopoShape(source), distances);
+    });
+
+    // Assert
+    EXPECT_NE(message.find("conflicting distances in one smooth face group"), std::string::npos)
+        << message;
+    EXPECT_EQ(message.rfind("Offset faces: Face", 0), 0U) << message;
+    EXPECT_NE(message.find("give the faces of the group one distance"), std::string::npos) << message;
+}
+
+TEST_F(TopoShapeOffsetFacesTest, EqualDistancesInGroupAcceptedByOperation)
+{
+    // Arrange
+    TopoDS_Shape source = roundedBox();
+    std::vector<std::pair<TopoShape, double>> both {
+        {TopoShape(planeFace(source, gp_Dir(1, 0, 0), 40)), 2.0},
+        {TopoShape(cylinderFaceAt(source, 37, 27)), 2.0},
+    };
+
+    // Act
+    TopoShape result;
+    result.makeElementOffsetFaces(TopoShape(source), both);
+    TopoShape single = offsetOf(source, planeFace(source, gp_Dir(1, 0, 0), 40), 2.0);
+
+    // Assert
+    EXPECT_NEAR(volume(result.getShape()), volume(single.getShape()), 1e-9);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, NonFiniteDistanceRejected)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoShape source(box);
+    TopoShape top(planeFace(box, gp_Dir(0, 0, 1), 30));
+    TopoShape result;
+
+    // Act and assert: both overloads
+    for (double bad : {std::nan(""), std::numeric_limits<double>::infinity()}) {
+        EXPECT_EQ(
+            errorMessage([&] { result.makeElementOffsetFaces(source, {top}, bad); }),
+            "Offset faces: distance is not finite"
+        );
+        EXPECT_EQ(
+            errorMessage([&] {
+                result.makeElementOffsetFaces(
+                    source,
+                    std::vector<std::pair<TopoShape, double>> {{top, bad}}
+                );
+            }),
+            "Offset faces: distance is not finite"
+        );
+    }
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ForeignFaceRejected)
+{
+    // Arrange: a face of another box
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoDS_Shape other = makeBox(10, 20, 30);
+    TopoShape foreign(planeFace(other, gp_Dir(0, 0, 1), 30));
+
+    // Act
+    TopoShape result;
+    std::string message = errorMessage([&] {
+        result.makeElementOffsetFaces(TopoShape(box), {foreign}, 1.0);
+    });
+    std::vector<std::pair<TopoShape, double>> pairs {{foreign, 1.0}};
+    std::string pairMessage = errorMessage([&] {
+        result.makeElementOffsetFaces(TopoShape(box), pairs);
+    });
+
+    // Assert
+    EXPECT_EQ(message, "Offset faces: selected face is not part of the source shape");
+    EXPECT_EQ(pairMessage, message);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, NonFaceElementRejected)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoShape edge(TopExp_Explorer(box, TopAbs_EDGE).Current());
+    TopoShape result;
+
+    // Act and assert
+    EXPECT_EQ(
+        errorMessage([&] { result.makeElementOffsetFaces(TopoShape(box), {edge}, 1.0); }),
+        "Offset faces: selection contains a non-face element"
+    );
+    EXPECT_EQ(
+        errorMessage([&] { result.makeElementOffsetFaces(TopoShape(box), {TopoShape()}, 1.0); }),
+        "Offset faces: selection contains a non-face element"
+    );
+    std::vector<std::pair<TopoShape, double>> edgePairs {{edge, 1.0}};
+    std::vector<std::pair<TopoShape, double>> nullPairs {{TopoShape(), 1.0}};
+    EXPECT_EQ(
+        errorMessage([&] { result.makeElementOffsetFaces(TopoShape(box), edgePairs); }),
+        "Offset faces: selection contains a non-face element"
+    );
+    EXPECT_EQ(
+        errorMessage([&] { result.makeElementOffsetFaces(TopoShape(box), nullPairs); }),
+        "Offset faces: selection contains a non-face element"
+    );
+}
+
+TEST_F(TopoShapeOffsetFacesTest, NonSolidSourceRejected)
+{
+    // Arrange: the shell of a box, and a compound of two boxes
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoDS_Shape shell = TopExp_Explorer(box, TopAbs_SHELL).Current();
+    BRep_Builder builder;
+    TopoDS_Compound compound;
+    builder.MakeCompound(compound);
+    builder.Add(compound, box);
+    builder.Add(compound, makeBox(10, 20, 30, gp_Pnt(50, 0, 0)));
+    TopoShape face(planeFace(box, gp_Dir(0, 0, 1), 30));
+    TopoShape result;
+
+    // Act and assert
+    EXPECT_EQ(
+        errorMessage([&] { result.makeElementOffsetFaces(TopoShape(shell), {face}, 1.0); }),
+        "Offset faces: source is not a single solid"
+    );
+    EXPECT_EQ(
+        errorMessage([&] { result.makeElementOffsetFaces(TopoShape(compound), {face}, 1.0); }),
+        "Offset faces: source is not a single solid"
+    );
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectedLeavesThisUnchanged)
+{
+    // Arrange: a solid with element names, used as both source and target
+    TopoShape box = namedBox();
+    ASSERT_FALSE(box.getElementMap().empty());
+    TopoShape top(planeFace(box.getShape(), gp_Dir(0, 0, 1), 30));
+    std::vector<std::string> namesBefore = elementNames(box);
+    double volumeBefore = volume(box.getShape());
+
+    // Act
+    std::string message = errorMessage([&] { box.makeElementOffsetFaces(box, {top}, -30.0); });
+
+    // Assert: the element name, the rule's remedy, and nothing changed
+    EXPECT_EQ(message.rfind("Offset faces: Edge", 0), 0U) << message;
+    EXPECT_NE(message.find("edge inverts or collapses"), std::string::npos) << message;
+    const std::string remedy = "use a distance smaller in magnitude than the limiting radius";
+    ASSERT_GE(message.size(), remedy.size());
+    EXPECT_EQ(message.substr(message.size() - remedy.size()), remedy);
+    EXPECT_NEAR(volume(box.getShape()), volumeBefore, 1e-9);
+    EXPECT_EQ(elementNames(box), namesBefore);
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)

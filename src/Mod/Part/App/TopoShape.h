@@ -63,6 +63,7 @@ namespace Part
 struct ShapeHasher;
 class TopoShape;
 class TopoShapeCache;
+struct OffsetFacesHooks;
 using TopoShapeMap = std::unordered_map<TopoShape, TopoShape, ShapeHasher, ShapeHasher>;
 
 /** Controls whether shape-making operations preserve mapped element names. */
@@ -1028,6 +1029,43 @@ public:
             op
         );
     }
+    /** Move faces of a solid, together with every face smoothly connected to them
+     *
+     * Each selected face and its smooth (tangent or coplanar) neighbours move by
+     * one signed distance along the face normal (+ is outward), and the
+     * neighbouring faces are re-trimmed. A case that cannot be built correctly
+     * throws instead of returning a null, invalid or wrong shape.
+     *
+     * @param source: a single solid
+     * @param faces: faces of the source to move
+     * @param distance: signed distance applied to every selected face group
+     * @param op: optional string to be encoded into topo naming for indicating
+     *            the operation
+     *
+     * @return The original content of this TopoShape is discarded and replaced
+     *         with the new shape only if the operation succeeds. The function
+     *         returns the TopoShape itself as a self reference.
+     * @throw Base::CADKernelError with a message starting "Offset faces: "
+     */
+    TopoShape& makeElementOffsetFaces(
+        const TopoShape& source,
+        const std::vector<TopoShape>& faces,
+        double distance,
+        const char* op = nullptr
+    );
+
+    /** Move faces of a solid, each face with its own signed distance
+     *
+     * Same as the single distance form, with one distance per selected face.
+     * The faces of one smooth group must have the same distance.
+     */
+    TopoShape& makeElementOffsetFaces(
+        const TopoShape& source,
+        const std::vector<std::pair<TopoShape, double>>& faceDistances,
+        const char* op = nullptr,
+        const OffsetFacesHooks* hooks = nullptr
+    );
+
     /** Make a 3D offset of a given shape
      *
      * @param source: source shape
