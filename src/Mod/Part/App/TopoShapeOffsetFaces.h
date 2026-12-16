@@ -38,12 +38,15 @@
 #include <Standard_Handle.hxx>
 #include <Standard_Type.hxx>
 #include <TopLoc_Location.hxx>
+#include <TopTools_IndexedDataMapOfShapeListOfShape.hxx>
 #include <TopTools_IndexedMapOfShape.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Shape.hxx>
 #include <TopoDS_Vertex.hxx>
+#include <TopTools_ListOfShape.hxx>
 #include <gp_Pnt.hxx>
+#include <gp_Vec.hxx>
 
 #include <Mod/Part/PartGlobal.h>
 
@@ -89,6 +92,13 @@ public:
         const TopoDS_Face& face,
         double offset
     ) const;
+
+    /// Rule 5: the curve of an edge between a moved and another face, or of an edge whose vertex
+    /// moves.
+    void computeEdge(const TopoDS_Edge& edge);
+
+    /// Rule 8: the curve of the (recomputed) edge on the current surface of the face.
+    Handle(Geom2d_Curve) projectPCurve(const TopoDS_Edge& edge, const TopoDS_Face& face) const;
 
     bool NewSurface(
         const TopoDS_Face& face,
@@ -138,10 +148,39 @@ private:
         bool moved = false;
     };
 
+    struct EdgeInfo
+    {
+        Handle(Geom_Curve) curve;  // the new curve, if isNew
+        bool isNew = false;
+        double tolerance = 0.0;
+        bool degenerate = false;
+        double first = 0.0;  // parameter range of the new curve
+        double last = 0.0;
+        TopoDS_Shape face1;  // faces whose curves on surface the intersection computed
+        TopoDS_Shape face2;
+        Handle(Geom2d_Curve) pcurve1;
+        Handle(Geom2d_Curve) pcurve2;
+    };
+
+    struct VertexInfo
+    {
+        bool moved = false;
+    };
+
     int faceIndex(const TopoDS_Shape& face) const;
+    int edgeIndex(const TopoDS_Shape& edge) const;
+    int vertexIndex(const TopoDS_Shape& vertex) const;
+    Handle(Geom_Curve) curveOf(const TopoDS_Edge& edge) const;
+    gp_Vec guess(const gp_Pnt& point, const TopTools_ListOfShape& faces) const;
+    Handle(Geom_Curve) intersect(const TopoDS_Edge& edge, EdgeInfo& info) const;
 
     TopTools_IndexedMapOfShape faceMap_;
+    TopTools_IndexedMapOfShape edgeMap_;
+    TopTools_IndexedMapOfShape vertexMap_;
+    TopTools_IndexedDataMapOfShapeListOfShape edgeFaces_;
     std::vector<FaceInfo> faces_;
+    std::vector<EdgeInfo> edges_;
+    std::vector<VertexInfo> vertices_;
 };
 
 }  // namespace Part
