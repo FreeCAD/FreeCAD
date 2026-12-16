@@ -7,7 +7,10 @@
 #include <gtest/gtest.h>
 
 #include <BRep_Tool.hxx>
+#include <BRepGProp.hxx>
+#include <GProp_GProps.hxx>
 #include <BRepTools.hxx>
+#include <BRepTools_Modifier.hxx>
 #include <BRepAdaptor_Surface.hxx>
 #include <BRepAlgoAPI_Fuse.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
@@ -163,6 +166,21 @@ double offsetError(const TopoDS_Face& face, const Handle(Geom_Surface) & s1, dou
         }
     }
     return worst;
+}
+
+double volume(const TopoDS_Shape& shape)
+{
+    GProp_GProps props;
+    BRepGProp::VolumeProperties(shape, props);
+    return props.Mass();
+}
+
+TopoDS_Shape moveFaces(const TopoDS_Shape& source, const FaceDistances& selection)
+{
+    Handle(OffsetFacesModification)
+        modification = new OffsetFacesModification(source, expandSmoothGroups(source, selection));
+    modification->build();
+    return BRepTools_Modifier(source, modification).ModifiedShape(source);
 }
 
 int countFaces(const TopoDS_Shape& shape)
@@ -413,6 +431,18 @@ TEST_F(TopoShapeOffsetFacesTest, PCurveProjectionRejected)
 
     // the edge does project onto a face it lies on
     EXPECT_FALSE(modification->projectPCurve(edge, top).IsNull());
+}
+
+TEST_F(TopoShapeOffsetFacesTest, RejectsEdgeCollapse)
+{
+    // Arrange
+    TopoDS_Shape box = makeBox(10, 20, 30);
+    TopoDS_Face top = planeFace(box, gp_Dir(0, 0, 1), 30);
+
+    // Act and assert: the top reaching the bottom is rejected, one unit short of it is not
+    std::string message = errorMessage([&] { moveFaces(box, {{top, -30.0}}); });
+    EXPECT_EQ(message.rfind("Offset faces: ", 0), 0U) << message;
+    EXPECT_NEAR(volume(moveFaces(box, {{top, -29.0}})), 200.0, 1e-6);
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
