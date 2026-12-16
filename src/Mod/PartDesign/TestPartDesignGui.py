@@ -32,9 +32,11 @@ import Part
 import PartDesign
 import PartDesignGui
 import tempfile
+import time
 
 from PySide import QtGui, QtCore
 from PySide.QtGui import QApplication
+from pivy import coin
 
 from PartDesignTests.TestMaterial import TestMaterial
 from PartDesignTests.TestActiveObject import TestActiveObject
@@ -518,3 +520,345 @@ class TestDatumPlane(unittest.TestCase):
         )
 
         self.assertEqual(packed_color, color)
+
+
+class TestOffsetFacesGui(unittest.TestCase):
+    """Command, task panel and gizmo of PartDesign::OffsetFaces; run in one GUI launch."""
+
+    def setUp(self):
+        self.Doc = App.newDocument("OffsetFacesGuiTest")
+        self.Body = self.Doc.addObject("PartDesign::Body", "Body")
+        self.Box = self.Doc.addObject("PartDesign::AdditiveBox", "Box")
+        self.Box.Length = 10.0
+        self.Box.Width = 20.0
+        self.Box.Height = 30.0
+        self.Body.addObject(self.Box)
+        self.Doc.recompute()
+        Gui.activateView("Gui::View3DInventor", True)
+        Gui.activeView().setActiveObject("pdbody", self.Body)
+        Gui.activateWorkbench("PartDesignWorkbench")
+        Gui.Selection.clearSelection()
+
+    def tearDown(self):
+        if Gui.Control.activeDialog():
+            Gui.Control.closeDialog()
+        Gui.Selection.clearSelection()
+        if self.Doc is not None:
+            App.closeDocument(self.Doc.Name)
+
+    # helpers -------------------------------------------------------------
+    def panel(self, name):
+        return Gui.getMainWindow().findChild(QtGui.QWidget, name)
+
+    def closePanel(self, button):  # button: QtGui.QDialogButtonBox.Ok or .Cancel
+        QApplication.processEvents()
+        boxes = [
+            box
+            for box in Gui.getMainWindow().findChildren(QtGui.QDialogButtonBox)
+            if box.button(button) is not None
+        ]
+        # the task panel can still be hidden right after the command, so prefer visible boxes
+        boxes.sort(key=lambda box: not box.isVisible())
+        self.assertTrue(boxes, "No dialog button box found")
+        boxes[0].button(button).click()
+        QApplication.processEvents()
+
+    def gizmos(self):
+        action = coin.SoSearchAction()
+        action.setType(coin.SoType.fromName("SoLinearDraggerContainer"))
+        action.setInterest(coin.SoSearchAction.ALL)
+        action.apply(Gui.ActiveDocument.ActiveView.getSceneGraph())
+        return action.getPaths().getLength()
+
+    def rejection(self, select, command="PartDesign_OffsetFaces"):
+        select()
+        recorder = CallableRecordDialog()
+        timer = QtCore.QTimer()
+        timer.setSingleShot(True)
+        timer.timeout.connect(recorder)
+        timer.start(500)
+        Gui.runCommand(command)
+        timer.stop()
+        return recorder.dialogs
+
+    def select(self, obj, *subs):
+        for sub in subs:
+            Gui.Selection.addSelection(self.Doc.Name, obj.Name, sub)
+
+    def features(self, typeName="PartDesign::OffsetFaces"):
+        return [o for o in self.Doc.Objects if o.isDerivedFrom(typeName)]
+
+    def createOnFace6(self):
+        self.select(self.Box, "Face6")
+        Gui.runCommand("PartDesign_OffsetFaces")
+        QApplication.processEvents()
+        features = self.features()
+        self.assertEqual(len(features), 1)
+        return features[0]
+
+    def setOffset(self, value):
+        self.panel("Offset").setProperty("rawValue", value)
+        QApplication.processEvents()
+
+    def actionNames(self, widget):
+        return [a.objectName() for a in widget.actions()]
+
+    def assertAfterDefeaturing(self, names):
+        self.assertIn("PartDesign_Defeaturing", names)
+        index = names.index("PartDesign_Defeaturing")
+        self.assertEqual(names[index + 1], "PartDesign_OffsetFaces")
+
+    def testCommandInfo(self):
+        cmd = Gui.Command.get("PartDesign_OffsetFaces")
+        info = cmd.getInfo()
+        self.assertEqual(info["menuText"], "Offset Faces")
+        self.assertEqual(info["toolTip"], "Offsets selected faces of a solid")
+        self.assertEqual(info["statusTip"], "Offsets selected faces of a solid")
+        self.assertEqual(info["whatsThis"], "PartDesign_OffsetFaces")
+        self.assertEqual(info["pixmap"], "PartDesign_OffsetFaces")
+        self.assertTrue(cmd.isActive())
+
+    def testCommandInactiveWithoutDocument(self):
+        App.closeDocument(self.Doc.Name)
+        self.Doc = None
+        self.assertFalse(Gui.Command.get("PartDesign_OffsetFaces").isActive())
+
+    def testIcon(self):
+        icon = Gui.getIcon("PartDesign_OffsetFaces.svg")
+        self.assertFalse(icon.isNull())
+        feature = self.createOnFace6()
+        self.assertEqual(
+            feature.ViewObject.Icon.pixmap(64, 64).toImage(), icon.pixmap(64, 64).toImage()
+        )
+
+    def testCreateFromFaceThenCancel(self):
+        feature = self.createOnFace6()
+        self.assertEqual(self.Body.Tip, feature)
+        self.assertEqual(feature.Base[0], self.Box)
+        self.assertEqual(list(feature.Base[1]), ["Face6"])
+        self.assertAlmostEqual(feature.Offset.Value, 1.0, delta=1e-9)
+        self.assertAlmostEqual(feature.Shape.Volume, 6200.0, delta=1e-6)
+        self.assertIsNotNone(self.panel("listWidgetReferences"))
+        self.closePanel(QtGui.QDialogButtonBox.Cancel)
+        self.assertEqual(self.features(), [])
+        self.assertEqual(self.Body.Tip, self.Box)
+
+    def testCreateFromFaceThenOkAndUndo(self):
+        self.createOnFace6()
+        self.closePanel(QtGui.QDialogButtonBox.Ok)
+        self.assertFalse(Gui.Control.activeDialog())
+        self.assertEqual(len(self.features()), 1)
+        self.Doc.undo()
+        self.assertEqual(self.features(), [])
+        self.assertEqual(self.Body.Tip, self.Box)
+
+    def testEmptySelection(self):
+        Gui.runCommand("PartDesign_OffsetFaces")
+        QApplication.processEvents()
+        features = self.features()
+        self.assertEqual(len(features), 1)
+        feature = features[0]
+        self.assertEqual(list(feature.Base[1]), [])
+        self.assertAlmostEqual(feature.Shape.Volume, 6000.0, delta=1e-6)
+        self.assertTrue(self.panel("buttonRefSel").isChecked())
+
+        with tempfile.TemporaryFile(mode="w+b") as log:
+            saved = os.dup(2)
+            os.dup2(log.fileno(), 2)
+            try:
+                self.closePanel(QtGui.QDialogButtonBox.Ok)
+            finally:
+                os.dup2(saved, 2)
+                os.close(saved)
+            log.seek(0)
+            text = log.read().decode("utf-8", "replace")
+        self.assertFalse(Gui.Control.activeDialog())
+        self.assertNotIn("Invalid", feature.State)
+        self.assertIn("Empty offset faces created", text)
+
+    def testRejectsTwoObjects(self):
+        outside = self.Doc.addObject("Part::Box", "Outside")
+        self.Doc.recompute()
+
+        def pick():
+            self.select(self.Box, "Face6")
+            self.select(outside, "Face1")
+
+        dialogs = self.rejection(pick)
+        self.assertEqual(dialogs, ["Select faces from a single body"])
+        self.assertEqual(self.features(), [])
+        self.assertEqual(self.Body.Tip, self.Box)
+
+    def testRejectsObjectOutsideBody(self):
+        outside = self.Doc.addObject("Part::Box", "Outside")
+        self.Doc.recompute()
+        dialogs = self.rejection(lambda: self.select(outside, "Face1"))
+        self.assertEqual(dialogs, ["Select faces from the active body"])
+        self.assertEqual(self.features(), [])
+        self.assertEqual(self.Body.Tip, self.Box)
+
+    def testRejectsEdge(self):
+        dialogs = self.rejection(lambda: self.select(self.Box, "Edge1"))
+        self.assertEqual(dialogs, ["Offset Faces works only on faces"])
+        self.assertEqual(self.features(), [])
+        self.assertEqual(self.Body.Tip, self.Box)
+
+    def testMenuOrder(self):
+        menus = [
+            m
+            for m in Gui.getMainWindow().findChildren(QtGui.QMenu)
+            if "PartDesign_Thickness" in self.actionNames(m)
+        ]
+        self.assertTrue(menus)
+        for menu in menus:
+            self.assertAfterDefeaturing(self.actionNames(menu))
+
+    def testToolbarOrder(self):
+        bars = [
+            b
+            for b in Gui.getMainWindow().findChildren(QtGui.QToolBar)
+            if "PartDesign_Thickness" in self.actionNames(b)
+        ]
+        self.assertTrue(bars)
+        for bar in bars:
+            self.assertAfterDefeaturing(self.actionNames(bar))
+
+    def testDefeaturingStillRejectsEdge(self):
+        dialogs = self.rejection(
+            lambda: self.select(self.Box, "Edge1"), command="PartDesign_Defeaturing"
+        )
+        self.assertEqual(dialogs, ["Defeaturing works only on faces"])
+        self.assertEqual(self.features("PartDesign::Defeaturing"), [])
+
+    def testDefeaturingStillAcceptsFace(self):
+        self.select(self.Box, "Face6")
+        Gui.runCommand("PartDesign_Defeaturing")
+        QApplication.processEvents()
+        features = self.features("PartDesign::Defeaturing")
+        self.assertEqual(len(features), 1)
+        self.assertEqual(features[0].Base[0], self.Box)
+        self.assertEqual(list(features[0].Base[1]), ["Face6"])
+
+    def testViewProviderAndDoubleClick(self):
+        feature = self.createOnFace6()
+        self.assertEqual(feature.ViewObject.TypeId, "PartDesignGui::ViewProviderOffsetFaces")
+        self.closePanel(QtGui.QDialogButtonBox.Ok)
+        self.assertFalse(Gui.Control.activeDialog())
+        feature.ViewObject.doubleClicked()
+        QApplication.processEvents()
+        self.assertTrue(Gui.Control.activeDialog())
+        self.assertIsNotNone(self.panel("listWidgetReferences"))
+        self.assertIsNotNone(self.panel("Offset"))
+
+    def testMissingBaseRefusesToOpen(self):
+        orphan = self.Doc.addObject("PartDesign::OffsetFaces", "Orphan")
+        recorder = CallableRecordDialog()
+        timer = QtCore.QTimer()
+        timer.setSingleShot(True)
+        timer.timeout.connect(recorder)
+        timer.start(500)
+        orphan.ViewObject.doubleClicked()
+        timer.stop()
+        self.assertEqual(len(recorder.dialogs), 1)
+        self.assertIn("misses a base feature", recorder.dialogs[0])
+        self.assertFalse(Gui.Control.activeDialog())
+
+    def testSelectionModeAddsAndRemovesFaces(self):
+        feature = self.createOnFace6()
+        lst = self.panel("listWidgetReferences")
+        self.assertEqual([lst.item(i).text() for i in range(lst.count())], ["Face6"])
+        self.assertFalse(self.panel("buttonRefSel").isChecked())
+        self.panel("buttonRefSel").setChecked(True)
+        QApplication.processEvents()
+        Gui.Selection.clearSelection()
+        self.select(self.Box, "Face2")
+        self.assertEqual(list(feature.Base[1]), ["Face6", "Face2"])
+        Gui.Selection.clearSelection()
+        self.select(self.Box, "Face2")
+        self.assertEqual(list(feature.Base[1]), ["Face6"])
+        Gui.Selection.clearSelection()
+        self.select(self.Box, "Edge1")
+        self.assertEqual(list(feature.Base[1]), ["Face6"])
+
+    def testRemoveActionDeletesRow(self):
+        feature = self.createOnFace6()
+        self.panel("buttonRefSel").setChecked(True)
+        QApplication.processEvents()
+        Gui.Selection.clearSelection()
+        self.select(self.Box, "Face2")
+        self.assertEqual(list(feature.Base[1]), ["Face6", "Face2"])
+        lst = self.panel("listWidgetReferences")
+        lst.item(1).setSelected(True)
+        lst.actions()[0].trigger()
+        QApplication.processEvents()
+        self.assertEqual(list(feature.Base[1]), ["Face6"])
+
+    def testOffsetFieldDrivesVolume(self):
+        feature = self.createOnFace6()
+        spin = self.panel("Offset")
+        self.assertAlmostEqual(spin.property("rawValue"), 1.0, delta=1e-9)
+        self.setOffset(3)
+        self.assertAlmostEqual(feature.Offset.Value, 3.0, delta=1e-9)
+        self.assertAlmostEqual(feature.Shape.Volume, 6600.0, delta=1e-6)
+        self.setOffset(-3)
+        self.assertAlmostEqual(feature.Shape.Volume, 5400.0, delta=1e-6)
+
+    def testOkKeepsAndCancelRestoresOffset(self):
+        feature = self.createOnFace6()
+        self.setOffset(-3)
+        self.closePanel(QtGui.QDialogButtonBox.Ok)
+        self.assertAlmostEqual(feature.Offset.Value, -3.0, delta=1e-9)
+        feature.ViewObject.doubleClicked()
+        QApplication.processEvents()
+        self.setOffset(5)
+        self.closePanel(QtGui.QDialogButtonBox.Cancel)
+        self.assertAlmostEqual(feature.Offset.Value, -3.0, delta=1e-9)
+
+    def testOkKeepsFullPrecisionOffset(self):
+        feature = self.createOnFace6()
+        self.setOffset(0.1234567)
+        self.closePanel(QtGui.QDialogButtonBox.Ok)
+        self.assertAlmostEqual(feature.Offset.Value, 0.1234567, delta=1e-9)
+
+    def testOffsetRecomputeIsFast(self):
+        self.createOnFace6()
+        start = time.perf_counter()
+        self.setOffset(3)
+        self.assertLessEqual(time.perf_counter() - start, 1.0)
+
+    def testGizmoPresentWithFace(self):
+        self.createOnFace6()
+        self.assertEqual(self.gizmos(), 1)
+
+    def testGizmoFollowsBase(self):
+        Gui.runCommand("PartDesign_OffsetFaces")
+        QApplication.processEvents()
+        self.assertTrue(self.panel("buttonRefSel").isChecked())
+        self.assertEqual(self.gizmos(), 0)
+        Gui.Selection.clearSelection()
+        self.select(self.Box, "Face6")
+        self.assertEqual(self.gizmos(), 1)
+        lst = self.panel("listWidgetReferences")
+        lst.item(0).setSelected(True)
+        lst.actions()[0].trigger()
+        QApplication.processEvents()
+        self.assertEqual(self.gizmos(), 0)
+
+    def testGizmoRemovedOnOk(self):
+        self.createOnFace6()
+        self.assertEqual(self.gizmos(), 1)
+        self.closePanel(QtGui.QDialogButtonBox.Ok)
+        self.assertEqual(self.gizmos(), 0)
+
+    def testFailedRecomputeKeepsPanelOpenAndRecovers(self):
+        feature = self.createOnFace6()
+        self.setOffset(-30)
+        self.assertIn("Invalid", feature.State)
+        self.assertIn("edge inverts or collapses", feature.getStatusString())
+        self.closePanel(QtGui.QDialogButtonBox.Ok)
+        self.assertTrue(Gui.Control.activeDialog())
+        self.setOffset(2)
+        self.assertNotIn("Invalid", feature.State)
+        self.assertAlmostEqual(feature.Shape.Volume, 6400.0, delta=1e-6)
+        self.closePanel(QtGui.QDialogButtonBox.Ok)
+        self.assertFalse(Gui.Control.activeDialog())
