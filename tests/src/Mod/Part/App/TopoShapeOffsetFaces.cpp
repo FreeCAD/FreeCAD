@@ -7,10 +7,21 @@
 #include <gtest/gtest.h>
 
 #include <BRep_Tool.hxx>
+#include <BRepTools.hxx>
 #include <BRepAdaptor_Surface.hxx>
 #include <BRepAlgoAPI_Fuse.hxx>
+#include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepFilletAPI_MakeFillet.hxx>
 #include <BRepPrimAPI_MakeBox.hxx>
+#include <BRepPrimAPI_MakeCone.hxx>
+#include <BRepPrimAPI_MakeCylinder.hxx>
+#include <BRepPrimAPI_MakeSphere.hxx>
+#include <BRepPrimAPI_MakeTorus.hxx>
+#include <GeomLProp_SLProps.hxx>
+#include <Geom_CylindricalSurface.hxx>
+#include <Geom_Plane.hxx>
+#include <Geom_SphericalSurface.hxx>
+#include <Geom_ToroidalSurface.hxx>
 #include <TopExp.hxx>
 #include <TopExp_Explorer.hxx>
 #include <TopTools_IndexedMapOfShape.hxx>
@@ -108,6 +119,49 @@ TopoDS_Face cylinderFaceAt(const TopoDS_Shape& shape, double x, double y)
     }
     ADD_FAILURE() << "no cylindrical face at the requested axis";
     return {};
+}
+
+// first face of the given surface type
+TopoDS_Face faceOfType(const TopoDS_Shape& shape, GeomAbs_SurfaceType type)
+{
+    for (TopExp_Explorer it(shape, TopAbs_FACE); it.More(); it.Next()) {
+        const TopoDS_Face& face = TopoDS::Face(it.Current());
+        if (BRepAdaptor_Surface(face).GetType() == type) {
+            return face;
+        }
+    }
+    ADD_FAILURE() << "no face of the requested surface type";
+    return {};
+}
+
+Handle(
+    OffsetFacesModification
+) modificationFor(const TopoDS_Shape& shape, const TopoDS_Face& face, double distance)
+{
+    return new OffsetFacesModification(shape, {{face, distance}});
+}
+
+// largest deviation of s1 from s0 + distance * (outward face normal) over a parameter grid
+double offsetError(const TopoDS_Face& face, const Handle(Geom_Surface) & s1, double distance)
+{
+    Handle(Geom_Surface) s0 = BRep_Tool::Surface(face);
+    double sign = face.Orientation() == TopAbs_REVERSED ? -1.0 : 1.0;
+    double u0 {};
+    double u1 {};
+    double v0 {};
+    double v1 {};
+    BRepTools::UVBounds(face, u0, u1, v0, v1);
+    double worst = 0;
+    for (int i = 1; i < 5; ++i) {
+        for (int j = 1; j < 5; ++j) {
+            double u = u0 + (u1 - u0) * i / 5;
+            double v = v0 + (v1 - v0) * j / 5;
+            GeomLProp_SLProps props(s0, u, v, 1, 1e-9);
+            gp_Pnt expected = s0->Value(u, v).Translated(gp_Vec(props.Normal()) * (sign * distance));
+            worst = std::max(worst, expected.Distance(s1->Value(u, v)));
+        }
+    }
+    return worst;
 }
 
 int countFaces(const TopoDS_Shape& shape)
@@ -224,6 +278,118 @@ TEST_F(TopoShapeOffsetFacesTest, EqualDistancesInGroupAccepted)
     // Assert
     EXPECT_EQ(expanded.size(), 8U);
     EXPECT_EQ(countFaces(shape), 10);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, MoveFaceCylinderRadius)
+{
+    // Arrange
+    TopoDS_Shape cylinder = BRepPrimAPI_MakeCylinder(5.0, 10.0).Shape();
+    TopoDS_Face lateral = faceOfType(cylinder, GeomAbs_Cylinder);
+
+    // Act
+    Handle(Geom_Surface) moved = modificationFor(cylinder, lateral, 1.5)->moveFace(lateral, 1.5);
+
+    // Assert
+    Handle(Geom_CylindricalSurface) result = Handle(Geom_CylindricalSurface)::DownCast(moved);
+    ASSERT_FALSE(result.IsNull());
+    EXPECT_NEAR(result->Radius(), 6.5, 1e-9);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, MoveFaceConeApexExempt)
+{
+    // Arrange: cone with its apex on the lateral face
+    TopoDS_Shape cone = BRepPrimAPI_MakeCone(10.0, 0.0, 20.0).Shape();
+    TopoDS_Face lateral = faceOfType(cone, GeomAbs_Cone);
+    Handle(OffsetFacesModification) modification = modificationFor(cone, lateral, -1.0);
+
+    // Act and assert: the guard exempts the apex, the move is still exact
+    EXPECT_NO_THROW(modification->checkCurvature(lateral, -1.0));
+    Handle(Geom_Surface) moved = modification->moveFace(lateral, -1.0);
+    EXPECT_LT(offsetError(lateral, moved, -1.0), 1e-7);
+
+    // a truncated cone has no apex on the face: the same inward move past its small radius throws
+    TopoDS_Shape truncated = BRepPrimAPI_MakeCone(10.0, 5.0, 20.0).Shape();
+    TopoDS_Face truncatedFace = faceOfType(truncated, GeomAbs_Cone);
+    Handle(OffsetFacesModification) other = modificationFor(truncated, truncatedFace, -10.0);
+    EXPECT_THROW(other->checkCurvature(truncatedFace, -10.0), Base::CADKernelError);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, MoveFaceInvalidRadiusRejected)
+{
+    // Arrange
+    TopoDS_Shape cylinder = BRepPrimAPI_MakeCylinder(5.0, 10.0).Shape();
+    TopoDS_Face lateral = faceOfType(cylinder, GeomAbs_Cylinder);
+    Handle(OffsetFacesModification) modification = modificationFor(cylinder, lateral, -5.0);
+
+    // Act
+    std::string message = errorMessage([&] { modification->moveFace(lateral, -5.0); });
+
+    // Assert
+    EXPECT_NE(message.find("offset surface is invalid"), std::string::npos) << message;
+    EXPECT_EQ(message.rfind("Offset faces: Face", 0), 0U) << message;
+    EXPECT_NE(
+        message.find("use a distance smaller in magnitude than the limiting radius"),
+        std::string::npos
+    );
+}
+
+TEST_F(TopoShapeOffsetFacesTest, AnalyticMovesExact)
+{
+    // Arrange
+    TopoDS_Shape cylinder = BRepPrimAPI_MakeCylinder(5.0, 10.0).Shape();
+    TopoDS_Shape cone = BRepPrimAPI_MakeCone(10.0, 5.0, 20.0).Shape();
+    TopoDS_Shape sphere = BRepPrimAPI_MakeSphere(10.0).Shape();
+    TopoDS_Shape torus = BRepPrimAPI_MakeTorus(10.0, 3.0).Shape();
+    struct Case
+    {
+        TopoDS_Shape shape;
+        GeomAbs_SurfaceType type;
+        double distance;
+    };
+
+    // Act and assert: every moved surface is the original plus distance along the normal
+    for (const Case& c :
+         {Case {cylinder, GeomAbs_Cylinder, 1.5},
+          Case {cone, GeomAbs_Cone, 1.0},
+          Case {sphere, GeomAbs_Sphere, 2.0},
+          Case {torus, GeomAbs_Torus, 1.0}}) {
+        TopoDS_Face face = faceOfType(c.shape, c.type);
+        Handle(Geom_Surface)
+            moved = modificationFor(c.shape, face, c.distance)->moveFace(face, c.distance);
+        EXPECT_LT(offsetError(face, moved, c.distance), 1e-7) << "surface type " << c.type;
+    }
+
+    // and the analytic radii
+    TopoDS_Face sphereFace = faceOfType(sphere, GeomAbs_Sphere);
+    Handle(Geom_SphericalSurface) movedSphere = Handle(Geom_SphericalSurface)::DownCast(
+        modificationFor(sphere, sphereFace, 2.0)->moveFace(sphereFace, 2.0)
+    );
+    ASSERT_FALSE(movedSphere.IsNull());
+    EXPECT_NEAR(movedSphere->Radius(), 12.0, 1e-7);
+    TopoDS_Face torusFace = faceOfType(torus, GeomAbs_Torus);
+    Handle(Geom_ToroidalSurface) movedTorus = Handle(Geom_ToroidalSurface)::DownCast(
+        modificationFor(torus, torusFace, 1.0)->moveFace(torusFace, 1.0)
+    );
+    ASSERT_FALSE(movedTorus.IsNull());
+    EXPECT_NEAR(movedTorus->MajorRadius(), 10.0, 1e-7);
+    EXPECT_NEAR(movedTorus->MinorRadius(), 4.0, 1e-7);
+}
+
+TEST_F(TopoShapeOffsetFacesTest, ParamNotPreservedRejected)
+{
+    // Arrange: a plane and its parallel planes at z = 1 (the offset) and z = 5 (not)
+    Handle(Geom_Plane) plane = new Geom_Plane(gp_Pnt(0, 0, 0), gp_Dir(0, 0, 1));
+    Handle(Geom_Plane) offset = new Geom_Plane(gp_Pnt(0, 0, 1), gp_Dir(0, 0, 1));
+    Handle(Geom_Plane) unrelated = new Geom_Plane(gp_Pnt(0, 0, 5), gp_Dir(0, 0, 1));
+    TopoDS_Face face = BRepBuilderAPI_MakeFace(plane, -1.0, 1.0, -1.0, 1.0, 1e-7).Face();
+    Handle(OffsetFacesModification) modification = new OffsetFacesModification(face, {});
+
+    // Act and assert
+    EXPECT_NO_THROW(modification->requireParamPreserved(plane, offset, face, 1.0));
+    std::string message = errorMessage([&] {
+        modification->requireParamPreserved(plane, unrelated, face, 1.0);
+    });
+    EXPECT_NE(message.find("does not keep the face parametrisation"), std::string::npos) << message;
 }
 
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)

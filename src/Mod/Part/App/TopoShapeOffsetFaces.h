@@ -30,8 +30,20 @@
 #include <utility>
 #include <vector>
 
+#include <BRepTools_Modification.hxx>
+#include <Geom2d_Curve.hxx>
+#include <GeomAbs_Shape.hxx>
+#include <Geom_Curve.hxx>
+#include <Geom_Surface.hxx>
+#include <Standard_Handle.hxx>
+#include <Standard_Type.hxx>
+#include <TopLoc_Location.hxx>
+#include <TopTools_IndexedMapOfShape.hxx>
+#include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Shape.hxx>
+#include <TopoDS_Vertex.hxx>
+#include <gp_Pnt.hxx>
 
 #include <Mod/Part/PartGlobal.h>
 
@@ -50,6 +62,87 @@ using FaceDistances = std::vector<std::pair<TopoDS_Face, double>>;
  * @throw Base::CADKernelError if a group has faces with different distances
  */
 PartExport FaceDistances expandSmoothGroups(const TopoDS_Shape& source, const FaceDistances& selection);
+
+/** Moves the expanded faces and recomputes the topology around them.
+ *
+ * Each step throws Base::CADKernelError with the message of its rule (see
+ * docs/specs/part/offset-faces-operation). Distances are measured along the face normal with the
+ * face orientation applied (+ is outward).
+ */
+class PartExport OffsetFacesModification: public BRepTools_Modification
+{
+public:
+    /// Indexes the topology (edge and vertex ancestors, face surfaces) only. Nothing is computed.
+    OffsetFacesModification(const TopoDS_Shape& source, const FaceDistances& expanded);
+
+    /// Rule 3: rejects a move that reaches a curvature radius anywhere on the face.
+    void checkCurvature(const TopoDS_Face& face, double distance) const;
+
+    /// Rule 2: the offset surface of the face at the given distance. The face is moved to it.
+    Handle(Geom_Surface) moveFace(const TopoDS_Face& face, double distance);
+
+    /// Rule 4: s1 must equal s0 + offset * normal at the same parameters. The offset is along the
+    /// normal of s0, the face orientation is already applied.
+    void requireParamPreserved(
+        const Handle(Geom_Surface) & s0,
+        const Handle(Geom_Surface) & s1,
+        const TopoDS_Face& face,
+        double offset
+    ) const;
+
+    bool NewSurface(
+        const TopoDS_Face& face,
+        Handle(Geom_Surface) & surface,
+        TopLoc_Location& location,
+        double& tolerance,
+        bool& revWires,
+        bool& revFace
+    ) override;
+    bool NewCurve(
+        const TopoDS_Edge& edge,
+        Handle(Geom_Curve) & curve,
+        TopLoc_Location& location,
+        double& tolerance
+    ) override;
+    bool NewPoint(const TopoDS_Vertex& vertex, gp_Pnt& point, double& tolerance) override;
+    bool NewCurve2d(
+        const TopoDS_Edge& edge,
+        const TopoDS_Face& face,
+        const TopoDS_Edge& newEdge,
+        const TopoDS_Face& newFace,
+        Handle(Geom2d_Curve) & curve,
+        double& tolerance
+    ) override;
+    bool NewParameter(
+        const TopoDS_Vertex& vertex,
+        const TopoDS_Edge& edge,
+        double& parameter,
+        double& tolerance
+    ) override;
+    GeomAbs_Shape Continuity(
+        const TopoDS_Edge& edge,
+        const TopoDS_Face& face1,
+        const TopoDS_Face& face2,
+        const TopoDS_Edge& newEdge,
+        const TopoDS_Face& newFace1,
+        const TopoDS_Face& newFace2
+    ) override;
+
+    DEFINE_STANDARD_RTTI_INLINE(OffsetFacesModification, BRepTools_Modification)
+
+private:
+    struct FaceInfo
+    {
+        Handle(Geom_Surface) surface;
+        double distance = 0.0;
+        bool moved = false;
+    };
+
+    int faceIndex(const TopoDS_Shape& face) const;
+
+    TopTools_IndexedMapOfShape faceMap_;
+    std::vector<FaceInfo> faces_;
+};
 
 }  // namespace Part
 
