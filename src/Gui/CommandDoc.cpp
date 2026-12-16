@@ -153,10 +153,10 @@ void StdCmdOpen::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
     const bool showFCBakExtension = App::GetApplication()
-                                 .GetParameterGroupByPath(
-                                     "User parameter:BaseApp/Preferences/Document"
-                                     )
-                                 ->GetBool("ShowFCBakExtension", true);
+                                        .GetParameterGroupByPath(
+                                            "User parameter:BaseApp/Preferences/Document"
+                                        )
+                                        ->GetBool("ShowFCBakExtension", true);
 
     // fill the list of registered endings
     FileDialog::FilterList formatList;
