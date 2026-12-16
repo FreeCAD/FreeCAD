@@ -34,6 +34,7 @@
 #include <App/Application.h>
 #include <App/Document.h>
 #include <App/Expression.h>
+#include <App/FeaturePython.h>
 #include <App/ObjectIdentifier.h>
 #include <App/PropertyLinks.h>
 #include <App/PropertyStandard.h>
@@ -906,4 +907,546 @@ TEST_F(MoveProperty, redoExpressionOriginatingContainerOtherDoc)
 TEST_F(MoveProperty, redoExpressionTargetContainerOtherDoc)
 {
     testRedoMovePropertyExpression(varSetDoc2, varSetDoc2, "Variable", "test#VarSet.Variable");
+}
+
+TEST_F(ChangeDynamicProperty, undoRedoGroup)
+{
+    doc->openTransaction("Change Group");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", nullptr));
+    doc->commitTransaction();
+
+    EXPECT_EQ(doc->getAvailableUndos(), 1);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+    EXPECT_EQ(prop->getValue(), initialValue);
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+    EXPECT_EQ(prop->getValue(), initialValue);
+}
+
+TEST_F(ChangeDynamicProperty, pythonReproducerIssue18604)
+{
+    Base::Interpreter().runString(
+        "doc_py = App.newDocument('Issue18604Repro')\n"
+        "doc_py.UndoMode = 1\n"
+        "obj_py = doc_py.addObject('App::FeaturePython', 'Feature')\n"
+        "doc_py.openTransaction('Add Dynamic Property')\n"
+        "obj_py.addProperty('App::PropertyString', 'MyProp', 'GroupA', 'DocA')\n"
+        "doc_py.commitTransaction()\n"
+        "doc_py.openTransaction('Change Group and Doc')\n"
+        "obj_py.setGroupOfProperty('MyProp', 'GroupB')\n"
+        "obj_py.setDocumentationOfProperty('MyProp', 'DocB')\n"
+        "doc_py.commitTransaction()\n"
+    );
+
+    App::Document* pyDoc = App::GetApplication().getDocument("Issue18604Repro");
+    ASSERT_NE(pyDoc, nullptr);
+    auto* pyObj = pyDoc->getObject("Feature");
+    ASSERT_NE(pyObj, nullptr);
+
+    EXPECT_EQ(pyDoc->getAvailableUndos(), 2);
+    EXPECT_STREQ(pyObj->getPropertyGroup("MyProp"), "GroupB");
+    EXPECT_STREQ(pyObj->getPropertyDocumentation("MyProp"), "DocB");
+
+    ASSERT_TRUE(pyDoc->undo());
+    EXPECT_NE(pyObj->getDynamicPropertyByName("MyProp"), nullptr);
+    EXPECT_STREQ(pyObj->getPropertyGroup("MyProp"), "GroupA");
+    EXPECT_STREQ(pyObj->getPropertyDocumentation("MyProp"), "DocA");
+    EXPECT_EQ(pyDoc->getAvailableUndos(), 1);
+    EXPECT_EQ(pyDoc->getAvailableRedos(), 1);
+
+    ASSERT_TRUE(pyDoc->redo());
+    EXPECT_STREQ(pyObj->getPropertyGroup("MyProp"), "GroupB");
+    EXPECT_STREQ(pyObj->getPropertyDocumentation("MyProp"), "DocB");
+
+    ASSERT_TRUE(pyDoc->undo());
+    ASSERT_TRUE(pyDoc->undo());
+    EXPECT_EQ(pyObj->getDynamicPropertyByName("MyProp"), nullptr);
+
+    App::GetApplication().closeDocument("Issue18604Repro");
+}
+
+TEST_F(ChangeDynamicProperty, undoRedoDocumentation)
+{
+    doc->openTransaction("Change Doc");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, nullptr, "Updated documentation"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(doc->getAvailableUndos(), 1);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Updated documentation");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Updated documentation");
+}
+
+TEST_F(ChangeDynamicProperty, restoreOriginallyEmptyDocumentation)
+{
+    auto* emptyDocProp = varSet->addDynamicProperty(
+        "App::PropertyInteger",
+        "EmptyDocVar",
+        "InitialGroup",
+        ""
+    );
+    ASSERT_NE(emptyDocProp, nullptr);
+    EXPECT_STREQ(varSet->getPropertyDocumentation(emptyDocProp), "");
+
+    doc->openTransaction("Populate Empty Doc");
+    ASSERT_TRUE(varSet->changeDynamicProperty(emptyDocProp, nullptr, "Added documentation"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(doc->getAvailableUndos(), 1);
+    EXPECT_STREQ(varSet->getPropertyDocumentation(emptyDocProp), "Added documentation");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_STREQ(varSet->getPropertyDocumentation(emptyDocProp), "");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_STREQ(varSet->getPropertyDocumentation(emptyDocProp), "Added documentation");
+
+    doc->openTransaction("Clear Group and Doc");
+    ASSERT_TRUE(varSet->changeDynamicProperty(emptyDocProp, "", ""));
+    doc->commitTransaction();
+
+    EXPECT_STREQ(varSet->getPropertyGroup(emptyDocProp), "");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(emptyDocProp), "");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_STREQ(varSet->getPropertyGroup(emptyDocProp), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(emptyDocProp), "Added documentation");
+}
+
+TEST_F(ChangeDynamicProperty, repeatedMetadataChangesInSingleTransaction)
+{
+    doc->openTransaction("Multiple Metadata Changes");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "Group2", nullptr));
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, nullptr, "Doc2"));
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "Group3", "Doc3"));
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "Group3", "Doc3"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(doc->getAvailableUndos(), 1);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "Group3");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Doc3");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "Group3");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Doc3");
+}
+
+TEST_F(ChangeDynamicProperty, noOpMetadataChangeCreatesNoUndo)
+{
+    doc->openTransaction("No-op Metadata");
+    EXPECT_TRUE(varSet->changeDynamicProperty(prop, "InitialGroup", "Initial documentation"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(doc->getAvailableUndos(), 0);
+}
+
+TEST_F(ChangeDynamicProperty, multiplePropertiesInSingleTransaction)
+{
+    auto* prop2 = varSet->addDynamicProperty(
+        "App::PropertyString",
+        "SecondVar",
+        "GroupTwo",
+        "DocTwo"
+    );
+    ASSERT_NE(prop2, nullptr);
+
+    doc->openTransaction("Change Multiple Properties");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "NewGroup1", "NewDoc1"));
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop2, "NewGroup2", "NewDoc2"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(doc->getAvailableUndos(), 1);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "NewGroup1");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "NewDoc1");
+    EXPECT_STREQ(varSet->getPropertyGroup(prop2), "NewGroup2");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop2), "NewDoc2");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+    EXPECT_STREQ(varSet->getPropertyGroup(prop2), "GroupTwo");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop2), "DocTwo");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "NewGroup1");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "NewDoc1");
+    EXPECT_STREQ(varSet->getPropertyGroup(prop2), "NewGroup2");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop2), "NewDoc2");
+}
+
+TEST_F(ChangeDynamicProperty, changeWithoutOpenTransaction)
+{
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UnrecordedGroup", "Unrecorded doc"));
+    EXPECT_EQ(doc->getAvailableUndos(), 0);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UnrecordedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Unrecorded doc");
+}
+
+TEST_F(ChangeDynamicProperty, addPropertyAndChangeMetadataInSingleTransaction)
+{
+    doc->openTransaction("Add and Update Metadata");
+    auto* addedProp = freecad_cast<App::PropertyInteger*>(varSet->addDynamicProperty(
+        "App::PropertyInteger",
+        "AddedVar",
+        "AddedGroupA",
+        "AddedDocA"
+    ));
+    ASSERT_NE(addedProp, nullptr);
+    addedProp->setValue(456);
+    ASSERT_TRUE(varSet->changeDynamicProperty(addedProp, "AddedGroupB", "AddedDocB"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(doc->getAvailableUndos(), 1);
+    EXPECT_STREQ(varSet->getPropertyGroup(addedProp), "AddedGroupB");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(addedProp), "AddedDocB");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("AddedVar"), nullptr);
+
+    ASSERT_TRUE(doc->redo());
+    auto* redoneProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("AddedVar"));
+    ASSERT_NE(redoneProp, nullptr);
+    EXPECT_EQ(redoneProp->getValue(), 456);
+    EXPECT_STREQ(varSet->getPropertyGroup(redoneProp), "AddedGroupB");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(redoneProp), "AddedDocB");
+}
+
+TEST_F(ChangeDynamicProperty, valueThenMetadataInSingleTransaction)
+{
+    doc->openTransaction("Value Then Metadata");
+    prop->setValue(999);
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(prop->getValue(), 999);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_EQ(prop->getValue(), initialValue);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(prop->getValue(), 999);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+}
+
+TEST_F(ChangeDynamicProperty, metadataThenValueInSingleTransaction)
+{
+    doc->openTransaction("Metadata Then Value");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    prop->setValue(999);
+    doc->commitTransaction();
+
+    EXPECT_EQ(prop->getValue(), 999);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_EQ(prop->getValue(), initialValue);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(prop->getValue(), 999);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+}
+
+TEST_F(ChangeDynamicProperty, renameThenMetadataInSingleTransaction)
+{
+    doc->openTransaction("Rename Then Metadata");
+    ASSERT_TRUE(varSet->renameDynamicProperty(prop, "RenamedVar"));
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), prop);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), prop);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), prop);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+}
+
+TEST_F(ChangeDynamicProperty, metadataThenRenameInSingleTransaction)
+{
+    doc->openTransaction("Metadata Then Rename");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    ASSERT_TRUE(varSet->renameDynamicProperty(prop, "RenamedVar"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), prop);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), prop);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), prop);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+}
+
+TEST_F(ChangeDynamicProperty, metadataThenRemovePropertyInSingleTransaction)
+{
+    doc->openTransaction("Metadata Then Remove");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    ASSERT_TRUE(varSet->removeDynamicProperty("Variable"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+
+    ASSERT_TRUE(doc->undo());
+    auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+    ASSERT_NE(restoredProp, nullptr);
+    EXPECT_EQ(restoredProp->getValue(), initialValue);
+    EXPECT_STREQ(varSet->getPropertyGroup(restoredProp), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(restoredProp), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+}
+
+TEST_F(ChangeDynamicProperty, valueAndMetadataThenRemovePropertyInSingleTransaction)
+{
+    doc->openTransaction("Value, Metadata, Then Remove");
+    prop->setValue(777);
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    ASSERT_TRUE(varSet->removeDynamicProperty("Variable"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+
+    ASSERT_TRUE(doc->undo());
+    auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+    ASSERT_NE(restoredProp, nullptr);
+    EXPECT_EQ(restoredProp->getValue(), initialValue);
+    EXPECT_STREQ(varSet->getPropertyGroup(restoredProp), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(restoredProp), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+}
+
+TEST_F(ChangeDynamicProperty, repeatedUndoRedoCycles)
+{
+    doc->openTransaction("Cycle Metadata and Value");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "CycleGroup", "CycleDoc"));
+    prop->setValue(555);
+    doc->commitTransaction();
+
+    for (int cycle = 0; cycle < 3; ++cycle) {
+        ASSERT_TRUE(doc->undo());
+        EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+        EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+        EXPECT_EQ(prop->getValue(), initialValue);
+
+        ASSERT_TRUE(doc->redo());
+        EXPECT_STREQ(varSet->getPropertyGroup(prop), "CycleGroup");
+        EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "CycleDoc");
+        EXPECT_EQ(prop->getValue(), 555);
+    }
+}
+
+TEST_F(ChangeDynamicProperty, renameValueAndMetadataInSingleTransaction)
+{
+    doc->openTransaction("Rename, Value, and Metadata");
+    ASSERT_TRUE(varSet->renameDynamicProperty(prop, "RenamedVar"));
+    prop->setValue(888);
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    doc->commitTransaction();
+
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), prop);
+    EXPECT_EQ(prop->getValue(), 888);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+
+    for (int cycle = 0; cycle < 2; ++cycle) {
+        ASSERT_TRUE(doc->undo());
+        EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), nullptr);
+        EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), prop);
+        EXPECT_EQ(prop->getValue(), initialValue);
+        EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+        EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+        ASSERT_TRUE(doc->redo());
+        EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+        EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), prop);
+        EXPECT_EQ(prop->getValue(), 888);
+        EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+        EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+    }
+}
+
+TEST_F(ChangeDynamicProperty, valueMetadataAndRenameInSingleTransaction)
+{
+    doc->openTransaction("Value, Metadata, and Rename");
+    prop->setValue(888);
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    ASSERT_TRUE(varSet->renameDynamicProperty(prop, "RenamedVar"));
+    doc->commitTransaction();
+
+    ASSERT_TRUE(doc->undo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), prop);
+    EXPECT_EQ(prop->getValue(), initialValue);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(varSet->getDynamicPropertyByName("RenamedVar"), prop);
+    EXPECT_EQ(prop->getValue(), 888);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "UpdatedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "UpdatedDoc");
+}
+
+TEST_F(ChangeDynamicProperty, metadataThenSameDocMove)
+{
+    auto* targetVarSet = freecad_cast<App::VarSet*>(doc->addObject("App::VarSet", "TargetVarSet"));
+    ASSERT_NE(targetVarSet, nullptr);
+
+    doc->openTransaction("Metadata Then Same-Doc Move");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "MovedGroup", "MovedDoc"));
+    auto* movedProp = freecad_cast<App::PropertyInteger*>(varSet->moveDynamicProperty(prop, targetVarSet));
+    doc->commitTransaction();
+
+    ASSERT_NE(movedProp, nullptr);
+    EXPECT_EQ(varSet->getPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(movedProp->getValue(), initialValue);
+    EXPECT_STREQ(targetVarSet->getPropertyGroup(movedProp), "MovedGroup");
+    EXPECT_STREQ(targetVarSet->getPropertyDocumentation(movedProp), "MovedDoc");
+
+    for (int cycle = 0; cycle < 2; ++cycle) {
+        ASSERT_TRUE(doc->undo());
+        auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+        ASSERT_NE(restoredProp, nullptr);
+        EXPECT_EQ(targetVarSet->getPropertyByName("Variable"), nullptr);
+        EXPECT_EQ(restoredProp->getValue(), initialValue);
+        EXPECT_STREQ(varSet->getPropertyGroup(restoredProp), "InitialGroup");
+        EXPECT_STREQ(varSet->getPropertyDocumentation(restoredProp), "Initial documentation");
+
+        ASSERT_TRUE(doc->redo());
+        auto* redoneProp = freecad_cast<App::PropertyInteger*>(targetVarSet->getDynamicPropertyByName("Variable"));
+        ASSERT_NE(redoneProp, nullptr);
+        EXPECT_EQ(varSet->getPropertyByName("Variable"), nullptr);
+        EXPECT_EQ(redoneProp->getValue(), initialValue);
+        EXPECT_STREQ(targetVarSet->getPropertyGroup(redoneProp), "MovedGroup");
+        EXPECT_STREQ(targetVarSet->getPropertyDocumentation(redoneProp), "MovedDoc");
+    }
+}
+
+TEST_F(ChangeDynamicProperty, metadataThenCrossDocMove)
+{
+    const std::string doc2Name = App::GetApplication().getUniqueDocumentName("testChangeDynPropTarget");
+    App::Document* doc2 = App::GetApplication().newDocument(doc2Name.c_str(), "testUser");
+    ASSERT_NE(doc2, nullptr);
+    auto* targetVarSet = freecad_cast<App::VarSet*>(doc2->addObject("App::VarSet", "TargetVarSet"));
+    ASSERT_NE(targetVarSet, nullptr);
+
+    doc->openTransaction("Metadata Then Cross-Doc Move");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "MovedGroup", "MovedDoc"));
+    auto* movedProp = freecad_cast<App::PropertyInteger*>(varSet->moveDynamicProperty(prop, targetVarSet));
+    doc->commitTransaction();
+
+    ASSERT_NE(movedProp, nullptr);
+    EXPECT_EQ(varSet->getPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(movedProp->getValue(), initialValue);
+    EXPECT_STREQ(targetVarSet->getPropertyGroup(movedProp), "MovedGroup");
+    EXPECT_STREQ(targetVarSet->getPropertyDocumentation(movedProp), "MovedDoc");
+
+    for (int cycle = 0; cycle < 2; ++cycle) {
+        ASSERT_TRUE(doc->undo());
+        auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+        ASSERT_NE(restoredProp, nullptr);
+        EXPECT_EQ(targetVarSet->getPropertyByName("Variable"), nullptr);
+        EXPECT_EQ(restoredProp->getValue(), initialValue);
+        EXPECT_STREQ(varSet->getPropertyGroup(restoredProp), "InitialGroup");
+        EXPECT_STREQ(varSet->getPropertyDocumentation(restoredProp), "Initial documentation");
+        EXPECT_EQ(doc2->getAvailableUndos(), 0);
+
+        ASSERT_TRUE(doc->redo());
+        auto* redoneProp = freecad_cast<App::PropertyInteger*>(targetVarSet->getDynamicPropertyByName("Variable"));
+        ASSERT_NE(redoneProp, nullptr);
+        EXPECT_EQ(varSet->getPropertyByName("Variable"), nullptr);
+        EXPECT_EQ(redoneProp->getValue(), initialValue);
+        EXPECT_STREQ(targetVarSet->getPropertyGroup(redoneProp), "MovedGroup");
+        EXPECT_STREQ(targetVarSet->getPropertyDocumentation(redoneProp), "MovedDoc");
+    }
+
+    App::GetApplication().closeDocument(doc2Name.c_str());
+}
+
+TEST_F(ChangeDynamicProperty, outOfBandRemovalBeforeUndo)
+{
+    doc->openTransaction("Metadata and Value Before Out-of-Band Remove");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "UpdatedGroup", "UpdatedDoc"));
+    prop->setValue(999);
+    doc->commitTransaction();
+
+    ASSERT_TRUE(varSet->removeDynamicProperty("Variable"));
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+    EXPECT_EQ(doc->getAvailableUndos(), 1);
+
+    ASSERT_TRUE(doc->undo());
+    auto* recreatedProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+    ASSERT_NE(recreatedProp, nullptr);
+    EXPECT_EQ(recreatedProp->getValue(), initialValue);
+    EXPECT_STREQ(varSet->getPropertyGroup(recreatedProp), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(recreatedProp), "Initial documentation");
+
+    ASSERT_TRUE(doc->redo());
+    EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
+}
+
+TEST_F(ChangeDynamicProperty, abortMetadataTransaction)
+{
+    doc->openTransaction("Abort Metadata Change");
+    ASSERT_TRUE(varSet->changeDynamicProperty(prop, "AbortedGroup", "AbortedDoc"));
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "AbortedGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "AbortedDoc");
+
+    doc->abortTransaction();
+    EXPECT_EQ(doc->getAvailableUndos(), 0);
+    EXPECT_EQ(doc->getAvailableRedos(), 0);
+    EXPECT_STREQ(varSet->getPropertyGroup(prop), "InitialGroup");
+    EXPECT_STREQ(varSet->getPropertyDocumentation(prop), "Initial documentation");
+    EXPECT_EQ(prop->getValue(), initialValue);
 }

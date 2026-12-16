@@ -299,6 +299,16 @@ void Document::changePropertyOfObject(TransactionalObject* obj,
     }
 }
 
+void Document::changeDynamicPropertyOfObject(TransactionalObject* obj,
+                                             const Property* prop,
+                                             const char* oldGroup,
+                                             const char* oldDoc)
+{
+    changePropertyOfObject(obj, prop, [this, obj, prop, oldGroup, oldDoc]() {
+        d->activeUndoTransaction->changeDynamicProperty(obj, prop, oldGroup, oldDoc);
+    });
+}
+
 void Document::renamePropertyOfObject(TransactionalObject* obj,
                                       const Property* prop, const char* oldName)
 {

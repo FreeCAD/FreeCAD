@@ -1155,6 +1155,8 @@ public:
 
     bool removeDynamicProperty(const char* prop) override;
 
+    bool changeDynamicProperty(const Property* prop, const char* group, const char* doc) override;
+
     bool renameDynamicProperty(Property *prop, const char *name) override;
 
     /**

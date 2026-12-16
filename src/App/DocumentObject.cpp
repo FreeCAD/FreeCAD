@@ -851,6 +851,28 @@ bool DocumentObject::removeDynamicProperty(const char* name)
     return TransactionalObject::removeDynamicProperty(name);
 }
 
+bool DocumentObject::changeDynamicProperty(const Property* prop, const char* group, const char* doc)
+{
+    if (!prop) {
+        return false;
+    }
+
+    const DynamicProperty::PropData oldData = getDynamicPropertyData(prop);
+    const bool groupChanged = group && oldData.group != group;
+    const bool docChanged = doc && oldData.doc != doc;
+
+    const bool changed = TransactionalObject::changeDynamicProperty(prop, group, doc);
+    if (changed && _pDoc && (groupChanged || docChanged)) {
+        _pDoc->changeDynamicPropertyOfObject(
+            this,
+            prop,
+            groupChanged ? oldData.group.c_str() : nullptr,
+            docChanged ? oldData.doc.c_str() : nullptr);
+    }
+
+    return changed;
+}
+
 bool DocumentObject::renameDynamicProperty(Property* prop, const char* name)
 {
     std::string oldName = prop->getName();

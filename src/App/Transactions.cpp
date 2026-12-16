@@ -155,6 +155,16 @@ void Transaction::changeProperty(TransactionalObject* Obj,
     }
 }
 
+void Transaction::changeDynamicProperty(TransactionalObject* Obj,
+                                        const Property* pcProp,
+                                        const char* oldGroup,
+                                        const char* oldDoc)
+{
+    changeProperty(Obj, [pcProp, oldGroup, oldDoc](TransactionObject* to) {
+        to->changeDynamicProperty(pcProp, oldGroup, oldDoc);
+    });
+}
+
 void Transaction::renameProperty(TransactionalObject* Obj, const Property* pcProp, const char* oldName)
 {
     changeProperty(Obj, [pcProp, oldName](TransactionObject* to) {
@@ -291,13 +301,7 @@ TransactionObject::TransactionObject() = default;
 TransactionObject::~TransactionObject()
 {
     for (auto& v : _PropChangeMap) {
-        auto& data = v.second;
-        // If nameOrig is used, it means it is a transaction of a rename
-        // operation.  This operation does not interact with v.second.property,
-        // so it should not be deleted in that case.
-	if (data.nameOrig.empty()) {
-	    delete v.second.property;
-	}
+        delete v.second.property;
     }
 }
 
@@ -307,7 +311,7 @@ void TransactionObject::applyDel(Document& /*Doc*/, TransactionalObject* /*pcObj
 void TransactionObject::applyNew(Document& /*Doc*/, TransactionalObject* /*pcObj*/)
 {}
 
-void TransactionObject::applyChn(Document& /*Doc*/, TransactionalObject* pcObj, bool /* Forward */)
+void TransactionObject::applyChn(Document& Doc, TransactionalObject* pcObj, bool /* Forward */)
 {
     if (status == New || status == Chn) {
         // Property change order is not preserved, as it is recursive in nature
@@ -335,32 +339,77 @@ void TransactionObject::applyChn(Document& /*Doc*/, TransactionalObject* pcObj, 
                     continue;
                 }
 
+                if (data.groupOrig.has_value() || data.docOrig.has_value()) {
+                    std::optional<std::string> prevGroup;
+                    std::optional<std::string> prevDoc;
+                    if (data.groupOrig.has_value()) {
+                        prevGroup = data.propertyTarget->getGroup();
+                    }
+                    if (data.docOrig.has_value()) {
+                        prevDoc = data.propertyTarget->getDocumentation();
+                    }
+                    DocumentObject* moveRecordObj = obj->getDocument() == &Doc ? obj : newTarget;
+                    if (moveRecordObj) {
+                        Doc.changeDynamicPropertyOfObject(
+                            moveRecordObj,
+                            data.propertyTarget,
+                            prevGroup ? prevGroup->c_str() : nullptr,
+                            prevDoc ? prevDoc->c_str() : nullptr);
+                    }
+                    obj->TransactionalObject::changeDynamicProperty(
+                        data.propertyTarget,
+                        data.groupOrig ? data.groupOrig->c_str() : nullptr,
+                        data.docOrig ? data.docOrig->c_str() : nullptr);
+                }
+
                 obj->moveDynamicProperty(data.propertyTarget, newTarget);
                 continue;
+            }
+            if (data.groupOrig.has_value() || data.docOrig.has_value()) {
+                Property* currentProp = !data.name.empty()
+                    ? pcObj->getDynamicPropertyByName(data.name.c_str())
+                    : (pcObj->getPropertyName(prop) ? prop : nullptr);
+                if (currentProp) {
+                    pcObj->changeDynamicProperty(
+                        currentProp,
+                        data.groupOrig ? data.groupOrig->c_str() : nullptr,
+                        data.docOrig ? data.docOrig->c_str() : nullptr);
+                }
+                if (!data.property && data.nameOrig.empty()) {
+                    continue;
+                }
             }
             if (!data.nameOrig.empty()) {
                 // This means we are undoing/redoing a rename operation
                 Property* currentProp = pcObj->getDynamicPropertyByName(data.name.c_str());
                 if (currentProp) {
                     pcObj->renameDynamicProperty(currentProp, data.nameOrig.c_str());
+                    prop = currentProp;
                 }
+                if (!data.property) {
+                    continue;
+                }
+            }
+
+            if (data.added) {
+                // here means we are undoing/redoing a property add operation
+                pcObj->removeDynamicProperty(v.second.name.c_str());
                 continue;
             }
 
             if (!data.property) {
-                // here means we are undoing/redoing and property add operation
-                pcObj->removeDynamicProperty(v.second.name.c_str());
                 continue;
             }
 
             // getPropertyName() is specially coded to be safe even if prop has
             // been destroyed. We must prepare for the case where user removed
             // a dynamic property but does not recordered as transaction.
+            const std::string& expectedName = data.nameOrig.empty() ? data.name : data.nameOrig;
             auto name = pcObj->getPropertyName(prop);
-            if (!name || (!data.name.empty() && data.name != name)
+            if (!name || (!expectedName.empty() && expectedName != name)
                 || data.propertyType != prop->getTypeId()) {
                 // Here means the original property is not found, probably removed
-                if (data.name.empty()) {
+                if (expectedName.empty()) {
                     // not a dynamic property, nothing to do
                     continue;
                 }
@@ -369,16 +418,17 @@ void TransactionObject::applyChn(Document& /*Doc*/, TransactionalObject* pcObj, 
                 // restored. But since restoring property is actually creating
                 // a new property, the property key inside redo stack will not
                 // match. So we search by name first.
-                prop = pcObj->getDynamicPropertyByName(data.name.c_str());
+                prop = pcObj->getDynamicPropertyByName(expectedName.c_str());
                 if (!prop) {
                     // Still not found, re-create the property
-                    prop = pcObj->addDynamicProperty(data.propertyType.getName(),
-                                                     data.name.c_str(),
-                                                     data.group.c_str(),
-                                                     data.doc.c_str(),
-                                                     data.attr,
-                                                     data.readonly,
-                                                     data.hidden);
+                    prop = pcObj->addDynamicProperty(
+                        data.propertyType.getName(),
+                        expectedName.c_str(),
+                        data.groupOrig ? data.groupOrig->c_str() : data.group.c_str(),
+                        data.docOrig ? data.docOrig->c_str() : data.doc.c_str(),
+                        data.attr,
+                        data.readonly,
+                        data.hidden);
                     if (!prop) {
                         continue;
                     }
@@ -418,13 +468,52 @@ void TransactionObject::applyChn(Document& /*Doc*/, TransactionalObject* pcObj, 
 void TransactionObject::setProperty(const Property* pcProp)
 {
     auto& data = _PropChangeMap[pcProp->getID()];
-    if (!data.property && data.name.empty()) {
-        static_cast<DynamicProperty::PropData&>(data) =
-            pcProp->getContainer()->getDynamicPropertyData(pcProp);
-        data.propertyOrig = pcProp;
+    if (!data.property && !data.added) {
+        if (!data.propertyOrig) {
+            static_cast<DynamicProperty::PropData&>(data) =
+                pcProp->getContainer()->getDynamicPropertyData(pcProp);
+            data.propertyOrig = pcProp;
+            if (data.name.empty() && data.pName) {
+                data.name = data.pName;
+            }
+            data.pName = nullptr;
+        }
         data.property = pcProp->Copy();
         data.propertyType = pcProp->getTypeId();
         data.property->setStatusValue(pcProp->getStatus());
+    }
+}
+
+void TransactionObject::changeDynamicProperty(const Property* pcProp,
+                                              const char* oldGroup,
+                                              const char* oldDoc)
+{
+    if (!pcProp || !pcProp->getContainer() || (!oldGroup && !oldDoc)) {
+        return;
+    }
+
+    auto& data = _PropChangeMap[pcProp->getID()];
+    if (data.added) {
+        return;
+    }
+
+    if (!data.propertyOrig) {
+        static_cast<DynamicProperty::PropData&>(data) =
+            pcProp->getContainer()->getDynamicPropertyData(pcProp);
+        data.propertyOrig = pcProp;
+        data.property = nullptr;
+        data.propertyType = pcProp->getTypeId();
+        if (data.name.empty() && data.pName) {
+            data.name = data.pName;
+        }
+        data.pName = nullptr;
+    }
+
+    if (oldGroup && !data.groupOrig.has_value()) {
+        data.groupOrig = oldGroup;
+    }
+    if (oldDoc && !data.docOrig.has_value()) {
+        data.docOrig = oldDoc;
     }
 }
 
@@ -436,11 +525,28 @@ void TransactionObject::renameProperty(const Property* pcProp, const char* oldNa
 
     auto& data = _PropChangeMap[pcProp->getID()];
 
-    if (data.name.empty()) {
+    if (data.added) {
+        data.name = pcProp->getName();
+        data.pName = nullptr;
+        return;
+    }
+
+    if (!data.propertyOrig) {
         static_cast<DynamicProperty::PropData&>(data) =
             pcProp->getContainer()->getDynamicPropertyData(pcProp);
+        data.propertyOrig = pcProp;
+        data.property = nullptr;
+        data.propertyType = pcProp->getTypeId();
+        data.pName = nullptr;
     }
-    data.nameOrig = oldName;
+    else {
+        data.name = pcProp->getName();
+        data.pName = nullptr;
+    }
+
+    if (data.nameOrig.empty()) {
+        data.nameOrig = oldName;
+    }
 }
 
 void TransactionObject::arrangeMoveProperty(const Property* pcProp,
@@ -452,9 +558,18 @@ void TransactionObject::arrangeMoveProperty(const Property* pcProp,
     }
 
     auto& data = _PropChangeMap[pcProp->getID()];
-    if (data.name.empty()) {
+    if (data.property) {
+        delete data.property;
+        data.property = nullptr;
+    }
+    if (!data.propertyOrig) {
         static_cast<DynamicProperty::PropData&>(data) =
             pcProp->getContainer()->getDynamicPropertyData(pcProp);
+        data.propertyOrig = pcProp;
+        if (data.name.empty() && data.pName) {
+            data.name = data.pName;
+        }
+        data.pName = nullptr;
     }
 
     // the source information
@@ -470,31 +585,67 @@ void TransactionObject::arrangeMoveProperty(const Property* pcProp,
 
 void TransactionObject::addOrRemoveProperty(const Property* pcProp, bool add)
 {
-    (void)add;
     if (!pcProp || !pcProp->getContainer()) {
         return;
     }
 
     auto& data = _PropChangeMap[pcProp->getID()];
-    if (!data.name.empty()) {
-        if (!add && !data.property) {
+    if (data.added) {
+        if (!add) {
             // this means add and remove the same property inside a single
             // transaction, so they cancel each other out.
             _PropChangeMap.erase(pcProp->getID());
         }
         return;
     }
+
+    auto foldOriginalMetadata = [&data]() {
+        if (data.groupOrig.has_value()) {
+            data.group = *data.groupOrig;
+            data.groupOrig.reset();
+        }
+        if (data.docOrig.has_value()) {
+            data.doc = *data.docOrig;
+            data.docOrig.reset();
+        }
+        if (!data.nameOrig.empty()) {
+            data.name = data.nameOrig;
+            data.nameOrig.clear();
+        }
+    };
+
+    if (!add && data.property) {
+        foldOriginalMetadata();
+        return;
+    }
+
+    const auto groupOrig = std::move(data.groupOrig);
+    const auto docOrig = std::move(data.docOrig);
+    const auto nameOrig = std::move(data.nameOrig);
+
     if (data.property) {
         delete data.property;
         data.property = nullptr;
     }
-    data.propertyOrig = pcProp;
     static_cast<DynamicProperty::PropData&>(data) =
         pcProp->getContainer()->getDynamicPropertyData(pcProp);
+    data.propertyOrig = pcProp;
+    if (data.name.empty() && data.pName) {
+        data.name = data.pName;
+    }
+    data.pName = nullptr;
+
     if (add) {
         data.property = nullptr;
+        data.propertyType = pcProp->getTypeId();
+        data.added = true;
     }
     else {
+        data.added = false;
+        data.groupOrig = groupOrig;
+        data.docOrig = docOrig;
+        data.nameOrig = nameOrig;
+        foldOriginalMetadata();
         data.property = pcProp->Copy();
         data.propertyType = pcProp->getTypeId();
         data.property->setStatusValue(pcProp->getStatus());

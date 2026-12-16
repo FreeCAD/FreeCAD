@@ -1042,6 +1042,21 @@ public:
     void addOrRemovePropertyOfObject(TransactionalObject* obj, const Property* prop, bool add);
 
     /**
+     * @brief Register that a dynamic property's group or documentation has changed in a transaction.
+     *
+     * @param[in] obj The object whose property has changed.
+     * @param[in] prop The property that has changed.
+     * @param[in] oldGroup The original group name before the change, or nullptr if unchanged.
+     * @param[in] oldDoc The original documentation string before the change, or nullptr if unchanged.
+     *
+     * @warning This function is only for internal use.
+     */
+    void changeDynamicPropertyOfObject(TransactionalObject* obj,
+                                       const Property* prop,
+                                       const char* oldGroup,
+                                       const char* oldDoc);
+
+    /**
      * @brief Register that a property of an object has been renamed in a transaction.
      *
      * @param[in] obj The object whose property has changed.

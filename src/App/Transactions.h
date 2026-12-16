@@ -23,6 +23,7 @@
 
 #pragma once
 
+#include <optional>
 #include <unordered_map>
 #include <Base/Factory.h>
 #include <Base/Persistence.h>
@@ -132,6 +133,19 @@ public:
         TransactionalObject* target,
         Property* newProp
     );
+
+    /**
+     * @brief Record a change to a dynamic property's group or documentation.
+     *
+     * @param[in] Obj The object whose property has changed.
+     * @param[in] pcProp The property that has changed.
+     * @param[in] oldGroup The original group name before the change, or nullptr if unchanged.
+     * @param[in] oldDoc The original documentation string before the change, or nullptr if unchanged.
+     */
+    void changeDynamicProperty(TransactionalObject* Obj,
+                               const Property* pcProp,
+                               const char* oldGroup,
+                               const char* oldDoc);
 
     /**
      * @brief Record adding or removing a property from an object.
@@ -246,6 +260,15 @@ public:
     void arrangeMoveProperty(const Property* pcProp, TransactionalObject* target, Property* newProp);
 
     /**
+     * @brief Record a change to a dynamic property's group or documentation.
+     *
+     * @param[in] pcProp The property that has changed.
+     * @param[in] oldGroup The original group name before the change, or nullptr if unchanged.
+     * @param[in] oldDoc The original documentation string before the change, or nullptr if unchanged.
+     */
+    void changeDynamicProperty(const Property* pcProp, const char* oldGroup, const char* oldDoc);
+
+    /**
      * @brief Add or remove a property from the object.
      *
      * @param[in] prop The property to add or remove.
@@ -275,6 +298,10 @@ protected:
         const Property* propertyOrig = nullptr;
         // for property renaming
         std::string nameOrig;
+        // for dynamic property metadata changes
+        std::optional<std::string> groupOrig;
+        std::optional<std::string> docOrig;
+        bool added = false;
         // for property moving
         Property* propertyTarget = nullptr;
         TransactionalObject* target = nullptr;

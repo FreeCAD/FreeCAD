@@ -148,3 +148,39 @@ protected:
     App::VarSet* varSetDoc2;
     App::PropertyInteger* prop;
 };
+
+class ChangeDynamicProperty: public ::testing::Test
+{
+protected:
+    static void SetUpTestSuite()
+    {
+        tests::initApplication();
+    }
+
+    void SetUp() override
+    {
+        const std::string docName = App::GetApplication().getUniqueDocumentName("testChangeDynProp");
+        doc = App::GetApplication().newDocument(docName.c_str(), "testUser");
+        varSet = freecad_cast<App::VarSet*>(doc->addObject("App::VarSet", "VarSet"));
+        prop = freecad_cast<App::PropertyInteger*>(varSet->addDynamicProperty(
+            "App::PropertyInteger",
+            "Variable",
+            "InitialGroup",
+            "Initial documentation"
+        ));
+        prop->setValue(initialValue);
+    }
+
+    void TearDown() override
+    {
+        if (doc) {
+            App::GetApplication().closeDocument(doc->getName());
+            doc = nullptr;
+        }
+    }
+
+    const long initialValue = 123;
+    App::Document* doc = nullptr;
+    App::VarSet* varSet = nullptr;
+    App::PropertyInteger* prop = nullptr;
+};
