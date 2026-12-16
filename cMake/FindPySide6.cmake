@@ -74,6 +74,11 @@ if(PySide6_FOUND)
         get_property(PySide6_INCLUDE_DIRS TARGET PySide6::pyside6 PROPERTY INTERFACE_INCLUDE_DIRECTORIES)
     endif()
 
+    # PySide 6.12 moved its headers into a PySide6 subdirectory of the include directory
+    if(EXISTS "${PySide6_INCLUDE_DIRS}/PySide6/pyside.h")
+        list(APPEND PySide6_INCLUDE_DIRS "${PySide6_INCLUDE_DIRS}/PySide6")
+    endif()
+
     find_package_handle_standard_args(PySide6
         REQUIRED_VARS PySide6_INCLUDE_DIRS
         VERSION_VAR PySide6_VERSION
