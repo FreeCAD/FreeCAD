@@ -1159,7 +1159,7 @@ class TestArchCovering(TestArchBase.TestArchBase):
         )
 
     def test_custom_stagger_geometry_cycle(self):
-        """Verify that Custom stagger correctly identifies fractional cycles and shifts accordingly."""
+        """Verify that a Custom shift of one-fifth of a tile pitch repeats every five rows."""
         self.printTestMessage("custom stagger geometry cycle...")
 
         # Use a non-square substrate to guarantee U=X and V=Y orientation
@@ -1214,6 +1214,41 @@ class TestArchCovering(TestArchBase.TestArchBase):
                 delta=1.0,
                 msg=f"Row {i} center mismatch. Expected {expected_centers[i]}, got {x_mod}.",
             )
+
+    def test_custom_stagger_geometry_continues_across_rows(self):
+        self.printTestMessage("continuous custom stagger geometry...")
+        feature = self.document.addObject("Part::Feature", "TestPlaneCustom")
+        feature.Shape = Part.makePlane(4000, 3300)
+        self.document.recompute()
+
+        covering = Arch.makeCovering((feature, ["Face1"]))
+        covering.FinishMode = "Solid Tiles"
+        covering.TileLength = 895.0
+        covering.TileWidth = 145.0
+        covering.JointWidth = 3.175
+        covering.TileThickness = 9.4
+        covering.StaggerType = "Custom"
+        covering.StaggerCustom = 273.05
+        covering.TileAlignment = "Bottom Left"
+        pitch_u = 898.175
+        pitch_v = 148.175
+        # Place the grid origin two rows inside the face to exercise negative row indices.
+        covering.AlignmentOffset = App.Vector(0, 2 * pitch_v, 0)
+        self.document.recompute()
+
+        measured_rows = set()
+        for solid in covering.Shape.Solids:
+            bounds = solid.BoundBox
+            if abs(bounds.XLength - 895.0) > 1e-5:
+                continue
+            row = round(bounds.YMin / pitch_v) - 2
+            expected = row * 273.05
+            # The centered remainder treats both ends of the pitch as the same phase.
+            error = (bounds.XMin - expected + pitch_u / 2) % pitch_u - pitch_u / 2
+            self.assertAlmostEqual(error, 0.0, delta=1e-5, msg=f"Row {row} is misaligned")
+            measured_rows.add(row)
+
+        self.assertTrue(set(range(-2, 20)).issubset(measured_rows))
 
     def test_border_setback_integration(self):
         """Verify that BorderSetback reduces the tiling area."""
