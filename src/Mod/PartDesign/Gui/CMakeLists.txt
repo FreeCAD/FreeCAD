@@ -32,6 +32,7 @@ set(PartDesignGui_UIC_SRCS
     TaskChamferParameters.ui
     TaskFilletParameters.ui
     TaskDefeaturingParameters.ui
+    TaskOffsetFacesParameters.ui
     TaskDraftParameters.ui
     TaskThicknessParameters.ui
     TaskBooleanParameters.ui
@@ -159,6 +160,9 @@ SET(PartDesignGuiTaskDlgs_SRCS
     TaskDefeaturingParameters.ui
     TaskDefeaturingParameters.cpp
     TaskDefeaturingParameters.h
+    TaskOffsetFacesParameters.ui
+    TaskOffsetFacesParameters.cpp
+    TaskOffsetFacesParameters.h
     TaskDraftParameters.ui
     TaskDraftParameters.cpp
     TaskDraftParameters.h
