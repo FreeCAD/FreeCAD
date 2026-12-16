@@ -23,6 +23,7 @@
 
 import unittest
 import math
+from itertools import product
 
 import FreeCAD
 from FreeCAD import Base
@@ -691,6 +692,53 @@ class TestLoft(unittest.TestCase):
         body.Tip = loft
         self.assertGreater(body.Shape.Volume, 9220.0)  # 9221.776241582389 post-Loft
         self.Doc.recompute()
+
+    def _makeFirstFeatureLoft(self, height, profiles, sections):
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        bottom = body.newObject("Sketcher::SketchObject", "Bottom")
+        top = body.newObject("Sketcher::SketchObject", "Top")
+        top.Placement.Base.z = height
+        for rectangle in profiles:
+            self._addRectangle(bottom, *rectangle)
+        for rectangle in sections:
+            self._addRectangle(top, *rectangle)
+        if not sections:
+            top.addGeometry(Part.Point(Base.Vector(0, 0, 0)))
+        loft = body.newObject("PartDesign::AdditiveLoft", "Loft")
+        loft.Profile = bottom
+        loft.Sections = [top]
+        self.Doc.recompute()
+        return body, loft
+
+    def testFilletAndChamferOnFirstFeatureLoft(self):
+        cases = {
+            "rectangle": ([(-10, -10, 10, 10)], [(-6, -6, 6, 6)], 3920),
+            "point": ([(-10, -10, 10, 10)], [], 2000),
+            "two solids": (
+                [(-10, -10, 10, 10), (30, -10, 50, 10)],
+                [(-6, -6, 6, 6), (34, -6, 46, 6)],
+                7840,
+            ),
+        }
+        for (name, (profiles, sections, volume)), height in product(cases.items(), (15, -15)):
+            with self.subTest(section=name, height=height):
+                body, loft = self._makeFirstFeatureLoft(height, profiles, sections)
+                self.assertAlmostEqual(loft.Shape.Volume, volume)
+                self.assertEqual({s.Orientation for s in loft.Shape.Solids}, {"Forward"})
+                edges = [
+                    f"Edge{index}"
+                    for index, edge in enumerate(loft.Shape.Edges, 1)
+                    if abs(edge.CenterOfMass.z) < 1e-6
+                ]
+                for feature, size in (("Fillet", "Radius"), ("Chamfer", "Size")):
+                    dressUp = body.newObject(f"PartDesign::{feature}", feature)
+                    dressUp.Base = (loft, edges)
+                    setattr(dressUp, size, 0.5)
+                    self.Doc.recompute()
+                    self.assertTrue(dressUp.Shape.isValid())
+                    self.assertLess(dressUp.Shape.Volume, volume - 1)
+                    self.assertGreater(dressUp.Shape.Volume, volume * 0.98)
+                    self.Doc.removeObject(dressUp.Name)
 
     def tearDown(self):
         # closing doc
