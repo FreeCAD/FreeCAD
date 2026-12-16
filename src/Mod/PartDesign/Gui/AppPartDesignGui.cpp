@@ -53,6 +53,7 @@
 #include "ViewProviderLoft.h"
 #include "ViewProviderMirrored.h"
 #include "ViewProviderMultiTransform.h"
+#include "ViewProviderOffsetFaces.h"
 #include "ViewProviderPathPattern.h"
 #include "ViewProviderPad.h"
 #include "ViewProviderPipe.h"
@@ -144,6 +145,7 @@ PyMOD_INIT_FUNC(PartDesignGui)
     PartDesignGui::ViewProviderChamfer       ::init();
     PartDesignGui::ViewProviderFillet        ::init();
     PartDesignGui::ViewProviderDefeaturing   ::init();
+    PartDesignGui::ViewProviderOffsetFaces   ::init();
     PartDesignGui::ViewProviderDraft         ::init();
     PartDesignGui::ViewProviderThickness     ::init();
     PartDesignGui::ViewProviderTransformed   ::init();

@@ -2073,7 +2073,7 @@ bool CmdPartDesignChamfer::isActive()
 // PartDesign_Defeaturing
 //===========================================================================
 
-static void makeDefeaturing(Gui::Command* cmd)
+static void makeFaceDressup(Gui::Command* cmd, const std::string& which, const QString& faceOnlyMessage)
 {
     PartDesign::Body* pcActiveBody = PartDesignGui::getBody(true);
     if (!pcActiveBody) {
@@ -2084,7 +2084,7 @@ static void makeDefeaturing(Gui::Command* cmd)
 
     if (selection.empty()) {
         auto* base = static_cast<Part::Feature*>(pcActiveBody->Tip.getValue());
-        finishDressupFeature(cmd, "Defeaturing", base, {}, false);
+        finishDressupFeature(cmd, which, base, {}, false);
         return;
     }
 
@@ -2106,22 +2106,14 @@ static void makeDefeaturing(Gui::Command* cmd)
     }
 
     if (!selection[0].isObjectTypeOf(Part::Feature::getClassTypeId())) {
-        QMessageBox::warning(
-            Gui::getMainWindow(),
-            QObject::tr("Wrong Object Type"),
-            QObject::tr("Defeaturing works only on faces")
-        );
+        QMessageBox::warning(Gui::getMainWindow(), QObject::tr("Wrong Object Type"), faceOnlyMessage);
         return;
     }
 
     std::vector<std::string> subNames = selection[0].getSubNames();
     for (const auto& name : subNames) {
         if (name.substr(0, 4) != "Face") {
-            QMessageBox::warning(
-                Gui::getMainWindow(),
-                QObject::tr("Wrong Selection"),
-                QObject::tr("Defeaturing works only on faces")
-            );
+            QMessageBox::warning(Gui::getMainWindow(), QObject::tr("Wrong Selection"), faceOnlyMessage);
             return;
         }
     }
@@ -2129,7 +2121,12 @@ static void makeDefeaturing(Gui::Command* cmd)
     Gui::Selection().clearSelection();
 
     auto* base = static_cast<Part::Feature*>(selection[0].getObject());
-    finishDressupFeature(cmd, "Defeaturing", base, subNames, false);
+    finishDressupFeature(cmd, which, base, subNames, false);
+}
+
+static void makeDefeaturing(Gui::Command* cmd)
+{
+    makeFaceDressup(cmd, "Defeaturing", QObject::tr("Defeaturing works only on faces"));
 }
 
 DEF_STD_CMD_A(CmdPartDesignDefeaturing)
@@ -2153,6 +2150,35 @@ void CmdPartDesignDefeaturing::activated(int iMsg)
 }
 
 bool CmdPartDesignDefeaturing::isActive()
+{
+    return hasActiveDocument();
+}
+
+//===========================================================================
+// PartDesign_OffsetFaces
+//===========================================================================
+
+DEF_STD_CMD_A(CmdPartDesignOffsetFaces)
+
+CmdPartDesignOffsetFaces::CmdPartDesignOffsetFaces()
+    : Command("PartDesign_OffsetFaces")
+{
+    sAppModule = "PartDesign";
+    sGroup = QT_TR_NOOP("PartDesign");
+    sMenuText = QT_TR_NOOP("Offset Faces");
+    sToolTipText = QT_TR_NOOP("Offsets selected faces of a solid");
+    sWhatsThis = "PartDesign_OffsetFaces";
+    sStatusTip = sToolTipText;
+    sPixmap = "PartDesign_OffsetFaces";
+}
+
+void CmdPartDesignOffsetFaces::activated(int iMsg)
+{
+    Q_UNUSED(iMsg);
+    makeFaceDressup(this, "OffsetFaces", QObject::tr("Offset Faces works only on faces"));
+}
+
+bool CmdPartDesignOffsetFaces::isActive()
 {
     return hasActiveDocument();
 }
@@ -3041,6 +3067,7 @@ void CreatePartDesignCommands()
     rcCmdMgr.addCommand(new CmdPartDesignChamfer());
     rcCmdMgr.addCommand(new CmdPartDesignThickness());
     rcCmdMgr.addCommand(new CmdPartDesignDefeaturing());
+    rcCmdMgr.addCommand(new CmdPartDesignOffsetFaces());
 
     rcCmdMgr.addCommand(new CmdPartDesignMirrored());
     rcCmdMgr.addCommand(new CmdPartDesignLinearPattern());

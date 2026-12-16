@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="64px" height="64px" id="svg2816" version="1.1" xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs id="defs2818" />
+  <metadata id="metadata2821">
+    <rdf:RDF>
+      <cc:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title>PartDesign_OffsetFaces</dc:title>
+        <dc:publisher><cc:Agent><dc:title>FreeCAD</dc:title></cc:Agent></dc:publisher>
+        <dc:identifier>FreeCAD/src/Mod/PartDesign/Gui/Resources/icons/PartDesign_OffsetFaces.svg</dc:identifier>
+        <dc:rights><cc:Agent><dc:title>FreeCAD LGPL2+</dc:title></cc:Agent></dc:rights>
+        <cc:license>https://www.gnu.org/copyleft/lesser.html</cc:license>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <path d="M 32,28 54,38 32,48 10,38 Z" id="body_top"
+     style="fill:#729fcf;fill-rule:evenodd;stroke:#081221;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+  <path d="M 10,38 32,48 V 60 L 10,50 Z" id="body_left"
+     style="fill:#3465a4;fill-rule:evenodd;stroke:#081221;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+  <path d="M 32,48 54,38 V 50 L 32,60 Z" id="body_right"
+     style="fill:#204a87;fill-rule:evenodd;stroke:#081221;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+  <path d="M 10,17 V 37 M 54,17 V 37" id="offset_guides"
+     style="fill:none;stroke:#729fcf;stroke-width:2;stroke-linecap:round;stroke-dasharray:3,3" />
+  <path d="M 32,5 54,15 32,25 10,15 Z" id="moved_face"
+     style="fill:#fce94f;fill-rule:evenodd;stroke:#292100;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" />
+</svg>

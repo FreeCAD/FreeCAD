@@ -183,6 +183,7 @@ void Workbench::activated()
         "PartDesign_Draft",
         "PartDesign_Thickness",
         "PartDesign_Defeaturing",
+        "PartDesign_OffsetFaces",
         "Part_DatumPoint",
         "Part_DatumLine",
         "Part_DatumPlane",
@@ -270,6 +271,7 @@ void Workbench::activated()
         "PartDesign_Draft",
         "PartDesign_Thickness",
         "PartDesign_Defeaturing",
+        "PartDesign_OffsetFaces",
         nullptr
     };
     Watcher.push_back(new Gui::TaskView::TaskWatcherCommands(
@@ -451,7 +453,8 @@ Gui::MenuItem* Workbench::setupMenuBar() const
               << "PartDesign_Chamfer"
               << "PartDesign_Draft"
               << "PartDesign_Thickness"
-              << "PartDesign_Defeaturing";
+              << "PartDesign_Defeaturing"
+              << "PartDesign_OffsetFaces";
 
     *part << "PartDesign_Body"
           << "Separator"
@@ -535,7 +538,8 @@ Gui::ToolBarItem* Workbench::setupToolBars() const
           << "PartDesign_Chamfer"
           << "PartDesign_Draft"
           << "PartDesign_Thickness"
-          << "PartDesign_Defeaturing";
+          << "PartDesign_Defeaturing"
+          << "PartDesign_OffsetFaces";
 
     part = new Gui::ToolBarItem(root);
     part->setCommand("Part Design Transformation Features");

@@ -77,6 +77,8 @@ SET(PartDesignGuiViewProvider_SRCS
     ViewProviderFillet.h
     ViewProviderDefeaturing.cpp
     ViewProviderDefeaturing.h
+    ViewProviderOffsetFaces.cpp
+    ViewProviderOffsetFaces.h
     ViewProviderDraft.cpp
     ViewProviderDraft.h
     ViewProviderThickness.cpp
