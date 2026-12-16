@@ -56,11 +56,12 @@ class PathDressupTagTaskPanel:
         self.obj = obj
         self.obj.Proxy.obj = obj
         self.viewProvider = viewProvider
+        self.deleteOnReject = viewProvider.init
         self.form = FreeCADGui.PySideUic.loadUi(":/panels/HoldingTagsEdit.ui")
         self.getPoint = PathGetPoint.TaskPanel(self.form.cbTagGeneration, True)
         self.jvo = PathUtils.findParentJob(obj).ViewObject
+        FreeCAD.ActiveDocument.openTransaction("Edit HoldingTags Dress-up")
         if jvoVisibility is None:
-            FreeCAD.ActiveDocument.openTransaction("Edit HoldingTags Dress-up")
             self.jvoVisible = self.jvo.isVisible()
             if self.jvoVisible:
                 self.jvo.hide()
@@ -97,7 +98,12 @@ class PathDressupTagTaskPanel:
 
     def reject(self):
         FreeCAD.ActiveDocument.abortTransaction()
+        if self.deleteOnReject:
+            FreeCAD.ActiveDocument.openTransaction("Uncreate Dressup")
+            self.viewProvider.onDelete(self.viewProvider.vobj)  # return dressup base to the group
+            FreeCAD.ActiveDocument.removeObject(self.obj.Name)  # will run viewProvider unset
         self.cleanup(True)
+        FreeCAD.ActiveDocument.commitTransaction()
 
     def accept(self):
         FreeCAD.ActiveDocument.commitTransaction()
@@ -387,6 +393,7 @@ class HoldingTagMarker:
 class PathDressupTagViewProvider(PathDressupGui.ViewProvider):
     def __init__(self, vobj):
         Path.Log.track()
+        self.init = True  # new object flag
         self.vobj = vobj
         self.debugDisplay()
         # initialized later
