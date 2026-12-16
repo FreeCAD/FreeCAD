@@ -614,6 +614,8 @@ SET(Part_SRCS
     TopoShapeExpansion.cpp
     TopoShapeMapper.h
     TopoShapeMapper.cpp
+    TopoShapeOffsetFaces.cpp
+    TopoShapeOffsetFaces.h
     TopoShapeOpCode.h
     edgecluster.cpp
     edgecluster.h
