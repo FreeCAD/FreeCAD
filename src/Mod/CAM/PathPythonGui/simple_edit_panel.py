@@ -29,6 +29,7 @@ class SimpleEditPanel:
     _ui_file = ""
 
     def __init__(self, obj, view):
+        self.deleteOnReject = view.init
         self.obj = obj
         self.viewProvider = view
         FreeCAD.ActiveDocument.openTransaction(self._transaction_name)
@@ -102,32 +103,36 @@ class SimpleEditPanel:
         )
 
     def clicked(self, button):
-        # callback for standard buttons
+        """Callback for standard buttons"""
         if button == QtGui.QDialogButtonBox.Apply:
             self.updateModel()
             FreeCAD.ActiveDocument.recompute()
-        if button == QtGui.QDialogButtonBox.Cancel:
-            self.abort()
 
     def abort(self):
+        """Calling by viewProvider.unsetEdit()"""
         FreeCAD.ActiveDocument.abortTransaction()
-        self.cleanup(True)
+        self.cleanup(False)
 
     def reject(self):
+        """Cancel button pressed"""
         FreeCAD.ActiveDocument.abortTransaction()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
+        if self.deleteOnReject:
+            FreeCAD.ActiveDocument.openTransaction("Uncreate Dressup")
+            self.viewProvider.onDelete(self.viewProvider.vobj)  # return dressup base to the group
+            FreeCAD.ActiveDocument.removeObject(self.obj.Name)  # will run viewProvider unset
+        self.cleanup(True)
+        FreeCAD.ActiveDocument.commitTransaction()
 
     def accept(self):
+        """Ok button pressed"""
         self.getFields()
         FreeCAD.ActiveDocument.commitTransaction()
-        FreeCADGui.ActiveDocument.resetEdit()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
+        self.cleanup(True)
 
     def cleanup(self, gui):
         self.viewProvider.clearTaskPanel()
         if gui:
+            FreeCADGui.ActiveDocument.resetEdit()
             FreeCADGui.Control.closeDialog()
             FreeCAD.ActiveDocument.recompute()
 

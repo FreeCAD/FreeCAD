@@ -200,27 +200,18 @@ class TaskPanel(SimpleEditPanel):
     _ui_file = ":/panels/AxisMapEdit.ui"
 
     def setupUi(self):
-        self.setupSpinBoxes()
+        self.setupWidgets()
         self.setFields()
-        self.pageRegisterSignalHandlers()
 
-    def setupSpinBoxes(self):
+    def setupWidgets(self):
         self.connectWidget("Reverse", self.form.reverse)
         self.connectWidget("AxisMap", self.form.axisMap)
         self.radius = QuantitySpinBox(self.form.radius, self.obj, "Radius", setToolTip=True)
         self.radius.updateWidget()
-
-    def getSignalsForUpdate(self):
-        signals = []
-        signals.append(self.form.radius.editingFinished)
-        return signals
+        self.form.radius.editingFinished.connect(self.pageGetFields)
 
     def pageGetFields(self):
         self.radius.updateProperty()
-
-    def pageRegisterSignalHandlers(self):
-        for signal in self.getSignalsForUpdate():
-            signal.connect(self.pageGetFields)
 
 
 class ViewProviderDressup(PathDressupGui.ViewProvider):

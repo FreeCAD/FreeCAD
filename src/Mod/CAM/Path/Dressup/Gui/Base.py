@@ -35,11 +35,13 @@ class ViewProvider:
         self.obj = vobj.Object
         self.vobj = vobj
         vobj.Proxy = self
+        self.init = True  # new object flag
 
     def attach(self, vobj):
         self.obj = vobj.Object
         self.vobj = vobj
         self.panel = None
+        self.init = getattr(self, "init", False)
 
         # Keep base op only inside Base link
         if getattr(self.obj, "Base", None):
@@ -58,6 +60,7 @@ class ViewProvider:
             FreeCADGui.Control.closeDialog()
             if self.panel:
                 FreeCADGui.Control.showDialog(self.panel)
+        self.init = False
         return True
 
     def unsetEdit(self, vobj, mode=0):
