@@ -1220,5 +1220,37 @@ GeomAbs_Shape OffsetFacesModification::Continuity(
     return BRep_Tool::Continuity(edge, face1, face2);
 }
 
+OffsetFacesResult applyOffsetFaces(
+    const TopoDS_Shape& source,
+    const FaceDistances& expanded,
+    const OffsetFacesHooks& hooks
+)
+{
+    OffsetFacesResult built;
+    try {
+        Handle(OffsetFacesModification) modification = new OffsetFacesModification(source, expanded);
+        modification->build();
+        built.modifier = hooks.modify ? hooks.modify(source, modification)
+                                      : std::make_shared<BRepTools_Modifier>(source, modification);
+        if (!built.modifier || !built.modifier->IsDone()) {
+            FC_THROWM(Base::CADKernelError, "Offset faces: the shape modifier failed; " << retryRemedy);
+        }
+        built.shape = built.modifier->ModifiedShape(source);
+        if (built.shape.IsNull()) {
+            FC_THROWM(
+                Base::CADKernelError,
+                "Offset faces: the shape modifier gave no shape; " << retryRemedy
+            );
+        }
+    }
+    catch (const Standard_Failure& e) {
+        FC_THROWM(
+            Base::CADKernelError,
+            "Offset faces: " << (*e.what() ? e.what() : "the shape modifier raised an exception")
+        );
+    }
+    return built;
+}
+
 
 }  // namespace Part
