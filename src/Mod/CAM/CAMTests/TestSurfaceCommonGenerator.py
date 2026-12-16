@@ -19,10 +19,12 @@
 #                                                                              #
 ################################################################################
 
+import math
+import unittest
+
 import Path
 import Part
 import FreeCAD
-import unittest
 import CAMTests.PathTestUtils as PathTestUtils
 
 Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
@@ -133,8 +135,6 @@ class TestSurfaceCommon(PathTestUtils.PathTestBase):
           (OCL takes the half angle in radians, not degrees)
         - A 120 degree, 10 mm bit is 5 / tan(60) = 2.887 mm tall
         """
-        import math
-
         from Path.Base.Generator.surface_common import make_ocl_cutter
 
         cutter = make_ocl_cutter("v-bit", 10.0, edge_angle=90.0)
@@ -150,8 +150,6 @@ class TestSurfaceCommon(PathTestUtils.PathTestBase):
         10 mm bit with a 1 mm tip stops where the cone meets the edge:
         z = -(3 - 0.5) / tan(30). A sharp cone would reach -3 / tan(30).
         """
-        import math
-
         from Path.Base.Generator.surface_common import _get_ocl, make_ocl_cutter
 
         ocl = _get_ocl()
