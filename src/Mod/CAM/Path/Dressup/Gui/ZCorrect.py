@@ -24,6 +24,7 @@ import os
 import FreeCAD
 import FreeCADGui
 import Part
+from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
 from PySide import QtGui
 from PySide.QtCore import QT_TRANSLATE_NOOP
@@ -276,36 +277,25 @@ class ObjectDressup:
         obj.Path = Path.Path(newcommandlist)
 
 
-class TaskPanel:
-    def __init__(self, obj, viewProvider):
-        self.viewProvider = viewProvider
-        self.obj = obj
-        self.form = FreeCADGui.PySideUic.loadUi(":/panels/ZCorrectEdit.ui")
-        FreeCAD.ActiveDocument.openTransaction("Edit Z Correction Dress-up")
-        self.interpshape = FreeCAD.ActiveDocument.addObject("Part::Feature", "InterpolationSurface")
-        self.interpshape.Shape = obj.interpSurface
-        self.interpshape.ViewObject.Transparency = 60
-        self.interpshape.ViewObject.ShapeColor = (1.00000, 1.00000, 0.01961)
-        self.interpshape.ViewObject.Selectable = False
-        stock = PathUtils.findParentJob(obj).Stock
-        self.interpshape.Placement.Base.z = stock.Shape.BoundBox.ZMax
+class TaskPanel(SimpleEditPanel):
+    _transaction_name = "Edit DressupZCorrect"
+    _ui_file = ":/panels/ZCorrectEdit.ui"
 
-    def reject(self):
-        FreeCAD.ActiveDocument.abortTransaction()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
+    def setupUi(self):
+        self.setupWidgets()
+        self.pageRegisterSignalHandlers()
+        self.setFields()
+        self.setupInterpShape()
+
+    def setupWidgets(self):
+        self.connectWidget("probefile", self.form.ProbePointFileName)
+
+    def pageRegisterSignalHandlers(self):
+        self.form.SetProbePointFileName.clicked.connect(self.SetProbePointFileName)
 
     def accept(self):
-        self.getFields()
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCAD.ActiveDocument.removeObject(self.interpshape.Name)
-        FreeCADGui.ActiveDocument.resetEdit()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-        FreeCAD.ActiveDocument.recompute()
-
-    def getFields(self):
-        self.obj.Proxy.execute(self.obj)
+        FreeCAD.ActiveDocument.removeObject(self.ishape.Name)
+        super().accept()
 
     def updateUI(self):
         if Path.Log.getLevel(LOG_MODULE) == Path.Log.Level.DEBUG:
@@ -322,22 +312,9 @@ class TaskPanel:
                 Path.Log.info("no shapes attribute found")
 
     def updateModel(self):
-        self.getFields()
+        super().updateModel()
         self.updateUI()
-        FreeCAD.ActiveDocument.recompute()
-
-    def setFields(self):
-        self.form.ProbePointFileName.setText(self.obj.probefile)
-        self.updateUI()
-
-    def open(self):
-        pass
-
-    def setupUi(self):
-        self.setFields()
-        # now that the form is filled, setup the signal handlers
-        self.form.ProbePointFileName.editingFinished.connect(self.updateModel)
-        self.form.SetProbePointFileName.clicked.connect(self.SetProbePointFileName)
+        self.setupInterpShape()
 
     def SetProbePointFileName(self):
         path = self.form.ProbePointFileName.text().strip()
@@ -355,12 +332,21 @@ class TaskPanel:
             self.obj.probefile = str(filename[0])
             self.setFields()
 
+    def setupInterpShape(self):
+        if not getattr(self, "ishape", None):
+            self.ishape = FreeCAD.ActiveDocument.addObject("Part::Feature", "InterpolationSurface")
+        self.ishape.Shape = self.obj.interpSurface
+        self.ishape.ViewObject.Transparency = 60
+        self.ishape.ViewObject.ShapeColor = (1.00000, 1.00000, 0.01961)
+        self.ishape.ViewObject.Selectable = False
+        stock = PathUtils.findParentJob(self.obj).Stock
+        self.ishape.Placement.Base.z = stock.Shape.BoundBox.ZMax
+
 
 class ViewProviderDressup(PathDressupGui.ViewProvider):
     def setEdit(self, vobj, mode=0):
         if mode == 0:
             self.panel = TaskPanel(vobj.Object, self)
-            self.panel.setupUi()
         return super().setEdit(vobj, mode)
 
 

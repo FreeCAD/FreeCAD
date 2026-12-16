@@ -50,9 +50,6 @@
           </item>
           <item row="0" column="1">
            <widget class="QLineEdit" name="ProbePointFileName">
-            <property name="toolTip">
-             <string>Enter the filename containing the probe data</string>
-            </property>
             <property name="text">
              <string/>
             </property>
