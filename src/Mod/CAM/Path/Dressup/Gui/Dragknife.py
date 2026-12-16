@@ -23,12 +23,13 @@ import math
 
 import FreeCAD
 from lazy_loader.lazy_loader import LazyLoader
+from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
 import Path
-import Path.Base.Gui.Util as PathGuiUtil
 import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
+from Path.Base.Gui.Util import QuantitySpinBox
 
 D = LazyLoader("DraftVecUtils", globals(), "DraftVecUtils")
 
@@ -483,54 +484,43 @@ class ObjectDressup:
             obj.Path = path
 
 
-class TaskPanel:
-    def __init__(self, obj, viewProvider):
-        self.viewProvider = viewProvider
-        self.obj = obj
-        self.form = FreeCADGui.PySideUic.loadUi(":/panels/DragKnifeEdit.ui")
-        self.filterAngle = PathGuiUtil.QuantitySpinBox(self.form.filterAngle, obj, "filterAngle")
-        self.offsetDistance = PathGuiUtil.QuantitySpinBox(self.form.offsetDistance, obj, "offset")
-        self.pivotHeight = PathGuiUtil.QuantitySpinBox(self.form.pivotHeight, obj, "pivotheight")
-
-        FreeCAD.ActiveDocument.openTransaction("Edit Dragknife Dress-up")
-
-    def reject(self):
-        FreeCAD.ActiveDocument.abortTransaction()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-
-    def accept(self):
-        self.getFields()
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCADGui.ActiveDocument.resetEdit()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-
-    def getFields(self):
-        self.filterAngle.updateProperty()
-        self.offsetDistance.updateProperty()
-        self.pivotHeight.updateProperty()
-        self.updateUI()
-
-        self.obj.Proxy.execute(self.obj)
-
-    def updateUI(self):
-        self.filterAngle.updateWidget()
-        self.offsetDistance.updateWidget()
-        self.pivotHeight.updateWidget()
-
-    def updateModel(self):
-        self.getFields()
-        FreeCAD.ActiveDocument.recompute()
-
-    def setFields(self):
-        self.updateUI()
-
-    def open(self):
-        pass
+class TaskPanel(SimpleEditPanel):
+    _transaction_name = "Edit DressupDragKnife"
+    _ui_file = ":/panels/DragKnifeEdit.ui"
 
     def setupUi(self):
+        self.setupWidgets()
         self.setFields()
+        self.pageRegisterSignalHandlers()
+
+    def setupWidgets(self):
+        self.filterAngle = QuantitySpinBox(
+            self.form.filterAngle, self.obj, "filterAngle", setToolTip=True
+        )
+        self.offset = QuantitySpinBox(self.form.offset, self.obj, "offset", setToolTip=True)
+        self.pivotHeight = QuantitySpinBox(
+            self.form.pivotHeight, self.obj, "pivotheight", setToolTip=True
+        )
+
+        self.filterAngle.updateWidget()
+        self.offset.updateWidget()
+        self.pivotHeight.updateWidget()
+
+    def getSignalsForUpdate(self):
+        signals = []
+        signals.append(self.form.filterAngle.editingFinished)
+        signals.append(self.form.offset.editingFinished)
+        signals.append(self.form.pivotHeight.editingFinished)
+        return signals
+
+    def pageGetFields(self):
+        self.filterAngle.updateProperty()
+        self.offset.updateProperty()
+        self.pivotHeight.updateProperty()
+
+    def pageRegisterSignalHandlers(self):
+        for signal in self.getSignalsForUpdate():
+            signal.connect(self.pageGetFields)
 
 
 class ViewProviderDressup(PathDressupGui.ViewProvider):
@@ -538,7 +528,6 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
         if mode == 0:
             self.panel = TaskPanel(vobj.Object, self)
             super().setEdit(vobj, mode)
-            self.panel.setupUi()
         return True
 
 
