@@ -1115,9 +1115,8 @@ class PostProcessDialog:
                 QtGui.QMessageBox.warning(
                     self.dialog,
                     translate("CAM_Post", "Generate Output"),
-                    translate(
-                        "CAM_Post",
-                        "Could not load post-processor '{}'.".format(postprocessor_name),
+                    translate("CAM_Post", "Could not load post-processor '{0}'.").format(
+                        postprocessor_name
                     ),
                 )
                 return
