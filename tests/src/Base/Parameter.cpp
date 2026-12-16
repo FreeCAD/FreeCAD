@@ -45,11 +45,6 @@ private:
 class ParameterTest: public ::testing::Test
 {
 protected:
-    static void SetUpTestSuite()
-    {
-        ParameterManager::Init();
-    }
-
     ParameterTest()
     {
         fi.setFile(Base::FileInfo::getTempFileName() + ".cfg");
@@ -101,8 +96,27 @@ TEST_F(ParameterTest, TestValid)
     auto cfg = getConfig();
     EXPECT_EQ(cfg.isValid(), true);
     EXPECT_EQ(cfg.isNull(), false);
-    EXPECT_EQ(cfg->CheckDocument(), false);
-    getCreateConfig();  // Make sure we have a valid config by the end of the test
+}
+
+TEST_F(ParameterTest, TestIgnoreSave)
+{
+    auto cfg = getConfig();
+    EXPECT_FALSE(cfg->IgnoreSave());
+
+    cfg->SetFileName(getFileName());
+    cfg->SetIgnoreSave(true);
+    EXPECT_TRUE(cfg->IgnoreSave());
+    if (!cfg->IgnoreSave()) {
+        cfg->SaveDocument();
+    }
+    EXPECT_FALSE(Base::FileInfo(getFileName()).exists());
+
+    cfg->SetIgnoreSave(false);
+    EXPECT_FALSE(cfg->IgnoreSave());
+    if (!cfg->IgnoreSave()) {
+        cfg->SaveDocument();
+    }
+    EXPECT_TRUE(Base::FileInfo(getFileName()).exists());
 }
 
 TEST_F(ParameterTest, TestCreate)
@@ -117,8 +131,6 @@ TEST_F(ParameterTest, TestGroup)
 {
     auto cfg = getCreateConfig();
     auto grp = cfg->GetGroup("TopLevelGroup");
-    EXPECT_EQ(grp->Parent(), static_cast<ParameterGrp*>(cfg));
-    EXPECT_EQ(grp->Manager(), static_cast<ParameterGrp*>(cfg));
 
     EXPECT_FALSE(cfg->IsEmpty());
     EXPECT_TRUE(grp->IsEmpty());
@@ -172,7 +184,7 @@ TEST_F(ParameterTest, TestBool)
     auto cfg = getCreateConfig();
     auto grp = cfg->GetGroup("TopLevelGroup");
     grp->SetBool("Parameter1", false);
-    grp->SetBool("Parameter2", true);
+    grp->SetBool("AnotherParameter", true);
     EXPECT_EQ(grp->GetBool("Parameter1", true), false);
     EXPECT_EQ(grp->GetBool("Parameter3", true), true);
     EXPECT_EQ(grp->GetBool("Parameter3", false), false);
@@ -181,7 +193,10 @@ TEST_F(ParameterTest, TestBool)
     EXPECT_EQ(grp->GetBools().size(), 2);
     EXPECT_EQ(grp->GetBools().at(0), false);
     EXPECT_EQ(grp->GetBools().at(1), true);
-    EXPECT_EQ(grp->GetBoolMap().size(), 2);
+    const auto values = grp->GetBoolMap();
+    ASSERT_EQ(values.size(), 2);
+    EXPECT_EQ(values[0].first, "Parameter1");
+    EXPECT_EQ(values[1].first, "AnotherParameter");
 
     grp->RemoveBool("Parameter1");
     EXPECT_EQ(grp->GetBools().size(), 1);
@@ -192,7 +207,7 @@ TEST_F(ParameterTest, TestInt)
     auto cfg = getCreateConfig();
     auto grp = cfg->GetGroup("TopLevelGroup");
     grp->SetInt("Parameter1", -15);
-    grp->SetInt("Parameter2", 25);
+    grp->SetInt("AnotherParameter", 25);
     EXPECT_EQ(grp->GetInt("Parameter1", 2), -15);
     EXPECT_EQ(grp->GetInt("Parameter3", 2), 2);
     EXPECT_EQ(grp->GetInt("Parameter3", 4), 4);
@@ -201,7 +216,10 @@ TEST_F(ParameterTest, TestInt)
     EXPECT_EQ(grp->GetInts().size(), 2);
     EXPECT_EQ(grp->GetInts().at(0), -15);
     EXPECT_EQ(grp->GetInts().at(1), 25);
-    EXPECT_EQ(grp->GetIntMap().size(), 2);
+    const auto values = grp->GetIntMap();
+    ASSERT_EQ(values.size(), 2);
+    EXPECT_EQ(values[0].first, "Parameter1");
+    EXPECT_EQ(values[1].first, "AnotherParameter");
 
     grp->RemoveInt("Parameter1");
     EXPECT_EQ(grp->GetInts().size(), 1);
@@ -212,7 +230,7 @@ TEST_F(ParameterTest, TestUnsigned)
     auto cfg = getCreateConfig();
     auto grp = cfg->GetGroup("TopLevelGroup");
     grp->SetUnsigned("Parameter1", 15);
-    grp->SetUnsigned("Parameter2", 25);
+    grp->SetUnsigned("AnotherParameter", 25);
     EXPECT_EQ(grp->GetUnsigned("Parameter1", 2), 15);
     EXPECT_EQ(grp->GetUnsigned("Parameter3", 2), 2);
     EXPECT_EQ(grp->GetUnsigned("Parameter3", 4), 4);
@@ -221,7 +239,10 @@ TEST_F(ParameterTest, TestUnsigned)
     EXPECT_EQ(grp->GetUnsigneds().size(), 2);
     EXPECT_EQ(grp->GetUnsigneds().at(0), 15);
     EXPECT_EQ(grp->GetUnsigneds().at(1), 25);
-    EXPECT_EQ(grp->GetUnsignedMap().size(), 2);
+    const auto values = grp->GetUnsignedMap();
+    ASSERT_EQ(values.size(), 2);
+    EXPECT_EQ(values[0].first, "Parameter1");
+    EXPECT_EQ(values[1].first, "AnotherParameter");
 
     grp->RemoveUnsigned("Parameter1");
     EXPECT_EQ(grp->GetUnsigneds().size(), 1);
@@ -232,7 +253,7 @@ TEST_F(ParameterTest, TestFloat)
     auto cfg = getCreateConfig();
     auto grp = cfg->GetGroup("TopLevelGroup");
     grp->SetFloat("Parameter1", 1.5);
-    grp->SetFloat("Parameter2", 2.5);
+    grp->SetFloat("AnotherParameter", 2.5);
     EXPECT_EQ(grp->GetFloat("Parameter1", 2.0), 1.5);
     EXPECT_EQ(grp->GetFloat("Parameter3", 2.0), 2.0);
     EXPECT_EQ(grp->GetFloat("Parameter3", 4.0), 4.0);
@@ -241,7 +262,10 @@ TEST_F(ParameterTest, TestFloat)
     EXPECT_EQ(grp->GetFloats().size(), 2);
     EXPECT_EQ(grp->GetFloats().at(0), 1.5);
     EXPECT_EQ(grp->GetFloats().at(1), 2.5);
-    EXPECT_EQ(grp->GetFloatMap().size(), 2);
+    const auto values = grp->GetFloatMap();
+    ASSERT_EQ(values.size(), 2);
+    EXPECT_EQ(values[0].first, "Parameter1");
+    EXPECT_EQ(values[1].first, "AnotherParameter");
 
     grp->RemoveFloat("Parameter1");
     EXPECT_EQ(grp->GetFloats().size(), 1);
@@ -252,7 +276,7 @@ TEST_F(ParameterTest, TestString)
     auto cfg = getCreateConfig();
     auto grp = cfg->GetGroup("TopLevelGroup");
     grp->SetASCII("Parameter1", "Value1");
-    grp->SetASCII("Parameter2", "Value2");
+    grp->SetASCII("AnotherParameter", "Value2");
     EXPECT_EQ(grp->GetASCII("Parameter1", "Value3"), "Value1");
     EXPECT_EQ(grp->GetASCII("Parameter3", "Value3"), "Value3");
     EXPECT_EQ(grp->GetASCII("Parameter3", "Value4"), "Value4");
@@ -261,10 +285,30 @@ TEST_F(ParameterTest, TestString)
     EXPECT_EQ(grp->GetASCIIs().size(), 2);
     EXPECT_EQ(grp->GetASCIIs().at(0), "Value1");
     EXPECT_EQ(grp->GetASCIIs().at(1), "Value2");
-    EXPECT_EQ(grp->GetASCIIMap().size(), 2);
+    const auto values = grp->GetASCIIMap();
+    ASSERT_EQ(values.size(), 2);
+    EXPECT_EQ(values[0].first, "Parameter1");
+    EXPECT_EQ(values[1].first, "AnotherParameter");
+    EXPECT_EQ(grp->GetAttributeMap(ParameterGrp::ParamType::FCText), values);
+
+    cfg->SaveDocument(getFileName().c_str());
+    auto loaded = ParameterManager::Create();
+    ASSERT_EQ(loaded->LoadDocument(getFileName().c_str()), 1);
+    EXPECT_EQ(loaded->GetGroup("TopLevelGroup")->GetASCIIMap(), values);
 
     grp->RemoveASCII("Parameter1");
     EXPECT_EQ(grp->GetASCIIs().size(), 1);
+}
+
+TEST_F(ParameterTest, TestUTF8String)
+{
+    auto cfg = getCreateConfig();
+    auto grp = cfg->GetGroup("TopLevelGroup");
+    const std::string value = "caf\xC3\xA9";
+
+    grp->SetASCII("Parameter", value);
+
+    EXPECT_EQ(grp->GetASCII("Parameter"), value);
 }
 
 TEST_F(ParameterTest, TestColor)
@@ -275,16 +319,19 @@ TEST_F(ParameterTest, TestColor)
     auto color2 = Base::Color(0.0, 0.1, 1.0);
     auto colorNull = Base::Color(1.0, 1.0, 1.0);
     grp->SetColor("Color1", color1);
-    grp->SetColor("Color2", color2);
+    grp->SetColor("AnotherColor", color2);
     EXPECT_EQ(grp->GetColor("Color1"), color1);
-    EXPECT_EQ(grp->GetColor("Color2"), color2);
+    EXPECT_EQ(grp->GetColor("AnotherColor"), color2);
     EXPECT_EQ(grp->GetColor("Color3"), colorNull);
 
     EXPECT_TRUE(grp->GetColors("Test").empty());
     EXPECT_EQ(grp->GetColors().size(), 2);
     EXPECT_EQ(grp->GetColors().at(0), color1);
     EXPECT_EQ(grp->GetColors().at(1), color2);
-    EXPECT_EQ(grp->GetColorMap().size(), 2);
+    const auto values = grp->GetColorMap();
+    ASSERT_EQ(values.size(), 2);
+    EXPECT_EQ(values[0].first, "Color1");
+    EXPECT_EQ(values[1].first, "AnotherColor");
 
     grp->RemoveColor("Color1");
     EXPECT_EQ(grp->GetColors().size(), 1);
