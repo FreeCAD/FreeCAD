@@ -88,6 +88,8 @@ class SimpleEditPanel:
             self._fc[prop_name] = widget.value, widget.setValue
         elif prop_type in PROP_TYPE_QTYES and widget_type == "QLineEdit":
             self._fc[prop_name] = widget.text, lambda v: widget.setText(v.UserString)
+        elif prop_type == "App::PropertyFile" and widget_type == "QLineEdit":
+            self._fc[prop_name] = widget.text, lambda v: widget.setText(v)
         else:
             raise ValueError(
                 f"Unsupported connection between '{prop_type}' property and '{widget_type}' widget"
