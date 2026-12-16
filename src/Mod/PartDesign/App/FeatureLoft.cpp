@@ -367,6 +367,10 @@ App::DocumentObjectExecReturn* Loft::execute()
             if (SC.State() == TopAbs_IN) {
                 s.setShape(s.getShape().Reversed(), false);
             }
+            if (s.getShape().Orientation() == TopAbs_REVERSED) {
+                // fillets fail on a reversed solid, so turn its shell instead
+                s = s.getSubTopoShape(TopAbs_SHELL, 1).makeElementSolid();
+            }
         }
 
         AddSubShape.setValue(result.makeElementCompound(
