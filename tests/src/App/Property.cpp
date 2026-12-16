@@ -993,12 +993,8 @@ TEST_F(ChangeDynamicProperty, undoRedoDocumentation)
 
 TEST_F(ChangeDynamicProperty, restoreOriginallyEmptyDocumentation)
 {
-    auto* emptyDocProp = varSet->addDynamicProperty(
-        "App::PropertyInteger",
-        "EmptyDocVar",
-        "InitialGroup",
-        ""
-    );
+    auto* emptyDocProp
+        = varSet->addDynamicProperty("App::PropertyInteger", "EmptyDocVar", "InitialGroup", "");
     ASSERT_NE(emptyDocProp, nullptr);
     EXPECT_STREQ(varSet->getPropertyDocumentation(emptyDocProp), "");
 
@@ -1060,12 +1056,7 @@ TEST_F(ChangeDynamicProperty, noOpMetadataChangeCreatesNoUndo)
 
 TEST_F(ChangeDynamicProperty, multiplePropertiesInSingleTransaction)
 {
-    auto* prop2 = varSet->addDynamicProperty(
-        "App::PropertyString",
-        "SecondVar",
-        "GroupTwo",
-        "DocTwo"
-    );
+    auto* prop2 = varSet->addDynamicProperty("App::PropertyString", "SecondVar", "GroupTwo", "DocTwo");
     ASSERT_NE(prop2, nullptr);
 
     doc->openTransaction("Change Multiple Properties");
@@ -1103,12 +1094,9 @@ TEST_F(ChangeDynamicProperty, changeWithoutOpenTransaction)
 TEST_F(ChangeDynamicProperty, addPropertyAndChangeMetadataInSingleTransaction)
 {
     doc->openTransaction("Add and Update Metadata");
-    auto* addedProp = freecad_cast<App::PropertyInteger*>(varSet->addDynamicProperty(
-        "App::PropertyInteger",
-        "AddedVar",
-        "AddedGroupA",
-        "AddedDocA"
-    ));
+    auto* addedProp = freecad_cast<App::PropertyInteger*>(
+        varSet->addDynamicProperty("App::PropertyInteger", "AddedVar", "AddedGroupA", "AddedDocA")
+    );
     ASSERT_NE(addedProp, nullptr);
     addedProp->setValue(456);
     ASSERT_TRUE(varSet->changeDynamicProperty(addedProp, "AddedGroupB", "AddedDocB"));
@@ -1122,7 +1110,9 @@ TEST_F(ChangeDynamicProperty, addPropertyAndChangeMetadataInSingleTransaction)
     EXPECT_EQ(varSet->getDynamicPropertyByName("AddedVar"), nullptr);
 
     ASSERT_TRUE(doc->redo());
-    auto* redoneProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("AddedVar"));
+    auto* redoneProp = freecad_cast<App::PropertyInteger*>(
+        varSet->getDynamicPropertyByName("AddedVar")
+    );
     ASSERT_NE(redoneProp, nullptr);
     EXPECT_EQ(redoneProp->getValue(), 456);
     EXPECT_STREQ(varSet->getPropertyGroup(redoneProp), "AddedGroupB");
@@ -1233,7 +1223,9 @@ TEST_F(ChangeDynamicProperty, metadataThenRemovePropertyInSingleTransaction)
     EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
 
     ASSERT_TRUE(doc->undo());
-    auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+    auto* restoredProp = freecad_cast<App::PropertyInteger*>(
+        varSet->getDynamicPropertyByName("Variable")
+    );
     ASSERT_NE(restoredProp, nullptr);
     EXPECT_EQ(restoredProp->getValue(), initialValue);
     EXPECT_STREQ(varSet->getPropertyGroup(restoredProp), "InitialGroup");
@@ -1254,7 +1246,9 @@ TEST_F(ChangeDynamicProperty, valueAndMetadataThenRemovePropertyInSingleTransact
     EXPECT_EQ(varSet->getDynamicPropertyByName("Variable"), nullptr);
 
     ASSERT_TRUE(doc->undo());
-    auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+    auto* restoredProp = freecad_cast<App::PropertyInteger*>(
+        varSet->getDynamicPropertyByName("Variable")
+    );
     ASSERT_NE(restoredProp, nullptr);
     EXPECT_EQ(restoredProp->getValue(), initialValue);
     EXPECT_STREQ(varSet->getPropertyGroup(restoredProp), "InitialGroup");
@@ -1345,7 +1339,9 @@ TEST_F(ChangeDynamicProperty, metadataThenSameDocMove)
 
     doc->openTransaction("Metadata Then Same-Doc Move");
     ASSERT_TRUE(varSet->changeDynamicProperty(prop, "MovedGroup", "MovedDoc"));
-    auto* movedProp = freecad_cast<App::PropertyInteger*>(varSet->moveDynamicProperty(prop, targetVarSet));
+    auto* movedProp = freecad_cast<App::PropertyInteger*>(
+        varSet->moveDynamicProperty(prop, targetVarSet)
+    );
     doc->commitTransaction();
 
     ASSERT_NE(movedProp, nullptr);
@@ -1356,7 +1352,9 @@ TEST_F(ChangeDynamicProperty, metadataThenSameDocMove)
 
     for (int cycle = 0; cycle < 2; ++cycle) {
         ASSERT_TRUE(doc->undo());
-        auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+        auto* restoredProp = freecad_cast<App::PropertyInteger*>(
+            varSet->getDynamicPropertyByName("Variable")
+        );
         ASSERT_NE(restoredProp, nullptr);
         EXPECT_EQ(targetVarSet->getPropertyByName("Variable"), nullptr);
         EXPECT_EQ(restoredProp->getValue(), initialValue);
@@ -1364,7 +1362,9 @@ TEST_F(ChangeDynamicProperty, metadataThenSameDocMove)
         EXPECT_STREQ(varSet->getPropertyDocumentation(restoredProp), "Initial documentation");
 
         ASSERT_TRUE(doc->redo());
-        auto* redoneProp = freecad_cast<App::PropertyInteger*>(targetVarSet->getDynamicPropertyByName("Variable"));
+        auto* redoneProp = freecad_cast<App::PropertyInteger*>(
+            targetVarSet->getDynamicPropertyByName("Variable")
+        );
         ASSERT_NE(redoneProp, nullptr);
         EXPECT_EQ(varSet->getPropertyByName("Variable"), nullptr);
         EXPECT_EQ(redoneProp->getValue(), initialValue);
@@ -1383,7 +1383,9 @@ TEST_F(ChangeDynamicProperty, metadataThenCrossDocMove)
 
     doc->openTransaction("Metadata Then Cross-Doc Move");
     ASSERT_TRUE(varSet->changeDynamicProperty(prop, "MovedGroup", "MovedDoc"));
-    auto* movedProp = freecad_cast<App::PropertyInteger*>(varSet->moveDynamicProperty(prop, targetVarSet));
+    auto* movedProp = freecad_cast<App::PropertyInteger*>(
+        varSet->moveDynamicProperty(prop, targetVarSet)
+    );
     doc->commitTransaction();
 
     ASSERT_NE(movedProp, nullptr);
@@ -1394,7 +1396,9 @@ TEST_F(ChangeDynamicProperty, metadataThenCrossDocMove)
 
     for (int cycle = 0; cycle < 2; ++cycle) {
         ASSERT_TRUE(doc->undo());
-        auto* restoredProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+        auto* restoredProp = freecad_cast<App::PropertyInteger*>(
+            varSet->getDynamicPropertyByName("Variable")
+        );
         ASSERT_NE(restoredProp, nullptr);
         EXPECT_EQ(targetVarSet->getPropertyByName("Variable"), nullptr);
         EXPECT_EQ(restoredProp->getValue(), initialValue);
@@ -1403,7 +1407,9 @@ TEST_F(ChangeDynamicProperty, metadataThenCrossDocMove)
         EXPECT_EQ(doc2->getAvailableUndos(), 0);
 
         ASSERT_TRUE(doc->redo());
-        auto* redoneProp = freecad_cast<App::PropertyInteger*>(targetVarSet->getDynamicPropertyByName("Variable"));
+        auto* redoneProp = freecad_cast<App::PropertyInteger*>(
+            targetVarSet->getDynamicPropertyByName("Variable")
+        );
         ASSERT_NE(redoneProp, nullptr);
         EXPECT_EQ(varSet->getPropertyByName("Variable"), nullptr);
         EXPECT_EQ(redoneProp->getValue(), initialValue);
@@ -1426,7 +1432,9 @@ TEST_F(ChangeDynamicProperty, outOfBandRemovalBeforeUndo)
     EXPECT_EQ(doc->getAvailableUndos(), 1);
 
     ASSERT_TRUE(doc->undo());
-    auto* recreatedProp = freecad_cast<App::PropertyInteger*>(varSet->getDynamicPropertyByName("Variable"));
+    auto* recreatedProp = freecad_cast<App::PropertyInteger*>(
+        varSet->getDynamicPropertyByName("Variable")
+    );
     ASSERT_NE(recreatedProp, nullptr);
     EXPECT_EQ(recreatedProp->getValue(), initialValue);
     EXPECT_STREQ(varSet->getPropertyGroup(recreatedProp), "InitialGroup");
