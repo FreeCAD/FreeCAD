@@ -292,58 +292,49 @@ class TestSurfaceZLevel(PathTestUtils.PathTestBase):
         self.assertIn("G0", cmd_names, "G-code should contain rapid moves")
         self.assertIn("G1", cmd_names, "G-code should contain cutting moves")
 
-    def test31_wall_direction_ignores_reverse(self):
+    def test31_offset_ring_direction(self):
         """
-        A wall's milling direction comes from Cut Mode alone; Reverse changes only
-        the cut order.
+        Offset clearing rings follow Cut Mode for the side their uncut material
+        is on: inside them when cut from the outside in, outside them when cut
+        from the center outward (Reverse).
 
         INPUT:
-        - Function: zlevel_hybrid_to_gcode() with no clearing pattern.
-        - One layer whose area to cut surrounds a boss, and one that is a pocket.
+        - Function: _generatePattern() with the Offset pattern, on a square.
 
         EXPECTED OUTPUT:
-        - Climb (clockwise spindle): the boss wall runs clockwise and the pocket
-          wall counter-clockwise, with Reverse on or off. Conventional: the other
-          way round.
+        - Climb (clockwise spindle): every ring clockwise, or counter-clockwise
+          with Reverse. Conventional: the other way round. (Conventional with
+          Reverse ran the rings counter-clockwise, the same as Climb.)
         """
-        from Path.Base.Generator.surface_zlevel import zlevel_hybrid_to_gcode
+        from Path.Base.Generator.surface_zlevel import _generatePattern
 
-        def square(x0, y0, x1, y1):
-            corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
-            return Part.Face(Part.makePolygon([FreeCAD.Vector(x, y, 5) for x, y in corners]))
+        corners = [(0, 0), (40, 0), (40, 40), (0, 40), (0, 0)]
+        square = Part.Face(Part.makePolygon([FreeCAD.Vector(x, y, 5) for x, y in corners]))
 
-        # Built like the operation's layers: the boss is a (clockwise) hole.
-        around_boss = square(0, 0, 60, 60).cut(square(20, 20, 40, 40))
-        pocket = square(20, 20, 40, 40)
-
-        def wall_direction(area, ignore_outer, climb, reverse):
-            commands = zlevel_hybrid_to_gcode(
-                [(5.0, area, "Mixed")],
-                {"horizFeed": 300, "vertFeed": 100, "horizRapid": 1000, "vertRapid": 1000},
-                {"safe_hght": 25.0, "clearance_hght": 30.0},
-                {"cut_climb": climb, "cut_pattern": "None", "reverse_pattern": reverse},
-                ignore_outer=ignore_outer,
-                clear_planar_only=False,
-                step_over=4.0,
-                start_point=False,
-                radius=3.0,
-                is_adaptive=False,
-                adaptive_params={},
-                bb_face=area,
+        def ring_directions(climb, reverse):
+            commands = _generatePattern(
+                square, "Offset", 0.0, climb, reverse, 5.0, 4.0, False, 0.0, None, 3.0,
+                {"horizFeed": 300, "vertFeed": 100}, 25.0, 6.0,
             )
-            points = [(c.x, c.y) for c in commands if c.Name == "G1" and abs(c.z - 5.0) < 1e-6]
-            area2 = sum(
-                x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(points, points[1:] + points[:1])
-            )
-            return "CCW" if area2 > 0 else "CW"
+            # Split the cutting moves into rings at the rapid moves between them.
+            rings, ring = [], []
+            for c in commands:
+                if c.Name == "G1" and abs(c.z - 5.0) < 1e-6:
+                    ring.append((c.x, c.y))
+                elif ring:
+                    rings.append(ring)
+                    ring = []
+            rings.append(ring)
+            directions = set()
+            for ring in (r for r in rings if len(r) > 2):
+                area2 = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))
+                directions.add("CCW" if area2 > 0 else "CW")
+            return directions
 
         for climb in (True, False):
             for reverse in (False, True):
-                case = f"climb={climb}, reverse={reverse}"
-                boss = wall_direction(around_boss, True, climb, reverse)
-                inside = wall_direction(pocket, False, climb, reverse)
-                self.assertEqual(boss, "CW" if climb else "CCW", "boss wall, " + case)
-                self.assertEqual(inside, "CCW" if climb else "CW", "pocket wall, " + case)
+                want = "CW" if climb != reverse else "CCW"
+                self.assertEqual(ring_directions(climb, reverse), {want}, f"climb={climb}, reverse={reverse}")
 
     # -- Fill Hole Masks Tests --
 

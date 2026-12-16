@@ -1415,8 +1415,7 @@ def zlevel_hybrid_to_gcode(
                 # Grab the exact first vertex of the rotated wire
                 start_p = wire.Vertexes[0].Point if wire.Vertexes else current_peri_start
 
-                # Generate the wire-following path. Reverse changes the pattern's cut order,
-                # never a wall's milling direction: that comes from Cut Mode alone.
+                # Generate the wire-following path
                 commands.extend(
                     _generate_wire_path(
                         wire,
@@ -1426,7 +1425,6 @@ def zlevel_hybrid_to_gcode(
                         feed_params,
                         keep_tool_down,
                         keep_down_ratio,
-                        False,  # reverse_pattern = False
                         cut_climb,
                         sort_mode=0,
                     )
@@ -1530,7 +1528,6 @@ def _generate_wire_path(
     feed_params,
     keep_tool_down=False,
     keep_down_ratio=0.0,
-    reverse_pattern=False,
     cut_climb=False,
     sort_mode=0,
 ):
@@ -1544,9 +1541,6 @@ def _generate_wire_path(
         feed_params (dict): Dictionary containing 'horizFeed' and 'vertFeed' values.
         keep_tool_down (bool): If True, minimizes Z-retractions between disconnected paths.
         keep_down_ratio (float): The threshold distance for keeping the tool down.
-        reverse_pattern (bool): The pattern is cut in reverse order (e.g., Inside-Out), which
-            flips the loop direction for Climb. Wall passes pass False: their direction
-            depends on Cut Mode alone.
         cut_climb (bool): If True, uses Climb milling; otherwise, Conventional.
         sort_mode (int): The native FreeCAD sorting mode (0 = None, 1 = Inside-Out,
             2 = Outside-In, 3 = Nearest Neighbor).
@@ -1555,8 +1549,7 @@ def _generate_wire_path(
         list: A list of Path.Command objects.
     """
     commands = []
-    # if reverse_pattern and cut_climb:
-    orientation = cut_climb if cut_climb and reverse_pattern else not cut_climb
+    orientation = not cut_climb
 
     # Extract feeds and speeds
     h_feed = feed_params.get("horizFeed", 0.0)
@@ -1748,12 +1741,14 @@ def _generatePattern(
                         feed_params,
                         keep_tool_down,
                         keep_down_ratio,
-                        reverse_pattern,
                         cut_climb,
                         sort_mode=0,
                     )
                 )
         else:  # ZigZag, Offset, Grid patterns
+            # Offset rings cut from the center outward (Reverse) have the uncut
+            # material outside them, so Climb runs them the other way round.
+            ring_climb = cut_climb != reverse_pattern
             # Pass the raw current_start_pt down (it will be sanitized downstream)
             commands.extend(
                 _generate_wire_path(
@@ -1764,8 +1759,7 @@ def _generatePattern(
                     feed_params,
                     keep_tool_down,
                     keep_down_ratio,
-                    reverse_pattern,
-                    cut_climb,
+                    ring_climb,
                     sort_mode,
                 )
             )
