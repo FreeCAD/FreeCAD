@@ -278,9 +278,7 @@ class FanucPost(GenericMultiAxisIndustrial):
                         cmd = self._tapping_to_speed(cmd)
 
                         if "S" in cmd.Parameters:
-                            params = {
-                                k: v for k, v in cmd.Parameters.items() if k != "S"
-                            }
+                            params = {k: v for k, v in cmd.Parameters.items() if k != "S"}
                             cmd = Path.Command(cmd.Name, params, cmd.Annotations)
                             changed = True
 
