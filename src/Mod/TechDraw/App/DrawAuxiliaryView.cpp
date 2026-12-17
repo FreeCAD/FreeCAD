@@ -125,7 +125,7 @@ void DrawAuxiliaryView::onChanged(const App::Property* prop)
 void DrawAuxiliaryView::autoPositionNow()
 {
     if (Preferences::auxiliaryAutoPlace()) {
-        Base::Vector3d newPosition = getNewPosition();
+        Base::Vector3d newPosition = getAutoPosition();
         setPosition(newPosition.x, newPosition.y);
     }
 }
@@ -550,7 +550,7 @@ std::pair<Base::Vector3d, Base::Vector3d> DrawAuxiliaryView::getArrowGeometry() 
 }
 
 //! returns a position aligned with the base view along the direction of the aux view.
-Base::Vector3d DrawAuxiliaryView::getNewPosition() const
+Base::Vector3d DrawAuxiliaryView::getAutoPosition() const
 {
     Base::Vector3d basePositionOnPage = effectiveBasePositionOnPage();
 

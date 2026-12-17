@@ -84,7 +84,7 @@ public:
     std::pair<Base::Vector3d, Base::Vector3d> getArrowGeometry() const;
     DrawViewPart* getBaseView() const;
 
-    Base::Vector3d getNewPosition() const;
+    Base::Vector3d getAutoPosition() const;
     double getAlignedRotationDeg() const;
     void autoPositionNow();
     Base::Vector3d getSymbolPosition(const QRectF& textBox) const;
