@@ -679,7 +679,7 @@ class ObjectDrilling(PathCircularHoleBase.ObjectOp):
                     edge,
                     dwelltime,
                     repeat,
-                    obj.StartDepth.Value,
+                    safe_height,
                     isRightHand,
                     pitch,
                     spindle_speed,
@@ -697,11 +697,11 @@ class ObjectDrilling(PathCircularHoleBase.ObjectOp):
 
             # Update Z position based on RetractMode
             # G98: retract to initial Z (Z before cycle started)
-            # G99: retract to R parameter (StartDepth)
+            # G99: retract to R parameter (safe_height)
             if mode == "G98":
                 machinestate.Z = z_before_cycle
             else:  # G99
-                machinestate.Z = obj.StartDepth.Value
+                machinestate.Z = safe_height
 
         # Apply feed rates to commands
         PathFeedRate.setFeedRate(self.commandlist, obj.ToolController)
