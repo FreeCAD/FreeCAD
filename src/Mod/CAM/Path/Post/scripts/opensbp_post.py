@@ -490,25 +490,49 @@ class OpenSBPPost(PostProcessor):
 
             #
             z_distance = abs(start_position[2] - end_position[2])
-            xy_distance, _ = arc_length_3d(
-                center,
-                start_position,
-                end_position,
-                command_name == "G02",  # is it clockwise
-            )
+            # If any distance is ~0 (on the machine), then xy_distance is 0
+            if not (
+                Path.Geom.isRoughly(
+                    end_position[0] - start_position[0],
+                    0,
+                    1 / (10 ** self.values["AXIS_PRECISION"]),
+                )
+                and Path.Geom.isRoughly(
+                    end_position[0] - start_position[0],
+                    0,
+                    1 / (10 ** self.values["AXIS_PRECISION"]),
+                )
+                and Path.Geom.isRoughly(i_val, 0, 1 / (10 ** self.values["AXIS_PRECISION"]))
+                and Path.Geom.isRoughly(j_val, 0, 1 / (10 ** self.values["AXIS_PRECISION"]))
+            ):
+                xy_distance, _ = arc_length_3d(
+                    center,
+                    start_position,
+                    end_position,
+                    command_name in ["G02", "G2"],  # is it clockwise
+                )
+            else:
+                xy_distance = 0.0
 
-            # Nothing to do
-            if abs(xy_distance) < 1e-5:
+            # Nothing to do if xy is ~0
+            if Path.Geom.isRoughly(xy_distance, 0, 1 / (10 ** self.values["AXIS_PRECISION"])):
+                return None
+
+            total_distance = math.hypot(xy_distance, z_distance)
+            if Path.Geom.isRoughly(total_distance, 0, 1 / (10 ** self.values["AXIS_PRECISION"])):
                 return None
 
             distances_for_speed = [xy_distance, z_distance]
 
             # now we just need proportion of F in xy, and proportion of F in Z
-            vs_speeds = [command_params["F"] / d for d in distances_for_speed]
+            v_xy = command_params["F"] * (xy_distance / total_distance)
+            v_z = command_params["F"] * (z_distance / total_distance)
 
+            # We can't just divide our new F/60 (to let format_feed_param() *60, to leave mm/sec)
+            # because we added a check-for-minimum in format_parameter()
             return "VS,{xy_speed},{z_speed}".format(
-                xy_speed=self.format_parameter("F", vs_speeds[0], is_per_second=True),
-                z_speed=self.format_parameter("F", vs_speeds[1], is_per_second=True),
+                xy_speed=self.format_parameter("F", v_xy, is_per_second=True),
+                z_speed=self.format_parameter("F", v_z, is_per_second=True),
             )
 
         last_position = self.machine_state.previous
