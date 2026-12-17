@@ -412,6 +412,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         # a quarter arc, of arc-length 1
         # with a z of -1
         f = 10  # mm/sec
+        vs = 7.071
         # We want a circumference of 4, to get a 1/4 circumference == 1
         # 4 = 2piR, 1/R = pi/2, R = 2/pi
         radius = 2 / math.pi
@@ -420,7 +421,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         helix = Path.Command(f"G2 X{center['X']} Y{center['Y']+radius} I{radius} J0 Z9 F{f}")
         # now we specified an xy travel distance of 1 above
         # and a z travel distance of 1
-        # and a F of 10 mm/sec, so we should see that for XY and Z speed
+        # and a F of 10/sqrt(2) mm/sec, so we should see that for XY and Z speed
 
         def expected_distance(mm=True):
             change = 1 if mm else 25.4
@@ -445,7 +446,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in mm/sec")
+            self.assertEqual(f"VS,{vs:.3f},{vs:.3f}", speed_line, "in mm/sec")
             self.assertEqual(expected_distance(mm=True), helix_line, "still in mm")
 
         # inch
@@ -463,7 +464,8 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f/25.4:.3f},{f/25.4:.3f}", speed_line, "in in/sec")
+            vs_i = 0.278  # ~ F/sqrt(2)
+            self.assertEqual(f"VS,{vs_i},{vs_i}", speed_line, "in in/sec")
             self.assertEqual(expected_distance(mm=False), helix_line, "changed to inch")
 
         # 3/4 of circle
@@ -485,7 +487,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in in/sec")
+            self.assertEqual(f"VS,{vs:.3f},{vs:.3f}", speed_line, "in in/sec")
             plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
             )  # plunge down is negative for opensbp
@@ -512,7 +514,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in in/sec")
+            self.assertEqual(f"VS,{vs:.3f},{vs:.3f}", speed_line, "in in/sec")
             plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
             )  # plunge down is negative for opensbp
