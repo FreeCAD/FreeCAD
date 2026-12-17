@@ -640,7 +640,7 @@ void StdWorkbench::setupContextMenu(const char* recipient, MenuItem* item) const
         *item << "Separator";
 
         auto StdViews = new MenuItem;
-        StdViews->setCommand("Standard Views");
+        StdViews->setCommand("Standard &Views");
 
         *StdViews << "Std_ViewIsometric" << "Separator" << "Std_ViewHome" << "Std_ViewFront"
                   << "Std_ViewTop" << "Std_ViewRight"
