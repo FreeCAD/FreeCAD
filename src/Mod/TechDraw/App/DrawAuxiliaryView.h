@@ -79,12 +79,13 @@ public:
     }
 
     void setDirections();
-    void setRotation();
+    void setAlignedRotation();
 
     std::pair<Base::Vector3d, Base::Vector3d> getArrowGeometry() const;
     DrawViewPart* getBaseView() const;
 
     Base::Vector3d getNewPosition() const;
+    double getAlignedRotationDeg() const;
     void autoPositionNow();
     Base::Vector3d getSymbolPosition(const QRectF& textBox) const;
     Base::Vector3d getSymbolPositionISO(const QRectF& textBox) const;
@@ -107,7 +108,11 @@ public:
 
     std::string makeCaption();
     std::string makeDisplayCaption() const;
+    void formatDisplaySymbol(std::string& caption) const;
+    void formatDisplayScale(std::string& caption) const;
+    void formatDisplayRotation(std::string& caption) const;
     std::string makeScaleString() const;
+    std::string makeRotationString(double auxCalcRotation, double auxSetRotation) const;
 
 protected:
     gp_Ax2 makeCSFromReferences() const ;
