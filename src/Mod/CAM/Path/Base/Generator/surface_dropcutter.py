@@ -22,8 +22,8 @@
 """Drop-cutter surface generation using OpenCamLib.
 
 Wraps OCL's BatchDropCutter, PathDropCutter, and AdaptivePathDropCutter
-algorithms.  Includes CL-point filtering via LineCLFilter and G-code
-generation from drop-cutter results.
+algorithms, and probes the steps that fall between two drop-cutter samples
+(Refine Path).
 """
 
 import math

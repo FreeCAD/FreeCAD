@@ -142,7 +142,7 @@ def apply_multipass(scan_lines, start_depth, final_depth, step_down):
 
 
 # ---------------------------------------------------------------------------
-# CL-point filtering via LineCLFilter
+# CL-point filtering (Douglas-Peucker)
 # ---------------------------------------------------------------------------
 
 
@@ -152,12 +152,15 @@ def _farthest_from_chord(xyz, first, last):
     start, chord = xyz[first], xyz[last] - xyz[first]
     offsets = xyz[first + 1 : last] - start
     length2 = chord @ chord
+
     if length2 > 0.0:
         along = np.clip(offsets @ chord / length2, 0.0, 1.0)
     else:
         along = np.zeros(len(offsets))
+
     distance = np.linalg.norm(offsets - along[:, None] * chord, axis=1)
     i = int(np.argmax(distance))
+
     return first + 1 + i, distance[i]
 
 
@@ -176,8 +179,10 @@ def filter_cl_points(cl_points, tolerance):
         Filtered list of ``(x, y, z)`` tuples.
     """
     points = list(cl_points)
+
     if len(points) < 3:
         return points
+
     xyz = np.asarray(points, dtype=float)
     keep = np.zeros(len(points), dtype=bool)
     keep[0] = keep[-1] = True
@@ -194,6 +199,7 @@ def filter_cl_points(cl_points, tolerance):
             keep[index] = True
             moves.append((first, index))
             moves.append((index, last))
+
     return [p for p, k in zip(points, keep) if k]
 
 
