@@ -778,6 +778,20 @@ PyObject* ApplicationPy::sGetHomePath(PyObject* /*self*/, PyObject* args)
     return Py::new_reference_to(homedir);
 }
 
+PyObject* ApplicationPy::sGetFreeCADExecutable(PyObject* /*self*/, PyObject* args)
+{
+    if (!PyArg_ParseTuple(args, "")) {
+        return nullptr;
+    }
+
+    PY_TRY
+    {
+        Py::String executable(Application::getExecutablePath(), "utf-8");
+        return Py::new_reference_to(executable);
+    }
+    PY_CATCH;
+}
+
 PyObject* ApplicationPy::sListDocuments(PyObject* /*self*/, PyObject* args)
 {
     PyObject* sort = Py_False;

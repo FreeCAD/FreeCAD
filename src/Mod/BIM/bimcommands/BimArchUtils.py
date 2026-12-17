@@ -83,8 +83,8 @@ class Arch_Add:
                 FreeCADGui.doCommand(
                     "Arch.addComponents(" + ss + ",FreeCAD.ActiveDocument." + host.Name + ")"
                 )
-        FreeCAD.ActiveDocument.commitTransaction()
         FreeCAD.ActiveDocument.recompute()
+        FreeCAD.ActiveDocument.commitTransaction()
 
 
 class Arch_Remove:
