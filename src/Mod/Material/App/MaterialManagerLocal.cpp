@@ -29,6 +29,7 @@
 #include <App/Material.h>
 
 #include "Exceptions.h"
+#include "Library.h"
 #include "MaterialConfigLoader.h"
 #include "MaterialFilter.h"
 #include "MaterialLibrary.h"
@@ -519,17 +520,14 @@ MaterialManagerLocal::getConfiguredLibraries()
 
     auto param = App::GetApplication().GetParameterGroupByPath(
         "User parameter:BaseApp/Preferences/Mod/Material/Resources");
-    bool useBuiltInMaterials = param->GetBool("UseBuiltInMaterials", true);
     bool useMatFromModules = param->GetBool("UseMaterialsFromWorkbenches", true);
     bool useMatFromConfigDir = param->GetBool("UseMaterialsFromConfigDir", true);
     bool useMatFromCustomDir = param->GetBool("UseMaterialsFromCustomDir", true);
 
-    if (useBuiltInMaterials) {
-        QString resourceDir = QString::fromStdString(App::Application::getResourceDir()
-                                                     + "/Mod/Material/Resources/Materials");
+    if (const auto systemDir = detail::builtInLibraryDir(*param, QStringLiteral("Materials"))) {
         auto libData =
             std::make_shared<MaterialLibraryLocal>(QStringLiteral("System"),
-                                                   resourceDir,
+                                                   *systemDir,
                                                    QStringLiteral(":/icons/freecad.svg"),
                                                    true);
         libraryList->push_back(libData);

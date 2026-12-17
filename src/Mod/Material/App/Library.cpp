@@ -31,6 +31,28 @@
 
 using namespace Materials;
 
+std::optional<QString> Materials::detail::builtInLibraryDir(const ParameterGrp& resources,
+                                                            const QString& subdir)
+{
+    if (!resources.GetBool("UseBuiltInMaterials", true)) {
+        return std::nullopt;
+    }
+
+    const auto path = QString::fromStdString(App::Application::getResourceDir())
+        + QStringLiteral("Mod/Material/Resources/") + subdir;
+
+    // An empty canonical path can make the loader scan the working directory.
+    if (!QDir(path).exists()) {
+        Base::Console().warning(
+            "Built-in material library not found at '{}'. FreeCAD installation may be incomplete.\n",
+            path.toStdString()
+        );
+        return std::nullopt;
+    }
+
+    return path;
+}
+
 TYPESYSTEM_SOURCE(Materials::Library, Base::BaseClass)
 
 Library::Library(const QString& libraryName, const QString& iconPath, bool readOnly)
