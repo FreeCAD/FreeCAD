@@ -230,6 +230,7 @@ SET(PathPythonToolsToolBitModels_SRCS
     Path/Tool/toolbit/models/dovetail.py
     Path/Tool/toolbit/models/drill.py
     Path/Tool/toolbit/models/endmill.py
+    Path/Tool/toolbit/models/facemill.py
     Path/Tool/toolbit/models/keyway.py
     Path/Tool/toolbit/models/lollipop.py
     Path/Tool/toolbit/models/radius.py
@@ -268,6 +269,12 @@ SET(PathPythonToolsLibrary_SRCS
     Path/Tool/library/util.py
 )
 
+SET(PathPythonToolsHolder_SRCS
+    Path/Tool/holder/__init__.py
+    Path/Tool/holder/models.py
+    Path/Tool/holder/sketch.py
+)
+
 SET(PathPythonToolsLibraryModels_SRCS
     Path/Tool/library/models/__init__.py
     Path/Tool/library/models/library.py
@@ -304,6 +311,7 @@ SET(PathPythonToolsShapeModels_SRCS
     Path/Tool/shape/models/dovetail.py
     Path/Tool/shape/models/drill.py
     Path/Tool/shape/models/endmill.py
+    Path/Tool/shape/models/facemill.py
     Path/Tool/shape/models/keyway.py
     Path/Tool/shape/models/lollipop.py
     Path/Tool/shape/models/radius.py
@@ -532,6 +540,11 @@ SET(Tools_Bit_SRCS
     Tools/Bit/slittingsaw.fctb
 )
 
+FILE(GLOB Tools_ToolHolder_SRCS RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}" CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/Tools/ToolHolder/*.fcholder"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Tools/ToolHolder/*.FCStd"
+)
+
 SET(Tools_Library_SRCS
     Tools/Library/Default.fctl
 )
@@ -549,6 +562,8 @@ SET(Tools_Shape_SRCS
     Tools/Shape/drill.svg
     Tools/Shape/endmill.fcstd
     Tools/Shape/endmill.svg
+    Tools/Shape/facemill.fcstd
+    Tools/Shape/facemill.svg
     Tools/Shape/keyway.fcstd
     Tools/Shape/keyway.svg
     Tools/Shape/lollipop.fcstd
@@ -616,6 +631,7 @@ SET(Tests_SRCS
     CAMTests/TestOpenSBPPost.py
     CAMTests/TestPathAdaptive.py
     CAMTests/TestPathCommandAnnotations.py
+    CAMTests/TestPathCommandToolAxis.py
     CAMTests/TestPathCore.py
     CAMTests/TestPathCustom.py
     CAMTests/TestPathDepthParams.py
@@ -675,6 +691,7 @@ SET(Tests_SRCS
     CAMTests/TestPathToolAssetStore.py
     CAMTests/TestPathToolAssetManager.py
     CAMTests/TestPathToolBit.py
+    CAMTests/TestPathToolHolder.py
     CAMTests/TestPathToolBitSerializer.py
     CAMTests/TestPathToolBitBrowserWidget.py
     CAMTests/TestPathToolBitEditorWidget.py
@@ -687,12 +704,15 @@ SET(Tests_SRCS
     CAMTests/TestPathToolShapeIcon.py
     CAMTests/TestPathToolLibrary.py
     CAMTests/TestPathToolLibrarySerializer.py
+    CAMTests/TestPathToolpathAnnotations.py
+    CAMTests/TestPathToolpathStore.py
     CAMTests/TestPathToolController.py
     CAMTests/TestPathUtil.py
     CAMTests/TestPathVcarve.py
     CAMTests/TestPathVoronoi.py
     CAMTests/TestPathWorkplane.py
     CAMTests/TestPathWorkplaneFrame.py
+    CAMTests/TestPathJobZero.py
     CAMTests/TestPathTiltedWorkPlane.py
     CAMTests/TestPathJobModelLinks.py
     CAMTests/TestPathSharedWorkplane.py
@@ -812,6 +832,7 @@ SET(all_files
     ${PathPythonToolsToolBitSerializers_SRCS}
     ${PathPythonToolsToolBitUi_SRCS}
     ${PathPythonToolsLibrary_SRCS}
+    ${PathPythonToolsHolder_SRCS}
     ${PathPythonToolsLibraryModels_SRCS}
     ${PathPythonToolsLibrarySerializers_SRCS}
     ${PathPythonToolsLibraryUi_SRCS}
@@ -821,6 +842,7 @@ SET(all_files
     ${PathPythonGui_SRCS}
     ${Tools_SRCS}
     ${Tools_Bit_SRCS}
+    ${Tools_ToolHolder_SRCS}
     ${Tools_Library_SRCS}
     ${Tools_Shape_SRCS}
     ${Path_Images}
@@ -1087,6 +1109,13 @@ INSTALL(
 
 INSTALL(
     FILES
+        ${PathPythonToolsHolder_SRCS}
+    DESTINATION
+        Mod/CAM/Path/Tool/holder
+)
+
+INSTALL(
+    FILES
         ${PathPythonToolsLibraryModels_SRCS}
     DESTINATION
         Mod/CAM/Path/Tool/library/models
@@ -1182,6 +1211,13 @@ INSTALL(
         ${Tools_Bit_SRCS}
     DESTINATION
         Mod/CAM/Tools/Bit
+)
+
+INSTALL(
+    FILES
+        ${Tools_ToolHolder_SRCS}
+    DESTINATION
+        Mod/CAM/Tools/ToolHolder
 )
 
 INSTALL(

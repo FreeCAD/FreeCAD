@@ -825,7 +825,9 @@ class PostProcessDialog:
         text_edit = QtGui.QTextEdit()
         text_edit.setPlainText(workplan_text)
         text_edit.setReadOnly(True)
-        text_edit.setFont(QtGui.QFont("Courier", 9))
+        font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.FixedFont)
+        font.setPointSize(9)
+        text_edit.setFont(font)
         layout.addWidget(text_edit)
 
         # Add close button
@@ -1113,9 +1115,8 @@ class PostProcessDialog:
                 QtGui.QMessageBox.warning(
                     self.dialog,
                     translate("CAM_Post", "Generate Output"),
-                    translate(
-                        "CAM_Post",
-                        "Could not load post-processor '{}'.".format(postprocessor_name),
+                    translate("CAM_Post", "Could not load post-processor '{0}'.").format(
+                        postprocessor_name
                     ),
                 )
                 return

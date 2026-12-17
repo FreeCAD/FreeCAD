@@ -60,6 +60,10 @@ public:
 protected:
     virtual std::optional<gp_Ax2> getAxis(const App::PropertyLinkSub& property) const;
 
+    // local transform into the parent
+    Base::Placement localPlacement(const App::DocumentObject* object) const;
+    Base::Placement parentGlobalPlacement(const App::DocumentObject* object) const;
+
 private:
     void updatePropertyStatus();
 };

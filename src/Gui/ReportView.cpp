@@ -23,6 +23,7 @@
 
 #include <QApplication>
 #include <QContextMenuEvent>
+#include <QFontDatabase>
 #include <QGridLayout>
 #include <QMenu>
 #include <QTextCursor>
@@ -477,22 +478,26 @@ ReportOutput::~ReportOutput()
     delete d;
 }
 
+namespace
+{
+QFont reportFont(ParameterGrp& prefs)
+{
+    QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    const auto family = QString::fromStdString(prefs.GetASCII("Font"));
+    if (QFontDatabase::hasFamily(family)) {
+        font.setFamily(family);
+    }
+    font.setPointSize(prefs.GetInt("FontSize", 10));
+    return font;
+}
+}  // namespace
+
 void ReportOutput::restoreFont()
 {
-    QFont font;
     auto hPrefGrp = App::GetApplication().GetParameterGroupByPath(
         "User parameter:BaseApp/Preferences/Editor"
     );
-    int fontSize = hPrefGrp->GetInt("FontSize", 10);
-    auto serifFont = hPrefGrp->GetASCII("Font");
-    if (serifFont.empty()) {
-        font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-        font.setPointSize(fontSize);
-    }
-    else {
-        font = QFont(QString::fromStdString(serifFont), fontSize);
-    }
-    setFont(font);
+    setFont(reportFont(*hPrefGrp));
 }
 
 void ReportOutput::sendLog(
@@ -924,16 +929,7 @@ void ReportOutput::OnChange(Base::Subject<const char*>& rCaller, const char* sRe
         gotoEnd = rclGrp.GetBool(sReason, gotoEnd);
     }
     else if (strcmp(sReason, "FontSize") == 0 || strcmp(sReason, "Font") == 0) {
-        int fontSize = rclGrp.GetInt("FontSize", 10);
-        QFont font;
-        auto fontName = rclGrp.GetASCII("Font");
-        if (fontName.empty()) {
-            font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-            font.setPointSize(fontSize);
-        }
-        else {
-            font = QFont(QString::fromStdString(fontName), fontSize);
-        }
+        const auto font = reportFont(rclGrp);
         setFont(font);
         QFontMetrics metric(font);
         int width = QtTools::horizontalAdvance(metric, QLatin1String("0000"));

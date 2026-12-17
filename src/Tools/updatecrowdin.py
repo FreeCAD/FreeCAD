@@ -44,16 +44,14 @@ Available commands:
     gather:              update all ts files found in the source code
                          (runs updatets.py)
     status:              prints a status of the translations
-    update / upload:     updates crowdin the current version of .ts files
-                         found in the source code
+    update / upload:     uploads Qt and Windows installer source strings to Crowdin
     build:               builds a new downloadable package on crowdin with all
                          translated strings
     build-status:        shows the status of the current builds available on
                          crowdin
     download [build_id]: downloads build specified by 'build_id' or latest if
                          build_id is left blank
-    apply / install:     applies downloaded translations to source code
-                         (runs updatefromcrowdin.py)
+    apply / install:     applies downloaded Qt and approved Windows installer translations
 
 Example:
 
@@ -71,18 +69,20 @@ import glob
 import json
 import os
 import sys
-import shutil
 import subprocess
 import tempfile
 import zipfile
 import re
-from collections import namedtuple
+from collections import Counter, namedtuple
+from collections.abc import Callable
 from functools import lru_cache
 from os.path import basename, splitext
+from pathlib import Path
 from urllib.parse import quote_plus
 from urllib.request import Request
 from urllib.request import urlopen
 from urllib.request import urlretrieve
+from xml.etree import ElementTree as ET
 
 from PySide6 import QtCore
 
@@ -263,11 +263,14 @@ class CrowdinUpdater:
             data = json.dumps(data).encode("utf-8")
 
         request = Request(url, headers=headers, method=method, data=data)
-        return json.loads(urlopen(request).read())["data"]
+        with urlopen(request) as response:
+            if response.status == 204:
+                return None
+            return json.load(response)["data"]
 
     def _get_files_info(self):
         files = self._make_project_api_req("/files?limit=250")
-        return {f["data"]["path"].strip("/"): str(f["data"]["id"]) for f in files}
+        return {f["data"]["path"].strip("/"): f["data"]["id"] for f in files}
 
     def _add_storage(self, filename, fp):
         response = self._make_api_req(
@@ -281,26 +284,59 @@ class CrowdinUpdater:
         )
         return response["id"]
 
-    def _update_file(self, project_id, ts_file, files_info):
-        filename = quote_plus(ts_file.filename)
-
-        with open(ts_file.src_path, "rb") as fp:
-            storage_id = self._add_storage(filename, fp)
-
-        if filename in files_info:
-            file_id = files_info[filename]
-            self._make_project_api_req(
-                f"/files/{file_id}",
-                method="PUT",
-                data={
-                    "storageId": storage_id,
-                    "updateOption": "keep_translations_and_approvals",
-                },
+    def _upload_file(self, name, content, file_id, update_option):
+        storage_id = self._add_storage(name, content)
+        if file_id is None:
+            created = self._make_project_api_req(
+                "/files", method="POST", data={"storageId": storage_id, "name": name}
             )
-            print(f"{filename} updated")
-        else:
-            self._make_project_api_req("/files", data={"storageId": storage_id, "name": filename})
-            print(f"{filename} uploaded")
+            print(f"{name} uploaded")
+            return created["id"]
+
+        self._make_project_api_req(
+            f"/files/{file_id}",
+            method="PUT",
+            data={"storageId": storage_id, "updateOption": update_option},
+        )
+        print(f"{name} updated")
+        return file_id
+
+    def _update_file(self, ts_file, files_info):
+        name = quote_plus(ts_file.filename)
+        with open(ts_file.src_path, "rb") as fp:
+            self._upload_file(name, fp, files_info.get(name), "keep_translations_and_approvals")
+
+    def put_catalog(self, name, strings):
+        file_id = self._get_files_info().get(name)
+        payload = json.dumps(strings, ensure_ascii=False, indent=2) + "\n"
+        # Keep suggestions, but require fresh approval when English changes.
+        return self._upload_file(name, payload.encode("utf-8"), file_id, "keep_translations")
+
+    def get_catalog(self, name):
+        file_id = self._get_files_info().get(name)
+        if file_id is None:
+            return None, None
+
+        source = self._make_project_api_req(f"/files/{file_id}/download")
+        with urlopen(source["url"], timeout=60) as response:
+            return file_id, json.load(response)
+
+    def export_catalog(self, file_id, language_id):
+        result = self._make_project_api_req(
+            "/translations/exports",
+            method="POST",
+            data={
+                "fileIds": [file_id],
+                "targetLanguageId": language_id,
+                "skipUntranslatedStrings": True,
+                "exportApprovedOnly": True,
+            },
+        )
+        if result is None:
+            return {}
+
+        with urlopen(result["url"], timeout=60) as response:
+            return json.load(response)
 
     def status(self):
         response = self._make_project_api_req("/languages/progress?limit=100")
@@ -326,12 +362,9 @@ class CrowdinUpdater:
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
             for ts_file in ts_files:
                 if self.multithread:
-                    future = executor.submit(
-                        self._update_file, self.project_identifier, ts_file, files_info
-                    )
-                    futures.append(future)
+                    futures.append(executor.submit(self._update_file, ts_file, files_info))
                 else:
-                    self._update_file(self.project_identifier, ts_file, files_info)
+                    self._update_file(ts_file, files_info)
 
         # This blocks until all futures are complete and will also throw any exception
         for future in futures:
@@ -351,187 +384,300 @@ def load_token():
     return os.environ.get("CROWDIN_TOKEN")
 
 
-def updateqrc(qrcpath, lncode):
-    "updates a qrc file with the given translation entry"
+_INSTALLER_LANG = Path(__file__).resolve().parents[2] / "package" / "WindowsInstaller" / "lang"
+_INSTALLER_CATALOG = "WindowsInstaller.json"
+_INSTALLER_LOCALES = {
+    "arabic": "ar",
+    "basque": "eu",
+    "catalan": "ca",
+    "czech": "cs",
+    "danish": "da",
+    "dutch": "nl",
+    "french": "fr",
+    "galician": "gl",
+    "german": "de",
+    "hungarian": "hu",
+    "indonesian": "id",
+    "italian": "it",
+    "japanese": "ja",
+    "norwegian": "no",
+    "polish": "pl",
+    "portuguese": "pt-PT",
+    "portugueseBR": "pt-BR",
+    "romanian": "ro",
+    "russian": "ru",
+    "slovak": "sk",
+    "spanish": "es-ES",
+    "swedish": "sv-SE",
+    "turkish": "tr",
+    "ukrainian": "uk",
+}
+_NSIS_ENTRY = re.compile(r"^\$\{LangFileString\}[ \t]+(\w+)[ \t]+((?:[^\n]*\\\n)*[^\n]*)\n?", re.M)
+_NSIS_VAR = re.compile(r"\$(?:\{\w+\}|\(\^?\w+\)|[A-Za-z_]\w*|[0-9])", re.ASCII)
+_NSIS_ESCAPES = {r"$\r": "\r", r"$\n": "\n", r"$\t": "\t", "$$": "$"}
+_NSIS_ESCAPES.update({"$\\" + char: char for char in "\"'`"})
+_NSIS_ESCAPE = re.compile("|".join(re.escape(key) for key in _NSIS_ESCAPES))
 
-    # Apply language code mapping for filenames
-    filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
 
-    # print("opening " + qrcpath + "...")
+def _nsis_text(value):
+    value = re.sub(r"\\\n[ \t]*", "", value)
+    if value[0] not in "\"'`" or value[-1] != value[0]:
+        raise ValueError(f"Not an NSIS string: {value}")
+    text = _NSIS_ESCAPE.sub(lambda match: _NSIS_ESCAPES[match[0]], value[1:-1])
+    return text.replace("\r\n", "\n")
 
-    # getting qrc file contents
-    if not os.path.exists(qrcpath):
-        print("ERROR: Resource file " + qrcpath + " doesn't exist")
-        sys.exit()
-    f = open(qrcpath, "r")
-    resources = []
-    for l in f.readlines():
-        resources.append(l)
-    f.close()
 
-    # checking for existing entry
-    name = "_" + filecode + ".qm"
-    for r in resources:
-        if name in r:
-            # print("language already exists in qrc file")
-            return
+def _quote_nsis(text):
+    # Preserve only the substitutions validated against the source string.
+    parts = []
+    start = 0
+    for match in _NSIS_VAR.finditer(text):
+        parts.append(_escape_nsis(text[start : match.start()]))
+        parts.append(match[0])
+        start = match.end()
+    parts.append(_escape_nsis(text[start:]))
+    return '"' + "".join(parts) + '"'
 
-    # find the latest qm line
-    pos = None
-    for i in range(len(resources)):
-        if ".qm" in resources[i]:
-            pos = i
+
+def _escape_nsis(text):
+    return (
+        text.replace("$", "$$").replace('"', r"$\"").replace("\n", r"$\r$\n").replace("\t", r"$\t")
+    )
+
+
+def _merge_installer(path, source, translations):
+    updates = {}
+    for key, english in source.items():
+        text = translations.get(key, "")
+        if text == "" or text == english:
+            continue
+        if Counter(_NSIS_VAR.findall(text)) != Counter(_NSIS_VAR.findall(english)):
+            print(
+                f"Warning: Skipping {path.name}:{key}: NSIS placeholders do not match English",
+                file=sys.stderr,
+            )
+            continue
+        updates[key] = text
+
+    def replace(match):
+        key = match[1]
+        if key not in source:
+            return ""
+
+        text = updates.pop(key, None)
+        if text is None:
+            return match[0]
+        return f"${{LangFileString}} {key} {_quote_nsis(text)}\n"
+
+    old = path.read_text(encoding="utf-8-sig")
+    content = _NSIS_ENTRY.sub(replace, old)
+    if updates:
+        entries = [
+            f"${{LangFileString}} {key} {_quote_nsis(text)}" for key, text in updates.items()
+        ]
+        content = content.rstrip("\n") + "\n\n" + "\n".join(entries) + "\n"
+    if content != old:
+        path.write_text(content, encoding="utf-8", newline="\n")
+
+
+def _installer_source(lang):
+    english = (lang / "english.nsh").read_text(encoding="utf-8-sig")
+    return {key: _nsis_text(value) for key, value in _NSIS_ENTRY.findall(english)}
+
+
+def _apply_installer(updater, lang, enabled):
+    source = _installer_source(lang)
+    file_id, published = updater.get_catalog(_INSTALLER_CATALOG)
+    if published != source:
+        print("Skipping installer translations: upload the current English catalog first")
+        return
+
+    for locale, language in _INSTALLER_LOCALES.items():
+        if language not in enabled:
+            continue
+        translations = updater.export_catalog(file_id, language)
+        _merge_installer(lang / f"{locale}.nsh", source, translations)
+
+
+def updateqrc(qrcpath: Path, qmpath: Path) -> None:
+    relative = Path(os.path.relpath(qmpath, qrcpath.parent)).as_posix()
+    entry = f"<file>{relative}</file>"
+    resources = qrcpath.read_text(encoding="utf-8").splitlines(keepends=True)
+    if any(line.strip() == entry for line in resources):
+        return
+
+    pos = max(
+        (i + 1 for i, line in enumerate(resources) if line.rstrip().endswith(".qm</file>")),
+        default=None,
+    )
     if pos is None:
-        print("No existing .qm file in this resource. Appending to the end position")
-        for i in range(len(resources)):
-            if "</qresource>" in resources[i]:
-                pos = i - 1
+        pos = max(
+            (i for i, line in enumerate(resources) if "</qresource>" in line),
+            default=None,
+        )
     if pos is None:
-        print("ERROR: couldn't add qm files to this resource: " + qrcpath)
-        sys.exit()
+        raise ValueError(f"Couldn't add QM entry to {qrcpath}: missing </qresource>")
 
-    # inserting new entry just after the last one
-    line = resources[pos]
-    if ".qm" in line:
-        line = re.sub(r"_.*\.qm", "_" + filecode + ".qm", line)
-    else:
-        modname = os.path.splitext(os.path.basename(qrcpath))[0]
-        line = "        <file>translations/" + modname + "_" + filecode + ".qm</file>\n"
-        # print "ERROR: no existing qm entry in this resource: Please add one manually " + qrcpath
-        # sys.exit()
-    # print("inserting line: ",line)
-    resources.insert(pos + 1, line)
-
-    # writing the file
-    f = open(qrcpath, "w")
-    for r in resources:
-        f.write(r)
-    f.close()
+    resources.insert(pos, f"        {entry}\n")
+    qrcpath.write_text("".join(resources), encoding="utf-8")
     print("successfully updated ", qrcpath)
+
+
+def translatorLabel(code):
+    locale = QtCore.QLocale
+    name = locale.languageToString(locale(code).language())
+    qualifiers = []
+
+    # Qt's language name alone is identical for en and en-GB.
+    for part in code.split("-")[1:]:
+        script = locale.codeToScript(part)
+        territory = locale.codeToTerritory(part)
+        if script != locale.AnyScript:
+            qualifiers.append(locale.scriptToString(script))
+        elif territory != locale.AnyTerritory:
+            qualifiers.append(locale.territoryToString(territory))
+        else:
+            qualifiers.append(part)
+
+    return f"{name} ({', '.join(qualifiers)})" if qualifiers else name
 
 
 def updateTranslatorCpp(lncode):
     "updates the Translator.cpp file with the given translation entry"
 
     cppfile = os.path.join(os.path.dirname(__file__), "..", "Gui", "Language", "Translator.cpp")
-    l = QtCore.QLocale(lncode)
-    lnname = QtCore.QLocale.languageToString(l.language())
+    with open(cppfile, encoding="utf-8") as f:
+        cppcode = f.readlines()
 
-    # read file contents
-    f = open(cppfile, "r")
-    cppcode = []
-    for l in f.readlines():
-        cppcode.append(l)
-    f.close()
+    entry = re.compile(
+        r'^\s*d->mapLanguageTopLevelDomain\[QT_TR_NOOP\("([^"]+)"\s*\)\]'
+        r'\s*=\s*(?:"([^"]+)"|\w+);'
+    )
+    names = {}
+    pos = None
+    for i, line in enumerate(cppcode):
+        match = entry.match(line)
+        if not match:
+            continue
 
-    # checking for existing entry
-    lastentry = 0
-    for i, l in enumerate(cppcode):
-        if l.startswith("    d->mapLanguageTopLevelDomain[QT_TR_NOOP("):
-            lastentry = i
-            _filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-            if '"' + lncode + '"' in l or '"' + _filecode + '"' in l:
-                # print(lnname+" ("+lncode+") already exists in Translator.cpp")
-                return
+        name, code = match.groups()
+        if name in names:
+            raise ValueError(f"Duplicate language name {name!r} in Translator.cpp")
+        names[name] = code
+        pos = i + 1
 
-    # find the position to insert
-    pos = lastentry + 1
-    if pos == 1:
-        print("ERROR: couldn't update Translator.cpp")
-        sys.exit()
+    if pos is None:
+        raise ValueError("No language entries found in Translator.cpp")
 
-    # inserting new entry just before the above line
-    # Use mapped language code for the domain (e.g. sv-SE -> sv)
     filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-    line = '    d->mapLanguageTopLevelDomain[QT_TR_NOOP("' + lnname + '")] = "' + filecode + '";\n'
-    cppcode.insert(pos, line)
-    print(lnname + " (" + filecode + ") added Translator.cpp")
-
-    # writing the file
-    f = open(cppfile, "w")
-    for r in cppcode:
-        f.write(r)
-    f.close()
-
-
-def doFile(tsfilepath, targetpath, lncode, qrcpath):
-    "updates a single ts file, and creates a corresponding qm file"
-
-    basename = os.path.basename(tsfilepath)[:-3]
-    # filename fixes
-    if basename + ".ts" in LEGACY_NAMING_MAP.values():
-        basename = list(LEGACY_NAMING_MAP)[
-            list(LEGACY_NAMING_MAP.values()).index(basename + ".ts")
-        ][:-3]
-    # Apply language code mapping (e.g. sv-SE -> sv)
-    filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
-    newname = basename + "_" + filecode + ".ts"
-    newpath = targetpath + os.sep + newname
-    if not os.path.exists(tsfilepath):
-        # If this language code does not exist for the given TS file, bail out
+    if filecode in names.values() or lncode in names.values():
         return
-    shutil.copyfile(tsfilepath, newpath)
-    if basename in GENERATE_QM:
-        # print("generating qm files for",newpath,"...")
+
+    name = translatorLabel(filecode)
+    if name in names:
+        raise ValueError(f"Cannot add {filecode}: {name!r} already maps to {names[name]}")
+
+    cppcode.insert(pos, f'    d->mapLanguageTopLevelDomain[QT_TR_NOOP("{name}")] = "{filecode}";\n')
+    with open(cppfile, "w", encoding="utf-8") as f:
+        f.writelines(cppcode)
+    print(f"{name} ({filecode}) added Translator.cpp")
+
+
+TranslationJob = tuple[Path, Path | None]
+
+
+def sortElements(
+    parent: ET.Element,
+    tag: str,
+    key: Callable[[ET.Element], str | tuple[str, ...]],
+) -> None:
+    """
+    Put XML elements in deterministic sorted order to avoid large git diffs due to
+    unstable ordering from Qt tools
+    """
+    slots = [i for i, node in enumerate(parent) if node.tag == tag]
+    nodes = [parent[i] for i in slots]
+    tails = [node.tail for node in nodes]
+    for i, node, tail in zip(slots, sorted(nodes, key=key), tails):
+        parent[i] = node
+        node.tail = tail
+
+
+def normalizeCatalog(root: ET.Element) -> None:
+    """
+    Source locations are useful in the original .ts files because `lupdate` uses them
+    to match translations when the original wording slightly changes.
+
+    In the output <lang>.ts files, `lrelease` doesn't need them, so they only inflate
+    the Git diff and make it harder to read. Remove them from those files only.
+    """
+    for message in root.iter("message"):
+        message[:] = [child for child in message if child.tag != "location"]
+
+    sortElements(root, "context", lambda node: node.findtext("name", ""))
+    for parent in [root, *root.findall("context")]:
+        sortElements(
+            parent,
+            "message",
+            lambda node: (
+                node.findtext("source", ""),
+                node.findtext("comment", ""),
+                node.get("id", ""),
+            ),
+        )
+
+
+def writeTranslations(jobs: dict[Path, TranslationJob]) -> list[str]:
+    errors = []
+    for target, (source, qrc) in jobs.items():
         try:
-            subprocess.run(
-                [
-                    "lrelease",
-                    newpath,
-                ],
-                timeout=5,
-            )
-        except Exception as e:
-            print(e)
-        newqm = targetpath + os.sep + basename + "_" + filecode + ".qm"
-        if not os.path.exists(newqm):
-            print("ERROR: failed to create " + newqm + ", aborting")
-            sys.exit()
-        updateqrc(qrcpath, lncode)
+            parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
+            root = ET.parse(source, parser=parser).getroot()
+            normalizeCatalog(root)
+            prolog = b'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE TS>\n'
+            target.write_bytes(prolog + ET.tostring(root, encoding="utf-8") + b"\n")
+
+            if qrc is not None:
+                subprocess.run(["lrelease", target], check=True, stderr=subprocess.PIPE, text=True)
+                updateqrc(qrc, target.with_suffix(".qm"))
+
+        except subprocess.CalledProcessError as error:
+            errors.append(f"{target}: {error.stderr.strip() or error}")
+        except Exception as error:
+            errors.append(f"{target}: {type(error).__name__}: {error}")
+    return errors
 
 
-def doLanguage(lncode):
-    "treats a single language"
+def applyTranslations(languages: list[str]) -> None:
+    archive = Path("freecad.zip")
+    if not archive.exists():
+        raise SystemExit('freecad.zip not found. Run "download" first.')
 
-    if lncode == "en":
-        # never treat "english" translation... For now :)
-        return
-    prefix = ""
-    suffix = ""
-    if os.name == "posix":
-        prefix = "\033[;32m"
-        suffix = "\033[0m"
-    print("Updating files for " + prefix + lncode + suffix + "...", end="")
-    for target in locations:
-        basefilepath = os.path.join(tempfolder, lncode, target[0] + ".ts")
-        targetpath = os.path.abspath(target[1])
-        qrcpath = os.path.abspath(target[2])
-        doFile(basefilepath, targetpath, lncode, qrcpath)
-    print(" done")
+    with tempfile.TemporaryDirectory() as tempfolder:
+        print("extracting freecad.zip...")
+        with zipfile.ZipFile(archive) as zfile:
+            zfile.extractall(tempfolder)
 
+        legacy_names = {crowdin[:-3]: local[:-3] for local, crowdin in LEGACY_NAMING_MAP.items()}
+        jobs: dict[Path, TranslationJob] = {}
+        for lncode in languages:
+            if lncode == "en":
+                continue
 
-def applyTranslations(languages):
+            filecode = LANGUAGE_CODE_MAP.get(lncode, lncode)
+            for module, targetdir, qrc in locations:
+                source = Path(tempfolder) / lncode / f"{module}.ts"
+                if not source.exists():
+                    continue
 
-    global tempfolder
-    currentfolder = os.getcwd()
-    tempfolder = tempfile.mkdtemp()
-    print("creating temp folder " + tempfolder)
-    src = os.path.join(currentfolder, "freecad.zip")
-    dst = os.path.join(tempfolder, "freecad.zip")
-    if not os.path.exists(src):
-        print('freecad.zip file not found! Aborting. Run "download" command before this one.')
-        sys.exit()
-    shutil.copyfile(src, dst)
-    os.chdir(tempfolder)
-    zfile = zipfile.ZipFile("freecad.zip")
-    print("extracting freecad.zip...")
-    zfile.extractall()
-    os.chdir(currentfolder)
-    for ln in languages:
-        if not os.path.exists(os.path.join(tempfolder, ln)):
-            print("ERROR: language path for " + ln + " not found!")
-        else:
-            doLanguage(ln)
+                name = legacy_names.get(module, module)
+                target = Path(targetdir) / f"{name}_{filecode}.ts"
+                qrcpath = Path(qrc) if name in GENERATE_QM else None
+                jobs[target] = source, qrcpath
+
+        errors = writeTranslations(jobs)
+        if errors:
+            raise SystemExit("Translation updates failed:\n" + "\n".join(errors))
 
 
 if __name__ == "__main__":
@@ -632,6 +778,7 @@ if __name__ == "__main__":
             for (a, b) in names_and_path
         ]
         updater.update(ts_files)
+        updater.put_catalog(_INSTALLER_CATALOG, _installer_source(_INSTALLER_LANG))
 
     elif command in ["apply", "install"]:
         print("retrieving list of languages...")
@@ -641,6 +788,7 @@ if __name__ == "__main__":
             item["languageId"] for item in status if item["translationProgress"] > THRESHOLD
         ]
         applyTranslations(languages)
+        _apply_installer(updater, _INSTALLER_LANG, {item["languageId"] for item in status})
         print("Updating Translator.cpp...")
         for ln in languages:
             updateTranslatorCpp(ln)

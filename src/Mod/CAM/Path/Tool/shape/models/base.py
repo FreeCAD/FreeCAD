@@ -36,6 +36,7 @@ from ..doc import (
     get_unset_value_for,
     update_shape_object_properties,
     ShapeDocFromBytes,
+    close_temporary_doc,
 )
 from .icon import ToolBitShapeIcon
 
@@ -435,6 +436,7 @@ class ToolBitShape(Asset):
         """
         assert serializer == DummyAssetSerializer, "ToolBitShape supports only native export"
         doc = None
+        schema = FreeCAD.Units.getSchema()
         try:
             # Create a new temporary document
             doc = FreeCAD.newDocument("TemporaryShapeDoc", hidden=True)
@@ -459,7 +461,7 @@ class ToolBitShape(Asset):
         finally:
             # Clean up the temporary document
             if doc:
-                FreeCAD.closeDocument(doc.Name)
+                close_temporary_doc(doc, schema)
 
     @classmethod
     def from_file(cls, filepath: pathlib.Path, **kwargs: Any) -> "ToolBitShape":
