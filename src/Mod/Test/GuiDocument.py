@@ -114,6 +114,31 @@ class TestGuiDocument(unittest.TestCase):
             self.assertIn("Document.xml", target.namelist())
             self.assertNotIn("GuiDocument.xml", target.namelist())
 
+    def testPropertyEditorSelectsQuotedEnum(self):
+        obj = self.doc.addObject("App::VarSet", "QuoteTest")
+        obj.addProperty("App::PropertyEnumeration", "Size", "Example")
+        sizes = ["1/4 in", '3/8"', 'Ø 1/2"', "5/8 in"]
+        obj.Size = sizes
+        FreeCADGui.Selection.addSelection(obj)
+
+        editor = FreeCADGui.getMainWindow().findChild(QtWidgets.QTreeView, "propertyEditorData")
+        self.assertIsNotNone(editor)
+        model = editor.model()
+        role = QtCore.Qt.ItemDataRole.EditRole
+
+        # Find the initial value independently of the translated property name.
+        def sizeIndexes():
+            return model.match(
+                model.index(0, 1), role, sizes[0], 1, QtCore.Qt.MatchFlag.MatchRecursive
+            )
+
+        self.assertTrue(self._processEventsUntil(sizeIndexes))
+        index = sizeIndexes()[0]
+        for size in sizes[1:]:
+            with self.subTest(size=size):
+                self.assertTrue(model.setData(index, size, role))
+                self.assertEqual(obj.Size, size)
+
     def testGetTreeRootObject(self):
         # Create objects at the root level
         group1 = self.doc.addObject("App::DocumentObjectGroup", "Group1")
