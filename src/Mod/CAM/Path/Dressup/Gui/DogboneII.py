@@ -21,6 +21,7 @@
 
 import FreeCAD
 import FreeCADGui
+from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
 from PySide import QtCore
 from PySide.QtCore import QT_TRANSLATE_NOOP
@@ -40,13 +41,13 @@ translate = FreeCAD.Qt.translate
 
 
 class Marker:
-    def __init__(self, pt, r, h, ena):
+    def __init__(self, pt, r, h, enabled):
         if Path.Geom.isRoughly(h, 0):
             h = 0.1
         self.pt = pt
         self.r = r
         self.h = h
-        self.ena = ena
+        self.enabled = enabled
         self.sep = coin.SoSeparator()
         self.pos = coin.SoTranslation()
         self.pos.translation = (pt.x, pt.y, pt.z + h / 2)
@@ -90,59 +91,78 @@ class Marker:
         return coin.SbColor(0.9, 0.0, 0.0)
 
     def color(self, id):
-        if self.ena:
+        if self.enabled:
             return self._colorEnabled(id)
         return self._colorDisabled(id)
 
 
-class TaskPanel:
+class TaskPanel(SimpleEditPanel):
+    _transaction_name = "Edit DressupDogbone"
+    _ui_file = ":/panels/DogboneEdit.ui"
+
     DataIds = QtCore.Qt.ItemDataRole.UserRole
     DataState = QtCore.Qt.ItemDataRole.UserRole + 1
 
     def __init__(self, obj, viewProvider):
-        self.viewProvider = viewProvider
-        self.obj = obj
-        self.form = FreeCADGui.PySideUic.loadUi(":/panels/DogboneEdit.ui")
         self.s = None
-        FreeCAD.ActiveDocument.openTransaction("Edit Dogbone Dress-up")
-        # self.height = 10 ???
         self.markers = []
+        super().__init__(obj, viewProvider)
 
-    def reject(self):
-        FreeCAD.ActiveDocument.abortTransaction()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-        FreeCADGui.Selection.removeObserver(self.s)
-        self.cleanup()
+    def setupUi(self):
+        self.setupWidgets()
+        self.setFields()
+        self.obj.Proxy.execute(self.obj)
+        self.updateUI()
+        self.viewProvider.showMarkers(True)
+        self.pageRegisterSignalHandlers()
 
-    def accept(self):
-        self.getFields()
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCADGui.ActiveDocument.resetEdit()
-        FreeCADGui.Control.closeDialog()
-        FreeCAD.ActiveDocument.recompute()
-        FreeCADGui.Selection.removeObserver(self.s)
-        FreeCAD.ActiveDocument.recompute()
-        self.cleanup()
+    def setupWidgets(self):
+        self.connectWidget("Style", self.form.styleCombo)
+        self.connectWidget("Side", self.form.sideCombo)
+        self.connectWidget("Incision", self.form.incisionCombo)
+        self.connectWidget("Custom", self.form.custom)
 
-    def cleanup(self):
+    def cleanup(self, gui):
         self.viewProvider.showMarkers(False)
         for m in self.markers:
             self.viewProvider.switch.removeChild(m.sep)
         self.markers = []
+        super().cleanup(gui)
 
     def getFields(self):
-        self.obj.Style = str(self.form.styleCombo.currentText())
-        self.obj.Side = str(self.form.sideCombo.currentText())
-        self.obj.Incision = str(self.form.incisionCombo.currentText())
-        self.obj.Custom = self.form.custom.value()
         blacklist = []
         for i in range(self.form.bones.count()):
             item = self.form.bones.item(i)
             if item.checkState() == QtCore.Qt.CheckState.Unchecked:
                 blacklist.extend(item.data(self.DataIds))
         self.obj.BoneBlacklist = sorted(blacklist)
-        self.obj.Proxy.execute(self.obj)
+        super().getFields()
+
+    def pageRegisterSignalHandlers(self):
+        self.form.bones.itemChanged.connect(self.updateModel)
+        self.form.bones.itemSelectionChanged.connect(self.updateMarkers)
+        self.form.incisionCombo.currentIndexChanged.connect(self.updateUI)
+
+    def updateModel(self):
+        super().updateModel()
+        self.updateUI()
+
+    def updateUI(self):
+        indexFromWidget = self.form.incisionCombo.currentIndex()
+        indexFromProp = self.obj.getEnumerationsOfProperty("Incision").index("custom")
+        custom = indexFromWidget == indexFromProp
+        self.form.custom.setEnabled(custom)
+        self.form.customLabel.setEnabled(custom)
+        self.updateBoneList()
+
+    def updateMarkers(self):
+        index = self.form.bones.currentRow()
+        for i, m in enumerate(self.markers):
+            m.setSelected(i == index)
+
+    def selectMarkerById(self, index):
+        """Select marker in list by given index"""
+        self.form.bones.setCurrentRow(index)
 
     def updateBoneList(self):
         itemList = []
@@ -185,74 +205,6 @@ class TaskPanel:
             self.viewProvider.switch.addChild(m.sep)
         self.markers = markers
 
-    def updateUI(self):
-        customSelected = self.obj.Incision == DogboneII.Incision.Custom
-        self.form.custom.setEnabled(customSelected)
-        self.form.customLabel.setEnabled(customSelected)
-        self.updateBoneList()
-
-    def updateModel(self):
-        self.getFields()
-        self.updateUI()
-        FreeCAD.ActiveDocument.recompute()
-
-    def setupCombo(self, combo, text, items):
-        if items and len(items) > 0:
-            for i in range(combo.count(), -1, -1):
-                combo.removeItem(i)
-            combo.addItems(items)
-        index = combo.findText(text, QtCore.Qt.MatchFixedString)
-        if index >= 0:
-            combo.setCurrentIndex(index)
-
-    def setFields(self):
-        self.setupCombo(self.form.styleCombo, self.obj.Style, DogboneII.Style.All)
-        self.setupCombo(self.form.sideCombo, self.obj.Side, DogboneII.Side.All)
-        self.setupCombo(self.form.incisionCombo, self.obj.Incision, DogboneII.Incision.All)
-        self.form.custom.setMinimum(0.0)
-        self.form.custom.setDecimals(3)
-        self.form.custom.setValue(self.obj.Custom)
-        self.updateUI()
-
-    def open(self):
-        self.s = SelObserver()
-        # install the function mode resident
-        FreeCADGui.Selection.addObserver(self.s)
-
-    def setupUi(self):
-        self.setFields()
-        # now that the form is filled, setup the signal handlers
-        self.form.styleCombo.currentIndexChanged.connect(self.updateModel)
-        self.form.sideCombo.currentIndexChanged.connect(self.updateModel)
-        self.form.incisionCombo.currentIndexChanged.connect(self.updateModel)
-        self.form.custom.valueChanged.connect(self.updateModel)
-        self.form.bones.itemChanged.connect(self.updateModel)
-        self.form.bones.itemSelectionChanged.connect(self.updateMarkers)
-
-        self.viewProvider.showMarkers(True)
-
-    def updateMarkers(self):
-        index = self.form.bones.currentRow()
-        for i, m in enumerate(self.markers):
-            m.setSelected(i == index)
-
-
-class SelObserver:
-    def __init__(self):
-        import Path.Op.Gui.Selection as PST
-
-        PST.eselect()
-
-    def __del__(self):
-        import Path.Op.Gui.Selection as PST
-
-        PST.clear()
-
-    def addSelection(self, doc, obj, sub, pnt):
-        FreeCADGui.doCommand(f"obj = FreeCAD.ActiveDocument.getObject('{obj}')")
-        FreeCADGui.doCommand("Gui.Selection.addSelection(obj)")
-        FreeCADGui.updateGui()
-
 
 class ViewProviderDressup(PathDressupGui.ViewProvider):
     def attach(self, vobj):
@@ -260,16 +212,41 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
         self.switch = coin.SoSwitch()
         vobj.RootNode.addChild(self.switch)
 
-    def showMarkers(self, on):
-        sw = coin.SO_SWITCH_ALL if on else coin.SO_SWITCH_NONE
-        self.switch.whichChild = sw
-
     def setEdit(self, vobj, mode=0):
         if mode == 0:
             self.panel = TaskPanel(vobj.Object, self)
+            FreeCADGui.Selection.addSelectionGate(self)
+            FreeCADGui.Selection.addObserver(self)
             super().setEdit(vobj, mode)
-            self.panel.setupUi()
         return True
+
+    def clearTaskPanel(self):
+        super().clearTaskPanel()
+        FreeCADGui.Selection.removeSelectionGate()
+        FreeCADGui.Selection.removeObserver(self)
+
+    def showMarkers(self, on):
+        """Highlight marker in 3d view, if selected in panel list"""
+        sw = coin.SO_SWITCH_ALL if on else coin.SO_SWITCH_NONE
+        self.switch.whichChild = sw
+
+    def addSelection(self, doc, obj, sub, point):
+        """Select marker in panel list, if selected in 3d view"""
+        if getattr(self, "panel", None) and self.panel.markers:
+            i = self.markerAtPoint(point)
+            if i >= 0:
+                self.panel.selectMarkerById(i)
+                sel = FreeCAD.ActiveDocument.getObject(obj)
+                FreeCADGui.Selection.addSelection(sel)
+        FreeCADGui.updateGui()
+
+    def markerAtPoint(self, point):
+        """Returns index of marker from given point"""
+        xy = Path.Geom.xy
+        v = FreeCAD.Vector(*point[0:2], 0)
+        candidates = [(i, (xy(m.pt) - v).Length) for i, m in enumerate(self.panel.markers)]
+        candidate = min(candidates, key=lambda p: p[1])
+        return candidate[0] if candidate[1] <= self.panel.markers[0].r else -1
 
 
 def Create(base, name="DressupDogbone", mode=0):
