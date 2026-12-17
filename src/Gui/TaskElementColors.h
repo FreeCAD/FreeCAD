@@ -22,6 +22,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include <QListWidgetItem>
 #include "TaskView/TaskDialog.h"
 #include "TaskView/TaskView.h"
@@ -66,7 +68,7 @@ protected:
 
 private:
     class Private;
-    Private* d;
+    std::unique_ptr<Private> d;
 };
 
 class GuiExport TaskElementColors: public TaskView::TaskDialog
