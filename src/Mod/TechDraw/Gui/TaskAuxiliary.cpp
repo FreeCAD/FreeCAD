@@ -377,7 +377,7 @@ void TaskAuxiliary::createAuxiliary()
     dav->ArrowStandard.setValue(Preferences::sectionLineConvention());
 
     dav->setDirections();
-    dav->setRotation();
+    dav->setAlignedRotation();
 
     //NOLINTNEXTLINE  c-style vararg
     Gui::Command::doCommand(Command::Doc, "App.activeDocument().%s.addView(App.activeDocument().%s)",

@@ -113,7 +113,7 @@ void DrawAuxiliaryView::onChanged(const App::Property* prop)
     if (prop == &ProjectionType ||
         prop == &ArrowStandard) {
         setDirections();
-        setRotation();
+        setAlignedRotation();
         autoPositionNow();
         getBaseView()->touch();
     }
@@ -136,14 +136,15 @@ void DrawAuxiliaryView::autoPositionNow()
 std::string DrawAuxiliaryView::makeCaption() {
 
     std::string caption = Caption.getValue();
-    std::string tokenString = "Aux <SYMBOL>  Scale: <SCALE>";
+    std::string tokenString = "<SYMBOL> <SCALE> <ROTATION>";
 
     if (caption.empty()) {
         return tokenString;
     }
 
     if (caption.find("<SYMBOL>") == std::string::npos &&        //NOLINT
-        caption.find("<SCALE>") == std::string::npos) {         //NOLINT
+        caption.find("<SCALE>") == std::string::npos  &&        //NOLINT   use method from newer C++ std
+        caption.find("<ROTATION>") == std::string::npos) {         //NOLINT
         // neither token exists in the caption.
         return tokenString;
     }
@@ -164,51 +165,101 @@ std::string DrawAuxiliaryView::makeDisplayCaption() const
         return {};
     }
 
+    formatDisplaySymbol(caption);
+    formatDisplayScale(caption);
+    formatDisplayRotation(caption);
+
+    return caption;
+}
+
+
+void DrawAuxiliaryView::formatDisplaySymbol(std::string& caption) const
+{
     std::string symbolToken = "<SYMBOL>";
     std::string symbolText = Symbol.getValue();
-    std::string scaleToken = "<SCALE>";
-
-    DrawViewPart* baseView = getBaseView();
-    double baseScale = baseView->getScale();
-    double auxScale = getScale();
-
-    if (symbolText.empty() &&
-        baseScale == auxScale) {
-        return {};
-    }
-
     size_t symbolTokenPosition = caption.find(symbolToken);
     if (symbolTokenPosition != std::string::npos) {
         std::string prefix = caption.substr(0, symbolTokenPosition);
         std::string postfix = caption.substr(symbolTokenPosition + symbolToken.length(), std::string::npos);
         caption = prefix + symbolText + postfix;
     }
+}
 
-    if (baseScale == auxScale) {
-        caption = caption.substr(0, symbolTokenPosition + symbolText.length());
-        return caption;
-    }
 
+void DrawAuxiliaryView::formatDisplayScale(std::string& caption) const
+{
+    std::string scaleToken = "<SCALE>";
     size_t scaleTokenPosition = caption.find(scaleToken);
-    if (scaleTokenPosition != std::string::npos) {
-        std::string scaleText = makeScaleString();
-        std::string prefix = caption.substr(0, scaleTokenPosition);
-        size_t postfixStart = scaleTokenPosition + scaleToken.length();
-        std::string postfix;
-        postfix = caption.substr(postfixStart, std::string::npos);      //NOLINT    swapped parameters
-        caption = prefix + scaleText + postfix;
+    if (scaleTokenPosition == std::string::npos) {
+        return;
     }
 
-    return caption;
+    std::string prefix = caption.substr(0, scaleTokenPosition);
+    size_t postfixStart = scaleTokenPosition + scaleToken.length();
+    std::string postfix = caption.substr(postfixStart, std::string::npos);      //NOLINT    easily swapped parameters
+
+    DrawViewPart* baseView = getBaseView();
+    double baseScale = baseView->getScale();
+    double auxScale = getScale();
+    if (baseScale == auxScale) {
+        caption = prefix + postfix;
+        return;
+    }
+
+    std::string scaleText = makeScaleString();
+    caption = prefix + scaleText + postfix;
+}
+
+void DrawAuxiliaryView::formatDisplayRotation(std::string& caption) const
+{
+    std::string rotationToken = "<ROTATION>";
+    size_t rotationTokenPosition = caption.find(rotationToken);
+    if (rotationTokenPosition == std::string::npos) {
+        return;
+    }
+
+    std::string prefix = caption.substr(0, rotationTokenPosition);
+    size_t postfixStart = rotationTokenPosition + rotationToken.length();
+    std::string postfix = caption.substr(postfixStart, std::string::npos);      //NOLINT    easily swapped parameters
+
+    double auxCalcRotation = getAlignedRotationDeg();
+    double auxSetRotation = Rotation.getValue();
+    if (auxCalcRotation == auxSetRotation) {
+        caption = prefix + postfix;
+        return;
+    }
+
+    std::string rotationText = makeRotationString(auxCalcRotation, auxSetRotation);
+    caption = prefix + rotationText + postfix;
 }
 
 
 std::string DrawAuxiliaryView::makeScaleString() const
 {
     double auxScale = getScale();
+    std::pair<int, int> fraction = DrawUtil::nearestFraction(auxScale);
     std::stringstream builder;
     builder << std::fixed << std::setprecision(Base::UnitsApi::getDecimals());
-    builder << auxScale;
+    builder << fraction.first << ":" << fraction.second;
+    return builder.str();
+}
+
+std::string DrawAuxiliaryView::makeRotationString(double auxCalcRotation, double auxSetRotation) const
+{
+    std::string acwArc{"↶"};    // u+21B6
+    std::string cwArc{"↷"};     // u+21B7
+    std::string degree{"°"};    // u+00B0
+
+    double displayValue = auxSetRotation - auxCalcRotation;
+    std::string arc = acwArc;
+    if (displayValue < 0.0) {
+        arc = cwArc;
+    }
+
+    std::stringstream builder;
+    builder << std::fixed << std::setprecision(Base::UnitsApi::getDecimals());
+    builder << arc;
+    builder << std::fabs(displayValue) << degree;
     return builder.str();
 }
 
@@ -461,14 +512,21 @@ DrawViewPart* DrawAuxiliaryView::getBaseView() const
 }
 
 
-//! The auxiliary view must be rotated so the corresponding edges in the base view and
-//! auxiliary view are parallel.
-void DrawAuxiliaryView::setRotation()
+//! The auxiliary view should be rotated so the corresponding edges in the base view and
+//! auxiliary view are parallel.  This alignment may be modified by the user after creation.
+void DrawAuxiliaryView::setAlignedRotation()
+{
+    Rotation.setValue(getAlignedRotationDeg());
+}
+
+//! Calculates the rotation angle required to make the reference edge in the auxiliary view parallel to the reference
+//! edge in the base view.
+double DrawAuxiliaryView::getAlignedRotationDeg() const
 {
     double referenceAngleRadians = getBaseReferenceAngle();
     constexpr double RightAngleDegrees{90.0};
     referenceAngleRadians = Base::toRadians(RightAngleDegrees) - referenceAngleRadians;
-    Rotation.setValue(Base::toDegrees(referenceAngleRadians));
+    return Base::toDegrees(referenceAngleRadians);
 }
 
 //! returns position of arrowhead and direction of tail for ISO and direction of arrows for ANSI
