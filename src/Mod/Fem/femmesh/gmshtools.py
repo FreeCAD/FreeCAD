@@ -247,6 +247,9 @@ class GmshTools(ObjectTools):
 
             command_list = [
                 os.path.join(self.obj.WorkingDirectory, vtk_file),
+                # the appended element data uses the MSH 4.1 layout, and Gmsh 5 defaults to 4.2
+                "-format",
+                "msh41",
                 "-save",
                 os.path.join(self.obj.WorkingDirectory, file_name + ".msh"),
             ]
