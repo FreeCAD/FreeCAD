@@ -21,7 +21,7 @@
 
 import FreeCAD
 import FreeCADGui
-from PySide import QtGui
+from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
 import Path
@@ -39,82 +39,40 @@ else:
 translate = FreeCAD.Qt.translate
 
 
-class TaskPanel:
+class TaskPanel(SimpleEditPanel):
+    _transaction_name = "Edit DressupPathBoundary"
+    _ui_file = ":/panels/DressupPathBoundary.ui"
+
     def __init__(self, obj, viewProvider):
-        self.obj = obj
-        self.viewProvider = viewProvider
-        self.form = FreeCADGui.PySideUic.loadUi(":/panels/DressupPathBoundary.ui")
+        self.visibilityBoundary = False
         if obj.Stock:
-            self.visibilityBoundary = obj.Stock.ViewObject.Visibility
-            obj.Stock.ViewObject.Visibility = True
-        else:
-            self.visibilityBoundary = False
-
-        self.buttonBox = None
-        self.isDirty = False
-
+            self.visibilityBoundary = obj.Stock.Visibility
+            obj.Stock.Visibility = True
         self.stockFromBase = None
         self.stockFromExisting = None
         self.stockCreateBox = None
         self.stockCreateCylinder = None
         self.stockEdit = None
+        super().__init__(obj, viewProvider)
 
-    def getStandardButtons(self):
-        return (
-            QtGui.QDialogButtonBox.Ok | QtGui.QDialogButtonBox.Apply | QtGui.QDialogButtonBox.Cancel
-        )
+    def setupUi(self):
+        self.setupWidgets()
+        self.updateStockEditor(-1, False)
+        self.form.stock.currentIndexChanged.connect(self.updateStockEditor)
+        self.setFields()
 
-    def modifyStandardButtons(self, buttonBox):
-        self.buttonBox = buttonBox
-
-    def setDirty(self):
-        self.isDirty = True
-        self.buttonBox.button(QtGui.QDialogButtonBox.Apply).setEnabled(True)
-
-    def setClean(self):
-        self.isDirty = False
-        self.buttonBox.button(QtGui.QDialogButtonBox.Apply).setEnabled(False)
-
-    def clicked(self, button):
-        # callback for standard buttons
-        if button == QtGui.QDialogButtonBox.Apply:
-            self.updateDressup()
-            FreeCAD.ActiveDocument.recompute()
-
-    def abort(self):
-        FreeCAD.ActiveDocument.abortTransaction()
-        self.cleanup(False)
-
-    def reject(self):
-        FreeCAD.ActiveDocument.abortTransaction()
-        self.cleanup(True)
-
-    def accept(self):
-        if self.isDirty:
-            self.updateDressup()
-        FreeCAD.ActiveDocument.commitTransaction()
-        self.cleanup(True)
+    def setupWidgets(self):
+        self.connectWidget("Inside", self.form.stockInside)
 
     def cleanup(self, gui):
-        self.viewProvider.clearTaskPanel()
-        if gui:
-            FreeCADGui.ActiveDocument.resetEdit()
-            FreeCADGui.Control.closeDialog()
-            FreeCAD.ActiveDocument.recompute()
-            if self.obj.Stock:
-                self.obj.Stock.ViewObject.Visibility = self.visibilityBoundary
-
-    def updateDressup(self):
-        if self.obj.Inside != self.form.stockInside.isChecked():
-            self.obj.Inside = self.form.stockInside.isChecked()
-        self.stockEdit.getFields(self.obj)
-        self.setClean()
+        if gui and self.obj in FreeCAD.ActiveDocument.Objects and self.obj.Stock:
+            self.obj.Stock.Visibility = self.visibilityBoundary
+        super().cleanup(gui)
 
     def updateStockEditor(self, index, force=False):
         import Path.Main.Gui.Job as PathJobGui
 
         def setupFromBaseEdit():
-            Path.Log.track(index, force)
             if force or not self.stockFromBase:
                 self.stockFromBase = PathJobGui.StockFromBaseBoundBoxEdit(
                     self.obj, self.form, force
@@ -122,13 +80,11 @@ class TaskPanel:
             self.stockEdit = self.stockFromBase
 
         def setupCreateBoxEdit():
-            Path.Log.track(index, force)
             if force or not self.stockCreateBox:
                 self.stockCreateBox = PathJobGui.StockCreateBoxEdit(self.obj, self.form, force)
             self.stockEdit = self.stockCreateBox
 
         def setupCreateCylinderEdit():
-            Path.Log.track(index, force)
             if force or not self.stockCreateCylinder:
                 self.stockCreateCylinder = PathJobGui.StockCreateCylinderEdit(
                     self.obj, self.form, force
@@ -136,7 +92,6 @@ class TaskPanel:
             self.stockEdit = self.stockCreateCylinder
 
         def setupFromExisting():
-            Path.Log.track(index, force)
             if force or not self.stockFromExisting:
                 self.stockFromExisting = PathJobGui.StockFromExistingEdit(
                     self.obj, self.form, force
@@ -177,27 +132,6 @@ class TaskPanel:
                 )
         self.stockEdit.activate(self.obj, index == -1)
 
-    def setupUi(self):
-        self.updateStockEditor(-1, False)
-        self.form.stockInside.setChecked(self.obj.Inside)
-
-        self.form.stock.currentIndexChanged.connect(self.updateStockEditor)
-        if hasattr(self.form.stockInside, "checkStateChanged"):  # Qt version >= 6.7.0
-            self.form.stockInside.checkStateChanged.connect(self.setDirty)
-        else:  # Qt version < 6.7.0
-            self.form.stockInside.stateChanged.connect(self.setDirty)
-        self.form.stockExtXneg.textChanged.connect(self.setDirty)
-        self.form.stockExtXpos.textChanged.connect(self.setDirty)
-        self.form.stockExtYneg.textChanged.connect(self.setDirty)
-        self.form.stockExtYpos.textChanged.connect(self.setDirty)
-        self.form.stockExtZneg.textChanged.connect(self.setDirty)
-        self.form.stockExtZpos.textChanged.connect(self.setDirty)
-        self.form.stockBoxLength.textChanged.connect(self.setDirty)
-        self.form.stockBoxWidth.textChanged.connect(self.setDirty)
-        self.form.stockBoxHeight.textChanged.connect(self.setDirty)
-        self.form.stockCylinderRadius.textChanged.connect(self.setDirty)
-        self.form.stockCylinderHeight.textChanged.connect(self.setDirty)
-
 
 class DressupPathBoundaryViewProvider(PathDressupGui.ViewProvider):
     def claimChildren(self):
@@ -212,7 +146,6 @@ class DressupPathBoundaryViewProvider(PathDressupGui.ViewProvider):
         if mode == 0:
             self.panel = TaskPanel(vobj.Object, self)
             super().setEdit(vobj, mode)
-            self.panel.setupUi()
         return True
 
 
