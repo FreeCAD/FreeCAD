@@ -386,7 +386,7 @@ void TaskAuxiliary::createAuxiliary()
     // the auto place position may not be right if the thread building the aux geometry has not
     // completed.
     if (Preferences::auxiliaryAutoPlace()) {
-        Base::Vector3d newPosition = dav->getNewPosition();
+        Base::Vector3d newPosition = dav->getAutoPosition();
         dav->setPosition(newPosition.x, newPosition.y);
     }
 
@@ -418,7 +418,7 @@ void TaskAuxiliary::updateAuxiliary()
         dav->ArrowStandard.setValue(ui->cbArrowStandard->currentIndex());
 
         if (Preferences::auxiliaryAutoPlace()) {
-            Base::Vector3d newPosition = dav->getNewPosition();
+            Base::Vector3d newPosition = dav->getAutoPosition();
             dav->setPosition(newPosition.x, newPosition.y);
         }
 
