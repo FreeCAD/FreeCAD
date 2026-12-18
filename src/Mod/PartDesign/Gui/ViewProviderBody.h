@@ -61,6 +61,7 @@ public:
     App::PropertyEnumeration DisplayModeBody;
 
     void attach(App::DocumentObject*) override;
+    void finishRestoring() override;
 
     bool doubleClicked() override;
     void setupContextMenu(QMenu* menu, QObject* receiver, const char* member) override;
