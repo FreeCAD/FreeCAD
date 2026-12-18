@@ -30,7 +30,6 @@ from PathScripts import PathUtils
 import Path
 import Path.Dressup.Gui.Base as PathDressupGui
 from Path.Base.Generator import leadinout, linking
-from Path.Base.Gui.Util import QuantitySpinBox
 from Path.Base.MachineState import MachineState
 from Path.Base.Util import toolControllerForOp
 from Path.Dressup import Utils as PathDressup
@@ -598,172 +597,54 @@ class TaskDressupLeadInOut(SimpleEditPanel):
     _ui_file = ":/panels/DressUpLeadInOutEdit.ui"
 
     def setupUi(self):
-        self.setupSpinBoxes()
-        self.setupGroupBoxes()
-        self.setupDynamicVisibility()
-        self.setFields()
+        self.setupWidgets()
+        self.setFields(blockSignals=True)
+        self.updateVisibility()
         self.pageRegisterSignalHandlers()
 
-    def setupSpinBoxes(self):
-        self.connectWidget("InvertIn", self.form.chkInvertDirectionIn)
-        self.connectWidget("InvertOut", self.form.chkInvertDirectionOut)
-        self.connectWidget("StyleIn", self.form.cboStyleIn)
-        self.connectWidget("StyleOut", self.form.cboStyleOut)
-        self.connectWidget("RapidPlunge", self.form.chkRapidPlunge)
+    def setupWidgets(self):
+        self.connectWidget("StyleIn", self.form.cboStyleIn, signal="currentIndexChanged")
+        self.connectWidget("StyleOut", self.form.cboStyleOut, signal="currentIndexChanged")
 
-        self.radiusIn = QuantitySpinBox(
-            self.form.dspRadiusIn, self.obj, "RadiusIn", setToolTip=True
-        )
-        self.radiusOut = QuantitySpinBox(
-            self.form.dspRadiusOut, self.obj, "RadiusOut", setToolTip=True
-        )
-        self.angleIn = QuantitySpinBox(self.form.dspAngleIn, self.obj, "AngleIn", setToolTip=True)
-        self.angleOut = QuantitySpinBox(
-            self.form.dspAngleOut, self.obj, "AngleOut", setToolTip=True
-        )
-        self.extendIn = QuantitySpinBox(
-            self.form.dspExtendIn, self.obj, "ExtendIn", setToolTip=True
-        )
-        self.extendOut = QuantitySpinBox(
-            self.form.dspExtendOut, self.obj, "ExtendOut", setToolTip=True
-        )
-        self.offsetIn = QuantitySpinBox(
-            self.form.dspOffsetIn, self.obj, "OffsetIn", setToolTip=True
-        )
-        self.offsetOut = QuantitySpinBox(
-            self.form.dspOffsetOut, self.obj, "OffsetOut", setToolTip=True
-        )
-        self.threshold = QuantitySpinBox(
-            self.form.dspThreshold, self.obj, "RetractThreshold", setToolTip=True
-        )
+        self.connectWidget("AngleIn", self.form.dspAngleIn, signal="editingFinished")
+        self.connectWidget("AngleOut", self.form.dspAngleOut, signal="editingFinished")
+        self.connectWidget("ExtendIn", self.form.dspExtendIn, signal="editingFinished")
+        self.connectWidget("ExtendOut", self.form.dspExtendOut, signal="editingFinished")
+        self.connectWidget("OffsetIn", self.form.dspOffsetIn, signal="editingFinished")
+        self.connectWidget("OffsetOut", self.form.dspOffsetOut, signal="editingFinished")
+        self.connectWidget("RadiusIn", self.form.dspRadiusIn, signal="editingFinished")
+        self.connectWidget("RadiusOut", self.form.dspRadiusOut, signal="editingFinished")
+        self.connectWidget("RetractThreshold", self.form.dspThreshold, signal="editingFinished")
 
-        self.radiusIn.updateWidget()
-        self.radiusOut.updateWidget()
-        self.angleIn.updateWidget()
-        self.angleOut.updateWidget()
-        self.extendIn.updateWidget()
-        self.extendOut.updateWidget()
-        self.offsetIn.updateWidget()
-        self.offsetOut.updateWidget()
-        self.threshold.updateWidget()
-
-    def setupGroupBoxes(self):
-        self.form.groupBoxIn.setChecked(self.obj.LeadIn)
-        self.form.groupBoxOut.setChecked(self.obj.LeadOut)
-        self.form.groupBoxIn.clicked.connect(self.handleGroupBoxCheck)
-        self.form.groupBoxOut.clicked.connect(self.handleGroupBoxCheck)
-
-    def handleGroupBoxCheck(self):
-        self.obj.LeadIn = self.form.groupBoxIn.isChecked()
-        self.obj.LeadOut = self.form.groupBoxOut.isChecked()
-
-    def setupDynamicVisibility(self):
-        self.form.cboStyleIn.currentIndexChanged.connect(self.updateLeadInVisibility)
-        self.form.cboStyleOut.currentIndexChanged.connect(self.updateLeadOutVisibility)
-        self.updateLeadInVisibility()
-        self.updateLeadOutVisibility()
-
-    def getSignalsForUpdate(self):
-        signals = []
-        signals.append(self.form.dspRadiusIn.editingFinished)
-        signals.append(self.form.dspRadiusOut.editingFinished)
-        signals.append(self.form.dspAngleIn.editingFinished)
-        signals.append(self.form.dspAngleOut.editingFinished)
-        signals.append(self.form.dspExtendIn.editingFinished)
-        signals.append(self.form.dspExtendOut.editingFinished)
-        signals.append(self.form.dspOffsetIn.editingFinished)
-        signals.append(self.form.dspOffsetOut.editingFinished)
-        signals.append(self.form.dspThreshold.editingFinished)
-        return signals
-
-    def pageGetFields(self):
-        self.radiusIn.updateProperty()
-        self.radiusOut.updateProperty()
-        self.angleIn.updateProperty()
-        self.angleOut.updateProperty()
-        self.extendIn.updateProperty()
-        self.extendOut.updateProperty()
-        self.offsetIn.updateProperty()
-        self.offsetOut.updateProperty()
-        self.threshold.updateProperty()
+        self.connectWidget("LeadIn", self.form.groupBoxIn, signal="toggled")
+        self.connectWidget("LeadOut", self.form.groupBoxOut, signal="toggled")
+        self.connectWidget("InvertIn", self.form.chkInvertDirectionIn, signal="checkStateChanged")
+        self.connectWidget("InvertOut", self.form.chkInvertDirectionOut, signal="checkStateChanged")
+        self.connectWidget("RapidPlunge", self.form.chkRapidPlunge, signal="checkStateChanged")
 
     def pageRegisterSignalHandlers(self):
-        for signal in self.getSignalsForUpdate():
-            signal.connect(self.pageGetFields)
+        self.form.cboStyleIn.currentIndexChanged.connect(self.updateVisibility)
+        self.form.cboStyleOut.currentIndexChanged.connect(self.updateVisibility)
 
-    def updateLeadVisibility(self, style, inout):
-        if inout == "in":
-            angleField = self.form.dspAngleIn
-            angleLabel = self.form.labelAngleIn
-            extendField = self.form.dspExtendIn
-            extendLabel = self.form.labelExtendIn
-            invertWidget = self.form.chkInvertDirectionIn
-            offsetField = self.form.dspOffsetIn
-            offsetLabel = self.form.labelOffsetIn
-            radiusField = self.form.dspRadiusIn
-            radiusLabel = self.form.labelRadiusIn
-        else:
-            angleField = self.form.dspAngleOut
-            angleLabel = self.form.labelAngleOut
-            extendField = self.form.dspExtendOut
-            extendLabel = self.form.labelExtendOut
-            invertWidget = self.form.chkInvertDirectionOut
-            offsetField = self.form.dspOffsetOut
-            offsetLabel = self.form.labelOffsetOut
-            radiusField = self.form.dspRadiusOut
-            radiusLabel = self.form.labelRadiusOut
+    def updateVisibility(self):
+        for suffix in ("In", "Out"):
+            style = getattr(self.obj, "Style" + suffix)
+            for prop in ("Angle", "Extend", "Invert", "Offset", "Radius"):
+                label = "label" + prop + suffix
+                if style in hideModes[prop]:
+                    if hasattr(self.form, label):
+                        getattr(self.form, label).hide()
+                    self.getWidgetByProp(prop + suffix).hide()
+                else:
+                    if hasattr(self.form, label):
+                        getattr(self.form, label).show()
+                    self.getWidgetByProp(prop + suffix).show()
 
-        # Angle
-        if style in hideModes["Angle"]:
-            angleField.hide()
-            angleLabel.hide()
-        else:
-            angleField.show()
-            angleLabel.show()
-
-        # Extend
-        if style in hideModes["Extend"]:
-            extendField.hide()
-            extendLabel.hide()
-        else:
-            extendField.show()
-            extendLabel.show()
-
-        # Invert Direction
-        if style in hideModes["Invert"]:
-            invertWidget.hide()
-        else:
-            invertWidget.show()
-
-        # Offset
-        if style in hideModes["Offset"]:
-            offsetField.hide()
-            offsetLabel.hide()
-        else:
-            offsetField.show()
-            offsetLabel.show()
-
-        # Radius
-        if style in hideModes["Radius"]:
-            radiusField.hide()
-            radiusLabel.hide()
-        else:
-            radiusField.show()
-            radiusLabel.show()
-
-        # Dynamic label for Radius/Length
-        if style in ("Arc", "Arc3d", "ArcZ", "ArcZFollow", "Helix"):
-            radiusLabel.setText("Radius")
-        else:
-            radiusLabel.setText("Length")
-
-    def updateLeadInVisibility(self):
-        style = self.form.cboStyleIn.currentText()
-        self.updateLeadVisibility(style, "in")
-
-    def updateLeadOutVisibility(self):
-        style = self.form.cboStyleOut.currentText()
-        self.updateLeadVisibility(style, "out")
+            # Dynamic label for Radius/Length
+            if style in ("Arc", "Arc3d", "ArcZ", "ArcZFollow", "Helix"):
+                getattr(self.form, "labelRadius" + suffix).setText("Radius")
+            else:
+                getattr(self.form, "labelRadius" + suffix).setText("Length")
 
 
 class ViewProviderDressup(PathDressupGui.ViewProvider):

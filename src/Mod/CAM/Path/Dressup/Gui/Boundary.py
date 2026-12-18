@@ -59,10 +59,11 @@ class TaskPanel(SimpleEditPanel):
         self.setupWidgets()
         self.updateStockEditor(-1, False)
         self.form.stock.currentIndexChanged.connect(self.updateStockEditor)
-        self.setFields()
+        self.setFields(blockSignals=True)
 
     def setupWidgets(self):
-        self.connectWidget("Inside", self.form.stockInside)
+        self.connectWidget("Inside", self.form.stockInside, signal="checkStateChanged")
+        self.connectWidget("RetractThreshold", self.form.retractThreshold, signal="editingFinished")
 
     def cleanup(self, gui):
         if gui and self.obj in FreeCAD.ActiveDocument.Objects and self.obj.Stock:

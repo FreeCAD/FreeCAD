@@ -29,7 +29,6 @@ from PySide.QtCore import QT_TRANSLATE_NOOP
 import Path
 import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
-from Path.Base.Gui.Util import QuantitySpinBox
 
 D = LazyLoader("DraftVecUtils", globals(), "DraftVecUtils")
 
@@ -490,37 +489,12 @@ class TaskPanel(SimpleEditPanel):
 
     def setupUi(self):
         self.setupWidgets()
-        self.setFields()
-        self.pageRegisterSignalHandlers()
+        self.setFields(blockSignals=True)
 
     def setupWidgets(self):
-        self.filterAngle = QuantitySpinBox(
-            self.form.filterAngle, self.obj, "filterAngle", setToolTip=True
-        )
-        self.offset = QuantitySpinBox(self.form.offset, self.obj, "offset", setToolTip=True)
-        self.pivotHeight = QuantitySpinBox(
-            self.form.pivotHeight, self.obj, "pivotheight", setToolTip=True
-        )
-
-        self.filterAngle.updateWidget()
-        self.offset.updateWidget()
-        self.pivotHeight.updateWidget()
-
-    def getSignalsForUpdate(self):
-        signals = []
-        signals.append(self.form.filterAngle.editingFinished)
-        signals.append(self.form.offset.editingFinished)
-        signals.append(self.form.pivotHeight.editingFinished)
-        return signals
-
-    def pageGetFields(self):
-        self.filterAngle.updateProperty()
-        self.offset.updateProperty()
-        self.pivotHeight.updateProperty()
-
-    def pageRegisterSignalHandlers(self):
-        for signal in self.getSignalsForUpdate():
-            signal.connect(self.pageGetFields)
+        self.connectWidget("filterAngle", self.form.filterAngle, signal="editingFinished")
+        self.connectWidget("offset", self.form.offset, signal="editingFinished")
+        self.connectWidget("pivotheight", self.form.pivotHeight, signal="editingFinished")
 
 
 class ViewProviderDressup(PathDressupGui.ViewProvider):

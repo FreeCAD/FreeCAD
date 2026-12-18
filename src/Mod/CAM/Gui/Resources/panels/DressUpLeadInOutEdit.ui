@@ -202,9 +202,6 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
-       <property name="toolTip">
-        <string>Plunge at rapid speed</string>
-       </property>
        <property name="text">
         <string>Rapid plunge</string>
        </property>

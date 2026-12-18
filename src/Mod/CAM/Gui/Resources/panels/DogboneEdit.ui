@@ -66,7 +66,7 @@
         <widget class="QComboBox" name="incisionCombo"/>
        </item>
        <item row="3" column="1">
-        <widget class="QDoubleSpinBox" name="custom">
+        <widget class="Gui::QuantitySpinBox" name="custom">
          <property name="enabled">
           <bool>false</bool>
          </property>
@@ -101,6 +101,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Gui::QuantitySpinBox</class>
+   <extends>QWidget</extends>
+   <header>Gui/QuantitySpinBox.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

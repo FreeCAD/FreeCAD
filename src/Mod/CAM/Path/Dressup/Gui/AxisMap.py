@@ -30,7 +30,6 @@ import Path
 import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
 import Path.Post.Utils as PostUtils
-from Path.Base.Gui.Util import QuantitySpinBox
 from Path.Main.Workplane import zeroPlacement
 
 if False:
@@ -201,17 +200,12 @@ class TaskPanel(SimpleEditPanel):
 
     def setupUi(self):
         self.setupWidgets()
-        self.setFields()
+        self.setFields(blockSignals=True)
 
     def setupWidgets(self):
-        self.connectWidget("Reverse", self.form.reverse)
-        self.connectWidget("AxisMap", self.form.axisMap)
-        self.radius = QuantitySpinBox(self.form.radius, self.obj, "Radius", setToolTip=True)
-        self.radius.updateWidget()
-        self.form.radius.editingFinished.connect(self.pageGetFields)
-
-    def pageGetFields(self):
-        self.radius.updateProperty()
+        self.connectWidget("AxisMap", self.form.axisMap, signal="currentIndexChanged")
+        self.connectWidget("Radius", self.form.radius, signal="editingFinished")
+        self.connectWidget("Reverse", self.form.reverse, signal="checkStateChanged")
 
 
 class ViewProviderDressup(PathDressupGui.ViewProvider):
