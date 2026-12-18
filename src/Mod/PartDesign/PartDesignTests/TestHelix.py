@@ -779,6 +779,139 @@ class TestHelix(unittest.TestCase):
                 places=2,
             )
 
+    @staticmethod
+    def createPolygonSketch(body, plane, points):
+        sketch = body.newObject("Sketcher::SketchObject", "PolygonSketch")
+        sketch.AttachmentSupport = (plane, [""])
+        sketch.MapMode = "FlatFace"
+        for start, end in zip(points, points[1:] + points[:1]):
+            sketch.addGeometry(Part.LineSegment(FreeCAD.Vector(*start, 0), FreeCAD.Vector(*end, 0)))
+        for index in range(len(points)):
+            sketch.addConstraint(
+                Sketcher.Constraint("Coincident", index, 2, (index + 1) % len(points), 1)
+            )
+        return sketch
+
+    def assertSingleValidSolid(self, feature):
+        self.assertNotIn("Invalid", feature.State)
+        self.assertTrue(feature.Shape.isValid())
+        self.assertEqual(len(feature.Shape.Solids), 1)
+
+    def testThreadProfileTouchingTubeWallFusesWithTube(self):
+        """A thread whose flank lies on the tube wall merges into one solid with the tube.
+
+        The coincident flank and wall are approximated differently by the sweep and the pad, so
+        the fusion relies on the helix tolerance and the boolean fuzzy value.
+        """
+        threadArea = 0.5 * 1.2 * 1.4
+        tubeVolume = pi * (25**2 - 23**2) * 20
+        # The thread profile is a triangle with its 1.4 mm base on the tube wall at r = 25.
+        # An overlapping profile only adds the part outside the wall, a similar triangle.
+        for profileRadius, profileZ in ((25, 0), (25, 1), (24.9, 0), (24.9, 1)):
+            with self.subTest(profileRadius=profileRadius, profileZ=profileZ):
+                body = self.Doc.addObject("PartDesign::Body", "TubeBody")
+                tubeSketch = body.newObject("Sketcher::SketchObject", "TubeSketch")
+                tubeSketch.AttachmentSupport = (body.Origin.OriginFeatures[3], [""])
+                tubeSketch.MapMode = "FlatFace"
+                for radius in (25, 23):
+                    tubeSketch.addGeometry(
+                        Part.Circle(FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), radius)
+                    )
+                tube = body.newObject("PartDesign::Pad", "Tube")
+                tube.Profile = tubeSketch
+                tube.Length = 20
+                threadSketch = self.createPolygonSketch(
+                    body,
+                    body.Origin.OriginFeatures[4],
+                    [
+                        (profileRadius, profileZ),
+                        (profileRadius + 1.2, profileZ + 0.7),
+                        (profileRadius, profileZ + 1.4),
+                    ],
+                )
+                thread = body.newObject("PartDesign::AdditiveHelix", "Thread")
+                thread.Profile = threadSketch
+                thread.ReferenceAxis = (threadSketch, ["V_Axis"])
+                thread.Mode = 0
+                thread.Pitch = 2.0283
+                thread.Height = 3 * 2.0283
+                self.Doc.recompute()
+
+                self.assertSingleValidSolid(thread)
+                protrusion = (profileRadius + 1.2 - 25) / 1.2
+                protrudingArea = threadArea * protrusion**2
+                protrudingCentroid = 25 + (profileRadius + 1.2 - 25) / 3
+                expected = tubeVolume + 3 * protrudingArea * 2 * pi * protrudingCentroid
+                self.assertAlmostEqual(thread.Shape.Volume, expected, delta=expected * 1e-5)
+
+    def testThreadOnRimOfLargeDisc(self):
+        """A thread profile touching the rim of a disc up to 250 km across."""
+        triangle = [(125, 0), (128.171392, 1.834757), (125, 3.3130995)]
+        area = 0.5 * 3.3130995 * (128.171392 - 125)
+        centroid = (125 + 125 + 128.171392) / 3
+        expected = pi * 125**2 * 10 + 1.5 * area * 2 * pi * centroid
+        # Without subTest the first failing scale ends the test: the largest one can hang.
+        for exponent in (0, 3, 6):
+            scale = 10**exponent
+            body = self.Doc.addObject("PartDesign::Body", "DiscBody")
+            discSketch = body.newObject("Sketcher::SketchObject", "DiscSketch")
+            discSketch.AttachmentSupport = (body.Origin.OriginFeatures[3], [""])
+            discSketch.MapMode = "FlatFace"
+            discSketch.addGeometry(
+                Part.Circle(FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), 125 * scale)
+            )
+            disc = body.newObject("PartDesign::Pad", "Disc")
+            disc.Profile = discSketch
+            disc.Length = 10 * scale
+            threadSketch = self.createPolygonSketch(
+                body,
+                body.Origin.OriginFeatures[4],
+                [(x * scale, z * scale) for x, z in triangle],
+            )
+            thread = body.newObject("PartDesign::AdditiveHelix", "Thread")
+            thread.Profile = threadSketch
+            thread.ReferenceAxis = (threadSketch, ["V_Axis"])
+            thread.Mode = 0
+            thread.Pitch = 4 * scale
+            thread.Height = 6 * scale
+            self.Doc.recompute()
+
+            message = f"scale 1e{exponent}"
+            self.assertNotIn("Invalid", thread.State, message)
+            self.assertTrue(thread.Shape.isValid(), message)
+            self.assertEqual(len(thread.Shape.Solids), 1, message)
+            self.assertAlmostEqual(
+                thread.Shape.Volume / scale**3, expected, delta=expected * 1e-5, msg=message
+            )
+            self.assertAlmostEqual(thread.Shape.BoundBox.ZMax / scale, 10, places=5, msg=message)
+
+    def testPadOnHelixEndFaceFusesWithHelix(self):
+        """A pad sketched on the end face of a twisted prism fuses with it into one solid."""
+        # A square centered on the axis maps onto itself after every quarter turn.
+        square = [(-10, -10), (10, -10), (10, 10), (-10, 10)]
+        for pitch in (200, 100, 50):
+            with self.subTest(pitch=pitch):
+                body = self.Doc.addObject("PartDesign::Body", "TwistBody")
+                xyPlane = body.Origin.OriginFeatures[3]
+                helixSketch = self.createPolygonSketch(body, xyPlane, square)
+                helix = body.newObject("PartDesign::AdditiveHelix", "Twist")
+                helix.Profile = helixSketch
+                helix.ReferenceAxis = (helixSketch, ["N_Axis"])
+                helix.Mode = 0
+                helix.Pitch = pitch
+                helix.Height = 50
+                padSketch = self.createPolygonSketch(body, xyPlane, square)
+                padSketch.AttachmentOffset.Base = FreeCAD.Vector(0, 0, 50)
+                pad = body.newObject("PartDesign::Pad", "Pad")
+                pad.Profile = padSketch
+                pad.Length = 50
+                self.Doc.recompute()
+
+                self.assertSingleValidSolid(helix)
+                self.assertAlmostEqual(helix.Shape.Volume, 20 * 20 * 50, delta=0.1)
+                self.assertSingleValidSolid(pad)
+                self.assertAlmostEqual(pad.Shape.Volume, 20 * 20 * 100, delta=0.1)
+
     def testCone(self):
         """Test helix following a cone"""
         body = self.Doc.addObject("PartDesign::Body", "ConeBody")
