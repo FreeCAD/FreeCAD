@@ -56,6 +56,7 @@
 #include <Base/Console.h>
 #include <Base/Converter.h>
 #include <Base/ServiceProvider.h>
+#include <Base/Tools.h>
 #include <Base/Vector3D.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
@@ -611,6 +612,7 @@ ViewProviderSketch::ViewProviderSketch()
         "Visibility automation",
         (App::PropertyType)(App::Prop_ReadOnly),
         "Object that handles hiding and showing other objects when entering/leaving sketch.");
+    TempoVis.setStatus(App::Property::NoModify, true);
     ADD_PROPERTY_TYPE(
         HideDependent,
         (true),
@@ -4338,6 +4340,15 @@ bool ViewProviderSketch::setEdit(int ModNum)
     // property to be updated with the solver information, including solver extensions, and triggers
     // a draw(true) via ViewProvider::UpdateData.
     try {
+        // Opening a sketch must not mark the document as modified: updating the
+        // solver geometry and fully-constrained state is a view/derived refresh.
+        Base::ObjectStatusLocker<App::Property::Status, App::Property> geometryGuard(
+            App::Property::NoModify,
+            &getSketchObject()->Geometry);
+        Base::ObjectStatusLocker<App::Property::Status, App::Property> fullyConstrainedGuard(
+            App::Property::NoModify,
+            &getSketchObject()->FullyConstrained);
+
         getSketchObject()->solve(true);
 
         // Enable solver initial solution update while dragging.
