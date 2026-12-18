@@ -110,17 +110,17 @@ class TaskPanel(SimpleEditPanel):
 
     def setupUi(self):
         self.setupWidgets()
-        self.setFields()
+        self.setFields(blockSignals=True)
         self.obj.Proxy.execute(self.obj)
         self.updateUI()
         self.viewProvider.showMarkers(True)
         self.pageRegisterSignalHandlers()
 
     def setupWidgets(self):
-        self.connectWidget("Style", self.form.styleCombo)
-        self.connectWidget("Side", self.form.sideCombo)
-        self.connectWidget("Incision", self.form.incisionCombo)
-        self.connectWidget("Custom", self.form.custom)
+        self.connectWidget("Style", self.form.styleCombo, signal="currentIndexChanged")
+        self.connectWidget("Side", self.form.sideCombo, signal="currentIndexChanged")
+        self.connectWidget("Incision", self.form.incisionCombo, signal="currentIndexChanged")
+        self.connectWidget("Custom", self.form.custom, signal="editingFinished")
 
     def cleanup(self, gui):
         self.viewProvider.showMarkers(False)
