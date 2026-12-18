@@ -25,5 +25,6 @@ std::vector<Base::Placement> LinkArrayPath::getElementPlacements()
 
 void LinkArrayPath::setPathLinkScope()
 {
+    Reference.setScope(App::LinkScope::Global);
     Path.setScope(App::LinkScope::Global);
 }

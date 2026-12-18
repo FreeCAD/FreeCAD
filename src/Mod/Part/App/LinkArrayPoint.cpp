@@ -25,5 +25,6 @@ std::vector<Base::Placement> LinkArrayPoint::getElementPlacements()
 
 void LinkArrayPoint::setPointObjectLinkScope()
 {
+    Reference.setScope(App::LinkScope::Global);
     PointObject.setScope(App::LinkScope::Global);
 }

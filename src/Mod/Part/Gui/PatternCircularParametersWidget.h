@@ -38,6 +38,7 @@ public:
     );
     void updateUI();
     void applyQuantitySpinboxes() const;
+    QComboBox* referenceCombo() const;
     bool startAtShape() const;
     bool flipBinormalAxis() const;
 

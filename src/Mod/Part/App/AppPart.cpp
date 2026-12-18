@@ -103,6 +103,7 @@
 #include "LinkArrayPath.h"
 #include "LinkArrayPolar.h"
 #include "LinkArrayPoint.h"
+#include "PatternReferenceExtension.h"
 #include "PointPatternExtension.h"
 #include "PolarPatternExtension.h"
 #include "PathPatternExtension.h"
@@ -460,6 +461,7 @@ PyMOD_INIT_FUNC(Part)
     Part::PreviewExtension      ::init();
     Part::PreviewExtensionPython::init();
     Part::PrismExtension        ::init();
+    Part::PatternReferenceExtension::init();
     Part::CircularPatternExtension::init();
     Part::LinearPatternExtension::init();
     Part::PolarPatternExtension ::init();

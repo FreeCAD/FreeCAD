@@ -29,6 +29,9 @@
 #include <Precision.hxx>
 #include <format>
 
+#include <QComboBox>
+#include <QStandardItemModel>
+
 #include <App/Document.h>
 #include <App/DocumentObject.h>
 #include <Base/Console.h>
@@ -36,8 +39,13 @@
 #include <Gui/Command.h>
 #include <Gui/Application.h>
 #include <Gui/Macro.h>
+#include <Gui/PointMarkers.h>
+#include <Gui/Inventor/MarkerBitmaps.h>
+#include "PatternInstanceControls.h"
+#include <Standard_Failure.hxx>
 
 #include <Mod/Part/App/PolarPatternExtension.h>
+#include <Mod/Part/App/PartFeature.h>
 #include <Mod/Part/App/Tools.h>
 
 #include "PatternParametersWidget.h"
@@ -52,6 +60,8 @@ using namespace PartGui;
 
 namespace
 {
+const SbColor referenceColor(1.0F, 0.5F, 0.0F);
+
 std::string patternReferenceCommand(
     const App::DocumentObject* object,
     const std::vector<std::string>& subnames
@@ -171,6 +181,7 @@ void TaskPatternParameters::setupCircularPatternParameterUI(
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(circularParametersWidget);
+    setupReferenceCombo(circularParametersWidget->referenceCombo(), signalContext);
 
     fillDirectionCombo(
         circularParametersWidget->getAxisWidget()->dirLinks,
@@ -191,36 +202,26 @@ void TaskPatternParameters::setupCircularPatternParameterUI(
         flipBinormalAxis
     );
 
-    QObject::connect(
-        circularParametersWidget->getAxisWidget(),
-        &PartGui::PatternReferenceWidget::requestReferenceSelection,
-        signalContext,
-        [this]() {
-            activeDirectionWidget = circularParametersWidget->getAxisWidget();
-            onReferenceSelectionRequested();
-        }
-    );
-    QObject::connect(
-        circularParametersWidget->getBinormalAxisWidget(),
-        &PartGui::PatternReferenceWidget::requestReferenceSelection,
-        signalContext,
-        [this]() {
-            activeDirectionWidget = circularParametersWidget->getBinormalAxisWidget();
-            onReferenceSelectionRequested();
-        }
-    );
-    QObject::connect(
-        circularParametersWidget->getAxisWidget(),
-        &PartGui::PatternReferenceWidget::parametersChanged,
-        signalContext,
-        [this]() { onPatternParametersChanged(); }
-    );
-    QObject::connect(
-        circularParametersWidget->getBinormalAxisWidget(),
-        &PartGui::PatternReferenceWidget::parametersChanged,
-        signalContext,
-        [this]() { onPatternParametersChanged(); }
-    );
+    for (auto* direction :
+         {circularParametersWidget->getAxisWidget(),
+          circularParametersWidget->getBinormalAxisWidget()}) {
+        QObject::connect(
+            direction,
+            &PatternReferenceWidget::requestReferenceSelection,
+            signalContext,
+            [this, direction]() {
+                if (pendingReference) {
+                    cancelPatternSelection();
+                    updateReferenceCombo();
+                }
+                activeDirectionWidget = direction;
+                onReferenceSelectionRequested();
+            }
+        );
+        QObject::connect(direction, &PatternReferenceWidget::parametersChanged, signalContext, [this]() {
+            onPatternParametersChanged();
+        });
+    }
 
     setupUpdateViewTimer(signalContext);
 }
@@ -237,19 +238,19 @@ void TaskPatternParameters::setupPathPatternParameterUI(
     App::PropertyLength* endOffset,
     App::PropertyDistance* cyclicOffset,
     App::PropertyBool* reversePath,
+    App::PropertyBool* projectPoint,
     App::PropertyBool* align,
     App::PropertyLinkSub* tangentAxis,
     App::PropertyBool* flipTangentAxis,
     App::PropertyLinkSub* verticalAxis,
-    App::PropertyBool* flipVerticalAxis,
-    App::PropertyInteger* originPointIndex,
-    App::PropertyBool* relativeToFirst
+    App::PropertyBool* flipVerticalAxis
 )
 {
     pathParametersWidget = new PatternPathParametersWidget(parent);
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(pathParametersWidget);
+    setupReferenceCombo(pathParametersWidget->referenceCombo(), signalContext);
 
     fillDirectionCombo(
         pathParametersWidget->getTangentAxisWidget()->dirLinks,
@@ -271,20 +272,33 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         endOffset,
         cyclicOffset,
         reversePath,
+        projectPoint,
         align,
         tangentAxis,
         flipTangentAxis,
         verticalAxis,
-        flipVerticalAxis,
-        originPointIndex,
-        relativeToFirst
+        flipVerticalAxis
     );
 
+    QObject::connect(
+        pathParametersWidget,
+        &PatternPathParametersWidget::projectPointChanged,
+        signalContext,
+        [this, projectPoint](bool value) {
+            setupPatternTransaction();
+            projectPoint->setValue(value);
+            onPatternParametersChanged();
+        }
+    );
     QObject::connect(
         pathParametersWidget->getPathWidget(),
         &PartGui::PatternReferenceWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pathParametersWidget->getPathWidget();
             onReferenceSelectionRequested();
         }
@@ -294,6 +308,10 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         &PartGui::PatternReferenceWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pathParametersWidget->getTangentAxisWidget();
             onReferenceSelectionRequested();
         }
@@ -303,6 +321,10 @@ void TaskPatternParameters::setupPathPatternParameterUI(
         &PartGui::PatternReferenceWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pathParametersWidget->getVerticalAxisWidget();
             onReferenceSelectionRequested();
         }
@@ -322,8 +344,6 @@ void TaskPatternParameters::setupPointPatternParameterUI(
     QWidget* placeholder,
     QObject* signalContext,
     App::PropertyLinkSub* pointObject,
-    App::PropertyBool* relativeToFirst,
-    App::PropertyInteger* originPointIndex,
     App::PropertyBool* distanceBasedIndex
 )
 {
@@ -331,14 +351,18 @@ void TaskPatternParameters::setupPointPatternParameterUI(
     auto* layout = new QVBoxLayout(placeholder);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(pointParametersWidget);
-    pointParametersWidget
-        ->bindProperty(pointObject, relativeToFirst, originPointIndex, distanceBasedIndex);
+    setupReferenceCombo(pointParametersWidget->referenceCombo(), signalContext);
+    pointParametersWidget->bindProperty(pointObject, distanceBasedIndex);
 
     QObject::connect(
         pointParametersWidget,
         &PatternPointParametersWidget::requestReferenceSelection,
         signalContext,
         [this]() {
+            if (pendingReference) {
+                cancelPatternSelection();
+                updateReferenceCombo();
+            }
             activeDirectionWidget = pointParametersWidget;
             onReferenceSelectionRequested();
         }
@@ -406,8 +430,196 @@ void TaskPatternParameters::bindPatternProperties()
     );
 }
 
+void TaskPatternParameters::updateReferenceMarkers(
+    Gui::View3DInventorViewer* viewer,
+    const Base::Matrix4D& location,
+    PatternInstanceControls* controls
+)
+{
+    auto* pattern = getPatternObject();
+    auto* extension = pattern ? pattern->getExtension<Part::PatternReferenceExtension>() : nullptr;
+    if (controls) {
+        controls->setMarkerPositions({});
+    }
+    if (!viewer || !extension) {
+        markers.reset();
+        return;
+    }
+
+    // An incomplete path or reference is normal while the task is being edited.
+    std::optional<Part::PatternReferenceExtension::Positions> positions;
+    try {
+        positions = extension->getReferencePositions();
+    }
+    catch (const Base::Exception&) {
+    }
+    catch (const Standard_Failure&) {
+    }
+    if (!positions) {
+        markers.reset();
+        return;
+    }
+    if (!markers) {
+        markers = std::make_unique<Gui::PointMarkers>(viewer);
+    }
+    using Gui::Inventor::MarkerBitmaps;
+    std::vector<Gui::PointMarkers::Marker> visibleMarkers;
+    if (positions->target) {
+        visibleMarkers.push_back(
+            {location * positions->target.value(),
+             SbColor(0, 1, 0),
+             MarkerBitmaps::getMarkerIndex("PLUS", 15)}
+        );
+    }
+    visibleMarkers.push_back(
+        {location * positions->reference, referenceColor, Gui::PointMarkers::Cube {14.0F}}
+    );
+    markers->setMarkers(visibleMarkers);
+    if (controls) {
+        std::vector<Base::Vector3d> markerPositions;
+        for (const auto& marker : visibleMarkers) {
+            markerPositions.push_back(marker.position);
+        }
+        controls->setMarkerPositions(markerPositions);
+    }
+}
+
+bool TaskPatternParameters::patternUsesFeatures() const
+{
+    return false;
+}
+
+void TaskPatternParameters::setupReferenceCombo(QComboBox* combo, QObject* context)
+{
+    using Type = Part::PatternReferenceExtension::ReferenceType;
+    referenceCombo = combo;
+    updateReferenceCombo();
+    QObject::connect(combo, &QComboBox::activated, context, [this](int index) {
+        auto* extension = getPatternObject()->getExtension<Part::PatternReferenceExtension>();
+        if (!referenceCombo->itemData(index).isValid()) {
+            cancelPatternSelection();
+            updateReferenceCombo();
+            return;
+        }
+        auto type = static_cast<Type>(referenceCombo->itemData(index).toInt());
+        cancelPatternSelection();
+        if (type == Type::Reference || type == Type::Solid || type == Type::Feature) {
+            pendingReference = type;
+            onReferenceSelectionRequested();
+            updateReferenceCombo();
+            return;
+        }
+        setupPatternTransaction();
+        extension->Reference.setValue(nullptr);
+        extension->setReferenceType(type);
+        updateReferenceCombo();
+        onPatternParametersChanged();
+    });
+}
+
+void TaskPatternParameters::updateReferenceCombo()
+{
+    if (!referenceCombo || !getPatternObject()) {
+        return;
+    }
+    using Type = Part::PatternReferenceExtension::ReferenceType;
+    auto* extension = getPatternObject()->getExtension<Part::PatternReferenceExtension>();
+    const auto current = extension->referenceType();
+    referenceCombo->clear();
+    const auto add = [this](Type type, const QString& text, bool enabled = true) {
+        referenceCombo->addItem(text, static_cast<int>(type));
+        if (!enabled) {
+            auto* model = qobject_cast<QStandardItemModel*>(referenceCombo->model());
+            model->item(referenceCombo->count() - 1)->setEnabled(false);
+        }
+    };
+    add(Type::Reference, tr("Select Reference…"));
+    add(Type::Solid, tr("Select Solid…"));
+    const bool body = extension->ReferenceMode.isPartOf("Feature");
+    if (body) {
+        add(Type::Feature, tr("Select Feature…"));
+    }
+    referenceCombo->insertSeparator(referenceCombo->count());
+    add(Type::Origin, tr("Origin"));
+    if (body) {
+        add(Type::WholeBody, tr("Body center"));
+        add(Type::AllFeatures, tr("Selected features center"), patternUsesFeatures());
+    }
+    else {
+        add(Type::WholeShape, tr("Shape center"));
+    }
+    if (pendingReference) {
+        referenceCombo->addItem(tr("Cancel Selection"));
+        referenceCombo->setCurrentIndex(referenceCombo->findData(static_cast<int>(*pendingReference)));
+    }
+    else if (
+        auto* object = extension->Reference.getValue();
+        object && (current == Type::Feature || current == Type::Solid || current == Type::Reference)
+    ) {
+        auto label = QString::fromUtf8(object->Label.getValue());
+        const auto& names = extension->Reference.getSubValues();
+        if (!names.empty() && !names.front().empty()) {
+            label += QStringLiteral(".") + QString::fromStdString(names.front());
+        }
+        referenceCombo->addItem(label);
+        referenceCombo->setCurrentIndex(referenceCombo->count() - 1);
+    }
+    else {
+        referenceCombo->setCurrentIndex(referenceCombo->findData(static_cast<int>(current)));
+    }
+}
+
+bool TaskPatternParameters::selectPatternReference(App::DocumentObject* object, const std::string& subname)
+{
+    auto* feature = freecad_cast<Part::Feature*>(object);
+    auto* pattern = getPatternObject();
+    if (!pendingReference || !feature || !pattern || object == pattern
+        || object->isInOutListRecursive(pattern)) {
+        return false;
+    }
+
+    std::vector<std::string> names;
+    if (*pendingReference != ReferenceType::Feature) {
+        const auto& shape = feature->Shape.getShape();
+        auto selected = subname.empty() ? shape.getShape() : shape.getSubShape(subname.c_str(), true);
+        if (selected.IsNull()) {
+            return false;
+        }
+        const auto kind = selected.ShapeType();
+        if (*pendingReference == ReferenceType::Solid) {
+            if (kind == TopAbs_SOLID) {
+                names.emplace_back(subname.empty() ? "Solid1" : subname);
+            }
+            else if (kind == TopAbs_FACE || kind == TopAbs_EDGE) {
+                const auto solids = shape.findAncestors(selected, TopAbs_SOLID);
+                if (solids.size() != 1 || solids.front() <= 0) {
+                    return false;
+                }
+                names.emplace_back("Solid" + std::to_string(solids.front()));
+            }
+            else {
+                return false;
+            }
+        }
+        else if (kind == TopAbs_VERTEX || kind == TopAbs_EDGE || kind == TopAbs_FACE) {
+            names.push_back(subname);
+        }
+        else {
+            return false;
+        }
+    }
+
+    setupPatternTransaction();
+    auto* extension = pattern->getExtension<Part::PatternReferenceExtension>();
+    extension->Reference.setValue(object, names);
+    extension->setReferenceType(*pendingReference);
+    pendingReference.reset();
+    return true;
+}
+
 void TaskPatternParameters::updatePatternParameterUI()
 {
+    updateReferenceCombo();
     if (parametersWidget) {
         parametersWidget->updateUI();
     }
@@ -475,11 +687,21 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         return;
     }
 
+    if (auto* extension = pattern->getExtension<Part::PatternReferenceExtension>()) {
+        const auto& ref = extension->Reference;
+        FCMD_OBJ_CMD(
+            pattern,
+            "Reference = " << patternReferenceCommand(ref.getValue(), ref.getSubValues())
+        );
+        FCMD_OBJ_CMD(pattern, "ReferenceMode = " << extension->ReferenceMode.getValue());
+    }
+
     if (pathParametersWidget) {
         std::vector<std::string> subnames;
         App::DocumentObject* object = nullptr;
         pathParametersWidget->getPath(object, subnames);
         FCMD_OBJ_CMD(pattern, "Path = " << patternReferenceCommand(object, subnames));
+        FCMD_OBJ_CMD(pattern, "ProjectPoint = " << pathParametersWidget->getProjectPoint());
         pathParametersWidget->getTangentAxisWidget()->getAxis(object, subnames);
         std::string direction = buildDirectionReferencePythonString(object, subnames);
         FCMD_OBJ_CMD(pattern, "TangentAxis = " << direction.c_str());
@@ -488,8 +710,6 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         direction = buildDirectionReferencePythonString(object, subnames);
         FCMD_OBJ_CMD(pattern, "VerticalAxis = " << direction.c_str());
         FCMD_OBJ_CMD(pattern, "FlipVerticalAxis = " << pathParametersWidget->getFlipVerticalAxis());
-        FCMD_OBJ_CMD(pattern, "RelativeToFirst = " << pathParametersWidget->getRelativeToFirst());
-        FCMD_OBJ_CMD(pattern, "OriginPointIndex = " << pathParametersWidget->getOriginPointIndex());
         pathParametersWidget->applyQuantitySpinboxes();
         return;
     }
@@ -499,8 +719,6 @@ void TaskPatternParameters::applyPatternParameters(App::DocumentObject* pattern)
         std::vector<std::string> subnames;
         pointParametersWidget->getPointObject(object, subnames);
         FCMD_OBJ_CMD(pattern, "PointObject = " + patternReferenceCommand(object, subnames));
-        FCMD_OBJ_CMD(pattern, "RelativeToFirst = " << pointParametersWidget->getRelativeToFirst());
-        FCMD_OBJ_CMD(pattern, "OriginPointIndex = " << pointParametersWidget->getOriginPointIndex());
         FCMD_OBJ_CMD(pattern, "DistanceBasedIndex = " << pointParametersWidget->getDistanceBasedIndex());
         return;
     }
@@ -676,6 +894,7 @@ PatternReferenceWidget* TaskPatternParameters::getActiveDirectionWidget() const
 void TaskPatternParameters::clearActiveDirectionWidget()
 {
     activeDirectionWidget = nullptr;
+    pendingReference.reset();
 }
 
 Base::Vector3d TaskPatternParameters::getPatternStartPoint() const

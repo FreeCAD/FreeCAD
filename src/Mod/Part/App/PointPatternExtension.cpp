@@ -21,7 +21,7 @@
 
 using namespace Part;
 
-EXTENSION_PROPERTY_SOURCE(Part::PointPatternExtension, App::DocumentObjectExtension)
+EXTENSION_PROPERTY_SOURCE(Part::PointPatternExtension, Part::PatternReferenceExtension)
 
 PointPatternExtension::PointPatternExtension()
 {
@@ -34,27 +34,12 @@ PointPatternExtension::PointPatternExtension()
         "Sketch or shape object whose vertices define the pattern positions."
     );
     EXTENSION_ADD_PROPERTY_TYPE(
-        RelativeToFirst,
-        (false),
-        "PointPattern",
-        App::Prop_None,
-        "Moves all transformations relative to the first one."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
-        OriginPointIndex,
-        (0),
-        "PointPattern",
-        App::Prop_None,
-        "The origin point index, used for the identity transformation."
-    );
-    EXTENSION_ADD_PROPERTY_TYPE(
         DistanceBasedIndex,
         (false),
         "PointPattern",
         App::Prop_None,
         "Orders points by increasing distance to the coordinate origin."
     );
-    updatePropertyStatus();
 }
 
 bool PointPatternExtension::identityTransformSuppressed() const
@@ -62,7 +47,22 @@ bool PointPatternExtension::identityTransformSuppressed() const
     return true;
 }
 
+std::optional<PatternReferenceExtension::Positions> PointPatternExtension::getReferencePositions() const
+{
+    if (!PointObject.getValue()) {
+        return std::nullopt;
+    }
+    Positions positions;
+    evaluatePattern(&positions);
+    return positions;
+}
+
 std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
+{
+    return evaluatePattern(nullptr);
+}
+
+std::list<gp_Trsf> PointPatternExtension::evaluatePattern(Positions* positions) const
 {
     if (!PointObject.getValue()) {
         return {};
@@ -78,11 +78,6 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         throw Base::ValueError("Point object shape is empty");
     }
 
-    // Vertex positions already include the point object's local Placement so only the object's
-    // parent transform needs to be applied
-    const Base::Placement pointParentGlobal = feature->globalPlacement()
-        * feature->Placement.getValue().inverse();
-
     const auto* target = getExtendedObject();
     Base::Placement targetGlobal = App::GeoFeature::getGlobalPlacement(target);
     // Link arrays apply their own placement to the generated elements.
@@ -90,6 +85,18 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         targetGlobal = targetGlobal * array->Placement.getValue().inverse();
     }
 
+    const gp_Pnt coordinateOrigin(0.0, 0.0, 0.0);
+    const gp_Pnt reference = referencePoint(targetGlobal).value_or(coordinateOrigin);
+    if (positions) {
+        // The point order determines suppression indices, not a distinguished target.
+        *positions = Positions {Base::convertTo<Base::Vector3d>(reference), std::nullopt};
+        return {};
+    }
+
+    // Vertex positions already include the point object's local Placement so only the object's
+    // parent transform needs to be applied
+    const Base::Placement pointParentGlobal = feature->globalPlacement()
+        * feature->Placement.getValue().inverse();
     const gp_Trsf pointToTarget = Base::convertTo<gp_Trsf>(targetGlobal.inverse() * pointParentGlobal);
 
     std::vector<gp_Pnt> points;
@@ -115,8 +122,6 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         throw Base::ValueError("Point object does not contain vertices");
     }
 
-    const gp_Pnt coordinateOrigin(0.0, 0.0, 0.0);
-
     if (DistanceBasedIndex.getValue()) {
         std::stable_sort(
             points.begin(),
@@ -127,19 +132,10 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
         );
     }
 
-    const bool relative = RelativeToFirst.getValue();
-
-    const auto originIndex = relative
-        ? ((OriginPointIndex.getValue() % points.size()) + points.size()) % points.size()
-        : 0;
-
-    const gp_Pnt origin = relative ? points[static_cast<std::size_t>(originIndex)] : coordinateOrigin;
-
     std::list<gp_Trsf> transformations;
-
     for (const auto& point : points) {
         gp_Trsf transform;
-        transform.SetTranslation(gp_Vec(origin, point));
+        transform.SetTranslation(gp_Vec(reference, point));
         transformations.push_back(transform);
     }
 
@@ -148,20 +144,6 @@ std::list<gp_Trsf> PointPatternExtension::calculateTransformations() const
 
 short PointPatternExtension::extensionMustExecute()
 {
-    return PointObject.isTouched() || OriginPointIndex.isTouched() || RelativeToFirst.isTouched()
-        || DistanceBasedIndex.isTouched();
-}
-
-void PointPatternExtension::extensionOnChanged(const App::Property* prop)
-{
-    if (prop == &RelativeToFirst) {
-        updatePropertyStatus();
-    }
-    App::DocumentObjectExtension::extensionOnChanged(prop);
-}
-
-void PointPatternExtension::updatePropertyStatus()
-{
-    OriginPointIndex.setStatus(App::Property::Hidden, !RelativeToFirst.getValue());
-    DistanceBasedIndex.setStatus(App::Property::Hidden, !RelativeToFirst.getValue());
+    return PointObject.isTouched() || DistanceBasedIndex.isTouched()
+        || PatternReferenceExtension::extensionMustExecute();
 }

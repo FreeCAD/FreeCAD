@@ -135,16 +135,6 @@
      </property>
     </widget>
    </item>
-   <item row="14" column="0">
-    <widget class="QLabel" name="originPointIndexLabel">
-     <property name="text">
-      <string>Origin point index</string>
-     </property>
-    </widget>
-   </item>
-   <item row="14" column="1">
-    <widget class="QSpinBox" name="originPointIndex"/>
-   </item>
    <item row="6" column="0">
     <widget class="QLabel" name="cyclicOffsetLabel">
      <property name="text">
@@ -156,9 +146,25 @@
     <widget class="Gui::QuantitySpinBox" name="cyclicOffset" native="true"/>
    </item>
    <item row="13" column="0">
-    <widget class="QCheckBox" name="relativeToFirst">
+    <widget class="QLabel" name="referenceLabel">
      <property name="text">
-      <string>Relative to first</string>
+      <string>Reference</string>
+     </property>
+     <property name="buddy">
+      <cstring>referenceCombo</cstring>
+     </property>
+    </widget>
+   </item>
+   <item row="13" column="1">
+    <widget class="QComboBox" name="referenceCombo"/>
+   </item>
+   <item row="14" column="0" colspan="2">
+    <widget class="QCheckBox" name="projectPoint">
+     <property name="toolTip">
+      <string>Keeps the offset between the reference point and the closest point on the path</string>
+     </property>
+     <property name="text">
+      <string>Project point</string>
      </property>
     </widget>
    </item>

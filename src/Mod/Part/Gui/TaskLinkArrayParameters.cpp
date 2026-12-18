@@ -256,13 +256,12 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
             &path->EndOffset,
             &path->CyclicOffset,
             &path->ReversePath,
+            &path->ProjectPoint,
             &path->Align,
             &path->TangentAxis,
             &path->FlipTangentAxis,
             &path->VerticalAxis,
-            &path->FlipVerticalAxis,
-            &path->OriginPointIndex,
-            &path->RelativeToFirst
+            &path->FlipVerticalAxis
         );
         setupInstanceControls(viewer);
         return;
@@ -274,8 +273,6 @@ TaskLinkArrayParameters::TaskLinkArrayParameters(
             ui->parametersWidgetPlaceholder,
             this,
             &point->PointObject,
-            &point->RelativeToFirst,
-            &point->OriginPointIndex,
             &point->DistanceBasedIndex
         );
         setupInstanceControls(viewer);
@@ -512,6 +509,11 @@ void TaskLinkArrayParameters::updateInstanceControls()
         return;
     }
 
+    updateReferenceMarkers(
+        instanceControlsViewer,
+        getArrayPlacement().toMatrix(),
+        instanceControls.get()
+    );
     const auto elements = array->ElementList.getValues();
     if (instanceControlCenters.size() != elements.size()) {
         instanceControlCenters.resize(elements.size());
@@ -766,6 +768,13 @@ void TaskLinkArrayParameters::transformPolarPatternAxis(gp_Ax2& axis) const
     }
 }
 
+void TaskLinkArrayParameters::cancelPatternSelection()
+{
+    if (referenceSelectionMode) {
+        exitReferenceSelectionMode();
+    }
+}
+
 void TaskLinkArrayParameters::onReferenceSelectionRequested()
 {
     enterReferenceSelectionMode();
@@ -781,6 +790,12 @@ void TaskLinkArrayParameters::enterReferenceSelectionMode()
     attachSelection();
     Gui::Selection().clearSelection();
     const QString message = [this]() {
+        if (pendingReference == ReferenceType::Solid) {
+            return tr("Select a face or edge of the reference solid");
+        }
+        if (pendingReference == ReferenceType::Reference) {
+            return tr("Select a reference vertex, edge or face");
+        }
         if (array->isDerivedFrom<Part::LinkArrayPath>()) {
             return tr("Select connected path edges");
         }
@@ -851,6 +866,14 @@ void TaskLinkArrayParameters::onSelectionChanged(const Gui::SelectionChanges& ms
     }
 
     subNames = cleanSubNames(std::move(subNames));
+    if (pendingReference) {
+        if (selectPatternReference(obj, subNames.empty() ? "" : subNames.front())) {
+            exitReferenceSelectionMode();
+            recomputePatternFeature();
+            updatePatternParameterUI();
+        }
+        return;
+    }
 
     setupPatternTransaction();
     App::PropertyLinkSub* reference = nullptr;
