@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include <variant>
 #include <vector>
 
 #include <Inventor/SbColor.h>
@@ -10,21 +11,25 @@
 #include <Base/Vector3D.h>
 #include <FCGlobal.h>
 
-class SoAnnotation;
-
 namespace Gui
 {
+class So3DAnnotation;
 class View3DInventorViewer;
 
 /// Non-pickable markers in scene coordinates, scoped to one viewer and edit session.
 class GuiExport PointMarkers
 {
 public:
+    struct Cube
+    {
+        float edgePixels;
+    };
+
     struct Marker
     {
         Base::Vector3d position;
         SbColor color;
-        int symbol;
+        std::variant<int, Cube> symbol;
     };
 
     explicit PointMarkers(View3DInventorViewer* viewer);
@@ -36,7 +41,7 @@ public:
 
 private:
     QPointer<View3DInventorViewer> viewer;
-    SoAnnotation* root;
+    So3DAnnotation* root;
 };
 
 }  // namespace Gui

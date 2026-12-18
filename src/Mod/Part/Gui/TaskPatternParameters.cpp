@@ -60,6 +60,8 @@ using namespace PartGui;
 
 namespace
 {
+const SbColor referenceColor(1.0F, 0.5F, 0.0F);
+
 std::string patternReferenceCommand(
     const App::DocumentObject* object,
     const std::vector<std::string>& subnames
@@ -470,9 +472,7 @@ void TaskPatternParameters::updateReferenceMarkers(
         );
     }
     visibleMarkers.push_back(
-        {location * positions->reference,
-         SbColor(1, 1, 0),
-         MarkerBitmaps::getMarkerIndex("SQUARE_LINE", 20)}
+        {location * positions->reference, referenceColor, Gui::PointMarkers::Cube {14.0F}}
     );
     markers->setMarkers(visibleMarkers);
     if (controls) {

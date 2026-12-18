@@ -322,18 +322,22 @@ class TestPatternReferences(unittest.TestCase):
 
         viewer = Gui.activeDocument().activeView().getViewer()
         search = coin.SoSearchAction()
-        search.setType(coin.SoMarkerSet.getClassTypeId())
+        search.setType(coin.SoAnnotation.getClassTypeId())
         search.setInterest(coin.SoSearchAction.ALL)
         search.apply(viewer.getSoRenderManager().getSceneGraph())
+        scaleType = coin.SoType.fromName("SoShapeScale")
         markers = [
-            path
+            (path.getTail(), child)
             for path in search.getPaths()
-            if path.getNodeFromTail(1).isOfType(coin.SoAnnotation.getClassTypeId())
+            for child in path.getTail().getChildren()
+            if child.isOfType(scaleType) or child.isOfType(coin.SoMarkerSet.getClassTypeId())
         ]
         self.assertEqual(len(markers), 1)
-        group = markers[0].getNodeFromTail(1)
-        index = group.findChild(markers[0].getTail())
-        point = App.Vector(*group.getChild(index - 1).point[0].getValue())
+        group, scale = markers[0]
+        self.assertTrue(scale.isOfType(scaleType))
+        self.assertTrue(scale.getPart("shape", False).isOfType(coin.SoCube.getClassTypeId()))
+        translation = group.getChild(group.findChild(scale) - 1)
+        point = App.Vector(*translation.translation.getValue().getValue())
         self.assertLess((point - self.box.Shape.CenterOfMass).Length, 1e-6)
 
     def testCircularReferenceSelection(self):
