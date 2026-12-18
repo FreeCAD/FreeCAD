@@ -277,6 +277,97 @@ class PartDesignGuiTestCases(unittest.TestCase):
         FreeCAD.closeDocument("SketchGuiTest")
 
 
+class TestCompleteFace(unittest.TestCase):
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignGuiCompleteFace")
+        sphere = self.Doc.addObject("Part::Feature", "Sphere")
+        sphere.Shape = Part.makeSphere(10)
+        profile = self.Doc.addObject("Part::Feature", "Profile")
+        points = [(12, -2, -2), (12, 2, -2), (12, 2, 2), (12, -2, 2), (12, -2, -2)]
+        profile.Shape = Part.Face(Part.makePolygon([FreeCAD.Vector(*p) for p in points]))
+        self.Pad = self.Doc.addObject("PartDesign::Pad", "Pad")
+        self.Pad.Profile = profile
+        self.Pad.Type = "UpToFace"
+        self.Pad.UpToFace = (sphere, ["Face1"])
+        self.Pad.UpToFace2 = (sphere, ["Face1"])
+        self.Pad.Reversed = True
+        self.Doc.recompute()
+
+    def edit(self):
+        FreeCADGui.getDocument(self.Doc.Name).getObject("Pad").doubleClicked()
+        QApplication.processEvents()
+        window = FreeCADGui.getMainWindow()
+        names = (
+            "checkBoxCompleteFace",
+            "checkBoxCompleteFace2",
+            "changeMode",
+            "changeMode2",
+            "sidesMode",
+        )
+        return [window.findChild(QtGui.QWidget, name) for name in names]
+
+    def close(self, button):
+        for box in FreeCADGui.getMainWindow().findChildren(QtGui.QDialogButtonBox):
+            if box.button(button) and not box.button(button).isHidden():
+                box.button(button).click()
+                QApplication.processEvents()
+                return
+        self.fail("task dialog button not found")
+
+    def testCheckBoxes(self):
+        side1, side2, mode1, mode2, sides = self.edit()
+        upToFace = mode1.currentIndex()
+        self.assertFalse(side1.isHidden())
+        self.assertFalse(side1.isChecked())
+        self.assertTrue(side2.isHidden())
+        side1.click()
+        QApplication.processEvents()
+        self.assertTrue(self.Pad.CompleteFace)
+        self.assertAlmostEqual(self.Pad.Shape.Volume, 349.846, delta=0.001)
+        mode1.setCurrentIndex(0)  # dimension
+        self.assertTrue(side1.isHidden())
+        self.close(QtGui.QDialogButtonBox.Cancel)
+        self.assertFalse(self.Pad.CompleteFace)
+
+        side1, side2, mode1, mode2, sides = self.edit()
+        side1.click()
+        sides.setCurrentIndex(1)  # two sides
+        mode2.setCurrentIndex(upToFace)
+        self.assertFalse(side2.isHidden())
+        side2.click()
+        self.assertTrue(self.Pad.CompleteFace2)
+        self.close(QtGui.QDialogButtonBox.Ok)
+        self.assertTrue(self.Pad.CompleteFace)
+        self.assertTrue(self.Pad.CompleteFace2)
+
+        side1, side2 = self.edit()[:2]
+        self.assertTrue(side1.isChecked())
+        self.assertTrue(side2.isChecked())
+        self.close(QtGui.QDialogButtonBox.Cancel)
+
+    def testCheckBoxNeedsCurvedFace(self):
+        box = self.Doc.addObject("Part::Feature", "Box")
+        box.Shape = Part.makeBox(2, 10, 10, FreeCAD.Vector(0, -5, -5))
+        self.Doc.recompute()
+        side1 = self.edit()[0]
+        button = FreeCADGui.getMainWindow().findChild(QtGui.QWidget, "buttonFace")
+        self.assertTrue(side1.isEnabled())
+        for name, face, enabled in (("Box", "Face2", False), ("Sphere", "Face1", True)):
+            button.setChecked(True)
+            FreeCADGui.Selection.addSelection(self.Doc.Name, name, face)
+            QApplication.processEvents()
+            self.assertEqual(side1.isEnabled(), enabled, name)
+        self.close(QtGui.QDialogButtonBox.Cancel)
+
+        self.Pad.UpToFace = (box, ["Face2"])
+        self.Doc.recompute()
+        self.assertFalse(self.edit()[0].isEnabled())
+        self.close(QtGui.QDialogButtonBox.Cancel)
+
+    def tearDown(self):
+        FreeCAD.closeDocument(self.Doc.Name)
+
+
 class PartDesignTransformed(unittest.TestCase):
     def setUp(self):
         self.Doc = App.newDocument("PartDesignTransformed")
