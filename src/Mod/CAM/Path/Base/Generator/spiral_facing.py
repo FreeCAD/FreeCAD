@@ -1,26 +1,24 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2025 sliptonic sliptonic@freecad.org                    *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+# SPDX-FileCopyrightText: 2025 sliptonic sliptonic@freecad.org
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
+
 """
 Spiral facing toolpath generator.
 
@@ -30,7 +28,6 @@ including support for angled rectangles and proper tool engagement.
 
 import FreeCAD
 import Path
-from . import facing_common
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -181,14 +178,10 @@ def spiral(
     angle_degrees=None,
 ):
     """
-    Generate a spiral clearing pattern for rectangular polygons with guaranteed full coverage.
-
-    The radial stepover is automatically adjusted (slightly if required to ensure the tool edge reaches exactly the center
-    in the limiting direction. This eliminates any uncleared areas in the center regardless of stepover% value.
-    First engagement is preserved exactly at the requested percentage.
+    Generate a spiral clearing pattern for rectangular polygons.
+    The full coverage guaranteed only with step over < 80%.
+    The radial stepover is constant and automatically adjusted only on last pass in center.
     """
-    import Path
-    import FreeCAD
     from . import facing_common
 
     theta = float(angle_degrees) if angle_degrees is not None else 0.0
@@ -208,111 +201,85 @@ def spiral(
 
     tool_radius = tool_diameter / 2.0
     stepover_dist = tool_diameter * (stepover_percent / 100.0)
-    if stepover_dist > tool_diameter * 1.000001:
-        stepover_dist = tool_diameter
 
-    # Calculate adjusted stepover to guarantee center coverage
-    starting_inset = tool_radius - stepover_dist
+    initial_offset = stepover_dist - tool_radius
     limiting_half = min(primary_length, step_length) / 2.0
-    total_radial_distance = limiting_half - tool_radius - starting_inset
-
-    if total_radial_distance <= 0:
-        actual_stepover = stepover_dist
-    else:
-        number_of_intervals = Path.Geom.ceil(total_radial_distance / stepover_dist)
-        actual_stepover = total_radial_distance / number_of_intervals
-
-    Path.Log.debug(
-        f"Spiral: adjusted stepover {stepover_dist:.4f} → {actual_stepover:.4f} mm, intervals={number_of_intervals if total_radial_distance > 0 else 0}"
-    )
-
-    # Standard initial_offset (preserves first engagement exactly)
-    initial_offset = -tool_radius + stepover_dist
 
     z = polygon.BoundBox.ZMin
 
     clockwise = milling_direction == "conventional"
 
+    def st_to_xy(s, t):
+        return origin + primary_vec * s + step_vec * t
+
+    commands = []
+    if Path.Geom.isGreaterEqual(initial_offset, limiting_half):
+        # not enough area for spiral; create one line in the middle along longer side
+        if primary_length > step_length:
+            min_s, min_t = min_t, min_s
+            max_s, max_t = max_t, max_s
+            primary_vec, step_vec = step_vec, primary_vec
+        s_mid = (max_s + min_s) / 2
+        p1 = st_to_xy(s_mid, min_t)
+        p2 = st_to_xy(s_mid, max_t)
+        if not clockwise:
+            p1, p2 = p2, p1
+        if reverse:
+            p1, p2 = p2, p1
+        commands.append(Path.Command("G0", {"X": p1.x, "Y": p1.y, "Z": z}))
+        commands.append(Path.Command("G1", {"X": p2.x, "Y": p2.y, "Z": z}))
+        return commands
+
     start_corner_index = 0 if clockwise else 2
     if reverse:
         start_corner_index = (start_corner_index + 2) % 4
 
-    commands = []
-    k = 0
-    first_move_done = False
+    if clockwise:
+        order = [(start_corner_index + i) % 4 for i in range(4)]
+    else:
+        order = [(start_corner_index - i) % 4 for i in range(4)]
 
+    first_move_done = False
+    current_offset = initial_offset - stepover_dist
     while True:
-        current_offset = initial_offset + k * actual_stepover
+        current_offset += stepover_dist
 
         s0 = min_s + current_offset
         s1 = max_s - current_offset
         t0 = min_t + current_offset
         t1 = max_t - current_offset
 
-        if s0 >= s1 or t0 >= t1:
-            break
-
         corners_st = [(s0, t0), (s1, t0), (s1, t1), (s0, t1)]
-
-        if clockwise:
-            order = [(start_corner_index + i) % 4 for i in range(4)]
-        else:
-            order = [(start_corner_index - i) % 4 for i in range(4)]
-
-        def st_to_xy(s, t):
-            return origin + primary_vec * s + step_vec * t
 
         start_idx = order[0]
         start_xy = st_to_xy(*corners_st[start_idx])
-        start_xy.z = z
 
         if not first_move_done:
             commands.append(Path.Command("G0", {"X": start_xy.x, "Y": start_xy.y, "Z": z}))
             first_move_done = True
 
-        # Sides 1-3: full
+        # Sides 1-3
         for i in range(1, 4):
             c_xy = st_to_xy(*corners_st[order[i]])
-            c_xy.z = z
             commands.append(Path.Command("G1", {"X": c_xy.x, "Y": c_xy.y, "Z": z}))
 
-        # Prepare transition to next layer (partial 4th side)
-        next_offset = current_offset + actual_stepover
+        # Reduce stepover for last pass if needed
+        next_offset = current_offset + stepover_dist
         s0n = min_s + next_offset
         s1n = max_s - next_offset
         t0n = min_t + next_offset
         t1n = max_t - next_offset
+        if Path.Geom.isStrictlyLess(min(s1n - s0n, t1n - t0n), tool_diameter):
+            stepover_dist = min(stepover_dist, min(s1 - s0, t1 - t0) / 3)
 
-        if s0n < s1n and t0n < t1n:
-            # Determine which edge we are on for the 4th side and compute intersection
-            # the transition point on that edge
-            if clockwise:
-                if start_corner_index == 0:
-                    transition_xy = st_to_xy(s0, t0n)
-                elif start_corner_index == 1:
-                    transition_xy = st_to_xy(s1n, t0)
-                elif start_corner_index == 2:
-                    transition_xy = st_to_xy(s1, t1n)
-                else:
-                    transition_xy = st_to_xy(s0n, t1)
-            else:  # counter-clockwise
-                if start_corner_index == 0:
-                    transition_xy = st_to_xy(s0n, t0)
-                elif start_corner_index == 1:
-                    transition_xy = st_to_xy(s1, t0n)
-                elif start_corner_index == 2:
-                    transition_xy = st_to_xy(s1n, t1)
-                else:
-                    transition_xy = st_to_xy(s0, t1n)
-
-            transition_xy.z = z
-            commands.append(
-                Path.Command("G1", {"X": transition_xy.x, "Y": transition_xy.y, "Z": z})
-            )
-            k += 1
-        else:
-            # Final layer - close back to start
+        if Path.Geom.isLessEqual(min(s1 - s0, t1 - t0), tool_diameter):
+            # Area cleared - close back to start
             commands.append(Path.Command("G1", {"X": start_xy.x, "Y": start_xy.y, "Z": z}))
             break
+        else:  # Side 4
+            v = start_xy - c_xy
+            d = FreeCAD.Vector(v).normalize() * stepover_dist
+            p = c_xy + v - d
+            commands.append(Path.Command("G1", {"X": p.x, "Y": p.y, "Z": z}))
 
     return commands

@@ -2,20 +2,20 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   xmlns:dc="http://purl.org/dc/elements/1.1/"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    version="1.1"
    width="64"
    height="64"
    id="svg249"
-   inkscape:version="0.92.4 (unknown)"
-   sodipodi:docname="numberList.svg">
+   inkscape:version="1.4.2 (ebf0e94, 2025-05-08)"
+   sodipodi:docname="listNumber.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
   <sodipodi:namedview
      pagecolor="#ffffff"
      bordercolor="#666666"
@@ -25,8 +25,8 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="1358"
-     inkscape:window-height="703"
+     inkscape:window-width="2560"
+     inkscape:window-height="1370"
      id="namedview91"
      showgrid="true"
      inkscape:snap-global="true"
@@ -36,16 +36,24 @@
      inkscape:cx="-2.2412451"
      inkscape:cy="41.961089"
      inkscape:window-x="0"
-     inkscape:window-y="26"
+     inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="svg249">
+     inkscape:current-layer="svg249"
+     inkscape:showpageshadow="2"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1">
     <inkscape:grid
        type="xygrid"
        id="grid3068"
        empspacing="2"
        visible="true"
        enabled="true"
-       snapvisiblegridlinesonly="true" />
+       snapvisiblegridlinesonly="true"
+       originx="0"
+       originy="0"
+       spacingy="1"
+       spacingx="1"
+       units="px" />
   </sodipodi:namedview>
   <defs
      id="defs3">
@@ -545,7 +553,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
         <dc:creator>
           <cc:Agent>
             <dc:title>[agryson] Alexander Gryson</dc:title>
@@ -591,6 +599,13 @@
       </cc:License>
     </rdf:RDF>
   </metadata>
+  <rect
+     style="fill:#ffffff;stroke-width:24.5669;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:1.65"
+     id="rect1"
+     width="64"
+     height="64"
+     x="0"
+     y="0" />
   <g
      id="layer4"
      style="display:inline"
@@ -616,34 +631,19 @@
      height="7.0818996"
      id="rect1846"
      style="stroke-width:0.69999999" />
-  <text
-     xml:space="preserve"
-     style="font-style:normal;font-weight:normal;font-size:16px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="5.4131656"
-     y="20.511232"
-     id="text3222"><tspan
-       sodipodi:role="line"
-       id="tspan3220"
-       x="5.4131656"
-       y="20.511232">1</tspan></text>
-  <text
-     xml:space="preserve"
-     style="font-style:normal;font-weight:normal;font-size:16px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="5.9112206"
-     y="37.887802"
-     id="text3226"><tspan
-       sodipodi:role="line"
-       id="tspan3224"
-       x="5.9112206"
-       y="37.887802">2</tspan></text>
-  <text
-     xml:space="preserve"
-     style="font-style:normal;font-weight:normal;font-size:16px;line-height:125%;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
-     x="5.7276268"
-     y="55.145367"
-     id="text3230"><tspan
-       sodipodi:role="line"
-       id="tspan3228"
-       x="5.7276268"
-       y="55.145367">3</tspan></text>
+  <path
+     d="m 7.3975406,19.183107 h 2.578125 V 10.28467 l -2.8046875,0.5625 V 9.4096699 l 2.7890625,-0.5625 H 11.538166 V 19.183107 h 2.578125 v 1.328125 H 7.3975406 Z"
+     id="text3222"
+     style="stroke-width:1px"
+     aria-label="1" />
+  <path
+     d="m 8.9815331,36.559677 h 5.5078129 v 1.328125 H 7.0830956 v -1.328125 q 0.8984375,-0.929687 2.4453125,-2.492187 1.5546879,-1.570313 1.9531249,-2.023438 0.757813,-0.851562 1.054688,-1.4375 0.304687,-0.59375 0.304687,-1.164062 0,-0.929688 -0.65625,-1.515625 -0.648437,-0.585938 -1.695312,-0.585938 -0.7421879,0 -1.5703129,0.257813 -0.8203125,0.257812 -1.7578125,0.78125 v -1.59375 q 0.953125,-0.382813 1.78125,-0.578125 0.828125,-0.195313 1.5156254,-0.195313 1.8125,0 2.890625,0.90625 1.078125,0.90625 1.078125,2.421875 0,0.71875 -0.273438,1.367188 -0.265625,0.640625 -0.976562,1.515625 -0.195313,0.226562 -1.242188,1.3125 -1.046875,1.078125 -2.9531249,3.023437 z"
+     id="text3226"
+     style="stroke-width:1px"
+     aria-label="2" />
+  <path
+     d="m 12.219814,48.856304 q 1.132813,0.242188 1.765625,1.007813 0.640625,0.765625 0.640625,1.890625 0,1.726562 -1.1875,2.671875 -1.1875,0.945312 -3.375,0.945312 -0.7343747,0 -1.5156247,-0.148437 -0.7734375,-0.140625 -1.6015625,-0.429688 v -1.523437 q 0.65625,0.382812 1.4375,0.578125 0.78125,0.195312 1.6328122,0.195312 1.484375,0 2.257813,-0.585937 0.78125,-0.585938 0.78125,-1.703125 0,-1.03125 -0.726563,-1.609375 -0.71875,-0.585938 -2.007812,-0.585938 H 8.9620018 v -1.296875 h 1.4218752 q 1.164062,0 1.78125,-0.460937 0.617187,-0.46875 0.617187,-1.34375 0,-0.898438 -0.640625,-1.375 -0.632812,-0.484375 -1.820312,-0.484375 -0.6484377,0 -1.3906252,0.140625 -0.7421875,0.140625 -1.6328125,0.4375 v -1.40625 q 0.8984375,-0.25 1.6796875,-0.375 0.7890625,-0.125 1.4843752,-0.125 1.796875,0 2.84375,0.820312 1.046875,0.8125 1.046875,2.203125 0,0.96875 -0.554688,1.640625 -0.554687,0.664063 -1.578125,0.921875 z"
+     id="text3230"
+     style="stroke-width:1px"
+     aria-label="3" />
 </svg>

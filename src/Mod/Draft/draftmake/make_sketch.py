@@ -41,6 +41,7 @@ from draftgeoutils import geometry as geo_geometry
 from draftutils import gui_utils
 from draftutils import utils
 from draftutils.translate import translate
+from freecad.deprecation import deprecated
 
 
 def make_sketch(
@@ -220,8 +221,8 @@ def make_sketch(
             def delObj(obj):
                 if obj.InList:
                     App.Console.PrintWarning(
-                        translate(
-                            "draft", "Cannot delete object {} with dependency".format(obj.Label)
+                        translate("draft", "Cannot delete object {0} with dependency").format(
+                            obj.Label
                         )
                         + "\n"
                     )
@@ -239,7 +240,7 @@ def make_sketch(
                     delObj(obj)
             except Exception as ex:
                 App.Console.PrintWarning(
-                    translate("draft", "Failed to delete object {}: {}".format(obj.Label, ex))
+                    translate("draft", "Failed to delete object {0}: {1}").format(obj.Label, ex)
                     + "\n"
                 )
 
@@ -265,6 +266,14 @@ def make_sketch(
     return nobj
 
 
-makeSketch = make_sketch
+@deprecated(
+    deprecated_in="26.3",
+    removed_in="28.3",
+    replacement="Draft.make_sketch()",
+)
+def makeSketch(*args, **kwarg):
+    """DEPRECATED. Use 'make_sketch'."""
+    return make_sketch(*args, **kwarg)
+
 
 ## @}

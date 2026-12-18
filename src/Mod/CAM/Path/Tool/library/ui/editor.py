@@ -1,27 +1,26 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2019 sliptonic
+# SPDX-FileCopyrightText: 2020 Schildkroet
+# SPDX-FileCopyrightText: 2025 Samuel Abels
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2019 sliptonic <shopinthewoods@gmail.com>               *
-# *                 2020 Schildkroet                                        *
-# *                 2025 Samuel Abels <knipknap@gmail.com>                  *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
+
 import yaml
 import pathlib
 import FreeCAD
@@ -303,7 +302,14 @@ class LibraryEditor(QWidget):
             # Fetch library assets themselves, not their deep dependencies (toolbits).
             # depth=0 means "fetch this asset, but not its dependencies"
             # The 'fetch' method returns actual Asset objects.
-            libraries = cast(List[Library], cam_assets.fetch(asset_type="toolbitlibrary", depth=0))
+            libraries = cast(
+                List[Library],
+                cam_assets.fetch(
+                    asset_type="toolbitlibrary",
+                    store=cam_assets.get_default_browse_stores(),
+                    depth=0,
+                ),
+            )
         except Exception as e:
             Path.Log.error(f"Failed to fetch toolbit libraries: {e}")
             return
@@ -468,7 +474,9 @@ class LibraryEditor(QWidget):
             QMessageBox.critical(
                 self,
                 FreeCAD.Qt.translate("CAM", "Error"),
-                FreeCAD.Qt.translate("CAM", f"Failed to import library: {file_path} {e}"),
+                FreeCAD.Qt.translate("CAM", "Failed to import library: {0} {1}").format(
+                    file_path, e
+                ),
             )
 
     def _on_export_library_requested(self):
@@ -601,7 +609,7 @@ class LibraryEditor(QWidget):
         Path.Log.info(f"IMPORT CHECK: toolbit_uri={toolbit_uri}")
         existing_toolbit = None
         try:
-            existing_toolbit = cam_assets.get(toolbit_uri, store=["local", "builtin"], depth=0)
+            existing_toolbit = cam_assets.get(toolbit_uri, depth=0)
             Path.Log.info(
                 f"IMPORT CHECK: Toolbit {toolbit.id} already exists, using existing reference"
             )
@@ -635,9 +643,8 @@ class LibraryEditor(QWidget):
                 self,
                 FreeCAD.Qt.translate("CAM", "Warning"),
                 FreeCAD.Qt.translate(
-                    "CAM",
-                    f"Failed to import toolbit from '{file_path}' to library '{current_library.label}'.",
-                ),
+                    "CAM", "Failed to import toolbit from '{0}' to library '{1}'."
+                ).format(file_path, current_library.label),
             )
 
     def _on_export_toolbit_requested(self):

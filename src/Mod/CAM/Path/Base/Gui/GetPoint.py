@@ -1,24 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# ***************************************************************************
-# *   Copyright (c) 2017 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+# SPDX-FileCopyrightText: 2017 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import FreeCADGui
@@ -68,6 +67,7 @@ class TaskPanel:
         self.pointCbClick = None
         self.pointCbMove = None
         self.pointWhenDone = None
+        self.frame = FreeCAD.Placement()
         self.escape = None
         self.view = None
 
@@ -100,15 +100,17 @@ class TaskPanel:
             self.formPoint.removeAction(self.escape)
             self.escape = None
 
-    def getPoint(self, whenDone, start=None):
-        """getPoint(whenDone, start=None) ... invoke Snapper and call whenDone when a point is entered or the user cancels the operation.
+    def getPoint(self, whenDone, start=None, frame=FreeCAD.Placement()):
+        """getPoint(whenDone, start=None, frame=Placement()) ... invoke Snapper and call whenDone when a point is entered or the user cancels the operation.
         whenDone(point, obj) is called either with a point and the object on which the point lies if the user set the point,
         or None and None if the user cancelled the operation.
         start is an optional Vector indicating from where to start Snapper. This is mostly used when editing existing points. Snapper also
         creates a dotted line indicating from where the original point started from.
         If start is specified the Snapper UI is closed on the first point the user enters. If start remains None, then Snapper is kept open
         until the user explicitly closes Snapper. This lets the user enter multiple points in quick succession.
+        The coordinates are shown and entered in frame; start and the point given to whenDone are in the document's.
         """
+        self.frame = frame
 
         # there's no get point without Snapper, if it's not loaded, need to do that explicitly
         if not hasattr(FreeCADGui, "Snapper"):
@@ -116,9 +118,10 @@ class TaskPanel:
 
         def displayPoint(p):
             self.point = p
-            self.formPoint.XGlobal.setProperty("rawValue", p.x)
-            self.formPoint.YGlobal.setProperty("rawValue", p.y)
-            self.formPoint.ZGlobal.setProperty("rawValue", p.z)
+            shown = frame.inverse().multVec(p)
+            self.formPoint.XGlobal.setProperty("rawValue", shown.x)
+            self.formPoint.YGlobal.setProperty("rawValue", shown.y)
+            self.formPoint.ZGlobal.setProperty("rawValue", shown.z)
             self.formPoint.XGlobal.setFocus()
             self.formPoint.XGlobal.selectAll()
 
@@ -126,39 +129,51 @@ class TaskPanel:
             p = None
             event = cb.getEvent()
             pos = event.getPosition()
-            if self.onPath:
-                # There should not be a dependency from Draft->Path, so handle Path "snapping"
-                # directly, at least for now. Simple enough because there isn't really any
-                # "snapping" going on other than what getObjectInfo() provides.
-                screenpos = tuple(pos.getValue())
-                snapInfo = Draft.get3DView().getObjectInfo(screenpos)
+            screenpos = tuple(pos.getValue())
+            if snapInfo := Draft.get3DView().getObjectInfo(screenpos):
+                obj = FreeCAD.ActiveDocument.getObject(snapInfo["Object"])
+
+            if self.onPath:  # handle Path object
+                # Clear info about last object to ignore clicking on empty space
+                self.obj = None
+                if snapInfo and hasattr(obj, "Path"):
+                    p = FreeCAD.Vector(snapInfo["x"], snapInfo["y"], snapInfo["z"])
+                    self.pt = p
+                    self.obj = obj
+
+            else:  # handle regular objects
                 if snapInfo:
-                    obj = FreeCAD.ActiveDocument.getObject(snapInfo["Object"])
-                    if hasattr(obj, "Path"):
-                        self.obj = obj
-                        p = FreeCAD.Vector(snapInfo["x"], snapInfo["y"], snapInfo["z"])
-                        self.pt = p
-                    else:
-                        self.obj = None
-            else:
-                # Snapper handles regular objects just fine
+                    # Keep info about last object which was under the cursor
+                    # Cursor maybe under the empty space, but snapper marker can be active
+                    self.obj = obj
                 cntrl = event.wasCtrlDown()
                 shift = event.wasShiftDown()
-                self.pt = FreeCADGui.Snapper.snap(
-                    pos, lastpoint=start, active=cntrl, constrain=shift
-                )
-                plane = FreeCAD.DraftWorkingPlane
-                p = plane.getLocalCoords(self.pt)
-                self.obj = FreeCADGui.Snapper.lastSnappedObject
+                snapper = FreeCADGui.Snapper
+                p = snapper.snap(pos, lastpoint=start, active=cntrl, constrain=shift)
+                tracker = snapper.tracker
+                if tracker is not None and tracker.switch.whichChild.getValue() == -1:
+                    # Snap marker is hidden and snapper returns projection to Draft workplane
+                    if snapInfo:  # use picked point, if cursor under the object
+                        p = FreeCAD.Vector(snapInfo["x"], snapInfo["y"], snapInfo["z"])
+                    else:
+                        # No snapper marker and cursor not under the object
+                        # Clear object data to ignore clicking on empty space
+                        # Clear point data to not update coordinates in dialog while moving cursor
+                        self.obj = None
+                        p = None
+                self.pt = p
 
             if p:
                 displayPoint(p)
 
         def click(cb):
             event = cb.getEvent()
-            if event.getButton() == 1 and event.getState() == coin.SoMouseButtonEvent.DOWN:
-                if self.obj:
-                    accept()
+            if (
+                event.getButton() == 1
+                and event.getState() == coin.SoMouseButtonEvent.DOWN
+                and self.obj
+            ):
+                accept()
 
         def accept():
             if start:
@@ -176,7 +191,7 @@ class TaskPanel:
         if start:
             displayPoint(start)
         else:
-            displayPoint(FreeCAD.Vector(0, 0, 0))
+            displayPoint(frame.Base)
 
         self.view = Draft.get3DView()
         self.pointCbClick = self.view.addEventCallbackPivy(
@@ -249,4 +264,4 @@ class TaskPanel:
             x = FreeCAD.Units.Quantity(self.formPoint.XGlobal.text()).Value
             y = FreeCAD.Units.Quantity(self.formPoint.YGlobal.text()).Value
             z = FreeCAD.Units.Quantity(self.formPoint.ZGlobal.text()).Value
-            self.pt = FreeCAD.Vector(x, y, z)
+            self.pt = self.frame.multVec(FreeCAD.Vector(x, y, z))

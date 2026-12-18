@@ -584,6 +584,15 @@ class ObjectSurface(PathOp.ObjectOp):
         if prop == "Active" and obj.ViewObject:
             obj.ViewObject.signalChangeIcon()
 
+    def opDeprecationNotice(self, obj):
+        if getattr(obj, "ScanType", None) != "Rotational":
+            return None
+        return PathOp.deprecationNotice(
+            translate("CAM_Surface", "The Rotational scan type"),
+            translate("CAM_Surface", "the Rotary Surface operation"),
+            stage=PathOp.DeprecationStage.Warning,
+        )
+
     def opOnDocumentRestored(self, obj):
         self.propertiesReady = False
         job = PathUtils.findParentJob(obj)
@@ -704,10 +713,15 @@ class ObjectSurface(PathOp.ObjectOp):
 
     def opUpdateDepths(self, obj):
         if hasattr(obj, "Base") and obj.Base:
-            base, sublist = obj.Base[0]
+            # Read base geometry through baseShapes() rather than from obj.Base
+            # directly, so that an operation with a rotated workplane computes
+            # its depth in the frame its path is generated in. With no rotation
+            # active baseShapes() yields obj.Base unchanged.
+            baseShapes = list(self.baseShapes(obj))
+            base, sublist = baseShapes[0]
             fbb = base.Shape.getElement(sublist[0]).BoundBox
             zmin = fbb.ZMax
-            for base, sublist in obj.Base:
+            for base, sublist in baseShapes:
                 for sub in sublist:
                     try:
                         fbb = base.Shape.getElement(sub).BoundBox
@@ -718,14 +732,10 @@ class ObjectSurface(PathOp.ObjectOp):
         elif self.job:
             if hasattr(obj, "BoundBox"):
                 if obj.BoundBox == "BaseBoundBox":
-                    models = self.job.Model.Group
-                    zmin = models[0].Shape.BoundBox.ZMin
-                    for M in models:
-                        zmin = min(zmin, M.Shape.BoundBox.ZMin)
-                    obj.OpFinalDepth = zmin
+                    shapes = [self.shapeToFrame(model.Shape) for model in self.job.Model.Group]
+                    obj.OpFinalDepth = min(shape.BoundBox.ZMin for shape in shapes)
                 if obj.BoundBox == "Stock":
-                    models = self.job.Stock
-                    obj.OpFinalDepth = self.job.Stock.Shape.BoundBox.ZMin
+                    obj.OpFinalDepth = self.shapeToFrame(self.job.Stock.Shape).BoundBox.ZMin
 
     def opExecute(self, obj):
         """opExecute(obj) ... process surface operation"""
@@ -773,7 +783,7 @@ class ObjectSurface(PathOp.ObjectOp):
         if JOB is None:
             Path.Log.error(translate("PathSurface", "No job"))
             return
-        self.stockZMin = JOB.Stock.Shape.BoundBox.ZMin
+        self.stockZMin = self.stock.Shape.BoundBox.ZMin
 
         # set cut mode; reverse as needed
         if obj.CutMode == "Climb":
@@ -827,8 +837,8 @@ class ObjectSurface(PathOp.ObjectOp):
                 Path.Command(
                     "G0",
                     {
-                        "X": obj.StartPoint.x,
-                        "Y": obj.StartPoint.y,
+                        "X": self.startPoint(obj).x,
+                        "Y": self.startPoint(obj).y,
                         "F": self.horizRapid,
                     },
                 )
@@ -876,7 +886,7 @@ class ObjectSurface(PathOp.ObjectOp):
                 modelVisibility.append(FreeCADGui.ActiveDocument.getObject(mNm).Visibility)
 
         # Setup STL, model type, and bound box containers for each model in Job
-        for model in JOB.Model.Group:
+        for model in self.model:
             self.modelSTLs.append(False)
             self.safeSTLs.append(False)
             self.profileShapes.append(False)
@@ -890,12 +900,12 @@ class ObjectSurface(PathOp.ObjectOp):
                     self.boundBoxes.append(model.Shape.BoundBox)
             elif obj.BoundBox == "Stock":
                 self.modelTypes.append("S")  # Solid
-                self.boundBoxes.append(JOB.Stock.Shape.BoundBox)
+                self.boundBoxes.append(self.stock.Shape.BoundBox)
 
         # ######  MAIN COMMANDS FOR OPERATION ######
 
         # Begin processing obj.Base data and creating GCode
-        PSF = PathSurfaceSupport.ProcessSelectedFaces(JOB, obj)
+        PSF = PathSurfaceSupport.ProcessSelectedFaces(self, obj)
         PSF.setShowDebugObjects(tempGroup, self.showDebugObjects)
         PSF.radius = self.radius
         PSF.depthParams = self.depthParams
@@ -908,10 +918,10 @@ class ObjectSurface(PathOp.ObjectOp):
             self.modelSTLs = PSF.modelSTLs
             self.profileShapes = PSF.profileShapes
 
-            for idx, model in enumerate(JOB.Model.Group):
+            for idx, model in enumerate(self.model):
                 Path.Log.debug(idx)
                 # Create OCL.stl model objects
-                PathSurfaceSupport._prepareModelSTLs(self, JOB, obj, idx, ocl)
+                PathSurfaceSupport._prepareModelSTLs(self, obj, idx, ocl)
 
                 if FACES[idx]:
                     Path.Log.debug("Working on Model.Group[{}]: {}".format(idx, model.Label))
@@ -925,9 +935,7 @@ class ObjectSurface(PathOp.ObjectOp):
                             )
                         )
                     # make stock-model-voidShapes STL model for avoidance detection on transitions
-                    PathSurfaceSupport._makeSafeSTL(
-                        self, JOB, obj, idx, FACES[idx], VOIDS[idx], ocl
-                    )
+                    PathSurfaceSupport._makeSafeSTL(self, obj, idx, FACES[idx], VOIDS[idx], ocl)
                     # Process model/faces - OCL objects must be ready
                     CMDS.extend(self._processCutAreas(JOB, obj, idx, FACES[idx], VOIDS[idx]))
                 else:

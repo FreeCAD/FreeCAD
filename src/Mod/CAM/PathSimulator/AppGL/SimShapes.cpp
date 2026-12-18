@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2024 Shai Seger
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2024 Shai Seger <shaise at gmail>                       *
- *                                                                         *
- *   This file is part of the FreeCAD CAx development system.              *
- *                                                                         *
- *   This library is free software; you can redistribute it and/or         *
- *   modify it under the terms of the GNU Library General Public           *
- *   License as published by the Free Software Foundation; either          *
- *   version 2 of the License, or (at your option) any later version.      *
- *                                                                         *
- *   This library  is distributed in the hope that it will be useful,      *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
- *   GNU Library General Public License for more details.                  *
- *                                                                         *
- *   You should have received a copy of the GNU Library General Public     *
- *   License along with this library; see the file COPYING.LIB. If not,    *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,         *
- *   Suite 330, Boston, MA  02111-1307, USA                                *
- *                                                                         *
- ***************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 #include "SimShapes.h"
 
@@ -55,7 +52,7 @@ void Shape::GenerateSinTable(int nSlices)
         sinTable[i] = sinf(slice * i);
         cosTable[i] = cosf(slice * i);
     }
-    lastNumSlices = nvals;
+    lastNumSlices = nSlices;
 }
 
 void Shape::RotateProfile(
@@ -73,7 +70,7 @@ void Shape::RotateProfile(
     int vstart;
 
     numVerts = nPoints * 2 * (nSlices + 1);
-    numIndices = (nPoints - 1) * nSlices * 6;
+    numIndices = nPoints * nSlices * 6;  // upper bound, trimmed below: bands at the axis need fewer
 
     std::vector<Vertex> vbuffer(numVerts);
     std::vector<GLushort> ibuffer(numIndices);
@@ -115,18 +112,20 @@ void Shape::RotateProfile(
             vbuffer[vidx++] = {x2, y2, z2, nx, ny, nz};
 
             if (j != nSlices) {
-                // generate indices { 0, 3, 1, 0, 2, 3 }
+                // generate indices { 0, 3, 1, 0, 2, 3 }: both triangles of the band's quad, or
+                // only one where an edge of the quad lies on the axis (its two corners coincide)
                 int pos = vstart + 2 * j;
-                if (i < (nPoints - 1)) {
+                if (rad > 0) {
                     SET_TRIPLE(ibuffer, iidx, pos, pos + 3, pos + 1);
                 }
-                if (i > 0) {
+                if (prevrad > 0) {
                     SET_TRIPLE(ibuffer, iidx, pos, pos + 2, pos + 3);
                 }
             }
         }
     }
 
+    ibuffer.resize(iidx);
     SetModelData(vbuffer, ibuffer);
 }
 
@@ -209,14 +208,15 @@ void Shape::ExtrudeProfileRadial(
         float ydiff = y2 - y1;
         float zdiff = z2 - z1;
         float len = sqrtf(ydiff * ydiff + zdiff * zdiff);
+        // the profile's normal at the start of the piece, and rotated with the piece at its end
         float ny = -zdiff / len;
         float nz = ydiff / len;
-        float nx = -sinAng * ny;
-        ny *= cosAng;
+        float nx = ny * sinAng * dir;
+        float nyEnd = ny * cosAng;
 
         // start verts
-        vbuffer[vidx++] = {0, y1, z1, nx, ny, nz};
-        vbuffer[vidx++] = {0, y2, z2, nx, ny, nz};
+        vbuffer[vidx++] = {0, y1, z1, 0, ny, nz};
+        vbuffer[vidx++] = {0, y2, z2, 0, ny, nz};
 
         if (capStart) {
             vbuffer[vc1idx++] = {0, y1, z1, -1 * dir, 0, 0};
@@ -231,8 +231,8 @@ void Shape::ExtrudeProfileRadial(
         y2 *= cosAng;
         z1 += deltaHeight;
         z2 += deltaHeight;
-        vbuffer[vidx++] = {x1, y1, z1, nx, ny, nz};
-        vbuffer[vidx++] = {x2, y2, z2, nx, ny, nz};
+        vbuffer[vidx++] = {x1, y1, z1, nx, nyEnd, nz};
+        vbuffer[vidx++] = {x2, y2, z2, nx, nyEnd, nz};
 
         // face have 2 triangles { 0, 2, 3, 0, 3, 1 };
         GLushort vistart = i * 4;

@@ -209,5 +209,17 @@ class DraftSVGExportRegression(test_base.DraftTestCaseDoc):
         self.assertIn("<circle ", svg)
         self.assertNotIn("fill-rule: evenodd", svg)
 
+    def test_get_svg_from_projected_circle_and_arc_uses_curves(self):
+        """Projected circles and arcs must be exported as curves, not as line segments."""
+        normal = App.Vector(1, 0, 1)
+        circle = Part.makeCircle(20, App.Vector(0, 0, 0), normal)
+        arc = Part.ArcOfCircle(Part.Circle(App.Vector(0, 0, 0), normal, 20), 0.3, 2.5).toShape()
+        for name, shape in (("circle", circle), ("arc", arc)):
+            with self.subTest(case=name):
+                obj = self._add_shape(f"Projected_{name}", shape)
+                svg = Draft.get_svg(obj, direction=App.Vector(0, 0, 1))
+                self.assertIn("C ", svg)
+                self.assertNotIn("L ", svg)
+
 
 ## @}

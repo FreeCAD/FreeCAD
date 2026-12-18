@@ -25,9 +25,10 @@ from pivy import coin
 import FreeCAD
 import FreeCADGui
 import Path
+import Path.Base.Util as PathUtil
 import Path.Base.Gui.GetPoint as PathGetPoint
 import Path.Dressup.Tags as PathDressupTag
-import PathScripts.PathUtils as PathUtils
+from PathScripts import PathUtils
 import Path.Dressup.Utils as PathDressup
 
 if False:
@@ -81,7 +82,7 @@ class PathDressupTagTaskPanel:
     def clicked(self, button):
         if button == QtGui.QDialogButtonBox.Apply:
             self.getFields()
-            self.obj.Proxy.execute(self.obj)
+            self.obj.Proxy.execute(self.obj, False)
             self.isDirty = False
 
     def modifyStandardButtons(self, buttonBox):
@@ -115,7 +116,7 @@ class PathDressupTagTaskPanel:
     def getTags(self, includeCurrent):
         tags = []
         index = self.form.lwTags.currentRow()
-        for i in range(0, self.form.lwTags.count()):
+        for i in range(self.form.lwTags.count()):
             item = self.form.lwTags.item(i)
             enabled = item.checkState() == QtCore.Qt.CheckState.Checked
             x = item.data(self.DataX)
@@ -171,11 +172,9 @@ class PathDressupTagTaskPanel:
         self.form.lwTags.blockSignals(True)
         self.form.lwTags.clear()
         for i, pos in enumerate(self.Positions):
-            lbl = "%d: (%s, %s)" % (
-                i,
-                FreeCAD.Units.Quantity(pos.x, FreeCAD.Units.Length).UserString,
-                FreeCAD.Units.Quantity(pos.y, FreeCAD.Units.Length).UserString,
-            )
+            posX = FreeCAD.Units.Quantity(pos.x, FreeCAD.Units.Length).UserString
+            posY = FreeCAD.Units.Quantity(pos.y, FreeCAD.Units.Length).UserString
+            lbl = f"{i}: ({posX}, {posY})"
             item = QtGui.QListWidgetItem(lbl)
             item.setData(self.DataX, pos.x)
             item.setData(self.DataY, pos.y)
@@ -204,7 +203,7 @@ class PathDressupTagTaskPanel:
     def generateNewTags(self):
         self.getFields()
         if not self.obj.Proxy.generateTags(self.obj):
-            self.obj.Proxy.execute(self.obj)
+            self.obj.Proxy.execute(self.obj, False)
         self.Positions = self.obj.Positions
         self.Disabled = self.obj.Disabled
         self.updateTagsView()
@@ -221,7 +220,7 @@ class PathDressupTagTaskPanel:
         if r:
             index = form.uiToolController.currentIndex()
             if not self.obj.Proxy.copyTags(self.obj, tags[index]):
-                self.obj.Proxy.execute(self.obj)
+                self.obj.Proxy.execute(self.obj, False)
             self.Positions = self.obj.Positions
             self.Disabled = self.obj.Disabled
             self.updateTagsView()
@@ -265,19 +264,25 @@ class PathDressupTagTaskPanel:
         self.updateTagsView()
 
     def addNewTagAt(self, point, obj):
-        if point and obj and self.obj.Proxy.pointIsOnPath(self.obj, point):
-            Path.Log.info("addNewTagAt(%.2f, %.2f)" % (point.x, point.y))
+        # The pick is a world point; the path and the tag positions are in
+        # the base operation's frame.
+        if point:
+            point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
+        if point and self.obj.Proxy.pointIsOnPath(self.obj, point):
+            Path.Log.info(f"addNewTagAt({point.x:.2f}, {point.y:.2f})")
             self.Positions.append(FreeCAD.Vector(point.x, point.y, 0))
             self.updateTagsView()
         else:
-            Path.Log.notice("ignore new tag at %s (obj=%s, on-path=%d" % (point, obj, 0))
+            Path.Log.notice(f"ignore new tag at {point}")
 
     def addNewTag(self):
         self.tags = self.getTags(True)
-        self.getPoint.getPoint(self.addNewTagAt)
+        self.getPoint.getPoint(self.addNewTagAt, frame=PathUtil.workplaneForOp(self.obj))
 
     def editTagAt(self, point, obj):
         Path.Log.track(point, obj)
+        if point:
+            point = PathUtil.workplaneForOp(self.obj).inverse().multVec(point)
         if point and self.obj.Proxy.pointIsOnPath(self.obj, point):
             tags = []
             for i, (x, y, enabled) in enumerate(self.tags):
@@ -294,7 +299,8 @@ class PathDressupTagTaskPanel:
             x = item.data(self.DataX)
             y = item.data(self.DataY)
             z = item.data(self.DataZ)
-            self.getPoint.getPoint(self.editTagAt, FreeCAD.Vector(x, y, z))
+            frame = PathUtil.workplaneForOp(self.obj)
+            self.getPoint.getPoint(self.editTagAt, frame.multVec(FreeCAD.Vector(x, y, z)), frame)
 
     def editSelectedTag(self):
         self.editTag(self.form.lwTags.currentItem())
@@ -454,15 +460,15 @@ class PathDressupTagViewProvider:
         #    return [self.obj.Base, self.vobj.Debug]
         return [self.obj.Base]
 
-    def onDelete(self, arg1=None, arg2=None):
-        """this makes sure that the base operation is added back to the job and visible"""
-        Path.Log.track()
-        if self.obj.Base and self.obj.Base.ViewObject:
-            self.obj.Base.ViewObject.Visibility = True
-        job = PathUtils.findParentJob(self.obj)
-        if arg1.Object and arg1.Object.Base and job:
-            job.Proxy.addOperation(arg1.Object.Base, arg1.Object)
-            arg1.Object.Base = None
+    def onDelete(self, vobj=None, args=None):
+        """this makes sure that the base operation is added back to the project and visible"""
+        Path.Log.debug("Deleting Dressup")
+        if base := getattr(vobj.Object, "Base", None):
+            base.Visibility = True
+            if job := PathUtils.findParentJob(self.obj):
+                before = None if "group_recursive_deletion" in args else vobj.Object
+                job.Proxy.addOperation(base, before=before)
+            vobj.Object.Base = None
         # if self.debugDisplay():
         #    self.vobj.Debug.removeObjectsFromDocument()
         #    self.vobj.Debug.Document.removeObject(self.vobj.Debug.Name)
@@ -541,9 +547,7 @@ class PathDressupTagViewProvider:
         return -1
 
     def allow(self, doc, obj, sub):
-        if obj == self.obj:
-            return True
-        return False
+        return obj == self.obj
 
     def addSelection(self, doc, obj, sub, point):
         Path.Log.track(doc, obj, sub, point)

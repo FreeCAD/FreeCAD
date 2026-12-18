@@ -1,26 +1,24 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2016 sliptonic
+# SPDX-FileCopyrightText: 2021 Schildkroet
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2016 sliptonic <shopinthewoods@gmail.com>               *
-# *   Copyright (c) 2021 Schildkroet                                        *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 import FreeCAD
 import Path
@@ -93,6 +91,7 @@ CmdMoveDrill = Constants.GCODE_MOVE_DRILL
 CmdMoveArc = Constants.GCODE_MOVE_ARC
 CmdMoveMill = Constants.GCODE_MOVE_MILL
 CmdMove = Constants.GCODE_MOVE
+CmdMoveTap = Constants.GCODE_MOVE_TAP
 CmdMoveAll = Constants.GCODE_MOVE_ALL
 
 
@@ -106,6 +105,30 @@ def isRoughly(float1, float2, error=Tolerance):
     """isRoughly(float1, float2, [error=Tolerance])
     Returns true if the two values are the same within a given error."""
     return math.fabs(float1 - float2) <= error
+
+
+def isStrictlyGreater(float1, float2, error=Tolerance):
+    """isStrictlyGreater(float1, float2, [error=Tolerance])
+    Returns true if float1 is greater than float2 by more than a given error."""
+    return float1 > float2 and not isRoughly(float1, float2, error)
+
+
+def isStrictlyLess(float1, float2, error=Tolerance):
+    """isStrictlyLess(float1, float2, [error=Tolerance])
+    Returns true if float1 is less than float2 by more than a given error."""
+    return float1 < float2 and not isRoughly(float1, float2, error)
+
+
+def isLessEqual(float1, float2, error=Tolerance):
+    """isLessEqual(float1, float2, [error=Tolerance])
+    Returns true if float1 is less than float2 or the same within a given error."""
+    return float1 < float2 or isRoughly(float1, float2, error)
+
+
+def isGreaterEqual(float1, float2, error=Tolerance):
+    """isGreaterEqual(float1, float2, [error=Tolerance])
+    Returns true if float1 is greater than float2 or the same within a given error."""
+    return float1 > float2 or isRoughly(float1, float2, error)
 
 
 def pointsCoincide(p1, p2, error=Tolerance):
@@ -212,10 +235,15 @@ def isVertical(obj):
             return isVertical(obj.Vertexes[1].Point - obj.Vertexes[0].Point)
         if isinstance(obj.Curve, (Part.Circle, Part.Ellipse)):
             return isHorizontal(obj.Curve.Axis)
-        if isinstance(obj.Curve, (Part.BezierCurve, Part.BSplineCurve)):
-            # the current assumption is that
-            # a curve is vertical if its end points are vertical
-            return isVertical(obj.Curve.EndPoint - obj.Curve.StartPoint)
+        if isinstance(obj.Curve, Part.BezierCurve):
+            return isVertical(obj.Curve.toBSpline(*obj.ParameterRange).toShape())
+        if isinstance(obj.Curve, Part.BSplineCurve):
+            if plane := obj.findPlane():
+                return isHorizontal(plane.Axis)
+            trimmed_curve = obj.Curve.trim(*obj.ParameterRange)
+            tol = min(0.1 * obj.Length, 0.1)
+            curves = trimmed_curve.toBiArcs(tol)
+            return all(isVertical(c.toShape()) for c in curves)
 
         Path.Log.info(
             translate("PathGeom", "edge %s not handled, assuming not vertical") % type(obj.Curve)
@@ -287,8 +315,7 @@ def speedBetweenPoints(p0, p1, hSpeed, vSpeed):
     while pitch > 1:
         pitch = pitch - 1
     Path.Log.debug(
-        "  pitch = %g %g (%.2f, %.2f, %.2f) -> %.2f"
-        % (pitch, math.atan2(xy(d).Length, d.z), d.x, d.y, d.z, xy(d).Length)
+        f"  pitch = {pitch:g} {math.atan2(xy(d).Length, d.z):g} ({d.x:.2f}, {d.y:.2f}, {d.z:.2f}) -> {xy(d).Length:.2f}"
     )
     speed = vSpeed + pitch * (hSpeed - vSpeed)
     if speed > hSpeed and speed > vSpeed:
@@ -343,6 +370,14 @@ def cmdsForEdge(edge, flip=False, approximation=False, hSpeed=0, vSpeed=0, tol=0
     if not edges:
         # use original edge if list is empty
         edges = [edge]
+
+    # split arcs (circles) with angle greater than pi
+    for i in reversed(range(len(edges))):
+        e = edges[i]
+        if isinstance(e.Curve, Part.Circle) and isStrictlyGreater(
+            e.LastParameter - e.FirstParameter, math.pi
+        ):
+            edges[i : i + 1] = splitArcAt(e, e.valueAt((e.FirstParameter + e.LastParameter) / 2))
 
     if flip:
         edges.reverse()
@@ -435,7 +470,7 @@ def cmdsForEdge(edge, flip=False, approximation=False, hSpeed=0, vSpeed=0, tol=0
     return commands
 
 
-def edgeForCmd(cmd, startPoint):
+def edgeForCmd(cmd, startPoint, tol=0.01):
     """edgeForCmd(cmd, startPoint).
     Returns an Edge representing the given command, assuming a given startPoint."""
 
@@ -452,52 +487,26 @@ def edgeForCmd(cmd, startPoint):
         center = startPoint + commandEndPoint(cmd, Vector(0, 0, 0), "I", "J", "K")
         A = xy(startPoint - center)
         B = xy(endPoint - center)
-        d = -B.x * A.y + B.y * A.x
-
-        if isRoughly(d, 0, 0.005):
-            # Path.Log.debug(
-            #    "Half circle arc at: (%.2f, %.2f, %.2f)" % (center.x, center.y, center.z)
-            # )
-            # we're dealing with half a circle here
-            angle = getAngle(A) + math.pi / 2
-            if cmd.Name in CmdMoveCW:
-                angle -= math.pi
-        else:
-            C = A + B
-            angle = getAngle(C)
-            # Path.Log.debug(
-            #    "Arc (%8f) at: (%.2f, %.2f, %.2f) -> angle=%f"
-            #    % (d, center.x, center.y, center.z, angle / math.pi)
-            # )
-
         R = A.Length
-        # Path.Log.debug(
-        #    "arc: p1=(%.2f, %.2f) p2=(%.2f, %.2f) -> center=(%.2f, %.2f)"
-        #    % (startPoint.x, startPoint.y, endPoint.x, endPoint.y, center.x, center.y)
-        # )
-        # Path.Log.debug("arc: A=(%.2f, %.2f) B=(%.2f, %.2f) -> d=%.2f" % (A.x, A.y, B.x, B.y, d))
-        # Path.Log.debug("arc: R=%.2f angle=%.2f" % (R, angle / math.pi))
-        if isRoughly(startPoint.z, endPoint.z):
-            midPoint = center + Vector(math.cos(angle), math.sin(angle), 0) * R
-            # Path.Log.debug(
-            #    "arc: (%.2f, %.2f) -> (%.2f, %.2f) -> (%.2f, %.2f)"
-            #    % (
-            #        startPoint.x,
-            #        startPoint.y,
-            #        midPoint.x,
-            #        midPoint.y,
-            #        endPoint.x,
-            #        endPoint.y,
-            #    )
-            # )
-            # Path.Log.debug("StartPoint:{}".format(startPoint))
-            # Path.Log.debug("MidPoint:{}".format(midPoint))
-            # Path.Log.debug("EndPoint:{}".format(endPoint))
 
-            if pointsCoincide(startPoint, endPoint, 0.001):
+        if (
+            isStrictlyLess(R, tol)
+            and not pointsCoincide(startPoint, endPoint)
+            and not pointsCoincide(startPoint, center)
+        ):
+            # Replace too small arc by straight line
+            return Part.Edge(Part.LineSegment(startPoint, endPoint))
+
+        if isRoughly(startPoint.z, endPoint.z):
+            if pointsCoincide(startPoint, endPoint):
                 return Part.makeCircle(R, center, FreeCAD.Vector(0, 0, 1))
+            # midpoint is half the sweep from A, in the G2/G3 direction
+            if cmd.Name in CmdMoveCW:
+                angle = getAngle(A) - diffAngle(getAngle(A), getAngle(B), "CW") / 2
             else:
-                return Part.Edge(Part.Arc(startPoint, midPoint, endPoint))
+                angle = getAngle(A) + diffAngle(getAngle(A), getAngle(B), "CCW") / 2
+            midPoint = center + Vector(math.cos(angle), math.sin(angle), 0) * R
+            return Part.Edge(Part.Arc(startPoint, midPoint, endPoint))
 
         # It's a Helix
         # print('angle: A=%.2f B=%.2f' % (getAngle(A)/math.pi, getAngle(B)/math.pi))
@@ -547,8 +556,9 @@ def wiresForPath(path, startPoint=Vector(0, 0, 0)):
         edges = []
         for cmd in path.Commands:
             if cmd.Name in CmdMove:
-                edges.append(edgeForCmd(cmd, startPoint))
-                startPoint = commandEndPoint(cmd, startPoint)
+                if edge := edgeForCmd(cmd, startPoint):
+                    edges.append(edge)
+                    startPoint = commandEndPoint(cmd, startPoint)
             elif cmd.Name in CmdMoveRapid:
                 if len(edges) > 0:
                     wires.append(Part.Wire(edges))
@@ -559,23 +569,65 @@ def wiresForPath(path, startPoint=Vector(0, 0, 0)):
     return wires
 
 
+def edgesToPoints(edges, chord, startPoint=None, error=Tolerance):
+    """edgesToPoints(edges, chord, [startPoint=None, error=Tolerance])
+    Extract an ordered list of Vector waypoints from a sequence of connected edges
+    (e.g. wire.Edges, or a hand-ordered edge list).
+
+    Straight Line and LineSegment edges contribute only their two endpoints.
+    All other curve types (arcs, splines, etc.) are discretized at the given
+    chord spacing (mm) so their shape is preserved.
+
+    Each edge's samples are oriented to continue from the previous point, so the
+    edges need not share a consistent parametric direction (they only need to
+    connect end-to-end).  startPoint, when given, orients the first edge so its
+    nearest end leads.  Consecutive points closer than error are suppressed.
+
+    Returns a list of FreeCAD.Vector.
+    """
+    pts = []
+    for edge in edges:
+        if isinstance(edge.Curve, (Part.Line, Part.LineSegment)):
+            raw = [
+                edge.valueAt(edge.FirstParameter),
+                edge.valueAt(edge.LastParameter),
+            ]
+        else:
+            raw = edge.discretize(Distance=chord)
+        if not raw:
+            continue
+        # Orient this edge's samples to continue from the running end (or, for
+        # the first edge, from startPoint if supplied).
+        anchor = pts[-1] if pts else startPoint
+        if anchor is not None and anchor.distanceToPoint(raw[0]) > anchor.distanceToPoint(raw[-1]):
+            raw = list(reversed(raw))
+        for p in raw:
+            if not pts or not pointsCoincide(pts[-1], p, error):
+                pts.append(p)
+    return pts
+
+
 def arcToHelix(edge, z0, z1):
     """arcToHelix(edge, z0, z1)
     Assuming edge is an arc it'll return a helix matching the arc starting at z0 and rising/falling to z1.
     """
+    if isRoughly(z0, z1):
+        return edge
+    height = z1 - z0
+    arc_angle = edge.LastParameter - edge.FirstParameter
+    pitch = height * math.fabs(math.tau / arc_angle)
+    radius = edge.Curve.Radius
+    cw = edge.Curve.Axis.z < 0
+    helix_wire = Part.makeHelix(pitch, height, radius, 0, cw)
+    helix_edge = helix_wire.Edges[0]
+    start_point = edge.valueAt(edge.FirstParameter)
+    center = edge.Curve.Location
+    rotation_angle = math.degrees(getAngle(xy(start_point - center)))
+    helix_edge.rotate(Vector(), Vector(0, 0, 1), rotation_angle)
+    helix_start_point = helix_edge.valueAt(helix_edge.FirstParameter)
+    v = start_point - helix_start_point + Vector(0, 0, z0 - start_point.z)
 
-    p1 = edge.valueAt(edge.FirstParameter)
-    # p2 = edge.valueAt(edge.LastParameter)
-
-    cmd = cmdsForEdge(edge)[0]
-    params = cmd.Parameters
-    params.update({"Z": z1, "K": (z1 - z0) / 2})
-    command = Path.Command(cmd.Name, params)
-
-    # print("- (%.2f, %.2f, %.2f) - (%.2f, %.2f, %.2f): %.2f:%.2f" % (edge.Vertexes[0].X, edge.Vertexes[0].Y, edge.Vertexes[0].Z, edge.Vertexes[1].X, edge.Vertexes[1].Y, edge.Vertexes[1].Z, z0, z1))
-    # print("- %s -> %s" % (cmd, command))
-
-    return edgeForCmd(command, Vector(p1.x, p1.y, z0))
+    return helix_edge.translated(v)
 
 
 def helixToArc(edge, z=0):
@@ -629,9 +681,8 @@ def splitEdgeAt(edge, pt):
 
 def splitArcEdge(edge, tol=0.1):
     """splitArcEdge(edge) -> List(Part.Edge)
-    Returns a list of arc edges, angle each of them not great than 'maxArcAngle'
-    Useful for approximation not horizontal arcs and circles
-    Return a list with original edge, if arc angle less or equal 'maxArcAngle'"""
+    Returns a list of arc edges, which can be converted to G2/G3 moves with given tolerance
+    Useful for approximation not horizontal arcs and circles"""
 
     def isPrecise(arc):
         # compare z of several points of arc and G2 move
@@ -674,14 +725,18 @@ def combineConnectedShapes(shapes):
         combined = []
         Path.Log.debug("shapes: {}".format(shapes))
         for shape in shapes:
-            connected = [f for f in combined if isRoughly(shape.distToShape(f)[0], 0.0)]
-            Path.Log.debug(
-                "  {}: connected: {} dist: {}".format(
-                    len(combined),
-                    connected,
-                    [shape.distToShape(f)[0] for f in combined],
-                )
-            )
+            connected = [
+                f
+                for f in combined
+                if shape.BoundBox.intersect(f.BoundBox) and isRoughly(shape.distToShape(f)[0], 0.0)
+            ]
+            # Path.Log.debug(
+            #     "  {}: connected: {} dist: {}".format(
+            #         len(combined),
+            #         connected,
+            #         [shape.distToShape(f)[0] for f in combined],
+            #     )
+            # )
             if connected:
                 combined = [f for f in combined if f not in connected]
                 connected.append(shape)
@@ -693,6 +748,21 @@ def combineConnectedShapes(shapes):
     return shapes
 
 
+def uncompound(shape):
+    """uncompound(shape)
+    Go through the compound and return list of shapes
+    Can be useful to process shape Compound1(shape1, Compound2(shape2, Compound3(...)))"""
+    if not isinstance(shape, Part.Compound):
+        return [shape]
+    result = []
+    for sh in shape.SubShapes:
+        if isinstance(sh, Part.Compound):
+            result.extend(uncompound(sh))
+        else:
+            result.append(sh)
+    return result
+
+
 def removeDuplicateEdges(wire):
     unique = []
     for e in wire.Edges:
@@ -701,10 +771,10 @@ def removeDuplicateEdges(wire):
     return Part.Wire(unique)
 
 
-def flipEdge(edge):
+def _flipEdge(edge):
     """flipEdge(edge)
     Flips given edge around so the new Vertexes[0] was the old Vertexes[-1] and vice versa, without changing the shape.
-    Currently only lines, line segments, circles and arcs are supported."""
+    Currently only lines, line segments, circles, arcs and ellipses are supported."""
 
     if isinstance(edge.Curve, Part.Line) and not edge.Vertexes:
         return Part.Edge(
@@ -726,7 +796,29 @@ def flipEdge(edge):
             )
         )
         # Now the edge always starts at 0 and LastParameter is the value range
-        arc = Part.Edge(circle, 0, edge.LastParameter - edge.FirstParameter)
+        return Part.Edge(circle, 0, edge.LastParameter - edge.FirstParameter)
+    elif isinstance(edge.Curve, Part.Ellipse):
+        # Ellipse has no (center, normal, radii) constructor to build the
+        # inverted curve directly the way Circle does above, so build it
+        # from explicit points instead: keep the same center and major-axis
+        # point (S1), but mirror the minor-axis reference point (S2) to the
+        # other side of the major axis. That flips the sign of the plane
+        # normal implied by (Center, S1, S2), which works out to
+        # newpoint(t) = point(-t) -- the same points, reverse direction,
+        # with parameter 0 still at the same physical point as before.
+        #
+        # Unlike a circle, an ellipse is NOT rotationally symmetric, so
+        # rotating it to shift the start point (the Circle branch's trick)
+        # would tilt it into a different ellipse entirely. Instead, trim to
+        # the mirrored parameter range [-LastParameter, -FirstParameter]:
+        # newpoint(-LastParameter) = point(LastParameter) (old end, now the
+        # new start) and newpoint(-FirstParameter) = point(FirstParameter)
+        # (old start, now the new end).
+        c = edge.Curve
+        s1 = c.Center + c.XAxis * c.MajorRadius
+        s2 = c.Center - c.YAxis * c.MinorRadius
+        ellipse = Part.Ellipse(s1, s2, c.Center)
+        arc = Part.Edge(ellipse, -edge.LastParameter, -edge.FirstParameter)
         return arc
     elif isinstance(edge.Curve, (Part.BSplineCurve, Part.BezierCurve)):
         if isinstance(edge.Curve, Part.BSplineCurve):
@@ -759,6 +851,22 @@ def flipEdge(edge):
         return edge.reversed()
 
     Path.Log.warning(translate("PathGeom", "%s not supported for flipping") % type(edge.Curve))
+    return None
+
+
+def flipEdge(edge):
+    """flipEdge(edge)
+    Flips given edge around so the new Vertexes[0] was the old Vertexes[-1] and vice versa, without changing the shape.
+    """
+
+    flipped = _flipEdge(edge)
+
+    # Preserve vertex tolerances (reversed order)
+    if flipped and len(edge.Vertexes) >= 2 and len(flipped.Vertexes) >= 2:
+        flipped.Vertexes[0].Tolerance = edge.Vertexes[-1].Tolerance
+        flipped.Vertexes[-1].Tolerance = edge.Vertexes[0].Tolerance
+
+    return flipped
 
 
 def flipWire(wire):
@@ -786,7 +894,7 @@ def makeBoundBoxFace(bBox, offset=0.0, zHeight=0.0):
 
 
 # Method to combine faces if connected
-def combineHorizontalFaces(faces, keepOrder=False):
+def combineHorizontalFaces(faces, keepOrder=False, z=0, tol=0.01):
     """combineHorizontalFaces(faces)...
     This function successfully identifies and combines multiple connected faces and
     works on multiple independent faces with multiple connected faces within the list.
@@ -796,89 +904,39 @@ def combineHorizontalFaces(faces, keepOrder=False):
     Attempts to do the same shape connecting failed with TechDraw.findShapeOutline() and
     Path.Geom.combineConnectedShapes(), so this algorithm was created.
 
-    If keepOrder is True, returns shapes with original order
+    keepOrder: returns shapes with original order
+    z: returns faces at needed height
+    tol: set tolerance for fuzzy boolean operations
     """
-    horizontal = list()
+    horizontal = []
     offset = 10.0
-    topFace = None
-    innerFaces = list()
 
-    # Verify all incoming faces are at Z=0.0
-    for f in faces:
-        if f.BoundBox.ZMin != 0.0:
-            f.translate(FreeCAD.Vector(0.0, 0.0, 0.0 - f.BoundBox.ZMin))
+    # Make faces horizontal and translate to z
+    hor_faces = [makeHorizontal(f, z) for f in faces]
 
-    # Make offset compound boundbox solid and cut incoming face extrusions from it
-    allFaces = Part.makeCompound(faces)
-    if hasattr(allFaces, "Area") and isRoughly(allFaces.Area, 0.0):
-        msg = translate(
-            "PathGeom",
-            "Zero working area to process. Check your selection and settings.",
-        )
+    # Make compound from incoming shapes
+    allFaces = Part.makeCompound(hor_faces)
+
+    # Ckeck if incoming shapes have area
+    if isRoughly(allFaces.Area, 0):
+        msg = translate("PathGeom", "combineHorizontalFaces: Zero working area to process")
         Path.Log.info(msg)
         return horizontal
 
-    afbb = allFaces.BoundBox
-    bboxFace = makeBoundBoxFace(afbb, offset, -5.0)
-    bboxSolid = bboxFace.extrude(FreeCAD.Vector(0.0, 0.0, 10.0))
-    extrudedFaces = list()
-    for f in faces:
-        extrudedFaces.append(f.extrude(FreeCAD.Vector(0.0, 0.0, 6.0)))
-
-    # Fuse all extruded faces together
-    allFacesSolid = extrudedFaces.pop()
-    for i in range(len(extrudedFaces)):
-        temp = extrudedFaces.pop().fuse(allFacesSolid)
-        allFacesSolid = temp
-    cut = bboxSolid.cut(allFacesSolid)
-
-    # Debug
-    # Part.show(cut)
-    # FreeCAD.ActiveDocument.ActiveObject.Label = "cut"
-
-    # Identify top face and floating inner faces that are the holes in incoming faces
-    for f in cut.Faces:
-        fbb = f.BoundBox
-        if isRoughly(fbb.ZMin, 5.0) and isRoughly(fbb.ZMax, 5.0):
-            if (
-                isRoughly(afbb.XMin - offset, fbb.XMin)
-                and isRoughly(afbb.XMax + offset, fbb.XMax)
-                and isRoughly(afbb.YMin - offset, fbb.YMin)
-                and isRoughly(afbb.YMax + offset, fbb.YMax)
-            ):
-                topFace = f
-            else:
-                innerFaces.append(f)
-
-    if not topFace:
-        return horizontal
-
-    outer = [Part.Face(w) for w in topFace.Wires[1:] if w.isClosed()]
-
-    if outer:
-        for f in outer:
-            f.translate(FreeCAD.Vector(0.0, 0.0, 0.0 - f.BoundBox.ZMin))
-
-        if innerFaces:
-            # inner = [Part.Face(f.Wire1) for f in innerFaces]
-            inner = innerFaces
-
-            for f in inner:
-                f.translate(FreeCAD.Vector(0.0, 0.0, 0.0 - f.BoundBox.ZMin))
-            innerComp = Part.makeCompound(inner)
-            outerComp = Part.makeCompound(outer)
-            cut = outerComp.cut(innerComp)
-            for f in cut.Faces:
-                horizontal.append(f)
-        else:
-            horizontal = outer
+    # Make boundbox face with offset and cut incoming faces from it
+    bboxFace = makeBoundBoxFace(allFaces.BoundBox, offset, z)
+    cut = bboxFace.cut(hor_faces, tol)
+    wires = [w for w in cut.Wires[1:] if w.isClosed()]  # exclude open wires from "bad" shape
+    horizontal = Part.makeFace(wires, "Part::FaceMakerBullseye").Faces
 
     # restore order
     if keepOrder and len(horizontal) > 1:
-        ordered = [None] * len(faces)
+        ordered = [None] * len(hor_faces)
         for face in horizontal:
-            for i, f in enumerate(faces):
-                if face.isInside(f.Vertexes[0].Point, Tolerance, False):
+            for i, f in enumerate(hor_faces):
+                if face.BoundBox.intersect(f.BoundBox) and face.isInside(
+                    f.Vertexes[0].Point, Tolerance, False
+                ):
                     ordered[i] = face
                     break
         ordered = [x for x in ordered if x]
@@ -888,3 +946,21 @@ def combineHorizontalFaces(faces, keepOrder=False):
             Path.Log.info(translate("PathGeom", "Can not restore order of faces."))
 
     return horizontal
+
+
+def makeHorizontal(shape, z=0):
+    """makeHorizontal(shape, z) ... returns flat horizontal shape (edge, wire, face) translated to z"""
+    bb = shape.BoundBox
+    if isRoughly(bb.ZLength, 0):  # shape already flat and horizontal
+        hor_shape = shape
+    else:
+        ext = shape.extrude(FreeCAD.Vector(0, 0, 2 + bb.ZLength))
+        wires = ext.slice(FreeCAD.Vector(0, 0, 1), bb.ZMax + 1)
+        if isinstance(shape, Part.Face):  # shape is a Face
+            hor_shape = Part.makeFace(wires, "Part::FaceMakerBullseye").Faces[0]
+        elif isinstance(shape, Part.Wire):  # shape is a Wire
+            hor_shape = wires[0]
+        else:  # shape is a Edge
+            hor_shape = wires[0].Edges[0]
+
+    return hor_shape.translated(FreeCAD.Vector(0, 0, z - hor_shape.BoundBox.ZMax))

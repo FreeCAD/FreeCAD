@@ -48,6 +48,28 @@
         ],
         "subtypes": []
     },
+    "FaceMill": {
+        "aliases": [
+            "facemill",
+            "face-mill",
+            "face_mill"
+        ],
+        "subtypes": []
+    },
+    "Keyway": {
+        "aliases": [
+            "keyway",
+            "keyseat",
+            "woodruff"
+        ],
+        "subtypes": []
+    },
+    "Lollipop": {
+        "aliases": [
+            "lollipop"
+        ],
+        "subtypes": []
+    },
     "Probe": {
         "aliases": [
             "probe"

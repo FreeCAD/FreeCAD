@@ -33,6 +33,20 @@
     </layout>
    </item>
    <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutSideMode">
+     <item>
+      <widget class="QLabel" name="labelSideMode">
+       <property name="text">
+        <string>Direction</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="sidesMode"/>
+     </item>
+    </layout>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <item>
       <widget class="QLabel" name="labelAxis">
@@ -172,6 +186,30 @@
     </layout>
    </item>
    <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutHeight2">
+     <item>
+      <widget class="QLabel" name="labelHeight2">
+       <property name="text">
+        <string>Height 2</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Gui::QuantitySpinBox" name="height2">
+       <property name="keyboardTracking">
+        <bool>false</bool>
+       </property>
+       <property name="unit" stdset="0">
+        <string notr="true">mm</string>
+       </property>
+       <property name="value">
+        <double>30.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayoutTurns">
      <item>
       <widget class="QLabel" name="labelTurns">
@@ -182,6 +220,30 @@
      </item>
      <item>
       <widget class="Gui::QuantitySpinBox" name="turns">
+       <property name="keyboardTracking">
+        <bool>false</bool>
+       </property>
+       <property name="minimum">
+        <double>0.000000000000000</double>
+       </property>
+       <property name="value">
+        <double>3.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutTurns2">
+     <item>
+      <widget class="QLabel" name="labelTurns2">
+       <property name="text">
+        <string>Turns 2</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Gui::QuantitySpinBox" name="turns2">
        <property name="keyboardTracking">
         <bool>false</bool>
        </property>
@@ -267,14 +329,32 @@
     </widget>
    </item>
    <item>
-    <widget class="QCheckBox" name="checkBoxOutside">
-     <property name="text">
-      <string>Remove outside of profile</string>
-     </property>
-     <property name="checked">
-      <bool>false</bool>
-     </property>
-    </widget>
+    <layout class="QHBoxLayout" name="operationLayout">
+     <item>
+      <widget class="QLabel" name="labelOperation">
+       <property name="text">
+        <string>Operation</string>
+       </property>
+       <property name="buddy">
+        <cstring>comboOperation</cstring>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboOperation">
+       <item>
+        <property name="text">
+         <string>Subtraction</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Common</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+    </layout>
    </item>
    <item>
     <widget class="Line" name="line">
@@ -303,16 +383,19 @@
   </customwidget>
  </customwidgets>
  <tabstops>
+  <tabstop>sidesMode</tabstop>
   <tabstop>axis</tabstop>
   <tabstop>inputMode</tabstop>
   <tabstop>pitch</tabstop>
   <tabstop>height</tabstop>
+  <tabstop>height2</tabstop>
   <tabstop>turns</tabstop>
+  <tabstop>turns2</tabstop>
   <tabstop>coneAngle</tabstop>
   <tabstop>growth</tabstop>
   <tabstop>checkBoxLeftHanded</tabstop>
   <tabstop>checkBoxReversed</tabstop>
-  <tabstop>checkBoxOutside</tabstop>
+  <tabstop>comboOperation</tabstop>
   <tabstop>checkBoxUpdateView</tabstop>
  </tabstops>
  <resources/>

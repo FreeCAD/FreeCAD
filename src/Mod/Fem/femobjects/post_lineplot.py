@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
 # ***************************************************************************
 # *   Copyright (c) 2025 Stefan Tröger <stefantroeger@gmx.net>              *
 # *                                                                         *
@@ -34,6 +36,8 @@ from femguiutils.vtk_module_handling import vtk_module_handling
 
 vtk_module_handling()
 
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 from . import base_fempostextractors
 from . import base_fempostvisualizations
 from . import post_extract2D
@@ -42,7 +46,14 @@ from femguiutils import post_visualization
 
 # register visualization and extractors
 post_visualization.register_visualization(
-    "Lineplot", ":/icons/FEM_PostLineplot.svg", "ObjectsFem", "makePostLineplot"
+    "Lineplot",
+    ":/icons/FEM_PostLineplot.svg",
+    "ObjectsFem",
+    "makePostLineplot",
+    menu_text=QT_TRANSLATE_NOOP("FEM_PostVisualizationLineplot", "Create Lineplot"),
+    tooltip=QT_TRANSLATE_NOOP(
+        "FEM_PostVisualizationLineplot", "Create a Lineplot post processing data visualization"
+    ),
 )
 
 post_visualization.register_extractor(

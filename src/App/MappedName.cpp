@@ -1,34 +1,31 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2020 Zheng Lei
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/****************************************************************************
- *   Copyright (c) 2020 Zheng, Lei (realthunder) <realthunder.dev@gmail.com>*
- *                                                                          *
- *   This file is part of the FreeCAD CAx development system.               *
- *                                                                          *
- *   This library is free software; you can redistribute it and/or          *
- *   modify it under the terms of the GNU Library General Public            *
- *   License as published by the Free Software Foundation; either           *
- *   version 2 of the License, or (at your option) any later version.       *
- *                                                                          *
- *   This library  is distributed in the hope that it will be useful,       *
- *   but WITHOUT ANY WARRANTY; without even the implied warranty of         *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the          *
- *   GNU Library General Public License for more details.                   *
- *                                                                          *
- *   You should have received a copy of the GNU Library General Public      *
- *   License along with this library; see the file COPYING.LIB. If not,     *
- *   write to the Free Software Foundation, Inc., 59 Temple Place,          *
- *   Suite 330, Boston, MA  02111-1307, USA                                 *
- *                                                                          *
- ****************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
+#include <string_view>
 #include <unordered_set>
 
 #include "MappedName.h"
 
 #include "Base/Console.h"
 
-#include <boost/algorithm/string/predicate.hpp>
 #include <boost/iostreams/device/array.hpp>
 #include <boost/iostreams/stream.hpp>
 
@@ -43,35 +40,17 @@ void MappedName::compact() const
     auto self = const_cast<MappedName*>(
         this);  // FIXME this is a workaround for a single call in ElementMap::addName()
 
-    if (this->raw) {
-        self->data = QByteArray(self->data.constData(), self->data.size());
-        self->raw = false;
-    }
+    self->data.makeOwning();
+    self->postfix.makeOwning();
 }
 
 
-MappedName::MappedName(const char* name, int size) : raw(false)
+MappedName::MappedName(std::string_view name)
 {
-    if (!name) {
-        return;
+    if (name.starts_with(ELEMENT_MAP_PREFIX)) {
+        name.remove_prefix(ELEMENT_MAP_PREFIX_SIZE);
     }
-    if (boost::starts_with(name, ELEMENT_MAP_PREFIX)) {
-        name += ELEMENT_MAP_PREFIX_SIZE;
-    }
-
-    data = size < 0 ? QByteArray(name) : QByteArray(name, size);
-}
-
-MappedName::MappedName(const std::string& nameString)
-    : raw(false)
-{
-    auto size = nameString.size();
-    const char* name = nameString.c_str();
-    if (boost::starts_with(nameString, ELEMENT_MAP_PREFIX)) {
-        name += ELEMENT_MAP_PREFIX_SIZE;
-        size -= ELEMENT_MAP_PREFIX_SIZE;
-    }
-    data = QByteArray(name, static_cast<int>(size));
+    data = Base::ByteBuffer::copy(Base::asBytes(name));
 }
 
 int MappedName::findTagInElementName(long* tagOut,
@@ -105,14 +84,23 @@ int MappedName::findTagInElementName(long* tagOut,
     char tp = 0;
     char eof = 0;
 
-    int size {0};
-    const char* nameAsChars = this->toConstString(offset, size);
+    // The tag may start in data and continue in postfix, so get it in one piece.
+    // It may borrow without a terminating NUL, so never read past size.
+    const Base::ByteBuffer tagBytes = this->toRawBytes(offset);
+    const char* nameAsChars = reinterpret_cast<const char*>(tagBytes.data());
+    int size = static_cast<int>(tagBytes.size());
+    if (size <= 0) {
+        return -1;
+    }
 
     // check if the number followed by the tagPosfix is negative
     bool isNegative = (nameAsChars[0] == '-');
     if (isNegative) {
         ++nameAsChars;
         --size;
+        if (size <= 0) {
+            return -1;
+        }
     }
     boost::iostreams::stream<boost::iostreams::array_source> iss(nameAsChars, size);
     if (!hex) {

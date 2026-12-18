@@ -26,6 +26,7 @@
 #include <Base/BoundBox.h>
 #include <Base/Persistence.h>
 #include <Base/Vector3D.h>
+#include <Base/Precision.h>
 
 #include "Command.h"
 
@@ -54,14 +55,14 @@ public:
     void RestoreDocFile(Base::Reader& reader) override;
 
     // interface
-    void clear();                                         // clears the internal data
-    void addCommand(const Command& Cmd);                  // adds a command at the end
-    void addCommandNoRecalc(const Command& Cmd);          // adds a command without recalculation
-    void insertCommand(const Command& Cmd, int);          // inserts a command
-    void deleteCommand(int);                              // deletes a command
-    double getLength();                                   // return the Length (mm) of the Path
-    double getCycleTime(double, double, double, double);  // return the Cycle Time (s) of the Path
-    void recalculate();                                   // recalculates the points
+    void clear();                                 // clears the internal data
+    void addCommand(const Command& Cmd);          // adds a command at the end
+    void addCommandNoRecalc(const Command& Cmd);  // adds a command without recalculation
+    void insertCommand(const Command& Cmd, int);  // inserts a command
+    void deleteCommand(int);                      // deletes a command
+    double getLength();                           // return the Length (mm) of the Path
+    double getCycleTime(double, double, double);  // return the Cycle Time (s) of the Path
+    void recalculate();                           // recalculates the points
     void setFromGCode(const std::string);  // sets the path from the contents of the given GCode string
     std::string toGCode() const;           // gets a gcode string representation from the Path
     Base::BoundBox3d getBoundBox() const;
@@ -71,13 +72,38 @@ public:
     {
         return vpcCommands.size();
     }
-    const std::vector<Command*>& getCommands() const
+    const std::vector<Command>& getCommands() const
     {
         return vpcCommands;
     }
+    Command& getCommand(unsigned int pos)
+    {
+        return vpcCommands[pos];
+    }
     const Command& getCommand(unsigned int pos) const
     {
-        return *vpcCommands[pos];
+        return vpcCommands[pos];
+    }
+
+    /** Annotations of the Toolpath as a whole (operation level).
+     * They are independent of the Command list: clear() and setFromGCode() keep them.
+     * A copy of the Toolpath copies them, and the document stores them.
+     */
+    const AnnotationMap& getAnnotations() const
+    {
+        return annotations;
+    }
+    void setAnnotations(const AnnotationMap& values)
+    {
+        annotations = values;
+    }
+    void setAnnotation(const std::string& key, const std::string& value)
+    {
+        annotations[key] = value;
+    }
+    void setAnnotation(const std::string& key, double value)
+    {
+        annotations[key] = value;
     }
 
     // support for rotation
@@ -90,8 +116,9 @@ public:
     static const int SchemaVersion = 2;
 
 protected:
-    std::vector<Command*> vpcCommands;
+    std::vector<Command> vpcCommands;
     Base::Vector3d center;
+    AnnotationMap annotations;
     // KDL::Path_Composite *pcPath;
 
     /*

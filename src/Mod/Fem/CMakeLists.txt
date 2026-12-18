@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
+disable_occt8_deprecation_warnings()
 
 if(BUILD_FEM_VTK)
     add_definitions(-DFC_USE_VTK)
@@ -105,6 +108,7 @@ SET(FemExamples_SRCS
     femexamples/frequency_beamsimple.py
     femexamples/inductive_heating_axisymmetric.py
     femexamples/magnetic_shielding_2D.py
+    femexamples/magnetization_3D.py
     femexamples/manager.py
     femexamples/material_multiple_bendingbeam_fiveboxes.py
     femexamples/material_multiple_bendingbeam_fivefaces.py
@@ -381,6 +385,11 @@ SET(FemTests_SRCS
     femtest/test_information.md
 )
 
+SET(FemTestsFunction_SRCS
+    femtest/function_tests/__init__.py
+    femtest/function_tests/test_support_utils.py
+)
+
 SET(FemTestsApp_SRCS
     femtest/app/__init__.py
     femtest/app/support_utils.py
@@ -392,6 +401,7 @@ SET(FemTestsApp_SRCS
     femtest/app/test_object.py
     femtest/app/test_open.py
     femtest/app/test_result.py
+    femtest/app/test_security.py
     femtest/app/test_solver_elmer.py
     femtest/app/test_solver_mystran.py
     femtest/app/test_solver_z88.py
@@ -502,6 +512,7 @@ SET(FemTestsGMSH_SRCS
     femtest/data/gmsh/Cube_Volume.vtk
     femtest/data/gmsh/Wedge_Volume_Recombined.vtk
     femtest/data/gmsh/Wedge_Volume_Mixed.vtk
+    femtest/data/gmsh/Wedge_Volume_Mixed_Prisms.vtu
     femtest/data/gmsh/Wedge_Volume.vtk
     femtest/data/gmsh/Multiface_Surface_Oriented_Bumped.vtk
     femtest/data/gmsh/Multiface_Surface_Oriented.vtk
@@ -617,6 +628,7 @@ SET(FemAllScripts
     ${FemSolverMystran_SRCS}
     ${FemSolverZ88_SRCS}
     ${FemTests_SRCS}
+    ${FemTestsFunction_SRCS}
     ${FemTestsApp_SRCS}
     ${FemTestsFiles_SRCS}
     ${FemTestsCcx_SRCS}
@@ -657,6 +669,7 @@ INSTALL(FILES ${FemSolverFenics_SRCS} DESTINATION Mod/Fem/femsolver/fenics)
 INSTALL(FILES ${FemSolverMystran_SRCS} DESTINATION Mod/Fem/femsolver/mystran)
 INSTALL(FILES ${FemSolverZ88_SRCS} DESTINATION Mod/Fem/femsolver/z88)
 INSTALL(FILES ${FemTests_SRCS} DESTINATION Mod/Fem/femtest)
+INSTALL(FILES ${FemTestsFunction_SRCS} DESTINATION Mod/Fem/femtest/function_tests)
 INSTALL(FILES ${FemTestsApp_SRCS} DESTINATION Mod/Fem/femtest/app)
 INSTALL(FILES ${FemTestsFiles_SRCS} DESTINATION Mod/Fem/femtest/data)
 INSTALL(FILES ${FemTestsCcx_SRCS} DESTINATION Mod/Fem/femtest/data/calculix)
@@ -753,6 +766,7 @@ SET(FemGuiUtils_SRCS
 
 if(BUILD_FEM_VTK_PYTHON)
     list(APPEND FemGuiUtils_SRCS
+        femguiutils/vtk_module_compatibility_check.py
         femguiutils/vtk_module_handling.py
         femguiutils/vtk_table_view.py
         femguiutils/data_extraction.py

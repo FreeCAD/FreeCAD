@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
 # ***************************************************************************
 # *   Copyright (c) 2023 Syres                                              *
 # *                                                                         *
@@ -37,6 +39,8 @@ import csv
 from fractions import Fraction
 import os.path
 import TechDraw
+
+translate = App.Qt.translate
 
 CreatedByChkLst = []
 ScaleChkLst = []
@@ -105,11 +109,11 @@ class TaskFillTemplateFields:
                         "Techdraw_FillTemplateFields",
                         "View or projection group missing",
                     )
-                    msg = QtCore.QT_TRANSLATE_NOOP(
+                    msg = translate(
                         "Techdraw_FillTemplateFields",
                         "There must be a view or projection group to"
-                        " establish data for the scale field in " + self.page.Label,
-                    )
+                        " establish data for the scale field in {0}",
+                    ).format(self.page.Label)
                     msgBox.setText(msg)
                     msgBox.setWindowTitle(msgTitle)
                     msgBox.setWindowFlag(QtCore.Qt.WindowStaysOnTopHint, True)
@@ -442,11 +446,10 @@ class TaskFillTemplateFields:
                         "Techdraw_FillTemplateFields",
                         "Corresponding template fields missing",
                     )
-                    msg = QtCore.QT_TRANSLATE_NOOP(
+                    msg = translate(
                         "Techdraw_FillTemplateFields",
-                        "There were no corresponding fields found in "
-                        + self.page.Label,
-                    )
+                        "There were no corresponding fields found in {0}",
+                    ).format(self.page.Label)
                     msgBox.setWindowFlag(QtCore.Qt.WindowStaysOnTopHint, True)
                     msgBox.setText(msg)
                     msgBox.setWindowTitle(msgTitle)

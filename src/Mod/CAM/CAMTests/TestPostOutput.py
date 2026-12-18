@@ -24,15 +24,16 @@
 
 import os
 import unittest
+from unittest import mock
 
 import FreeCAD
 from Path.Post.Processor import PostProcessorFactory
-from Machine.models.machine import Machine
 import Constants
 import Path
 import Path.Post.Command as PathCommand
 from Path.Post import PostList
 import Path.Post.Utils as PostUtils
+from Path.Post.CAMErrors import CAMValueError
 import Path.Main.Job as PathJob
 import Path.Tool.Controller as PathToolController
 from Machine.models.machine import Machine, OutputUnits, Toolhead, ToolheadType
@@ -108,8 +109,6 @@ class TestFileNameGenerator(unittest.TestCase):
         cls.macro = FreeCAD.getUserMacroDir()
 
         # Create a simple geometry object for the job
-        import Part
-
         box = cls.doc.addObject("Part::Box", "TestBox")
         box.Length = 100
         box.Width = 100
@@ -326,6 +325,20 @@ class TestFileNameGenerator(unittest.TestCase):
 
         assertFilePathsEqual(self, filename, os.path.join(self.testfilepath, "OutsideProfile.nc"))
 
+    def test074(self):
+        """Test %O substitution when the template has literal text around it"""
+        teststring = "%j-Op-%O.nc"
+        self.job.PostProcessorOutputFile = teststring
+
+        generator = PostUtils.FilenameGenerator(job=self.job)
+        generator.set_subpartname("OutsideProfile")
+        filename_generator = generator.generate_filenames()
+        filename = next(filename_generator)
+
+        assertFilePathsEqual(
+            self, filename, os.path.join(self.testfilepath, "MainJob-Op-OutsideProfile.nc")
+        )
+
     def test075(self):
         """Test path and filename substitutions together"""
         teststring = "%D/%j_%S.nc"
@@ -438,7 +451,7 @@ class TestExport2Integration(unittest.TestCase):
         cls.job.OrderOutputBy = "Operation"
         cls.job.Fixtures = ["G54"]
 
-        cls.job.Machine = "Millstone"
+        cls.job.Machine = "linuxcnc"
 
         from Path.Tool.toolbit import ToolBit
 
@@ -630,48 +643,38 @@ class TestExport2Integration(unittest.TestCase):
     def _get_full_machine_config():  # FIXME: find other example that creates this correctly
         """Helper to get the complete machine config used in multiple tests."""
         return {
-            "freecad_version": "1.2.0",
+            "freecad_version": "26.3.0",
             "machine": {
                 "axes": {
                     "A": {
                         "joint": [[0, 0, 0], [0.0, 0.0, 1.0]],
-                        "max": 180,
                         "max_velocity": 36000,
-                        "min": -180,
                         "prefer_positive": True,
                         "sequence": 0,
-                        "type": "angular",
+                        "type": "rotary",
                     },
                     "C": {
                         "joint": [[0, 0, 0], [0.0, 0.0, 1.0]],
-                        "max": 180,
                         "max_velocity": 36000,
-                        "min": -180,
                         "prefer_positive": True,
                         "sequence": 0,
-                        "type": "angular",
+                        "type": "rotary",
                     },
                     "X": {
-                        "joint": [[1.0, 0.0, 0.0], [0, 0, 0]],
-                        "max": 500.0,
+                        "joint": [[0, 0, 0], [1.0, 0.0, 0.0]],
                         "max_velocity": 10000,
-                        "min": 50.0,
                         "sequence": 0,
                         "type": "linear",
                     },
                     "Y": {
-                        "joint": [[0.0, 1.0, 0.0], [0, 0, 0]],
-                        "max": 1000,
+                        "joint": [[0, 0, 0], [0.0, 1.0, 0.0]],
                         "max_velocity": 10000,
-                        "min": 0,
                         "sequence": 0,
                         "type": "linear",
                     },
                     "Z": {
-                        "joint": [[0.0, 0.0, 1.0], [0, 0, 0]],
-                        "max": 1000,
+                        "joint": [[0, 0, 0], [0.0, 0.0, 1.0]],
                         "max_velocity": 10000,
-                        "min": 0,
                         "sequence": 0,
                         "type": "linear",
                     },
@@ -679,7 +682,7 @@ class TestExport2Integration(unittest.TestCase):
                 "description": "My linuxcnc mill",
                 "manufacturer": "Supermax",
                 "name": "MillStone",
-                "spindles": [
+                "toolheads": [
                     {
                         "id": "spindle1",
                         "max_power_kw": 3.0,
@@ -690,31 +693,25 @@ class TestExport2Integration(unittest.TestCase):
                         "coolant_flood": False,
                         "coolant_mist": False,
                         "coolant_delay": 0.0,
-                        "spindle_wait": 0.0,
+                        "toolhead_wait": 0.0,
                     }
                 ],
                 "units": "metric",
             },
             "output": {
-                "axis_precision": 3,
-                "blank_lines": True,
-                "command_space": " ",
-                "comment_symbol": ";",
-                "comments": False,
-                "end_of_line_chars": "\n",
-                "feed_precision": 3,
-                "header": False,
-                "line_increment": 10,
-                "line_number_start": 100,
-                "line_numbers": False,
-                "list_tools_in_preamble": False,
-                "machine_name": False,
-                "output_bcnc_comments": True,
-                "output_duplicate_parameters": True,
-                "output_units": "metric",
-                "path_labels": False,
-                "show_operation_labels": True,
-                "spindle_decimals": 0,
+                "units": "metric",
+                "header": {
+                    "output_header": False,
+                    "include_date": False,
+                    "include_description": False,
+                    "include_document_name": False,
+                    "include_machine_name": False,
+                    "include_project_file": False,
+                    "include_units": False,
+                    "include_tool_list": False,
+                    "include_fixture_list": False,
+                },
+                "comments": {"enabled": False},
             },
             "postprocessor": {
                 "file_name": "",
@@ -730,22 +727,21 @@ class TestExport2Integration(unittest.TestCase):
                     "safetyblock": "(safety)",
                     "pre_operation": "(preoperation)",
                     "post_operation": "(postoperation)",
-                    "pre_tool_change": "(pretoolchange)",
-                    "post_tool_change": "(posttoolchange)",
                     "pre_job": "(prejob)",
                     "post_job": "(postjob)",
                     "pre_fixture_change": "(prefixture)",
                     "post_fixture_change": "(postfixture)",
                     "pre_rotary_move": "(prerotary)",
                     "post_rotary_move": "(Postrotary)",
-                    "tool_return": "(toolreturn)",
+                    "pre_tool_change": "(pretoolchange)",
+                    "post_tool_change": "(posttoolchange)",  # immediate after m6
+                    "tool_return": "(toolreturn)",  # at end of tool-change item
                 },
             },
             "processing": {
                 "early_tool_prep": False,
                 "filter_inefficient_moves": False,
                 "split_arcs": False,
-                "tool_change": True,
                 "translate_rapid_moves": False,
             },
             "version": 1,
@@ -769,8 +765,7 @@ class TestExport2Integration(unittest.TestCase):
         self.assertNotIn(" F", gcode)
 
         # Output G0 F's if asked
-
-        machine.processing.f_for_rapid_moves = True
+        machine.postprocessor_properties["f_for_rapid_moves"] = True
         post = self._create_postprocessor(machine)
 
         # convert_command_to_gcode level: no spurious F
@@ -783,11 +778,111 @@ class TestExport2Integration(unittest.TestCase):
         gcode = post.convert_command_to_gcode(cmd)
         self.assertIn(" F", gcode)
 
-        # Don't output G0 F's if they are zero (e.g. tool wasn't setup with rapid speed)
-
+        # set zero F if tool wasn't setup with rapid speed
         cmd = Path.Command("G0 X1 F0")
         gcode = post.convert_command_to_gcode(cmd)
-        self.assertNotIn(" F", gcode)
+        self.assertIn(" F0", gcode)
+
+    def test003_arc_center_words_follow_the_plane(self):
+        """K is dropped under G17, J under G18, I under G19. A plane word in a
+        block the post writes as-is, such as a '!' command, is read too."""
+        commands = [
+            Path.Command("G0 X0 Y0 Z0"),
+            Path.Command("G2 X10 Y10 Z-1 I10 J0 K-0.5 F10"),
+            Path.Command("G18"),
+            Path.Command("G2 X20 Z-10 I5 J0 K-5 F10"),
+            Path.Command("G19"),
+            Path.Command("G2 Y10 Z0 I0 J5 K5 F10"),
+            Path.Command("", {}, {"as-is": "G17"}),
+            Path.Command("G2 X0 Y0 I-5 J0 K0 F10"),
+        ]
+        with self._modify_operation_path(commands):
+            lines = [l.strip() for l in self._get_all_gcode(self._run_export2()).splitlines()]
+
+        arcs = [l for l in lines if l.startswith("G2 ")]
+        self.assertEqual(4, len(arcs), lines)
+        self.assertNotIn("K", arcs[0], arcs[0])
+        self.assertIn("G18", lines)
+        self.assertNotIn("J", arcs[1], arcs[1])
+        self.assertIn("K-5.000", arcs[1])
+        self.assertIn("G19", lines)
+        self.assertNotIn("I", arcs[2], arcs[2])
+        self.assertIn("J5.000", arcs[2])
+        self.assertIn("G17", lines)
+        self.assertNotIn("K", arcs[3], arcs[3])
+        self.assertIn("I-5.000", arcs[3])
+
+    def test004_unsupported_convert(self):
+        """Test if throws on unsupported"""
+
+        machine = self._create_machine()
+        post = self._create_postprocessor(machine)
+
+        # Basic unsupported
+        cmd = Path.Command("G9999")
+        with self.assertRaisesRegex(CAMValueError, "Unsupported command") as cm:
+            gcode = post.convert_command_to_gcode(cmd)
+        self.assertIn("Unsupported command: G9999", str(cm.exception))
+
+        # But, allow ANNOT_ALLOW_UNSUPPORTED
+        cmd = Path.Command("G9999", {}, {Constants.ANNOT_ALLOW_UNSUPPORTED: "True"})
+        gcode = post.convert_command_to_gcode(cmd)
+        self.assertIn("G9999", gcode)
+
+    def test005_feed_move_never_runs_at_rapid_feed(self):
+        """
+        A G1 must run at its own feed, never at the F of an earlier G0.
+
+        F is modal on the control: a G0 F also sets the feed of the next G1.
+        So after a G0 that writes F, the next G1 must write its F again,
+        also when duplicate parameters are off and the F is the same as before.
+
+        Path (F in mm/s):          Control (F in mm/min):
+            G1 Z-1 F100                G1 Z-1.000 F6000.000
+            G1 X10 F100                G1 X10.000
+            G0 Z5 F3000                G0 Z5.000 [F180000.000]
+            G0 X20 F3000               G0 X20.000
+            G1 Z-1 F100                G1 Z-1.000 F6000.000   <- must have F
+        """
+        commands = [
+            Path.Command("G0", {"Z": 5.0, "F": 100.0}),
+            Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 5.0}),
+            Path.Command("G1", {"Z": -1.0, "F": 100.0}),
+            Path.Command("G1", {"X": 10.0, "F": 100.0}),
+            Path.Command("G0", {"Z": 5.0, "F": 3000.0}),
+            Path.Command("G0", {"X": 20.0, "F": 3000.0}),
+            Path.Command("G1", {"Z": -1.0, "F": 100.0}),
+            Path.Command("G1", {"X": 30.0, "F": 100.0}),
+        ]
+        cut_feed = 6000.0  # 100 mm/s
+
+        for f_for_rapid_moves in (False, True):
+            for duplicates in (False, True):
+                with self.subTest(f_for_rapid_moves=f_for_rapid_moves, duplicates=duplicates):
+                    machine = self._create_machine(output_duplicate_parameters=duplicates)
+                    machine.postprocessor_properties["f_for_rapid_moves"] = f_for_rapid_moves
+                    with self._modify_operation_path(commands):
+                        gcode = self._run_export2(machine)[0][1]
+
+                    body = gcode.split("(TestProfile)")[-1]
+                    lines = [l.strip() for l in body.splitlines() if l.strip()[:2] in ("G0", "G1")]
+
+                    # Simulate the modal F of the control.
+                    modal_f = None
+                    cuts = 0
+                    for line in lines:
+                        for word in line.split():
+                            if word.startswith("F"):
+                                modal_f = float(word[1:])
+                        if line.startswith("G1"):
+                            cuts += 1
+                            self.assertEqual(
+                                modal_f,
+                                cut_feed,
+                                f"'{line}' runs at F{modal_f}, not F{cut_feed}:\n"
+                                + "\n".join(lines),
+                            )
+                    self.assertEqual(cuts, 4, "\n".join(lines))
 
     # ===== 010-019: Basic smoke tests =====
 
@@ -1003,7 +1098,7 @@ class TestExport2Integration(unittest.TestCase):
                     G0 X10 Y20
         """
         config = self._get_full_machine_config()
-        config["machine"]["spindles"][0]["spindle_wait"] = 2.5
+        config["machine"]["toolheads"][0]["toolhead_wait"] = 2.5
         machine = Machine.from_dict(config)
 
         with self._modify_operation_path(
@@ -1046,7 +1141,7 @@ class TestExport2Integration(unittest.TestCase):
             G0 X10 Y20   (no G4 between)
         """
         config = self._get_full_machine_config()
-        config["machine"]["spindles"][0]["spindle_wait"] = 0.0
+        config["machine"]["toolheads"][0]["toolhead_wait"] = 0.0
         machine = Machine.from_dict(config)
 
         with self._modify_operation_path(
@@ -1077,7 +1172,7 @@ class TestExport2Integration(unittest.TestCase):
                     G1 X10 F100
         """
         config = self._get_full_machine_config()
-        config["machine"]["spindles"][0]["coolant_delay"] = 1.5
+        config["machine"]["toolheads"][0]["coolant_delay"] = 1.5
         machine = Machine.from_dict(config)
 
         with self._modify_operation_path(
@@ -1143,52 +1238,538 @@ class TestExport2Integration(unittest.TestCase):
                 g1_count, 4, f"Should have at least 4 G1 commands, found {g1_count}"
             )
 
-    # ===== 090-099: _expand_xy_before_z tests =====
-
-    def test090_xy_before_z_after_tool_change(self):
+    def test080_translate_no_engagement(self):
         """
-        Test that _expand_xy_before_z decomposes first move after tool change.
-
-        When xy_before_z_after_tool_change=True, a combined XYZ move after an
-        M6 tool change is split into XY first, then Z, to prevent plunging
-        before positioning.
-
-        Expected:
-            BEFORE: M6 T1
-                    G0 X10 Y20 Z-5
-
-            AFTER:  M6 T1
-                    G0 X10 Y20
-                    G0 Z-5
+        Test that _expand_translate_rapids converts G0 to G1
+        when TRANSLATE_NO_ENGAGEMENT_FEED && ANNOT_NO_ENGAGEMENT_FEED
         """
         config = self._get_full_machine_config()
-        config["processing"]["xy_before_z_after_tool_change"] = True
         machine = Machine.from_dict(config)
 
+        # Do G0->G1
+        machine.postprocessor_properties["translate_no_engagement_feed"] = True
         with self._modify_operation_path(
             [
-                Path.Command("M6", {"T": 1}),
-                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": -5.0}),
-                Path.Command("G1", {"X": 20.0, "Y": 30.0, "Z": -5.0, "F": 100.0}),
+                Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 5.0}),  # not translated
+                Path.Command(
+                    "G0",
+                    {"X": 10.0, "Y": 10.0, "F": 100.0},  # should replace F
+                    {Constants.ANNOT_NO_ENGAGEMENT_FEED: "500"},
+                ),  # translated
+                Path.Command("G1", {"X": 20.0, "Y": 10.0, "F": 100.0}),
             ]
         ):
-            results = self._run_export2(machine)
-            gcode = self._get_all_gcode(results)
-            lines = [
-                line.strip()
-                for line in gcode.split("\n")
-                if line.strip() and not line.strip().startswith("(")
+            results = self._run_export2(machine)[0][1]
+            _, interested = results.split("(preoperation)\n")
+            interested, _ = interested.split("(postoperation)")
+            expected = """G0 X0.000 Y0.000 Z5.000
+G1 X10.000 Y10.000 F30000.000
+G1 X20.000 Y10.000 F6000.000
+"""
+
+            self.assertEqual(expected, interested)
+
+        # Don't G0->G1
+        machine.postprocessor_properties["translate_no_engagement_feed"] = False
+        with self._modify_operation_path(
+            [
+                Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 5.0}),
+                # not translated, and F is dropped ("f_for_rapid_moves")
+                Path.Command(
+                    "G0",
+                    {"X": 10.0, "Y": 10.0, "F": 500.0},
+                    {Constants.ANNOT_NO_ENGAGEMENT_FEED: "True"},
+                ),  # not translated
+                Path.Command("G1", {"X": 20.0, "Y": 10.0, "F": 100.0}),
             ]
+        ):
+            results = self._run_export2(machine)[0][1]
+            _, interested = results.split("(preoperation)\n")
+            interested, _ = interested.split("(postoperation)")
+            expected = """G0 X0.000 Y0.000 Z5.000
+G0 X10.000 Y10.000
+G1 X20.000 Y10.000 F6000.000
+"""
+            self.assertEqual(interested, expected)
 
-            # Find G0 lines that are part of the decomposed move
-            g0_lines = [line for line in lines if line.startswith("G0")]
+    # ===== 090-099: _expand_xy_before_z tests =====
 
-            # Find a G0 with X or Y but no Z (the XY-only move)
-            xy_only = [l for l in g0_lines if ("X" in l or "Y" in l) and "Z" not in l]
-            z_only = [l for l in g0_lines if "Z" in l and "X" not in l and "Y" not in l]
+    def _xy_before_z_moves(self, commands, enabled=True, **processing):
+        """Post the commands as the operation path and return its moves, words without F."""
+        config = self._get_full_machine_config()
+        config["processing"]["xy_before_z_after_tool_change"] = enabled
+        config["processing"].update(processing)
+        machine = Machine.from_dict(config)
 
-            self.assertGreater(len(xy_only), 0, "Should have an XY-only G0 move")
-            self.assertGreater(len(z_only), 0, "Should have a Z-only G0 move")
+        with self._modify_operation_path([Path.Command("M6", {"T": 1})] + commands):
+            gcode = self._get_all_gcode(self._run_export2(machine))
+
+        lines = gcode.split("\n")
+        start = next(i for i, line in enumerate(lines) if line.startswith("M6"))
+        return [
+            " ".join(word for word in line.split() if not word.startswith("F"))
+            for line in lines[start:]
+            if line.startswith(("G0", "G1"))
+        ]
+
+    def test090_xy_before_z_after_tool_change(self):
+        """A rapid with XY and Z after a tool change is split into XY, then Z."""
+        moves = self._xy_before_z_moves(
+            [
+                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
+                Path.Command("G1", {"X": 20.0, "Y": 30.0, "Z": -5.0, "F": 100.0}),
+            ]
+        )
+        self.assertEqual(
+            moves,
+            ["G0 X10.000 Y20.000", "G0 Z5.000", "G1 X20.000 Y30.000 Z-5.000"],
+        )
+
+    def test091_xy_before_z_holds_z_rapids(self):
+        """Z rapids before the first XY rapid go after it; later moves keep their order.
+        A Z rapid going up from a held one keeps the order."""
+        moves = self._xy_before_z_moves(
+            [
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"Z": 10.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
+                Path.Command("G1", {"Z": -1.0, "F": 100.0}),
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 30.0, "Y": 40.0}),
+            ]
+        )
+        self.assertEqual(
+            moves,
+            [
+                "G0 X10.000 Y20.000",
+                "G0 Z15.000",
+                "G0 Z10.000",
+                "G0 Z5.000",
+                "G1 Z-1.000",
+                "G0 Z15.000",
+                "G0 X30.000 Y40.000",
+            ],
+        )
+
+        z5 = Path.Command("G0", {"Z": 5.0})
+        for up in (
+            [Path.Command("G0", {"Z": 30.0}), Path.Command("G0", {"X": 200.0, "Y": 50.0})],
+            [Path.Command("G0", {"X": 1.0, "Z": 30.0})],
+        ):
+            with self.subTest(up=up):
+                self._assert_xy_before_z_kept([z5, *up])
+
+    def test092_xy_before_z_feed_move_first(self):
+        """A feed move before any XY rapid leaves the order as it was."""
+        commands = [
+            Path.Command("G0", {"Z": 15.0}),
+            Path.Command("G1", {"X": 10.0, "Y": 20.0, "Z": 5.0, "F": 100.0}),
+            Path.Command("G0", {"X": 30.0, "Y": 40.0}),
+        ]
+        self.assertEqual(
+            self._xy_before_z_moves(commands),
+            ["G0 Z15.000", "G1 X10.000 Y20.000 Z5.000", "G0 X30.000 Y40.000"],
+        )
+        for feed in (
+            Path.Command("G2", {"I": 5.0, "J": 0.0, "F": 300.0}),
+            Path.Command("G1", {"A": 90.0, "F": 300.0}),
+        ):
+            with self.subTest(feed=feed):
+                commands = [
+                    Path.Command("G0", {"Z": 15.0}),
+                    feed,
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+                ]
+                self._assert_xy_before_z_kept(commands)
+
+    def test093_xy_before_z_disabled(self):
+        """With the option off, the moves stay in their order."""
+        commands = [
+            Path.Command("G0", {"Z": 15.0}),
+            Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
+        ]
+        self.assertEqual(
+            self._xy_before_z_moves(commands, enabled=False),
+            ["G0 Z15.000", "G0 X10.000 Y20.000 Z5.000"],
+        )
+
+    def _xy_before_z_run(self, *sections, blocks=None, output=None, tlo=None, **processing):
+        """Run _expand_xy_before_z on the sections, each a list of items. tlo replaces
+        the post's tool length offset commands, or its hook when it is callable."""
+        config = self._get_full_machine_config()
+        config["processing"]["xy_before_z_after_tool_change"] = True
+        config["processing"].update(processing)
+        config["postprocessor"]["properties"].update(blocks or {})
+        config["output"].update(output or {})
+        post = self._create_postprocessor(Machine.from_dict(config))
+        if tlo is not None:
+            post._expand_tool_length_offset_post_command = (
+                tlo if callable(tlo) else lambda item, command: tlo
+            )
+        post._expand_xy_before_z([(f"section{i}", items) for i, items in enumerate(sections)])
+
+    @staticmethod
+    def _xy_before_z_item(item_type, commands=None, text=None, tool_number=None):
+        return PostList.Postable(
+            item_type=item_type,
+            label=item_type,
+            path=None if text is not None else Path.Path(commands),
+            source=None,
+            data={"str": text} if text is not None else {"tool_number": tool_number},
+        )
+
+    def _xy_before_z_expanded(self, commands, before_op=(), blocks=None, **processing):
+        """Run _expand_xy_before_z on a change to T1, the items in before_op, then an
+        operation with the commands; return the operation's commands."""
+        op_item = self._xy_before_z_item("operation", commands)
+        tc_item = self._xy_before_z_item("tool_controller", [Path.Command("M6", {"T": 1})], None, 1)
+        items = [tc_item, *before_op, op_item]
+        self._xy_before_z_run(items, blocks=blocks, **processing)
+        return items[-1].path.Commands
+
+    @staticmethod
+    def _words(commands):
+        return [(cmd.Name, cmd.Parameters) for cmd in commands]
+
+    def _assert_xy_before_z_kept(self, commands, before_op=(), blocks=None, **processing):
+        result = self._xy_before_z_expanded(commands, before_op, blocks, **processing)
+        self.assertEqual(self._words(result), self._words(commands))
+
+    def test094_xy_before_z_translate_rapids(self):
+        """Rapids translated to G1 are still put in order."""
+        moves = self._xy_before_z_moves(
+            [
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0}),
+            ],
+            translate_rapid_moves=True,
+        )
+        self.assertEqual(moves, ["G1 X10.000 Y20.000", "G1 Z15.000", "G1 Z5.000"])
+
+    def test095_xy_before_z_items_before_op(self):
+        """Items between the tool change and the operation that do not move the tool down
+        are passed by; a text block that could move it keeps the order."""
+        item = self._xy_before_z_item
+        commands = [Path.Command("G0", {"Z": 15.0}), Path.Command("G0", {"X": 10.0, "Y": 20.0})]
+        for before in (
+            item("rotation", [Path.Command("G0", {"A": 0.0, "B": 0.0})]),
+            item("fixture", [Path.Command("G54")]),
+            item("command", [Path.Command("G43", {"H": 1.0})]),
+            item("command", [Path.Command("T2")]),
+            item("str", text="(posttoolchange)\nM8 ; coolant"),
+            item("str", text="G53 G0 Z0"),
+        ):
+            with self.subTest(before=before.label, data=before.data.get("str")):
+                self.assertEqual(
+                    self._words(self._xy_before_z_expanded(commands, [before])),
+                    [("G0", {"X": 10.0, "Y": 20.0}), ("G0", {"Z": 15.0})],
+                )
+        for text in ("G0 Z5", "G53 G0 Z-10", "M0", "G0 Z[#5422 + 10]", "G68.2 X0 Y0 Z0 I30 J0 K0"):
+            with self.subTest(text=text):
+                self._assert_xy_before_z_kept(commands, [item("str", text=text)])
+
+        # Blocks the post adds after this step
+        for key, before in (
+            ("post_tool_change", []),
+            ("tool_return", []),
+            ("post_fixture_change", [item("fixture", [Path.Command("G54")])]),
+            ("post_operation", [item("operation", [Path.Command("(no moves)")])]),
+        ):
+            with self.subTest(block=key):
+                self._assert_xy_before_z_kept(commands, before, {key: "G38.2 Z-100"})
+
+        # The tool length offset the post puts after each M6
+        tlo_on = {"output_tool_length_offset": True}
+        self.assertEqual(
+            self._words(self._xy_before_z_expanded(commands, output=tlo_on)),
+            [("G0", {"X": 10.0, "Y": 20.0}), ("G0", {"Z": 15.0})],
+        )
+        macro = [
+            Path.Command("", {}, {Constants.ANNOT_AS_IS: "G91 G0 G43 Z-[#5] H1"}),
+            Path.Command("", {}, {Constants.ANNOT_AS_IS: "G90"}),
+        ]
+        self._assert_xy_before_z_kept(commands, output=tlo_on, tlo=macro)
+
+        # The post's hook gets the real tool controller and its M6
+        def tlo_from_item(item, command):
+            self.assertEqual(item.item_type, "tool_controller")
+            return [Path.Command("G43", {"H": item.data["tool_number"]})]
+
+        self.assertEqual(
+            self._words(self._xy_before_z_expanded(commands, output=tlo_on, tlo=tlo_from_item)),
+            [("G0", {"X": 10.0, "Y": 20.0}), ("G0", {"Z": 15.0})],
+        )
+
+    def test096_xy_before_z_commands_between(self):
+        """Held Z rapids move past a dwell, spindle or coolant start and modes that do not
+        change where a Z rapid goes; past anything else they keep their order."""
+        xy = Path.Command("G0", {"X": 10.0, "Y": 0.0})
+        for between in (
+            Path.Command("G90"),
+            Path.Command("G98"),
+            Path.Command("M3", {"S": 1000.0}),
+            Path.Command("M8"),
+            Path.Command("G4", {"P": 1.0}),
+            Path.Command("T2"),
+        ):
+            with self.subTest(between=between):
+                result = self._xy_before_z_expanded(
+                    [Path.Command("(comment)"), Path.Command("G0", {"Z": 15.0}), between, xy]
+                )
+                self.assertEqual(
+                    self._words(result),
+                    self._words([Path.Command("(comment)"), between, xy]) + [("G0", {"Z": 15.0})],
+                )
+        for between in (
+            Path.Command("G91"),
+            Path.Command("G55"),
+            Path.Command("G20"),
+            Path.Command("G43", {"H": 2.0}),
+            Path.Command("G28"),
+            Path.Command("G38.2", {"Z": -10.0}),
+            Path.Command("M5"),
+        ):
+            with self.subTest(between=between):
+                self._assert_xy_before_z_kept([Path.Command("G0", {"Z": 15.0}), between, xy])
+
+        # Before any Z is held, a mode change is passed by
+        result = self._xy_before_z_expanded(
+            [Path.Command("G43", {"H": 1.0}), Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 10.0})]
+        )
+        self.assertEqual(
+            self._words(result),
+            [("G43", {"H": 1.0}), ("G0", {"X": 0.0, "Y": 0.0}), ("G0", {"Z": 10.0})],
+        )
+        # but not G49, which can move Z on a control that applies offsets with motion
+        self._assert_xy_before_z_kept([Path.Command("G49"), Path.Command("G0", {"Z": 15.0}), xy])
+
+    def test097_xy_before_z_rotary_moves_with_xy(self):
+        """Rotary words move at the safe height: with the XY rapid, or split off a Z rapid."""
+        z15 = ("G0", {"Z": 15.0})
+        xy = ("G0", {"X": 10.0, "Y": 20.0})
+        cases = (
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0}),
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0, "A": 90.0}),
+                ],
+                [("G0", {"X": 10.0, "Y": 20.0, "A": 90.0}), z15],
+            ),
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0, "A": 90.0}),
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+                ],
+                [("G0", {"A": 90.0}), xy, z15],
+            ),
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0}),
+                    Path.Command("G0", {"A": 90.0}),
+                    Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+                ],
+                [("G0", {"A": 90.0}), xy, z15],
+            ),
+            (
+                [
+                    Path.Command("G0", {"Z": 15.0}),
+                    Path.Command("G0", {"A": 90.0}),
+                    Path.Command("G1", {"Z": -1.0, "F": 100.0}),
+                ],
+                [("G0", {"A": 90.0}), z15, ("G1", {"Z": -1.0, "F": 100.0})],
+            ),
+        )
+        for commands, expected in cases:
+            with self.subTest(commands=commands):
+                self.assertEqual(self._words(self._xy_before_z_expanded(commands)), expected)
+
+        # A pre- or post-rotary block that could move the machine goes with each rapid
+        # with A, B or C: such a rapid ends the reordering, even with no Z held yet
+        blocks = {"pre_rotary_move": "G53 G0 Z-10"}
+        for commands, expected in cases:
+            with self.subTest(commands=commands, blocks=blocks):
+                self._assert_xy_before_z_kept(commands, blocks=blocks)
+            # A retract to the top of Z goes up only
+            with self.subTest(commands=commands, blocks="G53 G0 Z0"):
+                result = self._xy_before_z_expanded(
+                    commands, blocks={"pre_rotary_move": "G53 G0 Z0"}
+                )
+                self.assertEqual(self._words(result), expected)
+        self._assert_xy_before_z_kept(
+            [
+                Path.Command("G0", {"A": 90.0}),
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+            ],
+            blocks=blocks,
+        )
+
+        # A held Z only crosses rotary blocks that leave where a Z rapid goes alone
+        blocks = {"post_rotary_move": "G55"}
+        self._assert_xy_before_z_kept(
+            [
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"A": 90.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+            ],
+            blocks=blocks,
+        )
+        result = self._xy_before_z_expanded(
+            [
+                Path.Command("G0", {"A": 90.0}),
+                Path.Command("G0", {"Z": 15.0}),
+                Path.Command("G0", {"X": 10.0, "Y": 20.0}),
+            ],
+            blocks=blocks,
+        )
+        self.assertEqual(self._words(result), [("G0", {"A": 90.0}), xy, z15])
+
+    def test098_xy_before_z_split_keeps_words(self):
+        """Both halves of a split rapid keep the feed and the annotations."""
+        annotations = {Constants.ANNOT_NO_COLLAPSE_G0: True}
+        params = {"X": 10.0, "Y": 20.0, "Z": 5.0, "A": 30.0, "F": 3000.0}
+        result = self._xy_before_z_expanded([Path.Command("G0", params, annotations)])
+        self.assertEqual(
+            self._words(result),
+            [
+                ("G0", {"X": 10.0, "Y": 20.0, "A": 30.0, "F": 3000.0}),
+                ("G0", {"Z": 5.0, "F": 3000.0}),
+            ],
+        )
+        for cmd in result:
+            self.assertTrue(cmd.Annotations.get(Constants.ANNOT_NO_COLLAPSE_G0))
+
+        # U and V go with X and Y; W runs along Z, so a rapid with W keeps its order
+        result = self._xy_before_z_expanded(
+            [Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0, "U": 3.0})]
+        )
+        self.assertEqual(
+            self._words(result),
+            [("G0", {"X": 10.0, "Y": 20.0, "U": 3.0}), ("G0", {"Z": 5.0})],
+        )
+        for commands in (
+            [Path.Command("G0", {"X": 10.0, "Y": 20.0, "Z": 5.0, "W": -40.0})],
+            [Path.Command("G0", {"Z": 15.0}), Path.Command("G0", {"W": -40.0})],
+        ):
+            with self.subTest(commands=commands):
+                self._assert_xy_before_z_kept(commands)
+
+    def test099_xy_before_z_which_tool_changes(self):
+        """Only an M6 that may change the tool counts: a new tool, an M6 with no tool
+        number, and the first M6 of each output file. The same tool again, a tool change
+        under G91, and tool changes that are not output keep the order."""
+        item = self._xy_before_z_item
+        z_then_xy = [Path.Command("G0", {"Z": 30.0}), Path.Command("G0", {"X": 200.0, "Y": 50.0})]
+        xy_then_z = [("G0", {"X": 200.0, "Y": 50.0}), ("G0", {"Z": 30.0})]
+
+        def tc(number):
+            return item("tool_controller", [Path.Command("M6", {"T": number})], None, number)
+
+        def op(commands):
+            return item("operation", list(commands))
+
+        first_op = [Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 5.0})]
+        bare_m6 = op([Path.Command("M6")])
+        cases = (
+            ("same tool, spindle change only", [[tc(1), op(first_op), tc(1)]], False),
+            ("new tool", [[tc(1), op(first_op), tc(2)]], True),
+            (
+                "same tool, M6 in the path",
+                [[tc(1), op([*first_op, Path.Command("M6", {"T": 1})])]],
+                False,
+            ),
+            (
+                "M6 with no tool number, T1 selected",
+                [[tc(1), op([*first_op, Path.Command("M6")])]],
+                False,
+            ),
+            ("M6 with no tool number, first in the file", [[op([Path.Command("M6")])]], True),
+            (
+                "M6 for the tool prepped, already in the spindle",
+                [[tc(1), op([*first_op, Path.Command("T1"), Path.Command("M6")])]],
+                False,
+            ),
+            ("G91 before the tool change", [[op([Path.Command("G91")]), tc(1)]], False),
+            ("first M6 of the next file", [[tc(1), op(first_op)], [tc(1)]], True),
+            (
+                "next file without a tool change",
+                [[tc(1), op([Path.Command("(empty)")])], []],
+                False,
+            ),
+            (
+                "tool changed in a text block, then back",
+                [[tc(1), op(first_op), item("str", text="T2 M6"), tc(1)]],
+                True,
+            ),
+            (
+                "M6 with no tool number, T1 selected in a text block",
+                [[tc(1), op([*first_op, Path.Command("T2")]), item("str", text="T1"), bare_m6]],
+                False,
+            ),
+            (
+                "M6 with no tool number, T2 selected in a text block",
+                [[tc(1), op(first_op), item("str", text="T2"), bare_m6]],
+                True,
+            ),
+        )
+        for name, sections, reordered in cases:
+            with self.subTest(name):
+                sections[-1].append(op(z_then_xy))
+                self._xy_before_z_run(*sections)
+                self.assertEqual(
+                    self._words(sections[-1][-1].path.Commands),
+                    xy_then_z if reordered else self._words(z_then_xy),
+                )
+
+        with self.subTest("G91 before the tool change, G90 after it"):
+            sections = [[op([Path.Command("G91")]), tc(1), op(z_then_xy)]]
+            self._xy_before_z_run(*sections, blocks={"post_tool_change": "G90"})
+            self.assertEqual(self._words(sections[0][-1].path.Commands), xy_then_z)
+
+        with self.subTest("tool controller path that moves after the M6"):
+            sections = [
+                [
+                    item(
+                        "tool_controller",
+                        [Path.Command("M6", {"T": 1}), Path.Command("G0", {"Z": -50.0})],
+                        None,
+                        1,
+                    ),
+                    op(z_then_xy),
+                ]
+            ]
+            self._xy_before_z_run(*sections)
+            self.assertEqual(self._words(sections[0][-1].path.Commands), self._words(z_then_xy))
+
+        with self.subTest("G91 left by a rotary block"):
+            sections = [[tc(1), op([Path.Command("G0", {"A": 90.0})]), tc(2), op(z_then_xy)]]
+            self._xy_before_z_run(*sections, blocks={"post_rotary_move": "G91"})
+            self.assertEqual(self._words(sections[0][-1].path.Commands), self._words(z_then_xy))
+
+        with self.subTest("same operation under the next fixture"):
+            shared = op(z_then_xy)
+            items = [
+                tc(1),
+                item("fixture", [Path.Command("G54")]),
+                shared,
+                item("fixture", [Path.Command("G55"), Path.Command("G0", {"Z": 10.0})]),
+                shared,
+            ]
+            self._xy_before_z_run(items)
+            self.assertEqual(self._words(items[2].path.Commands), xy_then_z)
+            self.assertEqual(self._words(items[4].path.Commands), self._words(z_then_xy))
+
+        with self.subTest("tool changes not output"):
+            self._assert_xy_before_z_kept(z_then_xy, tool_change_format="no_tool_change")
+
+        with self.subTest("a block of the post keeps the order, said once"):
+            sections = [[tc(1), op(z_then_xy), tc(2), op(z_then_xy)]]
+            with mock.patch.object(Path.Log, "warning") as warning:
+                self._xy_before_z_run(*sections, blocks={"tool_return": "M5\nM25\nG49 H0"})
+            self.assertEqual(self._words(sections[0][-1].path.Commands), self._words(z_then_xy))
+            said = [c.args[0] for c in warning.call_args_list if "XY Before Z" in c.args[0]]
+            self.assertEqual(len(said), 1)
+            self.assertIn("'M5 M25 G49 H0'", said[0])
 
     # ===== 100-109: _expand_bcnc_commands tests =====
 
@@ -1265,20 +1846,154 @@ class TestExport2Integration(unittest.TestCase):
         lines = gcode.split("\n")
 
         for i, line in enumerate(lines):
-            if line.startswith("(Block-name:"):
-                if i + 2 < len(lines):
-                    self.assertEqual(
-                        lines[i + 1], "(Block-expand: 0)", "Block should be followed by expand: 0"
-                    )
-                    self.assertEqual(
-                        lines[i + 2], "(Block-enable: 1)", "Block should be followed by enable: 1"
-                    )
+            if line.startswith("(Block-name:") and i + 2 < len(lines):
+                self.assertEqual(
+                    lines[i + 1], "(Block-expand: 0)", "Block should be followed by expand: 0"
+                )
+                self.assertEqual(
+                    lines[i + 2], "(Block-enable: 1)", "Block should be followed by enable: 1"
+                )
 
-    # ===== 110-119: _expand_tool_length_offset tests =====
+    def test104_bcnc_block_position(self):
+        """
+        Test that the bCNC block headers are in the correct position:
+            - each operation has a block header before its first move
+            - the post_amble block header is before the postamble lines
+        """
+        machine = self._create_machine(output_bcnc_comments=True, comments_enabled=False)
+        machine.postprocessor_properties["postamble"] = "M2"
+
+        results = self._run_export2(machine)
+        gcode = self._get_first_section_gcode(results)
+        lines = gcode.split("\n")
+
+        names = [l for l in lines if l.startswith("(Block-name:")]
+        self.assertGreater(len(names), 1, "Each operation should have a bCNC block header")
+        self.assertEqual(names[-1], "(Block-name: post_amble)")
+        self.assertEqual(names.count("(Block-name: post_amble)"), 1)
+
+        first_move = next(i for i, l in enumerate(lines) if l.startswith(("G0", "G1")))
+        self.assertLess(
+            lines.index(names[0]), first_move, "Operation block header should precede its moves"
+        )
+
+        post_amble = lines.index("(Block-name: post_amble)")
+        last_m2 = len(lines) - 1 - lines[::-1].index("M2")
+        self.assertLess(post_amble, last_m2, "post_amble block should precede the postamble")
+
+    def _bcnc_block_layout(self, sublist):
+        """The bCNC block names of a section, each with the labels of the items in the block."""
+        layout = []
+        for item in sublist:
+            if item.label == "Post: bCNC block":
+                layout.append((item.path.Commands[0].Name, []))
+            elif layout:
+                layout[-1][1].append(item.label)
+        return layout
+
+    def _bcnc_postable(self, item_type, label, command, data=None):
+        return PostList.Postable(
+            item_type=item_type,
+            label=label,
+            path=Path.Path([Path.Command(command)]),
+            source=None,
+            data=data or {},
+        )
+
+    def test105_bcnc_tool_change_and_fixture_blocks(self):
+        """
+        Test that a tool change and a Job fixture each have their own bCNC block.
+
+        If the tool change of Op2 is in the block of Op1, then a disabled Op1
+        block makes Op2 run with the tool of Op1.
+        """
+        post = self._create_postprocessor(self._create_machine(output_bcnc_comments=True))
+        postables = [
+            (
+                "allitems",
+                [
+                    self._bcnc_postable("fixture", "Fixture", "G54"),
+                    self._bcnc_postable("tool_controller", "T1", "M6 T1"),
+                    self._bcnc_postable("operation", "Op1", "G0 X1"),
+                    self._bcnc_postable("tool_controller", "T2", "M6 T2"),
+                    self._bcnc_postable("operation", "Op2", "G0 X2"),
+                ],
+            )
+        ]
+
+        result = post._expand_bcnc_commands(postables)
+
+        self.assertEqual(
+            self._bcnc_block_layout(result[0][1]),
+            [
+                ("(Block-name: Fixture)", ["Fixture"]),
+                ("(Block-name: T1)", ["T1"]),
+                ("(Block-name: Op1)", ["Op1"]),
+                ("(Block-name: T2)", ["T2"]),
+                ("(Block-name: Op2)", ["Op2"]),
+            ],
+        )
+
+    def test106_bcnc_operation_setup_in_operation_block(self):
+        """
+        Test that the fixture selection and the pose change of a work plane
+        are in the bCNC block of their operation, not in the previous block.
+        """
+        post = self._create_postprocessor(self._create_machine(output_bcnc_comments=True))
+        setup = {Constants.DATA_OPERATION_SETUP: True}
+        postables = [
+            (
+                "allitems",
+                [
+                    self._bcnc_postable("operation", "Op1", "G0 X1"),
+                    self._bcnc_postable("fixture", "Fixture", "G55", dict(setup)),
+                    self._bcnc_postable("rotation", "Rotary positioning", "G0 A90", dict(setup)),
+                    self._bcnc_postable("operation", "Op2", "G0 X2"),
+                ],
+            )
+        ]
+
+        result = post._expand_bcnc_commands(postables)
+
+        self.assertEqual(
+            self._bcnc_block_layout(result[0][1]),
+            [
+                ("(Block-name: Op1)", ["Op1"]),
+                ("(Block-name: Op2)", ["Fixture", "Rotary positioning", "Op2"]),
+            ],
+        )
+
+    def test107_bcnc_block_sequence(self):
+        """
+        Test the bCNC block sequence of a complete Job: the Header block,
+        the fixture block, the operation block, post_amble.
+        The pre-item lines are after the header of their block.
+        """
+        config = self._get_full_machine_config()
+        machine = Machine.from_dict(config)
+        machine.output.comments.output_bcnc_comments = True
+
+        results = self._run_export2(machine)
+        lines = self._get_first_section_gcode(results).split("\n")
+
+        names = [l for l in lines if l.startswith("(Block-name:")]
+        self.assertEqual(names[0], "(Block-name: Header)")
+        self.assertEqual(names[-2], "(Block-name: TestProfile)")
+        self.assertEqual(names[-1], "(Block-name: post_amble)")
+        self.assertIn("(Block-name: Fixture)", names)
+        self.assertEqual(len(names), len(set(names)), "Each block name occurs one time")
+
+        self.assertLess(lines.index("(Block-name: Header)"), lines.index("(preamble)"))
+        self.assertLess(lines.index("(Block-name: Fixture)"), lines.index("(prefixture)"))
+        self.assertLess(lines.index("(Block-name: TestProfile)"), lines.index("(preoperation)"))
+        # The pose change of the operation is in the block of the operation
+        self.assertLess(lines.index("(Block-name: TestProfile)"), lines.index("(prerotary)"))
+
+    # ===== 110-119: _expand_tool_change tests =====
 
     def test110_tool_length_offset_enabled(self):
         """
-        Test that _expand_tool_length_offset adds G43 after M6 in a tool controller path.
+        Test that _expand_tool_change adds G43 after M6 in a tool controller path.
 
         G43 (tool length offset) must be injected immediately after M6 in the tool
         controller postable's path.  M6 belongs in the tool_controller postable — not
@@ -1287,7 +2002,7 @@ class TestExport2Integration(unittest.TestCase):
 
         Given:  A tool_controller postable whose path is [M6 T1]
                 followed by an operation postable [G0 ...]
-        When:   _expand_tool_length_offset is called with output_tool_length_offset=True
+        When:   _expand_tool_change is called with output_tool_length_offset=True
         Then:   The tool_controller path becomes [M6 T1, G43 H1]
 
         Example:
@@ -1321,16 +2036,16 @@ class TestExport2Integration(unittest.TestCase):
         )
         postables = [("allitems", [tc_item, op_item])]
 
-        post._expand_tool_length_offset(postables)
+        post._expand_tool_change(postables)
 
         tc_commands = [cmd.Name for cmd in tc_item.path.Commands]
         self.assertIn("G43", tc_commands, "G43 should be injected into TC path after M6")
 
         m6_idx = tc_commands.index("M6")
+        g43_cmd = tc_item.path.Commands[m6_idx + 2]
         self.assertEqual(
-            tc_commands[m6_idx + 1], "G43", "G43 must immediately follow M6 in TC path"
+            g43_cmd.Name, "G43", "G43 must immediately follow M6\n(posttoolchange) in TC path"
         )
-        g43_cmd = tc_item.path.Commands[m6_idx + 1]
         self.assertIn("H", g43_cmd.Parameters, "G43 should carry an H (tool number) parameter")
         self.assertEqual(g43_cmd.Parameters["H"], 1, "G43 H value must match the T number in M6")
 
@@ -1483,6 +2198,22 @@ class TestExport2Integration(unittest.TestCase):
                 gcode,
                 f"Should have 0 decimal places for spindle speed\n---\n{results}\n---",
             )
+
+    def test123b_invalid_precision_falls_back_to_defaults(self):
+        """An invalid or missing machine precision gives the PrecisionOptions defaults."""
+        from Machine.models.machine import PrecisionOptions
+
+        machine = self._create_machine()
+        machine.output.precision.axis = -1
+        machine.output.precision.feed = None
+        machine.output.precision.spindle = None
+
+        post = self._create_postprocessor(machine)
+
+        defaults = PrecisionOptions()
+        self.assertEqual(post.values["AXIS_PRECISION"], defaults.axis)
+        self.assertEqual(post.values["FEED_PRECISION"], defaults.feed)
+        self.assertEqual(post.values["SPINDLE_DECIMALS"], defaults.spindle)
 
     def test124_comment_symbol_formatting(self):
         """
@@ -1700,6 +2431,146 @@ class TestExport2Integration(unittest.TestCase):
                 f"Bare G0 with no parameters should be suppressed, found: {bare_g0}",
             )
 
+    def test129b_modal_commands_and_axes_together(self):
+        """
+        Test that modal G-code words and modal axes both apply to the same run
+        of moves.
+
+        Modal axis has to run on the original command so that the running axis
+        state is accumulated under the command's real name.  Deriving it from
+        the name-stripped command made every other move compare unequal to its
+        predecessor, so the G-code word came back on alternating lines, and the
+        stripped lines kept a leading separator from the empty command name:
+
+            BEFORE: G0 Z7.000
+                    G1 X3.750 Y2.625
+                    " X3.753 Y2.621"     <- leading space, G1 wrongly dropped/restored
+                    G1 X3.756 Y2.617     <- G1 re-emitted
+                    " X3.758 Y2.612"
+                    G1 Y2.598
+
+            AFTER:  G0 Z7.000
+                    G1 X3.750 Y2.625
+                    X3.753 Y2.621
+                    X3.756 Y2.617
+                    X3.758 Y2.612
+                    Y2.598               <- X unchanged, so only Y is emitted
+        """
+        machine = self._create_machine(
+            commands=False,
+            parameters=False,
+            axis_precision=3,
+            line_numbers=False,
+            comments_enabled=False,
+            output_header=False,
+        )
+
+        with self._modify_operation_path(
+            [
+                Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 7.0}),
+                Path.Command("G1", {"X": 3.750, "Y": 2.625}),
+                Path.Command("G1", {"X": 3.753, "Y": 2.621}),
+                Path.Command("G1", {"X": 3.756, "Y": 2.617}),
+                Path.Command("G1", {"X": 3.758, "Y": 2.612}),
+                Path.Command("G1", {"X": 3.758, "Y": 2.598}),
+            ]
+        ):
+            results = self._run_export2(machine)
+            gcode = self._get_first_section_gcode(results)
+
+            # NB: deliberately not stripped, a stripped line hides the leading
+            # separator that an empty command name used to leave behind.
+            lines = gcode.split("\n")
+
+            expected = [
+                "G1 X3.750 Y2.625",
+                "X3.753 Y2.621",
+                "X3.756 Y2.617",
+                "X3.758 Y2.612",
+                "Y2.598",
+            ]
+
+            self.assertIn(
+                expected[0],
+                lines,
+                f"First cut should carry its G1, in\n{gcode}",
+            )
+            start = lines.index(expected[0])
+            self.assertEqual(
+                lines[start : start + len(expected)],
+                expected,
+                f"Modal moves should keep the G1 only on the first line, in\n{gcode}",
+            )
+
+    def test129c_modal_commands_without_modal_axes(self):
+        """
+        Test that modal G-code words alone (duplicates.parameters=True) still
+        drop only the command word, keeping every parameter.
+
+        Expected:
+            G1 X3.750 Y2.625
+            X3.753 Y2.621
+            X3.758 Y2.625     <- Y is a duplicate, but axis modal is off
+        """
+        machine = self._create_machine(
+            commands=False,
+            parameters=True,
+            axis_precision=3,
+            line_numbers=False,
+            comments_enabled=False,
+            output_header=False,
+        )
+
+        with self._modify_operation_path(
+            [
+                Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 7.0}),
+                Path.Command("G1", {"X": 3.750, "Y": 2.625}),
+                Path.Command("G1", {"X": 3.753, "Y": 2.621}),
+                Path.Command("G1", {"X": 3.758, "Y": 2.625}),
+            ]
+        ):
+            results = self._run_export2(machine)
+            gcode = self._get_first_section_gcode(results)
+            lines = gcode.split("\n")
+
+            expected = [
+                "G1 X3.750 Y2.625",
+                "X3.753 Y2.621",
+                "X3.758 Y2.625",
+            ]
+
+            self.assertIn(expected[0], lines, f"First cut should carry its G1, in\n{gcode}")
+            start = lines.index(expected[0])
+            self.assertEqual(
+                lines[start : start + len(expected)],
+                expected,
+                f"Only the G1 word should be dropped, in\n{gcode}",
+            )
+
+    def test129d_modal_arc_drops_the_normal_center_word(self):
+        """A second G2 in a row loses its G2 word, and is still an arc in the
+        plane: LinuxCNC refuses its K under G17 just the same."""
+        machine = self._create_machine(
+            commands=False,
+            parameters=True,
+            axis_precision=4,
+            line_numbers=False,
+            comments_enabled=False,
+            output_header=False,
+        )
+
+        with self._modify_operation_path(
+            [
+                Path.Command("G0", {"X": 0.0, "Y": 0.0, "Z": 7.0}),
+                Path.Command("G2", {"X": 10.0, "Y": 10.0, "I": 10.0, "J": 0.0, "K": 0.0}),
+                Path.Command("G2", {"X": 20.0, "Y": 0.0, "I": 10.0, "J": 0.0, "K": 0.0}),
+            ]
+        ):
+            gcode = self._get_first_section_gcode(self._run_export2(machine))
+
+        self.assertIn("X20.0000 Y0.0000 I10.0000 J0.0000", gcode.split("\n"), gcode)
+        self.assertNotIn("K", gcode, gcode)
+
     def test130_modal_state_reset_after_tool_change(self):
         """
         Test that modal state resets after tool change so parameters are not
@@ -1762,9 +2633,9 @@ class TestExport2Integration(unittest.TestCase):
 
     # ===== 140-149: G-code blocks insertion tests =====
 
-    def test140_gcode_blocks_insertion(self):
+    def test140_blocks_insertion(self):
         """
-        Test that all G-code blocks from machine config are properly inserted.
+        Test that all blocks from machine config are properly inserted.
 
         Expected: safety, preamble, prejob, preoperation, postoperation,
                   postjob, and postamble all appear in output.
@@ -1793,7 +2664,11 @@ class TestExport2Integration(unittest.TestCase):
         """
         Test that pre/post rotary blocks are inserted around rotary axis moves.
 
-        Expected: 2 rotary groups → 2 pre-rotary + 2 post-rotary blocks.
+        Expected: 3 pre-rotary + 3 post-rotary blocks. On a machine with
+        rotary axes the post commands every operation's pose before it - here
+        the rotaries home, since the operation has no work plane - and that
+        move is wrapped like any other; the path's own 2 rotary groups are the
+        other two.
         """
         config = self._get_full_machine_config()
         machine = Machine.from_dict(config)
@@ -1816,13 +2691,13 @@ class TestExport2Integration(unittest.TestCase):
 
             self.assertEqual(
                 gcode.count("(prerotary)"),
-                2,
-                "Should have 2 pre-rotary blocks (one per rotary group)",
+                3,
+                "Should have 3 pre-rotary blocks (the initial pose, then one per rotary group)",
             )
             self.assertEqual(
                 gcode.count("(Postrotary)"),
-                2,
-                "Should have 2 post-rotary blocks (one per rotary group)",
+                3,
+                "Should have 3 post-rotary blocks (the initial pose, then one per rotary group)",
             )
 
     def test142_fixture_change_blocks_insertion(self):
@@ -2012,4 +2887,46 @@ class TestExport2Integration(unittest.TestCase):
                 machine.postprocessor_properties["file_extension"],
                 "nc",
                 "Existing property should not be overwritten",
+            )
+
+    def test080_dwell_not_scaled_in_imperial(self):
+        """
+        Test that a dwell time survives imperial output unscaled.
+
+        P on G4 and on a canned cycle is a time in seconds, not a distance.
+        Scaling it as an axis value divides it by 25.4, so a 0.1 second dwell
+        posts as P0.004.
+        """
+        config = self._get_full_machine_config()
+        machine = Machine.from_dict(config)
+        machine.output.units = OutputUnits.IMPERIAL
+
+        with self._modify_operation_path(
+            [
+                Path.Command("G4", {"P": 0.5}),
+                Path.Command(
+                    "G82", {"X": 0.0, "Y": 0.0, "Z": -10.0, "R": 2.0, "F": 100.0, "P": 0.1}
+                ),
+            ]
+        ):
+            results = self._run_export2(machine)
+            gcode = self._get_first_section_gcode(results)
+            lines = [line.strip() for line in gcode.split("\n") if line.strip()]
+
+            def p_value(line):
+                for word in line.split():
+                    if word.startswith("P"):
+                        return float(word[1:])
+                return None
+
+            g4 = next((l for l in lines if l.startswith("G4")), None)
+            self.assertIsNotNone(g4, "expected a G4 dwell in the output")
+            self.assertAlmostEqual(
+                p_value(g4), 0.5, places=4, msg=f"G4 dwell must not be unit-scaled: {g4}"
+            )
+
+            g82 = next((l for l in lines if l.startswith("G82")), None)
+            self.assertIsNotNone(g82, "expected a G82 cycle in the output")
+            self.assertAlmostEqual(
+                p_value(g82), 0.1, places=4, msg=f"cycle dwell must not be unit-scaled: {g82}"
             )

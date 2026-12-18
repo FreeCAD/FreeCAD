@@ -1,26 +1,24 @@
 // SPDX-License-Identifier: LGPL-2.1-or-later
+// SPDX-FileCopyrightText: 2023 David Friedli
+// SPDX-FileCopyrightText: 2013 Thomas Anderson
+// SPDX-FileNotice: Part of the FreeCAD project.
 
-/***************************************************************************
- *   Copyright (c) 2023 David Friedli <david[at]friedli-be.ch>             *
- *   Copyright (c) 2013 Thomas Anderson <blobfish[at]gmx.com>              *
- *                                                                         *
- *   This file is part of FreeCAD.                                         *
- *                                                                         *
- *   FreeCAD is free software: you can redistribute it and/or modify it    *
- *   under the terms of the GNU Lesser General Public License as           *
- *   published by the Free Software Foundation, either version 2.1 of the  *
- *   License, or (at your option) any later version.                       *
- *                                                                         *
- *   FreeCAD is distributed in the hope that it will be useful, but        *
- *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
- *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
- *   Lesser General Public License for more details.                       *
- *                                                                         *
- *   You should have received a copy of the GNU Lesser General Public      *
- *   License along with FreeCAD. If not, see                               *
- *   <https://www.gnu.org/licenses/>.                                      *
- *                                                                         *
- **************************************************************************/
+/******************************************************************************
+ *                                                                            *
+ *   FreeCAD is free software: you can redistribute it and/or modify          *
+ *   it under the terms of the GNU Lesser General Public License as           *
+ *   published by the Free Software Foundation, either version 2.1            *
+ *   of the License, or (at your option) any later version.                   *
+ *                                                                            *
+ *   FreeCAD is distributed in the hope that it will be useful,               *
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty              *
+ *   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                  *
+ *   See the GNU Lesser General Public License for more details.              *
+ *                                                                            *
+ *   You should have received a copy of the GNU Lesser General Public         *
+ *   License along with FreeCAD. If not, see https://www.gnu.org/licenses     *
+ *                                                                            *
+ ******************************************************************************/
 
 
 #include <numbers>
@@ -59,6 +57,7 @@
 #include <Inventor/nodes/SoScale.h>
 
 #include <Precision.hxx>
+#include <Standard_Failure.hxx>
 #include <Geom_Curve.hxx>
 #include <Geom_Line.hxx>
 #include <gp_Vec.hxx>
@@ -159,10 +158,13 @@ SbMatrix ViewProviderMeasureAngle::getMatrix()
         gp_Vec point1 = loc1;
         gp_Vec midPointProjection = newPoint2 - point1;
         double distance = midPointProjection.Magnitude();
-        midPointProjection.Normalize();
-        midPointProjection *= distance / 2.0;
-
-        gp_Vec origin = point1 + midPointProjection;
+        gp_Vec origin = point1;
+        // Coaxial faces report the same location, leaving no direction to halve.
+        if (distance >= Precision::Confusion()) {
+            midPointProjection.Normalize();
+            midPointProjection *= distance / 2.0;
+            origin = point1 + midPointProjection;
+        }
 
         // yaxis should be the same as vector1, but doing this to eliminate any potential slop from
         // using precision::angular. If lines are colinear and we have no plane, we can't establish
@@ -579,7 +581,14 @@ void ViewProviderMeasureAngle::redrawAnnotation()
         pcTransform->setMatrix(matrix);
     }
     catch (const Base::Exception& e) {
-        Base::Console().error("Error in ViewProviderMeasureAngle::redrawAnnotation: %s\n", e.what());
+        Base::Console().error("Error in ViewProviderMeasureAngle::redrawAnnotation: {}\n", e.what());
+        return;
+    }
+    catch (const Standard_Failure& e) {
+        Base::Console().error(
+            "Error in ViewProviderMeasureAngle::redrawAnnotation: {}\n",
+            e.GetMessageString()
+        );
         return;
     }
 
@@ -646,7 +655,14 @@ void ViewProviderMeasureAngle::positionAnno([[maybe_unused]] const Measure::Meas
             invMatrix = getMatrix().inverse();
         }
         catch (const Base::Exception& e) {
-            Base::Console().error("Error in ViewProviderMeasureAngle::positionAnno: %s\n", e.what());
+            Base::Console().error("Error in ViewProviderMeasureAngle::positionAnno: {}\n", e.what());
+            return;
+        }
+        catch (const Standard_Failure& e) {
+            Base::Console().error(
+                "Error in ViewProviderMeasureAngle::positionAnno: {}\n",
+                e.GetMessageString()
+            );
             return;
         }
         SbVec3f localLoc1;

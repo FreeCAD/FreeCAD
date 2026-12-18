@@ -24,18 +24,19 @@
 
 #include <FCConfig.h>
 
-#if defined(_MSC_VER)
+#if defined(FC_OS_WIN32)
+# include <io.h>
 # include <windows.h>
-# include <dbghelp.h>
 #endif
 
 #if HAVE_CONFIG_H
 # include <config.h>
 #endif  // HAVE_CONFIG_H
 
-#include <Build/Version.h>  // For FCCopyrightYear
+#include <Base/Version.h>
 
 #include <cstdio>
+#include <format>
 #include <map>
 #include <stdexcept>
 
@@ -46,27 +47,22 @@
 
 // FreeCAD header
 #include <App/Application.h>
-#include <App/ProgramInformation.h>
+#include <App/CommandLine.h>
+#include <App/ProcessArguments.h>
 #include <Base/ConsoleObserver.h>
+#include <Base/CrashReporter/WindowsCrashReporter.h>
 #include <Base/Interpreter.h>
 #include <Base/Parameter.h>
 #include <Base/Exception.h>
-#include <Base/Tools.h>
 #include <Gui/Application.h>
-#include <Gui/ProgramInformation.h>
 
 
-void PrintInitHelp();
-
-const auto sBanner = fmt::format(
+const auto sBanner = std::format(
     "(C) 2001-{} FreeCAD contributors\n"
     "FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.\n\n",
-    FCCopyrightYear
+    Base::FCVersionInfo::CopyrightYear()
 );
 
-#if defined(_MSC_VER)
-void InitMiniDumpWriter(const std::string&);
-#endif
 
 class Redirection
 {
@@ -118,23 +114,6 @@ static bool desktopFileIsAvailable(const QString&)
 }
 #endif
 
-static void displayInfo(const std::string& msg, bool preformatted = true)
-{
-    if (inGuiMode()) {
-        QString qMsg = QString::fromStdString(msg);
-        QString appName = QString::fromStdString(App::Application::getExecutableName());
-        QMessageBox msgBox;
-        msgBox.setIcon(QMessageBox::Information);
-        msgBox.setWindowTitle(appName);
-        msgBox.setDetailedText(qMsg);
-        msgBox.setText(preformatted ? QStringLiteral("<pre>%1</pre>").arg(qMsg) : qMsg);
-        msgBox.exec();
-    }
-    else {
-        std::cout << msg;
-    }
-}
-
 static void displayCritical(const QString& msg, bool preformatted = true)
 {
     if (inGuiMode()) {
@@ -148,14 +127,44 @@ static void displayCritical(const QString& msg, bool preformatted = true)
     }
 }
 
+#if defined(FC_OS_WIN32)
+static void connectStartupStream(FILE* stream)
+{
+    if (_fileno(stream) >= 0) {
+        return;
+    }
+
+    // A Windows GUI executable does not automatically attach to the launching console.
+    if (GetConsoleCP() != 0 || AttachConsole(ATTACH_PARENT_PROCESS)) {
+        std::freopen("CONOUT$", "w", stream);
+    }
+}
+#endif
+
+static App::ProcessArguments captureProcessArguments(int argc, char** argv)
+{
+#if defined(FC_OS_WIN32)
+    // QCoreApplication provides the Unicode Windows command line.  Copy it
+    // while the temporary application is alive; ProcessArguments will keep
+    // an owned UTF-8 argument list for the later startup stages.
+    int qtArgc = argc;
+    QCoreApplication app(qtArgc, argv);
+    std::vector<std::string> arguments;
+    const QStringList qtArguments = app.arguments();
+    arguments.reserve(qtArguments.size());
+    for (const auto& argument : qtArguments) {
+        arguments.push_back(argument.toUtf8().toStdString());
+    }
+    return App::ProcessArguments(std::move(arguments));
+#else
+    return App::ProcessArguments(std::vector<std::string>(argv, argv + argc));
+#endif
+}
+
 int main(int argc, char** argv)
 {
 #if defined(FC_OS_LINUX) || defined(FC_OS_BSD)
-    setlocale(LC_ALL, "");  // use native environment settings
-    // Preserve the resolved numeric locale before forcing LC_NUMERIC=C for XML parsing.
-    if (const char* localeName = setlocale(LC_NUMERIC, nullptr)) {
-        Base::Tools::setOperatingSystemNumericLocale(localeName);
-    }
+    setlocale(LC_ALL, "");       // use native environment settings
     setlocale(LC_NUMERIC, "C");  // except for numbers to not break XML import
     // See https://github.com/FreeCAD/FreeCAD/issues/16724
 
@@ -193,21 +202,10 @@ int main(int argc, char** argv)
     // see https://forum.freecad.org/viewtopic.php?p=485142#p485016
     _putenv("COIN_FORCE_FREETYPE_OFF=1");
 
-    int argc_ = argc;
-    QVector<QByteArray> data;
-    QVector<char*> argv_;
-
-    // get the command line arguments as unicode string
-    {
-        QCoreApplication app(argc, argv);
-        QStringList args = app.arguments();
-        for (QStringList::iterator it = args.begin(); it != args.end(); ++it) {
-            data.push_back(it->toUtf8());
-            argv_.push_back(data.back().data());
-        }
-        argv_.push_back(0);  // 0-terminated string
-    }
 #endif
+
+    const App::ProcessArguments processArguments = captureProcessArguments(argc, argv);
+    auto pythonArguments = processArguments;
 
     // Name and Version of the Application
     App::Application::Config()["ExeName"] = "FreeCAD";
@@ -219,18 +217,21 @@ int main(int argc, char** argv)
     App::Application::Config()["CopyrightInfo"] = sBanner;
     App::Application::Config()["AppIcon"] = "freecad";
     App::Application::Config()["SplashScreen"] = "freecadsplash";
-    App::Application::Config()["AboutImage"] = App::Application::isDevelopmentVersion()
-        ? "freecadaboutdev"
-        : "freecadabout";
     App::Application::Config()["StartWorkbench"] = "PartDesignWorkbench";
     // App::Application::Config()["HiddenDockWindow"] = "Property editor";
     App::Application::Config()["SplashAlignment"] = "Bottom|Left";
     App::Application::Config()["SplashTextColor"] = "#418FDE";
     App::Application::Config()["SplashWarningColor"] = "#CA333B";
-    App::Application::Config()["SplashInfoColor"] = "#000000";
+    App::Application::Config()["SplashInfoColor"] = "#212529";
     App::Application::Config()["SplashInfoPosition"] = "6,75";
     App::Application::Config()["DesktopFileName"] = "org.freecad.FreeCAD";
 
+#if defined(FC_OS_LINUX) || defined(FC_OS_BSD)
+    const QString desktopFileName = qEnvironmentVariable("FREECAD_DESKTOP_FILE");
+    if (!desktopFileName.isEmpty()) {
+        App::Application::Config()["DesktopFileName"] = desktopFileName.toStdString();
+    }
+#endif
     try {
         // Init phase ===========================================================
         // sets the default run mode for FC, starts with gui if not overridden in InitConfig...
@@ -238,11 +239,29 @@ int main(int argc, char** argv)
         App::Application::Config()["Console"] = "0";
         App::Application::Config()["LoggingConsole"] = "1";
 
-        // Inits the Application
+        const auto options
+            = App::parseCommandLine(processArguments, App::Application::Config()["ExeName"]);
+        if (options.console) {
+            App::Application::Config()["Console"] = "1";
+            App::Application::Config()["RunMode"] = "Cmd";
+        }
+
+        // Inits the Application from the already parsed command line.
+        const App::StartupResult startup = App::Application::init(options, pythonArguments);
+        if (startup.shouldExit()) {
 #if defined(FC_OS_WIN32)
-        App::Application::init(argc_, argv_.data());
-#else
-        App::Application::init(argc, argv);
+            connectStartupStream(stdout);
+#endif
+            std::cout << startup.message;
+            exit(0);
+        }
+#if defined(FC_OS_WIN32)
+# ifdef _MSC_VER
+        // *Not* installed on mingw, etc.
+        Base::CrashReporter::WindowsCrashReporter::install(
+            App::Application::getUserAppDataDir() + "CrashReports"
+        );
+# endif
 #endif
         // To set the window icon on Wayland, the desktop file has to be available to the
         // compositor. Qt also uses the desktop file name to register with the portal registry.
@@ -253,12 +272,6 @@ int main(int argc, char** argv)
             QGuiApplication::setDesktopFileName(desktopFileName);
         }
 
-#if defined(_MSC_VER)
-        // create a dump file when the application crashes
-        std::string dmpfile = App::Application::getUserAppDataDir();
-        dmpfile += "crash.dmp";
-        InitMiniDumpWriter(dmpfile);
-#endif
         std::map<std::string, std::string>::iterator it = App::Application::Config().find(
             "NavigationStyle"
         );
@@ -279,24 +292,16 @@ int main(int argc, char** argv)
         }
     }
     catch (const Base::UnknownProgramOption& e) {
-        QApplication app(argc, argv);
-        QString msg = QString::fromLatin1(e.what());
-        displayCritical(msg);
+#if defined(FC_OS_WIN32)
+        connectStartupStream(stderr);
+#endif
+        std::cerr << e.what();
         exit(1);
-    }
-    catch (const Base::ProgramInformation& e) {
-        QApplication app(argc, argv);
-        if (std::strcmp(e.what(), App::ProgramInformation::verboseVersionEmitMessage) == 0) {
-            displayInfo(Gui::ProgramInformation::collect());
-        }
-        else {
-            displayInfo(e.what());
-        }
-        exit(0);
     }
     catch (const Base::Exception& e) {
         // Popup an own dialog box instead of that one of Windows
-        QApplication app(argc, argv);
+        auto qtArguments = processArguments;
+        QApplication app(qtArguments.argc(), qtArguments.argv());
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr("While initializing %1 the following exception occurred: '%2'\n\n")
                           .arg(appName, QString::fromUtf8(e.what()));
@@ -325,11 +330,12 @@ int main(int argc, char** argv)
         }
 
         displayCritical(msg, false);
-        exit(100);
+        return 100;
     }
     catch (...) {
         // Popup an own dialog box instead of that one of Windows
-        QApplication app(argc, argv);
+        auto qtArguments = processArguments;
+        QApplication app(qtArguments.argc(), qtArguments.argv());
         QString appName = QString::fromStdString(App::Application::getExecutableName());
         QString msg = QObject::tr(
                           "Unknown runtime error occurred while initializing %1.\n\n"
@@ -337,7 +343,7 @@ int main(int argc, char** argv)
         )
                           .arg(appName);
         displayCritical(msg, false);
-        exit(101);
+        return 101;
     }
 
     // Run phase ===========================================================
@@ -350,7 +356,8 @@ int main(int argc, char** argv)
 
     try {
         if (inGuiMode()) {
-            Gui::Application::runApplication();
+            auto qtArguments = processArguments;
+            Gui::Application::runApplication(qtArguments);
         }
         else {
             App::Application::runApplication();
@@ -364,7 +371,7 @@ int main(int argc, char** argv)
         exit(1);
     }
     catch (const std::exception& e) {
-        Base::Console().error("Application unexpectedly terminated: %s\n", e.what());
+        Base::Console().error("Application unexpectedly terminated: {}\n", e.what());
         exit(1);
     }
     catch (...) {
@@ -377,135 +384,12 @@ int main(int argc, char** argv)
     std::cerr.rdbuf(oldcerr);
 
     // Destruction phase ===========================================================
-    Base::Console().log("%s terminating...\n", App::Application::getExecutableName().c_str());
+    Base::Console().log("{} terminating...\n", App::Application::getExecutableName());
 
     // cleans up
     App::Application::destruct();
 
-    Base::Console().log("%s completely terminated\n", App::Application::getExecutableName().c_str());
+    Base::Console().log("{} completely terminated\n", App::Application::getExecutableName());
 
     return 0;
 }
-
-#if defined(_MSC_VER)
-
-typedef BOOL(__stdcall* tMDWD)(
-    IN HANDLE hProcess,
-    IN DWORD ProcessId,
-    IN HANDLE hFile,
-    IN MINIDUMP_TYPE DumpType,
-    IN CONST PMINIDUMP_EXCEPTION_INFORMATION ExceptionParam,
-    OPTIONAL IN CONST PMINIDUMP_USER_STREAM_INFORMATION UserStreamParam,
-    OPTIONAL IN CONST PMINIDUMP_CALLBACK_INFORMATION CallbackParam OPTIONAL
-);
-
-static tMDWD s_pMDWD;
-static HMODULE s_hDbgHelpMod;
-static MINIDUMP_TYPE s_dumpTyp = MiniDumpNormal;
-static std::wstring s_szMiniDumpFileName;  // initialize with whatever appropriate...
-
-# include <Base/StackWalker.h>
-class MyStackWalker: public StackWalker
-{
-    DWORD threadId;
-
-public:
-    MyStackWalker()
-        : StackWalker()
-        , threadId(GetCurrentThreadId())
-    {
-        std::string name = App::Application::Config()["UserAppData"] + "crash.log";
-        Base::Console().attachObserver(new Base::ConsoleObserverFile(name.c_str()));
-    }
-    MyStackWalker(DWORD dwProcessId, HANDLE hProcess)
-        : StackWalker(dwProcessId, hProcess)
-    {}
-    virtual void OnOutput(LPCSTR szText)
-    {
-        Base::Console().log("Id: %ld: %s", threadId, szText);
-        // StackWalker::OnOutput(szText);
-    }
-};
-
-static LONG __stdcall MyCrashHandlerExceptionFilter(EXCEPTION_POINTERS* pEx)
-{
-# ifdef _M_IX86
-    if (pEx->ExceptionRecord->ExceptionCode == EXCEPTION_STACK_OVERFLOW) {
-        // be sure that we have enough space...
-        static char MyStack[1024 * 128];
-        // it assumes that DS and SS are the same!!! (this is the case for Win32)
-        // change the stack only if the selectors are the same (this is the case for Win32)
-        //__asm push offset MyStack[1024*128];
-        //__asm pop esp;
-        __asm mov eax, offset MyStack[1024 * 128];
-        __asm mov esp, eax;
-    }
-# endif
-    MyStackWalker sw;
-    sw.ShowCallstack(GetCurrentThread(), pEx->ContextRecord);
-    Base::Console().log("*** Unhandled Exception!\n");
-    Base::Console().log("   ExpCode: 0x%8.8X\n", pEx->ExceptionRecord->ExceptionCode);
-    Base::Console().log("   ExpFlags: %d\n", pEx->ExceptionRecord->ExceptionFlags);
-    Base::Console().log("   ExpAddress: 0x%8.8X\n", pEx->ExceptionRecord->ExceptionAddress);
-
-    bool bFailed = true;
-    HANDLE hFile;
-    hFile = CreateFileW(
-        s_szMiniDumpFileName.c_str(),
-        GENERIC_WRITE,
-        0,
-        NULL,
-        CREATE_ALWAYS,
-        FILE_ATTRIBUTE_NORMAL,
-        NULL
-    );
-    if (hFile != INVALID_HANDLE_VALUE) {
-        MINIDUMP_EXCEPTION_INFORMATION stMDEI;
-        stMDEI.ThreadId = GetCurrentThreadId();
-        stMDEI.ExceptionPointers = pEx;
-        stMDEI.ClientPointers = true;
-        // try to create a miniDump:
-        if (s_pMDWD(GetCurrentProcess(), GetCurrentProcessId(), hFile, s_dumpTyp, &stMDEI, NULL, NULL)) {
-            bFailed = false;  // succeeded
-        }
-        CloseHandle(hFile);
-    }
-
-    if (bFailed) {
-        return EXCEPTION_CONTINUE_SEARCH;
-    }
-
-    // Optional display an error message
-    // FatalAppExit(-1, ("Application failed!"));
-
-
-    // or return one of the following:
-    // - EXCEPTION_CONTINUE_SEARCH
-    // - EXCEPTION_CONTINUE_EXECUTION
-    // - EXCEPTION_EXECUTE_HANDLER
-    return EXCEPTION_CONTINUE_SEARCH;  // this will trigger the "normal" OS error-dialog
-}
-
-void InitMiniDumpWriter(const std::string& filename)
-{
-    if (s_hDbgHelpMod != NULL) {
-        return;
-    }
-    Base::FileInfo fi(filename);
-    s_szMiniDumpFileName = fi.toStdWString();
-
-    // Initialize the member, so we do not load the dll after the exception has occurred
-    // which might be not possible anymore...
-    s_hDbgHelpMod = LoadLibraryA(("dbghelp.dll"));
-    if (s_hDbgHelpMod != NULL) {
-        s_pMDWD = (tMDWD)GetProcAddress(s_hDbgHelpMod, "MiniDumpWriteDump");
-    }
-
-    // Register Unhandled Exception-Filter:
-    SetUnhandledExceptionFilter(MyCrashHandlerExceptionFilter);
-
-    // Additional call "PreventSetUnhandledExceptionFilter"...
-    // See also: "SetUnhandledExceptionFilter" and VC8 (and later)
-    // http://blog.kalmbachnet.de/?postid=75
-}
-#endif

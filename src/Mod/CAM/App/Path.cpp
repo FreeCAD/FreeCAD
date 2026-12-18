@@ -29,7 +29,11 @@
 #include <Base/Writer.h>
 #include <Mod/CAM/App/PathSegmentWalker.h>
 
+#include <numbers>
+#include <sstream>
+
 #include "Path.h"
+#include "ToolpathStore.h"
 
 
 using namespace Path;
@@ -37,21 +41,79 @@ using namespace Base;
 
 TYPESYSTEM_SOURCE(Path::Toolpath, Base::Persistence)
 
+namespace
+{
+bool isRapidCommand(const std::string& name)
+{
+    return name == "G0" || name == "G00";
+}
+
+bool isLinearCommand(const std::string& name)
+{
+    return isRapidCommand(name) || name == "G1" || name == "G01";
+}
+
+bool isArcCommand(const std::string& name)
+{
+    return name == "G2" || name == "G02" || name == "G3" || name == "G03";
+}
+
+Vector3d getNextPosition(const Path::Command& command, const Vector3d& last, bool absolute)
+{
+    if (absolute) {
+        return command.getPlacement(last).getPosition();
+    }
+    return last + command.getPlacement().getPosition();
+}
+
+double getArcLength(
+    const Path::Command& command,
+    const Vector3d& last,
+    const Vector3d& next,
+    bool absoluteCenter
+)
+{
+    Vector3d center = absoluteCenter ? command.getCenter() : last + command.getCenter();
+    Vector3d next0(next);
+    next0.z = 0.0;
+    Vector3d last0(last);
+    last0.z = 0.0;
+    Vector3d center0(center);
+    center0.z = 0.0;
+
+    double radius = (last0 - center0).Length();
+    double angle = (next0 - center0).GetAngle(last0 - center0);
+    Vector3d normal = (last0 - center0) % (next0 - center0);
+    if (normal.z < 0.0) {
+        if (command.Name == "G3" || command.Name == "G03") {
+            angle = std::numbers::pi * 2 - angle;
+        }
+    }
+    else if (normal.z > 0.0) {
+        if (command.Name == "G2" || command.Name == "G02") {
+            angle = std::numbers::pi * 2 - angle;
+        }
+    }
+    else if (angle == 0.0) {
+        angle = std::numbers::pi * 2;
+    }
+
+    return angle * radius;
+}
+}  // namespace
+
 Toolpath::Toolpath()
 {}
 
 Toolpath::Toolpath(const Toolpath& otherPath)
-    : vpcCommands(otherPath.vpcCommands.size())
+    : vpcCommands(otherPath.vpcCommands)
     , center(otherPath.center)
+    , annotations(otherPath.annotations)
 {
-    *this = otherPath;
     recalculate();
 }
 
-Toolpath::~Toolpath()
-{
-    clear();
-}
+Toolpath::~Toolpath() = default;
 
 Toolpath& Toolpath::operator=(const Toolpath& otherPath)
 {
@@ -59,32 +121,22 @@ Toolpath& Toolpath::operator=(const Toolpath& otherPath)
         return *this;
     }
 
-    clear();
-    vpcCommands.resize(otherPath.vpcCommands.size());
-    int i = 0;
-    for (std::vector<Command*>::const_iterator it = otherPath.vpcCommands.begin();
-         it != otherPath.vpcCommands.end();
-         ++it, i++) {
-        vpcCommands[i] = new Command(**it);
-    }
+    vpcCommands = otherPath.vpcCommands;
     center = otherPath.center;
+    annotations = otherPath.annotations;
     recalculate();
     return *this;
 }
 
 void Toolpath::clear()
 {
-    for (std::vector<Command*>::iterator it = vpcCommands.begin(); it != vpcCommands.end(); ++it) {
-        delete (*it);
-    }
     vpcCommands.clear();
     recalculate();
 }
 
 void Toolpath::addCommand(const Command& Cmd)
 {
-    Command* tmp = new Command(Cmd);
-    vpcCommands.push_back(tmp);
+    vpcCommands.push_back(Cmd);
     recalculate();
 }
 
@@ -93,9 +145,8 @@ void Toolpath::insertCommand(const Command& Cmd, int pos)
     if (pos == -1) {
         addCommand(Cmd);
     }
-    else if (pos <= static_cast<int>(vpcCommands.size())) {
-        Command* tmp = new Command(Cmd);
-        vpcCommands.insert(vpcCommands.begin() + pos, tmp);
+    else if (pos >= 0 && pos <= static_cast<int>(vpcCommands.size())) {
+        vpcCommands.insert(vpcCommands.begin() + pos, Cmd);
     }
     else {
         throw Base::IndexError("Index not in range");
@@ -106,10 +157,9 @@ void Toolpath::insertCommand(const Command& Cmd, int pos)
 void Toolpath::deleteCommand(int pos)
 {
     if (pos == -1) {
-        // delete(*vpcCommands.rbegin()); // causes crash
-        vpcCommands.pop_back();
+        pos = static_cast<int>(vpcCommands.size()) - 1;
     }
-    else if (pos <= static_cast<int>(vpcCommands.size())) {
+    if (pos >= 0 && pos < static_cast<int>(vpcCommands.size())) {
         vpcCommands.erase(vpcCommands.begin() + pos);
     }
     else {
@@ -125,29 +175,38 @@ double Toolpath::getLength()
     }
     double l = 0;
     Vector3d last(0, 0, 0);
-    Vector3d next;
-    for (std::vector<Command*>::const_iterator it = vpcCommands.begin(); it != vpcCommands.end();
-         ++it) {
-        std::string name = (*it)->Name;
-        next = (*it)->getPlacement(last).getPosition();
-        if ((name == "G0") || (name == "G00") || (name == "G1") || (name == "G01")) {
+    bool absolute = true;
+    bool absoluteCenter = false;
+    for (const auto& command : vpcCommands) {
+        const std::string& name = command.Name;
+        Vector3d next = getNextPosition(command, last, absolute);
+        if (isLinearCommand(name)) {
             // straight line
             l += (next - last).Length();
             last = next;
         }
-        else if ((name == "G2") || (name == "G02") || (name == "G3") || (name == "G03")) {
+        else if (isArcCommand(name)) {
             // arc
-            Vector3d center = (*it)->getCenter();
-            double radius = center.Length();
-            double angle = (next - last - center).GetAngle(-center);
-            l += angle * radius;
+            l += getArcLength(command, last, next, absoluteCenter);
             last = next;
+        }
+        else if (name == "G90") {
+            absolute = true;
+        }
+        else if (name == "G91") {
+            absolute = false;
+        }
+        else if (name == "G90.1") {
+            absoluteCenter = true;
+        }
+        else if (name == "G91.1") {
+            absoluteCenter = false;
         }
     }
     return l;
 }
 
-double Toolpath::getCycleTime(double hFeed, double vFeed, double hRapid, double vRapid)
+double Toolpath::getCycleTime(double hFeed, double vFeed, double rapid)
 {
     // check the feedrates are set
     if ((hFeed == 0) || (vFeed == 0)) {
@@ -160,55 +219,63 @@ double Toolpath::getCycleTime(double hFeed, double vFeed, double hRapid, double 
         return 0;
     }
 
-    if (hRapid == 0) {
-        hRapid = hFeed;
-    }
-
-    if (vRapid == 0) {
-        vRapid = vFeed;
+    if (rapid == 0) {
+        rapid = hFeed;
     }
 
     if (vpcCommands.empty()) {
         return 0;
     }
-    double l = 0;
+
     double time = 0;
-    bool verticalMove = false;
+    double fG0 = rapid;
+    double fG1 = hFeed;
     Vector3d last(0, 0, 0);
-    Vector3d next;
-    for (std::vector<Command*>::const_iterator it = vpcCommands.begin(); it != vpcCommands.end();
-         ++it) {
-        std::string name = (*it)->Name;
-        float feedrate = (*it)->getParam("F");
+    bool absolute = true;
+    bool absoluteCenter = false;
+    for (const auto& command : vpcCommands) {
+        const std::string& name = command.Name;
+        double fCommand = command.getParam("F");
 
-        l = 0;
-        verticalMove = false;
-        feedrate = hFeed;
-        next = (*it)->getPlacement(last).getPosition();
+        double l = 0;
+        double feedrate = hFeed;
+        Vector3d next = getNextPosition(command, last, absolute);
 
-        if (last.z != next.z) {
-            verticalMove = true;
-            feedrate = vFeed;
-        }
-
-        if ((name == "G0") || (name == "G00")) {
+        if (isRapidCommand(name)) {
             // Rapid Move
-            l += (next - last).Length();
-            feedrate = hRapid;
-            if (verticalMove) {
-                feedrate = vRapid;
+            l = (next - last).Length();
+            if (fCommand) {
+                fG0 = fCommand;
             }
+            feedrate = fG0;
         }
-        else if ((name == "G1") || (name == "G01")) {
+        else if (name == "G1" || name == "G01") {
             // Feed Move
-            l += (next - last).Length();
+            l = (next - last).Length();
+            if (fCommand) {
+                fG1 = fCommand;
+            }
+            feedrate = fG1;
         }
-        else if ((name == "G2") || (name == "G02") || (name == "G3") || (name == "G03")) {
+        else if (isArcCommand(name)) {
             // Arc Move
-            Vector3d center = (*it)->getCenter();
-            double radius = center.Length();
-            double angle = (next - last - center).GetAngle(-center);
-            l += angle * radius;
+            l = getArcLength(command, last, next, absoluteCenter);
+            if (fCommand) {
+                fG1 = fCommand;
+            }
+            feedrate = fG1;
+        }
+        else if (name == "G90") {
+            absolute = true;
+        }
+        else if (name == "G91") {
+            absolute = false;
+        }
+        else if (name == "G90.1") {
+            absoluteCenter = true;
+        }
+        else if (name == "G91.1") {
+            absoluteCenter = false;
         }
 
         time += l / feedrate;
@@ -220,8 +287,7 @@ double Toolpath::getCycleTime(double hFeed, double vFeed, double hRapid, double 
 class BoundBoxSegmentVisitor: public PathSegmentVisitor
 {
 public:
-    BoundBoxSegmentVisitor()
-    {}
+    BoundBoxSegmentVisitor() = default;
 
     void g0(
         int id,
@@ -289,8 +355,8 @@ public:
 private:
     void processPts(const std::deque<Base::Vector3d>& pts)
     {
-        for (std::deque<Base::Vector3d>::const_iterator it = pts.begin(); pts.end() != it; ++it) {
-            processPt(*it);
+        for (const auto& it : pts) {
+            processPt(it);
         }
     }
     void processPt(const Base::Vector3d& pt)
@@ -313,21 +379,19 @@ Base::BoundBox3d Toolpath::getBoundBox() const
     return visitor.bb;
 }
 
-static void bulkAddCommand(const std::string& gcodestr, std::vector<Command*>& commands, bool& inches)
+static void bulkAddCommand(const std::string& gcodestr, std::vector<Command>& commands, bool& inches)
 {
-    Command* cmd = new Command();
-    cmd->setFromGCode(gcodestr);
-    if ("G20" == cmd->Name) {
+    Command cmd;
+    cmd.setFromGCode(gcodestr);
+    if ("G20" == cmd.Name) {
         inches = true;
-        delete cmd;
     }
-    else if ("G21" == cmd->Name) {
+    else if ("G21" == cmd.Name) {
         inches = false;
-        delete cmd;
     }
     else {
         if (inches) {
-            cmd->scaleBy(25.4);
+            cmd.scaleBy(25.4);
         }
         commands.push_back(cmd);
     }
@@ -390,9 +454,8 @@ void Toolpath::setFromGCode(const std::string instr)
 std::string Toolpath::toGCode() const
 {
     std::string result;
-    for (std::vector<Command*>::const_iterator it = vpcCommands.begin(); it != vpcCommands.end();
-         ++it) {
-        result += (*it)->toGCode();
+    for (const auto& command : vpcCommands) {
+        result += command.toGCode();
         result += "\n";
     }
     return result;
@@ -421,14 +484,14 @@ void Toolpath::recalculate()  // recalculates the path cache
         // handle the first waypoint differently
         bool first=true;
 
-        for(std::vector<Command*>::const_iterator it = vpcCommands.begin();it!=vpcCommands.end();++it) {
+        for(std::vector<Command>::const_iterator it = vpcCommands.begin();it!=vpcCommands.end();++it) {
             if(first){
-                Last = toFrame((*it)->getPlacement());
+                Last = toFrame(it->getPlacement());
                 first = false;
             }else{
-                Base::Placement p = (*it)->getPlacement();
+                Base::Placement p = it->getPlacement();
                 KDL::Frame Next = toFrame(p);
-                std::string name = (*it)->Name;
+                std::string name = it->Name;
                 Vector3d zaxis(0,0,1);
 
                 if ( (name == "G0") || (name == "G1") || (name == "G01") ) {
@@ -438,7 +501,7 @@ void Toolpath::recalculate()  // recalculates the path cache
                     Last = Next;
                 } else if ( (name == "G2") || (name == "G02") ) {
                     // clockwise arc
-                    Vector3d fcenter = (*it)->getCenter();
+                    Vector3d fcenter = it->getCenter();
                     KDL::Vector center(fcenter.x,fcenter.y,fcenter.z);
                     Vector3d fnorm;
                     p.getRotation().multVec(zaxis,fnorm);
@@ -489,13 +552,13 @@ void Toolpath::Save(Writer& writer) const
         writer.incInd();
         saveCenter(writer, center);
         for (unsigned int i = 0; i < getSize(); i++) {
-            vpcCommands[i]->Save(writer);
+            vpcCommands[i].Save(writer);
         }
         writer.decInd();
     }
     else {
         writer.Stream() << writer.ind() << "<Path file=\""
-                        << writer.addFile((writer.ObjectName + ".nc").c_str(), this)
+                        << writer.addFile((writer.ObjectName + ToolpathStore::FileExtension).c_str(), this)
                         << "\" version=\"" << SchemaVersion << "\">" << std::endl;
         writer.incInd();
         saveCenter(writer, center);
@@ -506,10 +569,11 @@ void Toolpath::Save(Writer& writer) const
 
 void Toolpath::SaveDocFile(Base::Writer& writer) const
 {
-    if (toGCode().empty()) {
+    if (vpcCommands.empty() && annotations.empty()) {
         return;
     }
-    writer.Stream() << toGCode();
+    const std::string data = ToolpathStore::encode(vpcCommands, annotations);
+    writer.Stream().write(data.data(), static_cast<std::streamsize>(data.size()));
 }
 
 void Toolpath::Restore(XMLReader& reader)
@@ -539,20 +603,61 @@ void Toolpath::Restore(XMLReader& reader)
 
 void Toolpath::addCommandNoRecalc(const Command& Cmd)
 {
-    Command* tmp = new Command(Cmd);
-    vpcCommands.push_back(tmp);
+    vpcCommands.push_back(Cmd);
     // No recalculate here
 }
 
 void Toolpath::RestoreDocFile(Base::Reader& reader)
 {
+    std::ostringstream buffer;
+    buffer << reader.getStream().rdbuf();
+    const std::string data = buffer.str();
+
+    if (ToolpathStore::isBinary(data)) {
+        ToolpathStore::decode(data, vpcCommands, annotations);
+        recalculate();
+        return;
+    }
+
+    // A document from before the binary store holds the path as G-code text,
+    // one command on each line.
+    std::istringstream text(data);
     std::string line;
-    while (std::getline(reader.getStream(), line)) {
-        if (!line.empty()) {
-            Command cmd;
-            cmd.setFromGCode(line);
-            addCommandNoRecalc(cmd);
+    int unreadable = 0;
+    while (std::getline(text, line)) {
+        if (line.empty()) {
+            continue;
         }
+        Command cmd;
+        try {
+            cmd.setFromGCode(line);
+        }
+        catch (const Base::Exception&) {
+            // One line that cannot be read must not discard the full Toolpath.
+            // Keep the line as a comment, so that the loss is visible in the
+            // Toolpath and in the output of a post-processor.
+            ++unreadable;
+            std::string shown = line;
+            for (char& c : shown) {
+                if (c == '(') {
+                    c = '[';
+                }
+                else if (c == ')') {
+                    c = ']';
+                }
+            }
+            cmd = Command();
+            cmd.Name = "(unreadable line: " + shown + ")";
+        }
+        addCommandNoRecalc(cmd);
+    }
+    if (unreadable > 0) {
+        Base::Console().error(
+            "{}: {} line(s) of the stored toolpath are not valid G-code and are kept as "
+            "comments. Recompute the operation.\n",
+            reader.getFileName(),
+            unreadable
+        );
     }
     recalculate();  // Only once, after all commands are loaded
 }

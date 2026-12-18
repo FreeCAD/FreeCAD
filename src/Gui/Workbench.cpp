@@ -595,7 +595,6 @@ std::list<std::string> Workbench::listCommandbars() const
     qApp->translate("Workbench", "Standard &Views");
     qApp->translate("Workbench", "Individual Views");
     qApp->translate("Workbench", "A&xonometric");
-    qApp->translate("Workbench", "&Stereo");
     qApp->translate("Workbench", "&Zoom");
     qApp->translate("Workbench", "V&isibility");
     qApp->translate("Workbench", "&View");
@@ -609,6 +608,7 @@ std::list<std::string> Workbench::listCommandbars() const
     qApp->translate("Workbench", "Macro");
     qApp->translate("Workbench", "View");
     qApp->translate("Workbench", "Special Ops");
+    qApp->translate("Workbench", "Create");
     // needed for Structure toolbar
     qApp->translate("Workbench", "Link Actions");
 #endif
@@ -714,12 +714,22 @@ MenuItem* StdWorkbench::setupMenuBar() const
     // Edit
     auto edit = new MenuItem(menuBar);
     edit->setCommand("&Edit");
+    auto create = new MenuItem;
+    create->setCommand("Create");
+    *create << "Std_Part"
+            << "Std_Group"
+            << "Std_VarSet"
+            << "Std_AnnotationLabel"
+            << "Std_LinkActions"
+            << "Separator"
+            << "Std_TextDocument";
+
     *edit << "Std_Undo" << "Std_Redo" << "Separator" << "Std_Cut" << "Std_Copy"
-          << "Std_Paste" << "Std_DuplicateSelection" << "Separator"
+          << "Std_Paste" << "Std_DuplicateSelection" << "Std_Delete" << "Separator"
           << "Std_Refresh" << "Std_BoxSelection" << "Std_BoxElementSelection"
-          << "Std_SelectAll" << "Std_Delete" << "Std_SendToPythonConsole"
-          << "Separator" << "Std_Placement" << "Std_TransformManip" << "Std_Alignment"
-          << "Std_Edit" << "Std_Properties" << "Separator" << "Std_UserEditMode" << "Separator"
+          << "Std_SelectAll" << "Separator" << "Std_TransformManip" << "Std_Placement"
+          << "Std_Alignment" << "Std_SendToPythonConsole" << "Std_Properties" << "Separator"
+          << "Std_Edit" << "Std_UserEditMode" << "Separator" << create << "Separator"
           << "Std_DlgPreferences";
 
     auto axoviews = new MenuItem;
@@ -761,9 +771,6 @@ MenuItem* StdWorkbench::setupMenuBar() const
           << "Std_AxisCross"
           << "Std_ToggleClipPlane"
           << "Std_TextureMapping"
-#ifdef BUILD_VR
-          << "Std_ViewVR"
-#endif
           << "Separator" << visu << "Std_ToggleNavigation"
           << "Std_RandomColor"
           << "Std_ToggleTransparency"
@@ -791,13 +798,11 @@ MenuItem* StdWorkbench::setupMenuBar() const
 #endif
     *tool << "Std_Measure"
           << "Std_MassProperties"
-          << "Std_AnnotationLabel"
           << "Std_UnitsCalculator"
           << "Std_ClarifySelection"
           << "Separator"
           << "Std_ViewLoadImage"
           << "Std_ViewScreenShot"
-          << "Std_TextDocument"
           << "Std_DemoMode"
           << "Separator"
           << "Std_SceneInspector"

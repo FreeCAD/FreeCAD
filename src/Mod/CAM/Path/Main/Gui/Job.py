@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2017 sliptonic <shopinthewoods@gmail.com>
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2017 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
-
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 from PySide import QtCore, QtGui
 from collections import Counter
@@ -30,18 +27,26 @@ import FreeCAD
 import FreeCADGui
 import Path
 import Path.Base.Gui.SetupSheet as PathSetupSheetGui
+import Path.Base.Gui.Theme as PathGuiTheme
 import Path.Base.Util as PathUtil
 import Path.GuiInit as PathGuiInit
-import Path.Main.Gui.JobCmd as PathJobCmd
 import Path.Main.Gui.JobDlg as PathJobDlg
 import Path.Main.Job as PathJob
 import Path.Main.Stock as PathStock
+import Path.Main.Workplane as PathWorkplane
 import Path.Tool.Gui.Controller as PathToolControllerGui
-import PathScripts.PathUtils as PathUtils
-from Path.Tool.toolbit.ui.selector import ToolBitSelector
+
+# Must stay an eager, top-level import (not lazy/local): importing this
+# module registers the document-load observer that prompts about stale
+# tool updates on open, which must happen before any document opens.
+import Path.Tool.Gui.UpdateDocumentToolsDlg as PathUpdateToolsGui
+from PathScripts import PathUtils
+from Path.Tool.docobject.ui.docobject import _get_label_text as _format_label
+from Path.Tool.library.ui.dock import ToolBitLibraryDock
 from Machine.models import MachineFactory
 from Machine.ui.editor import MachineEditorDialog
 import math
+import os
 import traceback
 from PySide import QtWidgets
 
@@ -77,7 +82,7 @@ def _OpenCloseResourceEditor(obj, vobj, edit):
             missing = "ViewObject"
             if job.ViewObject:
                 missing = "Proxy"
-        Path.Log.warning("Cannot edit %s - no %s" % (obj.Label, missing))
+        Path.Log.warning(f"Cannot edit {obj.Label} - no {missing}")
 
 
 @contextmanager
@@ -106,6 +111,7 @@ class ViewProvider:
 
         # initialized later
         self.axs = None
+        self.zeroTransform = None
         self.mat = None
         self.obj = None
         self.sca = None
@@ -127,9 +133,12 @@ class ViewProvider:
         if not hasattr(self, "stockVisibility"):
             self.stockVisibility = False
 
-        # Setup the axis display at the origin
+        # Setup the axis display at the Job's zero
         self.switch = coin.SoSwitch()
         self.sep = coin.SoType.fromName("So3DAnnotation").createInstance()
+        # where the zero is: follows its work plane's own transform (followZero)
+        self.zeroTransform = coin.SoTransform()
+        self.sep.addChild(self.zeroTransform)
 
         self.axs = coin.SoType.fromName("SoFCPlacementIndicatorKit").createInstance()
         self.axs.axisLength.setValue(1.2)
@@ -145,6 +154,8 @@ class ViewProvider:
 
         vobj.RootNode.addChild(self.switch)
         self.showOriginAxis(True)
+        # the zero's view is made after the Job's while a document opens
+        QtCore.QTimer.singleShot(0, self.followZero)
 
         for base in self.obj.Model.Group:
             Path.Log.debug(f"{base.Name}: {base.ViewObject.Visibility}")
@@ -162,29 +173,33 @@ class ViewProvider:
                 return
 
             if vobj.Visibility:
+                self.restoreGroupsVisibility()
                 self.restoreOperationsVisibility()
                 self.restoreModelsVisibility()
                 self.restoreStockVisibility()
                 self.restoreToolsVisibility()
+                self.restoreChildrenVisibility()
             else:
                 self.hideOperations()
                 self.hideModels()
                 self.hideStock()
                 self.hideTools()
+                self.hideChildren()
+                self.hideGroups()
 
     def hideOperations(self):
         self.operationsVisibility = {}
-        for op in self.obj.Operations.Group:
+        for op in PathUtils.getOperations(self.obj):
             self.operationsVisibility[op.Name] = op.Visibility
             op.Visibility = False
 
     def restoreOperationsVisibility(self):
         if hasattr(self, "operationsVisibility"):
-            for op in self.obj.Operations.Group:
+            for op in PathUtils.getOperations(self.obj):
                 if self.operationsVisibility.get(op.Name, True):
                     op.Visibility = True
         else:
-            for op in self.obj.Operations.Group:
+            for op in PathUtils.getOperations(self.obj):
                 op.Visibility = True
 
     def hideModels(self):
@@ -202,14 +217,62 @@ class ViewProvider:
             for model in self.obj.Model.Group:
                 model.Visibility = True
 
+    # the groups hidden with the Job, so their eyes in the tree say so too; Model and Tools are
+    # hidden anyway
+    _groups = ("Operations", "Workplanes")
+    # the groups whose members are hidden and shown again with the Job, as each was
+    _childGroups = ("Workplanes",)
+
+    def _group(self, name):
+        group = getattr(self.obj, name, None)
+        return group if group is not None and group.ViewObject is not None else None
+
+    def _children(self, name):
+        group = self._group(name)
+        return [o for o in (getattr(group, "Group", None) or []) if o.ViewObject]
+
+    def hideGroups(self):
+        self.groupsVisibility = {}
+        for name in self._groups:
+            group = self._group(name)
+            if group is not None:
+                self.groupsVisibility[name] = group.Visibility
+                group.Visibility = False
+
+    def restoreGroupsVisibility(self):
+        shown = getattr(self, "groupsVisibility", None) or {}
+        for name in self._groups:
+            group = self._group(name)
+            if group is not None:
+                # a group shown shows all its members: each is put back for its own restore
+                members = [(o, o.Visibility) for o in group.Group]
+                group.Visibility = shown.get(name, True)
+                for member, visible in members:
+                    member.Visibility = visible
+
+    def hideChildren(self):
+        """Hide the work planes, remembering which were shown."""
+        self.childrenVisibility = {}
+        for name in self._childGroups:
+            for child in self._children(name):
+                self.childrenVisibility[child.Name] = child.Visibility
+                child.Visibility = False
+
+    def restoreChildrenVisibility(self):
+        """Show the work planes again as they were before the Job was hidden, all of them when
+        that is not known, as the operations are."""
+        shown = getattr(self, "childrenVisibility", None) or {}
+        for name in self._childGroups:
+            for child in self._children(name):
+                child.Visibility = shown.get(child.Name, True)
+
     def hideStock(self):
         self.stockVisibility = self.obj.Stock.Visibility
         self.obj.Stock.Visibility = False
 
     def restoreStockVisibility(self):
-        if hasattr(self, "stockVisibility"):
-            if self.stockVisibility:
-                self.obj.Stock.Visibility = True
+        if hasattr(self, "stockVisibility") and self.stockVisibility:
+            self.obj.Stock.Visibility = True
 
     def hideTools(self):
         self.toolsVisibility = {}
@@ -226,6 +289,37 @@ class ViewProvider:
     def showOriginAxis(self, yes):
         sw = coin.SO_SWITCH_ALL if yes else coin.SO_SWITCH_NONE
         self.switch.whichChild = sw
+        if yes:
+            self.followZero()
+
+    def followZero(self):
+        """Draw the Job's origin marker at its zero: the marker's transform is tied to the zero
+        work plane's own, so it moves whenever the zero does, shown or not. Until the zero has a
+        view, the marker stays at the document's origin."""
+        transform = getattr(self, "zeroTransform", None)
+        try:
+            zero = getattr(getattr(self, "obj", None), "Zero", None)
+        except ReferenceError:
+            # queued, and the Job deleted since
+            return
+        view = getattr(zero, "ViewObject", None) if zero is not None else None
+        if transform is None or view is None:
+            return
+        # the marker stands for the zero: its own axes stay hidden, also in a document saved
+        # with them shown
+        PathWorkplane.configureZeroView(zero)
+        source = None
+        root = view.RootNode
+        for i in range(root.getNumChildren()):
+            child = root.getChild(i)
+            if child.isOfType(coin.SoTransform.getClassTypeId()):
+                source = child
+                break
+        if source is None:
+            return
+        transform.translation.connectFrom(source.translation)
+        transform.rotation.connectFrom(source.rotation)
+        PathWorkplane.showFromZero(self.obj)
 
     def dumps(self):
         return None
@@ -270,7 +364,7 @@ class ViewProvider:
                 return self.openTaskPanel("Model")
             if obj == self.obj.Stock:
                 return self.openTaskPanel("Stock")
-            Path.Log.info("Expected a specific object to edit - %s not recognized" % obj.Label)
+            Path.Log.info(f"Expected a specific object to edit - {obj.Label} not recognized")
         return self.openTaskPanel()
 
     def uneditObject(self, obj=None):
@@ -295,6 +389,8 @@ class ViewProvider:
             children.append(self.obj.SetupSheet)
         if hasattr(self.obj, "Tools"):
             children.append(self.obj.Tools)
+        if getattr(self.obj, "Workplanes", None):
+            children.append(self.obj.Workplanes)
         return children
 
     def onDelete(self, vobj, arg2=None):
@@ -304,6 +400,10 @@ class ViewProvider:
 
     def updateData(self, obj, prop):
         Path.Log.track(obj.Label, prop)
+        # the marker and the paths follow the Job's zero, also after a recompute, which a path
+        # made or made again or a moved zero brings: the Job's group sets _GroupTouched on execute
+        if prop in ("Zero", "_GroupTouched"):
+            QtCore.QTimer.singleShot(0, self.followZero)
         # make sure the resource view providers are setup properly
         if prop == "Model" and self.obj.Model:
             for base in self.obj.Model.Group:
@@ -364,13 +464,21 @@ class ViewProvider:
         action.triggered.connect(self._editInContextMenuTriggered)
         menu.addAction(action)
 
+        updateAction = QtGui.QAction(translate("CAM_Job", "Update Tools from Library"), menu)
+        updateAction.setIcon(QtGui.QIcon(":/icons/CAM_UpdateDocumentTools.svg"))
+        updateAction.triggered.connect(self._updateToolsFromLibraryTriggered)
+        menu.addAction(updateAction)
+
     def _editInContextMenuTriggered(self, checked):
         self.setEdit()
+
+    def _updateToolsFromLibraryTriggered(self, checked):
+        PathUpdateToolsGui.update_tools_from_gui(self.obj)
 
 
 class MaterialDialog(QtWidgets.QDialog):
     def __init__(self, parent=None, current_uuid=None):
-        super(MaterialDialog, self).__init__(parent)
+        super().__init__(parent)
 
         self.setWindowTitle(translate("CAM_Job", "Assign Stock Material"))
         self.uuid = current_uuid
@@ -388,7 +496,7 @@ class MaterialDialog(QtWidgets.QDialog):
             try:
                 self.materialTreeWidget.UUID = current_uuid
             except Exception as e:
-                Path.Log.debug("Could not preselect material %s: %s" % (current_uuid, e))
+                Path.Log.debug(f"Could not preselect material {current_uuid}: {e}")
 
         # Create OK and Cancel buttons
         self.okButton = QtWidgets.QPushButton("OK")
@@ -413,13 +521,12 @@ class MaterialDialog(QtWidgets.QDialog):
 
     def onMaterial(self, uuid):
         try:
-            print("Selected '{0}'".format(uuid))
             self.uuid = uuid
         except Exception as e:
             print(e)
 
 
-class StockEdit(object):
+class StockEdit:
     Index = -1
     StockType = PathStock.StockType.Unknown
 
@@ -484,7 +591,7 @@ class StockFromBaseBoundBoxEdit(StockEdit):
     StockType = PathStock.StockType.FromBase
 
     def __init__(self, obj, form, force):
-        super(StockFromBaseBoundBoxEdit, self).__init__(obj, form, force)
+        super().__init__(obj, form, force)
 
         self.trackXpos = None
         self.trackYpos = None
@@ -522,8 +629,8 @@ class StockFromBaseBoundBoxEdit(StockEdit):
                 stock.ExtZpos = FreeCAD.Units.Quantity(
                     self.form.stockExtZpos.property("rawValue"), FreeCAD.Units.Length
                 )
-        except Exception:
-            pass
+        except Exception as e:
+            Path.Log.debug(e)
 
     def getFields(self, obj, fields=None):
         if fields is None:
@@ -637,8 +744,8 @@ class StockCreateBoxEdit(StockEdit):
                     )
             else:
                 Path.Log.error("Stock not a box!")
-        except Exception:
-            pass
+        except Exception as e:
+            Path.Log.debug(e)
 
     def setFields(self, obj):
         if self.force or not self.IsStock(obj):
@@ -664,7 +771,7 @@ class StockCreateCylinderEdit(StockEdit):
 
     def getFields(self, obj, fields=None):
         if fields is None:
-            fields = ["radius", "height"]
+            fields = ("axis", "radius", "height")
         try:
             if self.IsStock(obj):
                 if "radius" in fields:
@@ -675,22 +782,47 @@ class StockCreateCylinderEdit(StockEdit):
                     obj.Stock.Height = FreeCAD.Units.Quantity(
                         self.form.stockCylinderHeight.property("rawValue"), FreeCAD.Units.Length
                     )
+                if "axis" in fields and hasattr(self.form, "stockCylinderAxis"):
+                    obj.Stock.Axis = str(self.form.stockCylinderAxis.currentData())
             else:
                 Path.Log.error(translate("CAM_Job", "Stock not a cylinder!"))
-        except Exception:
-            pass
+        except Exception as e:
+            Path.Log.debug(e)
 
     def setFields(self, obj):
         if self.force or not self.IsStock(obj):
-            self.setStock(obj, PathStock.CreateCylinder(obj))
+            self.setStock(obj, PathStock.CreateCylinder(obj, axis=self.axis))
             self.force = False
         self.setLengthField(self.form.stockCylinderRadius, obj.Stock.Radius)
         self.setLengthField(self.form.stockCylinderHeight, obj.Stock.Height)
+        if hasattr(self.form, "stockCylinderAxis"):
+            self.selectComboBoxText(self.form.stockCylinderAxis, obj.Stock.Axis)
 
     def setupUi(self, obj):
+        if hasattr(self.form, "stockCylinderAxis"):
+            self.axis = self.form.stockCylinderAxis.currentData()
+            self.populateCombobox(self.form.stockCylinderAxis, ("X", "Y", "Z"))
+        else:
+            self.axis = "Z"
         self.setFields(obj)
         self.form.stockCylinderRadius.textChanged.connect(lambda: self.getFields(obj, ["radius"]))
         self.form.stockCylinderHeight.textChanged.connect(lambda: self.getFields(obj, ["height"]))
+        if hasattr(self.form, "stockCylinderAxis"):
+            self.form.stockCylinderAxis.currentIndexChanged.connect(
+                lambda: self.getFields(obj, ["axis"])
+            )
+
+    def populateCombobox(self, widget, enumTups):
+        widget.clear()
+        for name in enumTups:
+            widget.addItem(name, name)
+
+    def selectComboBoxText(self, widget, text):
+        newindex = widget.findData(text)
+        if newindex >= 0:
+            widget.blockSignals(True)
+            widget.setCurrentIndex(newindex)
+            widget.blockSignals(False)
 
 
 class StockFromExistingEdit(StockEdit):
@@ -707,13 +839,13 @@ class StockFromExistingEdit(StockEdit):
             hasattr(obj.Stock, "Objects")
             and len(obj.Stock.Objects) == 1
             and obj.Stock.Objects[0] == stock
+            and stock
         ):
-            if stock:
-                stock = PathJob.createResourceClone(obj, stock, self.StockLabelPrefix, "Stock")
-                stock.ViewObject.Visibility = True
-                PathStock.SetupStockObject(stock, PathStock.StockType.Unknown)
-                stock.Proxy.execute(stock)
-                self.setStock(obj, stock)
+            stock = PathJob.createResourceClone(obj, stock, self.StockLabelPrefix, "Stock")
+            stock.ViewObject.Visibility = True
+            PathStock.SetupStockObject(stock, PathStock.StockType.Unknown)
+            stock.Proxy.execute(stock)
+            self.setStock(obj, stock)
 
     def candidates(self, obj):
         solids = [o for o in obj.Document.Objects if PathUtil.isSolid(o)]
@@ -729,21 +861,16 @@ class StockFromExistingEdit(StockEdit):
             solids.remove(job.Stock)
         excludeIndexes = []
         for index, model in enumerate(solids):
-            if [ob.Name for ob in model.InListRecursive if "Tools" in ob.Name]:
-                excludeIndexes.append(index)
-            elif hasattr(model, "PathResource"):
-                excludeIndexes.append(index)
-            elif model.InList and hasattr(model.InList[0], "ToolBitID"):
-                excludeIndexes.append(index)
-            elif hasattr(model, "ToolBitID"):
-                excludeIndexes.append(index)
-            elif model.TypeId == "App::DocumentObjectGroup":
-                excludeIndexes.append(index)
-            elif hasattr(model, "StockType"):
-                excludeIndexes.append(index)
-            elif not model.ViewObject.ShowInTree:
-                excludeIndexes.append(index)
-            elif model.isDerivedFrom("PartDesign::Feature"):
+            if (
+                any("Tools" in ob.Name for ob in model.InListRecursive)
+                or hasattr(model, "PathResource")
+                or (model.InList and hasattr(model.InList[0], "ToolBitID"))
+                or hasattr(model, "ToolBitID")
+                or model.TypeId == "App::DocumentObjectGroup"
+                or hasattr(model, "StockType")
+                or not model.ViewObject.ShowInTree
+                or model.isDerivedFrom("PartDesign::Feature")
+            ):
                 excludeIndexes.append(index)
 
         for i in sorted(excludeIndexes, reverse=True):
@@ -766,6 +893,15 @@ class StockFromExistingEdit(StockEdit):
             self.form.stockExisting.addItem(solid.Label, solid)
             if stockBaseName == solid.Name:
                 index = i
+
+        if self.force and self.IsStock(obj) and obj.Model.Group:  # set placement while refresh
+            for model in obj.Model.Group:
+                objects = getattr(model, "Objects", None)
+                if objects and objects[0] == obj.Stock.Objects[0]:
+                    obj.Stock.Placement = model.Placement
+                    break
+            else:
+                obj.Stock.Placement = obj.Model.Group[0].Placement
 
         self.form.stockExisting.setCurrentIndex(index)
         self.form.stockExisting.blockSignals(False)
@@ -882,7 +1018,7 @@ class TaskPanel:
             return
         _, name = self._currentStockMaterial()
         if name:
-            label.setText(name)
+            label.setText(_format_label(name, keep_case=True))
             label.setStyleSheet("")
         else:
             label.setText(translate("CAM_Job", "(none assigned)"))
@@ -904,12 +1040,15 @@ class TaskPanel:
         Path.Log.track()
         FreeCADGui.Selection.removeObserver(self)
         # Restore natural selectability: model selectable, stock non-selectable
+        # and reset transparency after leaving the task panel.
         stock = self.obj.Stock
         if stock and stock.ViewObject:
             stock.ViewObject.Selectable = False
+            stock.ViewObject.Transparency = 85
         for base in self.obj.Model.Group:
             if base and base.ViewObject:
                 base.ViewObject.Selectable = True
+                # base.ViewObject.Transparency = 0
         self.vproxy.resetEditVisibility(self.obj)
         self.vproxy.resetTaskPanel()
 
@@ -975,10 +1114,23 @@ class TaskPanel:
 
             self.obj.Label = str(self.form.jobLabel.text())
             self.obj.Description = str(self.form.jobDescription.toPlainText())
-            self.obj.Operations.Group = [
-                self.form.operationsList.item(i).data(self.DataObject)
-                for i in range(self.form.operationsList.count())
-            ]
+
+            # assign top level of operations list
+            objs = []
+            for i in range(self.form.operationsList.topLevelItemCount()):
+                obj = self.form.operationsList.invisibleRootItem().child(i).data(self.DataObject, 0)
+                objs.append(obj)
+            self.obj.Operations.Group = objs
+
+            # assign sub groups of operations list
+            for name, item in self.groups.items():
+                objs = []
+                for i in range(item.childCount()):
+                    obj = item.child(i).data(self.DataObject, 0)
+                    objs.append(obj)
+                group = obj.Document.getObject(name)
+                group.Group = objs
+
             try:
                 self.obj.SplitOutput = self.form.splitOutput.isChecked()
                 self.obj.OrderOutputBy = str(self.form.orderBy.currentData())
@@ -1056,26 +1208,26 @@ class TaskPanel:
             item.setData(self.DataProperty, "Label")
             self.form.toolControllerList.setItem(row, 0, item)
 
-            item = QtGui.QTableWidgetItem("%d" % tc.ToolNumber)
+            item = QtGui.QTableWidgetItem(f"{tc.ToolNumber}")
             item.setTextAlignment(QtCore.Qt.AlignRight)
             item.setData(self.DataObject, tc)
             item.setData(self.DataProperty, "Number")
             self.form.toolControllerList.setItem(row, 1, item)
 
-            item = QtGui.QTableWidgetItem("%g" % tc.HorizFeed.getValueAs(vUnit))
+            item = QtGui.QTableWidgetItem(f"{tc.HorizFeed.getValueAs(vUnit).Value:g}")
             item.setTextAlignment(QtCore.Qt.AlignRight)
             item.setData(self.DataObject, tc)
             item.setData(self.DataProperty, "HorizFeed")
             self.form.toolControllerList.setItem(row, 2, item)
 
-            item = QtGui.QTableWidgetItem("%g" % tc.VertFeed.getValueAs(vUnit))
+            item = QtGui.QTableWidgetItem(f"{tc.VertFeed.getValueAs(vUnit).Value:g}")
             item.setTextAlignment(QtCore.Qt.AlignRight)
             item.setData(self.DataObject, tc)
             item.setData(self.DataProperty, "VertFeed")
             self.form.toolControllerList.setItem(row, 3, item)
 
             item = QtGui.QTableWidgetItem(
-                "%s%g" % ("+" if tc.SpindleDir == "Forward" else "-", tc.SpindleSpeed)
+                f"{'+' if tc.SpindleDir.casefold() == 'forward' else '-'}{tc.SpindleSpeed:g}"
             )
             item.setTextAlignment(QtCore.Qt.AlignRight)
             item.setData(self.DataObject, tc)
@@ -1089,6 +1241,11 @@ class TaskPanel:
 
         self.form.activeToolController.blockSignals(False)
         self.form.toolControllerList.blockSignals(False)
+
+    def getParent(self, obj):
+        for candidate in obj.InList:
+            if obj in getattr(candidate, "Group", []):
+                return candidate.Name
 
     def setFields(self):
         """sets fields in the form to match the object"""
@@ -1112,11 +1269,57 @@ class TaskPanel:
         # self.obj.Proxy.onChanged(self.obj, "PostProcessor")
         self.updateTooltips()
 
-        self.form.operationsList.clear()
-        for child in self.obj.Operations.Group:
-            item = QtGui.QListWidgetItem(child.Label)
-            item.setData(self.DataObject, child)
-            self.form.operationsList.addItem(item)
+        col_label = 0
+        col_num = 1
+        col_tool_number = 2
+        col_tc = 3
+        col_coolant = 4
+        col_time = 5
+
+        tree = self.form.operationsList
+        tree.blockSignals(True)
+        tree.setTextElideMode(QtCore.Qt.ElideMiddle)
+        tree.setWordWrap(False)
+        tree.clear()
+
+        self.groups = {}
+        index = 1
+        for obj in PathUtils.getOperations(self.obj, addGroups=True):
+            parentName = self.getParent(obj)
+            item = QtGui.QTreeWidgetItem([obj.Label])
+            item.setData(self.DataObject, 0, obj)
+            item.setText(col_label, obj.Label)
+            if isinstance(obj, FreeCAD.DocumentObjectGroup):
+                self.groups[obj.Name] = item
+            if parentName == self.obj.Operations.Name or not parentName:
+                tree.addTopLevelItem(item)
+            else:
+                parentItem = self.groups.get(parentName)
+                parentItem.addChild(item)
+                parentItem.setExpanded(True)
+
+            if hasattr(obj, "Path"):
+                item.setText(col_num, str(index))
+                if tc := PathUtil.toolControllerForOp(obj):
+                    tcLabel = tc.Label
+                    toolNumber = str(tc.ToolNumber)
+                else:
+                    tcLabel = "???"
+                    toolNumber = ""
+                item.setText(col_tool_number, toolNumber)
+                item.setTextAlignment(col_tool_number, QtCore.Qt.AlignCenter)
+                item.setText(col_tc, tcLabel)
+                coolant = PathUtil.coolantModeForOp(obj)
+                coolantString = coolant if coolant != "None" else ""
+                item.setText(col_coolant, coolantString)
+                item.setText(col_time, getattr(obj, "CycleTime", ""))
+                index += 1
+
+        for column in range(tree.columnCount()):
+            tree.resizeColumnToContents(column)
+
+        tree.resizeColumnToContents(0)
+        tree.blockSignals(False)
 
         self.form.jobModel.clear()
         for name, count in Counter(
@@ -1125,7 +1328,7 @@ class TaskPanel:
             if count == 1:
                 self.form.jobModel.addItem(name)
             else:
-                self.form.jobModel.addItem("%s (%d)" % (name, count))
+                self.form.jobModel.addItem(f"{name} ({count})")
 
         self.updateToolController()
         self.stockEdit.setFields(self.obj)
@@ -1134,57 +1337,116 @@ class TaskPanel:
         self.populateMachineCombo()
 
     def setPostProcessorOutputFile(self):
+        from Path.Post.Utils import FilenameGenerator
+
+        generator = FilenameGenerator(job=self.vobj.Object)
+        gen_filenames = generator.generate_filenames()
+        resolved_path = next(gen_filenames)
+        if not os.path.exists(resolved_path) and not os.path.exists(os.path.dirname(resolved_path)):
+            resolved_path = os.path.dirname(FreeCAD.activeDocument().FileName)
         filename = QtGui.QFileDialog.getSaveFileName(
             self.form,
             translate("CAM_Job", "Select Output File"),
-            None,
-            translate("CAM_Job", "All Files (*.*)"),
+            resolved_path,
+            translate("CAM_Job", "All Files (*)"),
         )
         if filename and filename[0]:
-            self.obj.PostProcessorOutputFile = str(filename[0])
-            self.setFields()
+            msgBox = QtGui.QMessageBox()
+            msgBox.setWindowTitle("Warning")
+            msgBox.setText("<p align='center'>This will replace filename template</p>")
+            msgBox.setInformativeText("<p align='center'>Are you sure?</p>")
+            msgBox.findChild(QtGui.QGridLayout).setColumnMinimumWidth(1, 250)
+            btn1 = msgBox.addButton("Ok", QtGui.QMessageBox.ButtonRole.YesRole)
+            _ = msgBox.addButton("Cancel", QtGui.QMessageBox.ButtonRole.RejectRole)
+            msgBox.exec()
+            if msgBox.clickedButton() == btn1:
+                self.obj.PostProcessorOutputFile = str(filename[0])
+                self.setFields()
 
     def operationSelect(self):
-        if self.form.operationsList.selectedItems():
+        tree = self.form.operationsList
+        if tree.selectedItems():
             self.form.operationModify.setEnabled(True)
             self.form.operationMove.setEnabled(True)
-            row = self.form.operationsList.currentRow()
-            self.form.operationUp.setEnabled(row > 0)
-            self.form.operationDown.setEnabled(row < self.form.operationsList.count() - 1)
+            selected_item = tree.currentItem()
+            if selected_item:
+                if selected_item.parent() is None:  # Top-level item
+                    i = tree.indexOfTopLevelItem(selected_item)
+                    maxi = tree.topLevelItemCount() - 1
+                else:
+                    i = selected_item.parent().indexOfChild(selected_item)
+                    maxi = selected_item.parent().childCount() - 1
+                self.form.operationUp.setEnabled(i > 0)
+                self.form.operationDown.setEnabled(i < maxi)
         else:
             self.form.operationModify.setEnabled(False)
             self.form.operationMove.setEnabled(False)
 
     def objectDelete(self, widget):
+        def delete(obj):
+            if getattr(obj.ViewObject, "Proxy", None) and hasattr(obj.ViewObject.Proxy, "onDelete"):
+                proceed = obj.ViewObject.Proxy.onDelete(obj.ViewObject, ())
+            else:
+                proceed = True
+            if proceed:
+                PathUtil.clearExpressionEngine(obj)
+                obj.Document.removeObject(obj.Name)
+
         for item in widget.selectedItems():
-            obj = item.data(self.DataObject)
-            if (
-                obj.ViewObject
-                and hasattr(obj.ViewObject, "Proxy")
-                and hasattr(obj.ViewObject.Proxy, "onDelete")
-            ):
-                obj.ViewObject.Proxy.onDelete(obj.ViewObject, None)
-            FreeCAD.ActiveDocument.removeObject(obj.Name)
+            if isinstance(widget, QtGui.QTreeWidget):  # operationsList
+                obj = item.data(self.DataObject, 0)
+            else:  # toolControllerList
+                obj = item.data(self.DataObject)
+
+            if hasattr(obj, "Group"):
+                while PathUtils.getOperations(obj, addGroups=True):
+                    delete(PathUtils.getOperations(obj, addGroups=True)[-1])
+                obj.Document.removeObject(obj.Name)
+            else:
+                delete(obj)
+
         self.setFields()
 
     def operationDelete(self):
         self.objectDelete(self.form.operationsList)
 
     def operationMoveUp(self):
-        row = self.form.operationsList.currentRow()
-        if row > 0:
-            item = self.form.operationsList.takeItem(row)
-            self.form.operationsList.insertItem(row - 1, item)
-            self.form.operationsList.setCurrentRow(row - 1)
-            self.getFields()
+        tree = self.form.operationsList
+        selected_item = tree.currentItem()
+        parent = selected_item.parent()
+        if parent is None:  # top-level item
+            i = tree.indexOfTopLevelItem(selected_item)
+            if i > 0:
+                item = tree.takeTopLevelItem(i)
+                tree.insertTopLevelItem(i - 1, item)
+                tree.setCurrentItem(item)
+                self.getFields()
+        else:
+            i = selected_item.parent().indexOfChild(selected_item)
+            if i > 0:
+                item = parent.takeChild(i)
+                parent.insertChild(i - 1, item)
+                tree.setCurrentItem(item)
+                self.getFields()
 
     def operationMoveDown(self):
-        row = self.form.operationsList.currentRow()
-        if row < self.form.operationsList.count() - 1:
-            item = self.form.operationsList.takeItem(row)
-            self.form.operationsList.insertItem(row + 1, item)
-            self.form.operationsList.setCurrentRow(row + 1)
-            self.getFields()
+        tree = self.form.operationsList
+        selected_item = tree.currentItem()
+        parent = selected_item.parent()
+        if parent is None:  # Top-level item
+            i = tree.indexOfTopLevelItem(selected_item)
+            if i < tree.topLevelItemCount() - 1:
+                item = tree.takeTopLevelItem(i)
+                tree.insertTopLevelItem(i + 1, item)
+                tree.setCurrentItem(item)
+                self.getFields()
+        else:
+            i = selected_item.parent().indexOfChild(selected_item)
+            if i < parent.childCount():
+                item = parent.takeChild(i)
+                parent.insertChild(i + 1, item)
+                tree.setCurrentItem(item)
+                self.getFields()
 
     def toolControllerSelect(self):
         def canDeleteTC(tc):
@@ -1192,7 +1454,7 @@ class TaskPanel:
             return len(tc.InList) == 1
 
         # if anything is selected it can be edited
-        edit = True if self.form.toolControllerList.selectedItems() else False
+        edit = bool(self.form.toolControllerList.selectedItems())
         self.form.toolControllerEdit.setEnabled(edit)
 
         # can only delete what is selected
@@ -1216,34 +1478,20 @@ class TaskPanel:
         self.setFields()
         self.toolControllerSelect()
 
+    def toolControllerAdded(self, job, tc):
+        """Refreshes the tool table whenever a controller is added to our job."""
+        if job is self.obj:
+            self.updateToolController()
+
     def toolControllerAdd(self):
-        selector = ToolBitSelector(compact=True, show_all_tools=True)
-        if not selector.exec_():
-            return
-
-        toolbits = selector.get_selected_tools()
-        if not toolbits:
-            return
-
-        # Get tool numbers mapping (from library or empty for auto-increment)
-        tool_numbers = selector.get_tool_numbers()
-
-        # Add each selected tool
-        for toolbit in toolbits:
-            toolbit.attach_to_doc(FreeCAD.ActiveDocument)
-
-            # Get tool number: use library number if available, otherwise auto-increment
-            toolbit_uri = str(toolbit.get_uri())
-            toolNum = tool_numbers.get(toolbit_uri)
-            if toolNum is None:
-                toolNum = self.obj.Proxy.nextToolNumber()
-
-            tc = PathToolControllerGui.Create(
-                name=f"TC: {toolbit.label}", tool=toolbit.obj, toolNumber=toolNum
-            )
-            self.obj.Proxy.addToolController(tc)
-
-        FreeCAD.ActiveDocument.recompute()
+        # Listen while the dock is open so tools appear in the table as they
+        # are added, rather than only once the dock is closed.
+        PathJob.Notification.updateTC.connect(self.toolControllerAdded)
+        try:
+            dock = ToolBitLibraryDock(self.obj)
+            dock.open()
+        finally:
+            PathJob.Notification.updateTC.disconnect(self.toolControllerAdded)
         self.updateToolController()
 
     def toolControllerDelete(self):
@@ -1257,10 +1505,26 @@ class TaskPanel:
             item.setText(tc.Label)
         elif "Number" == prop:
             try:
-                tc.ToolNumber = int(item.text())
+                toolNumber = int(item.text())
             except Exception:
-                pass
-            item.setText("%d" % tc.ToolNumber)
+                toolNumber = tc.ToolNumber
+            if toolNumber != tc.ToolNumber:
+                # Two different tools on one number would emit the same tool
+                # change for both, so refuse the edit and put the old one back.
+                owner = PathToolControllerGui.findConflictingToolController(
+                    self.obj.Tools.Group, toolNumber, getattr(tc.Tool, "ToolBitID", None), tc
+                )
+                if owner is None:
+                    tc.ToolNumber = toolNumber
+                else:
+                    QtGui.QMessageBox.warning(
+                        self.form,
+                        translate("CAM_Job", "Tool Number In Use"),
+                        translate("CAM_Job", "Tool number {} is already used by {}.").format(
+                            toolNumber, owner.Label
+                        ),
+                    )
+            item.setText(f"{tc.ToolNumber}")
         elif "Spindle" == prop:
             try:
                 speed = float(item.text())
@@ -1270,9 +1534,11 @@ class TaskPanel:
                     speed = -speed
                 tc.SpindleDir = rot
                 tc.SpindleSpeed = speed
-            except Exception:
-                pass
-            item.setText("%s%g" % ("+" if tc.SpindleDir == "Forward" else "-", tc.SpindleSpeed))
+            except Exception as e:
+                Path.Log.debug(e)
+            item.setText(
+                f"{'+' if tc.SpindleDir.casefold() == 'forward' else '-'}{tc.SpindleSpeed:g}"
+            )
         elif "HorizFeed" == prop or "VertFeed" == prop:
             vUnit = FreeCAD.Units.Quantity(1, FreeCAD.Units.Velocity).getUserPreferred()[2]
             try:
@@ -1282,22 +1548,22 @@ class TaskPanel:
                 elif FreeCAD.Units.Unit() == val.Unit:
                     val = FreeCAD.Units.Quantity(item.text() + vUnit)
                     setattr(tc, prop, val)
-            except Exception:
-                pass
-            item.setText("%g" % getattr(tc, prop).getValueAs(vUnit))
+            except Exception as e:
+                Path.Log.debug(e)
+            item.setText(f"{getattr(tc, prop).getValueAs(vUnit).Value:g}")
         else:
             try:
                 val = FreeCAD.Units.Quantity(item.text())
                 setattr(tc, prop, val)
-            except Exception:
-                pass
-            item.setText("%g" % getattr(tc, prop).Value)
+            except Exception as e:
+                Path.Log.debug(e)
+            item.setText(f"{getattr(tc, prop).Value:g}")
 
     def modelSetAxis(self, axis):
         Path.Log.track(axis)
 
         def alignSel(sel, normal, flip=False):
-            Path.Log.track("Vector(%.2f, %.2f, %.2f)" % (normal.x, normal.y, normal.z), flip)
+            Path.Log.track(f"Vector({normal.x:.2f}, {normal.y:.2f}, {normal.z:.2f})", flip)
             v = axis
             if flip:
                 v = axis.negative()
@@ -1314,8 +1580,7 @@ class TaskPanel:
                 r = v.cross(normal)  # rotation axis
                 a = DraftVecUtils.angle(normal, v, r) * 180 / math.pi
             Path.Log.debug(
-                "oh boy: (%.2f, %.2f, %.2f) x (%.2f, %.2f, %.2f) -> (%.2f, %.2f, %.2f) -> %.2f"
-                % (v.x, v.y, v.z, normal.x, normal.y, normal.z, r.x, r.y, r.z, a)
+                f"oh boy: ({v.x:.2f}, {v.y:.2f}, {v.z:.2f}) x ({normal.x:.2f}, {normal.y:.2f}, {normal.z:.2f}) -> ({r.x:.2f}, {r.y:.2f}, {r.z:.2f}) -> {a:.2f}"
             )
             Draft.rotate(sel.Object, a, axis=r)
 
@@ -1334,13 +1599,11 @@ class TaskPanel:
                         if sub.Orientation == "Reversed":
                             normal = FreeCAD.Vector() - normal
                             Path.Log.debug(
-                                "(%.2f, %.2f, %.2f) -> reversed (%s)"
-                                % (normal.x, normal.y, normal.z, sub.Orientation)
+                                f"({normal.x:.2f}, {normal.y:.2f}, {normal.z:.2f}) -> reversed ({sub.Orientation})"
                             )
                         else:
                             Path.Log.debug(
-                                "(%.2f, %.2f, %.2f) -> forward  (%s)"
-                                % (normal.x, normal.y, normal.z, sub.Orientation)
+                                f"({normal.x:.2f}, {normal.y:.2f}, {normal.z:.2f}) -> forward  ({sub.Orientation})"
                             )
 
                         if Path.Geom.pointsCoincide(axis, normal):
@@ -1385,28 +1648,44 @@ class TaskPanel:
                     bb = feature.BoundBox
                     offset = FreeCAD.Vector(axis.x * bb.XMax, axis.y * bb.YMax, axis.z * bb.ZMax)
                     Path.Log.track(feature.BoundBox.ZMax, offset)
+                    if self.form.linkStockAndModel.isChecked():
+                        # the whole setup: nothing moves, the Job's zero is set on that axis
+                        self.setZero(
+                            -offset.x if axis.x else None,
+                            -offset.y if axis.y else None,
+                            -offset.z if axis.z else None,
+                        )
+                        continue
+                    # the object alone: that side is put on the Job's zero, as Move to origin does
+                    zero = PathWorkplane.zeroPlacement(self.obj).Base
+                    offset += FreeCAD.Vector(
+                        zero.x if axis.x else 0, zero.y if axis.y else 0, zero.z if axis.z else 0
+                    )
                     p = selObject.Placement
                     p.move(offset)
                     selObject.Placement = p
 
-                    if self.form.linkStockAndModel.isChecked():
-                        # Also move the objects not selected
-                        # if selection is not model, move the model too
-                        # if the selection is not stock and there is a stock, move the stock too
-                        for model in self.obj.Model.Group:
-                            if model != selObject:
-                                Draft.move(model, offset)
-                            if selObject != self.obj.Stock and self.obj.Stock:
-                                Draft.move(self.obj.Stock, offset)
-
     def modelMove(self, axis):
-        scale = self.form.modelMoveValue.value()
+        scale = self.form.modelMoveValue.property("rawValue")
         with selectionEx() as selection:
             for sel in selection:
                 offset = axis * scale
                 Draft.move(sel.Object, offset)
 
-    def modelRotate(self, axis):
+    def modelRotateAxis(self):
+        """Returns the unit vector of the rotation axis selected in the axis combo."""
+        axes = [
+            FreeCAD.Vector(1, 0, 0),
+            FreeCAD.Vector(0, 1, 0),
+            FreeCAD.Vector(0, 0, 1),
+        ]
+        index = self.form.modelRotateAxis.currentIndex()
+        if index < 0 or index >= len(axes):
+            index = 2  # default to Z
+        return axes[index]
+
+    def modelRotate(self, direction):
+        axis = self.modelRotateAxis() * direction
         angle = self.form.modelRotateValue.value()
         with selectionEx() as selection:
             if self.form.modelRotateCompound.isChecked() and len(selection) > 1:
@@ -1422,26 +1701,43 @@ class TaskPanel:
         combo = self.form.jobMachine
         combo.blockSignals(True)
         combo.clear()
+        combo.addItem(translate("CAM_Post", "(Legacy post-processor)"), "")
         try:
             entries = MachineFactory.list_configuration_files()
         except Exception as e:
-            Path.Log.warning("Failed to list machines: %s" % e)
-            entries = [("<none>", None)]
+            Path.Log.warning(f"Failed to list machines: {e}")
+            entries = []
         for display, filename in entries:
-            combo.addItem(display, filename or "")
+            combo.addItem(display, filename)
         current = getattr(self.obj, "Machine", "") or ""
         idx = combo.findText(current) if current else -1
-        if idx < 0:
-            idx = 0
+        idx = max(0, idx)
         combo.setCurrentIndex(idx)
         combo.blockSignals(False)
+        self.updatePostProcessorVisibility()
+
+    def machineSelected(self):
+        """Return True when a machine configuration (not legacy post) is selected."""
+        return bool(self.form.jobMachine.currentData())
+
+    def updatePostProcessorVisibility(self):
+        """Show the post processor / arguments rows only when no machine is selected.
+        A machine configuration carries its own post processor settings."""
+        noMachine = not self.machineSelected()
+        for widget in (
+            self.form.label_10,
+            self.form.postProcessor,
+            self.form.label_11,
+            self.form.postProcessorArguments,
+        ):
+            widget.setVisible(noMachine)
 
     def machineChanged(self):
         """Write the selected machine name back to Job.Machine."""
+        self.updatePostProcessorVisibility()
         if not hasattr(self.obj, "Machine"):
             return
-        text = self.form.jobMachine.currentText()
-        self.obj.Machine = text if text and text != "<any>" else ""
+        self.obj.Machine = self.form.jobMachine.currentText() if self.machineSelected() else ""
 
     def newMachine(self):
         """Open the Machine Editor to create a new machine, then refresh the combo."""
@@ -1455,61 +1751,133 @@ class TaskPanel:
                     if idx >= 0:
                         self.form.jobMachine.setCurrentIndex(idx)
         except Exception as e:
-            Path.Log.error("Failed to open Machine Editor: %s" % e)
+            Path.Log.error(f"Failed to open Machine Editor: {e}")
 
-    def togglePickTarget(self, checked):
-        """Toggle whether origin/axis picks target the Stock or the Model.
-        When checked (Picking: Model): model selectable, stock non-selectable.
-        When unchecked (Picking: Stock): stock selectable, model non-selectable."""
+    def togglePickTarget(self, modelTarget):
+        """Set whether origin/axis picks target the Model or the Stock.
+        When modelTarget is True: model selectable, stock non-selectable.
+        When modelTarget is False: stock selectable, model non-selectable."""
         stock = self.obj.Stock
         if stock and stock.ViewObject:
-            stock.ViewObject.Selectable = not checked
+            stock.ViewObject.Selectable = not modelTarget
+            stock.ViewObject.Transparency = 95 if modelTarget else 85
         for base in self.obj.Model.Group:
             if base and base.ViewObject:
-                base.ViewObject.Selectable = checked
-        if checked:
-            self.form.pickTargetToggle.setText(translate("CAM_Job", "Picking: Model"))
-        else:
-            self.form.pickTargetToggle.setText(translate("CAM_Job", "Picking: Stock"))
+                base.ViewObject.Selectable = modelTarget
+                # base.ViewObject.Transparency = 0 if modelTarget else 95
+        self.form.pickTargetModel.setChecked(modelTarget)
+        self.form.pickTargetStock.setChecked(not modelTarget)
+        # Apply explicit highlight so the active button is visible regardless of theme.
+        pal = self.form.pickTargetModel.palette()
+        hl_color = pal.highlight().color().name()
+        hl_text = pal.highlightedText().color().name()
+        active_style = f"background-color: {hl_color}; color: {hl_text};"
+        self.form.pickTargetModel.setStyleSheet(active_style if modelTarget else "")
+        self.form.pickTargetStock.setStyleSheet("" if modelTarget else active_style)
+
+    def keepingPoints(self, action):
+        """keepingPoints(action) ... action wrapped so that what is placed on the model goes with
+        it when action changes the Job's origin or moves the model.
+
+        Work planes set where they are and the shapes operations are made from, text and
+        sketches, not attached to the model, are moved as the model was. Anything the action
+        moved itself is left as it put it. The stock is left to the action, so the model can
+        move inside it.
+
+        The operations' points, such as their start points, stay where they are on the model,
+        and the heights typed in for them go up and down with it. Only when the models moved as
+        one: an operation is not told which model it is on, so when they move apart the points
+        and heights are left alone and a warning says so."""
+
+        def run(*args):
+            if getattr(self, "_keepingPoints", False):
+                return action(*args)
+            models = list(self.obj.Model.Group)
+            before = [FreeCAD.Placement(m.Placement) for m in models]
+            carried = PathJob.objectsInModelFrame(self.obj)
+            carried = [(o, FreeCAD.Placement(o.Placement)) for o in carried]
+            self._keepingPoints = True
+            try:
+                result = action(*args)
+            finally:
+                self._keepingPoints = False
+            moves = [
+                model.Placement.multiply(placement.inverse())
+                for model, placement in zip(models, before)
+                if not model.Placement.isSame(placement, 1e-9)
+            ]
+            if not moves:
+                return result
+            move = moves[0]
+            # what went with the model: nothing measured in a work plane among them has moved
+            withModel = []
+            for obj, placement in carried:
+                if obj.Placement.isSame(placement, 1e-9):
+                    obj.Placement = move.multiply(placement)
+                if obj.Placement.isSame(move.multiply(placement), 1e-9):
+                    withModel.append(obj)
+            if len(moves) < len(models) or any(not m.isSame(move, 1e-9) for m in moves[1:]):
+                Path.Log.warning(
+                    translate(
+                        "CAM_Job",
+                        "The models did not move together, so the operations' points and "
+                        "heights were left where they were. Check them.",
+                    )
+                )
+                PathJob.touchOperations(self.obj)
+                return result
+            PathJob.carryOperationPoints(self.obj, move, withModel)
+            PathJob.carryOperationHeights(self.obj, move, withModel)
+            return result
+
+        return run
+
+    def setZero(self, x=None, y=None, z=None):
+        """Put the Job's zero at x, y, z in the document; an axis given as None keeps where the
+        zero is on it. Nothing else moves."""
+        zero = PathWorkplane.setupZero(self.obj)
+        placement = FreeCAD.Placement(zero.Placement)
+        base = placement.Base
+        placement.Base = FreeCAD.Vector(
+            base.x if x is None else x,
+            base.y if y is None else y,
+            base.z if z is None else z,
+        )
+        if not placement.isSame(zero.Placement, 1e-9):
+            move = placement.inverse().multiply(zero.Placement)
+            zero.Placement = placement
+            PathJob.carryOperationsToZero(self.obj, move)
+            PathWorkplane.showFromZero(self.obj)
+
+    def pickedPoint(self):
+        """Return the point picked for the origin, in the document; None if none is picked."""
+        for sel in FreeCADGui.Selection.getSelectionEx():
+            for feature in sel.SubElementNames:
+                point = self.datumPoint(sel.Object.Shape.getElement(feature))
+                if point is not None:
+                    return point
+        return None
 
     def alignSetOrigin(self):
-        obj, by = self.alignMoveToOrigin()
-
-        for base in self.obj.Model.Group:
-            if base != obj:
-                Draft.move(base, by)
-
-        if obj != self.obj.Stock and self.obj.Stock:
-            Draft.move(self.obj.Stock, by)
-
-        placement = FreeCADGui.ActiveDocument.ActiveView.viewPosition()
-        placement.Base = placement.Base + by
-        FreeCADGui.ActiveDocument.ActiveView.viewPosition(placement, 0)
+        """Put the Job's zero on the point picked. The model, the stock and the workholding stay
+        where they are on the table: only what the program is measured from changes."""
+        point = self.pickedPoint()
+        if point is None:
+            return
+        self.setZero(point.x, point.y, point.z)
         FreeCADGui.Selection.clearSelection()
 
     def alignMoveToOrigin(self):
-        selObject = None
-        selFeature = None
-        p = None
-        for sel in FreeCADGui.Selection.getSelectionEx():
-            selObject = sel.Object
-            for feature in sel.SubElementNames:
-                selFeature = feature
-                sub = sel.Object.Shape.getElement(feature)
-                if "Vertex" == sub.ShapeType:
-                    p = FreeCAD.Vector() - sub.Point
-                if "Edge" == sub.ShapeType:
-                    p = FreeCAD.Vector() - sub.Curve.Location
-                if "Face" == sub.ShapeType:
-                    p = FreeCAD.Vector() - sub.BoundBox.Center
-
-                if p:
-                    Draft.move(sel.Object, p)
-
-        if selObject and selFeature:
-            FreeCADGui.Selection.clearSelection()
-            FreeCADGui.Selection.addSelection(selObject, selFeature)
-        return (selObject, p)
+        """Move the picked object so the point picked on it lands on the Job's zero, which
+        the program is measured from."""
+        point = self.pickedPoint()
+        if point is None:
+            return
+        # the button is on for a single pick only
+        sel = FreeCADGui.Selection.getSelectionEx()[0]
+        Draft.move(sel.Object, PathWorkplane.zeroPlacement(self.obj).Base - point)
+        FreeCADGui.Selection.clearSelection()
+        FreeCADGui.Selection.addSelection(sel.Object, sel.SubElementNames[0])
 
     def updateStockEditor(self, index, force=False):
         def setupFromBaseEdit():
@@ -1572,6 +1940,7 @@ class TaskPanel:
 
     def refreshStock(self):
         self.updateStockEditor(self.form.stock.currentIndex(), True)
+        self.togglePickTarget(self.form.pickTargetModel.isChecked())
 
     def alignCenterInStock(self):
         bbs = self.obj.Stock.Shape.BoundBox
@@ -1589,21 +1958,26 @@ class TaskPanel:
             Draft.move(sel.Object, by)
 
     def isValidDatumSelection(self, sel):
-        if sel.ShapeType in ["Vertex", "Edge", "Face"]:
-            if hasattr(sel, "Curve") and not isinstance(sel.Curve, Part.Circle):
-                return False
-            return True
+        return sel.ShapeType in ("Vertex", "Edge", "Face")
 
-        # no valid selection
-        return False
+    def datumPoint(self, sub):
+        """Return the point a picked vertex, edge or face stands for: the vertex, a circle's
+        center or an edge's middle, a face's center; None for anything else."""
+        if "Vertex" == sub.ShapeType:
+            return sub.Point
+        if "Edge" == sub.ShapeType:
+            if isinstance(sub.Curve, Part.Circle):
+                return sub.Curve.Location
+            return sub.valueAt((sub.FirstParameter + sub.LastParameter) / 2)
+        if "Face" == sub.ShapeType:
+            return sub.BoundBox.Center
+        return None
 
     def isValidAxisSelection(self, sel):
-        if sel.ShapeType in ["Vertex", "Edge", "Face"]:
+        if sel.ShapeType in ("Vertex", "Edge", "Face"):
             if hasattr(sel, "Curve") and isinstance(sel.Curve, Part.Circle):
                 return False
-            if hasattr(sel, "Surface") and sel.Surface.curvature(0, 0, "Max") != 0:
-                return False
-            return True
+            return not (hasattr(sel, "Surface") and sel.Surface.curvature(0, 0, "Max") != 0)
 
         # no valid selection
         return False
@@ -1643,14 +2017,16 @@ class TaskPanel:
             self.form.modelSetY0.setEnabled(True)
             self.form.modelSetZ0.setEnabled(True)
             self.form.modelMoveGroup.setEnabled(True)
-            self.form.modelRotateGroup.setEnabled(True)
-            self.form.modelRotateCompound.setEnabled(len(sel) > 1)
+            # self.form.modelRotateGroup.setEnabled(True)
+            # Compound only has an effect with multiple objects selected, but keep it
+            # clickable so the setting can be made before the selection is complete.
+            self.form.modelRotateCompound.setEnabled(True)
         else:
             self.form.modelSetX0.setEnabled(False)
             self.form.modelSetY0.setEnabled(False)
             self.form.modelSetZ0.setEnabled(False)
             self.form.modelMoveGroup.setEnabled(False)
-            self.form.modelRotateGroup.setEnabled(False)
+            # self.form.modelRotateGroup.setEnabled(False)
 
     def jobModelEdit(self):
         dialog = PathJobDlg.JobCreate()
@@ -1673,15 +2049,16 @@ class TaskPanel:
                     for i in range(count):
                         # it seems natural to remove the last of all the base objects for a given model
                         base = [b for b in obj.Model.Group if proxy.baseObject(obj, b) == model][-1]
+                        if not self.confirmModelRemoval(model, base):
+                            continue
                         self.vproxy.forgetBaseVisibility(obj, base)
                         self.obj.Proxy.removeBase(obj, base, True)
                 # do not access any of the retired objects after this point, they don't exist anymore
 
-                # then add all rookie base models
+                # then add all rookie base models, taking up what linked them when taken out
                 for model, count in additions.items():
                     for i in range(count):
-                        base = PathJob.createModelResourceClone(obj, model)
-                        obj.Model.addObject(base)
+                        base = proxy.addModel(obj, model)
                         self.vproxy.rememberBaseVisibility(obj, base)
 
                 # refresh the view
@@ -1689,6 +2066,34 @@ class TaskPanel:
                     self.setFields()
                 else:
                     Path.Log.track("no changes to model")
+
+    def confirmModelRemoval(self, model, base):
+        """confirmModelRemoval(model, base) ... whether to take model out of the Job, asked when
+        operations or work planes are made from it: their links to it go with it, taken up again
+        if it is added back."""
+        records = self.obj.Proxy.modelLinks(self.obj, base)
+        if not records:
+            return True
+        doc = self.obj.Document
+        names = {r["obj"] for r in records}
+        objs = [doc.getObject(n) for n in names]
+        planes = sum(1 for o in objs if o and o.TypeId == "Part::LocalCoordinateSystem")
+        ops = sum(1 for o in objs if o and hasattr(o, "Path"))
+        others = len(objs) - planes - ops
+        message = translate(
+            "CAM_Job",
+            "Taking {model} out of the Job unlinks what is made from it: the base geometry of {ops} "
+            "operations, the attachments of {planes} work planes and {others} other links. They are "
+            "linked again if {model} is added back to this Job.\n\nTake it out?",
+        ).format(model=model.Label, ops=ops, planes=planes, others=others)
+        answer = QtGui.QMessageBox.question(
+            self.form,
+            translate("CAM_Job", "Take the model out"),
+            message,
+            QtGui.QMessageBox.Yes | QtGui.QMessageBox.No,
+            QtGui.QMessageBox.No,
+        )
+        return answer == QtGui.QMessageBox.Yes
 
     def tabPageChanged(self, index):
         if index == 0:
@@ -1723,7 +2128,7 @@ class TaskPanel:
 
         # Workplan
         self.form.operationsList.itemSelectionChanged.connect(self.operationSelect)
-        self.form.operationsList.indexesMoved.connect(self.getFields)
+        self.form.operationsList.itemChanged.connect(self.getFields)
         self.form.operationDelete.clicked.connect(self.operationDelete)
         self.form.operationUp.clicked.connect(self.operationMoveUp)
         self.form.operationDown.clicked.connect(self.operationMoveDown)
@@ -1744,6 +2149,18 @@ class TaskPanel:
         # Stock, Orientation and Alignment
         self.form.btnMaterial.clicked.connect(self.assignMaterial)
         self.updateMaterialLabel()
+        # what changes the origin or moves the model keeps the operations' points where they
+        # are on the model
+        for name in (
+            "alignCenterInStock",
+            "alignCenterInStockXY",
+            "modelSetAxis",
+            "modelSet0",
+            "modelMove",
+            "modelRotate",
+            "alignMoveToOrigin",
+        ):
+            setattr(self, name, self.keepingPoints(getattr(self, name)))
         self.form.centerInStock.clicked.connect(self.alignCenterInStock)
         self.form.centerInStockXY.clicked.connect(self.alignCenterInStockXY)
 
@@ -1759,44 +2176,112 @@ class TaskPanel:
 
         self.form.setOrigin.clicked.connect(self.alignSetOrigin)
         self.form.moveToOrigin.clicked.connect(self.alignMoveToOrigin)
-        self.form.pickTargetToggle.toggled.connect(self.togglePickTarget)
-        self.togglePickTarget(self.form.pickTargetToggle.isChecked())
+        self.form.pickTargetModel.clicked.connect(lambda: self.togglePickTarget(True))
+        self.form.pickTargetStock.clicked.connect(lambda: self.togglePickTarget(False))
+        self.togglePickTarget(True)  # default: Model
 
-        self.form.modelMoveLeftUp.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(-1, 1, 0)))
+        _moveUnit = FreeCAD.Units.Quantity(1, FreeCAD.Units.Length).getUserPreferred()[2]
+        if _moveUnit in ("in", '"'):
+            self.form.modelMoveValue.setProperty("unit", "in")
+            self.form.modelMoveValue.setProperty("rawValue", 2.54)  # 0.100"
+        else:
+            self.form.modelMoveValue.setProperty("unit", "mm")
+            self.form.modelMoveValue.setProperty("rawValue", 1.0)
+
+        # self.form.modelMoveLeftUp.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(-1, 1, 0)))
         self.form.modelMoveLeft.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(-1, 0, 0)))
-        self.form.modelMoveLeftDown.clicked.connect(
-            lambda: self.modelMove(FreeCAD.Vector(-1, -1, 0))
-        )
+        # self.form.modelMoveLeftDown.clicked.connect(
+        #    lambda: self.modelMove(FreeCAD.Vector(-1, -1, 0))
+        # )
 
         self.form.modelMoveUp.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(0, 1, 0)))
         self.form.modelMoveDown.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(0, -1, 0)))
 
-        self.form.modelMoveRightUp.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(1, 1, 0)))
+        self.form.modelMoveZUp.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(0, 0, 1)))
         self.form.modelMoveRight.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(1, 0, 0)))
-        self.form.modelMoveRightDown.clicked.connect(
-            lambda: self.modelMove(FreeCAD.Vector(1, -1, 0))
-        )
+        self.form.modelMoveZDown.clicked.connect(lambda: self.modelMove(FreeCAD.Vector(0, 0, -1)))
 
-        self.form.modelRotateLeft.clicked.connect(lambda: self.modelRotate(FreeCAD.Vector(0, 0, 1)))
-        self.form.modelRotateRight.clicked.connect(
-            lambda: self.modelRotate(FreeCAD.Vector(0, 0, -1))
-        )
+        self.form.modelRotateAxis.setCurrentIndex(2)  # default: Z
+        self.form.modelRotateAxis.currentIndexChanged.connect(self._updateRotateIcons)
+        self._updateRotateIcons()
+        self.form.modelRotateLeft.clicked.connect(lambda: self.modelRotate(1))
+        self.form.modelRotateRight.clicked.connect(lambda: self.modelRotate(-1))
 
         self.updateSelection()
 
         # set active page
-        if activate in ["Layout", "Stock"]:
+        if activate in ("Layout", "Stock"):
             self.form.setCurrentIndex(0)
-        if activate in ["General", "Model"]:
+        if activate in ("General", "Model"):
             self.form.setCurrentIndex(1)
-        if activate in ["Output", "Post Processor"]:
+        if activate in ("Output", "Post Processor"):
             self.form.setCurrentIndex(2)
-        if activate in ["Tools", "Tool Controller"]:
+        if activate in ("Tools", "Tool Controller"):
             self.form.setCurrentIndex(3)
-        if activate in ["Workplan", "Operations"]:
+        if activate in ("Workplan", "Operations"):
             self.form.setCurrentIndex(4)
 
         self.form.currentChanged.connect(self.tabPageChanged)
+
+        self._applyButtonIcons()
+
+    def _updateRotateIcons(self):
+        """Color the rotate arrows to match the axis selected in the axis combo."""
+        axis = ["x", "y", "z"][max(0, min(2, self.form.modelRotateAxis.currentIndex()))]
+        self.form.modelRotateLeft.setIcon(QtGui.QIcon(f":/icons/arrow-ccw-{axis}.svg"))
+        self.form.modelRotateRight.setIcon(QtGui.QIcon(f":/icons/arrow-cw-{axis}.svg"))
+
+    def _applyButtonIcons(self):
+        """Set button icons with original SVG colors, adapting monochrome icons to the
+        current theme (white on dark, black on light).  The XYZ axis buttons always
+        keep their fixed Red / Green / Blue stroke colors."""
+
+        is_dark = PathGuiTheme.is_dark_theme()
+
+        def _adaptive_icon(resource_path, size=16):
+            """Load a monochrome SVG icon (#111111 stroke/fill) and invert to white
+            when running under a dark theme. Also sets a proper disabled pixmap for button tinting.
+            """
+
+            from PySide import QtSvg
+
+            f = QtCore.QFile(resource_path)
+            if not f.open(QtCore.QFile.ReadOnly):
+                return QtGui.QIcon(resource_path)
+            content = bytes(f.readAll())
+            f.close()
+
+            if is_dark:
+                # #d33d3d is a placehole color to avoid #111111 -> #ffffff replacement affecting the original black strokes in the SVG
+                content = content.replace(b"#111111", b"#d33d3d")
+                content = content.replace(b"#ffffff", b"#111111")
+                content = content.replace(b"#d33d3d", b"#ffffff")
+
+            ba = QtCore.QByteArray(content)
+            renderer = QtSvg.QSvgRenderer(ba)
+            pixmap = QtGui.QPixmap(size, size)
+            pixmap.fill(QtCore.Qt.transparent)
+            painter = QtGui.QPainter(pixmap)
+            renderer.render(painter)
+            painter.end()
+
+            icon = QtGui.QIcon(pixmap)
+            # Disabled pixmap: faded version of the already-correct color
+            disabled_pixmap = pixmap.copy()
+            painter = QtGui.QPainter(disabled_pixmap)
+            painter.setCompositionMode(QtGui.QPainter.CompositionMode_DestinationIn)
+            painter.fillRect(disabled_pixmap.rect(), QtGui.QColor(0, 0, 0, 100))
+            painter.end()
+            icon.addPixmap(disabled_pixmap, QtGui.QIcon.Disabled, QtGui.QIcon.Off)
+            return icon
+
+        # Monochrome (theme-adaptive) icons
+        self.form.moveToOrigin.setIcon(_adaptive_icon(":/icons/move-to-origin.svg"))
+        self.form.setOrigin.setIcon(_adaptive_icon(":/icons/set-origin.svg"))
+        self.form.pickTargetModel.setIcon(_adaptive_icon(":/icons/model.svg"))
+        self.form.pickTargetStock.setIcon(_adaptive_icon(":/icons/stock.svg"))
+        self.form.centerInStock.setIcon(_adaptive_icon(":/icons/center-in-stock.svg"))
+        self.form.centerInStockXY.setIcon(_adaptive_icon(":/icons/xy-in-stock.svg"))
 
     def open(self):
         FreeCADGui.Selection.addObserver(self)

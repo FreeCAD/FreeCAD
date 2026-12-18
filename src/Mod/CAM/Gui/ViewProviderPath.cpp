@@ -435,10 +435,17 @@ void ViewProviderPath::onChanged(const App::Property* prop)
         }
     }
     else if (prop == &StartPosition) {
+        // the path is walked again from the new start: a move missing X, Y or Z takes it from
+        // the start, so more than the first point can change
         if (pcLineCoords->point.getNum()) {
-            const Base::Vector3d& pt = StartPosition.getValue();
-            pcLineCoords->point.set1Value(0, pt.x, pt.y, pt.z);
-            pcMarkerCoords->point.set1Value(0, pt.x, pt.y, pt.z);
+            bool vis = isShow();
+            if (vis) {
+                hide();
+            }
+            updateVisual(true);
+            if (vis) {
+                show();
+            }
         }
     }
     else {
@@ -860,13 +867,9 @@ Base::BoundBox3d ViewProviderPath::_getBoundingBox(
 
 long ViewProviderPath::findFirstFeedMoveIndex(const Path::Toolpath& path) const
 {
-    const std::vector<Path::Command*>& commands = path.getCommands();
+    const std::vector<Path::Command>& commands = path.getCommands();
     for (size_t i = 0; i < commands.size(); ++i) {
-        const Path::Command* cmd = commands[i];
-        if (!cmd) {
-            continue;
-        }
-        std::string name = cmd->Name;
+        std::string name = commands[i].Name;
 
         // Skip comments and empty commands
         if (name.empty() || name[0] == '(' || name[0] == ';' || name[0] == '%') {

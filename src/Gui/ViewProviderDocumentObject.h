@@ -64,6 +64,10 @@ public:
     App::PropertyEnumeration OnTopWhenSelected;
     App::PropertyEnumeration SelectionStyle;
 
+    /// Default reference for direct API calls: follow model containers, not linked occurrences.
+    /// Tree clicks and callers editing a particular link must supply that occurrence explicitly.
+    App::SubObjectT getDefaultEditReference() const;
+
     virtual void attach(App::DocumentObject* pcObject);
     virtual void reattach(App::DocumentObject*);
     void update(const App::Property*) override;
@@ -88,6 +92,8 @@ public:
     int replaceObject(App::DocumentObject*, App::DocumentObject*) override;
 
     bool showInTree() const override;
+
+    QString getToolTip() const override;
 
     /// Get a list of TaskBoxes associated with this object
     void getTaskViewContent(std::vector<Gui::TaskView::TaskContent*>&) const override;

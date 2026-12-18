@@ -65,7 +65,7 @@ PyObjectBase::PyObjectBase(void* voidp, PyTypeObject *T)
 #endif
     _Py_NewReference(this);
 #ifdef FC_LOGPYOBJECTS
-    Base::Console().log("PyO+: %s (%p)\n",T->tp_name, this);
+    Base::Console().log("PyO+: {} ({})\n",T->tp_name, this);
 #endif
     StatusBits.set(Valid); // valid, the second bit is NOT set, i.e. it's mutable
     StatusBits.set(Notify);
@@ -76,7 +76,7 @@ PyObjectBase::~PyObjectBase()
 {
     PyGILStateLocker lock;
 #ifdef FC_LOGPYOBJECTS
-    Base::Console().log("PyO-: %s (%p)\n",Py_TYPE(this)->tp_name, this);
+    Base::Console().log("PyO-: {} ({})\n",Py_TYPE(this)->tp_name, this);
 #endif
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
     if (baseProxy && reinterpret_cast<PyBaseProxy*>(baseProxy)->baseobject == this) {
@@ -575,3 +575,30 @@ void PyObjectBase::clearAttributes()
     }
 }
 // clang-format on
+
+void Base::PyRegisterEnum(
+    PyObject* module,
+    const char* name,
+    std::span<const std::pair<const char*, long>> entries
+)
+{
+    try {
+        Py::Dict constants;
+        for (const auto& [key, value] : entries) {
+            constants.setItem(key, Py::Long(value));
+        }
+
+        PyObject* enumModule = PyImport_ImportModule("enum");
+        if (!enumModule) {
+            throw Py::Exception();
+        }
+        Py::Callable intEnum(Py::Module(enumModule, true).getAttr("IntEnum"));
+        Py::Object enumClass = intEnum.apply(Py::TupleN(Py::String(name), constants));
+
+        Py::Module(module).setAttr(name, enumClass);
+    }
+    catch (const Py::Exception&) {
+        Base::PyException exc;  // fetches and clears the Python error
+        exc.reportException();
+    }
+}

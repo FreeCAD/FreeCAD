@@ -40,6 +40,22 @@ public:
 
     App::PropertyLinkList Transformations;
 
+    bool isTransformationSuppressed(int index) const override;
+    bool hasOriginalTransformation() const override
+    {
+        return originalIndex >= 0;
+    }
+
+    bool deleteOriginalTransformation() const override
+    {
+        return !hasOriginalTransformation();
+    }
+
+    int getOriginalTransformationIndex() const override
+    {
+        return originalIndex;
+    }
+
     /** @name methods override feature */
     //@{
     short mustExecute() const override;
@@ -62,6 +78,10 @@ public:
 
 protected:
     void positionBySupport() override;
+
+private:
+    std::vector<bool> generatedSuppression;
+    int originalIndex = 0;
 };
 
 }  // namespace PartDesign

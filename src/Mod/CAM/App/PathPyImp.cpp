@@ -29,6 +29,7 @@
 #include "PathPy.cpp"
 
 #include "Area.h"
+#include "AnnotationPy.h"
 #include "AreaPy.h"
 #include "CommandPy.h"
 
@@ -122,6 +123,57 @@ void PathPy::setCenter(Py::Object obj)
     getToolpathPtr()->setCenter(Py::Vector(obj).toVector());
 }
 
+// Annotations attribute get/set
+
+namespace
+{
+void addAnnotationsFromDict(Path::Toolpath& path, PyObject* dict)
+{
+    // Convert all items first: a refused item must not leave the path half changed.
+    const Path::AnnotationMap items = Path::AnnotationPy::fromDict(dict);
+    for (const auto& [ckey, cvalue] : items) {
+        if (const std::string* text = std::get_if<std::string>(&cvalue)) {
+            path.setAnnotation(ckey, *text);
+        }
+        else {
+            path.setAnnotation(ckey, std::get<double>(cvalue));
+        }
+    }
+}
+}  // namespace
+
+Py::Dict PathPy::getAnnotations() const
+{
+    Py::Dict dict;
+    for (const auto& [key, value] : getToolpathPtr()->getAnnotations()) {
+        if (const std::string* text = std::get_if<std::string>(&value)) {
+            dict.setItem(key, Py::String(*text));
+        }
+        else {
+            dict.setItem(key, Py::Float(std::get<double>(value)));
+        }
+    }
+    return dict;
+}
+
+void PathPy::setAnnotations(Py::Dict arg)
+{
+    Path::Toolpath scratch;
+    addAnnotationsFromDict(scratch, arg.ptr());
+    getToolpathPtr()->setAnnotations(scratch.getAnnotations());
+}
+
+PyObject* PathPy::addAnnotations(PyObject* args)
+{
+    PyObject* dict = nullptr;
+    if (!PyArg_ParseTuple(args, "O!", &PyDict_Type, &dict)) {
+        throw Py::TypeError("Argument must be a dictionary");
+    }
+    addAnnotationsFromDict(*getToolpathPtr(), dict);
+    Py_INCREF(this);
+    return this;
+}
+
 // read-only attributes
 
 Py::Float PathPy::getLength() const
@@ -196,9 +248,9 @@ PyObject* PathPy::deleteCommand(PyObject* args)
 
 PyObject* PathPy::getCycleTime(PyObject* args) const
 {
-    double hFeed, vFeed, hRapid, vRapid;
-    if (PyArg_ParseTuple(args, "dddd", &hFeed, &vFeed, &hRapid, &vRapid)) {
-        return PyFloat_FromDouble(getToolpathPtr()->getCycleTime(hFeed, vFeed, hRapid, vRapid));
+    double hFeed, vFeed, rapid;
+    if (PyArg_ParseTuple(args, "ddd", &hFeed, &vFeed, &rapid)) {
+        return PyFloat_FromDouble(getToolpathPtr()->getCycleTime(hFeed, vFeed, rapid));
     }
     return nullptr;
 }
@@ -238,7 +290,7 @@ int PathPy::setCustomAttributes(const char* /*attr*/, PyObject* /*obj*/)
     return 0;
 }
 
-PyObject* PathPy::getClearedArea(PyObject* args)
+PyObject* PathPy::getClearedArea(PyObject* args) const
 {
     PY_TRY
     {

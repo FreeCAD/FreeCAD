@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
 add_library(FreeCADApp SHARED)
 
@@ -81,7 +82,6 @@ target_include_directories(
 set(FreeCADApp_LIBS
     FreeCADBase
     ${Boost_LIBRARIES}
-    fmt::fmt
 )
 
 if(BUILD_TRACY_FRAME_PROFILER)
@@ -181,6 +181,7 @@ SET(Document_CPP_SRCS
     DocumentSettings.cpp
     DocumentSettingsPyImp.cpp
     Expression.cpp
+    QuantityInput.cpp
     ExpressionTokenizer.cpp
     FeaturePython.cpp
     FeatureTest.cpp
@@ -231,6 +232,7 @@ SET(Document_HPP_SRCS
     DocumentSettings.h
     Expression.h
     ExpressionParser.h
+    QuantityInput.h
     ExpressionTokenizer.h
     ExpressionVisitors.h
     FeatureCustom.h
@@ -305,14 +307,15 @@ SET(FreeCADApp_CPP_SRCS
     ${Document_CPP_SRCS}
     ${Properties_CPP_SRCS}
     Application.cpp
+    MainThreadSignal.cpp
     ApplicationDirectories.cpp
     ApplicationDirectoriesPyImp.cpp
     ApplicationPy.cpp
     ${FreeCAD_MODULE_GENERATED_SRCS}
     AutoTransaction.cpp
     Branding.cpp
-    ByteArray.cpp
     CleanupProcess.cpp
+    CommandLine.cpp
     ColorModel.cpp
     ComplexGeoData.cpp
     ComplexGeoDataPyImp.cpp
@@ -335,6 +338,7 @@ SET(FreeCADApp_CPP_SRCS
     Services.cpp
     StringHasher.cpp
     StringHasherPyImp.cpp
+    StartupConfiguration.cpp
     StringIDPyImp.cpp
 )
 
@@ -345,8 +349,9 @@ SET(FreeCADApp_HPP_SRCS
     ApplicationDirectories.h
     AutoTransaction.h
     Branding.h
-    ByteArray.h
     CleanupProcess.h
+    CommandLine.h
+    ProcessArguments.h
     ColorModel.h
     ComplexGeoData.h
     ElementMap.h
@@ -361,6 +366,7 @@ SET(FreeCADApp_HPP_SRCS
     ProgramInformation.h
     Services.h
     StringHasher.h
+    StartupConfiguration.h
     MainThreadSignal.h
 )
 
@@ -400,13 +406,11 @@ if (MSVC)
     target_compile_options(FreeCADApp PRIVATE /wd4251 /wd4273 /wd4275)
 endif()
 
-if (FREECAD_WARN_ERROR)
-    target_compile_warn_error(FreeCADApp)
-endif()
+target_compile_warn_error(FreeCADApp)
 
 add_dependencies(FreeCADApp fc_version)
 
-SET_BIN_DIR(FreeCADApp FreeCADApp)
+SET_BIN_DIR(FreeCADApp)
 
 if(WIN32)
     INSTALL(TARGETS FreeCADApp

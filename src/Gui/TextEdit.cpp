@@ -22,6 +22,7 @@
 
 
 #include <QApplication>
+#include <QFontDatabase>
 #include <QKeyEvent>
 #include <QPainter>
 #include <QMouseEvent>
@@ -173,6 +174,43 @@ void TextEdit::wheelEvent(QWheelEvent* e)
         return;
     }
     QPlainTextEdit::wheelEvent(e);
+}
+
+/**
+ * Check if auto-complete may return anything. Currently dumb logic for Input Hints.
+ */
+bool TextEdit::hasCompletion() const
+{
+    const QTextCursor cursor = textCursor();
+    const QTextBlock block = cursor.block();
+
+    if (!block.isValid()) {
+        return false;
+    }
+
+    const QString& text = block.text();
+    int pos = cursor.position() - block.position();
+
+    if (pos <= 0) {
+        return false;
+    }
+
+    // Support underscore for Python syntax
+    auto isWord = [](QChar c) {
+        return c.isLetterOrNumber() || c == '_';
+    };
+
+    bool isAlphaNum = false;
+    int start = pos;
+
+    while (start > 0 && isWord(text.at(start - 1))) {
+        --start;
+        if (text.at(start).isLetterOrNumber()) {
+            isAlphaNum = true;
+        }
+    }
+
+    return isAlphaNum;
 }
 
 /**
@@ -473,15 +511,12 @@ void TextEditor::OnChange(Base::Subject<const char*>& rCaller, const char* sReas
 #else
         int fontSize = hPrefGrp->GetInt("FontSize", 10);
 #endif
-        QFont font;
-        auto fontName = hPrefGrp->GetASCII("Font");
-        if (fontName.empty()) {
-            font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-            font.setPointSize(fontSize);
+        QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+        const auto family = QString::fromStdString(hPrefGrp->GetASCII("Font"));
+        if (QFontDatabase::hasFamily(family)) {
+            font.setFamily(family);
         }
-        else {
-            font = QFont(QString::fromStdString(fontName), fontSize);
-        }
+        font.setPointSize(fontSize);
         setFont(font);
         lineNumberArea->setFont(font);
     }

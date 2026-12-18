@@ -1,26 +1,25 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2025 Samuel Abels
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 # flake8: noqa E731
-# ***************************************************************************
-# *   Copyright (c) 2025 Samuel Abels <knipknap@gmail.com>                  *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
 
 """Widget for browsing Tool Library assets with filtering and sorting."""
 
@@ -54,7 +53,7 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
     def __init__(
         self,
         asset_manager: AssetManager,
-        store: str = "local",
+        store=None,
         parent=None,
         compact=True,
         show_all_tools=False,
@@ -86,12 +85,21 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
         """Enable or disable drag-and-drop support for the tool list."""
         self._tool_list_widget.setDragEnabled(enabled)
 
+    def setSingleSelection(self, single: bool = True):
+        """Restricts the tool list to one selected toolbit at a time."""
+        mode = (
+            QtGui.QAbstractItemView.SingleSelection
+            if single
+            else QtGui.QAbstractItemView.ExtendedSelection
+        )
+        self._tool_list_widget.setSelectionMode(mode)
+
     def load_last_library(self):
         """Loads the last selected library from preferences."""
         library_uri = Path.Preferences.getLastToolLibrary()
         if library_uri:
             try:
-                library = self._asset_manager.get(library_uri, store="local", depth=1)
+                library = self._asset_manager.get(library_uri, store=self._browse_stores(), depth=1)
                 self.set_current_library(library)
             except Exception as e:
                 Path.Log.warning(f"Failed to load last tool library: {e}")
@@ -104,7 +112,10 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
 
     def set_sort_order(self, key: str):
         super().set_sort_order(key)
-        Path.Preferences.setLastToolLibrarySortKey(self._sort_key)
+        # The "All Tools" view forces sorting by label; that is not a choice
+        # the user made, so it must not overwrite their preferred order.
+        if self.current_library:
+            Path.Preferences.setLastToolLibrarySortKey(self._sort_key)
 
     def _get_state(self):
         """Gets the current library URI, selected toolbit URI, and scroll
@@ -137,7 +148,7 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
         if library_uri_str:
             try:
                 library_uri = AssetUri(library_uri_str)
-                library = self._asset_manager.get(library_uri, store=self._store_name, depth=1)
+                library = self._asset_manager.get(library_uri, store=self._browse_stores(), depth=1)
                 self.set_current_library(library)
             except FileNotFoundError:
                 Path.Log.error(f"Library {library_uri_str} not found.")
@@ -159,11 +170,13 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
     def refresh(self):
         """Refreshes the toolbits for the current library from disk."""
         Path.Log.debug("refresh(): Fetching and populating toolbits.")
+        self._cancel_pending_change_refresh()
         if self.current_library:
             library_uri = self.current_library.get_uri()
             try:
                 self.current_library = cast(
-                    Library, self._asset_manager.get(library_uri, store=self._store_name, depth=1)
+                    Library,
+                    self._asset_manager.get(library_uri, store=self._browse_stores(), depth=1),
                 )
             except FileNotFoundError:
                 Path.Log.error(f"Library {library_uri} not found.")
@@ -178,6 +191,28 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
             return None
         tool_no = self.current_library.get_bit_no_from_bit(toolbit)
         return tool_no
+
+    def _update_sort_combo(self):
+        """
+        Toolbit numbers are assigned by a library, so the "All Tools" view has
+        none. Sorting by label is the only option left there, so hide the combo
+        box entirely and restore the user's preferred order when a library is
+        selected again.
+        """
+        has_tool_nos = self.current_library is not None
+        self._sort_combo.setVisible(has_tool_nos)
+
+        key = Path.Preferences.getLastToolLibrarySortKey() if has_tool_nos else "label"
+        index = self._sort_combo.findData(key)
+        if index < 0:  # no preference stored yet, or the key is unavailable
+            index = 0
+
+        self._sort_combo.blockSignals(True)
+        try:
+            self._sort_combo.setCurrentIndex(index)
+            self._sort_key = self._sort_combo.itemData(index)
+        finally:
+            self._sort_combo.blockSignals(False)
 
     def set_current_library(self, library):
         """Sets the current library and updates the tool list."""
@@ -199,12 +234,16 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
 
     def _reload_assets_from_library(self):
         """Reloads assets from the current library and refreshes the UI."""
+        self._update_sort_combo()
         if self.current_library:
             self._all_assets = [t for t in self.current_library]
         else:
             # Fetch all toolbits (when no library selected or "All Tools" selected)
-            all_toolbits = self._asset_manager.fetch(asset_type="toolbit", depth=0)
+            all_toolbits = self._asset_manager.fetch(
+                asset_type="toolbit", store=self._browse_stores(), depth=0
+            )
             self._all_assets = cast(List[ToolBit], all_toolbits)
+        self._refresh_store_attribution()
         self._sort_assets()
         # Update tool type combo after assets are loaded
         if hasattr(self, "_tool_type_combo"):
@@ -420,9 +459,8 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
             toolbit_uri = toolbit.get_uri()
             existing_toolbit = None
             try:
-                existing_toolbit = self._asset_manager.get(
-                    toolbit_uri, store=["local", "builtin"], depth=0
-                )
+                # The search order, with "builtin": a stock toolbit is referenced, not copied.
+                existing_toolbit = self._asset_manager.get(toolbit_uri, depth=0)
                 Path.Log.info(f"COPY PASTE: Found existing toolbit {original_id}, using reference")
             except FileNotFoundError:
                 # Toolbit doesn't exist, save it as new
@@ -455,7 +493,7 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
         try:
             source_library = cast(
                 Library,
-                self._asset_manager.get(source_library_uri, store=self._store_name, depth=1),
+                self._asset_manager.get(source_library_uri, store=self._browse_stores(), depth=1),
             )
         except FileNotFoundError:
             Path.Log.warning(f"Source library {source_library_uri_str} not found.\n")
@@ -475,9 +513,8 @@ class LibraryBrowserWidget(ToolBitBrowserWidget, ToolBitTypeFilterMixin):
 
             toolbit_uri = toolbit.get_uri()
             try:
-                existing_toolbit = self._asset_manager.get(
-                    toolbit_uri, store=["local", "builtin"], depth=0
-                )
+                # The search order, with "builtin": a stock toolbit is referenced, not copied.
+                existing_toolbit = self._asset_manager.get(toolbit_uri, depth=0)
                 Path.Log.info(f"CUT PASTE: Found existing toolbit {original_id}, using reference")
 
                 # Remove from source library, add to target library
@@ -541,7 +578,7 @@ class LibraryBrowserWithCombo(LibraryBrowserWidget):
     def __init__(
         self,
         asset_manager: AssetManager,
-        store: str = "local",
+        store=None,
         parent=None,
         compact=True,
         show_all_tools=False,
@@ -589,7 +626,7 @@ class LibraryBrowserWithCombo(LibraryBrowserWidget):
 
         # Have to refetch the non-shallow library.
         uri = selected_library.get_uri()
-        library = self._asset_manager.get(uri, store=self._store_name, depth=1)
+        library = self._asset_manager.get(uri, store=self._browse_stores(), depth=1)
         self.set_current_library(library)
 
     def _on_current_library_changed(self):
@@ -608,10 +645,27 @@ class LibraryBrowserWithCombo(LibraryBrowserWidget):
             if self._show_all_tools:
                 self._library_combo.setCurrentIndex(0)
 
+    def _index_of_current_library(self):
+        """
+        Returns the combo box index of the current library, or of the "All
+        Tools" entry when no library is selected. -1 if neither is available.
+        """
+        if not self.current_library:
+            return 0 if self._show_all_tools else -1
+
+        for i in range(self._library_combo.count()):
+            lib = self._library_combo.itemData(i)
+            if lib and lib.get_uri() == self.current_library.get_uri():
+                return i
+        return -1
+
     def refresh(self):
         """Reads available libraries and refreshes the combo box and toolbits."""
         Path.Log.debug("refresh(): Fetching and populating libraries and toolbits.")
-        libraries = self._asset_manager.fetch("toolbitlibrary", store=self._store_name, depth=0)
+        libraries = self._asset_manager.fetch(
+            "toolbitlibrary", store=self._browse_stores(), depth=0
+        )
+
         self._in_refresh = True
         try:
             self._library_combo.clear()
@@ -622,26 +676,13 @@ class LibraryBrowserWithCombo(LibraryBrowserWidget):
 
             for library in sorted(libraries, key=lambda x: natural_sort_key(x.label)):
                 self._library_combo.addItem(library.label, userData=library)
+
+            super().refresh()
+
+            index = self._index_of_current_library()
+            self._library_combo.setCurrentIndex(max(index, 0))
         finally:
             self._in_refresh = False
 
-        super().refresh()
-
-        if not libraries:
-            return
-        if not self.current_library:
-            first_library = self._library_combo.itemData(0)
-            if first_library:
-                uri = first_library.get_uri()
-                library = self._asset_manager.get(uri, store=self._store_name, depth=1)
-                self.set_current_library(library)
-            self._library_combo.setCurrentIndex(0)
-            return
-
-        for i in range(self._library_combo.count()):
-            lib = self._library_combo.itemData(i)
-            if lib and self.current_library and lib.get_uri() == self.current_library.get_uri():
-                self._library_combo.setCurrentIndex(i)
-                break
-        else:
-            self._library_combo.setCurrentIndex(0)
+        if index < 0 and self._library_combo.count():
+            self._on_library_combo_changed(self._library_combo.currentIndex())

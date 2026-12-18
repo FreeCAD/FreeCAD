@@ -1,26 +1,23 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2024 Yorik van Havre
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *                                                                         *
-# *   Copyright (c) 2024 Yorik van Havre <yorik@uncreated.net>              *
-# *                                                                         *
-# *   This file is part of FreeCAD.                                         *
-# *                                                                         *
-# *   FreeCAD is free software: you can redistribute it and/or modify it    *
-# *   under the terms of the GNU Lesser General Public License as           *
-# *   published by the Free Software Foundation, either version 2.1 of the  *
-# *   License, or (at your option) any later version.                       *
-# *                                                                         *
-# *   FreeCAD is distributed in the hope that it will be useful, but        *
-# *   WITHOUT ANY WARRANTY; without even the implied warranty of            *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      *
-# *   Lesser General Public License for more details.                       *
-# *                                                                         *
-# *   You should have received a copy of the GNU Lesser General Public      *
-# *   License along with FreeCAD. If not, see                               *
-# *   <https://www.gnu.org/licenses/>.                                      *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """The BIM Axis-related commands"""
 
@@ -49,8 +46,9 @@ class Arch_Axis:
 
         FreeCAD.ActiveDocument.openTransaction(translate("Arch", "Create Axis"))
         FreeCADGui.addModule("Arch")
-
-        FreeCADGui.doCommand("Arch.makeAxis()")
+        FreeCADGui.addModule("Draft")
+        FreeCADGui.doCommand("axis = Arch.makeAxis()")
+        FreeCADGui.doCommand("Draft.autogroup(axis)")
         FreeCAD.ActiveDocument.commitTransaction()
 
     def IsActive(self):
@@ -89,7 +87,9 @@ class Arch_AxisSystem:
             s += "]"
             FreeCAD.ActiveDocument.openTransaction(translate("Arch", "Create Axis System"))
             FreeCADGui.addModule("Arch")
-            FreeCADGui.doCommand("Arch.makeAxisSystem(" + s + ")")
+            FreeCADGui.addModule("Draft")
+            FreeCADGui.doCommand("axis_system = Arch.makeAxisSystem(" + s + ")")
+            FreeCADGui.doCommand("Draft.autogroup(axis_system)")
             FreeCAD.ActiveDocument.commitTransaction()
         else:
             FreeCAD.Console.PrintError(translate("Arch", "Select at least one axis") + "\n")
@@ -116,8 +116,9 @@ class Arch_Grid:
 
         FreeCAD.ActiveDocument.openTransaction(translate("Arch", "Create Grid"))
         FreeCADGui.addModule("Arch")
-
-        FreeCADGui.doCommand("Arch.makeGrid()")
+        FreeCADGui.addModule("Draft")
+        FreeCADGui.doCommand("grid = Arch.makeGrid()")
+        FreeCADGui.doCommand("Draft.autogroup(grid)")
         FreeCAD.ActiveDocument.commitTransaction()
 
     def IsActive(self):

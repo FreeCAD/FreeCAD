@@ -40,6 +40,13 @@ enum class HelixMode
     height_turns_growth
 };
 
+enum class HelixSideMode
+{
+    one_side,
+    two_sides,
+    symmetric
+};
+
 class PartDesignExport Helix: public ProfileBased
 {
     PROPERTY_HEADER_WITH_OVERRIDE(PartDesign::Helix);
@@ -51,14 +58,21 @@ public:
     App::PropertyVector Axis;
     App::PropertyLength Pitch;
     App::PropertyLength Height;
+    App::PropertyLength Height2;
     App::PropertyFloatConstraint Turns;
+    App::PropertyFloatConstraint Turns2;
     App::PropertyBool LeftHanded;
     App::PropertyAngle Angle;
     App::PropertyDistance Growth;
     App::PropertyEnumeration Mode;
-    App::PropertyBool Outside;
+    App::PropertyEnumeration SideType;
     App::PropertyBool HasBeenEdited;
     App::PropertyFloatConstraint Tolerance;
+
+    /** DEPRECATED but kept for forward compatibility,
+     *  the changes of this property are not tracked
+     */
+    App::PropertyBool Outside;
 
     /** if this property is set to a valid link, both Axis and Base properties
      *  are calculated according to the linked line
@@ -79,12 +93,21 @@ public:
     void proposeParameters(bool force = false);
     double safePitch();
 
+    void onDocumentRestored() override;
+
 protected:
     /// updates Axis from ReferenceAxis
     void updateAxis();
 
     /// generate helix and move it to the right location.
-    TopoDS_Shape generateHelixPath(double breakAtTurn = 1.);
+    TopoDS_Shape generateHelixPath(
+        double turns,
+        double height,
+        double angle,
+        double growth,
+        bool reversed,
+        double breakAtTurn = 1.
+    );
 
     // project shape on plane. Used for detecting self intersection.
     TopoDS_Shape projectShape(const TopoDS_Shape& input, const gp_Ax2& plane);
@@ -107,6 +130,7 @@ protected:
 
 private:
     static const char* ModeEnums[];
+    static const char* SideTypesEnums[];
 
     // Sets the read-only status bit for properties depending on the input mode.
     void setReadWriteStatusForMode(HelixMode inputMode);
