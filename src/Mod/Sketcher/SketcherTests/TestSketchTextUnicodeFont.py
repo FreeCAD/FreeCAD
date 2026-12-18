@@ -35,9 +35,7 @@ class TestSketchTextUnicodeFont(unittest.TestCase):
         self.sketch.addGeometry(
             Part.LineSegment(FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(10, 0, 0)), True
         )
-        self.sketch.addConstraint(
-            Sketcher.Constraint("Text", [0, 0], "A", self.font_path, True)
-        )
+        self.sketch.addConstraint(Sketcher.Constraint("Text", [0, 0], "A", self.font_path, True))
 
     def tearDown(self):
         FreeCAD.closeDocument(self.doc.Name)
