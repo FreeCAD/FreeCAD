@@ -75,8 +75,12 @@ private:
     void assignToolTipsFromPropertyDocs();
     void adaptVisibilityToMode();
     void translateSidesList(int index);
+    void updateStartReference();
 
 private Q_SLOTS:
+    void onStartModeChanged(int);
+    void onStartOffsetChanged(double);
+    void onSelectStartReference(bool);
     void onPitchChanged(double);
     void onHeightChanged(double);
     void onHeight2Changed(double);
@@ -141,7 +145,9 @@ private:
     std::unique_ptr<Gui::GizmoContainer> gizmoContainer;
     Gui::LinearGizmo* heightGizmo = nullptr;
     Gui::LinearGizmo* heightGizmo2 = nullptr;
+    Gui::RotationGizmo* startOffsetGizmo = nullptr;
     void setupGizmos(ViewProviderHelix* vp);
+    void bindHeightGizmos();
     void setGizmoPositions();
 };
 
