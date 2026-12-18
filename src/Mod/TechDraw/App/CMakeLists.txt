@@ -122,6 +122,8 @@ SET(Draw_SRCS
     FeatureProjection.h
     DrawBrokenView.cpp
     DrawBrokenView.h
+    DrawAuxiliaryView.cpp
+    DrawAuxiliaryView.h
 )
 
 SET(TechDraw_SRCS
