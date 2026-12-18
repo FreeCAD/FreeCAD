@@ -267,17 +267,19 @@ class _PipelineContract(_ContractBase):
                 + Constants.GCODE_FIXTURES
                 + Constants.MCODE_SUPPORTED
                 + Constants.GCODE_NON_CONFORMING
+                + Constants.MCODE_END
+                + Constants.MCODE_END_RESET
             )
         )
+        # The post writes a bare T word itself to prepare the next tool.
+        allowed.append(f"{Constants.GCODE_BARE_T[0]}2")
         for label, configure in _MACHINE_VARIANTS:
-            post, profile_op = self._subject(configure=configure)
             for command_name in allowed:
                 with self.subTest(machine=label, command=command_name):
-                    profile_op.Path = Path.Path(
-                        PostTestSupport.as_commands([_APPROACH, sample_command(command_name)])
-                    )
-                    post.reinitialize()
-                    post.apply_configuration_bundle()
+                    # A new post for each command. reinitialize() does not reset
+                    # the state that a post keeps in its own attributes, and that
+                    # state could make a failure show on the wrong command.
+                    post = self._post([_APPROACH, sample_command(command_name)], configure)
                     try:
                         post.export2()
                     except CAMError:

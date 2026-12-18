@@ -31,6 +31,7 @@ numbers and the E end-of-file marker.
 
 import Path
 import Constants
+from CAMTests import PostTestMocks
 from CAMTests import PostTestSupport
 from Machine.models.machine import OutputUnits
 

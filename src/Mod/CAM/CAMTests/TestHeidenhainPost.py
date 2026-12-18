@@ -31,6 +31,7 @@ import re
 
 import Path
 import Constants
+from CAMTests import PostTestMocks
 from CAMTests import PostTestSupport
 from Path.Post.CAMErrors import CAMValueError
 from Machine.models.machine import OutputUnits
