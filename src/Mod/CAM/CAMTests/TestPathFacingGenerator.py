@@ -1,6 +1,5 @@
-# -*- coding: utf-8 -*-
 # SPDX-License-Identifier: LGPL-2.1-or-later
-# SPDX-FileCopyrightText: 2025 sliptonic sliptonic@freecad.org
+# SPDX-FileCopyrightText: 2025 sliptonic
 # SPDX-FileNotice: Part of the FreeCAD project.
 
 ################################################################################
@@ -19,6 +18,9 @@
 #   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
 #                                                                              #
 ################################################################################
+
+# -*- coding: utf-8 -*-
+
 import FreeCAD
 import math
 import Path.Base.Generator.spiral_facing as spiral_facing
