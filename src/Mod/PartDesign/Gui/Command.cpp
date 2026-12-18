@@ -47,6 +47,7 @@
 #include <Gui/MainWindow.h>
 #include <Gui/Selection/Selection.h>
 #include <Gui/Selection/SelectionObject.h>
+#include <Mod/Part/Gui/BooleanToolSelection.h>
 #include <Mod/PartDesign/App/Body.h>
 #include <Mod/PartDesign/App/FeatureBoolean.h>
 #include <Mod/PartDesign/App/FeatureGroove.h>
@@ -64,6 +65,7 @@
 #include "DlgActiveBody.h"
 #include "ReferenceSelection.h"
 #include "SketchWorkflow.h"
+#include "TaskBooleanParameters.h"
 #include "TaskFeaturePick.h"
 #include "Utils.h"
 #include "WorkflowManager.h"
@@ -2897,33 +2899,50 @@ void CmdPartDesignBoolean::activated(int iMsg)
         return;
     }
 
-    Gui::SelectionFilter BodyFilter("SELECT Part::Feature COUNT 1..");
+    std::vector<App::SubObjectT> tools;
+    for (const auto& selection : getSelection().getSelectionT(
+             pcActiveBody->getDocument()->getName(),
+             Gui::ResolveMode::NoResolve
+         )) {
+        const auto& subname = selection.getSubName();
+        const auto pick = PartDesignGui::getBooleanSelection(selection.getObject(), subname.c_str());
+        if (auto tool = PartDesignGui::getBooleanTool(pick, pcActiveBody);
+            std::ranges::find(tools, tool) == tools.end() && PartDesignGui::isSolidBooleanTool(tool)) {
+            tools.push_back(std::move(tool));
+        }
+    }
 
     openCommand(QT_TRANSLATE_NOOP("Command", "Create Boolean"));
     std::string FeatName = getUniqueObjectName("Boolean", pcActiveBody);
     FCMD_OBJ_CMD(pcActiveBody, "newObject('PartDesign::Boolean','" << FeatName << "')");
-    auto Feat = pcActiveBody->getDocument()->getObject(FeatName.c_str());
-
-    // If we don't add an object to the boolean group then don't update the body
-    // as otherwise this will fail and it will be marked as invalid
-    bool updateDocument = false;
-    if (BodyFilter.match() && !BodyFilter.Result.empty()) {
-        std::vector<App::DocumentObject*> bodies;
-        for (auto& results : BodyFilter.Result) {
-            for (auto& result : results) {
-                if (result.getObject() != pcActiveBody) {
-                    bodies.push_back(result.getObject());
-                }
-            }
+    auto* feature = pcActiveBody->getDocument()->getObject(FeatName.c_str());
+    if (!feature) {
+        abortCommand();
+        return;
+    }
+    if (std::ranges::any_of(tools, [feature](const App::SubObjectT& tool) {
+            return !feature->testIfLinkDAGCompatible(tool.getObject());
+        })) {
+        abortCommand();
+        QMessageBox::warning(
+            Gui::getMainWindow(),
+            QObject::tr("Boolean Operation"),
+            QObject::tr("A selected tool depends on the Boolean.")
+        );
+        return;
+    }
+    if (!tools.empty()) {
+        std::vector<App::DocumentObject*> operands;
+        for (const auto& tool : tools) {
+            operands.push_back(PartGui::makeBooleanOperand(tool));
         }
-        if (!bodies.empty()) {
-            updateDocument = true;
-            std::string bodyString = PartDesignGui::buildLinkListPythonStr(bodies);
-            FCMD_OBJ_CMD(Feat, "addObjects(" << bodyString << ")");
+        FCMD_OBJ_CMD(feature, "addObjects(" << PartDesignGui::buildLinkListPythonStr(operands) << ")");
+        for (auto* tool : operands) {
+            FCMD_OBJ_HIDE(tool);
         }
     }
 
-    finishFeature(this, Feat, nullptr, false, updateDocument);
+    finishFeature(this, feature, nullptr, false, !tools.empty());
 }
 
 bool CmdPartDesignBoolean::isActive()
