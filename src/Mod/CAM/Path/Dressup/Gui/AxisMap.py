@@ -24,6 +24,7 @@ import math
 import Path
 from Path.Base.Gui.Util import QuantitySpinBox
 import Path.Dressup.Utils as PathDressup
+from Path.Main.Workplane import zeroPlacement
 import Path.Post.Utils as PostUtils
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
@@ -103,7 +104,7 @@ class ObjectDressup:
             ]
             if cylinders:
                 cylinder = max(cylinders, key=lambda c: c.Radius)
-                obj.Centre = cylinder.Center
+                obj.Centre = zeroPlacement(job).inverse().multVec(cylinder.Center)
                 obj.Radius = cylinder.Radius
                 if Path.Geom.compareVecs(cylinder.Axis, FreeCAD.Vector(0, 1, 0)):
                     obj.AxisMap = "X->B"

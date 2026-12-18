@@ -171,7 +171,7 @@ class TestSharedWorkplane(PathTestUtils.PathTestBase):
         """Every Job gets somewhere to keep named work planes."""
         self.assertTrue(hasattr(self.job, "Workplanes"))
         self.assertIsNotNone(self.job.Workplanes)
-        self.assertEqual([], self.job.Workplanes.Group)
+        self.assertEqual([self.job.Zero], self.job.Workplanes.Group)
 
     def test_createdWorkplaneIsFiledUnderTheJob(self):
         workplane = PathWorkplane.createWorkplane(self.job)

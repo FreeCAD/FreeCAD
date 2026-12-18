@@ -25,6 +25,7 @@ from typing import Any, List, Optional, Tuple
 
 import Path
 import Path.Base.Util as PathUtil
+from Path.Main.Workplane import zeroPlacement
 
 debug = False
 if debug:
@@ -67,6 +68,8 @@ class Postable:
         source:    Reference to the original object for traceability (read-only).
         data:      Extension dict. Standard keys:
                      "tool_controller" (Postable) - Present on operation items.
+                     "annotations" (dict) - Present on operation items: a copy of
+                       the operation-level annotations (Path.Path.Annotations).
                      "tool_number" (int/float) - Present on tool_controller items.
     """
 
@@ -198,8 +201,11 @@ def _wrap_op(op: Any) -> Postable:
 
     Data keys populated:
         "tool_controller" (Postable) - Present when the operation has a ToolController.
+        "annotations" (dict) - The operation-level annotations (op.Path.Annotations).
     """
-    data = {}  # WHATIF: = op.postable_annotations()
+    # The pipeline replaces `path` several times, so keep the operation-level
+    # annotations in `data`, where they stay for the life of the Postable.
+    data = {"annotations": dict(op.Path.Annotations) if op.Path else {}}
     raw_tc = PathUtil.toolControllerForOp(op)
     if raw_tc is not None:
         data["tool_controller"] = _wrap_tc(raw_tc)
@@ -219,9 +225,11 @@ def create_fixture_setup(processor: Any, order: int, fixture: str) -> Postable:
     commands = [c1]
 
     if order != 0:
+        # measured from the Job's zero, as the operations are
         clearance_z = (
             processor._job.Stock.Shape.BoundBox.ZMax
             + processor._job.SetupSheet.ClearanceHeightOffset.Value
+            - zeroPlacement(processor._job).Base.z
         )
         commands.append(Path.Command(f"G0 Z{clearance_z}"))
 
@@ -303,7 +311,8 @@ def build_postlist_by_tool(processor: Any) -> list:
         if len(curlist) > 0:
             for fixture in fixturelist:
                 sublist.append(fixture)
-                sublist.extend(curlist)
+                # each its own: the post's steps change an item's path in place
+                sublist.extend(_wrap_op(op.source) for op in curlist)
             postlist.append((toolstring, sublist))
 
     Path.Log.track(processor._job.PostProcessorOutputFile)
@@ -372,7 +381,8 @@ def build_postlist_by_operation(processor: Any) -> list:
                 if processor._job.SplitOutput or needsTcOp(currTc, tc_postable):
                     sublist.append(_wrap_tc(tc_postable.source))
                     currTc = tc_postable
-            sublist.append(wrapped_op)
+            # each its own: the post's steps change an item's path in place
+            sublist.append(_wrap_op(obj))
 
         postlist.append((wrapped_op.label, sublist))
 

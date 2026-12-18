@@ -47,10 +47,7 @@ ProgressIndicator::ProgressIndicator()
     progress = std::make_unique<Base::SequencerLauncher>("Processing...", 100);
 }
 
-ProgressIndicator::~ProgressIndicator()
-{
-    progress->stop();
-}
+ProgressIndicator::~ProgressIndicator() = default;
 
 void ProgressIndicator::Show(const Message_ProgressScope& theScope, const Standard_Boolean isForce)
 {

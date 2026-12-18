@@ -111,6 +111,7 @@
         <file>icons/flute-fluting-ramp-full.svg</file>
         <file>icons/flute-fluting-ramp-start.svg</file>
         <file>icons/flute-fluting-ramp-start-end.svg</file>
+        <file>icons/grid.svg</file>
         <file>icons/preferences-cam.svg</file>
         <file>panels/AxisMapEdit.ui</file>
         <file>panels/DlgJobCreate.ui</file>
