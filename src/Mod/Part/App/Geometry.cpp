@@ -7642,7 +7642,7 @@ std::vector<TopoDS_Shape> makeTextWires(
         return allWires;
     }
 
-    std::ifstream fontStream(fontFile, std::ios::binary);
+    std::ifstream fontStream(Base::FileInfo::stringToPath(fontFile), std::ios::binary);
     if (!fontStream) {
         Base::Console().error("makeTextWires: Cannot open font file: {}\n", fontFile);
         FT_Done_FreeType(ftLib);
