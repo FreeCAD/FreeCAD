@@ -25,6 +25,7 @@
 #include <BRepBuilderAPI_MakeWire.hxx>
 #include <BRep_Builder.hxx>
 #include <Precision.hxx>
+#include <boost/pending/disjoint_sets.hpp>
 #include <ShapeFix_Wire.hxx>
 #include <Standard_Version.hxx>
 #include <TopoDS.hxx>
@@ -51,6 +52,7 @@
 #include "Constraint.h"
 #include "GeometryFacade.h"
 #include "Sketch.h"
+#include "SketchGeometry.h"
 #include "SolverGeometryExtension.h"
 
 
@@ -351,6 +353,9 @@ int Sketch::setUpSketch(
     clearTemporaryConstraints();
     GCSsys.declareUnknowns(Parameters);
     GCSsys.declareDrivenParams(DrivenParameters);
+    if (inGroupGeoIds.empty() && !doesBlockAffectOtherConstraints && MalformedConstraints.empty()) {
+        tryRigidTranslation(ConstraintList, extStart);
+    }
     GCSsys.initSolution(defaultSolverRedundant);
 
     // Post-analysis
@@ -401,8 +406,8 @@ int Sketch::setUpSketch(
                     Base::Console().log(
                         "\n  Param={:x} ,GeoId={}, GeoPos={}",
                         param2geoelement.find(*std::next(groups[i].begin(), j))->first,
-                        param2geoelement.find(*std::next(groups[i].begin(), j))->second.first,
-                        param2geoelement.find(*std::next(groups[i].begin(), j))->second.second
+                        param2geoelement.find(*std::next(groups[i].begin(), j))->second.geoId,
+                        param2geoelement.find(*std::next(groups[i].begin(), j))->second.pos
                     );
                 }
             }
@@ -483,8 +488,8 @@ bool Sketch::analyseBlockedConstraintDependentParameters(
             Base::Console().log(
                 "\n  Param={:x} ,GeoId={}, GeoPos={}",
                 param2geoelement.find(*std::next(groups[i].begin(), j))->first,
-                param2geoelement.find(*std::next(groups[i].begin(), j))->second.first,
-                param2geoelement.find(*std::next(groups[i].begin(), j))->second.second
+                param2geoelement.find(*std::next(groups[i].begin(), j))->second.geoId,
+                param2geoelement.find(*std::next(groups[i].begin(), j))->second.pos
             );
         }
     }
@@ -497,7 +502,7 @@ bool Sketch::analyseBlockedConstraintDependentParameters(
 
             if (auto element = param2geoelement.find(thisparam); element != param2geoelement.end()) {
 
-                if (auto blockable = std::ranges::find(blockedGeoIds, std::get<0>(element->second));
+                if (auto blockable = std::ranges::find(blockedGeoIds, element->second.geoId);
                     blockable != blockedGeoIds.end()) {
                     // This dependent parameter group contains at least one parameter that should be
                     // blocked, so added to the blockable list.
@@ -585,13 +590,13 @@ void Sketch::calculateDependentParametersElements()
         auto element = param2geoelement.find(param);
 
         if (element != param2geoelement.end()) {
-            auto geoid = std::get<0>(element->second);
-            auto geopos = std::get<1>(element->second);
+            auto geoid = element->second.geoId;
+            auto geopos = element->second.pos;
             auto solvext = std::static_pointer_cast<Sketcher::SolverGeometryExtension>(
                 Geoms[geoid].geo->getExtension(Sketcher::SolverGeometryExtension::getClassTypeId()).lock()
             );
 
-            auto index = std::get<2>(element->second);
+            auto index = element->second.index;
 
             switch (geopos) {
                 case PointPos::none:
@@ -640,9 +645,7 @@ void Sketch::calculateDependentParametersElements()
             auto element = param2geoelement.find(groups[i][j]);
 
             if (element != param2geoelement.end()) {
-                pDependencyGroups[i].insert(
-                    std::pair(std::get<0>(element->second), std::get<1>(element->second))
-                );
+                pDependencyGroups[i].insert(std::pair(element->second.geoId, element->second.pos));
             }
         }
     }
@@ -857,6 +860,12 @@ int Sketch::addGeometry(
     return ret;
 }
 
+void Sketch::registerPointParameters(int geoId, PointPos pos, const GCS::Point& point, int index)
+{
+    param2geoelement.emplace(point.x, GeometryParameter {geoId, pos, index, 0});
+    param2geoelement.emplace(point.y, GeometryParameter {geoId, pos, index + 1, 1});
+}
+
 int Sketch::addPoint(const Part::GeomPoint& point, bool fixed)
 {
     std::vector<double*>& params = fixed ? FixParameters : Parameters;
@@ -885,16 +894,8 @@ int Sketch::addPoint(const Part::GeomPoint& point, bool fixed)
     Geoms.push_back(def);
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 1)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::start, p1);
     }
 
     // return the position of the newly added geometry
@@ -952,26 +953,9 @@ int Sketch::addLineSegment(const Part::GeomLineSegment& lineSegment, bool fixed)
     Geoms.push_back(def);
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 1)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::start, p1);
+        registerPointParameters(geoId, PointPos::end, p2);
     }
 
     // return the position of the newly added geometry
@@ -1047,51 +1031,13 @@ int Sketch::addArc(const Part::GeomArcOfCircle& circleSegment, bool fixed)
     }
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(r),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a1),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a2),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 2)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::start, p1);
+        registerPointParameters(geoId, PointPos::end, p2);
+        registerPointParameters(geoId, PointPos::mid, p3);
+        param2geoelement.emplace(r, GeometryParameter {geoId, PointPos::none, 0});
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 1});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 2});
     }
 
     // return the position of the newly added geometry
@@ -1184,61 +1130,14 @@ int Sketch::addArcOfEllipse(const Part::GeomArcOfEllipse& ellipseSegment, bool f
     }
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(f1X),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(f1Y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(rmin),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 2)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a1),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 3)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a2),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 4)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::start, p1);
+        registerPointParameters(geoId, PointPos::end, p2);
+        registerPointParameters(geoId, PointPos::mid, p3);
+        registerPointParameters(geoId, PointPos::none, {f1X, f1Y});
+        param2geoelement.emplace(rmin, GeometryParameter {geoId, PointPos::none, 2});
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 3});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 4});
     }
 
     // return the position of the newly added geometry
@@ -1329,61 +1228,14 @@ int Sketch::addArcOfHyperbola(const Part::GeomArcOfHyperbola& hyperbolaSegment, 
     }
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(f1X),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(f1Y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(rmin),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 2)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a1),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 3)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a2),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 4)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::start, p1);
+        registerPointParameters(geoId, PointPos::end, p2);
+        registerPointParameters(geoId, PointPos::mid, p3);
+        registerPointParameters(geoId, PointPos::none, {f1X, f1Y});
+        param2geoelement.emplace(rmin, GeometryParameter {geoId, PointPos::none, 2});
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 3});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 4});
     }
 
 
@@ -1465,56 +1317,13 @@ int Sketch::addArcOfParabola(const Part::GeomArcOfParabola& parabolaSegment, boo
     }
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p3.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p4.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p4.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a1),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 2)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(a2),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 3)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::start, p1);
+        registerPointParameters(geoId, PointPos::end, p2);
+        registerPointParameters(geoId, PointPos::mid, p3);
+        registerPointParameters(geoId, PointPos::none, p4);
+        param2geoelement.emplace(a1, GeometryParameter {geoId, PointPos::none, 2});
+        param2geoelement.emplace(a2, GeometryParameter {geoId, PointPos::none, 3});
     }
 
     // return the position of the newly added geometry
@@ -1585,16 +1394,8 @@ int Sketch::addBSpline(const Part::GeomBSplineCurve& bspline, bool fixed)
         spoles.push_back(p);
 
         if (!fixed) {
-            param2geoelement.emplace(
-                std::piecewise_construct,
-                std::forward_as_tuple(p.x),
-                std::forward_as_tuple(Geoms.size(), Sketcher::PointPos::none, i++)
-            );
-            param2geoelement.emplace(
-                std::piecewise_construct,
-                std::forward_as_tuple(p.y),
-                std::forward_as_tuple(Geoms.size(), Sketcher::PointPos::none, i++)
-            );
+            registerPointParameters(int(Geoms.size()), PointPos::none, p, i);
+            i += 2;
         }
     }
 
@@ -1606,11 +1407,7 @@ int Sketch::addBSpline(const Part::GeomBSplineCurve& bspline, bool fixed)
         sweights.push_back(params[params.size() - 1]);
 
         if (!fixed) {
-            param2geoelement.emplace(
-                std::piecewise_construct,
-                std::forward_as_tuple(r),
-                std::forward_as_tuple(Geoms.size(), Sketcher::PointPos::none, i++)
-            );
+            param2geoelement.emplace(r, GeometryParameter {int(Geoms.size()), PointPos::none, i++});
         }
     }
 
@@ -1696,26 +1493,9 @@ int Sketch::addBSpline(const Part::GeomBSplineCurve& bspline, bool fixed)
 
     if (!fixed) {
         // Note: Poles and weight parameters are emplaced above
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::start, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p2.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::end, 1)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::start, p1);
+        registerPointParameters(geoId, PointPos::end, p2);
     }
 
     // return the position of the newly added geometry
@@ -1762,21 +1542,9 @@ int Sketch::addCircle(const Part::GeomCircle& cir, bool fixed)
     Geoms.push_back(def);
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(p1.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(r),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 0)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::mid, p1);
+        param2geoelement.emplace(r, GeometryParameter {geoId, PointPos::none, 0});
     }
 
     // return the position of the newly added geometry
@@ -1837,31 +1605,10 @@ int Sketch::addEllipse(const Part::GeomEllipse& elip, bool fixed)
     Geoms.push_back(def);
 
     if (!fixed) {
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(c.x),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(c.y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::mid, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(f1X),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 0)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(f1Y),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 1)
-        );
-        param2geoelement.emplace(
-            std::piecewise_construct,
-            std::forward_as_tuple(rmin),
-            std::forward_as_tuple(Geoms.size() - 1, Sketcher::PointPos::none, 2)
-        );
+        const int geoId = int(Geoms.size()) - 1;
+        registerPointParameters(geoId, PointPos::mid, c);
+        registerPointParameters(geoId, PointPos::none, {f1X, f1Y});
+        param2geoelement.emplace(rmin, GeometryParameter {geoId, PointPos::none, 2});
     }
 
     // return the position of the newly added geometry
@@ -4707,8 +4454,241 @@ Base::Vector3d Sketch::calculateNormalAtPoint(int geoIdCurve, double px, double 
     return Base::Vector3d(tx, ty, 0.0);
 }
 
+void Sketch::tryRigidTranslation(const std::vector<Constraint*>& constraints, int internalCount)
+{
+    // An absolute coordinate can often be satisfied by moving a whole assembly.
+    // Start from the old geometry so that free rotations and lengths keep their values.
+    std::vector<std::tuple<int, unsigned short, double>> offsets;
+    for (const auto* c : constraints) {
+        if (!c->isActive || !c->isDriving || (c->Type != DistanceX && c->Type != DistanceY)
+            || c->FirstPos == PointPos::none) {
+            continue;
+        }
+        // Express both forms of the datum as moving coordinate minus fixed coordinate.
+        auto moving = c->getElement(0);
+        auto anchor = c->getElement(1);
+        double target = c->getValue();
+        if (anchor.GeoId != GeoEnum::GeoUndef) {
+            if (moving.GeoId < 0) {
+                std::swap(moving, anchor);
+            }
+            else {
+                target = -target;
+            }
+            if (anchor.GeoId >= 0 || getPointId(checkGeoId(anchor.GeoId), anchor.Pos) < 0) {
+                continue;
+            }
+        }
+        if (moving.GeoId >= internalCount || getPointId(moving.GeoId, moving.Pos) < 0) {
+            continue;
+        }
+        const unsigned short axis = c->Type == DistanceY ? 1 : 0;
+        if (anchor.GeoId != GeoEnum::GeoUndef) {
+            target += getPoint(anchor.GeoId, anchor.Pos)[axis];
+        }
+        const double delta = target - getPoint(moving.GeoId, moving.Pos)[axis];
+        if (std::abs(delta) > Precision::Confusion()) {
+            // Line endpoints must remain free to stretch and pivot.
+            if (Geoms[moving.GeoId].type == Line) {
+                return;
+            }
+            offsets.emplace_back(moving.GeoId, axis, delta);
+        }
+    }
+    if (offsets.empty()) {
+        return;
+    }
+
+    // Coincident endpoints move together. A point on a guide can slide freely.
+    boost::disjoint_sets_with_storage<> components(internalCount);
+    for (auto* c : constraints) {
+        if (c->isActive && c->isDriving && (c->Type == Coincident || c->Type == InternalAlignment)
+            && c->First >= 0 && c->First < internalCount && c->Second >= 0
+            && c->Second < internalCount) {
+            components.union_set(c->First, c->Second);
+        }
+    }
+    for (;;) {
+        std::map<int, Vector3d> translations;
+        for (const auto& [id, axis, delta] : offsets) {
+            translations[components.find_set(id)][axis] = delta;
+        }
+        std::vector<std::pair<double*, double>> original;
+        for (const auto& [param, owner] : param2geoelement) {
+            if (!owner.axis || owner.geoId >= internalCount) {
+                continue;
+            }
+            const auto it = translations.find(components.find_set(owner.geoId));
+            if (it != translations.end() && !GeometryFacade::getBlocked(Geoms[owner.geoId].geo)) {
+                original.emplace_back(param, *param);
+                *param += it->second[*owner.axis];
+            }
+        }
+        const auto unsatisfied = GCSsys.unsatisfiedDrivingConstraintTags();
+        if (unsatisfied.empty()) {
+            return;
+        }
+        for (auto [param, value] : original) {
+            *param = value;
+        }
+        // Extend the trial only across guides whose point-on-object equations
+        // actually failed. Every retry joins at least two previously separate groups.
+        bool joined = false;
+        for (const int tag : unsatisfied) {
+            if (tag <= 0 || tag > int(constraints.size())) {
+                continue;
+            }
+            const auto* c = constraints[tag - 1];
+            if (c->Type == PointOnObject && c->First >= 0 && c->First < internalCount
+                && c->Second >= 0 && c->Second < internalCount
+                && components.find_set(c->First) != components.find_set(c->Second)) {
+                components.union_set(c->First, c->Second);
+                joined = true;
+            }
+        }
+        if (!joined) {
+            return;
+        }
+    }
+}
+
+// Scan vertices in X order. Only recent vertices in the same Y band can coincide.
+static bool hasCoincidentVertices(std::vector<Vector3d>& vertices)
+{
+    const double tol = Precision::Confusion();
+    std::ranges::sort(vertices, {}, &Vector3d::x);
+    std::set<std::pair<double, size_t>> byY;
+    size_t first = 0;
+    for (size_t i = 0; i < vertices.size(); ++i) {
+        const auto& p = vertices[i];
+        while (first < i && p.x - vertices[first].x > tol) {
+            byY.erase({vertices[first].y, first});
+            ++first;
+        }
+        for (auto it = byY.lower_bound({p.y - tol, 0}); it != byY.end() && it->first <= p.y + tol;
+             ++it) {
+            if ((p - vertices[it->second]).Sqr() <= Precision::SquareConfusion()) {
+                return true;
+            }
+        }
+        byY.emplace(p.y, i);
+    }
+    return false;
+}
+
+bool Sketch::hasNewlyDegenerateWire() const
+{
+    // Follow explicit endpoint joints. An open linkage is allowed to fold
+    // flat. Construction lines and branched junctions do not define a boundary.
+    std::vector<int> joint(2 * Geoms.size(), -1);
+    auto endpoint = [&](int id, PointPos pos) {
+        if (id < 0 || id >= int(Geoms.size()) || Geoms[id].type != Line
+            || (pos != PointPos::start && pos != PointPos::end)
+            || GeometryFacade::getConstruction(Geoms[id].geo)) {
+            return -1;
+        }
+        return 2 * id + int(pos == PointPos::end);
+    };
+    for (const auto& def : Constrs) {
+        const auto* c = def.constr;
+        if (c->Type == Coincident && c->isDriving) {
+            int a = endpoint(c->First, c->FirstPos);
+            int b = endpoint(c->Second, c->SecondPos);
+            if (a >= 0 && b >= 0) {
+                joint[a] = joint[a] == -1 ? b : -2;
+                joint[b] = joint[b] == -1 ? a : -2;
+            }
+        }
+    }
+
+    std::vector<bool> visited(Geoms.size(), false);
+    std::vector<int> wire;
+    std::vector<Vector3d> vertices;
+    enum class WireShape
+    {
+        Regular,
+        Flat,
+        MergedCorners
+    };
+    auto wireShape = [&](bool original) {
+        vertices.clear();
+        for (int end : wire) {
+            const int id = end / 2;
+            const auto pos = end % 2 ? PointPos::end : PointPos::start;
+            vertices.push_back(
+                original ? SketchGeometryType::getPoint(Geoms[id].geo, pos) : getPoint(id, pos)
+            );
+        }
+        const auto& origin = vertices.front();
+        const auto farthest = std::ranges::max_element(vertices, {}, [&](const Vector3d& p) {
+            return (p - origin).Sqr();
+        });
+        const auto chord = *farthest - origin;
+        const bool flat = chord.Sqr() == 0 || std::ranges::all_of(vertices, [&](const Vector3d& p) {
+                              return p.DistanceToLine(origin, chord) <= Precision::Confusion();
+                          });
+        if (hasCoincidentVertices(vertices)) {
+            return WireShape::MergedCorners;
+        }
+        return flat ? WireShape::Flat : WireShape::Regular;
+    };
+    auto changedLength = [&](int end) {
+        const int id = end / 2;
+        const auto* before = static_cast<const GeomLineSegment*>(Geoms[id].geo);
+        const auto oldLength = (before->getEndPoint() - before->getStartPoint()).Length();
+        const auto newLength = (getPoint(id, PointPos::end) - getPoint(id, PointPos::start)).Length();
+        return std::abs(newLength - oldLength) > Precision::Confusion();
+    };
+    for (int start = 0; start < int(joint.size()); start += 2) {
+        if (joint[start] < 0 || visited[start / 2]) {
+            continue;
+        }
+        int entry = start;
+        wire.clear();
+        while (entry >= 0 && !visited[entry / 2]) {
+            visited[entry / 2] = true;
+            wire.push_back(entry);
+            const int exit = entry ^ 1;
+            entry = joint[exit];
+            if (entry >= 0 && joint[entry] != exit) {
+                entry = -1;
+            }
+        }
+        if (entry == start && wire.size() >= 3) {
+            const auto after = wireShape(false);
+            if (after == WireShape::MergedCorners && wireShape(true) != WireShape::MergedCorners) {
+                return true;
+            }
+            // A linkage can fold flat with distinct joints and unchanged bar lengths.
+            if (after == WireShape::Flat && wireShape(true) == WireShape::Regular
+                && std::ranges::any_of(wire, changedLength)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 bool Sketch::updateGeometry()
 {
+    // Check before changing any geometry so a rejected solution can be retried
+    // against the same profile. Existing sub-tolerance edges can still be repaired.
+    for (const auto& def : Geoms) {
+        if (def.type != Line || def.external) {
+            continue;
+        }
+        const auto& line = Lines[def.index];
+        const double length = std::hypot(*line.p2.x - *line.p1.x, *line.p2.y - *line.p1.y);
+        if (!(length >= Precision::Confusion())) {
+            const auto* before = static_cast<const GeomLineSegment*>(def.geo);
+            if ((before->getEndPoint() - before->getStartPoint()).Length() >= Precision::Confusion()) {
+                return false;
+            }
+        }
+    }
+    if (hasNewlyDegenerateWire()) {
+        return false;
+    }
     int i = 0;
     for (const GeoDef& it : Geoms) {
         try {
@@ -4993,7 +4973,6 @@ GCS::SolveStatus Sketch::internalSolve(std::string& solvername, int level)
         clearTemporaryConstraints();
     }
 
-    bool valid_solution;
     int defaultsoltype = -1;
     GCS::SolveStatus status = GCS::SolveStatus::Failed;
 
@@ -5021,26 +5000,29 @@ GCS::SolveStatus Sketch::internalSolve(std::string& solvername, int level)
         }
     }
 
-    // if successfully solved try to write the parameters back
-    if (status == GCS::SolveStatus::Success) {
+    bool rejectedGeometry = false;
+    auto acceptSolution = [&]() {
+        if (status != GCS::SolveStatus::Success) {
+            if (debugMode == GCS::Minimal || debugMode == GCS::IterationLevel) {
+                Base::Console().log("Sketcher::Solve()-{}- Failed!! Falling back...\n", solvername);
+            }
+            return false;
+        }
         GCSsys.applySolution();
-        valid_solution = updateGeometry();
-        if (!valid_solution) {
-            GCSsys.undoSolution();
-            updateGeometry();
-            Base::Console().warning("Invalid solution from {} solver.\n", solvername);
-        }
-        else {
+        if (updateGeometry()) {
             updateNonDrivingConstraints();
+            return true;
         }
-    }
-    else {
-        valid_solution = false;
+        status = GCS::SolveStatus::SuccessfulSolutionInvalid;
+        rejectedGeometry = true;
+        GCSsys.undoSolution();
+        updateGeometry();
         if (debugMode == GCS::Minimal || debugMode == GCS::IterationLevel) {
-
-            Base::Console().log("Sketcher::Solve()-{}- Failed!! Falling back...\n", solvername);
+            Base::Console().log("Invalid solution from {} solver.\n", solvername);
         }
-    }
+        return false;
+    };
+    bool valid_solution = acceptSolution();
 
     if (!valid_solution && !isInitMove) {  // Fall back to other solvers
         for (int soltype = 0; soltype < 4; soltype++) {
@@ -5080,26 +5062,7 @@ GCS::SolveStatus Sketch::internalSolve(std::string& solvername, int level)
                     break;
             }
 
-            // if successfully solved try to write the parameters back
-            if (status == GCS::SolveStatus::Success) {
-                GCSsys.applySolution();
-                valid_solution = updateGeometry();
-                if (!valid_solution) {
-                    GCSsys.undoSolution();
-                    updateGeometry();
-                    Base::Console().warning("Invalid solution from {} solver.\n", solvername);
-                    status = GCS::SolveStatus::SuccessfulSolutionInvalid;
-                }
-                else {
-                    updateNonDrivingConstraints();
-                }
-            }
-            else {
-                valid_solution = false;
-                if (debugMode == GCS::Minimal || debugMode == GCS::IterationLevel) {
-                    Base::Console().log("Sketcher::Solve()-{}- Failed!! Falling back...\n", solvername);
-                }
-            }
+            valid_solution = acceptSolution();
 
             if (soltype == 3) {  // cleanup temporary constraints of the augmented system
                 clearTemporaryConstraints();
@@ -5131,6 +5094,10 @@ GCS::SolveStatus Sketch::internalSolve(std::string& solvername, int level)
                 break;
             }
         }  // soltype
+    }
+
+    if (!valid_solution && rejectedGeometry) {
+        Base::Console().warning("Sketch solver could not find a solution with valid geometry.\n");
     }
 
     // For OCCT reliant geometry that needs an extra solve() for example to update non-driving
