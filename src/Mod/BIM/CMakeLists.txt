@@ -224,7 +224,6 @@ SET(nativeifc_SRCS
     nativeifc/ifc_tree.py
     nativeifc/ifc_viewproviders.py
     nativeifc/__init__.py
-    nativeifc/ifc_openshell.py
     nativeifc/ifc_types.py
     nativeifc/ifc_export.py
     nativeifc/ifc_classification.py
