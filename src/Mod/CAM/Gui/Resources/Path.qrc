@@ -40,6 +40,7 @@
         <file>icons/CAM_Inspect.svg</file>
         <file>icons/CAM_Job.svg</file>
         <file>icons/CAM_LengthOffset.svg</file>
+        <file>icons/CAM_MachineModel.svg</file>
         <file>icons/CAM_OpActive.svg</file>
         <file>icons/CAM_OpCopy.svg</file>
         <file>icons/CAM_OperationA.svg</file>
@@ -117,6 +118,7 @@
         <file>panels/DlgJobCreate.ui</file>
         <file>panels/DlgJobModelSelect.ui</file>
         <file>panels/DlgJobTemplateExport.ui</file>
+        <file>panels/DlgMachineLibrary.ui</file>
         <file>panels/DlgPostProcess.ui</file>
         <file>panels/DlgSelectPostProcessor.ui</file>
         <file>panels/DlgTCChooser.ui</file>

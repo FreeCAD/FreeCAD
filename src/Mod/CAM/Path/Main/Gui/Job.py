@@ -28,6 +28,7 @@ import FreeCADGui
 import Path
 import Path.Base.Gui.SetupSheet as PathSetupSheetGui
 import Path.Base.Gui.Theme as PathGuiTheme
+from Path.Base.Gui.Util import rowHover
 import Path.Base.Util as PathUtil
 import Path.GuiInit as PathGuiInit
 import Path.Main.Gui.JobDlg as PathJobDlg
@@ -925,6 +926,7 @@ class TaskPanel:
         self.obj = vobj.Object
         self.deleteOnReject = deleteOnReject
         self.form = FreeCADGui.PySideUic.loadUi(":/panels/PathEdit.ui")
+        rowHover(self.form.operationsList)
         self.name = self.obj.Name
 
         vUnit = FreeCAD.Units.Quantity(1, FreeCAD.Units.Velocity).getUserPreferred()[2]
