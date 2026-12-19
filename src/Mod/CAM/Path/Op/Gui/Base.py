@@ -1178,7 +1178,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
             self.startDepth = PathGuiUtil.QuantitySpinBox(self.form.startDepth, obj, "StartDepth")
         else:
             self.form.startDepth.hide()
-            self.form.startDepthLabel.hide()
+            self.form.startDepthLabel.setEnabled(False)
             self.form.startDepthSet.hide()
 
         if self.haveFinalDepth():
@@ -1194,7 +1194,7 @@ class TaskPanelHeightsPage(TaskPanelPage):
                 )
             else:
                 self.form.finalDepth.hide()
-                self.form.finalDepthLabel.hide()
+                self.form.finalDepthLabel.setEnabled(False)
             self.form.finalDepthSet.hide()
 
         if self.haveStepDown():
