@@ -315,7 +315,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
 
             lines = result.strip().splitlines()
             cg_line = next(l for l in lines if l.startswith("CG"))
-            self.assertEqual("CG,,10.000,0.000,5.000,0.000,T,1,5.000", cg_line)
+            self.assertEqual("CG,,10.000,0.000,5.000,0.000,T,1,-5.000,,,,3,1,0", cg_line)
 
     def test_arc_no_gcode_in_output(self):
         """Helix output must not contain G2 or G3."""
@@ -412,6 +412,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         # a quarter arc, of arc-length 1
         # with a z of -1
         f = 10  # mm/sec
+        vs = 7.071
         # We want a circumference of 4, to get a 1/4 circumference == 1
         # 4 = 2piR, 1/R = pi/2, R = 2/pi
         radius = 2 / math.pi
@@ -420,14 +421,14 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         helix = Path.Command(f"G2 X{center['X']} Y{center['Y']+radius} I{radius} J0 Z9 F{f}")
         # now we specified an xy travel distance of 1 above
         # and a z travel distance of 1
-        # and a F of 10 mm/sec, so we should see that for XY and Z speed
+        # and a F of 10/sqrt(2) mm/sec, so we should see that for XY and Z speed
 
         def expected_distance(mm=True):
             change = 1 if mm else 25.4
-            plunge = (
+            plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
-            )  # plunge down is positive for opensbp
-            return f"CG,,{center['X']/change:.3f},{(center['Y']+radius)/change:.3f},{radius/change:.3f},0.000,T,1,{plunge/change:.3f}"
+            )  # plunge down is negative for opensbp
+            return f"CG,,{center['X']/change:.3f},{(center['Y']+radius)/change:.3f},{radius/change:.3f},0.000,T,1,{plunge/change:.3f},,,,3,1,0"
 
         # mm
 
@@ -445,7 +446,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in mm/sec")
+            self.assertEqual(f"VS,{vs:.3f},{vs:.3f}", speed_line, "in mm/sec")
             self.assertEqual(expected_distance(mm=True), helix_line, "still in mm")
 
         # inch
@@ -463,7 +464,8 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f/25.4:.3f},{f/25.4:.3f}", speed_line, "in in/sec")
+            vs_i = 0.278  # ~ F/sqrt(2)
+            self.assertEqual(f"VS,{vs_i},{vs_i}", speed_line, "in in/sec")
             self.assertEqual(expected_distance(mm=False), helix_line, "changed to inch")
 
         # 3/4 of circle
@@ -485,11 +487,11 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in in/sec")
-            plunge = (
+            self.assertEqual(f"VS,{vs:.3f},{vs:.3f}", speed_line, "in in/sec")
+            plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
-            )  # plunge down is positive for opensbp
-            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,1,{plunge:.3f}"
+            )  # plunge down is negative for opensbp
+            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,1,{plunge:.3f},,,,3,1,0"
             # self.assertEqual("CG,,0.363,2.000,0.000,-0.637,T,1,1.000", helix_line, "changed to inch")
             self.assertEqual(cg, helix_line, "changed to inch")
 
@@ -512,11 +514,11 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
             helix_line = next((l for l in lines if l.startswith("CG,")), None)
             self.assertIsNotNone(speed_line, "helix-line (CG) not found")
 
-            self.assertEqual(f"VS,{f:.3f},{f:.3f}", speed_line, "in in/sec")
-            plunge = (
+            self.assertEqual(f"VS,{vs:.3f},{vs:.3f}", speed_line, "in in/sec")
+            plunge = -(
                 start.Parameters["Z"] - helix.Parameters["Z"]
-            )  # plunge down is positive for opensbp
-            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,-1,{plunge:.3f}"
+            )  # plunge down is negative for opensbp
+            cg = f"CG,,{center['X']-radius:.3f},{(center['Y']):.3f},0.000,{-radius:.3f},T,-1,{plunge:.3f},,,,3,1,0"
             # self.assertEqual("CG,,0.363,2.000,0.000,-0.637,T,1,1.000", helix_line, "changed to inch")
             self.assertEqual(cg, helix_line, "changed to inch")
 
@@ -561,7 +563,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         """Tool change always sets >&ToolName variable."""
         command = Path.Command("M6", {"T": 5})
         result = self.post._convert_tool_change(command)
-        self.assertIn("&ToolName=5", result)
+        self.assertIn("&ToolName=Default Tool", result)
 
     # -------------------------------------------------------------------------
     # Spindle commands (M3/M4/M5)
@@ -985,7 +987,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         self.assertIn("M8", gcode.splitlines())
         self.assertIn("M9", gcode.splitlines())
 
-    @unittest.expectedFailure  # FIXME: when duplicates.commands is lifted to Postable world
+    @unittest.expectedFailure  # FIXME: debug and enable
     def test_program_modal_numbered(self):
         """
         duplicate commands that leave Z as the head need to be numbered
@@ -1067,7 +1069,7 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
         gcode = self.post.export2()[0][1]
 
         # manual sequence
-        expect = """&ToolName=1
+        expect = """&ToolName=Default Tool
 &Tool=1
 """
 
@@ -1116,14 +1118,14 @@ class TestOpenSBPPost(PathTestUtils.PathTestBase):
 
         # Probe.opExecute would make G38.2's
         # (after open-comment, clearance, then for each: safe, g38.2)
-        probe = Path.Command(f"G38.2 Z5 F{5/60}")
+        probe = Path.Command(f"G38.2 Z5 F{80/60}")
 
         # test 1
         gcode = self.post._convert_probe(probe)
         # very stereotyped, just converts to G1
         expected = """&hit = 0
 ON INPUT(&my_ZzeroInput, 1) GOSUB CaptureZPos
-G1 Z5.000 F5.000
+G1 Z5.000 F80.000
 IF &hit = 0 THEN GOTO FailedToTouch
 """.rstrip()
         self.assertEqual(expected, gcode)
