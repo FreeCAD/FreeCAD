@@ -36,6 +36,7 @@
 #include <Inventor/nodes/SoTransform.h>
 
 #include <QApplication>
+#include <QEventLoop>
 #include <QFontMetricsF>
 #include <QHelpEvent>
 #include <QListWidget>
@@ -64,6 +65,7 @@
 #include <Gui/Document.h>
 #include <Gui/MainWindow.h>
 #include <Gui/MenuManager.h>
+#include <Gui/Navigation/NavigationAnimation.h>
 #include <Gui/Selection/Selection.h>
 #include <Gui/Selection/SelectionObject.h>
 #include <Gui/Selection/SoFCUnifiedSelection.h>
@@ -4601,6 +4603,24 @@ void ViewProviderSketch::unsetEdit(int ModNum)
     }
 }
 
+namespace
+{
+void waitForAnimation(const std::shared_ptr<Gui::NavigationAnimation>& animation)
+{
+    if (!animation || animation->state() != QAbstractAnimation::Running) {
+        return;
+    }
+
+    QEventLoop loop;
+    QObject::connect(
+        animation.get(), &Gui::NavigationAnimation::completed, &loop, &QEventLoop::quit);
+    QObject::connect(
+        animation.get(), &Gui::NavigationAnimation::interrupted, &loop, &QEventLoop::quit);
+    // User input could leave edit mode before it is fully set up
+    loop.exec(QEventLoop::ExcludeUserInputEvents);
+}
+}  // namespace
+
 void ViewProviderSketch::setEditViewer(Gui::View3DInventorViewer* viewer, int ModNum)
 {
     if (ModNum != ViewProviderSketch::Default) {
@@ -4655,25 +4675,6 @@ void ViewProviderSketch::setEditViewer(Gui::View3DInventorViewer* viewer, int Mo
     else
         editSubName.resize(dot - editSubName.c_str() + 1);
 
-    Base::Placement plm = getEditingPlacement();
-    Base::Rotation tmp(plm.getRotation());
-
-    SbRotation rot((float)tmp[0], (float)tmp[1], (float)tmp[2], (float)tmp[3]);
-
-    // Will the sketch be visible from the new position (#0000957)?
-    //
-    SoCamera* camera = viewer->getSoRenderManager()->getCamera();
-    SbVec3f curdir;// current view direction
-    camera->orientation.getValue().multVec(SbVec3f(0, 0, -1), curdir);
-    SbVec3f plnpos = Base::convertTo<SbVec3f>(plm.getPosition());
-    camera->position.setValue(plnpos - camera->focalDistance.getValue() * curdir);
-    viewer->setCameraOrientation(rot);
-    if (getSketchObject()->Geometry.getSize() > 0 || getSketchObject()->ExternalGeometry.getSize() > 0) {
-        std::vector<App::SubObjectT> objs;
-        objs.emplace_back(getObject(), "");
-        viewer->viewObjects(objs);
-    }
-
     viewer->setEditing(true);
     viewer->setSelectionEnabled(false);
 
@@ -4696,6 +4697,29 @@ void ViewProviderSketch::setEditViewer(Gui::View3DInventorViewer* viewer, int Mo
                 draw();
             }
         });
+    }
+
+    // The camera animations run event loops, so the editing root must already be set up or the
+    // section view's clipping plane would hide the sketch while the camera moves.
+    Base::Placement plm = getEditingPlacement();
+    Base::Rotation tmp(plm.getRotation());
+
+    SbRotation rot((float)tmp[0], (float)tmp[1], (float)tmp[2], (float)tmp[3]);
+
+    // Will the sketch be visible from the new position (#0000957)?
+    //
+    SoCamera* camera = viewer->getSoRenderManager()->getCamera();
+    SbVec3f curdir;// current view direction
+    camera->orientation.getValue().multVec(SbVec3f(0, 0, -1), curdir);
+    SbVec3f plnpos = Base::convertTo<SbVec3f>(plm.getPosition());
+    camera->position.setValue(plnpos - camera->focalDistance.getValue() * curdir);
+    auto rotation = viewer->setCameraOrientation(rot);
+    if (getSketchObject()->Geometry.getSize() > 0 || getSketchObject()->ExternalGeometry.getSize() > 0) {
+        // The fit depends on the view direction, so it must not overlap the rotation
+        waitForAnimation(rotation);
+        std::vector<App::SubObjectT> objs;
+        objs.emplace_back(getObject(), "");
+        viewer->viewObjects(objs);
     }
 }
 
