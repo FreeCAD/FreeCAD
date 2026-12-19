@@ -161,6 +161,12 @@ void ViewProviderBody::refreshOverlays()
 // TODO drag&drop (2015-09-05, Fat-Zer)
 // TODO Add activate () call (2015-09-08, Fat-Zer)
 
+bool ViewProviderBody::usesOwnMesh() const
+{
+    // Through displays the child features, Tip displays the Body's own mesh.
+    return DisplayModeBody.getValue() == 1;
+}
+
 void ViewProviderBody::setDisplayMode(const char* ModeName)
 {
 
@@ -168,7 +174,7 @@ void ViewProviderBody::setDisplayMode(const char* ModeName)
     // in going into "tip" mode. When through is chosen the child features are displayed, and all
     // we need to ensure is that the display mode change is propagated to them from within the
     // onChanged() method.
-    if (DisplayModeBody.getValue() == 1) {
+    if (usesOwnMesh()) {
         PartGui::ViewProviderPartExt::setDisplayMode(ModeName);
     }
 }
@@ -180,7 +186,7 @@ void ViewProviderBody::setOverrideMode(const std::string& mode)
     //(as this would result in "tip" mode), it is enough when the children are set to the correct
     // override mode.
 
-    if (DisplayModeBody.getValue() != 0) {
+    if (usesOwnMesh()) {
         Gui::ViewProvider::setOverrideMode(mode);
     }
     else {
@@ -358,7 +364,7 @@ void ViewProviderBody::onChanged(const App::Property* prop)
     if (prop == &DisplayModeBody) {
         auto body = getObject<PartDesign::Body>();
 
-        if (DisplayModeBody.getValue() == 0) {
+        if (!usesOwnMesh()) {
             // if we are in an override mode we need to make sure to come out, because
             // otherwise the maskmode is blocked and won't go into "through"
             if (getOverrideMode() != "As Is") {
@@ -381,6 +387,11 @@ void ViewProviderBody::onChanged(const App::Property* prop)
             else {
                 Base::Console().message("Set override mode: {}\n", getOverrideMode());
                 setDisplayMaskMode(getOverrideMode().c_str());
+            }
+            // Refresh before Visibility.touch() can propagate the Body's appearance to its
+            // children. Even a hidden Tip needs current geometry for bounding-box queries.
+            if (VisualTouched) {
+                updateVisual();
             }
         }
 

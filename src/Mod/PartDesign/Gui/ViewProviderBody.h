@@ -106,6 +106,7 @@ public:
     void show() override;
 
 protected:
+    bool usesOwnMesh() const override;
     /// Copy over all visual properties to the child features
     void unifyVisualProperty(const App::Property* prop);
     /// Set Feature viewprovider into visual body mode
