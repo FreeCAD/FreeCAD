@@ -57,7 +57,7 @@ static void _replaceDirs()
         auto const path = temp_base + "/" + d + "/";
         auto const qpath = QDir::cleanPath(QString::fromStdString(path));
         QDir().mkpath(qpath);
-        config[d] = QDir::toNativeSeparators(qpath).toStdString();
+        config[d] = QDir::toNativeSeparators(qpath).toStdString() + PATHSEP;
     }
 }
 
