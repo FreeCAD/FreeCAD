@@ -26,6 +26,8 @@ from collections.abc import Iterable
 import unittest
 import Path
 from Path.Post.PathOptimizationUtils import modal_gcode, modal_axis, collapse_g0
+from Path.Post.PostList import Postable
+from Path.Post.Processor import PostProcessor
 
 
 def _pathcommand_eq(a, b):
@@ -440,6 +442,16 @@ class TestCollapseG0(unittest.TestCase):
             _pathcommand_eq(new_commands, expected), f"\nExpected\n{expected}\nSaw:\n{new_commands}"
         )
 
+    def test_collapse_rapids_with_feed(self):
+        """Rapids carrying an F on both moves collapse without crashing."""
+
+        gcode = ["G0 X0 Y0 Z5 F100", "G0 X0 Y0 Z10 F100"]
+        new_commands = list(collapse_g0([Path.Command(g) for g in gcode]))
+        expected = [Path.Command("G0 X0 Y0 Z10 F100")]
+        self.assertTrue(
+            _pathcommand_eq(new_commands, expected), f"\nExpected\n{expected}\nSaw:\n{new_commands}"
+        )
+
     def test_optimize_multi_axis_no_collapse(self):
         """Test that multi-axis rapid chains within linear group DON'T collapse."""
         gcode = ["G0 X10.0 Y10.0", "G0 X20.0 Y20.0"]
@@ -699,3 +711,148 @@ class TestModalGCode(unittest.TestCase):
     def test_modal_blockdelete(self):
         """Test that blockdelete annotation is handled correctly."""
         # Not implemented anywhere, should be using Constants.ANNOT_BLOCKDELETE
+
+
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# Regression tests for https://github.com/FreeCAD/FreeCAD/issues/31965
+# ("Filter Inefficient Moves Discards XY Before Z after tool change").
+
+
+class TestOptimizeG0(unittest.TestCase):
+    """Test Processor._optimize_g0, the FILTER_INEFFICIENT_MOVES pass."""
+
+    def _processor(self, enabled):
+        # _optimize_g0 only reads self.values and self._edit_item_list,
+        # so an uninitialized instance is enough and no job/machine is needed.
+        proc = PostProcessor.__new__(PostProcessor)
+        proc.values = {"FILTER_INEFFICIENT_MOVES": enabled}
+        return proc
+
+    def _postables(self, command_lists):
+        items = [
+            Postable("operation", f"op{i}", Path.Path(list(cmds)), None)
+            for i, cmds in enumerate(command_lists)
+        ]
+        return [("section", items)]
+
+    def _commands(self, postables):
+        return [item.path.Commands for _, items in postables for item in items]
+
+    def test_collapses_redundant_single_axis_chain(self):
+        """A stutter of rapids along one axis collapses to the last one."""
+        commands = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z5"),
+            Path.Command("G0 X0 Y0 Z10"),
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        postables = self._postables([commands])
+        self._processor(True)._optimize_g0(postables)
+        expected = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        self.assertTrue(
+            _pathcommand_eq(self._commands(postables)[0], expected),
+            f"\nExpected\n{expected}\nSaw:\n{self._commands(postables)[0]}",
+        )
+
+    def test_disabled_leaves_commands_untouched(self):
+        """With the machine option off, nothing is collapsed."""
+        commands = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z5"),
+            Path.Command("G0 X0 Y0 Z10"),
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        postables = self._postables([commands])
+        self._processor(False)._optimize_g0(postables)
+        self.assertTrue(
+            _pathcommand_eq(self._commands(postables)[0], commands),
+            f"\nExpected\n{commands}\nSaw:\n{self._commands(postables)[0]}",
+        )
+
+    def test_xy_before_z_after_tool_change_is_preserved(self):
+        """Issue #31965: the XY-before-Z split must not be collapsed away.
+
+        The first move after a tool change is decomposed by
+        _expand_xy_before_z() into an XY rapid followed by a Z rapid.
+        Neither that pair, nor the retract -> traverse -> descend dog-leg
+        later in the operation, is a single-axis chain, so the filter must
+        keep every move: collapsing them would replace the clearance
+        dog-leg with a direct diagonal rapid.
+        """
+        split_pair = [
+            Path.Command("G0", {"Z": 15.0}),
+            Path.Command("G0", {"X": 19.932, "Y": 13.077}),  # XY half of the split
+            Path.Command("G0", {"Z": 3.0}),  # Z half of the split
+            Path.Command("G1", {"X": 19.932, "Y": 13.077, "Z": -3.175, "F": 200.0}),
+        ]
+        dog_leg = [
+            Path.Command("G3", {"X": 19.932, "Y": 13.077, "Z": -3.175, "F": 1000.0}),
+            Path.Command("G0", {"X": 19.932, "Y": 13.077, "Z": 15.0}),  # retract
+            Path.Command("G0", {"X": 19.785, "Y": 14.659, "Z": 15.0}),  # traverse
+            Path.Command("G0", {"X": 19.785, "Y": 14.659, "Z": 3.0}),  # descend
+            Path.Command("G1", {"X": 19.785, "Y": 14.659, "Z": -3.175, "F": 200.0}),
+        ]
+        postables = self._postables([split_pair, dog_leg])
+        self._processor(True)._optimize_g0(postables)
+        result = self._commands(postables)
+        self.assertTrue(
+            _pathcommand_eq(result[0], split_pair),
+            f"\nExpected\n{split_pair}\nSaw:\n{result[0]}",
+        )
+        self.assertTrue(
+            _pathcommand_eq(result[1], dog_leg),
+            f"\nExpected\n{dog_leg}\nSaw:\n{result[1]}",
+        )
+
+    def test_no_collapse_across_postables_or_literals(self):
+        """A G0 chain must not cross a postable boundary or a literal block.
+
+        collapse_g0() runs once per postable, with a fresh MachineState, so
+        the Z-chain at the end of one postable and the Z-chain at the start
+        of the next stay separate: merged into one call, they would collapse
+        to a single G0 Z20 and the first postable's G0 Z10 would vanish.
+        The second postable is preserved whole: a G0 before any other move
+        in the same collapse_g0() call can never chain (no starting
+        position yet), so its opening G0 Z15 survives even though the
+        previous postable ended on the same axis. A string postable (a
+        block/literal, path None) between them is skipped untouched.
+        """
+        first = [
+            Path.Command("G1 X0 Y0 Z0"),
+            Path.Command("G0 X0 Y0 Z5"),
+            Path.Command("G0 X0 Y0 Z10"),
+        ]
+        second = [
+            Path.Command("G0 X0 Y0 Z15"),
+            Path.Command("G0 X0 Y0 Z20"),
+            Path.Command("G1 X10 Y0 Z0"),
+        ]
+        items = [
+            Postable("operation", "op0", Path.Path(list(first)), None),
+            Postable("str", "literal", None, None),
+            Postable("operation", "op1", Path.Path(list(second)), None),
+        ]
+        postables = [("section", items)]
+        self._processor(True)._optimize_g0(postables)
+        self.assertTrue(
+            _pathcommand_eq(
+                items[0].path.Commands,
+                [
+                    Path.Command("G1 X0 Y0 Z0"),
+                    Path.Command("G0 X0 Y0 Z10"),
+                ],
+            ),
+            f"\nExpected first postable to keep G0 Z10\nSaw:\n{items[0].path.Commands}",
+        )
+        self.assertIsNone(items[1].path)
+        self.assertTrue(
+            _pathcommand_eq(items[2].path.Commands, second),
+            f"\nExpected second postable preserved whole\nSaw:\n{items[2].path.Commands}",
+        )
