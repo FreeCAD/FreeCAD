@@ -23,21 +23,69 @@
  ***************************************************************************/
 
 
+#include <cassert>
+
 #include <QAction>
 #include <QApplication>
 
+#include <fastsignals/connection.h>
 
 #include <Gui/Action.h>
 #include <Gui/BitmapFactory.h>
 #include <Gui/Command.h>
 #include <Gui/MainWindow.h>
+#include <Gui/Selection/Selection.h>
 #include <Gui/View3DInventor.h>
 
 //===============================================================================
 // PartCmdSelectFilter (dropdown toolbar button for Vertex, Edge & Face Selection)
 //===============================================================================
 
-DEF_STD_CMD_ACL(PartCmdSelectFilter)
+class PartCmdSelectFilter: public Gui::Command
+{
+public:
+    /// The drop-down entries, in the order they are added in createAction()
+    enum class Filter
+    {
+        Vertex = 0,
+        Edge = 1,
+        Face = 2,
+        None = 3,
+    };
+
+    PartCmdSelectFilter();
+    ~PartCmdSelectFilter() override = default;
+    void languageChange() override;
+    const char* className() const override
+    {
+        return "PartCmdSelectFilter";
+    }
+
+    /// Records the gate just installed by a Part filter command
+    void rememberFilterGate(Filter filter);
+    void forgetFilterGate();
+
+    PartCmdSelectFilter(const PartCmdSelectFilter&) = delete;
+    PartCmdSelectFilter(PartCmdSelectFilter&&) = delete;
+    PartCmdSelectFilter& operator=(const PartCmdSelectFilter&) = delete;
+    PartCmdSelectFilter& operator=(PartCmdSelectFilter&&) = delete;
+
+protected:
+    void activated(int iMsg) override;
+    bool isActive() override;
+    Gui::Action* createAction() override;
+
+private:
+    void updateButton();
+
+    // The selection gate installed by one of the Part filter commands and the entry that
+    // represents it. Any other gate change (e.g. a task dialog installing or removing its
+    // own gate) invalidates it, so the button always reflects the active gate.
+    const Gui::SelectionGate* filterGate {nullptr};
+    Filter activeFilter {Filter::None};
+
+    fastsignals::scoped_connection connectGateChanged;
+};
 
 PartCmdSelectFilter::PartCmdSelectFilter()
     : Command("Part_SelectFilter")
@@ -49,34 +97,70 @@ PartCmdSelectFilter::PartCmdSelectFilter()
     sWhatsThis = "Part_SelectFilter";
     sPixmap = "clear-selection";
     eType = Alter3DView;
+
+    // A Part filter command records its gate only after installing it, so every change
+    // signaled here makes the previously recorded gate stale.
+    connectGateChanged = Gui::Selection().signalSelectionGateChanged.connect(
+        [this](const Gui::SelectionGate* /*gate*/) { forgetFilterGate(); }
+    );
+}
+
+void PartCmdSelectFilter::rememberFilterGate(Filter filter)
+{
+    filterGate = Gui::Selection().getSelectionGate(nullptr);
+    activeFilter = filter;
+    updateButton();
+}
+
+void PartCmdSelectFilter::forgetFilterGate()
+{
+    filterGate = nullptr;
+    activeFilter = Filter::None;
+    updateButton();
+}
+
+void PartCmdSelectFilter::updateButton()
+{
+    // The action is created lazily, when the command is first added to a toolbar
+    auto pcAction = qobject_cast<Gui::ActionGroup*>(_pcAction);
+    if (!pcAction) {
+        return;
+    }
+
+    const bool filterActive = filterGate && filterGate == Gui::Selection().getSelectionGate(nullptr);
+    const int index = static_cast<int>(filterActive ? activeFilter : Filter::None);
+    const QList<QAction*> actions = pcAction->actions();
+    assert(index < actions.size());
+
+    // Like Gui::ActionGroup does for a chosen entry: clicking the button runs the entry
+    // its icon and tooltip show
+    QAction* entry = actions[index];
+    pcAction->setIcon(entry->icon());
+    pcAction->action()->setToolTip(entry->toolTip());
+    pcAction->setProperty("defaultAction", QVariant(index));
 }
 
 void PartCmdSelectFilter::activated(int iMsg)
 {
     Gui::CommandManager& rcCmdMgr = Gui::Application::Instance->commandManager();
-    if (iMsg == 0) {
-        rcCmdMgr.runCommandByName("Part_VertexSelection");
-    }
-    else if (iMsg == 1) {
-        rcCmdMgr.runCommandByName("Part_EdgeSelection");
-    }
-    else if (iMsg == 2) {
-        rcCmdMgr.runCommandByName("Part_FaceSelection");
-    }
-    else if (iMsg == 3) {
-        rcCmdMgr.runCommandByName("Part_RemoveSelectionGate");
-    }
-    else {
-        return;
+    switch (static_cast<Filter>(iMsg)) {
+        case Filter::Vertex:
+            rcCmdMgr.runCommandByName("Part_VertexSelection");
+            break;
+        case Filter::Edge:
+            rcCmdMgr.runCommandByName("Part_EdgeSelection");
+            break;
+        case Filter::Face:
+            rcCmdMgr.runCommandByName("Part_FaceSelection");
+            break;
+        case Filter::None:
+            rcCmdMgr.runCommandByName("Part_RemoveSelectionGate");
+            break;
     }
 
-    // Since the default icon is reset when enabling/disabling the command we have
-    // to explicitly set the icon of the used command.
-    auto pcAction = qobject_cast<Gui::ActionGroup*>(_pcAction);
-    QList<QAction*> act = pcAction->actions();
-
-    assert(iMsg < act.size());
-    pcAction->setIcon(act[iMsg]->icon());
+    // Gui::ActionGroup already shows the chosen entry; correct it in case the command
+    // did not run (e.g. because it is inactive)
+    updateButton();
 }
 
 Gui::Action* PartCmdSelectFilter::createAction()
@@ -99,11 +183,8 @@ Gui::Action* PartCmdSelectFilter::createAction()
     cmd3->setShortcut(QKeySequence(QStringLiteral("C,S")));
 
     _pcAction = pcAction;
+    // Also sets the icon, tooltip and default action from the active filter
     languageChange();
-
-    pcAction->setIcon(Gui::BitmapFactory().iconFromTheme("clear-selection"));
-    int defaultId = 3;
-    pcAction->setProperty("defaultAction", QVariant(defaultId));
 
     return pcAction;
 }
@@ -164,6 +245,9 @@ void PartCmdSelectFilter::languageChange()
             QApplication::translate("PartCmdRemoveSelectionGate", removeSelection->getStatusTip())
         );
     }
+
+    // The button shows the tooltip of one of the entries
+    updateButton();
 }
 
 bool PartCmdSelectFilter::isActive()
@@ -171,6 +255,22 @@ bool PartCmdSelectFilter::isActive()
     Gui::MDIView* view = Gui::getMainWindow()->activeWindow();
     return view && view->isDerivedFrom<Gui::View3DInventor>();
 }
+
+
+namespace
+{
+
+PartCmdSelectFilter& selectFilterCommand()
+{
+    // Registered together with the filter commands in CreatePartSelectCommands()
+    auto* selectFilter = dynamic_cast<PartCmdSelectFilter*>(
+        Gui::Application::Instance->commandManager().getCommandByName("Part_SelectFilter")
+    );
+    assert(selectFilter);
+    return *selectFilter;
+}
+
+}  // namespace
 
 
 //===========================================================================
@@ -195,6 +295,7 @@ void PartCmdVertexSelection::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
     doCommand(Command::Gui, "Gui.Selection.addSelectionGate('SELECT Part::Feature SUBELEMENT Vertex SELECT App::Link SUBELEMENT Vertex')");
+    selectFilterCommand().rememberFilterGate(PartCmdSelectFilter::Filter::Vertex);
 }
 
 
@@ -220,6 +321,7 @@ void PartCmdEdgeSelection::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
     doCommand(Command::Gui, "Gui.Selection.addSelectionGate('SELECT Part::Feature SUBELEMENT Edge SELECT App::Link SUBELEMENT Edge')");
+    selectFilterCommand().rememberFilterGate(PartCmdSelectFilter::Filter::Edge);
 }
 
 
@@ -250,6 +352,7 @@ void PartCmdFaceSelection::activated(int iMsg)
         "SELECT App::Link SUBELEMENT Face "
         "SELECT Part::Part2DObject SUBELEMENT InternalFace')"
     );
+    selectFilterCommand().rememberFilterGate(PartCmdSelectFilter::Filter::Face);
 }
 
 
@@ -275,6 +378,8 @@ void PartCmdRemoveSelectionGate::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
     doCommand(Command::Gui, "Gui.Selection.removeSelectionGate()");
+    // No signal is emitted if no gate was active
+    selectFilterCommand().forgetFilterGate();
 }
 
 void CreatePartSelectCommands()
