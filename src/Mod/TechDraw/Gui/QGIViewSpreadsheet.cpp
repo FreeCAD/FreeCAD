@@ -633,7 +633,7 @@ void QGIViewSpreadsheet::populateEditor()
 
     if (auto* view = getViewObject<TechDraw::DrawViewSpreadsheet>()) {
         QFont font(QString::fromStdString(view->Font.getValue()));
-        font.setPixelSize(std::max(1, static_cast<int>(std::round(view->TextSize.getValue()))));
+        font.setPixelSize(std::max(1, static_cast<int>(std::round(view->getTextSizePx()))));
         m_table->setFont(font);
     }
 
@@ -694,7 +694,7 @@ void QGIViewSpreadsheet::updateCellItem(int tableRow, int tableColumn)
         m_table->setItem(tableRow, tableColumn, item);
     }
     const auto* view = getViewObject<TechDraw::DrawViewSpreadsheet>();
-    const double textSize = view ? view->TextSize.getValue() : 12.0;
+    const double textSize = view ? view->getTextSizePx() : 12.0;
     const QColor gridColor = view
         ? view->TextColor.getValue().asValue<QColor>()
         : QColor(Qt::black);
@@ -703,7 +703,7 @@ void QGIViewSpreadsheet::updateCellItem(int tableRow, int tableColumn)
     if (cell && cell->getForeground(cellTextColor)) {
         textColor = cellTextColor.asValue<QColor>();
     }
-    const double lineWidth = view ? view->LineWidth.getValue() / view->getScale() : 1.0;
+    const double lineWidth = view ? view->getLineWidthPx() / view->getScale() : 1.0;
     item->setCellValues(
         displayValue,
         editValue,
