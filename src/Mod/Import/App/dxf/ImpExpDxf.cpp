@@ -61,6 +61,7 @@
 #include <gp_Vec.hxx>
 
 #include <fstream>
+#include <set>
 #include <App/Annotation.h>
 #include <App/Application.h>
 #include <App/Document.h>
@@ -403,6 +404,47 @@ void ImpExpDxfRead::CreateParametricPolyline(const TopoDS_Wire& wire, const char
     }
 }
 
+namespace
+{
+
+/// Strip the spaces some writers pad a record with, and any CR a text-mode
+/// reader left behind.
+std::string TrimRecord(const std::string& line)
+{
+    const char* blank = " \t\r";
+    const std::string::size_type begin = line.find_first_not_of(blank);
+    if (begin == std::string::npos) {
+        return {};
+    }
+    return line.substr(begin, line.find_last_not_of(blank) - begin + 1);
+}
+
+/// The entity names ReadEntity() dispatches on.
+///
+/// A group-0 record can also name structure - SECTION, LAYER, SEQEND, the
+/// VERTEX records inside a POLYLINE - and none of that is drawn geometry.
+bool IsGeometricEntity(const std::string& name)
+{
+    static const std::set<std::string> entities = {
+        "ARC",
+        "CIRCLE",
+        "DIMENSION",
+        "ELLIPSE",
+        "INSERT",
+        "LINE",
+        "LWPOLYLINE",
+        "MTEXT",
+        "POINT",
+        "POLYLINE",
+        "SOLID",
+        "SPLINE",
+        "TEXT",
+    };
+    return entities.find(name) != entities.end();
+}
+
+}  // namespace
+
 std::map<std::string, int> ImpExpDxfRead::PreScan(const std::string& filepath)
 {
     std::map<std::string, int> counts;
@@ -412,22 +454,18 @@ std::map<std::string, int> ImpExpDxfRead::PreScan(const std::string& filepath)
         return counts;
     }
 
-    std::string line;
-    bool next_is_entity_name = false;
-
-    while (std::getline(ifs, line)) {
-        // Simple trim for Windows-style carriage returns
-        if (!line.empty() && line.back() == '\r') {
-            line.pop_back();
+    // Taken in pairs, as get_next_record() reads them: scanning line by line
+    // for a "0" would also find a value of nought, such as the layer named 0,
+    // and mistake the record after it for an entity.
+    std::string code;
+    std::string value;
+    while (std::getline(ifs, code) && std::getline(ifs, value)) {
+        if (TrimRecord(code) != "0") {
+            continue;
         }
-
-        if (next_is_entity_name) {
-            // The line after a "  0" group code is the entity type
-            counts[line]++;
-            next_is_entity_name = false;
-        }
-        else if (line == "  0") {
-            next_is_entity_name = true;
+        const std::string name = TrimRecord(value);
+        if (IsGeometricEntity(name)) {
+            counts[name]++;
         }
     }
     return counts;

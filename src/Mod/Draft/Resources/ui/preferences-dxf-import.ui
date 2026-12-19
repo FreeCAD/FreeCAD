@@ -70,6 +70,19 @@ shape. Best for viewing very large files with maximum performance.</string>
         </property>
        </widget>
       </item>
+      <item>
+       <widget class="QRadioButton" name="radio_ImportAs_Sketch">
+        <property name="toolTip">
+         <string>Puts all the geometry into a single sketch, ready to pad or pocket.
+The DXF carries no constraints, so Sketcher's geometric autoconstraints are
+applied; edit the sketch afterwards to remove anything not needed.
+Blocks are not converted.</string>
+        </property>
+        <property name="text">
+         <string>A single sketch (for PartDesign)</string>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>
