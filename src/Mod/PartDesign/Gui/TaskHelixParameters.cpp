@@ -24,24 +24,27 @@
  ***************************************************************************/
 
 
+#include <limits>
+#include <Precision.hxx>
+
 #include <App/Document.h>
 #include <App/DocumentObject.h>
 #include <App/Origin.h>
-#include <limits>
 #include <Base/Console.h>
 #include <Base/Converter.h>
+#include <Base/Rotation.h>
 #include <Base/Tools.h>
 #include <Gui/Application.h>
 #include <Gui/CommandT.h>
 #include <Gui/Document.h>
 #include <Gui/Selection/Selection.h>
+#include <Gui/Utilities.h>
 #include <Gui/WaitCursor.h>
 #include <Mod/Part/App/Tools.h>
 #include <Gui/ViewProviderCoordinateSystem.h>
-#include <Gui/Inventor/Draggers/SoLinearDragger.h>
+#include <Gui/Inventor/Draggers/SoRotationDragger.h>
 #include <Mod/PartDesign/App/Body.h>
 #include <Mod/PartDesign/App/FeatureHelix.h>
-#include <Mod/Part/App/GizmoHelper.h>
 
 #include "ReferenceSelection.h"
 #include "ui_TaskHelixParameters.h"
@@ -49,6 +52,8 @@
 
 using namespace PartDesignGui;
 using PartDesign::HelixMode;
+using PartDesign::HelixSideMode;
+using StartMode = PartDesign::Helix::StartMode;
 using namespace Gui;
 
 
@@ -131,6 +136,14 @@ void TaskHelixParameters::assignProperties()
 
 void TaskHelixParameters::setValuesFromProperties()
 {
+    auto* helix = getObject<PartDesign::Helix>();
+    ui->startMode->setCurrentIndex(helix->StartType.getValue());
+    ui->startOffsetEdit->setMinimum(helix->StartOffset.getMinimum());
+    ui->startOffsetEdit->setMaximum(helix->StartOffset.getMaximum());
+    ui->startOffsetEdit->setSingleStep(helix->StartOffset.getStepSize());
+    ui->startOffsetEdit->setValue(helix->StartOffset.getValue());
+    updateStartReference();
+
     double pitch = propPitch->getValue();
     double height = propHeight->getValue();
     double height2 = propHeight2->getValue();
@@ -161,6 +174,7 @@ void TaskHelixParameters::setValuesFromProperties()
 void TaskHelixParameters::bindProperties()
 {
     auto helix = getObject<PartDesign::Helix>();
+    ui->startOffsetEdit->bind(helix->StartOffset);
     ui->pitch->bind(helix->Pitch);
     ui->height->bind(helix->Height);
     ui->height2->bind(helix->Height2);
@@ -175,6 +189,12 @@ void TaskHelixParameters::connectSlots()
     QMetaObject::connectSlotsByName(this);
 
     // clang-format off
+    connect(ui->startMode, qOverload<int>(&QComboBox::currentIndexChanged),
+            this, &TaskHelixParameters::onStartModeChanged);
+    connect(ui->startOffsetEdit, qOverload<double>(&QuantitySpinBox::valueChanged),
+            this, &TaskHelixParameters::onStartOffsetChanged);
+    connect(ui->buttonStartReference, &QPushButton::toggled,
+            this, &TaskHelixParameters::onSelectStartReference);
     connect(ui->pitch, qOverload<double>(&QuantitySpinBox::valueChanged),
             this, &TaskHelixParameters::onPitchChanged);
     connect(ui->height, qOverload<double>(&QuantitySpinBox::valueChanged),
@@ -197,6 +217,8 @@ void TaskHelixParameters::connectSlots()
             this, &TaskHelixParameters::onReversedChanged);
     connect(ui->checkBoxUpdateView, &QCheckBox::toggled,
             this, &TaskHelixParameters::onUpdateView);
+    connect(ui->checkBoxUpdateView, &QCheckBox::toggled,
+            this, &TaskHelixParameters::updateUI);
     connect(ui->inputMode, qOverload<int>(&QComboBox::activated),
             this, &TaskHelixParameters::onModeChanged);
     connect(ui->comboOperation, qOverload<int>(&QComboBox::activated),
@@ -358,10 +380,19 @@ void TaskHelixParameters::updateUI()
     assignToolTipsFromPropertyDocs();
     updateStatus();
     adaptVisibilityToMode();
+    setGizmoPositions();
 }
 
 void TaskHelixParameters::adaptVisibilityToMode()
 {
+    const auto startMode = static_cast<StartMode>(ui->startMode->currentIndex());
+    const bool hasReference = startMode == StartMode::Reference;
+    ui->labelStartReference->setVisible(hasReference);
+    ui->lineStartReference->setVisible(hasReference);
+    ui->buttonStartReference->setVisible(hasReference);
+    ui->labelStartOffset->setVisible(startMode != StartMode::ProfilePlane);
+    ui->startOffsetEdit->setVisible(startMode != StartMode::ProfilePlane);
+
     bool isPitchVisible = false;
     bool isHeightVisible = false;
     bool isHeight2Visible = false;
@@ -429,6 +460,18 @@ void TaskHelixParameters::assignToolTipsFromPropertyDocs()
     const char* propCategory = "App::Property";  // cf. https://tracker.freecad.org/view.php?id=0002524
     QString toolTip;
 
+    toolTip = QApplication::translate(propCategory, helix->StartType.getDocumentation());
+    ui->labelStart->setToolTip(toolTip);
+    ui->startMode->setToolTip(toolTip);
+
+    toolTip = QApplication::translate(propCategory, helix->StartOffset.getDocumentation());
+    ui->labelStartOffset->setToolTip(toolTip);
+    ui->startOffsetEdit->setToolTip(toolTip);
+
+    toolTip = QApplication::translate(propCategory, helix->StartReference.getDocumentation());
+    ui->labelStartReference->setToolTip(toolTip);
+    ui->lineStartReference->setToolTip(toolTip);
+
     // Beware that "Axis" in the GUI actually represents the property "ReferenceAxis"!
     // The property "Axis" holds only the directional part of the reference axis and has no
     // corresponding GUI element.
@@ -482,6 +525,19 @@ void TaskHelixParameters::assignToolTipsFromPropertyDocs()
 void TaskHelixParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
 {
     if (msg.Type == Gui::SelectionChanges::AddSelection) {
+        if (ui->buttonStartReference->isChecked()) {
+            auto* helix = getObject<PartDesign::Helix>();
+            auto* reference = msg.Object.getObject();
+            if (!helix || !reference || reference->getDocument() != helix->getDocument()
+                || reference == helix) {
+                return;
+            }
+            onAddSelection(msg, helix->StartReference);
+            ui->buttonStartReference->setChecked(false);
+            updateUI();
+            return;
+        }
+
         std::vector<std::string> axis;
         App::DocumentObject* selObj {};
         if (getReferencedSelection(getObject(), msg, selObj, axis) && selObj) {
@@ -491,6 +547,49 @@ void TaskHelixParameters::onSelectionChanged(const Gui::SelectionChanges& msg)
             updateUI();
         }
     }
+}
+
+void TaskHelixParameters::onStartModeChanged(int index)
+{
+    auto* helix = getObject<PartDesign::Helix>();
+    helix->StartType.setValue(index);
+    ui->buttonStartReference->setChecked(
+        static_cast<StartMode>(index) == StartMode::Reference && !helix->StartReference.getValue()
+    );
+    recomputeFeature();
+    updateUI();
+}
+
+void TaskHelixParameters::onStartOffsetChanged(double angle)
+{
+    if (auto* helix = getObject<PartDesign::Helix>()) {
+        helix->StartOffset.setValue(angle);
+        recomputeFeature();
+        updateUI();
+    }
+}
+
+void TaskHelixParameters::updateStartReference()
+{
+    const bool selecting = ui->buttonStartReference->isChecked();
+    ui->buttonStartReference->setText(selecting ? tr("Cancel") : tr("Pick Reference"));
+    updateReferenceName(
+        ui->lineStartReference,
+        getObject<PartDesign::Helix>()->StartReference,
+        selecting ? tr("Select face, plane…") : tr("No start reference selected")
+    );
+}
+
+void TaskHelixParameters::onSelectStartReference(bool checked)
+{
+    if (!isSelectionBlocked()) {
+        exitSelectionMode();
+    }
+    if (checked) {
+        fillAxisCombo();
+        onSelectReference(AllowSelection::FACE);
+    }
+    updateStartReference();
 }
 
 void TaskHelixParameters::onPitchChanged(double len)
@@ -508,8 +607,6 @@ void TaskHelixParameters::onHeightChanged(double len)
         propHeight->setValue(len);
         recomputeFeature();
         updateUI();
-
-        setGizmoPositions();
     }
 }
 
@@ -519,8 +616,6 @@ void TaskHelixParameters::onHeight2Changed(double len)
         propHeight2->setValue(len);
         recomputeFeature();
         updateUI();
-
-        setGizmoPositions();
     }
 }
 
@@ -562,6 +657,7 @@ void TaskHelixParameters::onGrowthChanged(double len)
 
 void TaskHelixParameters::onAxisChanged(int num)
 {
+    ui->buttonStartReference->setChecked(false);
     auto helix = getObject<PartDesign::ProfileBased>();
 
     if (axesInList.empty()) {
@@ -630,6 +726,7 @@ void TaskHelixParameters::onAxisChanged(int num)
 void TaskHelixParameters::onModeChanged(int index)
 {
     propMode->setValue(index);
+    bindHeightGizmos();
 
     ui->pitch->setValue(propPitch->getValue());
     ui->height->setValue(propHeight->getValue());
@@ -641,8 +738,6 @@ void TaskHelixParameters::onModeChanged(int index)
 
     recomputeFeature();
     updateUI();
-
-    setGizmoPositions();
 }
 
 void TaskHelixParameters::onSidesModeChanged(int index)
@@ -661,8 +756,6 @@ void TaskHelixParameters::onSidesModeChanged(int index)
 
     recomputeFeature();
     updateUI();
-
-    setGizmoPositions();
 }
 
 void TaskHelixParameters::onLeftHandedChanged(bool on)
@@ -680,8 +773,6 @@ void TaskHelixParameters::onReversedChanged(bool on)
         propReversed->setValue(on);
         recomputeFeature();
         updateUI();
-
-        setGizmoPositions();
     }
 }
 
@@ -715,6 +806,7 @@ void TaskHelixParameters::changeEvent(QEvent* e)
         int sidesMode = ui->sidesMode->currentIndex();
         ui->retranslateUi(proxy);
         assignToolTipsFromPropertyDocs();
+        updateStartReference();
         translateSidesList(sidesMode);
 
         // Axes added by the user cannot be restored
@@ -803,8 +895,18 @@ void TaskHelixParameters::apply()  // NOLINT
     App::DocumentObject* obj {};
     getReferenceAxis(obj, sub);
     std::string axis = buildLinkSingleSubPythonStr(obj, sub);
-    auto tobj = getObject();
+    auto* tobj = getObject<PartDesign::Helix>();
     FCMD_OBJ_CMD(tobj, "ReferenceAxis = " << axis);
+    FCMD_OBJ_CMD(tobj, "StartType = " << tobj->StartType.getValue());
+    ui->startOffsetEdit->apply();
+    const auto featureName = ui->lineStartReference->property("FeatureName");
+    const auto reference = featureName.isValid()
+        ? getFaceReference(
+              featureName.toString(),
+              ui->lineStartReference->property("FaceName").toString()
+          )
+        : QStringLiteral("None");
+    FCMD_OBJ_CMD(tobj, "StartReference = " << reference.toUtf8().data());
     FCMD_OBJ_CMD(tobj, "SideType = " << propSideType->getValue());
     FCMD_OBJ_CMD(tobj, "Mode = " << propMode->getValue());
     FCMD_OBJ_CMD(tobj, "Pitch = " << propPitch->getValue());
@@ -824,20 +926,32 @@ void TaskHelixParameters::setupGizmos(ViewProviderHelix* vp)
         return;
     }
 
+    const auto toggleReversed = [this] {
+        if (ui->checkBoxReversed->isEnabled()) {
+            ui->checkBoxReversed->toggle();
+        }
+    };
     heightGizmo = new Gui::LinearGizmo(ui->height);
+    heightGizmo->setClickCallback(toggleReversed);
     heightGizmo2 = new Gui::LinearGizmo(ui->height2);
+    heightGizmo2->setClickCallback(toggleReversed);
+    startOffsetGizmo = new Gui::RotationGizmo(ui->startOffsetEdit);
 
-    connect(ui->inputMode, qOverload<int>(&QComboBox::currentIndexChanged), this, [this](int) {
-        setGizmoPositions();
-    });
-    connect(ui->sidesMode, qOverload<int>(&QComboBox::currentIndexChanged), this, [this](int) {
-        setGizmoPositions();
-    });
-
-    gizmoContainer = GizmoContainer::create({heightGizmo, heightGizmo2}, vp);
-
+    gizmoContainer = GizmoContainer::create({heightGizmo, heightGizmo2, startOffsetGizmo}, vp);
+    bindHeightGizmos();
     setGizmoPositions();
     showDraggerHints();
+}
+
+void TaskHelixParameters::bindHeightGizmos()
+{
+    if (!gizmoContainer) {
+        return;
+    }
+    const bool usesTurns = static_cast<HelixMode>(propMode->getValue())
+        == HelixMode::pitch_turns_angle;
+    heightGizmo->setProperty(usesTurns ? ui->turns : ui->height);
+    heightGizmo2->setProperty(usesTurns ? ui->turns2 : ui->height2);
 }
 
 void TaskHelixParameters::setGizmoPositions()
@@ -846,37 +960,62 @@ void TaskHelixParameters::setGizmoPositions()
         return;
     }
 
-    auto helix = getObject<PartDesign::Helix>();
-    if (!helix || helix->isError()) {
+    auto* helix = getObject<PartDesign::Helix>();
+    if (!helix || helix->isError() || helix->Axis.getValue().IsNull()) {
+        gizmoContainer->visible = false;
+        return;
+    }
+    // The reference angle is measured along the orbit of the profile face's centroid.
+    const auto profile = helix->getTopoShapeVerifiedFace(true);
+    Base::Vector3d centre;
+    if (!profile.getCenterOfGravity(centre)) {
         gizmoContainer->visible = false;
         return;
     }
     gizmoContainer->visible = true;
-    Part::TopoShape profileShape = helix->getProfileShape();
+
+    const auto sideMode = static_cast<HelixSideMode>(propSideType->getValue());
     const auto mode = static_cast<HelixMode>(propMode->getValue());
-    const auto sideMode = static_cast<PartDesign::HelixSideMode>(propSideType->getValue());
-    const bool usesHeight = mode != HelixMode::pitch_turns_angle;
-    const bool usesHeight2 = sideMode == PartDesign::HelixSideMode::two_sides
-        && (mode == HelixMode::pitch_height_angle || mode == HelixMode::height_turns_angle
-            || mode == HelixMode::height_turns_growth);
+    // In pitch-turns mode height is derived. Drag the editable turn count at the current pitch.
+    const double scale = mode == HelixMode::pitch_turns_angle ? propPitch->getValue() : 1.0;
+    heightGizmo->setVisibility(scale > 0.0);
+    heightGizmo2->setVisibility(scale > 0.0 && sideMode == HelixSideMode::two_sides);
+    if (scale > 0.0) {
+        heightGizmo->setMultFactor(sideMode == HelixSideMode::symmetric ? scale / 2.0 : scale);
+        heightGizmo2->setMultFactor(scale);
+    }
 
-    heightGizmo->setVisibility(usesHeight);
-    heightGizmo2->setVisibility(usesHeight2);
-    heightGizmo->setMultFactor(sideMode == PartDesign::HelixSideMode::symmetric ? 0.5 : 1.0);
-    heightGizmo2->setMultFactor(1.0);
-
-    double reversed = propReversed->getValue() ? -1.0 : 1.0;
-    auto profileCentre = getMidPointFromProfile(profileShape);
-    Base::Vector3d axisDir = helix->Axis.getValue() * reversed;
-    Base::Vector3d axisDir2 = helix->Axis.getValue() * -reversed;
-    Base::Vector3d basePos = helix->Base.getValue();
-
-    // Project the centre point of the helix to a plane passing through the com of the profile
-    // and along the helix axis
-    Base::Vector3d pos = basePos + axisDir.Dot(profileCentre - basePos) * axisDir;
-
+    const auto axisDir = propReversed->getValue() ? -helix->Axis.getValue() : helix->Axis.getValue();
+    const auto base = helix->Base.getValue();
+    const auto pos = base + axisDir.Dot(centre - base) * axisDir;
     heightGizmo->Gizmo::setDraggerPlacement(pos, axisDir);
-    heightGizmo2->Gizmo::setDraggerPlacement(pos, axisDir2);
+    heightGizmo2->Gizmo::setDraggerPlacement(pos, -axisDir);
+
+    const auto start = static_cast<StartMode>(helix->StartType.getValue());
+    const bool hasOffset = start == StartMode::Offset
+        || (start == StartMode::Reference && helix->StartReference.getValue());
+    startOffsetGizmo->setVisibility(hasOffset);
+    if (hasOffset) {
+        auto radial = centre - pos;
+        if (radial.Length() < Precision::Confusion()) {
+            // A profile centred on its axis has no preferred radial direction.
+            radial = Base::Rotation(Base::Vector3d(0, 0, 1), axisDir).multVec(Base::Vector3d(1, 0, 0));
+        }
+        try {
+            const double referenceAngle = helix->getStartOffset(profile)
+                - helix->StartOffset.getValue();
+            radial = Base::Rotation(axisDir, Base::toRadians(referenceAngle)).multVec(radial);
+            startOffsetGizmo->Gizmo::setDraggerPlacement(pos, radial);
+            startOffsetGizmo->getDraggerContainer()->setArcNormalDirection(
+                Base::convertTo<SbVec3f>(axisDir)
+            );
+        }
+        catch (const Base::Exception&) {
+            // The chosen face may not intersect the orbit while recompute is disabled.
+            startOffsetGizmo->setVisibility(false);
+        }
+    }
+    gizmoContainer->calculateScaleAndOrientation();
 }
 
 

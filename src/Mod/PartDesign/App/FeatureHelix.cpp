@@ -57,11 +57,13 @@
 
 #include <Standard_Version.hxx>
 #include <Base/Axis.h>
+#include <Base/Converter.h>
 #include <Base/Exception.h>
 #include <Base/Placement.h>
 #include <Base/Tools.h>
 
 #include <Mod/Part/App/TopoShape.h>
+#include <Mod/Part/App/Tools.h>
 #include <Mod/Part/App/FaceMakerCheese.h>
 
 #include "FeatureHelix.h"
@@ -200,6 +202,28 @@ Helix::Helix()
     );
     SideType.setEnums(SideTypesEnums);
     ADD_PROPERTY_TYPE(
+        StartType,
+        (long(StartMode::ProfilePlane)),
+        "Start",
+        App::Prop_None,
+        QT_TRANSLATE_NOOP("App::Property", "Defines where the helix starts around its axis")
+    );
+    StartType.setEnums(StartTypesEnums);
+    ADD_PROPERTY_TYPE(
+        StartOffset,
+        (0.0),
+        "Start",
+        App::Prop_None,
+        QT_TRANSLATE_NOOP("App::Property", "Angular offset from the profile or selected start reference")
+    );
+    ADD_PROPERTY_TYPE(
+        StartReference,
+        (nullptr),
+        "Start",
+        App::Prop_None,
+        QT_TRANSLATE_NOOP("App::Property", "Face or plane that defines the start of the helix")
+    );
+    ADD_PROPERTY_TYPE(
         Pitch,
         (10.0),
         group,
@@ -315,6 +339,31 @@ Helix::Helix()
     );
 
     setReadWriteStatusForMode(initialMode);
+    updateStartProperties();
+}
+
+gp_Ax1 Helix::getStartAxis() const
+{
+    const auto direction = Reversed.getValue() ? -Axis.getValue() : Axis.getValue();
+    return {Base::convertTo<gp_Pnt>(Base.getValue()), Base::convertTo<gp_Dir>(direction)};
+}
+
+double Helix::getStartOffset(const TopoShape& profile) const
+{
+    const auto mode = static_cast<StartMode>(StartType.getValue());
+    if (mode == StartMode::ProfilePlane) {
+        return 0.0;
+    }
+    if (mode == StartMode::Offset) {
+        return StartOffset.getValue();
+    }
+    return Base::toDegrees(getStartReferenceAngle(
+        profile,
+        StartReference,
+        getStartAxis(),
+        Base::toRadians(StartOffset.getValue()),
+        TopLoc_Location()
+    ));
 }
 
 short Helix::mustExecute() const
@@ -323,7 +372,8 @@ short Helix::mustExecute() const
         || SideType.isTouched() || Mode.isTouched() || Pitch.isTouched() || Height.isTouched()
         || Height2.isTouched() || Turns.isTouched() || Turns2.isTouched() || Angle.isTouched()
         || Growth.isTouched() || LeftHanded.isTouched() || Outside.isTouched()
-        || Tolerance.isTouched()) {
+        || Tolerance.isTouched() || StartType.isTouched() || StartOffset.isTouched()
+        || StartReference.isTouched()) {
         return 1;
     }
     return ProfileBased::mustExecute();
@@ -755,6 +805,17 @@ App::DocumentObjectExecReturn* Helix::execute()
             result = combined.getShape();
         }
 
+        // Rotate both sides together before applying the boolean to the base.
+        // A shape location alone would be replaced by the feature placement.
+        const double startAngle = Base::toRadians(getStartOffset(sketchshape));
+        if (std::abs(startAngle) > Precision::Angular()) {
+            gp_Ax1 axis = getStartAxis();
+            axis.Transform(invObjLoc.Transformation());
+            gp_Trsf rotation;
+            rotation.SetRotation(axis, startAngle);
+            result = BRepBuilderAPI_Transform(result, rotation, Standard_True).Shape();
+        }
+
         AddSubShape.setValue(result);
 
         if (base.isNull()) {
@@ -1089,8 +1150,18 @@ void Helix::handleChangedPropertyType(Base::XMLReader& reader, const char* TypeN
     }
 }
 
+void Helix::updateStartProperties()
+{
+    const auto mode = static_cast<StartMode>(StartType.getValue());
+    StartOffset.setReadOnly(mode == StartMode::ProfilePlane);
+    StartReference.setReadOnly(mode != StartMode::Reference);
+}
+
 void Helix::onChanged(const App::Property* prop)
 {
+    if (prop == &StartType) {
+        updateStartProperties();
+    }
     if (prop == &Mode || prop == &SideType) {
         // Depending on the mode, the derived properties are set read-only
         auto inputMode = static_cast<HelixMode>(Mode.getValue());
@@ -1107,6 +1178,8 @@ void Helix::onChanged(const App::Property* prop)
 
 void Helix::onDocumentRestored()
 {
+    updateStartProperties();
+
     // Reflect deprecated Outside property value to Operation
     if (addSubType == Type::Subtractive) {
         Operation.setValue(Outside.getValue() ? "Common" : "Subtraction");

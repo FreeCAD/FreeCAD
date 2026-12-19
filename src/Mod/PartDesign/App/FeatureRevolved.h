@@ -130,13 +130,6 @@ private:
     );
     void setResult(const TopoShape& base, const TopoShape& revolved);
 
-    double getStartReferenceAngle(
-        const TopoShape& profileShape,
-        const App::PropertyLinkSub& reference,
-        const gp_Ax1& axis,
-        double offset,
-        const TopLoc_Location& invObjLoc
-    ) const;
     static TopoShape rotateProfileToStart(const TopoShape& profileShape, const gp_Ax1& axis, double angle);
 
     /// updates Axis from ReferenceAxis
