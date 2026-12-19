@@ -61,7 +61,12 @@ permissions:
 
 jobs:
   build_with_pixi:
-    runs-on: ${{ inputs.skipBuild && 'ubuntu-latest' || matrix.os }}
+    # Required status checks are named after matrix.os, so it keeps the GitHub runner names and the
+    # Incredibuild equivalent is selected here. macOS builds always use GitHub runners.
+    runs-on: >-
+      ${{ github.repository_owner == 'FreeCAD' && (inputs.skipBuild || matrix.os != 'macos-latest')
+      && format('incredibuild-{0}', inputs.skipBuild && 'ubuntu-latest' || matrix.os)
+      || (inputs.skipBuild && 'ubuntu-latest' || matrix.os) }}
     permissions:
       actions: read
       contents: read
