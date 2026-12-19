@@ -25,8 +25,15 @@
 #these tests require QApplication in order to process events while waiting for 
 #threads to complete
 from TDTest.DrawViewSectionTest import DrawViewSectionTest  # noqa: F401
+from TDTest.DrawViewSectionSelectionTest import DrawViewSectionSelectionTest  # noqa: F401
+from TDTest.DrawSectionTabOrderGuiTest import DrawSectionTabOrderGuiTest  # noqa: F401
+from TDTest.DrawTaskUndoGuiTest import DrawTaskUndoGuiTest  # noqa: F401
 from TDTest.DrawViewPartTest import DrawViewPartTest  # noqa: F401
 from TDTest.DrawViewDetailTest import DrawViewDetailTest  # noqa: F401
 from TDTest.DrawViewDimensionTest import DrawViewDimensionTest  # noqa: F401
+from TDTest.DrawSectionPageClosedGuiTest import DrawSectionPageClosedGuiTest  # noqa: F401
+from TDTest.DrawSectionResetCancelGuiTest import DrawSectionResetCancelGuiTest  # noqa: F401
+from TDTest.DrawSectionDirectionVectorGuiTest import DrawSectionDirectionVectorGuiTest  # noqa: F401
+from TDTest.DrawComplexSectionCenterFieldsGuiTest import DrawComplexSectionCenterFieldsGuiTest  # noqa: F401
 from TDTest.TechDrawTaskTest import TechDrawTaskTest  # noqa: F401
 
