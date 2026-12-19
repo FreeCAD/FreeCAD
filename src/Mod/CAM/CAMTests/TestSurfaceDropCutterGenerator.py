@@ -22,6 +22,7 @@
 import Path
 import Part
 import FreeCAD
+import math
 import unittest
 import CAMTests.PathTestUtils as PathTestUtils
 
@@ -179,3 +180,48 @@ class TestSurfaceDropCutter(PathTestUtils.PathTestBase):
             len(standard_results),
             "Adaptive sampling should add points on a curved surface",
         )
+
+    # -- refine_steps tests --
+
+    def test30_refine_steps_at_walls(self):
+        """
+        Probes the wall steps that fall between two samples.
+
+        INPUT:
+        - Function: refine_steps()
+        - A scan line at 0.25 mm sampling across a 10 mm deep pocket with vertical
+          walls (6 mm end mill), and one up a plain 30 degree slope.
+
+        EXPECTED OUTPUT:
+        - At each pocket wall, the straight move between two samples would cut through
+          the wall's corner; after refining, the step lies between two points at most
+          0.005 mm apart, at the cutter radius from the wall.
+        - The slope has no step: its line comes back unchanged.
+        """
+        from Path.Base.Generator.surface_dropcutter import DropProber, path_dropcutter, refine_steps
+        from Path.Base.Generator.surface_mesh import _shape_to_stl
+
+        def steps(line):
+            return [(a, b) for a, b in zip(line, line[1:]) if abs(a[2] - b[2]) > 1.0]
+
+        pocket = Part.makeBox(60, 60, 20).cut(Part.makeBox(30, 30, 10, FreeCAD.Vector(15, 15, 10)))
+        stl = _shape_to_stl(pocket, 0.01, 0.5)
+        line = path_dropcutter(stl, self.endmill, [[(0, 30, 0), (60, 30, 0)]], 0.0, 0.25)
+        self.assertEqual(len(steps(line)), 2)
+        self.assertTrue(all(math.dist(a[:2], b[:2]) > 0.1 for a, b in steps(line)))
+
+        refined = refine_steps([line], DropProber(stl, self.endmill, 0.0))[0]
+        found = steps(refined)
+        self.assertEqual(len(found), 2)
+        for (a, b), x in zip(found, (18.0, 42.0)):
+            self.assertLessEqual(math.dist(a[:2], b[:2]), 0.005)
+            self.assertAlmostEqual(a[0], x, delta=0.005)
+
+        profile = Part.makePolygon(
+            [FreeCAD.Vector(0, 0, 0), FreeCAD.Vector(60, 0, 0), FreeCAD.Vector(60, 0, 20)]
+            + [FreeCAD.Vector(0, 0, 0)]
+        )
+        ramp = Part.Face(profile).extrude(FreeCAD.Vector(0, 60, 0))
+        stl = _shape_to_stl(ramp, 0.01, 0.5)
+        line = path_dropcutter(stl, self.endmill, [[(5, 30, 0), (55, 30, 0)]], 0.0, 0.25)
+        self.assertEqual(refine_steps([line], DropProber(stl, self.endmill, 0.0)), [line])
