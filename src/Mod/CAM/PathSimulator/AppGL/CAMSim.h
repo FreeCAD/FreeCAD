@@ -61,11 +61,14 @@ public:
         const std::vector<float>& toolProfilePoints,
         int toolNumber,
         float diameter,
-        float resolution
+        float resolution,
+        const std::string& name = {},
+        bool spins = true
     );
     void SetBaseShape(const Part::TopoShape& baseShape, float resolution);
-    void AddCommand(Command* cmd);
-    void BeginOperation(const std::string& name);
+    // program: the command as the program writes it, measured from the Job's zero; none when
+    // the same
+    void AddCommand(Command* cmd, bool listed = true, Command* program = nullptr);
 };
 
 }  // namespace CAMSimulator
