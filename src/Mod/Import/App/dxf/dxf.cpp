@@ -4,7 +4,9 @@
 // SPDX-FileNotice: Part of the FreeCAD project.
 
 
+#include <array>
 #include <cmath>
+#include <cstdlib>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -2316,6 +2318,12 @@ bool CDxfRead::ReadPolyLine()
     SetupValueAttribute(eInteger1, flags);
     ProcessAllEntityAttributes();
 
+    // POLYLINE flag 64: polyface mesh. Its VERTEX records are mesh vertices and face records,
+    // not the points of a curve.
+    if ((flags & 64) != 0) {
+        return ReadPolyfaceMesh();
+    }
+
     // We are now followed by a series of VERTEX entities followed by ENDSEQ.
     // To avoid eating and discarding the rest of the entieies if ENDSEQ is missing,
     // we quit on any unknown type-0 record.
@@ -2334,6 +2342,99 @@ bool CDxfRead::ReadPolyLine()
     }
 
     OnReadPolyline(vertices, flags);
+    return true;
+}
+
+namespace
+{
+
+// Faces of a polyface mesh from its face records. A record holds up to four 1-based vertex
+// indices; a negative index marks the following edge as invisible and 0 means unused.
+// Repeated indices (a triangle written as a quad) are dropped; faces that keep fewer than three
+// vertices or refer to a missing vertex are omitted.
+std::vector<std::vector<int>> PolyfaceMeshFaces(
+    const std::vector<std::array<int, 4>>& faceRecords,
+    size_t vertexCount
+)
+{
+    std::vector<std::vector<int>> faces;
+    for (const auto& record : faceRecords) {
+        std::vector<int> face;
+        bool valid = true;
+        for (int index : record) {
+            index = std::abs(index);
+            if (index == 0) {
+                continue;
+            }
+            if (static_cast<size_t>(index) > vertexCount) {
+                valid = false;
+                break;
+            }
+            if (face.empty() || (face.back() != index - 1 && face.front() != index - 1)) {
+                face.push_back(index - 1);
+            }
+        }
+        if (valid && face.size() >= 3) {
+            faces.push_back(std::move(face));
+        }
+    }
+    return faces;
+}
+
+}  // namespace
+
+// Reads the VERTEX records of a polyface mesh (POLYLINE flag 64) up to SEQEND and passes the
+// mesh to OnReadMesh.
+bool CDxfRead::ReadPolyfaceMesh()
+{
+    // Group codes 70-74 are still linked to the POLYLINE's variables, and an existing link is
+    // not replaced by a new Setup...Attribute call. The VERTEX records use these codes for the
+    // vertex flags and face vertex indices, so link them anew.
+    for (auto code : {eInteger1, eInteger2, eInteger3, eInteger4, eInteger5}) {
+        m_coordinate_attributes.erase(code);
+    }
+    Base::Vector3d location;
+    int vertexFlags = 0;
+    std::array<int, 4> faceIndices {};
+    Setup3DVectorAttribute(ePrimaryPoint, location);
+    SetupValueAttribute(eInteger1, vertexFlags);
+    SetupValueAttribute(eInteger2, faceIndices[0]);
+    SetupValueAttribute(eInteger3, faceIndices[1]);
+    SetupValueAttribute(eInteger4, faceIndices[2]);
+    SetupValueAttribute(eInteger5, faceIndices[3]);
+
+    MeshData mesh;
+    std::vector<std::array<int, 4>> faceRecords;
+    while (get_next_record() && m_record_type == eObjectType && IsObjectName("VERTEX")) {
+        location = Base::Vector3d();
+        vertexFlags = 0;
+        faceIndices.fill(0);
+        ProcessAllEntityAttributes();
+        // Vertex flags 64 + 128: mesh vertex; 128 alone: face record with the vertex indices in
+        // groups 71-74 (its location is a dummy point).
+        if ((vertexFlags & 64) != 0) {
+            mesh.vertices.push_back(location);
+        }
+        else if ((vertexFlags & 128) != 0) {
+            faceRecords.push_back(faceIndices);
+        }
+    }
+    if (!IsObjectName("SEQEND")) {
+        ImportError("POLYLINE ends with '{}' record rather than 'SEQEND'\n", m_record_data);
+        repeat_last_record();
+    }
+
+    mesh.faces = PolyfaceMeshFaces(faceRecords, mesh.vertices.size());
+    if (mesh.faces.size() < faceRecords.size()) {
+        ImportError(
+            "Polyface mesh: ignored {} face(s) with fewer than 3 valid vertices\n",
+            faceRecords.size() - mesh.faces.size()
+        );
+    }
+
+    if (!mesh.faces.empty()) {
+        OnReadMesh(mesh);
+    }
     return true;
 }
 
