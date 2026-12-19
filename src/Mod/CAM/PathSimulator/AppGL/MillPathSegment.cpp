@@ -271,22 +271,22 @@ void MillPathSegment::render(int step)
 
 void MillPathSegment::GetHeadPosition(vec3 headPos)
 {
+    GetProgramPosition(mStepNumber, mHeadPos);
+    FramePosToWorld(headPos, mFrame, mHeadPos[PX], mHeadPos[PY], mHeadPos[PZ]);
+}
+
+void MillPathSegment::GetProgramPosition(float step, vec3 pos) const
+{
     if (mMotionType == MTCurved) {
-        float angRad = mStartAngRad - mStepNumber * mStepAngRad;
-        vec3_set(
-            mHeadPos,
-            -mRadius * sinf(angRad),
-            mRadius * cosf(angRad),
-            mDiff[PZ] * mStepNumber / numSimSteps
-        );
-        vec3_add(mHeadPos, mHeadPos, mCenter);
+        float angRad = mStartAngRad - step * mStepAngRad;
+        vec3_set(pos, -mRadius * sinf(angRad), mRadius * cosf(angRad), mDiff[PZ] * step / numSimSteps);
+        vec3_add(pos, pos, mCenter);
     }
     else {
-        vec3_dup(mHeadPos, mStepLength);
-        vec3_scale(mHeadPos, mHeadPos, (float)mStepNumber);
-        vec3_add(mHeadPos, mHeadPos, mStartPos);
+        vec3 along;
+        vec3_scale(along, mStepLength, step);
+        vec3_add(pos, along, mStartPos);
     }
-    FramePosToWorld(headPos, mFrame, mHeadPos[PX], mHeadPos[PY], mHeadPos[PZ]);
 }
 
 void MillPathSegment::GetToolRotation(mat4x4 rot) const
