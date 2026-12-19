@@ -23,8 +23,12 @@
 
 #include "PreviewUpdateScheduler.h"
 
+#include <QTimer>
+
 #include <Base/Console.h>
 #include <Base/Exception.h>
+#include <Base/Sequencer.h>
+#include <Base/Tools.h>
 
 #include <Standard_Failure.hxx>
 
@@ -56,6 +60,17 @@ void QtPreviewUpdateScheduler::schedulePreviewRecompute(App::DocumentObject* obj
 
 void QtPreviewUpdateScheduler::flush()
 {
+    // Postpone flushing while another flush or sequencer operation is active
+    // to prevent re-entrant document/boolean computations (e.g. via processEvents).
+    // Use a single-shot timer instead of Qt::QueuedConnection so the event loop
+    // does not busy-spin while the sequencer runs.
+    if (flushing || Base::Sequencer().isRunning()) {
+        scheduled = true;
+        QTimer::singleShot(50, this, &QtPreviewUpdateScheduler::flush);
+        return;
+    }
+
+    Base::StateLocker lock(flushing);
     scheduled = false;
 
     // use std::exchange to prevent race conditions on updates that could occur during a flush
