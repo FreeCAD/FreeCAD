@@ -22,6 +22,8 @@
 #   USA                                                                   *
 # **************************************************************************
 from math import pi
+import os
+import tempfile
 import unittest
 
 import FreeCAD
@@ -240,6 +242,84 @@ class TestHole(unittest.TestCase):
         self.Hole.Refine = True
         self.Doc.recompute()
         self.assertEqual(len(self.Hole.Shape.Faces), 7)
+
+    def _setTapDrillHole(self):
+        self.Hole.ThreadType = "ISOMetricProfile"
+        self.Hole.ThreadSize = "M6x1.0"
+        self.Hole.Threaded = True
+        self.Hole.Depth = 10
+        self.Hole.DrillPoint = 0
+        self.Doc.recompute()
+
+    def testCustomDrillDiameter(self):
+        self._setTapDrillHole()
+        self.assertAlmostEqual(self.Hole.Diameter.Value, 5.0)
+        self.Hole.UseCustomDrillDiameter = True
+        self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, 5.0)
+        self.Hole.CustomDrillDiameter = 5.3
+        self.Doc.recompute()
+        self.assertAlmostEqual(self.Hole.Diameter.Value, 5.3)
+        self.assertAlmostEqual(self.Hole.Shape.Volume, 10**3 - pi * 2.65**2 * 10)
+        self.Hole.UseCustomDrillDiameter = False
+        self.Doc.recompute()
+        self.assertAlmostEqual(self.Hole.Diameter.Value, 5.0)
+        self.assertAlmostEqual(self.Hole.Shape.Volume, 10**3 - pi * 2.5**2 * 10)
+
+    def testCustomDrillDiameterModeledThread(self):
+        self._setTapDrillHole()
+        self.Hole.ModelThread = True
+        self.Hole.UseCustomDrillDiameter = True
+        self.Hole.CustomDrillDiameter = 5.3
+        self.Doc.recompute()
+        self.assertAlmostEqual(self.Hole.Diameter.Value, 5.3)
+        self.assertTrue(self.Hole.Shape.isValid())
+        self.assertEqual(len(self.Hole.Shape.Solids), 1)
+
+    def testCustomDrillDiameterOutsideThread(self):
+        self._setTapDrillHole()
+        self.Hole.UseCustomDrillDiameter = True
+        for diameter in (4.4, 6.0, 6.5):
+            self.Hole.CustomDrillDiameter = diameter
+            self.Doc.recompute()
+            self.assertIn("Invalid", self.Hole.State)
+        self.Hole.CustomDrillDiameter = 5.9
+        self.Doc.recompute()
+        self.assertNotIn("Invalid", self.Hole.State)
+
+    def testCustomDrillDiameterSurvivesReopen(self):
+        self._setTapDrillHole()
+        self.Hole.UseCustomDrillDiameter = True
+        self.Hole.CustomDrillDiameter = 5.3
+        self.Doc.recompute()
+        with tempfile.TemporaryDirectory(prefix="freecad_hole_") as directory:
+            path = os.path.join(directory, "PartDesignTestHole.FCStd")
+            self.Doc.saveAs(path)
+            FreeCAD.closeDocument(self.Doc.Name)
+            self.Doc = FreeCAD.openDocument(path)
+        self.assertTrue(self.Doc.Hole.UseCustomDrillDiameter)
+        self.assertAlmostEqual(self.Doc.Hole.CustomDrillDiameter.Value, 5.3)
+        self.assertAlmostEqual(self.Doc.Hole.Diameter.Value, 5.3)
+
+    def testCustomDrillDiameterFollowsThreadSize(self):
+        self._setTapDrillHole()
+        self.Hole.UseCustomDrillDiameter = True
+        self.Hole.CustomDrillDiameter = 5.8
+        self.Hole.ThreadSize = "M7x1.0"
+        self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, 5.8)
+        self.Hole.ThreadSize = "M5x0.8"
+        self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, 4.2)
+        self.assertAlmostEqual(self.Hole.Diameter.Value, 4.2)
+        self.Hole.CustomDrillDiameter = 0
+        self.Hole.UseCustomDrillDiameter = False
+        self.Hole.UseCustomDrillDiameter = True
+        self.assertAlmostEqual(self.Hole.CustomDrillDiameter.Value, 4.2)
+
+    def testCustomDrillDiameterResetWithoutThread(self):
+        self._setTapDrillHole()
+        self.Hole.UseCustomDrillDiameter = True
+        self.Hole.ThreadType = "None"
+        self.assertFalse(self.Hole.UseCustomDrillDiameter)
+        self.assertNotIn("ReadOnly", self.Hole.getPropertyStatus("Diameter"))
 
     def testThreadEnums(self):
         """Test thread enums for correct order"""
