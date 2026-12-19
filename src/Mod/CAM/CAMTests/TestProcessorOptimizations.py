@@ -442,6 +442,16 @@ class TestCollapseG0(unittest.TestCase):
             _pathcommand_eq(new_commands, expected), f"\nExpected\n{expected}\nSaw:\n{new_commands}"
         )
 
+    def test_collapse_rapids_with_feed(self):
+        """Rapids carrying an F on both moves collapse without crashing."""
+
+        gcode = ["G0 X0 Y0 Z5 F100", "G0 X0 Y0 Z10 F100"]
+        new_commands = list(collapse_g0([Path.Command(g) for g in gcode]))
+        expected = [Path.Command("G0 X0 Y0 Z10 F100")]
+        self.assertTrue(
+            _pathcommand_eq(new_commands, expected), f"\nExpected\n{expected}\nSaw:\n{new_commands}"
+        )
+
     def test_optimize_multi_axis_no_collapse(self):
         """Test that multi-axis rapid chains within linear group DON'T collapse."""
         gcode = ["G0 X10.0 Y10.0", "G0 X20.0 Y20.0"]
