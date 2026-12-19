@@ -792,6 +792,9 @@ public:
     /// Get the exectuable name of the application.
     static std::string getExecutableName();
 
+    /// Get the version, including any suffix, without the executable name (e.g. "1.2.3dev").
+    static std::string getVersionString();
+
     /// Get the executable name with version information.
     static std::string getNameWithVersion();
 
