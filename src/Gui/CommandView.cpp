@@ -21,6 +21,7 @@
  ***************************************************************************/
 
 #include <cstddef>
+#include <algorithm>
 #include <sstream>
 #include <string>
 #include <unordered_set>
@@ -1384,9 +1385,15 @@ void StdCmdHideObjects::activated(int iMsg)
     // go through active document
     Gui::Document* doc = Application::Instance->activeDocument();
     App::Document* app = doc->getDocument();
-    const std::vector<App::DocumentObject*> obj = app->getObjectsOfType(
+    std::vector<App::DocumentObject*> obj = app->getObjectsOfType(
         App::DocumentObject::getClassTypeId()
     );
+
+    // Outermost groups first, as a group may keep track of the children hidden before it
+    std::stable_partition(obj.begin(), obj.end(), [](const App::DocumentObject* it) {
+        return it->hasExtension(App::GroupExtension::getExtensionClassTypeId())
+            && !App::GroupExtension::getGroupOfObject(it);
+    });
 
     for (const auto& it : obj) {
         doCommand(
