@@ -19,16 +19,21 @@
 ################################################################################
 
 import FreeCAD
-from PySide.QtWidgets import QWidget, QPlainTextEdit
+from freecad.deprecation import deprecated
 from PySide import QtCore, QtGui
 
 
 class GCodeHighlighter(QtGui.QSyntaxHighlighter):
-    def __init__(self, parent=None):
+    def __init__(self, document):
         def convertcolor(c):
             return QtGui.QColor(int((c >> 24) & 0xFF), int((c >> 16) & 0xFF), int((c >> 8) & 0xFF))
 
-        super(GCodeHighlighter, self).__init__(parent)
+        super().__init__(document)
+        prefs = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/CAM")
+        self._max_lines = prefs.GetInt("MaxHighlighterSize", 1000) + 1
+        self._enabled = document.blockCount() <= self._max_lines
+        document.blockCountChanged.connect(self._on_block_count)
+
         p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Editor")
         colors = []
         c = p.GetUnsigned("Number")
@@ -63,116 +68,46 @@ class GCodeHighlighter(QtGui.QSyntaxHighlighter):
         speedFormat.setForeground(colors[2])
         self.highlightingRules.append((QtCore.QRegularExpression("\\bF[0-9\\.]+\\b"), speedFormat))
 
+    def _on_block_count(self, count):
+        enabled = count <= self._max_lines
+        if enabled == self._enabled:
+            return
+
+        # Refresh unchanged blocks when crossing the highlight limit.
+        self._enabled = enabled
+        self.rehighlight()
+
     def highlightBlock(self, text):
-        if self.enable:
-            for pattern, fmt in self.highlightingRules:
-                expression = QtCore.QRegularExpression(pattern)
-                index = expression.match(text)
-                while index.hasMatch():
-                    length = index.capturedLength()
-                    self.setFormat(index.capturedStart(), length, fmt)
-                    index = expression.match(text, index.capturedStart() + length)
+        if self.document().blockCount() > self._max_lines:
+            return
+
+        for pattern, fmt in self.highlightingRules:
+            expression = QtCore.QRegularExpression(pattern)
+            index = expression.match(text)
+            while index.hasMatch():
+                length = index.capturedLength()
+                self.setFormat(index.capturedStart(), length, fmt)
+                index = expression.match(text, index.capturedStart() + length)
 
 
-class LineNumberArea(QWidget):
-    def __init__(self, editor):
-        super().__init__(editor)
-        self.editor = editor
+def create_code_editor(parent=None):
+    import FreeCADGui
 
-    def sizeHint(self):
-        return QtCore.QSize(self.editor.fontMetrics().horizontalAdvance("999") + 4, 0)
+    loader = FreeCADGui.UiLoader()
+    if parent is None:
+        editor = loader.createWidget("Gui::TextEditor")
+    else:
+        editor = loader.createWidget("Gui::TextEditor", parent)
+    editor._gcode_highlighter = GCodeHighlighter(editor.document())
 
-    def paintEvent(self, event):
-        painter = QtGui.QPainter(self)
-        painter.fillRect(event.rect(), QtCore.Qt.black)
-        painter.setFont(self.editor.font())
+    @deprecated(deprecated_in="27.1", removed_in="27.3", replacement="setPlainText()")
+    def setText(text):
+        editor.setPlainText(text)
 
-        block = self.editor.firstVisibleBlock()
-        blockNumber = block.blockNumber()
-        top = self.editor.blockBoundingGeometry(block).translated(self.editor.contentOffset()).top()
-        bottom = top + self.editor.blockBoundingRect(block).height()
-
-        while block.isValid() and top <= event.rect().bottom():
-            if (
-                block.isVisible()
-                and bottom >= event.rect().top()
-                and self.editor.toPlainText() != ""
-            ):
-                number = str(blockNumber + 1)
-                painter.setPen(QtCore.Qt.gray)
-                painter.drawText(
-                    -6,
-                    int(top),
-                    self.width(),
-                    self.editor.fontMetrics().height(),
-                    QtCore.Qt.AlignRight,
-                    number,
-                )
-
-            block = block.next()
-            top = bottom
-            bottom = top + self.editor.blockBoundingRect(block).height()
-            blockNumber += 1
+    editor.setText = setText
+    return editor
 
 
-class CodeEditor(QPlainTextEdit):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-
-        prefs = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/CAM")
-        self.mhs = prefs.GetInt("MaxHighlighterSize", 1000)
-        self.highLighter = GCodeHighlighter(self.document())
-        self.highLighter.enable = False
-
-        self.lineNumberArea = LineNumberArea(self)
-        self.blockCountChanged.connect(self.updateLineNumberAreaWidth)
-        self.updateRequest.connect(self.updateLineNumberArea)
-        self.verticalScrollBar().valueChanged.connect(self.lineNumberArea.update)
-        self.updateLineNumberAreaWidth(0)  # Initial call
-
-        p = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Editor")
-        font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.FixedFont)
-        family = p.GetString("Font")
-        if QtGui.QFontDatabase.hasFamily(family) and QtGui.QFontDatabase.isFixedPitch(family):
-            font.setFamily(family)
-        font.setPointSize(p.GetInt("FontSize", 10))
-        self.setFont(font)
-
-    def lineNumberAreaWidth(self):
-        digits = 2
-        max_value = max(1, self.blockCount())
-        while max_value >= 10:
-            max_value /= 10
-            digits += 1
-        space = 3 + self.fontMetrics().horizontalAdvance("9") * digits
-        return space
-
-    def updateLineNumberAreaWidth(self, newBlockCount):
-        self.setViewportMargins(self.lineNumberAreaWidth(), 0, 0, 0)
-
-    def updateLineNumberArea(self, rect, dy):
-        if dy:
-            self.lineNumberArea.scroll(0, dy)
-        else:
-            self.lineNumberArea.update(0, rect.y(), self.lineNumberArea.width(), rect.height())
-
-        if rect.contains(self.viewport().rect()):
-            self.updateLineNumberAreaWidth(0)
-
-    def resizeEvent(self, event):
-        super().resizeEvent(event)
-        cr = self.contentsRect()
-        self.lineNumberArea.setGeometry(
-            QtCore.QRect(cr.left(), cr.top(), self.lineNumberAreaWidth(), cr.height())
-        )
-
-    def setText(self, text):
-        """Backward compatibility method for setText() calls."""
-        self.setPlainText(text)
-
-    def setPlainText(self, text):
-        if text.count("\n") > self.mhs:
-            self.highLighter.enable = False
-        else:
-            self.highLighter.enable = True
-        super().setPlainText(text)
+@deprecated(deprecated_in="27.1", removed_in="27.3", replacement="create_code_editor()")
+def CodeEditor(parent=None):
+    return create_code_editor(parent)
