@@ -717,7 +717,8 @@ public:
     bool isSelected(const std::string& ss) const;
     /// Edges joined end to end with geoId, including geoId itself (first). Closed curves
     /// (circles, ellipses, periodic B-splines) have no end points: the result is empty
-    /// for them and they never join another edge.
+    /// for them and they never join another edge. Only edges of the same kind as geoId are
+    /// joined: normal or construction, sketch or external geometry.
     std::vector<int> getConnectedEdges(int geoId, bool includeExternal = true) const;
     void rmvSelection(const std::string& subNameSuffix);
     bool addSelection(const std::string& subNameSuffix, float x = 0, float y = 0, float z = 0);
