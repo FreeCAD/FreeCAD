@@ -108,6 +108,45 @@ class DraftSVG(test_base.DraftTestCaseDoc):
             self.fail("no exception thrown")
 
 
+class DraftSVGImportRegression(test_base.DraftTestCaseDoc):
+    """Regression tests for SVG import."""
+
+    def test_tall_ellipse_keeps_its_center(self):
+        """An ellipse with ry > rx must rotate about its own center (#5297)."""
+        # Keep the curve analytic even when arc approximation is enabled.
+        prefs = App.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft")
+        key = "svgDeviation"
+        if key in prefs.GetFloats():
+            self.addCleanup(prefs.SetFloat, key, prefs.GetFloat(key))
+        else:
+            self.addCleanup(prefs.RemFloat, key)
+        prefs.SetFloat(key, 0.0)
+
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="100mm" '
+            'viewBox="0 0 120 100">'
+            '<ellipse cx="40" cy="55" rx="20" ry="30" fill="none" stroke="black"/>'
+            "</svg>"
+        )
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "ellipse.svg")
+            with open(path, "w", encoding="utf-8") as svg_file:
+                svg_file.write(svg)
+            importSVG.insert(path, self.doc.Name)
+
+        self.assertEqual(len(self.doc.Objects), 1)
+        shape = self.doc.Objects[0].Shape
+        self.assertFalse(shape.isNull())
+        self.assertTrue(shape.isValid())
+        self.assertEqual(len(shape.Edges), 1)
+        # Ignore the viewer's tessellation. One SVG unit is 1 mm and Y points down.
+        bounds = shape.optimalBoundingBox(False, False)
+        self.assertAlmostEqual(bounds.Center.x, 40.0, delta=1e-6)
+        self.assertAlmostEqual(bounds.Center.y, -55.0, delta=1e-6)
+        self.assertAlmostEqual(bounds.XLength, 40.0, delta=1e-6)
+        self.assertAlmostEqual(bounds.YLength, 60.0, delta=1e-6)
+
+
 class DraftSVGExportRegression(test_base.DraftTestCaseDoc):
     """Regression tests for SVG export edge cases."""
 
