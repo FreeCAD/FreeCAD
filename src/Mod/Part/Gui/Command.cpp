@@ -23,11 +23,19 @@
  ***************************************************************************/
 
 
+#include <algorithm>
+#include <format>
+#include <numeric>
+
 #include <QFileInfo>
 #include <QPointer>
 #include <QString>
+#include <BRep_Tool.hxx>
+#include <Precision.hxx>
 #include <Standard_Version.hxx>
+#include <TopExp.hxx>
 #include <TopExp_Explorer.hxx>
+#include <TopoDS.hxx>
 #include <TopoDS_Shape.hxx>
 
 
@@ -2173,101 +2181,113 @@ CmdPartRuledSurface::CmdPartRuledSurface()
     sPixmap = "Part_RuledSurface";
 }
 
+// Groups the edges picked in one object into chains connected end to end. Returns
+// nothing if a sub-element is not an edge or a chain does not join into one wire.
+static std::vector<std::vector<std::string>> ruledSurfaceChains(
+    const App::DocumentObject* obj,
+    const std::vector<std::string>& subs
+)
+{
+    std::vector<Part::TopoShape> edges;
+    for (const auto& sub : subs) {
+        edges.push_back(
+            Part::Feature::getTopoShape(
+                obj,
+                Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
+                    | Part::ShapeOption::Transform,
+                sub.c_str()
+            )
+        );
+        if (edges.back().isNull() || edges.back().shapeType() != TopAbs_EDGE) {
+            return {};
+        }
+    }
+
+    auto connected = [](const TopoDS_Shape& a, const TopoDS_Shape& b) {
+        for (const auto& va :
+             {TopExp::FirstVertex(TopoDS::Edge(a)), TopExp::LastVertex(TopoDS::Edge(a))}) {
+            for (const auto& vb :
+                 {TopExp::FirstVertex(TopoDS::Edge(b)), TopExp::LastVertex(TopoDS::Edge(b))}) {
+                if (BRep_Tool::Pnt(va).Distance(BRep_Tool::Pnt(vb)) <= Precision::Confusion()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    };
+
+    // label each edge with its chain, merging the chains of edges that meet
+    std::vector<size_t> label(edges.size());
+    std::iota(label.begin(), label.end(), 0);
+    for (size_t i = 0; i < edges.size(); ++i) {
+        for (size_t j = i + 1; j < edges.size(); ++j) {
+            if (label[i] != label[j] && connected(edges[i].getShape(), edges[j].getShape())) {
+                std::ranges::replace(label, label[j], label[i]);
+            }
+        }
+    }
+
+    std::vector<size_t> chainLabels;
+    std::vector<std::vector<std::string>> chains;
+    std::vector<std::vector<Part::TopoShape>> chainEdges;
+    for (size_t i = 0; i < edges.size(); ++i) {
+        auto c = std::ranges::find(chainLabels, label[i]) - chainLabels.begin();
+        if (c == std::ssize(chainLabels)) {
+            chainLabels.push_back(label[i]);
+            chains.emplace_back();
+            chainEdges.emplace_back();
+        }
+        chains[c].push_back(subs[i]);
+        chainEdges[c].push_back(edges[i]);
+    }
+
+    for (const auto& chain : chainEdges) {
+        if (Part::TopoShape().makeElementWires(chain).shapeType() != TopAbs_WIRE) {
+            return {};
+        }
+    }
+    return chains;
+}
+
 void CmdPartRuledSurface::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    bool ok = true;
-    TopoDS_Shape curve1, curve2;
-    std::string link1, link2, obj1, obj2;
     const std::vector<Gui::SelectionObject> selobjs = Gui::Selection().getSelectionEx();
-    const App::DocumentObject* docobj1 = nullptr;
-    const App::DocumentObject* docobj2 = nullptr;
 
-    if (selobjs.size() != 1 && selobjs.size() != 2) {
-        ok = false;
-    }
-
-    if (ok && selobjs.size() <= 2) {
-        if (!selobjs.empty()) {
-            const std::vector<std::string>& subnames1 = selobjs[0].getSubNames();
-            docobj1 = selobjs[0].getObject();
-            obj1 = docobj1->getNameInDocument();
-            obj2 = obj1;  // changed later if 2 objects were selected
-            const Part::TopoShape& shape1 = Part::Feature::getTopoShape(
-                docobj1,
-                Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform
-            );
-            if (shape1.isNull()) {
-                ok = false;
-            }
-            if (ok && subnames1.size() <= 2) {
-                if (!subnames1.empty()) {
-                    curve2 = Part::Feature::getTopoShape(
-                                 docobj1,
-                                 Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
-                                     | Part::ShapeOption::Transform,
-                                 subnames1[0].c_str()
-                    )
-                                 .getShape();
-
-                    link1 = subnames1[0];
-                }
-                if (subnames1.size() == 2) {
-                    curve2 = Part::Feature::getTopoShape(
-                                 docobj1,
-                                 Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
-                                     | Part::ShapeOption::Transform,
-                                 subnames1[1].c_str()
-                    )
-                                 .getShape();
-                    link2 = subnames1[1];
-                }
-                if (subnames1.empty()) {
-                    curve1 = shape1.getShape();
-                }
-            }
-            else {
-                ok = false;
-            }
-        }
-        if (selobjs.size() == 2) {
-            const std::vector<std::string>& subnames2 = selobjs[1].getSubNames();
-            docobj2 = selobjs[1].getObject();
-            obj2 = docobj2->getNameInDocument();
-
-            const Part::TopoShape& shape2 = Part::Feature::getTopoShape(
-                docobj2,
-                Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform
-            );
-            if (shape2.isNull()) {
-                ok = false;
-            }
-            if (ok && subnames2.size() == 1) {
-                curve2 = Part::Feature::getTopoShape(
-                             docobj2,
-                             Part::ShapeOption::NeedSubElement | Part::ShapeOption::ResolveLink
-                                 | Part::ShapeOption::Transform,
-                             subnames2[0].c_str()
+    // each curve is an object and the edges picked in it, or all of its shape if none
+    std::vector<std::pair<const App::DocumentObject*, std::vector<std::string>>> curves;
+    if (selobjs.size() == 2) {
+        for (const auto& sel : selobjs) {
+            const auto& subs = sel.getSubNames();
+            if (Part::Feature::getTopoShape(
+                    sel.getObject(),
+                    Part::ShapeOption::ResolveLink | Part::ShapeOption::Transform
                 )
-                             .getShape();
-
-                link2 = subnames2[0];
+                    .isNull()) {
+                break;
             }
-            else {
-                if (subnames2.empty()) {
-                    curve2 = shape2.getShape();
-                }
+            if (!subs.empty() && ruledSurfaceChains(sel.getObject(), subs).size() != 1) {
+                break;
+            }
+            curves.emplace_back(sel.getObject(), subs);
+        }
+    }
+    else if (selobjs.size() == 1) {
+        const auto& subs = selobjs[0].getSubNames();
+        if (subs.size() == 2) {
+            // two edges of one object are the two curves even when they meet
+            for (const auto& sub : subs) {
+                curves.emplace_back(selobjs[0].getObject(), std::vector<std::string> {sub});
             }
         }
-        if (!curve1.IsNull() && !curve2.IsNull()) {
-            if ((curve1.ShapeType() == TopAbs_EDGE || curve1.ShapeType() == TopAbs_WIRE)
-                && (curve2.ShapeType() == TopAbs_EDGE || curve2.ShapeType() == TopAbs_WIRE)) {
-                ok = true;
+        else {
+            for (auto& chain : ruledSurfaceChains(selobjs[0].getObject(), subs)) {
+                curves.emplace_back(selobjs[0].getObject(), std::move(chain));
             }
         }
     }
 
-    if (!ok) {
+    if (curves.size() != 2) {
         QMessageBox::warning(
             Gui::getMainWindow(),
             QObject::tr("Wrong Selection"),
@@ -2276,20 +2296,18 @@ void CmdPartRuledSurface::activated(int iMsg)
         return;
     }
 
+    auto curveArg = [](const auto& curve) {
+        std::string subs;
+        for (const auto& sub : curve.second) {
+            subs += std::format("'{}',", sub);
+        }
+        return std::format("(FreeCAD.ActiveDocument.{},[{}])", curve.first->getNameInDocument(), subs);
+    };
+
     openCommand(QT_TRANSLATE_NOOP("Command", "Create ruled surface"));
     doCommand(Doc, "FreeCAD.ActiveDocument.addObject('Part::RuledSurface', 'Ruled Surface')");
-    doCommand(
-        Doc,
-        "FreeCAD.ActiveDocument.ActiveObject.Curve1=(FreeCAD.ActiveDocument.%s,['%s'])",
-        obj1.c_str(),
-        link1.c_str()
-    );
-    doCommand(
-        Doc,
-        "FreeCAD.ActiveDocument.ActiveObject.Curve2=(FreeCAD.ActiveDocument.%s,['%s'])",
-        obj2.c_str(),
-        link2.c_str()
-    );
+    doCommand(Doc, "FreeCAD.ActiveDocument.ActiveObject.Curve1=%s", curveArg(curves[0]).c_str());
+    doCommand(Doc, "FreeCAD.ActiveDocument.ActiveObject.Curve2=%s", curveArg(curves[1]).c_str());
     commitCommand();
     updateActive();
 }
