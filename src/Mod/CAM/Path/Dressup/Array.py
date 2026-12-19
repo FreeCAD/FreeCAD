@@ -204,7 +204,7 @@ class DressupArray:
     def onDelete(self, obj, args):
         if obj.Base:
             if job := PathUtils.findParentJob(obj):
-                before = None if "group_recursive_deletion" in args else obj
+                before = None if args and "group_recursive_deletion" in args else obj
                 job.Proxy.addOperation(obj.Base, before=before)
             if obj.Base.ViewObject:
                 obj.Base.ViewObject.Visibility = True
