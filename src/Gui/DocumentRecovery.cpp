@@ -26,6 +26,7 @@
 
 
 #include <boost/interprocess/sync/file_lock.hpp>
+#include <boost/version.hpp>
 #include <QApplication>
 #include <QCloseEvent>
 #include <QDateTime>

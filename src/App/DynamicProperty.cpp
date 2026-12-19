@@ -28,6 +28,7 @@
 #include <boost/multi_index/sequenced_index.hpp>
 #include <boost/multi_index/member.hpp>
 #include <boost/multi_index/mem_fun.hpp>
+#include <boost/version.hpp>
 
 #include <Base/Reader.h>
 #include <Base/Tools.h>
