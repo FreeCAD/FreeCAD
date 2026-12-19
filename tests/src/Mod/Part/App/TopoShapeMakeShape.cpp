@@ -25,7 +25,6 @@ protected:
     {
         _docName = App::GetApplication().getUniqueDocumentName("test");
         App::GetApplication().newDocument(_docName.c_str(), "testUser");
-        _sids = &_sid;
     }
 
     void TearDown() override
@@ -45,8 +44,6 @@ protected:
 
 private:
     std::string _docName;
-    Data::ElementIDRefs _sid;
-    QVector<App::StringIDRef>* _sids = nullptr;
     Part::TopoShape _shape;
     Part::TopoShape::Mapper _mapper;
 };

@@ -152,6 +152,11 @@ StdCmdOpen::StdCmdOpen()
 void StdCmdOpen::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
+    const bool showFCBakExtension = App::GetApplication()
+                                        .GetParameterGroupByPath(
+                                            "User parameter:BaseApp/Preferences/Document"
+                                        )
+                                        ->GetBool("ShowFCBakExtension", true);
 
     // fill the list of registered endings
     FileDialog::FilterList formatList;
@@ -162,7 +167,11 @@ void StdCmdOpen::activated(int iMsg)
     for (const auto& type : filetypes) {
         allSupportedFormats.patterns.append(QStringLiteral("*.") + QString::fromStdString(type));
     }
-    allSupportedFormats.patterns.append("*.FCBak");
+
+    if (showFCBakExtension) {
+        allSupportedFormats.patterns.append("*.FCBak");
+    }
+
     formatList.append(allSupportedFormats);
 
     const auto importFilters = App::GetApplication().getImportFilters();
@@ -172,8 +181,10 @@ void StdCmdOpen::activated(int iMsg)
         if (const auto fc = it->first.find("*.FCStd"); fc != std::string::npos) {
             fcstdIt = it;
             QString fcstdFilter = QString::fromStdString(it->first);
-            if (!fcstdFilter.contains(QStringLiteral("*.FCBak"), Qt::CaseInsensitive)) {
-                fcstdFilter.replace(")", QStringLiteral(" *.FCBak)"));
+            if (showFCBakExtension) {
+                if (!fcstdFilter.contains(QStringLiteral("*.FCBak"), Qt::CaseInsensitive)) {
+                    fcstdFilter.replace(")", QStringLiteral(" *.FCBak)"));
+                }
             }
             formatList.append(FileDialog::Filter::fromFilterString(fcstdFilter));
             break;

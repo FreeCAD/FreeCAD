@@ -117,13 +117,9 @@ class CommandPathPost:
         }
 
     def IsActive(self):
-        selection = FreeCADGui.Selection.getSelection()
-        if not selection:
-            return False
-
-        self.candidate = PathUtils.findParentJob(selection[0])
-
-        return self.candidate is not None
+        self.candidate = None
+        self.operations = None
+        return bool(PathUtils.GetJobs())
 
     def _write_file(self, filename, gcode, policy):
         #
@@ -204,14 +200,22 @@ class CommandPathPost:
         Handles the activation of post processing, initiating the process based
         on user selection and document context.
         """
-        Path.Log.debug(self.candidate.Name)
+        if not self.candidate and (selection := FreeCADGui.Selection.getSelection()):
+            self.candidate = PathUtils.findParentJob(selection[0])
 
-        self.operations = getattr(self, "operations", None)
+        if not self.candidate and (jobs := PathUtils.GetJobs()):
+            self.candidate = PathUtils.UserInput.chooseJob(jobs)
+
+        if not self.candidate:
+            Path.Log.info(translate("CAM_Post", "Post process not executed. Job not defined"))
+            return
+
+        Path.Log.debug(self.candidate.Name)
 
         # Determine if we use new flow (machine-based) or old flow (legacy)
         # New flow: Job has Machine property -> get postprocessor from machine config -> use export2()
         # Old flow: Job lacks Machine -> get postprocessor from job property -> use export()
-        use_new_flow = hasattr(self.candidate, "Machine") and self.candidate.Machine
+        use_new_flow = getattr(self.candidate, "Machine", None)
 
         # Show the unified post-processing dialog only for the new machine-based flow.
         if use_new_flow and FreeCAD.GuiUp:
@@ -363,7 +367,10 @@ class CommandPathPostSelected(CommandPathPost):
         if not selection:
             return False
 
-        return all(hasattr(op, "Path") and not op.Name.startswith("Job") for op in selection)
+        return all(
+            hasattr(sel, "Path") or (hasattr(sel, "Group") and PathUtils.getOperations(sel))
+            for sel in selection
+        )
 
     def Activated(self):
         """
@@ -374,20 +381,25 @@ class CommandPathPostSelected(CommandPathPost):
 
         selection = FreeCADGui.Selection.getSelection()
         job = PathUtils.findParentJob(selection[0])
-        if (
-            not job
-            and hasattr(selection[0], "Base")
-            and isinstance(selection[0].Base, list)
-            and selection[0].Base
-        ):
-            # find 'job' for operation inside 'Array' with multi tool controller
-            baseOp = FreeCAD.ActiveDocument.getObject(selection[0].Base[0])
-            job = PathUtils.findParentJob(baseOp)
+        if not job:
+            Path.Log.info(translate("CAM_Post", "Post process not executed. Job not defined"))
+            return
+
         self.candidate = job
 
-        opCandidates = [op for op in selection if hasattr(op, "Path") and "Job" not in op.Name]
+        opCandidates = []
+        for sel in selection:
+            if hasattr(sel, "Group"):
+                opCandidates.extend(PathUtils.getOperations(sel))
+            else:
+                opCandidates.append(sel)
+
+        allOpFromJob = PathUtils.getOperations(job)
+        opCandidates = {o for o in opCandidates if o in allOpFromJob}
+        opCandidates = sorted(opCandidates, key=lambda o: allOpFromJob.index(o))
+
         self.operations = None
-        if opCandidates and job.Operations.Group != opCandidates:
+        if opCandidates and set(allOpFromJob) != set(opCandidates):
             msgBox = QtGui.QMessageBox()
             msgBox.setWindowTitle("Post Process")
             msgBox.setText("<p align='center'>What needs to be exported?</p>")

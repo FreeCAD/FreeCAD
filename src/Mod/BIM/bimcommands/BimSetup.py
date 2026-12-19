@@ -115,7 +115,7 @@ class BIM_Setup:
             self.form.labelMissingWorkbenches.setText(t)
             self.form.labelMissingWorkbenches.show()
         if not ifcok:
-            self.form.labelIfcOpenShell.show()  # handleLink calls the IFC_UpdateIOS command.
+            self.form.labelIfcOpenShell.show()
         if (
             FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Mod/Draft").GetString(
                 "snapModes", "111111111101111"
@@ -545,14 +545,10 @@ class BIM_Setup:
 
     def handleLink(self, link):
         if hasattr(self, "form"):
-            if "#install" in link:
-                FreeCADGui.runCommand("IFC_UpdateIOS", 1)
-            else:
-                # print("Opening link:",link)
-                from PySide import QtCore, QtGui
+            from PySide import QtCore, QtGui
 
-                url = QtCore.QUrl(link)
-                QtGui.QDesktopServices.openUrl(url)
+            url = QtCore.QUrl(link)
+            QtGui.QDesktopServices.openUrl(url)
 
     def getPrefColor(self, color):
         r = ((color >> 24) & 0xFF) / 255.0
