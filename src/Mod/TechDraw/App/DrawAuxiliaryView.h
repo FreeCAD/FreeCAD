@@ -73,7 +73,7 @@ public:
     short mustExecute() const override;
     void onChanged(const App::Property* prop) override;
     App::DocumentObjectExecReturn *execute() override;
-
+    PyObject *getPyObject() override;
     const char* getViewProviderName() const override {
         return "TechDrawGui::ViewProviderAuxiliaryView";
     }

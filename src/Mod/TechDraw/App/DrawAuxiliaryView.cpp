@@ -35,7 +35,8 @@
 #include "Base/Tools.h"
 
 #include "DrawAuxiliaryView.h"
-#include "DrawViewPartPy.h"
+#include "DrawAuxiliaryViewPy.h"
+
 #include "Preferences.h"
 #include "DrawUtil.h"
 #include "DrawPage.h"
@@ -724,6 +725,14 @@ Base::Vector3d DrawAuxiliaryView::effectiveBasePositionOnPage() const
     return effectivePosition;
 }
 
+PyObject *DrawAuxiliaryView::getPyObject()
+{
+    if (PythonObject.is(Py::_None())) {
+        // ref counter is set to 1
+        PythonObject = Py::Object(new DrawAuxiliaryViewPy(this),true);
+    }
+    return Py::new_reference_to(PythonObject);
+}
 
 // Python Drawing feature ---------------------------------------------------------
 
@@ -733,19 +742,23 @@ namespace App
 PROPERTY_SOURCE_TEMPLATE(TechDraw::DrawAuxiliaryViewPython, TechDraw::DrawAuxiliaryView)  //NOLINT
 template<> const char* TechDraw::DrawAuxiliaryViewPython::getViewProviderName() const
 {
-    return "TechDrawGui::ViewProviderViewPart";
+    return "TechDrawGui::ViewProviderAuxiliaryView";
 }
+
 template<>
 PyObject* TechDraw::DrawAuxiliaryViewPython::getPyObject()
 {
     if (PythonObject.is(Py::_None())) {
         // ref counter is set to 1
-        PythonObject = Py::asObject(new FeaturePythonPyT<TechDraw::DrawViewPartPy>(this));
+        PythonObject = Py::Object(new TechDraw::DrawAuxiliaryViewPy(this),true);
     }
     return Py::new_reference_to(PythonObject);
 }
+
 /// @endcond
 
 // explicit template instantiation
 template class TechDrawExport FeaturePythonT<TechDraw::DrawAuxiliaryView>;
+
 }// namespace App
+
