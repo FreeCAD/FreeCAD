@@ -29,6 +29,7 @@ import Path.Post.Utils as PostUtils
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
+from Path.Base.MachineState import MachineState
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -83,11 +84,18 @@ class ObjectDressup:
                 "The centre of rotation.\nAffects only to Path repesentation in 3d view.",
             ),
         )
+        obj.addProperty(
+            "App::PropertyAngle",
+            "MinRotaryMove",
+            "Path",
+            QT_TRANSLATE_NOOP("App::Property", "Minimum rotary movement in degrees"),
+        )
 
         obj.AxisMap = ("X->A", "Y->A", "X->B", "Y->B", "X->C", "Y->C")
         obj.AxisMap = "Y->A"
         obj.Radius = 45
         obj.Proxy = self
+        obj.MinRotaryMove = 0.05
 
         self.defineCylinder(obj)
 
@@ -125,6 +133,17 @@ class ObjectDressup:
             obj.ViewObject.signalChangeIcon()
 
     def onDocumentRestored(self, obj):
+        if not hasattr(obj, "MinRotaryMove"):
+            obj.addProperty(
+                "App::PropertyAngle",
+                "MinRotaryMove",
+                "Path",
+                QT_TRANSLATE_NOOP(
+                    "App::Property",
+                    "Minimum rotary movement in degrees",
+                ),
+            )
+            obj.MinRotaryMove = 0.05
         if not hasattr(obj, "Reverse"):
             obj.addProperty(
                 "App::PropertyBool",
@@ -161,31 +180,46 @@ class ObjectDressup:
         PathDressup.placeWithBase(obj)
         job = PathUtils.findParentJob(obj)
         deflection = job.GeometryTolerance.Value
+        direction = -1 if obj.Reverse else 1
+
         path = obj.Base.Path
         path = PostUtils.splitArcs(path, deflection=deflection)
 
-        newcommandlist = []
-        lastPar = {"X": 0, "Y": 0, "Z": 0, "F": 0}
+        machinestate = MachineState()
 
+        newcommandlist = []
         for cmd in path.Commands:
+
+            last_pos = machinestate.getPosition()
+            machinestate.addCommand(cmd)
+            current_pos = machinestate.getPosition()
+            length = (current_pos - last_pos).Length
+
             newparams = dict(cmd.Parameters)
             remapvar = newparams.pop(inAxis, None)
+
             if remapvar is not None:
-                if obj.Reverse:
-                    remapvar = -remapvar
-                newparams[outAxis] = math.degrees(remapvar / obj.Radius.Value)
-                locdiff = dict(set(newparams.items()) - set(lastPar.items()))
-                if len(locdiff) == 1 and outAxis in locdiff:
-                    # calculate rotational feed rate
-                    feed = cmd.Parameters.get("F", lastPar["F"])
-                    newparams.update({"F": math.degrees(feed / obj.Radius.Value)})
+                # Convert the absolute input position to rotary degrees
+                target_rotary = math.degrees(direction * remapvar / obj.Radius.Value)
+                rotary_delta = abs(target_rotary - machinestate[outAxis])
+
+                if rotary_delta >= obj.MinRotaryMove.Value:
+                    # Only emit rotary movements above the minimum threshold
+                    newparams[outAxis] = target_rotary
+                    setattr(machinestate, outAxis, target_rotary)
+
+                    if cmd.Name == "G1" and length > Path.Geom.Tolerance and machinestate["F"]:
+                        # Calculate angular feedrate in degrees/second
+                        move_time = length / machinestate["F"]
+                        newparams["F"] = rotary_delta / move_time
+
+                # Create transformed command
                 newcommand = Path.Command(cmd.Name, newparams)
                 newcommand.Annotations = cmd.Annotations
                 newcommandlist.append(newcommand)
-                lastPar.update(newparams)
+
             else:
                 newcommandlist.append(cmd)
-                lastPar.update(cmd.Parameters)
 
         path = Path.Path(newcommandlist)
         path.Center = obj.Centre
