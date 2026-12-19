@@ -53,6 +53,8 @@
 #include <GProp_GProps.hxx>
 #include <IntCurveSurface_IntersectionPoint.hxx>
 #include <Precision.hxx>
+#include <OSD_SIGBUS.hxx>
+#include <OSD_SIGSEGV.hxx>
 #include <Standard_Failure.hxx>
 #include <Standard_Version.hxx>
 #include <TopExp.hxx>
@@ -79,6 +81,7 @@
 #include <Mod/Material/App/MaterialManager.h>
 
 #include "Geometry.h"
+#include "OcctFaultHandler.h"
 #include "PartFeature.h"
 #include "PartFeaturePy.h"
 #include "PartPyCXX.h"
@@ -110,10 +113,18 @@ short Feature::mustExecute() const
 
 App::DocumentObjectExecReturn* Feature::recompute()
 {
+    const bool wasRecomputing = testStatus(App::Recompute);
     try {
-        return App::GeoFeature::recompute();
+        App::DocumentObjectExecReturn* ret = nullptr;
+        // A fault that no inner guard catches jumps here, skipping the destructors in between
+        catchOcctFaults([&] { ret = App::GeoFeature::recompute(); });
+        return ret;
     }
     catch (Standard_Failure& e) {
+        if (dynamic_cast<OSD_SIGSEGV*>(&e) || dynamic_cast<OSD_SIGBUS*>(&e)) {
+            // The jump skipped the status locker in DocumentObject::recompute()
+            setStatus(App::Recompute, wasRecomputing);
+        }
 
         App::DocumentObjectExecReturn* ret = new App::DocumentObjectExecReturn(e.GetMessageString());
         if (ret->Why.empty()) {

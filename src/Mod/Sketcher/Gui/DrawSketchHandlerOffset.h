@@ -50,6 +50,7 @@
 #include <Gui/Command.h>
 #include <Gui/CommandT.h>
 
+#include <Mod/Part/App/OcctFaultHandler.h>
 #include <Mod/Sketcher/App/SketchObject.h>
 
 #include <Mod/Sketcher/App/GeometryFacade.h>
@@ -247,10 +248,7 @@ private:
             mkOffset.AddWire(wire);
         }
         try {
-#if defined(__GNUC__) && defined(FC_OS_LINUX)
-            Base::SignalException se;
-#endif
-            mkOffset.Perform(offsetLength);
+            Part::catchOcctFaults([&] { mkOffset.Perform(offsetLength); });
         }
         catch (Standard_Failure&) {
             throw;
