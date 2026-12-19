@@ -1143,6 +1143,7 @@ SET(Widget_HPP_SRCS
     ComboLinks.h
     FileDialog.h
     FileDialogInternal.h
+    MacDisplayRecovery.h
     MainWindow.h
     MainWindowPy.h
     NotificationBox.h

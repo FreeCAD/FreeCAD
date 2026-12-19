@@ -49,3 +49,7 @@ target_link_libraries(Gui_tests_run PRIVATE
 if(WIN32)
     target_compile_definitions(Gui_tests_run PRIVATE QUARTER_DLL)
 endif()
+
+if(APPLE)
+    setup_qt_test(MacDisplayRecovery)
+endif()
