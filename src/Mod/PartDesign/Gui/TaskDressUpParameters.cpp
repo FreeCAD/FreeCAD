@@ -756,7 +756,9 @@ void TaskDressUpParameters::setSelectionMode(selectionModes mode)
 
         // selection must come from the previous feature, we also need to remember the currently
         // shown so we can restore it later
-        previouslyShownViewProvider = DressUpView->getBodyViewProvider()->getShownViewProvider();
+        if (ViewProviderBody* bodyViewProvider = DressUpView->getBodyViewProvider()) {
+            previouslyShownViewProvider = bodyViewProvider->getShownViewProvider();
+        }
         DressUpView->showPreviousFeature(true);
     }
     setSelectionGate();
