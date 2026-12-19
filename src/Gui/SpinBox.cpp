@@ -36,6 +36,7 @@
 #include "Command.h"
 #include "Dialogs/DlgExpressionInput.h"
 #include "QuantitySpinBox_p.h"
+#include "VertexCoordinateExpression.h"
 #include "Widgets.h"
 
 
@@ -209,7 +210,9 @@ void ExpressionSpinBox::showExpression(Number number)
         p.setColor(QPalette::Text, Qt::lightGray);
         lineedit->setPalette(p);
     }
-    iconLabel->setExpressionText(QString::fromStdString(getExpression()->toString()));
+    iconLabel->setExpressionText(
+        QString::fromStdString(displayVertexCoordinates(*getExpression(), getPath()))
+    );
 }
 
 void ExpressionSpinBox::clearExpression()

@@ -62,6 +62,7 @@
 #include <Gui/Selection/Selection.h>
 #include <Gui/SpinBox.h>
 #include <Gui/VectorListEditor.h>
+#include <Gui/VertexCoordinateExpression.h>
 #include <Gui/ViewProviderDocumentObject.h>
 #include <Gui/Document.h>
 
@@ -1193,7 +1194,7 @@ QString PropertyUnitItem::toString(const QVariant& prop) const
     const Base::Quantity& unit = prop.value<Base::Quantity>();
     std::string str = unit.getUserString();
     if (hasExpression()) {
-        str += std::format("  ( {} )", getExpressionString());
+        str += std::format("  ( {} )", Gui::displayVertexCoordinates(*getExpression(), getPath()));
     }
 
     return QString::fromStdString(str);

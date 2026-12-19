@@ -1290,6 +1290,7 @@ SET(FreeCADGui_CPP_SRCS
     EditableDatumLabel.cpp
     EditableDatumLabelPyImp.cpp
     ExpressionBinding.cpp
+    VertexCoordinateExpression.cpp
     ExpressionBindingPy.cpp
     GraphicsViewZoom.cpp
     ExpressionCompleter.cpp
@@ -1334,6 +1335,7 @@ SET(FreeCADGui_SRCS
     DocumentObserverPython.h
     EditableDatumLabel.h
     ExpressionBinding.h
+    VertexCoordinateExpression.h
     ExpressionBindingPy.h
     ExpressionCompleter.h
     FuzzyMatcher.cpp

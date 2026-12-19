@@ -276,7 +276,10 @@ void PropertyExpressionEngine::hasSetValue()
     std::map<App::DocumentObject*, bool> deps;
     std::map<std::pair<std::string, App::DocumentObject*>, bool> propDeps;
     std::vector<std::string> labels;
-    unregisterElementReference();
+    // During restore, onContainerRestored() rebuilds the element references.
+    if (!restoring) {
+        unregisterElementReference();
+    }
     UpdateElementReferenceExpressionVisitor<PropertyExpressionEngine> v(*this);
     for (auto& e : expressions) {
         auto expr = e.second.expression;

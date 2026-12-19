@@ -54,6 +54,7 @@
 #include "Dialogs/DlgExpressionInput.h"
 #include "PrefWidgets.h"
 #include "QuantitySpinBox_p.h"
+#include "VertexCoordinateExpression.h"
 #include "Tools.h"
 #include "Dialogs/ui_DlgTreeWidget.h"
 #include "MainWindow.h"
@@ -1646,7 +1647,9 @@ void ExpLineEdit::onChange()
         QPalette p(palette());
         p.setColor(QPalette::Text, Qt::lightGray);
         setPalette(p);
-        iconLabel->setExpressionText(QString::fromStdString(getExpression()->toString()));
+        iconLabel->setExpressionText(
+            QString::fromStdString(displayVertexCoordinates(*getExpression(), getPath()))
+        );
     }
     else {
         setReadOnly(false);
@@ -1678,7 +1681,9 @@ void ExpLineEdit::resizeEvent(QResizeEvent* event)
             QPalette p(palette());
             p.setColor(QPalette::Text, Qt::lightGray);
             setPalette(p);
-            iconLabel->setExpressionText(QString::fromStdString(getExpression()->toString()));
+            iconLabel->setExpressionText(
+                QString::fromStdString(displayVertexCoordinates(*getExpression(), getPath()))
+            );
         }
         else {
             setReadOnly(false);

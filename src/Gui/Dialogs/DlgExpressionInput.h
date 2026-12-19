@@ -33,6 +33,7 @@
 #include <memory>
 
 #include "Dialogs/DlgAddProperty.h"
+#include "VertexCoordinateExpression.h"
 
 namespace Ui
 {
@@ -144,6 +145,7 @@ private:
     ::Ui::DlgExpressionInput* ui;
     std::shared_ptr<App::Expression> expression;
     App::ObjectIdentifier path;
+    VertexCoordinateAliases vertexAliases;
     bool discarded;
     const Base::Unit impliedUnit;
     NumberRange numberRange;
