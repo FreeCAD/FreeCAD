@@ -18,6 +18,96 @@
     <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
    </property>
    <item row="3" column="0" colspan="2">
+    <widget class="QGroupBox" name="groupBoxSimulatorColors">
+     <property name="title">
+      <string>Simulator Colors</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayoutSimulatorColors">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_SimulatorStockColor">
+        <property name="text">
+         <string>Stock</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="Gui::PrefColorButton" name="SimulatorStockColor">
+        <property name="toolTip">
+         <string>The stock not cut yet</string>
+        </property>
+        <property name="color">
+         <color>
+          <red>128</red>
+          <green>140</green>
+          <blue>230</blue>
+         </color>
+        </property>
+        <property name="prefEntry" stdset="0">
+         <cstring>SimulatorStockColor</cstring>
+        </property>
+        <property name="prefPath" stdset="0">
+         <cstring>Mod/CAM</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_SimulatorCutColor">
+        <property name="text">
+         <string>Cut surfaces</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="Gui::PrefColorButton" name="SimulatorCutColor">
+        <property name="toolTip">
+         <string>The surfaces the tool has cut</string>
+        </property>
+        <property name="color">
+         <color>
+          <red>128</red>
+          <green>214</green>
+          <blue>186</blue>
+         </color>
+        </property>
+        <property name="prefEntry" stdset="0">
+         <cstring>SimulatorCutColor</cstring>
+        </property>
+        <property name="prefPath" stdset="0">
+         <cstring>Mod/CAM</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_SimulatorModelColor">
+        <property name="text">
+         <string>Model</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="Gui::PrefColorButton" name="SimulatorModelColor">
+        <property name="toolTip">
+         <string>The model, when shown with the stock or alone</string>
+        </property>
+        <property name="color">
+         <color>
+          <red>178</red>
+          <green>153</green>
+          <blue>128</blue>
+         </color>
+        </property>
+        <property name="prefEntry" stdset="0">
+         <cstring>SimulatorModelColor</cstring>
+        </property>
+        <property name="prefPath" stdset="0">
+         <cstring>Mod/CAM</cstring>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item row="4" column="0" colspan="2">
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Vertical</enum>

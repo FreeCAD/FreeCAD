@@ -35,6 +35,10 @@ namespace CAMSimulator
 constexpr auto pi = std::numbers::pi_v<float>;
 
 int Shape::lastNumSlices = 0;
+Shape::Capture Shape::sCapture = nullptr;
+void* Shape::sCaptureContext = nullptr;
+int Shape::sBand = -1;
+int Shape::sBands = 1;
 std::vector<float> Shape::sinTable;
 std::vector<float> Shape::cosTable;
 
@@ -95,9 +99,15 @@ void Shape::RotateProfile(
         vstart = i * 2 * (nSlices + 1);
 
         for (int j = 0; j <= nSlices; j++) {
-            // generate vertices
+            // generate vertices. A full turn is rotated by half a slice so no edge lies in an axis
+            // plane, where a dexel ray through the axis would miscount entering and leaving.
             float sx = sinTable[j];
             float sy = cosTable[j];
+            if (!isHalfTurn) {
+                const float a = 2 * pi * ((float)j + 0.5f) / (float)nSlices;
+                sx = sinf(a);
+                sy = cosf(a);
+            }
             float x1 = prevrad * sx + distance;
             float y1 = prevrad * sy;
             float x2 = rad * sx + distance;
@@ -360,6 +370,9 @@ void Shape::SetupVertexAttribs() const
 
 void Shape::SetModelData(const std::vector<Vertex>& vbuffer, const std::vector<GLushort>& ibuffer)
 {
+    bands.clear();
+    cpuVerts = std::make_shared<const std::vector<Vertex>>(vbuffer);
+    cpuIndices = std::make_shared<const std::vector<GLushort>>(ibuffer);
     GenerateModel((const float*)vbuffer.data(), ibuffer.data(), (int)vbuffer.size(), (int)ibuffer.size());
 }
 
@@ -370,19 +383,70 @@ void Shape::Render() const
     glDrawElements(GL_TRIANGLES, numIndices, GL_UNSIGNED_SHORT, nullptr);
 }
 
+void Shape::SetBands(std::vector<Shape>& parts)
+{
+    std::vector<Vertex> vbuffer;
+    std::vector<GLushort> ibuffer;
+    std::vector<std::pair<int, int>> ranges;
+    for (Shape& part : parts) {
+        const auto base = (GLushort)vbuffer.size();
+        ranges.emplace_back((int)ibuffer.size(), (int)part.cpuIndices->size());
+        vbuffer.insert(vbuffer.end(), part.cpuVerts->begin(), part.cpuVerts->end());
+        for (GLushort index : *part.cpuIndices) {
+            ibuffer.push_back((GLushort)(base + index));
+        }
+        part.FreeResources();
+    }
+    FreeResources();
+    SetModelData(vbuffer, ibuffer);
+    bands = std::move(ranges);
+}
+
+bool Shape::BandRange(int& first, int& count) const
+{
+    first = 0;
+    count = numIndices;
+    if (sBand < 0) {
+        return true;
+    }
+    if (bands.empty()) {
+        return sBand == 0;
+    }
+    if (sBand >= (int)bands.size()) {
+        return false;
+    }
+    first = bands[sBand].first;
+    count = bands[sBand].second;
+    return true;
+}
+
 void Shape::Render(
     const mat4x4& modelMat,
     const mat4x4& normallMat
 ) const  // normals are rotated only
 {
+    sBands = std::max(sBands, std::max(1, (int)bands.size()));
+    int first = 0;
+    int count = 0;
+    if (!BandRange(first, count)) {
+        return;
+    }
+    if (sCapture) {
+        sCapture(sCaptureContext, *this, modelMat, normallMat);
+        return;
+    }
     CurrentShader->UpdateModelMat(modelMat, normallMat);
-    Render();
+    SetupVertexAttribs();
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
+    glDrawElements(GL_TRIANGLES, count, GL_UNSIGNED_SHORT, (void*)(first * sizeof(GLushort)));
 }
 
 void Shape::FreeResources()
 {
     GLDELETE_BUFFER(vbo);
     GLDELETE_BUFFER(ibo);
+    cpuVerts.reset();
+    cpuIndices.reset();
 }
 
 Shape::~Shape()

@@ -24,12 +24,24 @@
 #include "CAMSettings.h"
 
 #include "DlgCAMSimulator.h"
+#include <App/Application.h>
+#include <Base/Color.h>
+#include <array>
+#include <cstdint>
 #include <string_view>
+#include <vector>
 
 using namespace std::literals;
 
 namespace CAMSimulator
 {
+
+ParameterGrp::handle SimulatorParams()
+{
+    return App::GetApplication().GetParameterGroupByPath(
+        "User parameter:BaseApp/Preferences/Mod/CAM/Simulator"
+    );
+}
 
 CAMSettings::CAMSettings(ParameterGrp::handle hGrp, DlgCAMSimulator& dlg)
     : hGrp(hGrp)
@@ -47,6 +59,21 @@ void CAMSettings::applySettings()
 {
     OnChange(*hGrp, "DefaultNormalPathColor");
     OnChange(*hGrp, "DefaultRapidPathColor");
+    OnChange(*hGrp, "SimulatorStockColor");
+}
+
+// The simulator's colors, by preference name, with their defaults.
+static const std::array<std::pair<const char*, unsigned long>, 3> SimColors = {{
+    {"SimulatorStockColor", 2156717823UL},  // (0.5, 0.55, 0.9)
+    {"SimulatorCutColor", 2161556223UL},    // (0.5, 0.84, 0.73)
+    {"SimulatorModelColor", 2996404479UL},  // (0.7, 0.6, 0.5)
+}};
+
+// a packed 0xRRGGBBAA preference as an opaque color
+static QColor colorOf(const ParameterGrp::handle& grp, const char* name, unsigned long fallback)
+{
+    const Base::Color c(static_cast<uint32_t>(grp->GetUnsigned(name, fallback)));
+    return QColor::fromRgbF(c.r, c.g, c.b);
 }
 
 void CAMSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::MessageType Reason)
@@ -54,22 +81,21 @@ void CAMSettings::OnChange(ParameterGrp::SubjectType& rCaller, ParameterGrp::Mes
     (void)rCaller;
 
     if (Reason == "DefaultNormalPathColor"sv || Reason == "DefaultRapidPathColor"sv) {
+        mDlg.setPathColor(
+            colorOf(hGrp, "DefaultNormalPathColor", 11141375UL),  // dark green (0,170,0)
+            colorOf(hGrp, "DefaultRapidPathColor", 2852126975UL)  // dark red (170,0,0)
+        );
+    }
 
-        const unsigned long lcol
-            = hGrp->GetUnsigned("DefaultNormalPathColor", 11141375UL);  // dark green (0,170,0)
-        float lr, lg, lb;
-        lr = ((lcol >> 24) & 0xff) / 255.0;
-        lg = ((lcol >> 16) & 0xff) / 255.0;
-        lb = ((lcol >> 8) & 0xff) / 255.0;
-
-        const unsigned long rcol
-            = hGrp->GetUnsigned("DefaultRapidPathColor", 2852126975UL);  // dark red (170,0,0)
-        float rr, rg, rb;
-        rr = ((rcol >> 24) & 0xff) / 255.0;
-        rg = ((rcol >> 16) & 0xff) / 255.0;
-        rb = ((rcol >> 8) & 0xff) / 255.0;
-
-        mDlg.setPathColor(QColor::fromRgbF(lr, lg, lb), QColor::fromRgbF(rr, rg, rb));
+    for (const auto& [name, fallback] : SimColors) {
+        if (Reason == std::string_view(name)) {
+            std::vector<QColor> colors;
+            for (const auto& [each, eachFallback] : SimColors) {
+                colors.push_back(colorOf(hGrp, each, eachFallback));
+            }
+            mDlg.setSimColors(colors);
+            break;
+        }
     }
 }
 
