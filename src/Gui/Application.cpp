@@ -23,6 +23,7 @@
 #include <FCConfig.h>
 
 #include <boost/interprocess/sync/file_lock.hpp>
+#include <boost/version.hpp>
 #include <Inventor/errors/SoDebugError.h>
 #include <Inventor/errors/SoError.h>
 #include <QCheckBox>

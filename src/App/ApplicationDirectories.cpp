@@ -23,6 +23,7 @@
 #include <array>
 #include <format>
 #include <utility>
+#include <boost/version.hpp>
 #include <QDir>
 #include <QProcessEnvironment>
 #include <QStandardPaths>
