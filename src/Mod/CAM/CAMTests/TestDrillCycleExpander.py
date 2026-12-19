@@ -76,6 +76,22 @@ class TestDrillCycleExpander(unittest.TestCase):
         # Expander should track the mode
         self.assertEqual(expander.machine_state.ReturnMode, "Z")
 
+    def test_modal_drill_retract_plane_is_preserved(self):
+        """An omitted modal R reuses the previous drilling retract plane."""
+        machine_state = MachineState({"Z": 10.0, "ReturnMode": "R"})
+
+        machine_state.addCommand(Path.Command("G83", {"Z": -10.0, "R": 2.0}))
+        self.assertEqual(machine_state.DrillR, 2.0)
+        self.assertEqual(machine_state.Z, 2.0)
+
+        # An arc's R is a radius, not the drilling retract plane.
+        machine_state.addCommand(Path.Command("G2", {"X": 20.0, "Y": 20.0, "R": 50.0}))
+
+        # Modal optimization may omit R when it has not changed.
+        machine_state.addCommand(Path.Command("G83", {"Z": -12.0}))
+        self.assertEqual(machine_state.DrillR, 2.0)
+        self.assertEqual(machine_state.Z, 2.0)
+
     def test_02_position_tracking(self):
         """Test that position is tracked correctly"""
         machine_state = MachineState({"Z": 10.0, "ReturnMode": "Z"})  # G98
