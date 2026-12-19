@@ -28,6 +28,7 @@ add_executable(Part_tests_run
         PreviewExtension.cpp
         PropertyLinkElementReferences.cpp
         PropertyTopoShape.cpp
+        SectionCap.cpp
         SignalException.cpp
         Tools.cpp
         TopoDS_Shape.cpp
@@ -45,6 +46,7 @@ set(PartTestData_Files
         brepfiles/countersink_cone.brep
         brepfiles/cylinder1.brep
         brepfiles/helix1.brep
+        brepfiles/sectioncolumn1.brep
         brepfiles/unorientableSolid.brep
 )
 
