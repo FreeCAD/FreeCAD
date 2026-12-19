@@ -28,6 +28,7 @@
 #include "CenterLine.h"
 #include "CosmeticExtension.h"
 #include "Cosmetic.h"
+#include "DrawAuxiliaryView.h"
 #include "DrawComplexSection.h"
 #include "DrawGeomHatch.h"
 #include "DrawHatch.h"
@@ -94,10 +95,10 @@ PyMOD_INIT_FUNC(TechDraw)
     TechDraw::DrawViewSpreadsheet ::init();
 
     TechDraw::DrawViewSection     ::init();
-    TechDraw::DrawComplexSection     ::init();
+    TechDraw::DrawComplexSection  ::init();
     TechDraw::DrawViewDimension   ::init();
     TechDraw::DrawViewDimExtent   ::init();
-    TechDraw::LandmarkDimension     ::init();
+    TechDraw::LandmarkDimension   ::init();
     TechDraw::DrawProjGroup       ::init();
     TechDraw::DrawProjGroupItem   ::init();
     TechDraw::DrawViewDetail      ::init();
@@ -119,6 +120,7 @@ PyMOD_INIT_FUNC(TechDraw)
     TechDraw::DrawTileWeld        ::init();
     TechDraw::DrawWeldSymbol      ::init();
     TechDraw::DrawBrokenView      ::init();
+    TechDraw::DrawAuxiliaryView   ::init();
 
     TechDraw::PropertyGeomFormatList::init();
     TechDraw::GeomFormat            ::init();
@@ -142,6 +144,7 @@ PyMOD_INIT_FUNC(TechDraw)
     TechDraw::DrawViewPartPython  ::init();
     TechDraw::DrawViewSectionPython::init();
     TechDraw::DrawComplexSectionPython ::init();
+    TechDraw::DrawAuxiliaryViewPython ::init();
     TechDraw::DrawViewDetailPython::init();
     TechDraw::DrawTemplatePython  ::init();
     TechDraw::DrawParametricTemplatePython::init();

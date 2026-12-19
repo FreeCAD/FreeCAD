@@ -48,11 +48,13 @@ class DrawHatch;
 class DrawGeomHatch;
 class DrawViewDetail;
 class DrawView;
+class DrawAuxiliaryView;
 class LineGenerator;
 }
 
 namespace TechDrawGui
 {
+class QGIArrow;
 class QGIFace;
 class QGIEdge;
 class QGIHighlight;
@@ -93,6 +95,18 @@ public:
     virtual void drawHighlight(TechDraw::DrawViewDetail* viewDetail, bool b);
     virtual void drawMatting();
     virtual void drawBreakLines();
+
+
+    void drawAllAuxiliaryArrows();
+    void drawAuxiliaryArrowISO(TechDraw::DrawAuxiliaryView* auxView);
+    void drawAuxiliarySymbolISO(TechDraw::DrawAuxiliaryView* auxView);
+    void drawAuxiliaryLineANSI(TechDraw::DrawAuxiliaryView* auxView);
+    void drawAuxiliarySymbolsANSI(TechDraw::DrawAuxiliaryView* auxView);
+
+    QGIArrow* makeArrowhead();
+    QGCustomText* makeAuxiliarySymbol();
+    void placeAuxiliarySymbol(Base::Vector3d centerpoint, QGCustomText& auxSymbol);
+
 
     void draw() override;
     void rotateView() override;
@@ -146,6 +160,7 @@ protected:
     void dumpPath(const char* text, QPainterPath path);
     void removePrimitives();
     void removeDecorations();
+    void removeAuxiliarySymbols();
     bool prefFaceEdges();
     Base::Color prefBreaklineColor();
 
@@ -157,6 +172,9 @@ protected:
     bool showCenterMarks() const;
     bool showCenterMarksExporting() const;
     bool showCenterMarksScreen() const;
+
+    QPointF toQPointF(Base::Vector3d inVec) {return {inVec.x, inVec.y};}
+
 
 private:
     QList<QGraphicsItem*> deleteItems;
