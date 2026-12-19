@@ -43,7 +43,10 @@ ROTATION_COVERAGE_BUFFER = 4
 
 
 def resolve_stagger(stagger_type, stagger_custom, length, joint):
-    """Return ``(cycle, offset_u)`` for the given stagger settings.
+    """Return ``(cycle, offset_u)`` for a periodic stagger pattern.
+
+    The Custom result is an approximation for repeating textures. Custom geometry
+    uses the original offset for every row.
 
     Parameters
     ----------
@@ -367,6 +370,7 @@ class RectangularTessellator(Tessellator):
         self.offset_u = config.offset_u
         self.offset_v = 0.0  # V-axis stagger is not exposed in the UI
         self.cycle = config.cycle
+        self.custom_offset = config.stagger_custom if config.stagger_type == "Custom" else None
         self.extrude = config.extrude
         self.monolithic = config.monolithic
 
@@ -740,6 +744,8 @@ class RectangularTessellator(Tessellator):
         for j in range(-params.count_v, params.count_v):
             row_idx = j % self.cycle
             stagger_u = row_idx * self.offset_u
+            if self.custom_offset is not None:
+                stagger_u = (j * self.custom_offset) % params.step_u
             stagger_v = row_idx * self.offset_v
 
             v_pos = j * params.step_v + stagger_v
