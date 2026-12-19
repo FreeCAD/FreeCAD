@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="64" height="64" viewBox="0 0 64 64">
+  <title>Total runout</title>
+  <g fill="none" stroke="#2e3436" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8,50 L22.98,25.91" stroke="#2e3436" stroke-width="4.5"/>
+    <path d="M31,13 L26.91,32.83 L15.02,25.44 Z" fill="#2e3436" stroke="#2e3436" stroke-width="1.2"/>
+    <path d="M33,50 L47.98,25.91" stroke="#2e3436" stroke-width="4.5"/>
+    <path d="M56,13 L51.91,32.83 L40.02,25.44 Z" fill="#2e3436" stroke="#2e3436" stroke-width="1.2"/>
+    <path d="M8,50 L33,50"/>
+  </g>
+</svg>

@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TechDrawGui::TaskGeomTolerance</class>
+ <widget class="QWidget" name="TechDrawGui::TaskGeomTolerance">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>300</width>
+    <height>340</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Geometric Tolerance</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="gbSymbol">
+     <property name="title">
+      <string>Tolerance Symbol</string>
+     </property>
+     <layout class="QGridLayout" name="symbolGridLayout">
+      <property name="horizontalSpacing">
+       <number>4</number>
+      </property>
+      <property name="verticalSpacing">
+       <number>4</number>
+      </property>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="gbValues">
+     <property name="title">
+      <string>Tolerance and Datums</string>
+     </property>
+     <layout class="QFormLayout" name="formLayoutValues">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblToleranceValue">
+        <property name="text">
+         <string>Tolerance value</string>
+        </property>
+        <property name="buddy">
+         <cstring>leToleranceValue</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="leToleranceValue">
+        <property name="toolTip">
+         <string>Specifies the geometric tolerance value</string>
+        </property>
+        <property name="clearButtonEnabled">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblDatumA">
+        <property name="text">
+         <string>Primary datum</string>
+        </property>
+        <property name="buddy">
+         <cstring>leDatumA</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="leDatumA">
+        <property name="toolTip">
+         <string>Specifies the primary datum reference</string>
+        </property>
+        <property name="clearButtonEnabled">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblDatumB">
+        <property name="text">
+         <string>Secondary datum</string>
+        </property>
+        <property name="buddy">
+         <cstring>leDatumB</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLineEdit" name="leDatumB">
+        <property name="toolTip">
+         <string>Specifies the secondary datum reference</string>
+        </property>
+        <property name="clearButtonEnabled">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="lblDatumC">
+        <property name="text">
+         <string>Tertiary datum</string>
+        </property>
+        <property name="buddy">
+         <cstring>leDatumC</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QLineEdit" name="leDatumC">
+        <property name="toolTip">
+         <string>Specifies the tertiary datum reference</string>
+        </property>
+        <property name="clearButtonEnabled">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="gbLeader">
+     <property name="title">
+      <string>Leader</string>
+     </property>
+     <layout class="QFormLayout" name="formLayoutLeader">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblLeaderShape">
+        <property name="text">
+         <string>Shape</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <layout class="QHBoxLayout" name="layoutLeaderShape">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QToolButton" name="btnLeaderStraight">
+          <property name="toolTip">
+           <string>Draws a straight leader line from the frame to the target</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="btnLeaderBent">
+          <property name="toolTip">
+           <string>Draws a bent leader line with a horizontal shoulder</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="btnLeaderPerpendicular">
+          <property name="toolTip">
+           <string>Draws a perpendicular leader line to the frame</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="spacerLeaderShape">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>10</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblLeaderSide">
+        <property name="text">
+         <string>Side</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="layoutLeaderSide">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QToolButton" name="btnLeaderLeft">
+          <property name="toolTip">
+           <string>Attaches the leader to the left side of the frame</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="btnLeaderRight">
+          <property name="toolTip">
+           <string>Attaches the leader to the right side of the frame</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="btnLeaderNearest">
+          <property name="toolTip">
+           <string>Attaches the leader to whichever side of the frame is nearest</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="spacerLeaderSide">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>10</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblEndType">
+        <property name="text">
+         <string>Arrowhead</string>
+        </property>
+        <property name="buddy">
+         <cstring>cbEndType</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QComboBox" name="cbEndType">
+        <property name="toolTip">
+         <string>Selects the terminator symbol at the leader tip</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="gbLeaderStyle">
+     <property name="title">
+      <string>Leader Style</string>
+     </property>
+     <layout class="QGridLayout" name="gridLeaderStyle" columnstretch="0,0,1">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblLeaderStyleIcon"/>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="lblLeaderStyle">
+        <property name="text">
+         <string>Style</string>
+        </property>
+        <property name="buddy">
+         <cstring>cbLeaderLineStyle</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QComboBox" name="cbLeaderLineStyle">
+        <property name="toolTip">
+         <string>Selects the dash pattern of the leader line</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblLeaderWidthIcon"/>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="lblLeaderWidth">
+        <property name="text">
+         <string>Thickness</string>
+        </property>
+        <property name="buddy">
+         <cstring>qsbLeaderLineWidth</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="Gui::QuantitySpinBox" name="qsbLeaderLineWidth">
+        <property name="toolTip">
+         <string>Specifies the stroke thickness of the leader line and arrowhead</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="gbFrameStyle">
+     <property name="title">
+      <string>Frame Style</string>
+     </property>
+     <layout class="QGridLayout" name="gridFrameStyle" columnstretch="0,0,1">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblFrameStyleIcon"/>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="lblFrameStyle">
+        <property name="text">
+         <string>Style</string>
+        </property>
+        <property name="buddy">
+         <cstring>cbFrameLineStyle</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QComboBox" name="cbFrameLineStyle">
+        <property name="toolTip">
+         <string>Selects the dash pattern of the feature control frame</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblFrameWidthIcon"/>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="lblFrameWidth">
+        <property name="text">
+         <string>Thickness</string>
+        </property>
+        <property name="buddy">
+         <cstring>qsbFrameLineWidth</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="Gui::QuantitySpinBox" name="qsbFrameLineWidth">
+        <property name="toolTip">
+         <string>Specifies the stroke thickness of the frame border, dividers, and symbol</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="gbText">
+     <property name="title">
+      <string>Text</string>
+     </property>
+     <layout class="QGridLayout" name="gridText" columnstretch="0,0,1">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblAngleIcon"/>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="lblFrameAngle">
+        <property name="text">
+         <string>Angle</string>
+        </property>
+        <property name="buddy">
+         <cstring>qsbFrameAngle</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="Gui::QuantitySpinBox" name="qsbFrameAngle">
+        <property name="toolTip">
+         <string>Specifies the counterclockwise rotation angle of the feature control frame</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="lblOrientation">
+        <property name="text">
+         <string>Orientation</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <layout class="QHBoxLayout" name="layoutOrientation">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QToolButton" name="btnFrameHorizontal">
+          <property name="toolTip">
+           <string>Sets the frame orientation to horizontal (0°)</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="btnFrameVertical">
+          <property name="toolTip">
+           <string>Sets the frame orientation to vertical (90°)</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="spacerOrientation">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>10</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="gbFormat">
+     <property name="title">
+      <string>Format</string>
+     </property>
+     <layout class="QFormLayout" name="formLayoutFormat">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblFont">
+        <property name="text">
+         <string>Font</string>
+        </property>
+        <property name="buddy">
+         <cstring>fcbFont</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QFontComboBox" name="fcbFont">
+        <property name="toolTip">
+         <string>Selects the font family for tolerance and datum text</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblFontSize">
+        <property name="text">
+         <string>Font size</string>
+        </property>
+        <property name="buddy">
+         <cstring>qsbFontSize</cstring>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="Gui::QuantitySpinBox" name="qsbFontSize">
+        <property name="toolTip">
+         <string>Specifies the height of tolerance and datum text</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>16</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Gui::QuantitySpinBox</class>
+   <extends>QWidget</extends>
+   <header>Gui/QuantitySpinBox.h</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>leToleranceValue</tabstop>
+  <tabstop>leDatumA</tabstop>
+  <tabstop>leDatumB</tabstop>
+  <tabstop>leDatumC</tabstop>
+  <tabstop>btnLeaderStraight</tabstop>
+  <tabstop>btnLeaderBent</tabstop>
+  <tabstop>btnLeaderPerpendicular</tabstop>
+  <tabstop>btnLeaderLeft</tabstop>
+  <tabstop>btnLeaderRight</tabstop>
+  <tabstop>btnLeaderNearest</tabstop>
+  <tabstop>cbEndType</tabstop>
+  <tabstop>cbLeaderLineStyle</tabstop>
+  <tabstop>qsbLeaderLineWidth</tabstop>
+  <tabstop>cbFrameLineStyle</tabstop>
+  <tabstop>qsbFrameLineWidth</tabstop>
+  <tabstop>qsbFrameAngle</tabstop>
+  <tabstop>btnFrameHorizontal</tabstop>
+  <tabstop>btnFrameVertical</tabstop>
+  <tabstop>fcbFont</tabstop>
+  <tabstop>qsbFontSize</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

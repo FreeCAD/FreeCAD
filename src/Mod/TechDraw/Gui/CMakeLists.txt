@@ -176,6 +176,9 @@ SET(TechDrawGui_SRCS
     TaskWeldingSymbol.ui
     TaskWeldingSymbol.cpp
     TaskWeldingSymbol.h
+    TaskGeomTolerance.ui
+    TaskGeomTolerance.cpp
+    TaskGeomTolerance.h
     TaskSurfaceFinishSymbols.ui
     TaskSurfaceFinishSymbols.cpp
     TaskSurfaceFinishSymbols.h
@@ -332,6 +335,8 @@ SET(TechDrawGuiView_SRCS
     QGIWeldSymbol.cpp
     QGITile.h
     QGITile.cpp
+    QGIGeomTolerance.h
+    QGIGeomTolerance.cpp
     QGIUserTypes.h
     TemplateTextField.cpp
     TemplateTextField.h
@@ -418,6 +423,8 @@ SET(TechDrawGuiViewProvider_SRCS
     ViewProviderTile.h
     ViewProviderWeld.cpp
     ViewProviderWeld.h
+    ViewProviderGeomTolerance.cpp
+    ViewProviderGeomTolerance.h
     ViewProviderCosmeticExtension.cpp
     ViewProviderCosmeticExtension.h
 )
