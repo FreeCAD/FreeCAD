@@ -36,6 +36,7 @@ import Path.Main.Job as PathJob
 import Path.Main.Stock as PathStock
 import Path.Main.Workplane as PathWorkplane
 import Path.Tool.Gui.Controller as PathToolControllerGui
+from Path.Tool.Gui.MaterialPicker import pickMaterial
 
 # Must stay an eager, top-level import (not lazy/local): importing this
 # module registers the document-load observer that prompts about stale
@@ -51,7 +52,6 @@ import os
 import traceback
 from PySide import QtWidgets
 
-import MatGui
 import Materials
 
 # lazily loaded modules
@@ -475,56 +475,6 @@ class ViewProvider:
 
     def _updateToolsFromLibraryTriggered(self, checked):
         PathUpdateToolsGui.update_tools_from_gui(self.obj)
-
-
-class MaterialDialog(QtWidgets.QDialog):
-    def __init__(self, parent=None, current_uuid=None):
-        super().__init__(parent)
-
-        self.setWindowTitle(translate("CAM_Job", "Assign Stock Material"))
-        self.uuid = current_uuid
-
-        self.materialTree = FreeCADGui.UiLoader().createWidget("MatGui::MaterialTreeWidget")
-        self.materialTreeWidget = MatGui.MaterialTreeWidget(self.materialTree)
-
-        material_filter = Materials.MaterialFilter()
-        material_filter.Name = "Machining Materials"
-        material_filter.RequiredModels = [Materials.UUIDs().Machinability]
-        self.materialTreeWidget.setFilter(material_filter)
-        self.materialTreeWidget.selectFilter("Machining Materials")
-
-        if current_uuid:
-            try:
-                self.materialTreeWidget.UUID = current_uuid
-            except Exception as e:
-                Path.Log.debug(f"Could not preselect material {current_uuid}: {e}")
-
-        # Create OK and Cancel buttons
-        self.okButton = QtWidgets.QPushButton("OK")
-        self.cancelButton = QtWidgets.QPushButton("Cancel")
-
-        # Connect buttons to their actions
-        self.okButton.clicked.connect(self.accept)
-        self.cancelButton.clicked.connect(self.reject)
-
-        # Layout setup
-        layout = QtWidgets.QVBoxLayout()
-        layout.addWidget(self.materialTree)
-
-        buttonLayout = QtWidgets.QHBoxLayout()
-        buttonLayout.addStretch()
-        buttonLayout.addWidget(self.okButton)
-        buttonLayout.addWidget(self.cancelButton)
-
-        layout.addLayout(buttonLayout)
-        self.setLayout(layout)
-        self.materialTree.onMaterial.connect(self.onMaterial)
-
-    def onMaterial(self, uuid):
-        try:
-            self.uuid = uuid
-        except Exception as e:
-            print(e)
 
 
 class StockEdit:
@@ -1028,12 +978,15 @@ class TaskPanel:
 
     def assignMaterial(self):
         current_uuid, _ = self._currentStockMaterial()
-        dialog = MaterialDialog(current_uuid=current_uuid)
-        result = dialog.exec_()
-
-        if result == QtWidgets.QDialog.Accepted and dialog.uuid is not None:
+        uuid = pickMaterial(
+            self.form,
+            [Materials.UUIDs().Machinability],
+            current_uuid,
+            translate("CAM_Job", "Assign Stock Material"),
+        )
+        if uuid is not None:
             material_manager = Materials.MaterialManager()
-            material = material_manager.getMaterial(dialog.uuid)
+            material = material_manager.getMaterial(uuid)
             self.obj.Stock.ShapeMaterial = material
             PathStock.ApplyStockViewDefaults(self.obj.Stock)
             self.updateMaterialLabel()
