@@ -1879,20 +1879,19 @@ int SketchObject::getSingleScaleDefiningConstraint() const
 
 const std::vector<std::map<int, Sketcher::PointPos>> SketchObject::getCoincidenceGroups()
 {
-    // this function is different from getDirectlyCoincidentPoints in that:
-    // - getDirectlyCoincidentPoints only considers direct coincidence (the points that are linked via a
-    // single coincidence)
-    // - this function provides an array of maps of points, each map containing the points that are
-    // coincident by virtue
-    //   of any number of interrelated coincidence constraints (if coincidence 1-2 and coincidence
-    //   2-3, {1,2,3} are in that set)
+    // Returns groups across the entire sketch by following chains of coincidence and
+    // endpoint tangency constraints. getCommonCoincidentPoints queries the
+    // connections between two particular geometries and supports additional filters.
 
     const std::vector<Sketcher::Constraint*>& vals = Constraints.getValues();
 
     std::vector<std::map<int, Sketcher::PointPos>> coincidenttree;
     // push the constraints
     for (const auto& constr : vals) {
-        if (constr->Type != Sketcher::Coincident) {
+        if (constr->Type != Sketcher::Coincident
+            && !(constr->Type == Sketcher::Tangent
+             && (constr->FirstPos == PointPos::start || constr->FirstPos == PointPos::end)
+             && (constr->SecondPos == PointPos::start || constr->SecondPos == PointPos::end))) {
             continue;
         }
 
@@ -2047,48 +2046,185 @@ void SketchObject::getDirectlyCoincidentPoints(int VertexId, std::vector<int>& G
     getDirectlyCoincidentPoints(GeoId, PosId, GeoIdList, PosIdList);
 }
 
-int SketchObject::getDirectlyCoincidentPoints(
+int SketchObject::getCommonCoincidentPoints(
     const int GeoId1,
     const int GeoId2,
     std::vector<int>& GeoIds3,
     std::vector<PointPos>& PosIds3,
     bool includePointOnObject,
+    bool includeTangencies,
     bool verticesOnly,
     bool ignoreMidPoint
 ) const
 {
-    std::vector<int> constraints;
-    getConstraintIndices(GeoId1, constraints);
+    using Point = std::pair<int, PointPos>;
 
-    for (auto idx : constraints) {
-        const auto* con = Constraints.getValues()[idx];
+    enum class Connection {
+        None,
+        Coincident,
+        PointOnObject
+    };
 
-        if (!con->involvesGeoId(GeoId2)) {
+    const auto& allConstraints = Constraints.getValues();
+
+    std::map<int, std::vector<int>> constraintIndices;
+
+    auto getIndices = [&](int geoId) -> const std::vector<int>& {
+        auto [it, inserted] = constraintIndices.try_emplace(geoId);
+        if (inserted) {
+            getConstraintIndices(geoId, it->second);
+        }
+        return it->second;
+    };
+
+    auto isEndpoint = [](PointPos pos) {
+        return pos == PointPos::start || pos == PointPos::end;
+    };
+
+    auto getConnection = [&](const auto* con) {
+        const auto first = con->getElement(0);
+        const auto second = con->getElement(1);
+
+        if (ignoreMidPoint
+            && (first.Pos == PointPos::mid
+                || second.Pos == PointPos::mid
+                || con->getElement(2).Pos == PointPos::mid)) {
+            return Connection::None;
+        }
+
+        if (con->Type == ConstraintType::Coincident) {
+            return Connection::Coincident;
+        }
+
+        if (includeTangencies
+            && con->Type == ConstraintType::Tangent
+            && isEndpoint(first.Pos)
+            && isEndpoint(second.Pos)) {
+            return Connection::Coincident;
+        }
+
+        if (includePointOnObject
+            && con->Type == ConstraintType::PointOnObject) {
+            return Connection::PointOnObject;
+        }
+
+        return Connection::None;
+    };
+
+    auto append = [&](const Point& point) {
+        GeoIds3.push_back(point.first);
+        PosIds3.push_back(point.second);
+    };
+
+    std::set<Point> roots;
+
+    for (auto idx : getIndices(GeoId1)) {
+        const auto* con = allConstraints[idx];
+        const auto first = con->getElement(0);
+        const auto second = con->getElement(1);
+
+        switch (getConnection(con)) {
+            case Connection::Coincident:
+                if (first.GeoId == GeoId1) {
+                    roots.emplace(first.GeoId, first.Pos);
+                }
+                if (second.GeoId == GeoId1) {
+                    roots.emplace(second.GeoId, second.Pos);
+                }
+                break;
+
+            case Connection::PointOnObject:
+                if (first.GeoId == GeoId1 || second.GeoId == GeoId1) {
+                    roots.emplace(first.GeoId, first.Pos);
+                }
+                break;
+
+            case Connection::None:
+                break;
+        }
+    }
+
+    std::set<Point> visited;
+
+    for (const auto& root : roots) {
+        if (visited.count(root)) {
             continue;
         }
 
-        if (ignoreMidPoint && (con->getElement(0).Pos == PointPos::mid || con->getElement(1).Pos == PointPos::mid || con->getElement(2).Pos == PointPos::mid)) {
+        std::vector<Point> pending {root};
+
+        std::set<PointPos> positions1;
+        std::set<PointPos> positions2;
+        std::set<int> onObjects;
+
+        while (!pending.empty()) {
+            const auto point = pending.back();
+            pending.pop_back();
+
+            if (!visited.insert(point).second) {
+                continue;
+            }
+
+            if (point.first == GeoId1) {
+                positions1.insert(point.second);
+            }
+            if (point.first == GeoId2) {
+                positions2.insert(point.second);
+            }
+
+            for (auto idx : getIndices(point.first)) {
+                const auto* con = allConstraints[idx];
+
+                const auto first = con->getElement(0);
+                const auto second = con->getElement(1);
+
+                const Point a {first.GeoId, first.Pos};
+                const Point b {second.GeoId, second.Pos};
+
+                switch (getConnection(con)) {
+                    case Connection::Coincident:
+                        if (a == point) {
+                            pending.push_back(b);
+                        }
+                        else if (b == point) {
+                            pending.push_back(a);
+                        }
+                        break;
+
+                    case Connection::PointOnObject:
+                        if (a == point) {
+                            onObjects.insert(b.first);
+                        }
+                        break;
+
+                    case Connection::None:
+                        break;
+                }
+            }
+        }
+
+        const bool belongsToFirst = !positions1.empty() || onObjects.count(GeoId1);
+        const bool belongsToSecond = !positions2.empty() || onObjects.count(GeoId2);
+
+        if (!belongsToFirst || !belongsToSecond) {
             continue;
         }
 
-        if (con->Type == Sketcher::ConstraintType::Coincident) {
-            if (con->getElement(0).GeoId == GeoId1) {
-                GeoIds3.push_back(con->getElement(0).GeoId);
-                PosIds3.push_back(con->getElement(0).Pos);
+        if (!positions1.empty()) {
+            for (auto pos : positions1) {
+                append({GeoId1, pos});
             }
-            else {
-                GeoIds3.push_back(con->getElement(1).GeoId);
-                PosIds3.push_back(con->getElement(1).Pos);
+        }
+        else if (!verticesOnly) {
+            append({GeoId1, PointPos::none});
+        }
+        else if (!positions2.empty()) {
+            for (auto pos : positions2) {
+                append({GeoId2, pos});
             }
-        } else if (includePointOnObject && con->Type == Sketcher::ConstraintType::PointOnObject) {
-            if (con->getElement(0).GeoId == GeoId1 || (con->getElement(1).Pos == Sketcher::PointPos::none && verticesOnly)) {
-                GeoIds3.push_back(con->getElement(0).GeoId);
-                PosIds3.push_back(con->getElement(0).Pos);
-            }
-            else {
-                GeoIds3.push_back(con->getElement(1).GeoId);
-                PosIds3.push_back(con->getElement(1).Pos);
-            }
+        }
+        else {
+            append(root);
         }
     }
 
@@ -2119,6 +2255,7 @@ bool SketchObject::arePointsCoincident(int GeoId1, PointPos PosId1, int GeoId2, 
 
     return false;
 }
+
 bool SketchObject::hasBlockConstraint() const
 {
     return std::ranges::any_of(Constraints.getValues(), [](auto& c) {
