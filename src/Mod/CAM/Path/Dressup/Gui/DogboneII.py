@@ -316,8 +316,6 @@ def Create(base, name="DressupDogbone"):
     Create(obj, name='DressupDogbone')… dresses the given Path.Op.Profile object with dogbones.
     """
     obj = DogboneII.Create(base, name)
-    job = PathUtils.findParentJob(base)
-    job.Proxy.addOperation(obj, base)
 
     if FreeCAD.GuiUp:
         obj.ViewObject.Proxy = ViewProviderDressup(obj.ViewObject)

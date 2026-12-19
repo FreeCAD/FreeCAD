@@ -306,7 +306,7 @@ class CommandPathDressup:
         )
         FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
         FreeCADGui.doCommand("job = PathScripts.PathUtils.findParentJob(base)")
-        FreeCADGui.doCommand("job.Proxy.addOperation(obj, base)")
+        FreeCADGui.doCommand("job.Proxy.addOperation(obj, base, True)")
         FreeCADGui.doCommand("Path.Dressup.Gui.AxisMap.ObjectDressup(obj)")
         FreeCADGui.doCommand("obj.Base = base")
         FreeCADGui.doCommand("Path.Dressup.Gui.AxisMap.ViewProviderDressup(obj.ViewObject)")
