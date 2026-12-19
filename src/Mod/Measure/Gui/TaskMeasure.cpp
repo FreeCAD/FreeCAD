@@ -129,6 +129,7 @@ QString preferredUnitForMeasureType(const App::MeasureType* measureType)
 }  // namespace
 
 TaskMeasure::TaskMeasure()
+    : mTargetDoc(Gui::Application::Instance->activeDocument())
 {
     auto taskbox = new Gui::TaskView::TaskBox(
         Gui::BitmapFactory().pixmap("umf-measurement"),
@@ -235,8 +236,7 @@ TaskMeasure::TaskMeasure()
         });
     }
 
-    if (auto* doc = Gui::Application::Instance->activeDocument()) {
-        mTargetDoc = doc;
+    if (!mTargetDoc.expired()) {
         mTargetDoc->openCommand("Add Measurement");
     }
 
@@ -550,7 +550,7 @@ bool TaskMeasure::apply(bool reset)
     }
 
     // Commit transaction
-    if (mTargetDoc) {
+    if (!mTargetDoc.expired()) {
         mTargetDoc->commitCommand();
         mTargetDoc->openCommand("Add Measurement");
     }
@@ -563,7 +563,7 @@ bool TaskMeasure::reject()
 
     // Commit after removing the preview measurement so only intended changes (sector flip)
     // remain in the document transaction.
-    if (mTargetDoc) {
+    if (!mTargetDoc.expired()) {
         mTargetDoc->commitCommand();
     }
     closeDialog();
