@@ -1754,9 +1754,12 @@ if FreeCAD.GuiUp:
                         )
 
                     if targets:
+                        import Draft
+
                         for base in targets:
                             new_obj = Arch.makeCovering(base)
                             self.template.apply_to(new_obj)
+                            Draft.autogroup(new_obj)
 
                     self._save_user_preferences()
 

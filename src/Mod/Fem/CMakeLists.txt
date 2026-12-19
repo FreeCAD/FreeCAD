@@ -512,6 +512,7 @@ SET(FemTestsGMSH_SRCS
     femtest/data/gmsh/Cube_Volume.vtk
     femtest/data/gmsh/Wedge_Volume_Recombined.vtk
     femtest/data/gmsh/Wedge_Volume_Mixed.vtk
+    femtest/data/gmsh/Wedge_Volume_Mixed_Prisms.vtu
     femtest/data/gmsh/Wedge_Volume.vtk
     femtest/data/gmsh/Multiface_Surface_Oriented_Bumped.vtk
     femtest/data/gmsh/Multiface_Surface_Oriented.vtk

@@ -182,7 +182,7 @@ def _param_observer_callback_snapwidget():
     # import has to happen here to avoid circular imports
     from draftutils import init_draft_statusbar
 
-    if Gui.activeWorkbench().name() == "DraftWorkbench":
+    if Gui.activeWorkbench().name() in ("BIMWorkbench", "DraftWorkbench"):
         init_draft_statusbar.hide_draft_statusbar()
         init_draft_statusbar.show_draft_statusbar()
 
@@ -191,7 +191,7 @@ def _param_observer_callback_scalewidget():
     # import has to happen here to avoid circular imports
     from draftutils import init_draft_statusbar
 
-    if Gui.activeWorkbench().name() == "DraftWorkbench":
+    if Gui.activeWorkbench().name() in ("BIMWorkbench", "DraftWorkbench"):
         init_draft_statusbar.hide_draft_statusbar()
         init_draft_statusbar.show_draft_statusbar()
 
@@ -638,9 +638,11 @@ def _get_param_dictionary():
         "ScheduleDialogWidth":         ("int",       300),
         "BeamHeight":                  ("float",     100.0),
         "BeamLength":                  ("float",     1000.0),
+        "BeamPreset":                  ("string",    ""),
         "BeamWidth":                   ("float",     100.0),
         "ColumnHeight":                ("float",     1000.0),
         "ColumnLength":                ("float",     100.0),
+        "ColumnPreset":                ("string",    ""),
         "ColumnWidth":                 ("float",     100.0),
         "StructureHeight":             ("float",     1000.0),
         "StructureLength":             ("float",     100.0),

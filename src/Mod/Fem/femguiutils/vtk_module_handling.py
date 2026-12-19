@@ -59,8 +59,8 @@ __user_input_received = False
 def vtk_module_compatible(folder: str):
     import os
     import subprocess
-    import sys
     from pathlib import Path
+    import FreeCAD
 
     script = Path(__file__).with_name("vtk_module_compatibility_check.py")
     environment = os.environ.copy()
@@ -69,7 +69,9 @@ def vtk_module_compatible(folder: str):
     # Try to initialize the VTK library in a subprocess, because it cannot be unloaded
     # after it has been initialized due to persistent state like template overrides (9.7+)
     try:
-        result = subprocess.run([sys.executable, "-c", script], env=environment, check=False)
+        result = subprocess.run(
+            [FreeCAD.getFreeCADExecutable(), "-c", script], env=environment, check=False
+        )
     except OSError:
         return False
 
