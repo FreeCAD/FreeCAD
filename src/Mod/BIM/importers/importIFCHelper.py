@@ -209,7 +209,8 @@ def getGeomSettings(preferences):
         settings.set(settings.SEW_SHELLS, True)
     else:
         # IfcOpenShell 0.8
-        settings.set("ITERATOR_OUTPUT", ifcopenshell.ifcopenshell_wrapper.SERIALIZED)
+        settings.set(settings.ITERATOR_OUTPUT, ifcopenshell.ifcopenshell_wrapper.SERIALIZED)
+        settings.set(settings.REORIENT_SHELLS, True)
     settings.set(settings.USE_WORLD_COORDS, True)
     if preferences["SEPARATE_OPENINGS"]:
         settings.set(settings.DISABLE_OPENING_SUBTRACTIONS, True)
