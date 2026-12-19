@@ -287,12 +287,16 @@ bool ApplicationDirectories::startSafeMode(std::map<std::string,std::string>& mC
 {
     SafeMode::StartSafeMode();
     if (SafeMode::SafeModeEnabled()) {
-        _userAppData = mConfig["UserAppData"];
-        _userConfig = mConfig["UserConfigPath"];
-        _userCache = mConfig["UserCachePath"];
-        _temp = mConfig["AppTempPath"];
-        _userMacro = mConfig["UserMacroPath"];
-        _userHome = mConfig["UserHomePath"];
+        const auto toPath = [&mConfig](const char* key) {
+            fs::path path = Base::FileInfo::stringToPath(mConfig[key]);
+            return path.has_filename() ? path : path.parent_path();
+        };
+        _userAppData = toPath("UserAppData");
+        _userConfig = toPath("UserConfigPath");
+        _userCache = toPath("UserCachePath");
+        _temp = toPath("AppTempPath");
+        _userMacro = toPath("UserMacroPath");
+        _userHome = toPath("UserHomePath");
         _usingCustomDirectories = true;
         return true;
     }
