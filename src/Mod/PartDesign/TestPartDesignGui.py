@@ -424,6 +424,15 @@ class CreateBody(unittest.TestCase):
 class TestFeaturePreview(unittest.TestCase):
     """Preview updates requested by the task panel of a feature."""
 
+    class PreviewCounter:
+        def __init__(self, feature):
+            self.feature = feature
+            self.count = 0
+
+        def slotChangedObject(self, obj, prop):
+            if obj == self.feature and prop == "PreviewShape":
+                self.count += 1
+
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignFeaturePreview")
         body = self.Doc.addObject("PartDesign::Body", "Body")
@@ -437,6 +446,22 @@ class TestFeaturePreview(unittest.TestCase):
     def tearDown(self):
         FreeCADGui.Control.closeDialog()
         FreeCAD.closeDocument(self.Doc.Name)
+
+    def testParameterChangeComputesPreviewOnce(self):
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        edit = FreeCADGui.getMainWindow().findChild(QtGui.QWidget, "lengthEdit")
+        self.assertIsNotNone(edit)
+
+        counter = self.PreviewCounter(self.Pad)
+        FreeCAD.addDocumentObserver(counter)
+        self.addCleanup(FreeCAD.removeDocumentObserver, counter)
+        edit.setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+
+        self.assertAlmostEqual(self.Pad.Length.Value, 20)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
+        self.assertEqual(counter.count, 1)
 
     def testParameterChangeDuringRecompute(self):
         """The older of two nested recomputes must not determine the result."""

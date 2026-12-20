@@ -300,7 +300,8 @@ void ViewProvider::recomputeFeatureAndPreview()
         if (isRecomputeRequested) {
             continue;  // the preview would be outdated as well
         }
-        feature->recomputePreview();
+        feature->invalidatePreview();
+        feature->updatePreview();
     }
 }
 
