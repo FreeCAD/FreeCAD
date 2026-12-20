@@ -1,12 +1,13 @@
 add_library(FreeCADGui SHARED)
 
-find_package(Microsoft.GSL)
-if( Microsoft.GSL_FOUND )
-    message( STATUS "Found Microsoft.GSL: version ${Microsoft.GSL_VERSION}" )
-else()
-    message( SEND_ERROR "The C++ Guidelines Support Library (GSL) submodule is not available. Please run git submodule update --init" )
-endif()
-
+if(MSVC)
+    find_package(Microsoft.GSL)
+    if( Microsoft.GSL_FOUND )
+        message( STATUS "Found Microsoft.GSL: version ${Microsoft.GSL_VERSION}" )
+    else()
+        message( SEND_ERROR "The C++ Guidelines Support Library (GSL) submodule is not available. Please run git submodule update --init" )
+    endif()
+endif(MSVC)
 
 add_subdirectory(Stylesheets)
 add_subdirectory(PreferencePacks)
