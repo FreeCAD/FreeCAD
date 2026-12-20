@@ -21,8 +21,10 @@
 
 import Arch
 import ArchSectionPlane
+import ArchVRM
 import Draft
 import Part
+import WorkingPlane
 import os
 import FreeCAD as App
 from bimtests import TestArchBase
@@ -251,3 +253,21 @@ class TestArchSectionPlane(TestArchBase.TestArchBase):
 
         cutvolume = Arch.getCutVolume(above, [box], depth=15)[1]
         self.assertAlmostEqual(box.cut(cutvolume).Volume, 500)
+
+    def testSolidRendererKeepsSeparateFaces(self):
+        """Faces that do not overlap any other face are drawn too."""
+
+        def draw(*positions):
+            renderer = ArchVRM.Renderer(WorkingPlane.PlaneBase())
+            renderer.addShapes([Part.makeBox(8, 8, 1, App.Vector(pos)) for pos in positions])
+            renderer.sort()
+            return [face[0].CenterOfMass.z for face in renderer.faces]
+
+        self.assertEqual(draw((0, 0, 0), (20, 0, 0), (40, 0, 0)), [1, 1, 1])
+
+        order = draw((4, 4, 5), (0, 0, 0), (40, 0, 8))
+        self.assertEqual(sorted(order), [1, 6, 9])
+        self.assertLess(order.index(1), order.index(6))
+
+        stacks = [(20 * i, 0, z) for i in range(40) for z in (5, 0)]
+        self.assertEqual(len(draw(*stacks)), 80)
