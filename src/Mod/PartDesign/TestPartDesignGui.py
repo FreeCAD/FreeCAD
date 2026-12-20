@@ -494,6 +494,37 @@ class TestFeaturePreview(unittest.TestCase):
         self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 30, places=3)
         self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 30, places=3)
 
+    def startCounting(self):
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        counter = self.PreviewCounter(self.Pad)
+        FreeCAD.addDocumentObserver(counter)
+        self.addCleanup(FreeCAD.removeDocumentObserver, counter)
+        return counter
+
+    def testUnlockAfterLeakedProgressIndicator(self):
+        counter = self.startCounting()
+        progress = FreeCAD.Base.ProgressIndicator()
+        self.addCleanup(progress.stop)
+        progress.start("never stopped", 100)
+        self.Pad.Length = 20
+        FreeCADGui.updateGui()
+        self.assertEqual(counter.count, 0)
+
+        window = FreeCADGui.getMainWindow()
+        # the unlock requires many events without any progress
+        receiver = QtCore.QObject()
+        for _ in range(60):
+            QApplication.sendEvent(receiver, QtCore.QEvent(QtCore.QEvent.User))
+        QApplication.sendEvent(
+            window,
+            QtGui.QKeyEvent(
+                QtCore.QEvent.KeyPress, QtCore.Qt.Key_Escape, QtCore.Qt.ControlModifier
+            ),
+        )
+        FreeCADGui.updateGui()
+        self.assertEqual(counter.count, 1)
+
 
 class TestSpinBoxDuringOperation(unittest.TestCase):
     """Input of a spin box that is delivered while an operation is running."""

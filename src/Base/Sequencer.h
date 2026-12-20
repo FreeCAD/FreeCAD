@@ -159,6 +159,13 @@ public:
      */
     static fastsignals::signal<void()>& signalFinished();
 
+    /**
+     * Ends the running operation from outside, for the case that its launcher was leaked and
+     * would never end it. The launcher has no effect anymore. Must only be called by the thread
+     * that runs the operation.
+     */
+    void forceStop();
+
     /// Check if the  operation is aborted by user
     virtual void checkAbort()
     {}

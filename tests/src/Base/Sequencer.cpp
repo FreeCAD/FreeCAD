@@ -211,3 +211,26 @@ TEST(Sequencer, finishedIsSignaledOnceAfterOutermostOperation)
     EXPECT_EQ(finished, 1);
     EXPECT_FALSE(running);
 }
+
+TEST(Sequencer, forceStopEndsOperationOfLeakedLauncher)
+{
+    Base::EmptySequencer sequencer;
+    int finished = 0;
+    fastsignals::scoped_connection connection = Base::SequencerBase::signalFinished().connect([&] {
+        ++finished;
+    });
+
+    sequencer.forceStop();
+    EXPECT_EQ(finished, 0);
+    {
+        Base::SequencerLauncher leaked("leaked", 10);
+        sequencer.forceStop();
+        EXPECT_FALSE(sequencer.isRunning());
+        EXPECT_EQ(finished, 1);
+
+        Base::SequencerLauncher next("next", 10);
+        EXPECT_TRUE(sequencer.isRunning());
+    }
+    EXPECT_FALSE(sequencer.isRunning());
+    EXPECT_EQ(finished, 2);
+}

@@ -189,6 +189,16 @@ fastsignals::signal<void()>& SequencerBase::signalFinished()
     return signal;
 }
 
+void SequencerBase::forceStop()
+{
+    if (!isRunning()) {
+        return;
+    }
+    stop();
+    SequencerP::_topLauncher = nullptr;
+    signalFinished()();
+}
+
 void SequencerBase::tryToCancel()
 {
     this->_bCanceled = true;

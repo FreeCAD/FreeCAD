@@ -691,7 +691,12 @@ bool ProgressBar::eventFilter(QObject* o, QEvent* e)
                         // tries to unlock the application if it hangs (probably due to incorrect
                         // usage of Base::Sequencer)
                         if (ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier)) {
-                            sequencer->resetData();
+                            if (sequencer->d->waitCursor) {
+                                sequencer->forceStop();
+                            }
+                            else {
+                                sequencer->resetData();
+                            }
                             return true;
                         }
                     }
