@@ -421,6 +421,96 @@ class CreateBody(unittest.TestCase):
 #       FreeCAD.closeDocument("SketchGuiTest")
 
 
+class TestSpinBoxDuringOperation(unittest.TestCase):
+    """Input of a spin box that is delivered while an operation is running."""
+
+    def setUp(self):
+        self.box = QtGui.QSpinBox()
+        self.box.resize(200, 40)
+        self.box.setRange(0, 1000)
+        self.box.show()
+        self.addCleanup(self.box.deleteLater)
+        FreeCADGui.updateGui()
+
+    def send(self, event):
+        QApplication.sendEvent(self.box, event)
+
+    def arrowEvent(self, kind, buttons):
+        option = QtGui.QStyleOptionSpinBox()
+        self.box.initStyleOption(option)
+        rect = self.box.style().subControlRect(
+            QtGui.QStyle.CC_SpinBox, option, QtGui.QStyle.SC_SpinBoxUp, self.box
+        )
+        return QtGui.QMouseEvent(
+            kind,
+            QtCore.QPointF(rect.center()),
+            QtCore.QPointF(self.box.mapToGlobal(rect.center())),
+            QtCore.Qt.LeftButton,
+            buttons,
+            QtCore.Qt.NoModifier,
+        )
+
+    def press(self):
+        self.send(self.arrowEvent(QtCore.QEvent.MouseButtonPress, QtCore.Qt.LeftButton))
+
+    def release(self):
+        self.send(self.arrowEvent(QtCore.QEvent.MouseButtonRelease, QtCore.Qt.NoButton))
+
+    def wheel(self):
+        pos = QtCore.QPointF(self.box.rect().center())
+        self.send(
+            QtGui.QWheelEvent(
+                pos,
+                QtCore.QPointF(self.box.mapToGlobal(pos.toPoint())),
+                QtCore.QPoint(0, 0),
+                QtCore.QPoint(0, 120),
+                QtCore.Qt.NoButton,
+                QtCore.Qt.NoModifier,
+                QtCore.Qt.NoScrollPhase,
+                False,
+            )
+        )
+
+    def wait(self, ms):
+        loop = QtCore.QEventLoop()
+        QtCore.QTimer.singleShot(ms, loop.quit)
+        loop.exec_()
+
+    def runOperation(self, action):
+        progress = FreeCAD.Base.ProgressIndicator()
+        progress.start("operation", 100)
+        try:
+            action()
+        finally:
+            progress.stop()
+
+    def testReleaseEndsStepping(self):
+        self.press()
+        self.assertEqual(self.box.value(), 1)
+        self.runOperation(self.release)
+        self.wait(1000)
+        self.assertEqual(self.box.value(), 1)
+
+    def testHeldButtonDoesNotStepDuringOperation(self):
+        self.press()
+        self.runOperation(lambda: self.wait(1000))
+        self.assertEqual(self.box.value(), 1)
+        self.wait(1000)
+        self.assertGreater(self.box.value(), 1)  # continues after the operation
+        self.release()
+
+    def testWheelIsIgnoredDuringOperation(self):
+        # the wheel is ignored anyway without the focus
+        self.box.activateWindow()
+        self.box.setFocus()
+        FreeCADGui.updateGui()
+        self.assertTrue(self.box.hasFocus())
+        self.runOperation(self.wheel)
+        self.assertEqual(self.box.value(), 0)
+        self.wheel()
+        self.assertEqual(self.box.value(), 1)
+
+
 class TestShapeBinder(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("PartDesignTestShapeBinder")

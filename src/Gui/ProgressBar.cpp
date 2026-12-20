@@ -21,6 +21,7 @@
  ***************************************************************************/
 
 
+#include <QAbstractSpinBox>
 #include <QApplication>
 #include <QElapsedTimer>
 #include <QKeyEvent>
@@ -675,6 +676,10 @@ bool ProgressBar::eventFilter(QObject* o, QEvent* e)
         }
 
         // main thread
+        if (WaitCursor::isSpinBoxRelease(o, e)) {
+            return QProgressBar::eventFilter(o, e);
+        }
+
         switch (e->type()) {
             // check for ESC
             case QEvent::KeyPress: {
@@ -716,6 +721,16 @@ bool ProgressBar::eventFilter(QObject* o, QEvent* e)
             case QEvent::NativeGesture:
             case QEvent::ContextMenu: {
                 if (!d->isModalDialog(o)) {
+                    return true;
+                }
+            } break;
+
+            // A step of a spin box usually starts another operation, which must not happen within
+            // the running one. A timer that is still needed fires again.
+            case QEvent::Wheel:
+            case QEvent::Timer: {
+                if (qobject_cast<QAbstractSpinBox*>(o) && !d->isModalDialog(o)) {
+                    e->accept();  // do not pass the wheel event on to the parent
                     return true;
                 }
             } break;

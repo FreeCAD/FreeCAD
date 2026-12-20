@@ -22,8 +22,10 @@
 
 #include <FCConfig.h>
 
+#include <QAbstractSpinBox>
 #include <QApplication>
 #include <QMessageBox>
+#include <QMouseEvent>
 #include <QProgressDialog>
 #include <QWindow>
 #ifdef FC_OS_WIN32
@@ -126,6 +128,9 @@ bool WaitCursorP::eventFilter(QObject* o, QEvent* e)
 {
     // Note: This might cause problems when we want to open a modal dialog at the lifetime
     // of a WaitCursor instance because the incoming events are still filtered.
+    if (WaitCursor::isSpinBoxRelease(o, e)) {
+        return false;
+    }
     if (e->type() == QEvent::KeyPress || e->type() == QEvent::KeyRelease) {
         if (isModalDialog(o)) {
             return false;
@@ -208,4 +213,18 @@ void WaitCursor::resume()
     // Calling setBusy(true) will set the wait cursor and reinstall the event filter.
     // The WaitCursorP's internal state `isOn` correctly handles this call.
     WaitCursorP::getInstance()->setBusy(true);
+}
+
+bool WaitCursor::isSpinBoxRelease(const QObject* receiver, const QEvent* event)
+{
+    if (event->type() == QEvent::MouseButtonRelease) {
+        if (static_cast<const QMouseEvent*>(event)->button() != Qt::LeftButton) {
+            return false;
+        }
+    }
+    else if (event->type() != QEvent::KeyRelease) {
+        return false;
+    }
+
+    return receiver->isWindowType() || qobject_cast<const QAbstractSpinBox*>(receiver);
 }
