@@ -502,6 +502,22 @@ class TestFeaturePreview(unittest.TestCase):
         self.addCleanup(FreeCAD.removeDocumentObserver, counter)
         return counter
 
+    def testHiddenPreviewIsNotComputed(self):
+        counter = self.startCounting()
+        window = FreeCADGui.getMainWindow()
+        box = window.findChild(QtGui.QCheckBox, "showTransparentPreviewCheckBox")
+        edit = window.findChild(QtGui.QWidget, "lengthEdit")
+
+        box.setChecked(False)
+        edit.setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 20, places=3)
+        self.assertEqual(counter.count, 0)
+
+        box.setChecked(True)
+        self.assertEqual(counter.count, 1)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 20, places=3)
+
     def testPendingPreviewIsDroppedWhenSwitchedOff(self):
         counter = self.startCounting()
         self.Pad.Length = 20

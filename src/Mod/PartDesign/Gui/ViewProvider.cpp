@@ -25,6 +25,8 @@
 #include <cassert>
 #include <utility>
 
+#include <Standard_Failure.hxx>
+
 #include <QMessageBox>
 #include <QAction>
 #include <QMenu>
@@ -32,6 +34,7 @@
 #include <Inventor/nodes/SoPickStyle.h>
 #include <BRep_Builder.hxx>
 
+#include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/ServiceProvider.h>
 #include <Base/Tools.h>
@@ -301,7 +304,17 @@ void ViewProvider::recomputeFeatureAndPreview()
             continue;  // the preview would be outdated as well
         }
         feature->invalidatePreview();
-        feature->updatePreview();
+        if (isPreviewEnabled()) {  // otherwise it is computed when it is switched on
+            try {
+                feature->updatePreview();
+            }
+            catch (const Base::Exception& e) {
+                e.reportException();
+            }
+            catch (const Standard_Failure& e) {
+                Base::Console().error("Preview failed: {}\n", e.GetMessageString());
+            }
+        }
     }
 }
 
