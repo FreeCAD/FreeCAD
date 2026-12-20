@@ -25,6 +25,7 @@
 #include "StringHasherPy.h"
 #include "StringHasherPy.cpp"
 #include <Base/PyWrapParseTupleAndKeywords.h>
+#include <Base/Base64.h>
 
 using namespace App;
 
@@ -99,11 +100,11 @@ PyObject* StringHasherPy::getID(PyObject* args)
                 return nullptr;  // e.g. a lone surrogate, the Python error is set
             }
             std::string txt = utf8;
-            QByteArray data;
             StringIDRef sid;
             if (PyObject_IsTrue(base64)) {
-                data = QByteArray::fromBase64(QByteArray::fromRawData(txt.c_str(), txt.size()));
-                sid = getStringHasherPtr()->getID(data, StringHasher::Option::Binary);
+                const std::string decoded = Base::base64_decode_lenient(txt);
+                sid = getStringHasherPtr()->getID(Base::asBytes(decoded),
+                                                  StringHasher::Option::Binary);
             }
             else {
                 sid = getStringHasherPtr()->getID(txt.c_str(), txt.size());
