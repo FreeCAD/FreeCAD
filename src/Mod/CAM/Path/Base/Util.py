@@ -112,7 +112,7 @@ def isValidBaseObject(obj):
         Path.Log.debug(f"{obj.Label} is blacklisted ({obj.TypeId})")
         return False
     if hasattr(obj, "Sheets") or hasattr(obj, "TagText"):  # Arch.Panels and Arch.PanelCut
-        Path.Log.debug(f"{obj.TypeId} is not an Arch.Panel")
+        Path.Log.debug(f"{obj.Label} is not an Arch.Panel")
         return False
     import Part
 
@@ -458,12 +458,7 @@ def getPathWithPlacement(pathobj):
     to the obj's path
     """
 
-    if pathobj.Path is None:
-        return pathobj.Path
-
-    # check for no placement or placement POS=(0,0,0), Yaw-Pitch-Roll=(0,0,0)
-    # isIdentity() returns True if the placement has no displacement and no rotation
-    if not hasattr(pathobj, "Placement") or pathobj.Placement.isIdentity():
+    if pathobj.Path is None or not hasattr(pathobj, "Placement"):
         return pathobj.Path
 
     return applyPlacementToPath(pathobj.Placement, pathobj.Path)
@@ -474,6 +469,8 @@ def applyPlacementToPath(placement, path):
     Applies the rotation, and then position of the placement to path. GCODE_NOT_PATH_POINTS are
     left as they are, and in G91 a move's words are distances, which turn but do not shift.
     """
+    if placement.isIdentity(1e-9):
+        return path
 
     commands = []
     currX = 0

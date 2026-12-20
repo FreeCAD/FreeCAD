@@ -2765,8 +2765,7 @@ class PostProcessor:
                     to_machine = FreeCAD.Placement(
                         FreeCAD.Vector(0, 0, 0), machine_rotation
                     ).multiply(placement)
-                    if not to_machine.isIdentity(1e-9):
-                        item.path = PathUtil.applyPlacementToPath(to_machine, item.path)
+                    item.path = PathUtil.applyPlacementToPath(to_machine, item.path)
                 new_items.append(item)
 
             if declared:
@@ -4638,8 +4637,7 @@ class WrapperPost(PostProcessor):
                 if item.item_type != "operation" or item.source is None:
                     continue
                 placement = _program_placement(job, item.source)
-                if not placement.isIdentity(1e-9):
-                    item.path = PathUtil.applyPlacementToPath(placement, item.path)
+                item.path = PathUtil.applyPlacementToPath(placement, item.path)
                 # placed, even where the zero cancels its Placement: the script is not to apply it
                 item.data["placed"] = True
 
