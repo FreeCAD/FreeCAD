@@ -502,6 +502,14 @@ class TestFeaturePreview(unittest.TestCase):
         self.addCleanup(FreeCAD.removeDocumentObserver, counter)
         return counter
 
+    def testPendingPreviewIsDroppedWhenSwitchedOff(self):
+        counter = self.startCounting()
+        self.Pad.Length = 20
+        self.Pad.ViewObject.showPreview(False)
+        FreeCADGui.updateGui()
+        self.assertEqual(counter.count, 0)
+        self.assertFalse(self.Pad.isPreviewFresh())
+
     def testUnlockAfterLeakedProgressIndicator(self):
         counter = self.startCounting()
         progress = FreeCAD.Base.ProgressIndicator()

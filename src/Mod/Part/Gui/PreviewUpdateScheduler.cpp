@@ -22,17 +22,38 @@
  ***************************************************************************/
 
 #include "PreviewUpdateScheduler.h"
+#include "ViewProviderPreviewExtension.h"
 
 #include <App/Document.h>
 #include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/Sequencer.h>
+#include <Gui/Application.h>
+#include <Gui/ViewProvider.h>
 
 #include <Standard_Failure.hxx>
 
 FC_LOG_LEVEL_INIT("Part", true, true);
 
 using namespace PartGui;
+
+namespace
+{
+
+bool isPreviewSwitchedOff(const App::DocumentObject* object)
+{
+    if (!Gui::Application::Instance) {
+        return false;
+    }
+    auto* viewProvider = Gui::Application::Instance->getViewProvider(object);
+    if (!viewProvider) {
+        return false;
+    }
+    auto* extension = viewProvider->getExtensionByType<ViewProviderPreviewExtension>(true);
+    return extension && !extension->isPreviewEnabled();
+}
+
+}  // namespace
 
 QtPreviewUpdateScheduler::QtPreviewUpdateScheduler(QObject* parent)
     : QObject(parent)
@@ -97,6 +118,10 @@ void QtPreviewUpdateScheduler::flush()
         auto* changed = object.get<App::DocumentObject>();
         if (waitsForRecompute(changed)) {
             toBeUpdated.emplace(changed);
+            continue;
+        }
+
+        if (isPreviewSwitchedOff(changed)) {
             continue;
         }
 
