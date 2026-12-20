@@ -493,10 +493,14 @@ private:
     std::optional<Point3> vertex(Id id) const;
     std::optional<Mat> placement(Id id) const;
     void edge(const Entity& e, std::vector<Segment>& out) const;
-    bool conic(const Entity& c, const Point3& v1, const Point3& v2, bool sameSense,
-               std::vector<Segment>& out) const;
-    bool spline(const Entity& c, const Point3& v1, const Point3& v2,
-                std::vector<Segment>& out) const;
+    bool conic(
+        const Entity& c,
+        const Point3& v1,
+        const Point3& v2,
+        bool sameSense,
+        std::vector<Segment>& out
+    ) const;
+    bool spline(const Entity& c, const Point3& v1, const Point3& v2, std::vector<Segment>& out) const;
     std::optional<std::pair<Id, Mat>> mappedItem(const Entity& e) const;
     const std::vector<Segment>& repSegments(Id sr, size_t depth);
     std::vector<Id> repsOf(const std::vector<Id>& direct) const;
@@ -626,8 +630,13 @@ void Model::edge(const Entity& e, std::vector<Segment>& out) const
 // Circle or ellipse edge: stepped from the start vertex's angle to the end
 // vertex's angle, reversed when the edge runs against the curve. Coincident
 // vertices mean a full turn.
-bool Model::conic(const Entity& c, const Point3& v1, const Point3& v2, bool sameSense,
-                  std::vector<Segment>& out) const
+bool Model::conic(
+    const Entity& c,
+    const Point3& v1,
+    const Point3& v2,
+    bool sameSense,
+    std::vector<Segment>& out
+) const
 {
     Args args;
     std::optional<double> r1, r2;
@@ -689,8 +698,7 @@ bool Model::conic(const Entity& c, const Point3& v1, const Point3& v2, bool same
 }
 
 // B-spline edge: a polyline through the control points anchored at the vertices.
-bool Model::spline(const Entity& c, const Point3& v1, const Point3& v2,
-                   std::vector<Segment>& out) const
+bool Model::spline(const Entity& c, const Point3& v1, const Point3& v2, std::vector<Segment>& out) const
 {
     auto args = argsOf(c, "B_SPLINE_CURVE_WITH_KNOTS");
     if (!args) {
@@ -914,8 +922,10 @@ std::vector<Segment> Model::run()
                 }
             }
         }
-        else if (has(e, "SHAPE_REPRESENTATION_RELATIONSHIP")
-                 && !has(e, "REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION")) {
+        else if (
+            has(e, "SHAPE_REPRESENTATION_RELATIONSHIP")
+            && !has(e, "REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION")
+        ) {
             auto a = argsOf(e, "REPRESENTATION_RELATIONSHIP");
             if (!a) {
                 a = argsOf(e, "SHAPE_REPRESENTATION_RELATIONSHIP");
@@ -980,8 +990,9 @@ std::vector<Segment> Model::run()
                         bool childFirst = true;
                         if (rep1) {
                             auto sh = w.shapesOf.find(child);
-                            std::vector<Id> childReps =
-                                repsOf(sh == w.shapesOf.end() ? std::vector<Id> {} : sh->second);
+                            std::vector<Id> childReps = repsOf(
+                                sh == w.shapesOf.end() ? std::vector<Id> {} : sh->second
+                            );
                             childFirst = std::find(childReps.begin(), childReps.end(), *rep1)
                                 != childReps.end();
                         }
@@ -1047,17 +1058,21 @@ std::vector<Segment> Model::run()
     if (out.size() > MaxSegments) {
         out.resize(MaxSegments);
     }
-    out.erase(std::remove_if(out.begin(),
-                             out.end(),
-                             [](const Segment& s) {
-                                 for (int k = 0; k < 3; ++k) {
-                                     if (!std::isfinite(s.a[k]) || !std::isfinite(s.b[k])) {
-                                         return true;
-                                     }
-                                 }
-                                 return false;
-                             }),
-              out.end());
+    out.erase(
+        std::remove_if(
+            out.begin(),
+            out.end(),
+            [](const Segment& s) {
+                for (int k = 0; k < 3; ++k) {
+                    if (!std::isfinite(s.a[k]) || !std::isfinite(s.b[k])) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        ),
+        out.end()
+    );
     return std::move(out);
 }
 
