@@ -68,9 +68,9 @@ static bool findObjectsOfTypeInBox(
 
     bool foundElement = false;
     for (size_t i = 1; i <= count; ++i) {
-        std::string element(type);
-        element += std::to_string(i);
-        std::unique_ptr<Data::Segment> segment(data->getSubElementByName(element.c_str()));
+        std::unique_ptr<Data::Segment> segment(
+            data->getSubElement(type.c_str(), static_cast<unsigned long>(i))
+        );
         if (!segment) {
             continue;
         }
@@ -81,7 +81,7 @@ static bool findObjectsOfTypeInBox(
                 auto v = proj(point);
                 if (polygon.Contains(Base::Vector2d(v.x, v.y))) {
                     foundElement = true;
-                    ret.push_back(element);
+                    ret.push_back(type + std::to_string(i));
                     continue;
                 }
             }
@@ -112,7 +112,7 @@ static bool findObjectsOfTypeInBox(
             if (mode == CENTER && !polygon.Contains(loop.CalcBoundBox().GetCenter())) {
                 continue;
             }
-            ret.push_back(element);
+            ret.push_back(type + std::to_string(i));
             foundElement = true;
         }
     }
