@@ -31,6 +31,9 @@
 
 #include <fastsignals/connection.h>
 
+#include <unordered_map>
+#include <unordered_set>
+
 #include <Mod/Part/App/PreviewExtension.h>
 #include <Mod/Part/PartGlobal.h>
 
@@ -46,7 +49,8 @@ namespace PartGui
  * event loop after all pending property changes are processed.
  *
  * A progress update also runs the event loop, in the middle of the operation that
- * reports it. The update is then left pending until that operation has ended.
+ * reports it. The update is then left pending until that operation has ended. The same
+ * applies to a recompute of the document, which can run in another thread.
  */
 class PartGuiExport QtPreviewUpdateScheduler final: public QObject, public Part::PreviewUpdateScheduler
 {
@@ -70,6 +74,10 @@ private:
     std::unordered_set<App::DocumentObjectWeakPtrT> toBeUpdated;
     bool scheduled = false;
     fastsignals::scoped_connection operationFinished;
+    std::unordered_map<const App::Document*, fastsignals::scoped_connection> documentsStable;
+
+    void queueFlush();
+    bool waitsForRecompute(App::DocumentObject* object);
 };
 
 }  // namespace PartGui

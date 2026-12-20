@@ -127,6 +127,27 @@ TEST_F(PreviewUpdateSchedulerTest, requestsAreCollapsed)
     EXPECT_EQ(counter.calls, 1);
 }
 
+TEST_F(PreviewUpdateSchedulerTest, previewWaitsForEndOfDocumentRecompute)
+{
+    auto* doc = feature->getDocument();
+    doc->setStatus(App::Document::Recomputing, true);
+    scheduler.schedulePreviewRecompute(feature);
+    QCoreApplication::processEvents();
+    EXPECT_EQ(feature->previews, 0);
+
+    // a request made while another one is pending
+    scheduler.schedulePreviewRecompute(feature);
+    QCoreApplication::processEvents();
+    EXPECT_EQ(feature->previews, 0);
+
+    doc->setStatus(App::Document::Recomputing, false);
+    doc->signalBecameStable(*doc);
+    EXPECT_EQ(feature->previews, 0);
+
+    QCoreApplication::processEvents();
+    EXPECT_EQ(feature->previews, 1);
+}
+
 TEST_F(PreviewUpdateSchedulerTest, previewWaitsForEndOfRunningOperation)
 {
     EventSequencer sequencer;
