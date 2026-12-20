@@ -161,7 +161,9 @@ signed_files=("${dylibs[@]}" "${shared_objects[@]}" "${bundles[@]}" "${executabl
 # Not caught by the searches above:
 run_codesign "${CONTAINING_FOLDER}/${APP_NAME}/Contents/packages.txt"
 
-MAIN_EXECUTABLE="${CONTAINING_FOLDER}/${APP_NAME}/Contents/MacOS/${APP_NAME:r}"
+CONTENTS="${CONTAINING_FOLDER}/${APP_NAME}/Contents"
+EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$CONTENTS/Info.plist") || exit 1
+MAIN_EXECUTABLE="$CONTENTS/MacOS/$EXECUTABLE"
 
 # This list of files is generated from:
 # file `find . -type f -perm +111 -print` | grep "Mach-O 64-bit executable" | sed 's/:.*//g'

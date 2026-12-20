@@ -793,22 +793,57 @@ fs::path ApplicationDirectories::findExecutablePath()
     return Base::FileInfo::stringToPath(resolved.data());
 }
 
+// The bundled libraries look for these files at build machine paths.
+static void setBundleEnvironment(const fs::path& resources)
+{
+    const std::string prefix = Base::FileInfo::pathToString(resources);
+    const std::string certificates = prefix + "/ssl/cacert.pem";
+
+    // Let the bundled Python discover its own prefix when Addon Manager runs pip.
+    unsetenv("PYTHONHOME");
+
+    setenv("PREFIX", prefix.c_str(), 1);
+    setenv("FONTCONFIG_FILE", "/etc/fonts/fonts.conf", 1);
+    setenv("FONTCONFIG_PATH", "/etc/fonts", 1);
+    setenv("SSL_CERT_FILE", certificates.c_str(), 1);
+    setenv("GIT_SSL_CAINFO", certificates.c_str(), 1);
+}
+
 fs::path ApplicationDirectories::findHomePath(const char* sCall)
 {
-    // If Python is initialized at this point, then we're being run from
-    // MainPy.cpp, which hopefully rewrote argv[0] to point at the
-    // FreeCAD shared library.
-    if (!Py_IsInitialized()) {
-        const std::string exe = Base::FileInfo::pathToString(findExecutablePath());
-        std::string homePath;
-        std::string::size_type pos = exe.find_last_of(fs::path::preferred_separator);
-        homePath.assign(exe, 0, pos);
-        pos = homePath.find_last_of(fs::path::preferred_separator);
-        homePath.assign(homePath, 0, pos + 1);
-        return Base::FileInfo::stringToPath(homePath);
+    // macOS runtime layouts (arrows indicate symlinks):
+    //
+    //     Homebrew: /opt/homebrew/Cellar/<formula>/<version>/ [AppHomePath]
+    //       |-- MacOS/{FreeCAD,FreeCADCmd}  <- /opt/homebrew/bin/{freecad,freecadcmd}
+    //       `-- lib/, share/, Mod/, Ext/
+    //
+    //     Conda bundle: FreeCAD.app/Contents/
+    //       |-- MacOS/FreeCAD
+    //       `-- Resources/ [AppHomePath]
+    //           |-- bin/freecad -> ../../MacOS/FreeCAD
+    //           |-- bin/freecadcmd
+    //           `-- lib/, share/, Mod/, Ext/
+    //
+    //     Dev build: FreeCAD/build/relWithDebInfo/ [AppHomePath]
+    //       |-- bin/{FreeCAD,FreeCADCmd}
+    //       `-- lib/, share/, Mod/, Ext/
+
+    // MainPy supplies the path when FreeCAD is imported into Python.
+    if (Py_IsInitialized()) {
+        return Base::FileInfo::stringToPath(sCall);
     }
 
-    return Base::FileInfo::stringToPath(sCall);
+    const fs::path exeDir = findExecutablePath().parent_path();
+    const fs::path home = exeDir.parent_path();
+
+    // Only Conda bundles keep their installation prefix under Contents/Resources.
+    const fs::path resources = home / "Resources";
+    if (exeDir.filename() == "MacOS" && home.filename() == "Contents"
+        && fs::is_directory(resources / "bin") && fs::is_directory(resources / "lib")) {
+        setBundleEnvironment(resources);
+        return resources / "";
+    }
+    return home / "";
 }
 
 #elif defined (FC_OS_WIN32)
