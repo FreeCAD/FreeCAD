@@ -27,6 +27,7 @@
 
 #include <atomic>
 #include <cstddef>
+#include <fastsignals/signal.h>
 #include <FCGlobal.h>
 
 namespace Base
@@ -150,6 +151,13 @@ public:
      * Returns true if the pending operation was canceled.
      */
     bool wasCanceled() const;
+
+    /**
+     * Emitted after the outermost operation has ended, whether it was completed or aborted,
+     * when isRunning() returns false again. It is emitted in the thread that ran the operation
+     * and the slots must not throw.
+     */
+    static fastsignals::signal<void()>& signalFinished();
 
     /// Check if the  operation is aborted by user
     virtual void checkAbort()

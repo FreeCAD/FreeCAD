@@ -183,6 +183,12 @@ bool SequencerBase::wasCanceled() const
     return this->_bCanceled;
 }
 
+fastsignals::signal<void()>& SequencerBase::signalFinished()
+{
+    static fastsignals::signal<void()> signal;
+    return signal;
+}
+
 void SequencerBase::tryToCancel()
 {
     this->_bCanceled = true;
@@ -252,10 +258,12 @@ SequencerLauncher::SequencerLauncher(const char* pszStr, size_t steps)
 
 SequencerLauncher::~SequencerLauncher()
 {
-    if (SequencerP::_topLauncher == this) {
-        SequencerBase::Instance().stop();
-        SequencerP::_topLauncher = nullptr;
+    if (SequencerP::_topLauncher != this) {
+        return;
     }
+    SequencerBase::Instance().stop();
+    SequencerP::_topLauncher = nullptr;
+    SequencerBase::signalFinished()();
 }
 
 void SequencerLauncher::setText(const char* pszTxt)

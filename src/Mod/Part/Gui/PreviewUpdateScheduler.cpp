@@ -25,6 +25,7 @@
 
 #include <Base/Console.h>
 #include <Base/Exception.h>
+#include <Base/Sequencer.h>
 
 #include <Standard_Failure.hxx>
 
@@ -34,7 +35,11 @@ using namespace PartGui;
 
 QtPreviewUpdateScheduler::QtPreviewUpdateScheduler(QObject* parent)
     : QObject(parent)
-{}
+{
+    operationFinished = Base::SequencerBase::signalFinished().connect([this] {
+        QMetaObject::invokeMethod(this, &QtPreviewUpdateScheduler::flush, Qt::QueuedConnection);
+    });
+}
 
 void QtPreviewUpdateScheduler::schedulePreviewRecompute(App::DocumentObject* object)
 {
@@ -56,6 +61,10 @@ void QtPreviewUpdateScheduler::schedulePreviewRecompute(App::DocumentObject* obj
 
 void QtPreviewUpdateScheduler::flush()
 {
+    if (Base::Sequencer().isRunning()) {
+        return;
+    }
+
     scheduled = false;
 
     // use std::exchange to prevent race conditions on updates that could occur during a flush

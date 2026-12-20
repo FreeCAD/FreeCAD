@@ -189,3 +189,25 @@ TEST(Sequencer, failedStartDoesNotKeepSequencerRunning)
     EXPECT_THROW(Base::SequencerLauncher("test", 10), Base::RuntimeError);
     EXPECT_FALSE(sequencer.isRunning());
 }
+
+TEST(Sequencer, finishedIsSignaledOnceAfterOutermostOperation)
+{
+    Base::EmptySequencer sequencer;
+    int finished = 0;
+    bool running = true;
+    fastsignals::scoped_connection connection = Base::SequencerBase::signalFinished().connect([&] {
+        ++finished;
+        running = sequencer.isRunning();
+    });
+
+    {
+        Base::SequencerLauncher outer("outer", 10);
+        {
+            Base::SequencerLauncher nested("nested", 10);
+        }
+        EXPECT_EQ(finished, 0);
+    }
+
+    EXPECT_EQ(finished, 1);
+    EXPECT_FALSE(running);
+}
