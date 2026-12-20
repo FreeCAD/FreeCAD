@@ -28,6 +28,7 @@
 #include <format>
 #include <cassert>
 #include <cstdint>
+#include <filesystem>
 #include <iostream>
 #include <map>
 #include <memory>
@@ -1255,16 +1256,17 @@ bool ParameterManager::LoadOrCreateDocument(const char* sFileName)
 
 int ParameterManager::LoadDocument(const char* sFileName)
 {
+    Base::FileInfo file(sFileName);
+    Base::FileLock lock(getLockFile(file));
+    if (!lockOrProceedUnlocked(lock)) {
+        // Continue with empty config
+        CreateDocument();
+        SetIgnoreSave(true);
+        std::cerr << "File is locked for reading: " << sFileName << "\n";
+        return 1;
+    }
+
     try {
-        Base::FileInfo file(sFileName);
-        Base::FileLock lock(getLockFile(file));
-        if (!lockOrProceedUnlocked(lock)) {
-            // Continue with empty config
-            CreateDocument();
-            SetIgnoreSave(true);
-            std::cerr << "File is locked for reading: " << sFileName << "\n";
-            return 1;
-        }
         auto document = Base::ParseXMLFile(Base::FileInfo::stringToPath(sFileName));
         if (!CheckDocument(*document)) {
             throw XMLBaseException("Malformed Parameter document: XSD validation failed");
@@ -1287,12 +1289,33 @@ int ParameterManager::LoadDocument(const char* sFileName)
         RebindGroupNodes(root);
         this->XMLDocument = std::move(document);
     }
-    catch (const Base::Exception& e) {
-        std::cerr << e.what() << std::endl;
-        throw;
-    }
     catch (...) {
-        std::cerr << "An error occurred during parsing\n " << '\n';
+        if (file.exists()) {
+            const auto backup = file.filePath() + ".bak";
+            std::error_code error;
+            std::filesystem::copy_file(
+                Base::FileInfo::stringToPath(file.filePath()),
+                Base::FileInfo::stringToPath(backup),
+                std::filesystem::copy_options::overwrite_existing,
+                error
+            );
+            if (error) {
+                SetIgnoreSave(true);
+                Base::Console().error(
+                    "Cannot back up configuration file {}: {}. Saving is disabled.\n",
+                    sFileName,
+                    error.message()
+                );
+            }
+            else {
+                Base::Console().warning(
+                    "Cannot load configuration file {}. Original saved to {}; "
+                    "the configuration will be replaced when saving.\n",
+                    sFileName,
+                    backup
+                );
+            }
+        }
         throw;
     }
     return 1;

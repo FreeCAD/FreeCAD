@@ -743,9 +743,7 @@ TEST_F(ParameterTest, TestNoLockFileLeftBehind)  // NOLINT
 #endif
 
     namespace fs = std::filesystem;
-    const auto directory = Base::FileInfo::stringToPath(
-        Base::FileInfo::getTempFileName() + "-éêâô"
-    );
+    const auto directory = Base::FileInfo::stringToPath(Base::FileInfo::getTempFileName() + "-éêâô");
     fs::create_directories(directory);
     const std::string filename = "prefs-éçàè.cfg";
     const auto document = directory / Base::FileInfo::stringToPath(filename);
