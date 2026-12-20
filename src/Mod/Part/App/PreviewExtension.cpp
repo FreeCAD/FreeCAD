@@ -23,10 +23,15 @@
 
 #include "PreviewExtension.h"
 #include "PreviewExtensionPy.h"
+#include "ProgressIndicator.h"
 
 #include <App/DocumentObject.h>
 #include <App/ExtensionPython.h>
 #include <Base/PyObjectBase.h>
+#include <Base/Sequencer.h>
+
+#include <BRep_Builder.hxx>
+#include <TopoDS_Compound.hxx>
 
 EXTENSION_PROPERTY_SOURCE(Part::PreviewExtension, App::DocumentObjectExtension)
 
@@ -81,14 +86,26 @@ void Part::PreviewExtension::updatePreview()
         return;
     }
 
-    recomputePreview();
+    const auto revision = _previewRevision;
+    _isPreviewAborted = false;
 
-    _isPreviewFresh = true;
+    try {
+        recomputePreview();
+    }
+    catch (const OperationAborted&) {
+        TopoDS_Compound empty;
+        BRep_Builder().MakeCompound(empty);
+        PreviewShape.setValue(empty);
+        _isPreviewAborted = true;
+    }
+
+    _isPreviewFresh = revision == _previewRevision;
 }
 
 void Part::PreviewExtension::invalidatePreview()
 {
     _isPreviewFresh = false;
+    ++_previewRevision;
 }
 
 bool Part::PreviewExtension::mustRecomputePreview()
@@ -108,7 +125,14 @@ void Part::PreviewExtension::extensionOnChanged(const App::Property* prop)
 {
     DocumentObjectExtension::extensionOnChanged(prop);
 
+    if (prop == &PreviewShape) {
+        return;
+    }
+
     if (mustRecomputePreview()) {
         _isPreviewFresh = false;
+        if (Base::Sequencer().isRunning()) {
+            ++_previewRevision;
+        }
     }
 }

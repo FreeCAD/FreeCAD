@@ -37,6 +37,7 @@
 #include <App/PropertyGeo.h>
 #include <Base/Tools.h>
 #include <Mod/Part/App/modelRefine.h>
+#include <Mod/Part/App/ProgressIndicator.h>
 #include <Mod/Part/App/TopoShapeOpCode.h>
 
 #include "FeatureBoolean.h"
@@ -337,6 +338,9 @@ void Boolean::updatePreviewShape()
 
         try {
             PreviewShape.setValue(base.makeElementCut(result.getShape()));
+        }
+        catch (const Part::OperationAborted&) {
+            throw;  // not a failure, updatePreview() handles it
         }
         catch (Standard_Failure& e) {
             FC_ERR("Boolean preview failed: " << e.GetMessageString());

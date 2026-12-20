@@ -51,6 +51,11 @@ public:
         return _isPreviewFresh;
     }
 
+    bool isPreviewAborted() const
+    {
+        return _isPreviewAborted;
+    }
+
     void updatePreview();
 
     /// Marks the preview as stale so the next updatePreview() recomputes it.
@@ -73,6 +78,8 @@ protected:
 
 private:
     bool _isPreviewFresh {false};
+    bool _isPreviewAborted {false};
+    unsigned _previewRevision {0};
 };
 
 /**

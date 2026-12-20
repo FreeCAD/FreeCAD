@@ -201,6 +201,9 @@ void ViewProviderPreviewExtension::showPreview(bool enable)
 
     auto annotationRoot = getExtendedViewProvider()->getOrCreateAnnotation();
     if (enable) {
+        if (previewExtension->isPreviewAborted()) {
+            previewExtension->invalidatePreview();
+        }
         previewExtension->updatePreview();
 
         if (annotationRoot->findChild(pcPreviewRoot) < 0) {
