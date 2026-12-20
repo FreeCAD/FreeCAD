@@ -32,6 +32,7 @@ other than Path.Log, then it probably doesn't belong here.
 import Constants
 import FreeCAD
 import Part
+
 import Path
 import Path.Geom
 
@@ -64,7 +65,7 @@ def _getProperty(obj, prop):
 
 def getProperty(obj, prop):
     """getProperty(obj, prop) ... answer obj's property defined by its canonical name."""
-    o, attr, name = _getProperty(obj, prop)
+    _, attr, _ = _getProperty(obj, prop)
     return attr
 
 
@@ -98,7 +99,7 @@ def isValidBaseObject(obj):
     """isValidBaseObject(obj) ... returns true if the object can be used as a base for a job."""
     if hasattr(obj, "getParentGeoFeatureGroup") and obj.getParentGeoFeatureGroup():
         # Can't link to anything inside a geo feature group anymore
-        Path.Log.debug("%s is inside a geo feature group" % obj.Label)
+        Path.Log.debug(f"{obj.Label} is inside a geo feature group")
         return False
     if hasattr(obj, "BitBody") and hasattr(obj, "ShapeName"):
         # ToolBit's are not valid base objects
@@ -108,10 +109,10 @@ def isValidBaseObject(obj):
     if any(hasattr(ob, "ToolBitID") for ob in getattr(obj, "InListRecursive", [])):
         return False
     if obj.TypeId in NotValidBaseTypeIds:
-        Path.Log.debug("%s is blacklisted (%s)" % (obj.Label, obj.TypeId))
+        Path.Log.debug(f"{obj.Label} is blacklisted ({obj.TypeId})")
         return False
     if hasattr(obj, "Sheets") or hasattr(obj, "TagText"):  # Arch.Panels and Arch.PanelCut
-        Path.Log.debug("%s is not an Arch.Panel" % (obj.Label))
+        Path.Log.debug(f"{obj.TypeId} is not an Arch.Panel")
         return False
     import Part
 
@@ -446,8 +447,8 @@ def documentUnitSchema(doc):
         current = doc.UnitSystem
         if isinstance(current, str) and names and current in names:
             return list(names).index(current)
-    except Exception:
-        pass
+    except Exception as e:
+        Path.Log.debug(e)
     return None
 
 
