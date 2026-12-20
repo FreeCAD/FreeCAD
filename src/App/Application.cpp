@@ -2831,14 +2831,11 @@ std::list<std::string> Application::getCmdLineFiles()
 }
 
 namespace {
-// In console mode a command line argument may be Python code instead of a file name.
-// The OS can reject such a string as a path (e.g. ENAMETOOLONG), which makes the
-// throwing std::filesystem queries used by Base::FileInfo fail.
 bool isPathName(const std::string& str)
 {
     std::error_code ec;
-    auto status = std::filesystem::status(Base::FileInfo::stringToPath(str), ec);
-    return !ec || status.type() == std::filesystem::file_type::not_found;
+    std::ignore = std::filesystem::status(Base::FileInfo::stringToPath(str), ec);
+    return ec != std::errc::filename_too_long;
 }
 }
 
@@ -2848,7 +2845,6 @@ std::list<std::string> Application::processFiles(const std::list<std::string>& f
     Base::Console().log("Init: Processing command line files\n");
     for (const auto & it : files) {
         if (!isPathName(it)) {
-            Base::Console().log("Init:     Skipping argument that is not a file name\n");
             continue;
         }
 

@@ -64,11 +64,17 @@ TEST_F(ApplicationTest, fCustomSyntaxEmptyIn)
     EXPECT_EQ(res, exp);
 };
 
-TEST_F(ApplicationTest, processFilesSkipsArgumentThatIsNotAPath)
+TEST_F(ApplicationTest, processCmdLineFilesRunsCodeTooLongForAFileName)
 {
-    // Python code passed in console mode, with a line longer than NAME_MAX
-    std::string code = "# " + std::string(300, 'x') + "\nprint('reached')";
-    std::list<std::string> processed;
-    EXPECT_NO_THROW(processed = App::Application::processFiles({code}));
-    EXPECT_TRUE(processed.empty());
+    auto& config = App::Application::Config();
+    const auto savedConfig = config;
+    config["RunMode"] = "Cmd";
+    config["OpenFileCount"] = "1";
+    config["OpenFile0"] = "# " + std::string(300, 'x') + "\nprint('reached')";
+
+    App::Application::processCmdLineFiles();
+    const std::string runMode = config["RunMode"];
+    config = savedConfig;
+
+    EXPECT_EQ(runMode, "Exit");
 }
