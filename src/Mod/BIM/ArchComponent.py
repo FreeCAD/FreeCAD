@@ -598,23 +598,23 @@ class Component(ArchIFC.IfcProduct):
                     obj.Shape = obj.CloneOf.Shape.copy()
                     obj.Placement = pl
 
-                    #ArchAxis:		Length
-                    #ArchBuildingPart:	 		Height,			Area
-                    #ArchCurtainWall:			Height
-                    #ArchFloor:				Height,			Area
-                    #ArchGrid:			Width,	Height
-                    #ArchComponent:							PerimeterLength,	HorizontalArea, VerticalArea
-                    #ArchEquipment:												VerticalArea
-                    #ArchPanel:		Length,	Width,	Height,	Thickness,	Area,				HorizontalArea, VerticalArea
-                    #ArchPipe:		Length,	Width,	Height
-                    #ArchPrecast:	Length,	Width,	Height
-                    #ArchRebar:		Length
-                    #ArchRoof:					Thickness
-                    #ArchSpace:							Area,	PerimeterLength,	HorizontalArea
-                    #ArchStairs:	Length,	Width,	Height,											StructureThickness
-                    #ArchStructure:	Length,	Width,	Height
-                    #ArchWall:		Length,	Width,	Height,			Area
-                    #ArchWindow:		Width,	Height,			Area,	PerimeterLength,	HorizontalArea,	VerticalArea
+                    # ArchAxis:		Length
+                    # ArchBuildingPart:	 		Height,			Area
+                    # ArchCurtainWall:			Height
+                    # ArchFloor:				Height,			Area
+                    # ArchGrid:			Width,	Height
+                    # ArchComponent:							PerimeterLength,	HorizontalArea, VerticalArea
+                    # ArchEquipment:												VerticalArea
+                    # ArchPanel:		Length,	Width,	Height,	Thickness,	Area,				HorizontalArea, VerticalArea
+                    # ArchPipe:		Length,	Width,	Height
+                    # ArchPrecast:	Length,	Width,	Height
+                    # ArchRebar:		Length
+                    # ArchRoof:					Thickness
+                    # ArchSpace:							Area,	PerimeterLength,	HorizontalArea
+                    # ArchStairs:	Length,	Width,	Height,											StructureThickness
+                    # ArchStructure:	Length,	Width,	Height
+                    # ArchWall:		Length,	Width,	Height,			Area
+                    # ArchWindow:		Width,	Height,			Area,	PerimeterLength,	HorizontalArea,	VerticalArea
                     for prop in [
                         "Length",
                         "Width",

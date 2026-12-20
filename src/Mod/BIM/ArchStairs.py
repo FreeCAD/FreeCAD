@@ -2450,6 +2450,7 @@ class _ViewProviderStairs(ArchComponent.ViewProviderComponent):
     def getIcon(self):
 
         import Arch_rc
+
         if hasattr(self, "Object"):
             if hasattr(self.Object, "CloneOf"):
                 if self.Object.CloneOf:
