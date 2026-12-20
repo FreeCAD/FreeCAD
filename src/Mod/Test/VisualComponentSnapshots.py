@@ -15,12 +15,22 @@ import FreeCAD
 
 from VisualTestSupport import baseline_dir, compare_images, widget_font, write_baseline
 
-
 _PAGES = (
-    "buttons", "text", "numbers", "labels", "views", "containers", "spreadsheet",
-    "property-states", "property-scalars", "property-geometry", "property-collections",
-    "property-editors-states", "property-editors-scalars",
-    "property-editors-geometry", "property-editors-collections",
+    "buttons",
+    "text",
+    "numbers",
+    "labels",
+    "views",
+    "containers",
+    "spreadsheet",
+    "property-states",
+    "property-scalars",
+    "property-geometry",
+    "property-collections",
+    "property-editors-states",
+    "property-editors-scalars",
+    "property-editors-geometry",
+    "property-editors-collections",
 )
 
 _PLAN = (
@@ -44,10 +54,14 @@ class ComponentSnapshotTestCase(unittest.TestCase):
 
         cls.zoo = QtUnitGui.componentZoo
         output = os.environ.get("FC_VISUAL_OUT_DIR")
-        if not output or Path(FreeCAD.ConfigGet("UserParameter")).resolve() != (
-            Path(output) / "user.cfg"
-        ).resolve():
-            raise unittest.SkipTest("Run through tools/rendering/visual_baselines.py with --headless")
+        if (
+            not output
+            or Path(FreeCAD.ConfigGet("UserParameter")).resolve()
+            != (Path(output) / "user.cfg").resolve()
+        ):
+            raise unittest.SkipTest(
+                "Run through tools/rendering/visual_baselines.py with --headless"
+            )
         cls.output = Path(output)
         cls.output.mkdir(parents=True, exist_ok=True)
         cls.baselines = baseline_dir(Path(__file__).stem)
@@ -87,8 +101,7 @@ class ComponentSnapshotTestCase(unittest.TestCase):
         actual = self.output / result["file"]
         actual.parent.mkdir(parents=True, exist_ok=True)
         self.assertTrue(image.save(str(actual)), f"Cannot save {actual}")
-        for path in (self.output / "expected" / f"{name}.webp",
-                     self.output / "diff" / actual.name):
+        for path in (self.output / "expected" / f"{name}.webp", self.output / "diff" / actual.name):
             path.unlink(missing_ok=True)
 
         if self.mode in ("record", "update"):
@@ -103,8 +116,12 @@ class ComponentSnapshotTestCase(unittest.TestCase):
         expected.parent.mkdir(parents=True, exist_ok=True)
         expected.write_bytes(baseline.read_bytes())
         passed, message = compare_images(
-            expected, actual, self.output / "diff" / actual.name,
-            tolerance=2, ignore_alpha=False, max_mismatched_pixels=0,
+            expected,
+            actual,
+            self.output / "diff" / actual.name,
+            tolerance=2,
+            ignore_alpha=False,
+            max_mismatched_pixels=0,
         )
         result.update(passed=passed, message=message)
         self.assertTrue(passed, f"{name}: {message}")
