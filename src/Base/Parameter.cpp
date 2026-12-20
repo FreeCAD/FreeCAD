@@ -1265,7 +1265,7 @@ int ParameterManager::LoadDocument(const char* sFileName)
             std::cerr << "File is locked for reading: " << sFileName << "\n";
             return 1;
         }
-        auto document = Base::ParseXMLFile(std::string(sFileName));
+        auto document = Base::ParseXMLFile(Base::FileInfo::stringToPath(sFileName));
         if (!CheckDocument(*document)) {
             throw XMLBaseException("Malformed Parameter document: XSD validation failed");
         }
@@ -1307,7 +1307,7 @@ void ParameterManager::SaveDocument(const char* sFileName) const
             std::cerr << "File is locked for writing: " << sFileName << "\n";
             return;
         }
-        Base::SaveXMLFile(std::string(sFileName), *XMLDocument);
+        Base::SaveXMLFile(Base::FileInfo::stringToPath(sFileName), *XMLDocument);
     }
     catch (XMLBaseException& e) {
         std::cerr << "An error occurred during creation of output transcoder. Msg is:" << '\n'

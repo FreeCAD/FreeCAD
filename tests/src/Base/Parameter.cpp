@@ -743,17 +743,23 @@ TEST_F(ParameterTest, TestNoLockFileLeftBehind)  // NOLINT
 #endif
 
     namespace fs = std::filesystem;
-    const fs::path directory(Base::FileInfo::getTempFileName());
+    const auto directory = Base::FileInfo::stringToPath(
+        Base::FileInfo::getTempFileName() + "-éêâô"
+    );
     fs::create_directories(directory);
-    const fs::path document = directory / "prefs.cfg";
-    const fs::path lockBesideDocument = directory / "prefs.cfg.lock";
-    const fs::path lockInTempDir(Base::FileInfo::getTempPath() + "prefs.cfg.lock");
+    const std::string filename = "prefs-éçàè.cfg";
+    const auto document = directory / Base::FileInfo::stringToPath(filename);
+    const auto lockBesideDocument = directory / Base::FileInfo::stringToPath(filename + ".lock");
+    const auto lockInTempDir = Base::FileInfo::stringToPath(
+        Base::FileInfo::getTempPath() + filename + ".lock"
+    );
     std::error_code ec;
     (void)fs::remove(lockInTempDir, ec);
 
     const auto config = getCreateConfig();
     config->GetGroup("Group")->SetInt("Int", 42);
     config->SaveDocument(Base::FileInfo::pathToString(document).c_str());
+    ASSERT_TRUE(fs::exists(document));
     EXPECT_FALSE(fs::exists(lockBesideDocument));
     EXPECT_FALSE(fs::exists(lockInTempDir));
 
