@@ -31,6 +31,7 @@
 #include <Mod/TechDraw/TechDrawGlobal.h>
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -102,6 +103,20 @@ public:
     double getFocus() { return m_focus; }
     void setScrubCount(int count) { m_scrubCount = count; }
 
+    //! view properities snapshot created on the GUI thread so that the HLR worker doesn't read gone view properties
+    struct EdgeSelection
+    {
+        bool smoothVisible{false};
+        bool seamVisible{false};
+        bool isoVisible{false};
+        bool hardHidden{false};
+        bool smoothHidden{false};
+        bool seamHidden{false};
+        bool isoHidden{false};
+        int isoCount{0};
+    };
+    void setEdgeSelection(const EdgeSelection& selection) { m_edgeSelection = selection; }
+
 
     void pruneVertexGeom(Base::Vector3d center, double radius);
 
@@ -168,6 +183,7 @@ protected:
     double m_focus;
     bool m_usePolygonHLR;
     int m_scrubCount;
+    std::optional<EdgeSelection> m_edgeSelection;
 };
 
 using GeometryObjectPtr = std::shared_ptr<GeometryObject>;
