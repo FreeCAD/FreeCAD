@@ -73,7 +73,6 @@ SET(Arch_SRCS
 SET(importers_SRCS
     importers/__init__.py
     importers/importIFC.py
-    importers/importIFClegacy.py
     importers/importIFCHelper.py
     importers/importIFCmulticore.py
     importers/importDAE.py
