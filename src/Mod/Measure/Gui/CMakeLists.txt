@@ -7,13 +7,6 @@ set(MeasureGui_LIBS
     FreeCADGui
 )
 
-if(MSVC)
-    include_directories(
-        ${CMAKE_SOURCE_DIR}/src/3rdParty/OpenGL/api
-    )
-endif(MSVC)
-
-
 set (Measure_TR_QRC ${CMAKE_CURRENT_BINARY_DIR}/Resources/Measure_translation.qrc)
 qt_find_and_add_translation(QM_SRCS "Resources/translations/*_*.ts"
     ${CMAKE_CURRENT_BINARY_DIR}/Resources/translations)

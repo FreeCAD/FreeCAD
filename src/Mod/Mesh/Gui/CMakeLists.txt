@@ -1,11 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-if(MSVC)
-    include_directories(
-        ${CMAKE_SOURCE_DIR}/src/3rdParty/OpenGL/api
-    )
-endif(MSVC)
-
 set(MeshGui_LIBS
     ${Boost_LIBRARIES}
     ${OPENGL_glu_LIBRARY}

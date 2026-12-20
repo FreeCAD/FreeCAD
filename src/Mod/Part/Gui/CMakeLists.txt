@@ -10,12 +10,6 @@ if(BUILD_TRACY_FRAME_PROFILER)
     list(APPEND PartGui_LIBS TracyClient)
 endif()
 
-if(MSVC)
-    include_directories(
-        ${CMAKE_SOURCE_DIR}/src/3rdParty/OpenGL/api
-    )
-endif(MSVC)
-
 list(APPEND PartGui_LIBS
     ${QtConcurrent_LIBRARIES}
 )
