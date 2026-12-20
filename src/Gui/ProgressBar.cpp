@@ -49,11 +49,15 @@ struct SequencerBarPrivate
 {
     ProgressBar* bar;
     WaitCursor* waitCursor;
+    // Only used by the thread of the running operation
     QElapsedTimer measureTime;
     QElapsedTimer progressTime;
-    QElapsedTimer checkAbortTime;
     QString text;
-    bool guiThread;
+    // Only used by the GUI thread, also while an operation is running in another thread
+    QElapsedTimer refreshTime;
+    QElapsedTimer checkAbortTime;
+    // Set by the thread of the running operation
+    std::atomic<bool> guiThread;
     // Incremented when an operation ends
     std::atomic<unsigned> run {0};
 
@@ -126,6 +130,8 @@ SequencerBar::SequencerBar()
     d->bar = nullptr;
     d->waitCursor = nullptr;
     d->guiThread = true;
+    d->refreshTime.start();
+    d->checkAbortTime.start();
 }
 
 SequencerBar::~SequencerBar()
@@ -174,7 +180,6 @@ void SequencerBar::startStep()
             Q_ARG(int, (int)nTotalSteps)
         );
         d->progressTime.start();
-        d->checkAbortTime.start();
         d->measureTime.start();
         QMetaObject::invokeMethod(d->bar, "aboutToShow", Qt::QueuedConnection);
         d->bar->enterControlEvents(d->guiThread);
@@ -183,6 +188,7 @@ void SequencerBar::startStep()
         d->guiThread = true;
         d->bar->setRangeEx(0, (int)nTotalSteps);
         d->progressTime.start();
+        d->refreshTime.start();
         d->checkAbortTime.start();
         d->measureTime.start();
         d->waitCursor = new Gui::WaitCursor;
@@ -288,8 +294,8 @@ void SequencerBar::refresh()
         return;
     }
     // same rate as the updates of the progress bar
-    if (d->progressTime.elapsed() > 100) {
-        d->progressTime.restart();
+    if (d->refreshTime.elapsed() > 100) {
+        d->refreshTime.restart();
         d->bar->resetObserveEventFilter();
         qApp->processEvents();
     }
@@ -310,6 +316,7 @@ void SequencerBar::setValue(int step)
             }
             else {
                 d->bar->setValueEx(d->bar->value() + 1);
+                d->refreshTime.restart();
                 qApp->processEvents();
             }
         }
@@ -331,6 +338,7 @@ void SequencerBar::setValue(int step)
                     showRemainingTime();
                 }
                 d->bar->resetObserveEventFilter();
+                d->refreshTime.restart();
                 qApp->processEvents();
             }
         }
