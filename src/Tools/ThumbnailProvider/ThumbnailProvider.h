@@ -35,6 +35,7 @@ private:
 
     ~CThumbnailProvider();
     bool CheckZip() const;
+    HRESULT GetStepThumbnail(UINT, HBITMAP*, WTS_ALPHATYPE*);
 
 public:
     CThumbnailProvider();

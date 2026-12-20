@@ -134,6 +134,17 @@ STDAPI DllRegisterServer()
          L".FCBak\\shellex\\{E357FCCD-A995-4576-B01F-234630154E96}",
          NULL,
          REG_SZ,
+         (DWORD_PTR)szCLSID_SampleThumbnailProvider},
+        // STEP files get a wireframe preview drawn from their B-rep edges.
+        {HKEY_CLASSES_ROOT,
+         L".step\\shellex\\{E357FCCD-A995-4576-B01F-234630154E96}",
+         NULL,
+         REG_SZ,
+         (DWORD_PTR)szCLSID_SampleThumbnailProvider},
+        {HKEY_CLASSES_ROOT,
+         L".stp\\shellex\\{E357FCCD-A995-4576-B01F-234630154E96}",
+         NULL,
+         REG_SZ,
          (DWORD_PTR)szCLSID_SampleThumbnailProvider}
     };
 

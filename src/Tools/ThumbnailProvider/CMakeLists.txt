@@ -4,6 +4,9 @@ project(ThumbnailProvider)
 
 cmake_minimum_required(VERSION 2.6.0 FATAL_ERROR)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 add_definitions(-D_UNICODE -D_CRT_SECURE_NO_WARNINGS)
 
 #=================================================
@@ -29,6 +32,7 @@ include_directories(
 
 set(THUMBS_LIBS
     Shlwapi.lib
+    gdiplus.lib
     ${ZLIB_LIBRARIES}
 )
 
@@ -94,6 +98,8 @@ SET(THUMBS_SRCS
     Common.h
     FCConfig.h
     Main.cpp
+    StepWireframe.cpp
+    StepWireframe.h
     ThumbnailProvider.cpp
     ThumbnailProvider.def
     ThumbnailProvider.h

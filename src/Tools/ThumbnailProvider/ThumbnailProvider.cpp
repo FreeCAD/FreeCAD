@@ -25,15 +25,22 @@
 
 #pragma warning(disable : 4995)
 
-#include "ThumbnailProvider.h"
 #include "Common.h"
+#include "ThumbnailProvider.h"
+#include "StepWireframe.h"
 
+#include <algorithm>
+#include <fstream>
 #include <iostream>
+#include <string>
+#include <objidl.h>
+#include <gdiplus.h>
 #include <wincodec.h>
 #include <wincodecsdk.h>
 #include <zipios++/zipfile.h>
 #include <zipios++/zipinputstream.h>
 #pragma comment(lib, "WindowsCodecs.lib")
+#pragma comment(lib, "gdiplus.lib")
 
 // The functions
 // * CreateStreamOnResource
@@ -172,6 +179,88 @@ Return:
     return hbmp;
 }
 
+namespace
+{
+// STEP files above this size are not parsed: Explorer expects a thumbnail
+// quickly and the file would have to be read completely.
+constexpr std::uintmax_t MaxStepFileBytes = 128ull * 1024 * 1024;
+// A thumbnail never shows more detail than this many edges.
+constexpr size_t MaxThumbnailSegments = 60000;
+
+bool hasStepExtension(const TCHAR* path)
+{
+    const TCHAR* dot = _tcsrchr(path, _T('.'));
+    if (!dot) {
+        return false;
+    }
+    return _tcsicmp(dot, _T(".step")) == 0 || _tcsicmp(dot, _T(".stp")) == 0
+        || _tcsicmp(dot, _T(".p21")) == 0;
+}
+
+// Reads the whole file, but only if it really is a STEP physical file.
+bool readStepFile(const TCHAR* path, std::string& text)
+{
+    std::ifstream file(path, std::ios::in | std::ios::binary | std::ios::ate);
+    if (!file) {
+        return false;
+    }
+    std::streamoff size = file.tellg();
+    if (size <= 0 || static_cast<std::uintmax_t>(size) > MaxStepFileBytes) {
+        return false;
+    }
+    file.seekg(0);
+    text.resize(static_cast<size_t>(size));
+    if (!file.read(text.data(), size)) {
+        return false;
+    }
+    // ISO 10303-21 files start with "ISO-10303-21;" (possibly after whitespace or a BOM).
+    size_t head = text.find_first_not_of(" \t\r\n\xEF\xBB\xBF");
+    return head != std::string::npos && text.compare(head, 13, "ISO-10303-21;") == 0;
+}
+
+// Draws the wireframe into a pre-multiplied ARGB bitmap of cx x cx pixels.
+HBITMAP renderWireframe(const std::vector<StepWireframe::Segment2>& lines, UINT cx)
+{
+    double minX = 1e300, minY = 1e300, maxX = -1e300, maxY = -1e300;
+    for (const auto& l : lines) {
+        minX = (std::min)({minX, l.x1, l.x2});
+        maxX = (std::max)({maxX, l.x1, l.x2});
+        minY = (std::min)({minY, l.y1, l.y2});
+        maxY = (std::max)({maxY, l.y1, l.y2});
+    }
+    double w = (std::max)(maxX - minX, 1e-9);
+    double h = (std::max)(maxY - minY, 1e-9);
+    double pad = cx * 0.1;
+    double scale = (cx - 2 * pad) / (std::max)(w, h);
+    double offX = (cx - w * scale) / 2.0;
+    double offY = (cx - h * scale) / 2.0;
+
+    Gdiplus::Bitmap bitmap(cx, cx, PixelFormat32bppPARGB);
+    HBITMAP result = NULL;
+    {
+        Gdiplus::Graphics g(&bitmap);
+        g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+        g.Clear(Gdiplus::Color(255, 244, 246, 248));
+        Gdiplus::Pen pen(Gdiplus::Color(255, 52, 80, 107), (std::max)(1.0f, cx / 160.0f));
+        pen.SetLineJoin(Gdiplus::LineJoinRound);
+        pen.SetStartCap(Gdiplus::LineCapRound);
+        pen.SetEndCap(Gdiplus::LineCapRound);
+        for (const auto& l : lines) {
+            // Y points up in model space, down in the bitmap.
+            g.DrawLine(
+                &pen,
+                static_cast<Gdiplus::REAL>(offX + (l.x1 - minX) * scale),
+                static_cast<Gdiplus::REAL>(cx - (offY + (l.y1 - minY) * scale)),
+                static_cast<Gdiplus::REAL>(offX + (l.x2 - minX) * scale),
+                static_cast<Gdiplus::REAL>(cx - (offY + (l.y2 - minY) * scale))
+            );
+        }
+    }
+    bitmap.GetHBITMAP(Gdiplus::Color(0, 0, 0, 0), &result);
+    return result;
+}
+}  // namespace
+
 CThumbnailProvider::CThumbnailProvider()
 {
     DllAddRef();
@@ -249,9 +338,44 @@ bool CThumbnailProvider::CheckZip() const
     return true;
 }
 
+HRESULT CThumbnailProvider::GetStepThumbnail(UINT cx, HBITMAP* phbmp, WTS_ALPHATYPE* pdwAlpha)
+{
+    std::string text;
+    if (cx == 0 || !readStepFile(m_szFile, text)) {
+        return NOERROR;
+    }
+
+    std::vector<StepWireframe::Segment> segments = StepWireframe::extract(text);
+    if (segments.empty()) {
+        return NOERROR;
+    }
+    if (StepWireframe::isYUp(text)) {
+        StepWireframe::yUpToZUp(segments);
+    }
+    segments = StepWireframe::thin(segments, MaxThumbnailSegments);
+    std::vector<StepWireframe::Segment2> lines = StepWireframe::projectIso(segments);
+
+    Gdiplus::GdiplusStartupInput input;
+    ULONG_PTR token = 0;
+    if (Gdiplus::GdiplusStartup(&token, &input, NULL) != Gdiplus::Ok) {
+        return NOERROR;
+    }
+    HBITMAP bitmap = renderWireframe(lines, cx);
+    Gdiplus::GdiplusShutdown(token);
+    if (bitmap) {
+        *phbmp = bitmap;
+        *pdwAlpha = WTSAT_ARGB;
+    }
+    return NOERROR;
+}
+
 STDMETHODIMP CThumbnailProvider::GetThumbnail(UINT cx, HBITMAP* phbmp, WTS_ALPHATYPE* pdwAlpha)
 {
     try {
+        if (hasStepExtension(m_szFile)) {
+            return GetStepThumbnail(cx, phbmp, pdwAlpha);
+        }
+
         // first make sure we have a zip file but that might still be invalid
         if (!CheckZip()) {
             return NOERROR;
