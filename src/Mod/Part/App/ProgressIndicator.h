@@ -26,6 +26,7 @@
 
 #include <chrono>
 #include <memory>
+#include <thread>
 
 #include <Message_ProgressIndicator.hxx>
 #include <Standard_Version.hxx>
@@ -48,6 +49,7 @@ public:
     void Reset() override;
 
 private:
+    std::thread::id owner;
     std::chrono::steady_clock::time_point startTime;
     std::chrono::steady_clock::time_point lastUpdate;
     // no valid percentage: the first reported value is always forwarded
