@@ -97,6 +97,11 @@ public:
     /// (e.g. textures, highlights, thread visualization).
     virtual void updateOverlay() {};
 
+    /// Recomputes the feature and its preview after a parameter has changed. A call made while this
+    /// is running, i.e. from an event handled by a progress update, returns immediately and the
+    /// running call starts over, so that the result always belongs to the current parameters.
+    void recomputeFeatureAndPreview();
+
 protected:
     void setupContextMenu(QMenu* menu, QObject* receiver, const char* member) override;
     bool setEdit(int ModNum) override;
@@ -123,6 +128,8 @@ protected:
 
 private:
     Gui::CoinPtr<PartGui::SoPreviewShape> pcToolPreview;
+    bool isRecomputingFeature {false};
+    bool isRecomputeRequested {false};
 };
 
 using ViewProviderPython = Gui::ViewProviderFeaturePythonT<ViewProvider>;

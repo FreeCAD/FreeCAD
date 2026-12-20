@@ -22,6 +22,9 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <cassert>
+#include <utility>
+
 #include <QMessageBox>
 #include <QAction>
 #include <QMenu>
@@ -31,6 +34,7 @@
 
 #include <Base/Exception.h>
 #include <Base/ServiceProvider.h>
+#include <Base/Tools.h>
 #include <App/Document.h>
 #include <Gui/Application.h>
 #include <Gui/BitmapFactory.h>
@@ -277,6 +281,26 @@ void ViewProvider::updatePreview()
     }
     else {
         updatePreviewShape({}, pcToolPreview);
+    }
+}
+
+void ViewProvider::recomputeFeatureAndPreview()
+{
+    isRecomputeRequested = true;
+    if (isRecomputingFeature) {
+        return;
+    }
+
+    auto* feature = getObject<PartDesign::Feature>();
+    assert(feature);
+
+    Base::StateLocker lock(isRecomputingFeature);
+    while (std::exchange(isRecomputeRequested, false)) {
+        feature->recomputeFeature();
+        if (isRecomputeRequested) {
+            continue;  // the preview would be outdated as well
+        }
+        feature->recomputePreview();
     }
 }
 

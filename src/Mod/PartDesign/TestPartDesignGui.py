@@ -421,6 +421,55 @@ class CreateBody(unittest.TestCase):
 #       FreeCAD.closeDocument("SketchGuiTest")
 
 
+class TestFeaturePreview(unittest.TestCase):
+    """Preview updates requested by the task panel of a feature."""
+
+    def setUp(self):
+        self.Doc = FreeCAD.newDocument("PartDesignFeaturePreview")
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+        sketch.addGeometry(Part.Circle(FreeCAD.Vector(), FreeCAD.Vector(0, 0, 1), 5), False)
+        self.Pad = body.newObject("PartDesign::Pad", "Pad")
+        self.Pad.Profile = sketch
+        self.Pad.Length = 10
+        self.Doc.recompute()
+
+    def tearDown(self):
+        FreeCADGui.Control.closeDialog()
+        FreeCAD.closeDocument(self.Doc.Name)
+
+    def testParameterChangeDuringRecompute(self):
+        """The older of two nested recomputes must not determine the result."""
+
+        class ChangeDuringRecompute:
+            def __init__(self, feature, edit):
+                self.feature = feature
+                self.edit = edit
+                self.states = []
+
+            def slotBeforeChangeObject(self, obj, prop):
+                # the result of the first recompute is complete, but not stored yet
+                if obj == self.feature and prop == "Shape" and not self.states:
+                    self.states = list(obj.State)
+                    self.edit.setProperty("rawValue", 30.0)
+
+        self.assertTrue(FreeCADGui.getDocument(self.Doc.Name).setEdit(self.Pad.Name))
+        FreeCADGui.updateGui()
+        edit = FreeCADGui.getMainWindow().findChild(QtGui.QWidget, "lengthEdit")
+        self.assertIsNotNone(edit)
+
+        observer = ChangeDuringRecompute(self.Pad, edit)
+        FreeCAD.addDocumentObserver(observer)
+        self.addCleanup(FreeCAD.removeDocumentObserver, observer)
+        edit.setProperty("rawValue", 20.0)
+        FreeCADGui.updateGui()
+
+        self.assertIn("Recompute", observer.states)
+        self.assertAlmostEqual(self.Pad.Length.Value, 30)
+        self.assertAlmostEqual(self.Pad.Shape.BoundBox.ZLength, 30, places=3)
+        self.assertAlmostEqual(self.Pad.PreviewShape.BoundBox.ZLength, 30, places=3)
+
+
 class TestSpinBoxDuringOperation(unittest.TestCase):
     """Input of a spin box that is delivered while an operation is running."""
 

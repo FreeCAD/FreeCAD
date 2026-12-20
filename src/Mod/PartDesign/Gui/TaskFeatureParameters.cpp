@@ -168,11 +168,8 @@ void TaskFeatureParameters::onUpdateView(bool on)
 void TaskFeatureParameters::recomputeFeature()
 {
     if (!blockUpdate) {
-        auto* feature = getObject<PartDesign::Feature>();
-        assert(feature);
-
-        feature->recomputeFeature();
-        feature->recomputePreview();
+        assert(vp);
+        vp->recomputeFeatureAndPreview();
     }
 }
 
