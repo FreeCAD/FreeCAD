@@ -69,7 +69,6 @@
 #include "Cosmetic.h"
 #include "DrawUtil.h"
 #include "DrawViewDetail.h"
-#include "DrawViewPart.h"
 #include "GeometryObject.h"
 #include "DrawProjectSplit.h"
 #include "ShapeUtils.h"
@@ -256,47 +255,26 @@ void GeometryObject::makeTDGeometry()
     extractGeometry(EdgeClass::OUTLINE,
                         true);
 
-    EdgeSelection sel;
-    if (m_edgeSelection) {
-        // use the snapshot taken on the GUI thread
-        sel = *m_edgeSelection;
-    }
-    else {
-        // keep the previous behaviour when no snapshot is provided
-        const DrawViewPart* dvp = static_cast<const DrawViewPart*>(m_parent);
-        if (!dvp) {
-            return;//some routines do not have a dvp (ex shape outline)
-        }
-        sel.smoothVisible = dvp->SmoothVisible.getValue();
-        sel.seamVisible = dvp->SeamVisible.getValue();
-        sel.isoVisible = dvp->IsoVisible.getValue();
-        sel.hardHidden = dvp->HardHidden.getValue();
-        sel.smoothHidden = dvp->SmoothHidden.getValue();
-        sel.seamHidden = dvp->SeamHidden.getValue();
-        sel.isoHidden = dvp->IsoHidden.getValue();
-        sel.isoCount = dvp->IsoCount.getValue();
-    }
-
-    if (sel.smoothVisible) {
+    if (m_edgeSelection.smoothVisible) {
         extractGeometry(EdgeClass::SMOOTH, true);
     }
-    if (sel.seamVisible) {
+    if (m_edgeSelection.seamVisible) {
         extractGeometry(EdgeClass::SEAM, true);
     }
-    if (sel.isoVisible && (sel.isoCount > 0)) {
+    if (m_edgeSelection.isoVisible && (m_isoCount > 0)) {
         extractGeometry(EdgeClass::UVISO, true);
     }
-    if (sel.hardHidden) {
+    if (m_edgeSelection.hardHidden) {
         extractGeometry(EdgeClass::HARD, false);
         extractGeometry(EdgeClass::OUTLINE, false);
     }
-    if (sel.smoothHidden) {
+    if (m_edgeSelection.smoothHidden) {
         extractGeometry(EdgeClass::SMOOTH, false);
     }
-    if (sel.seamHidden) {
+    if (m_edgeSelection.seamHidden) {
         extractGeometry(EdgeClass::SEAM, false);
     }
-    if (sel.isoHidden && (sel.isoCount > 0)) {
+    if (m_edgeSelection.isoHidden && (m_isoCount > 0)) {
         extractGeometry(EdgeClass::UVISO, false);
     }
 }

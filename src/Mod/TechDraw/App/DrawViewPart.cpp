@@ -366,7 +366,6 @@ TechDraw::GeometryObjectPtr DrawViewPart::buildGeometryObject(const TopoDS_Shape
     selection.smoothHidden = SmoothHidden.getValue();
     selection.seamHidden = SeamHidden.getValue();
     selection.isoHidden = IsoHidden.getValue();
-    selection.isoCount = IsoCount.getValue();
     go->setEdgeSelection(selection);
 
     if (CoarseView.getValue()) {

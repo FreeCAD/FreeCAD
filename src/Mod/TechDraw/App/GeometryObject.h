@@ -31,7 +31,6 @@
 #include <Mod/TechDraw/TechDrawGlobal.h>
 
 #include <memory>
-#include <optional>
 #include <string>
 #include <vector>
 
@@ -113,7 +112,6 @@ public:
         bool smoothHidden{false};
         bool seamHidden{false};
         bool isoHidden{false};
-        int isoCount{0};
     };
     void setEdgeSelection(const EdgeSelection& selection) { m_edgeSelection = selection; }
 
@@ -183,7 +181,7 @@ protected:
     double m_focus;
     bool m_usePolygonHLR;
     int m_scrubCount;
-    std::optional<EdgeSelection> m_edgeSelection;
+    EdgeSelection m_edgeSelection;
 };
 
 using GeometryObjectPtr = std::shared_ptr<GeometryObject>;
