@@ -22,8 +22,8 @@
 import FreeCAD
 import FreeCADGui
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
-from PathScripts import PathUtils
-from PySide import QtCore
+from pivy import coin
+from PySide import QtCore, QtGui
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
 import Path
@@ -111,8 +111,10 @@ class TaskPanel(SimpleEditPanel):
     def setupUi(self):
         self.setupWidgets()
         self.setFields(blockSignals=True)
-        self.obj.Proxy.execute(self.obj)
+        if self.obj.Path.Size:
+            self.obj.Proxy.execute(self.obj)
         self.updateUI()
+        self.updateBoneList()
         self.viewProvider.showMarkers(True)
         self.pageRegisterSignalHandlers()
 
@@ -139,13 +141,13 @@ class TaskPanel(SimpleEditPanel):
         super().getFields()
 
     def pageRegisterSignalHandlers(self):
-        self.form.bones.itemChanged.connect(self.updateModel)
         self.form.bones.itemSelectionChanged.connect(self.updateMarkers)
+        self.form.bones.itemChanged.connect(self.setDirty)
         self.form.incisionCombo.currentIndexChanged.connect(self.updateUI)
 
     def updateModel(self):
         super().updateModel()
-        self.updateUI()
+        self.updateBoneList()
 
     def updateUI(self):
         indexFromWidget = self.form.incisionCombo.currentIndex()
@@ -153,7 +155,6 @@ class TaskPanel(SimpleEditPanel):
         custom = indexFromWidget == indexFromProp
         self.form.custom.setEnabled(custom)
         self.form.customLabel.setEnabled(custom)
-        self.updateBoneList()
 
     def updateMarkers(self):
         index = self.form.bones.currentRow()
@@ -249,56 +250,23 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
         return candidate[0] if candidate[1] <= self.panel.markers[0].r else -1
 
 
-def Create(base, name="DressupDogbone", mode=0):
-    """
-    Create(obj, name='DressupDogbone')… dresses the given Path.Op.Profile object with dogbones.
-    """
-    obj = DogboneII.Create(base, name)
-    job = PathUtils.findParentJob(base)
-    job.Proxy.addOperation(obj, base)
-
-    ViewProviderDressup(obj.ViewObject)
-    obj.Base.ViewObject.Visibility = False
-    FreeCAD.ActiveDocument.recompute()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
-
-    return obj
-
-
-class CommandDressupDogboneII:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupDogbone", "Dogbone"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupDogbone",
-                "Creates a dogbone dress-up object from a selected toolpath",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Dogbone Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.DogboneII")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.DogboneII.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
+def Create(base, name="DressupDogbone", obj=None):
+    """Create(base, [name="DressupDogbone", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = DogboneII.Proxy
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
-    import FreeCADGui
-    from pivy import coin
-    from PySide import QtGui
-
-    FreeCADGui.addCommand("CAM_DressupDogbone", CommandDressupDogboneII())
-
-FreeCAD.Console.PrintLog("Loading DressupDogboneII… done\n")
+    # register the FreeCAD command
+    Command = PathDressupGui.SetupDressup(
+        name="DressupDogbone",
+        objFactory=Create,
+        setEditMode=0,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupDogbone", "Dogbone"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupDogbone", "Creates a dogbone dress-up object from a selected toolpath"
+        ),
+    )

@@ -30,8 +30,8 @@ import Path
 import Path.Base.Gui.GetPoint as PathGetPoint
 import Path.Base.Util as PathUtil
 import Path.Dressup.Gui.Base as PathDressupGui
-import Path.Dressup.Tags as PathDressupTag
 import Path.Dressup.Utils as PathDressup
+from Path.Dressup.Tags import ObjectTagDressup
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -540,49 +540,23 @@ class PathDressupTagViewProvider(PathDressupGui.ViewProvider):
         FreeCADGui.updateGui()
 
 
-def Create(baseObject, name="DressupTag", mode=0):
-    """
-    Create(basePath, name = 'DressupTag') ... create tag dressup object for the given base path.
-    Use this command only iff the UI is up - for batch processing see PathDressupTag.Create
-    """
-    FreeCAD.ActiveDocument.openTransaction("Create a Tag dressup")
-    obj = PathDressupTag.Create(baseObject, name)
-    obj.ViewObject.Proxy = PathDressupTagViewProvider(obj.ViewObject)
-    FreeCAD.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
-    return obj
-
-
-class CommandPathDressupTag:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupTag", "Tag"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupTag", "Creates a tag dress-up object from a selected toolpath"
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Tag Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.Tags")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.Tags.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
+def Create(base, name="DressupTag", obj=None):
+    """Create(base, [name="DressupTag", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectTagDressup
+    viewProvider = PathDressupTagViewProvider if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupTag", CommandPathDressupTag())
-
-Path.Log.notice("Loading PathDressupTagGui... done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupTag",
+        objFactory=Create,
+        setEditMode=0,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupArray", "Tag"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupArray", "Creates a tag dress-up object from a selected toolpath"
+        ),
+    )

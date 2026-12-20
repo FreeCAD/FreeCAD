@@ -20,14 +20,13 @@
 ################################################################################
 
 import FreeCAD
-import FreeCADGui
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
 import Path
-import Path.Dressup.Boundary as PathDressupPathBoundary
 import Path.Dressup.Gui.Base as PathDressupGui
 import Path.Dressup.Utils as PathDressup
+from Path.Dressup.Boundary import DressupPathBoundary
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -135,6 +134,11 @@ class TaskPanel(SimpleEditPanel):
 
 
 class DressupPathBoundaryViewProvider(PathDressupGui.ViewProvider):
+    def setEdit(self, vobj, mode=0):
+        if mode == 0:
+            self.panel = TaskPanel(vobj.Object, self)
+        return super().setEdit(vobj, mode)
+
     def claimChildren(self):
         return [self.obj.Base, self.obj.Stock]
 
@@ -143,59 +147,24 @@ class DressupPathBoundaryViewProvider(PathDressupGui.ViewProvider):
             proxy.onDelete(vobj.Object, args)
         return True
 
-    def setEdit(self, vobj, mode=0):
-        if mode == 0:
-            self.panel = TaskPanel(vobj.Object, self)
-            super().setEdit(vobj, mode)
-        return True
 
-
-def Create(base, name="DressupPathBoundary", mode=0):
-    FreeCAD.ActiveDocument.openTransaction("Create a Boundary dressup")
-    obj = PathDressupPathBoundary.Create(base, name)
-    DressupPathBoundaryViewProvider(obj.ViewObject)
-    obj.Base.ViewObject.Visibility = False
-    obj.Stock.ViewObject.Visibility = False
-    FreeCAD.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
-    return obj
-
-
-class CommandPathDressupPathBoundary:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupPathBoundary", "Boundary"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupPathBoundary",
-                "Creates a boundary dress-up from a selected toolpath",
-            ),
-        }
-
-    def IsActive(self):
-        op = PathDressup.selection()
-        if not op:
-            return False
-        baseOp = PathDressup.baseOp(op)
-        return hasattr(baseOp, "ClearanceHeight") and hasattr(baseOp, "SafeHeight")
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Path Boundary Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.Boundary")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.Boundary.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
+def Create(base, name="DressupPathBoundary", obj=None):
+    """Create(base, [name="DressupPathBoundary", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = DressupPathBoundary
+    viewProvider = DressupPathBoundaryViewProvider if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupPathBoundary", CommandPathDressupPathBoundary())
-
-Path.Log.notice("Loading PathDressupPathBoundaryGui... done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupPathBoundary",
+        objFactory=Create,
+        setEditMode=0,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupPathBoundary", "Boundary"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupPathBoundary", "Creates a boundary dress-up from a selected toolpath"
+        ),
+    )

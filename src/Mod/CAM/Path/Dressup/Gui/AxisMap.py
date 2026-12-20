@@ -32,16 +32,6 @@ import Path.Dressup.Utils as PathDressup
 import Path.Post.Utils as PostUtils
 from Path.Main.Workplane import zeroPlacement
 
-if False:
-    Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
-    Path.Log.trackModule(Path.Log.thisModule())
-else:
-    Path.Log.setLevel(Path.Log.Level.INFO, Path.Log.thisModule())
-
-
-if FreeCAD.GuiUp:
-    import FreeCADGui
-
 __doc__ = """Axis remapping Dressup object and FreeCAD command.
 This dressup remaps one axis of motion to another.
 For example, you can re-map the Y axis to A to control a 4th axis rotary."""
@@ -51,7 +41,7 @@ translate = FreeCAD.Qt.translate
 
 
 class ObjectDressup:
-    def __init__(self, obj):
+    def __init__(self, obj, base):
         obj.addProperty(
             "App::PropertyLink",
             "Base",
@@ -215,45 +205,21 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
         return super().setEdit(vobj, mode)
 
 
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupAxisMap", "Axis Map"),
-            "Accel": "",
-            "ToolTip": QT_TRANSLATE_NOOP("CAM_DressupAxisMap", "Remaps one axis to another"),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.AxisMap")
-        FreeCADGui.addModule("PathScripts.PathUtils")
-        FreeCADGui.doCommand(
-            'obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", "AxisMapDressup")'
-        )
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("job = PathScripts.PathUtils.findParentJob(base)")
-        FreeCADGui.doCommand("job.Proxy.addOperation(obj, base)")
-        FreeCADGui.doCommand("Path.Dressup.Gui.AxisMap.ObjectDressup(obj)")
-        FreeCADGui.doCommand("obj.Base = base")
-        FreeCADGui.doCommand("Path.Dressup.Gui.AxisMap.ViewProviderDressup(obj.ViewObject)")
-        FreeCADGui.doCommand("base.Visibility = False")
-        FreeCADGui.doCommand("obj.ViewObject.Document.setEdit(obj.ViewObject, 0)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
+def Create(base, name="DressupAxisMap", obj=None):
+    """Create(base, [name="DressupAxisMap", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupAxisMap", CommandPathDressup())
-
-FreeCAD.Console.PrintLog("Loading PathDressup… done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupAxisMap",
+        objFactory=Create,
+        setEditMode=0,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupAxisMap", "AxisMap"),
+        toolTip=QT_TRANSLATE_NOOP("CAM_DressupAxisMap", "Remaps one axis to another"),
+    )

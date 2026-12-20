@@ -19,7 +19,6 @@
 ################################################################################
 
 import FreeCAD
-import FreeCADGui
 import Part
 from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
@@ -90,8 +89,8 @@ class ObjectDressup:
         )
 
         self.obj = obj
-        obj.Proxy = self
         obj.Base = base
+        obj.Proxy = self
         obj.Side = ("Inside", "Outside")
 
     def dumps(self):
@@ -154,13 +153,14 @@ class ObjectDressup:
         else:
             boundaryShapes = [boundary]
 
-        baseOp = PathDressup.baseOp(obj)
         job = PathUtils.findParentJob(obj)
-        clearanceHeight = baseOp.ClearanceHeight.Value
-        safeHeight = baseOp.SafeHeight.Value
-        collision_clearance = 0.1
-        if hasattr(baseOp, "CollisionClearance"):
-            collision_clearance = baseOp.CollisionClearance.Value
+        clearanceHeight = float(PathUtil.opProperty(obj, "ClearanceHeight"))
+        if clearanceHeight is None:
+            clearanceHeight = max(
+                obj.Base.Path.Commands, key=lambda c: c.Parameters.get("Z", -999999)
+            ).z
+        safeHeight = float(PathUtil.opProperty(obj, "SafeHeight", clearanceHeight))
+        collision_clearance = float(PathUtil.opProperty(obj, "CollisionClearance", 0.1))
 
         wires = Path.Geom.wiresForPath(obj.Base.Path)
         boundaryWires = []
@@ -215,7 +215,7 @@ class ObjectDressup:
                     machinestate.addCommands(commands[-1])
 
         commands.append(Path.Command("G0", {"Z": clearanceHeight}))
-        FeedRate.setFeedRate(commands, baseOp.ToolController)
+        FeedRate.setFeedRate(commands, PathUtil.toolControllerForOp(obj))
         obj.Path = Path.Path(commands)
 
 
@@ -223,67 +223,23 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
     pass
 
 
-def Create(baseObject, name="DressupPathBoundary2", mode=0):
-    """
-    Create(baseObject, name='DressupPathBoundary', mode=0) … create dressup object for the given base path.
-
-    import Path.Dressup.Gui.Boundary2 as boundary
-    boundary.Create(basePath)
-    """
-    if not baseObject.isDerivedFrom("Path::Feature"):
-        Path.Log.error(
-            translate("CAM_DressupPathBoundary2", "The selected object is not a path") + "\n"
-        )
-        return None
-
-    if baseObject.isDerivedFrom("Path::FeatureCompoundPython"):
-        Path.Log.error(translate("CAM_DressupPathBoundary2", "Select a profile object"))
-        return None
-
-    FreeCAD.ActiveDocument.openTransaction("Create a DressupPathBoundary")
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    ObjectDressup(obj, baseObject)
-    job = PathUtils.findParentJob(baseObject)
-    job.Proxy.addOperation(obj, baseObject)
-    ViewProviderDressup(obj.ViewObject)
-    FreeCAD.ActiveDocument.commitTransaction()
-
-    return obj
-
-
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupPathBoundary2", "Boundary2"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupPathBoundary2",
-                "Creates a boundary dress-up from a selected toolpath",
-            ),
-        }
-
-    def IsActive(self):
-        op = PathDressup.selection()
-        if not op:
-            return False
-        baseOp = PathDressup.baseOp(op)
-        return hasattr(baseOp, "ClearanceHeight") and hasattr(baseOp, "SafeHeight")
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Path Boundary Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.Boundary2")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.Boundary2.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()
-        FreeCAD.ActiveDocument.recompute()
+def Create(base, name="DressupPathBoundary", obj=None):
+    """Create(base, [name="DressupPathBoundary", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupPathBoundary2", CommandPathDressup())
+    Command = PathDressupGui.SetupDressup(
+        name="DressupPathBoundary2",
+        objFactory=Create,
+        setEditMode=None,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupPathBoundary2", "Boundary2"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupPathBoundary2", "Creates a boundary dress-up from a selected toolpath"
+        ),
+    )

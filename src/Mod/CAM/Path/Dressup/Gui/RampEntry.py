@@ -22,8 +22,6 @@
 import math
 
 import FreeCAD
-import FreeCADGui
-from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
 import Path
@@ -108,6 +106,7 @@ class ObjectDressup:
         obj.Proxy = self
         obj.Base = base
 
+        self.setup(obj)
         self.setEditorProperties(obj)
 
     @classmethod
@@ -240,66 +239,23 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
     pass
 
 
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupRampEntry", "Ramp Entry"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupRampEntry",
-                "Creates a ramp entry dress-up object from a selected toolpath",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create RampEntry Dressup")
-        FreeCADGui.addModule("Path.Dressup.Gui.RampEntry")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.RampEntry.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
-
-
-def Create(baseObject, name="DressupRampEntry", mode=0):
-    """
-    Create(baseObject, name='DressupRampEntry', mode=0) … create ramp entry dressup object for the given base path.
-
-    import Path.Dressup.Gui.RampEntry as rampentry
-    rampentry.Create(basePath)
-    """
-    if not baseObject.isDerivedFrom("Path::Feature"):
-        Path.Log.error(
-            translate("CAM_DressupRampEntry", "The selected object is not a path") + "\n"
-        )
-        return None
-
-    if baseObject.isDerivedFrom("Path::FeatureCompoundPython"):
-        Path.Log.error(translate("CAM_DressupRampEntry", "Select a profile object"))
-        return None
-
-    FreeCAD.ActiveDocument.openTransaction("Create a DressupRampEntry")
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    dbo = ObjectDressup(obj, baseObject)
-    job = PathUtils.findParentJob(baseObject)
-    job.Proxy.addOperation(obj, baseObject)
-    dbo.setup(obj)
-    ViewProviderDressup(obj.ViewObject)
-    FreeCAD.ActiveDocument.commitTransaction()
-
-    return obj
+def Create(base, name="DressupRampEntry", obj=None):
+    """Create(base, [name="DressupRampEntry", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupRampEntry", CommandPathDressup())
-
-Path.Log.notice("Loading CAM_DressupRampEntry… done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupRampEntry",
+        objFactory=Create,
+        setEditMode=None,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupArray", "Ramp Entry"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupArray", "Creates a ramp entry dress-up object from a selected toolpath"
+        ),
+    )

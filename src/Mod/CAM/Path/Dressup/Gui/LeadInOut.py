@@ -22,7 +22,6 @@
 
 import Constants
 import FreeCAD as App
-import FreeCADGui
 import Part
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
@@ -182,6 +181,7 @@ class ObjectDressup:
         self.obj = obj
         obj.Proxy = self
         obj.Base = base
+        self.setup(obj)
 
     def dumps(self):
         return None
@@ -190,6 +190,9 @@ class ObjectDressup:
         return None
 
     def onChanged(self, obj, prop):
+        if not obj.Document.Restoring:
+            self.setEditorModes(obj)
+
         if prop == "Path" and obj.ViewObject:
             obj.ViewObject.signalChangeIcon()
 
@@ -388,10 +391,7 @@ class ObjectDressup:
                 ),
             )
 
-        # Ensure correct initial visibility of fields after defaults are set
-        for k, v in hideModes.items():
-            obj.setEditorMode(k + "In", 2 if obj.StyleIn in v else 0)
-            obj.setEditorMode(k + "Out", 2 if obj.StyleOut in v else 0)
+        self.setEditorModes(obj)
 
     def getPathParams(self, obj):
         self.horizFeed = 0
@@ -497,6 +497,12 @@ class ObjectDressup:
 
         return self.clearanceHeight is not None and self.safeHeight is not None
 
+    def setEditorModes(self, obj):
+        # Use shared hideModes
+        for k, v in hideModes.items():
+            obj.setEditorMode(k + "In", 2 if obj.StyleIn in v else 0)
+            obj.setEditorMode(k + "Out", 2 if obj.StyleOut in v else 0)
+
     def execute(self, obj):
         if not obj.Base or not obj.Base.isDerivedFrom("Path::Feature") or not obj.Base.Path:
             obj.Path = Path.Path()
@@ -540,11 +546,6 @@ class ObjectDressup:
         elif obj.StyleOut == "LineZFollow" and obj.AngleOut > 89:
             obj.AngleOut = 89
 
-        # Use shared hideModes
-        for k, v in hideModes.items():
-            obj.setEditorMode(k + "In", 2 if obj.StyleIn in v else 0)
-            obj.setEditorMode(k + "Out", 2 if obj.StyleOut in v else 0)
-
         job = PathUtils.findParentJob(obj)
 
         if not self.getPathParams(obj):
@@ -560,20 +561,6 @@ class ObjectDressup:
             "path": obj.Base.Path,
             "side": self.side,
             "direction": self.direction,
-            "leadIn": obj.LeadIn,
-            "leadOut": obj.LeadOut,
-            "styleIn": obj.StyleIn,
-            "styleOut": obj.StyleOut,
-            "angleIn": obj.AngleIn.Value,
-            "angleOut": obj.AngleOut.Value,
-            "radiusIn": obj.RadiusIn.Value,
-            "radiusOut": obj.RadiusOut.Value,
-            "offsetIn": obj.OffsetIn.Value,
-            "offsetOut": obj.OffsetOut.Value,
-            "extendIn": obj.ExtendIn.Value,
-            "extendOut": obj.ExtendOut.Value,
-            "invertIn": obj.InvertIn,
-            "invertOut": obj.InvertOut,
             "invertAlt": getattr(obj, "InvertAlt", False),
             "rapidPlunge": obj.RapidPlunge,
             "retractThreshold": obj.RetractThreshold.Value,
@@ -589,10 +576,15 @@ class ObjectDressup:
             "linkingArgs": linking.get_linking_args(PathDressup.baseOp(obj.Base), job),
         }
 
+        for prop in ("angle", "extend", "invert", "lead", "offset", "radius", "style"):
+            for suffix in ("In", "Out"):
+                value = getattr(obj, prop[0].upper() + prop[1:] + suffix)
+                args[prop + suffix] = value.Value if hasattr(value, "Value") else value
+
         obj.Path = leadinout.LeadInOut(**args).generate()
 
 
-class TaskDressupLeadInOut(SimpleEditPanel):
+class TaskPanel(SimpleEditPanel):
     _transaction_name = "Edit LeadInOut Dress-up"
     _ui_file = ":/panels/DressUpLeadInOutEdit.ui"
 
@@ -647,73 +639,6 @@ class TaskDressupLeadInOut(SimpleEditPanel):
                 getattr(self.form, "labelRadius" + suffix).setText("Length")
 
 
-class ViewProviderDressup(PathDressupGui.ViewProvider):
-    def setEdit(self, vobj, mode=0):
-        if mode == 0:
-            self.panel = TaskDressupLeadInOut(vobj.Object, self)
-        return super().setEdit(vobj, mode)
-
-
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupLeadInOut", "Lead In/Out"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupLeadInOut",
-                "Creates entry and exit motions for a selected path",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        App.ActiveDocument.openTransaction("Create LeadInOut Dressup")
-        FreeCADGui.addModule("Path.Dressup.Gui.LeadInOut")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.LeadInOut.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        App.ActiveDocument.recompute()
-
-
-def Create(baseObject, name="DressupLeadInOut", mode=0):
-    """
-    Create(baseObject, name='DressupLeadInOut', mode=0) … create LeadInOut dressup object for the given base path.
-
-    import Path.Dressup.Gui.LeadInOut as lead
-    lead.Create(basePath)  # to show Task panel
-    lead.Create(basePath, mode=2)  # to skip Task panel
-    """
-    if not baseObject.isDerivedFrom("Path::Feature"):
-        Path.Log.error(
-            translate("CAM_DressupLeadInOut", "The selected object is not a path") + "\n"
-        )
-        return None
-
-    if baseObject.isDerivedFrom("Path::FeatureCompoundPython"):
-        Path.Log.error(translate("CAM_DressupLeadInOut", "Select a profile object"))
-        return None
-
-    App.ActiveDocument.openTransaction("Create a DressupLeadInOut")
-    obj = App.ActiveDocument.addObject("Path::FeaturePython", name)
-    dbo = ObjectDressup(obj, baseObject)
-    job = PathUtils.findParentJob(baseObject)
-    job.Proxy.addOperation(obj, baseObject)
-    dbo.setup(obj)
-    ViewProviderDressup(obj.ViewObject)
-    App.ActiveDocument.commitTransaction()
-    obj.ViewObject.Document.setEdit(obj.ViewObject, mode)
-
-    return obj
-
-
 # Shared hideModes for both LeadIn and LeadOut
 hideModes = {
     "Angle": ("No Retract", "Perpendicular", "Tangent", "Vertical"),
@@ -742,8 +667,30 @@ hideModes = {
 }
 
 
+class ViewProviderDressup(PathDressupGui.ViewProvider):
+    def setEdit(self, vobj, mode=0):
+        if mode == 0:
+            self.panel = TaskPanel(vobj.Object, self)
+        return super().setEdit(vobj, mode)
+
+
+def Create(base, name="DressupLeadInOut", obj=None):
+    """Create(base, [name="DressupLeadInOut", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if App.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
+
+
 if App.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupLeadInOut", CommandPathDressup())
-
-Path.Log.notice("Loading CAM_DressupLeadInOut… done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupLeadInOut",
+        objFactory=Create,
+        setEditMode=0,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupLeadInOut", "Lead In/Out"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupLeadInOut", "Creates entry and exit motions for a selected path"
+        ),
+    )

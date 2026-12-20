@@ -19,14 +19,15 @@
 #                                                                              #
 ################################################################################
 
-from PySide.QtCore import QT_TRANSLATE_NOOP
 import FreeCAD
+from PathScripts import PathUtils
+from PySide.QtCore import QT_TRANSLATE_NOOP
+
 import Path
 import Path.Base.Util as PathUtil
-from Path.Base.Generator import linking
 import Path.Dressup.Utils as PathDressup
 import Path.Main.Stock as PathStock
-import PathScripts.PathUtils as PathUtils
+from Path.Base.Generator import linking
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -39,30 +40,17 @@ translate = FreeCAD.Qt.translate
 
 
 def _vstr(v):
-    if v:
-        return "(%.2f, %.2f, %.2f)" % (v.x, v.y, v.z)
-    return "-"
+    return f"({v.x:.2f}, {v.y:.2f}, {v.z:.2f})" if v else "-"
 
 
-class DressupPathBoundary(object):
-    def promoteStockToBoundary(self, stock):
-        """Ensure stock object has boundary properties set."""
-        if stock:
-            if not hasattr(stock, "IsBoundary"):
-                stock.addProperty("App::PropertyBool", "IsBoundary", "Base")
-            stock.IsBoundary = True
-            if hasattr(stock, "setEditorMode"):
-                stock.setEditorMode("IsBoundary", 3)
-            stock.Label = "Boundary"
-
-    def __init__(self, obj, base, job):
+class DressupPathBoundary:
+    def __init__(self, obj, base):
         obj.addProperty(
             "App::PropertyLink",
             "Base",
             "Base",
             QT_TRANSLATE_NOOP("App::Property", "The base path to modify"),
         )
-        obj.Base = base
         obj.addProperty(
             "App::PropertyLink",
             "Stock",
@@ -72,8 +60,6 @@ class DressupPathBoundary(object):
                 "Solid object to be used to limit the generated Path.",
             ),
         )
-        obj.Stock = PathStock.CreateFromBase(job)
-        self.promoteStockToBoundary(obj.Stock)
         obj.addProperty(
             "App::PropertyBool",
             "Inside",
@@ -113,8 +99,10 @@ class DressupPathBoundary(object):
         )
 
         self.obj = obj
-        self.safeHeight = None
-        self.clearanceHeight = None
+        obj.Base = base
+        if job := PathUtils.findParentJob(obj):
+            obj.Stock = PathStock.CreateFromBase(job)
+            self.promoteStockToBoundary(obj.Stock)
 
     def dumps(self):
         return None
@@ -211,6 +199,16 @@ class DressupPathBoundary(object):
         pb = PathBoundary(obj.Base, shape, obj.Inside, obj.RetractThreshold)
         obj.Path = pb.execute()
 
+    def promoteStockToBoundary(self, stock):
+        """Ensure stock object has boundary properties set."""
+        if stock:
+            if not hasattr(stock, "IsBoundary"):
+                stock.addProperty("App::PropertyBool", "IsBoundary", "Base")
+            stock.IsBoundary = True
+            if hasattr(stock, "setEditorMode"):
+                stock.setEditorMode("IsBoundary", 3)
+            stock.Label = "Boundary"
+
 
 class PathBoundary:
     """class PathBoundary...
@@ -273,19 +271,26 @@ class PathBoundary:
 
         path = self.baseOp.Path
         if len(path.Commands) == 0:
-            Path.Log.warning("No Path Commands for %s" % self.baseOp.Label)
+            Path.Log.warning(f"No Path Commands for {self.baseOp.Label}")
             return []
 
         tc = PathDressup.toolController(self.baseOp)
 
-        self.safeHeight = float(PathUtil.opProperty(self.baseOp, "SafeHeight"))
         self.clearanceHeight = float(PathUtil.opProperty(self.baseOp, "ClearanceHeight"))
+        if self.clearanceHeight is None:
+            self.clearanceHeight = max(
+                self.baseOp.Base.Path.Commands, key=lambda c: c.Parameters.get("Z", -999999)
+            ).z
+        self.safeHeight = float(
+            PathUtil.opProperty(self.baseOp, "SafeHeight", self.clearanceHeight)
+        )
+        self.startDepth = float(PathUtil.opProperty(self.baseOp, "SafeHeight", self.safeHeight))
+
+        self.strG0ZclearanceHeight = Path.Command("G0", {"Z": self.clearanceHeight})
         self.strG0ZsafeHeight = Path.Command("G0", {"Z": self.safeHeight})
+
         op = PathDressup.baseOp(self.baseOp)
         self.linkingArgs = linking.get_linking_args(op, PathUtils.findParentJob(op))
-        startDepth = getattr(op, "StartDepth", None)
-        self.startDepth = startDepth.Value if startDepth is not None else self.safeHeight
-        self.strG0ZclearanceHeight = Path.Command("G0", {"Z": self.clearanceHeight})
 
         cmd = path.Commands[0]
         pos = cmd.Placement.Base  # bogus m/c position to create first edge
@@ -299,8 +304,8 @@ class PathBoundary:
                 commands.append(cmd)
                 continue
 
-            bogusX = True if bogusX and cmd.x is None else False
-            bogusY = True if bogusY and cmd.y is None else False
+            bogusX = bool(bogusX and cmd.x is None)
+            bogusY = bool(bogusY and cmd.y is None)
 
             if cmd.z is not None and Path.Geom.isRoughly(cmd.z, self.clearanceHeight):
                 # append move to clearance height
@@ -405,19 +410,3 @@ class PathBoundary:
 
         Path.Log.track(commands)
         return Path.Path(commands)
-
-
-def Create(base, name="DressupPathBoundary"):
-    """Create(base, name='DressupPathBoundary') ... creates a dressup limiting base's Path to a boundary."""
-
-    if not base.isDerivedFrom("Path::Feature"):
-        Path.Log.error(
-            translate("CAM_DressupPathBoundary", "The selected object is not a path") + "\n"
-        )
-        return None
-
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    job = PathUtils.findParentJob(base)
-    obj.Proxy = DressupPathBoundary(obj, base, job)
-    job.Proxy.addOperation(obj, base, True)
-    return obj

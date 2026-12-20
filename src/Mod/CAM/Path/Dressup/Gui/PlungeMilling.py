@@ -20,9 +20,7 @@
 
 import Constants
 import FreeCAD
-import FreeCADGui
 import Part
-from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
 import Path
@@ -223,65 +221,23 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
     pass
 
 
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupPlungeMilling", "Plunge Milling"),
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupPlungeMilling",
-                "Creates plunge milling for a selected path",
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create PlungeMilling Dressup")
-        FreeCADGui.addModule("Path.Dressup.Gui.PlungeMilling")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.PlungeMilling.Create(base)")
-        FreeCAD.ActiveDocument.commitTransaction()
-        FreeCAD.ActiveDocument.recompute()
-
-
-def Create(base, name="DressupPlungeMilling", mode=0):
-    """
-    Create(basePath, name='DressupPlungeMilling') ... create Plunge Milling dressup object for the given base path.
-
-    import Path.Dressup.Gui.PlungeMilling as plunge
-    plunge.Create(basePath)
-    """
-    if not base.isDerivedFrom("Path::Feature"):
-        Path.Log.error(
-            translate("CAM_DressupPlungeMilling", "The selected object is not a path") + "\n"
-        )
-        return None
-
-    if base.isDerivedFrom("Path::FeatureCompoundPython"):
-        Path.Log.error(translate("CAM_DressupPlungeMilling", "Select a profile object"))
-        return None
-
-    FreeCAD.ActiveDocument.openTransaction("Create a DressupPlungeMilling")
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    ObjectDressup(obj, base)
-    job = PathUtils.findParentJob(base)
-    job.Proxy.addOperation(obj, base)
-    ViewProviderDressup(obj.ViewObject)
-    FreeCAD.ActiveDocument.commitTransaction()
-
-    return obj
+def Create(base, name="DressupPlungeMilling", obj=None):
+    """Create(base, [name="DressupPlungeMilling", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupPlungeMilling", CommandPathDressup())
-
-FreeCAD.Console.PrintLog("Loading PathDressup... done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupPlungeMilling",
+        objFactory=Create,
+        setEditMode=None,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupPlungeMilling", "Plunge Milling"),
+        toolTip=QT_TRANSLATE_NOOP(
+            "CAM_DressupPlungeMilling", "Creates plunge milling for a selected path"
+        ),
+    )

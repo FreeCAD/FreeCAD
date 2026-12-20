@@ -30,16 +30,19 @@ class SimpleEditPanel:
     _ui_file = ""
 
     def __init__(self, obj, view):
-        self.deleteOnReject = view.init
+        self.deleteOnReject = view.deleteOnReject
         self.obj = obj
         self.viewProvider = view
         FreeCAD.ActiveDocument.openTransaction(self._transaction_name)
         self.form = FreeCADGui.PySideUic.loadUi(self._ui_file)
         self._fc = {}
         self._fc_qsb = {}  # QuantitySpinBox widgets
+        self.buttonBox = None
+        self.isDirty = True
         self.setupUi()
 
     def getFields(self):
+        self.setDirty()
         for prop_name, (_, get_field, _) in self._fc.items():
             val = get_field()
             if isinstance(getattr(self.obj, prop_name), int):
@@ -127,11 +130,23 @@ class SimpleEditPanel:
             QtGui.QDialogButtonBox.Ok | QtGui.QDialogButtonBox.Apply | QtGui.QDialogButtonBox.Cancel
         )
 
+    def modifyStandardButtons(self, buttonBox):
+        self.buttonBox = buttonBox
+        if not self.deleteOnReject:
+            self.setClean()  # disactive Apply button for old dressup while opening Task panel
+
+    def setDirty(self):
+        self.isDirty = True
+        self.buttonBox.button(QtGui.QDialogButtonBox.Apply).setEnabled(True)
+
+    def setClean(self):
+        self.isDirty = False
+        self.buttonBox.button(QtGui.QDialogButtonBox.Apply).setEnabled(False)
+
     def clicked(self, button):
         """Callback for standard buttons"""
         if button == QtGui.QDialogButtonBox.Apply:
             self.updateModel()
-            FreeCAD.ActiveDocument.recompute()
 
     def abort(self):
         """Calling by viewProvider.unsetEdit()"""
@@ -150,7 +165,6 @@ class SimpleEditPanel:
 
     def accept(self):
         """Ok button pressed"""
-        self.getFields()
         FreeCAD.ActiveDocument.commitTransaction()
         self.cleanup(True)
 
@@ -159,12 +173,13 @@ class SimpleEditPanel:
         if gui:
             FreeCADGui.ActiveDocument.resetEdit()
             FreeCADGui.Control.closeDialog()
-            FreeCAD.ActiveDocument.recompute()
+            if self.isDirty:
+                FreeCAD.ActiveDocument.recompute()
 
     def updateModel(self):
         self.getFields()
         self.obj.Proxy.execute(self.obj)
-        FreeCAD.ActiveDocument.recompute()
+        self.setClean()
 
     def open(self):
         pass

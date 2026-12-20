@@ -23,8 +23,6 @@
 import FreeCAD
 import Path
 from Path.Dressup.Array import DressupArray, PathArray
-import Path.Main.Job as PathJob
-import Path.Op.Profile as PathProfile
 
 from CAMTests.PathTestUtils import PathTestBase
 
@@ -38,9 +36,7 @@ class _TestEngrave:
         self.Active = True
 
     def isDerivedFrom(self, type):
-        if type == "Path::Feature":
-            return True
-        return False
+        return type == "Path::Feature"
 
 
 class _TestFeature:
@@ -69,7 +65,7 @@ class TestDressupArray(PathTestBase):
 
         base = _TestEngrave(source_gcode)
         obj = _TestFeature()
-        da = DressupArray(obj, base, None)
+        da = DressupArray(obj, base)
         da.execute(obj)
         self.assertEqual(obj.Path.toGCode(), expected_gcode, "Incorrect g-code generated")
 
@@ -87,7 +83,7 @@ class TestDressupArray(PathTestBase):
 
         base = _TestEngrave(source_gcode)
         obj = _TestFeature()
-        da = DressupArray(obj, base, None)
+        da = DressupArray(obj, base)
         obj.Copies = 1
         obj.Offset = FreeCAD.Vector(12, 12, 5)
 
@@ -119,7 +115,7 @@ class TestDressupArray(PathTestBase):
 
         base = _TestEngrave(source_gcode)
         obj = _TestFeature()
-        da = DressupArray(obj, base, None)
+        da = DressupArray(obj, base)
         obj.Type = "Linear2D"
         obj.Copies = 0
         obj.CopiesX = 2

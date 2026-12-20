@@ -129,11 +129,7 @@ class Side:
 
     @classmethod
     def oppositeOf(cls, side):
-        if side == cls.Left:
-            return cls.Right
-        if side == cls.Right:
-            return cls.Left
-        return None
+        return cls.Right if side == cls.Left else cls.Left
 
 
 class Incision:
@@ -142,13 +138,12 @@ class Incision:
     Fixed = "fixed"
     Adaptive = "adaptive"
     Custom = "custom"
-    All = [Adaptive, Fixed, Custom]
-
     Calc = {
         Fixed: calc_length_nominal,
         Adaptive: calc_length_adaptive,
         Custom: calc_length_custom,
     }
+    All = list(Calc)
 
 
 def insertBone(obj, kink):
@@ -161,7 +156,9 @@ def insertBone(obj, kink):
         return False
     if obj.Side == Side.Left and kink.goesLeft():
         return False
-    return True
+    return not (obj.Side == Side.Right and kink.goesRight()) and not (
+        obj.Side == Side.Left and kink.goesLeft()
+    )
 
 
 class BoneState:
@@ -203,7 +200,6 @@ class Proxy:
             QT_TRANSLATE_NOOP("App::Property", "The base path to dress up"),
         )
         obj.Base = base
-
         obj.addProperty(
             "App::PropertyEnumeration",
             "Side",
@@ -216,8 +212,8 @@ class Proxy:
             ),
         )
         obj.Side = Side.All
-        if hasattr(base, "BoneBlacklist"):
-            obj.Side = base.Side
+        if hasattr(obj.Base, "BoneBlacklist"):
+            obj.Side = obj.Base.Side
         else:
             side = Side.Right
             if hasattr(obj.Base, "Side") and obj.Base.Side == "Inside":
@@ -495,12 +491,3 @@ class Proxy:
                 if Path.Geom.pointsCoincide(bone.position(), pos):
                     return nr not in self.obj.BoneBlacklist
         return False
-
-
-def Create(base, name="DressupDogbone"):
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    pxy = Proxy(obj, base)
-
-    obj.Proxy = pxy
-
-    return obj

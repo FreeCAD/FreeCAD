@@ -22,7 +22,6 @@
 import os
 
 import FreeCAD
-import FreeCADGui
 import Part
 from PathPythonGui.simple_edit_panel import SimpleEditPanel
 from PathScripts import PathUtils
@@ -53,7 +52,7 @@ translate = FreeCAD.Qt.translate
 
 
 class ObjectDressup:
-    def __init__(self, obj):
+    def __init__(self, obj, base):
         obj.addProperty(
             "App::PropertyLink",
             "Base",
@@ -82,6 +81,7 @@ class ObjectDressup:
                 "break segments into smaller segments of this length.",
             ),
         )
+        obj.Base = base
         obj.Proxy = self
         obj.ArcInterpolate = 0.1
         obj.SegInterpolate = 1.0
@@ -350,45 +350,21 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
         return super().setEdit(vobj, mode)
 
 
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupZCorrect", "Z Depth Correction"),
-            "Accel": "",
-            "ToolTip": QT_TRANSLATE_NOOP(
-                "CAM_DressupZCorrect", "Corrects Z depth using a probe map"
-            ),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.ZCorrect")
-        FreeCADGui.addModule("PathScripts.PathUtils")
-        FreeCADGui.doCommand(
-            'obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", "ZCorrectDressup")'
-        )
-        FreeCADGui.doCommand("Path.Dressup.Gui.ZCorrect.ObjectDressup(obj)")
-        FreeCADGui.doCommand(f"obj.Base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.ZCorrect.ViewProviderDressup(obj.ViewObject)")
-        FreeCADGui.doCommand("PathScripts.PathUtils.addToJob(obj)")
-        FreeCADGui.doCommand("obj.Base.Visibility = False")
-        FreeCADGui.doCommand("obj.ViewObject.Document.setEdit(obj.ViewObject, 0)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()` called via TaskPanel.accept()
-        FreeCAD.ActiveDocument.recompute()
+def Create(base, name="DressupZCorrect", obj=None):
+    """Create(base, [name="DressupZCorrect", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupZCorrect", CommandPathDressup())
-
-FreeCAD.Console.PrintLog("Loading PathDressup… done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupZCorrect",
+        objFactory=Create,
+        setEditMode=0,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupArray", "Z Depth Correction"),
+        toolTip=QT_TRANSLATE_NOOP("CAM_DressupArray", "Corrects Z depth using a probe map"),
+    )

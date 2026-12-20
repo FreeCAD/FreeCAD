@@ -1,33 +1,31 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileNotice: Part of the FreeCAD project.
 
-# ***************************************************************************
-# *   Copyright (c) 2015 Yorik van Havre <yorik@uncreated.net>              *
-# *   Reimplemented as dressup in 2025  phaseloop <phaseloop@protonmail.com *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
+import random
 
 import FreeCAD
-import Path
-import PathScripts.PathUtils as PathUtils
-import Path.Dressup.Utils as PathDressup
-import random
+from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
+
+import Path
+import Path.Dressup.Utils as PathDressup
 
 __doc__ = """CAM Array dressup"""
 
@@ -35,7 +33,7 @@ translate = FreeCAD.Qt.translate
 
 
 class DressupArray:
-    def __init__(self, obj, base, job):
+    def __init__(self, obj, base):
         obj.addProperty(
             "App::PropertyLink",
             "Base",
@@ -122,7 +120,6 @@ class DressupArray:
         )
 
         self.obj = obj
-        obj.Base = base
 
         # assigning array tells the type of possible enum choices
         obj.Type = ["Linear1D", "Linear2D", "Polar"]
@@ -134,6 +131,7 @@ class DressupArray:
 
         self.setEditorModes(obj)
         obj.Proxy = self
+        obj.Base = base
 
     def dumps(self):
         return None
@@ -215,7 +213,7 @@ class DressupArray:
 
         if not obj.Base or not obj.Base.isDerivedFrom("Path::Feature") or not obj.Base.Path:
             Path.Log.error(translate("PathArray", "Base is empty or an invalid object."))
-            return None
+            return
 
         # Do not generate paths and clear current Path data if operation not active
         if not PathDressup.baseOp(obj.Base).Active:
@@ -262,7 +260,7 @@ class PathArray:
         angle,
         centre,
         swapDirection,
-        jitterMagnitude=FreeCAD.Vector(0, 0, 0),
+        jitterMagnitude=None,
         jitterPercent=0,
         seed="FreeCAD",
     ):
@@ -275,7 +273,7 @@ class PathArray:
         self.angle = angle
         self.centre = centre
         self.swapDirection = swapDirection
-        self.jitterMagnitude = jitterMagnitude
+        self.jitterMagnitude = jitterMagnitude or FreeCAD.Vector()
         self.jitterPercent = jitterPercent
         self.seed = seed
 
@@ -384,17 +382,3 @@ class PathArray:
 
         # return output
         return output
-
-
-def Create(base, name="DressupArray"):
-    """Create(base, name='DressupPathBoundary') ... creates a dressup array."""
-
-    if not base.isDerivedFrom("Path::Feature"):
-        Path.Log.error(translate("CAM_DressupArray", "The selected object is not a path") + "\n")
-        return None
-
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    job = PathUtils.findParentJob(base)
-    obj.Proxy = DressupArray(obj, base, job)
-    job.Proxy.addOperation(obj, base, True)
-    return obj

@@ -20,7 +20,6 @@
 
 import Constants
 import FreeCAD
-import FreeCADGui
 from PathScripts import PathUtils
 from PySide.QtCore import QT_TRANSLATE_NOOP
 
@@ -226,61 +225,21 @@ class ViewProviderDressup(PathDressupGui.ViewProvider):
     pass
 
 
-class CommandPathDressup:
-    def GetResources(self):
-        return {
-            "Pixmap": "CAM_Dressup",
-            "MenuText": QT_TRANSLATE_NOOP("CAM_DressupMirror", "Mirror"),
-            "Accel": "",
-            "ToolTip": QT_TRANSLATE_NOOP("CAM_DressupMirror", "Creates mirror of a selected path"),
-        }
-
-    def IsActive(self):
-        return bool(PathDressup.selection())
-
-    def Activated(self):
-        # check that the selection contains exactly what we want
-        op = PathDressup.selection(verbose=True)
-        if not op:
-            return
-
-        # everything ok!
-        FreeCAD.ActiveDocument.openTransaction("Create Dress-up")
-        FreeCADGui.addModule("Path.Dressup.Gui.Mirror")
-        FreeCADGui.doCommand(f"base = FreeCAD.ActiveDocument.getObject('{op.Name}')")
-        FreeCADGui.doCommand("Path.Dressup.Gui.Mirror.Create(base)")
-        # FreeCAD.ActiveDocument.commitTransaction()  # Final `commitTransaction()`
-        FreeCAD.ActiveDocument.recompute()
-
-
-def Create(baseObject, name="DressupMirror", mode=0):
-    """
-    Create(baseObject, name='DressupMirror', mode=0) … create mirror dressup object for the given base path.
-
-    import Path.Dressup.Gui.Mirror as mirror
-    mirror.Create(basePath)
-    """
-    if not baseObject.isDerivedFrom("Path::Feature"):
-        Path.Log.error(translate("CAM_DressupMirror", "The selected object is not a path") + "\n")
-        return None
-
-    if baseObject.isDerivedFrom("Path::FeatureCompoundPython"):
-        Path.Log.error(translate("CAM_DressupMirror", "Select a profile object"))
-        return None
-
-    FreeCAD.ActiveDocument.openTransaction("Create a DressupMirror")
-    obj = FreeCAD.ActiveDocument.addObject("Path::FeaturePython", name)
-    ObjectDressup(obj, baseObject)
-    job = PathUtils.findParentJob(baseObject)
-    job.Proxy.addOperation(obj, baseObject)
-    ViewProviderDressup(obj.ViewObject)
-    FreeCAD.ActiveDocument.commitTransaction()
-
-    return obj
+def Create(base, name="DressupMirror", obj=None):
+    """Create(base, [name="DressupMirror", obj=None])
+    Creates and returns a dressup for base operation."""
+    proxy = ObjectDressup
+    viewProvider = ViewProviderDressup if FreeCAD.GuiUp else None
+    return PathDressup.create(base, proxy, name, obj, viewProvider)
 
 
 if FreeCAD.GuiUp:
     # register the FreeCAD command
-    FreeCADGui.addCommand("CAM_DressupMirror", CommandPathDressup())
-
-FreeCAD.Console.PrintLog("Loading PathDressup... done\n")
+    Command = PathDressupGui.SetupDressup(
+        name="DressupMirror",
+        objFactory=Create,
+        setEditMode=None,
+        pixmap="CAM_Dressup",
+        menuText=QT_TRANSLATE_NOOP("CAM_DressupMirror", "Mirror"),
+        toolTip=QT_TRANSLATE_NOOP("CAM_DressupMirror", "Creates mirror of a selected path"),
+    )
