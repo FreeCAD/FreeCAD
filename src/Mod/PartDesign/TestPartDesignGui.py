@@ -134,6 +134,24 @@ class PartDesignGuiTestCases(unittest.TestCase):
     def setUp(self):
         self.Doc = FreeCAD.newDocument("SketchGuiTest")
 
+    def testDressUpFiltersConsecutiveEdges(self):
+        body = self.Doc.addObject("PartDesign::Body", "Body")
+        box = body.newObject("PartDesign::AdditiveBox", "Box")
+        self.Doc.recompute()
+        Gui.activeView().setActiveObject("pdbody", body)
+
+        for command in ("PartDesign_Draft", "PartDesign_Thickness"):
+            with self.subTest(command=command):
+                Gui.Selection.clearSelection()
+                Gui.Selection.addSelection(box, ["Edge1", "Edge2", "Face1"])
+                try:
+                    Gui.runCommand(command)
+                    self.assertEqual(list(body.Tip.Base[1]), ["Face1"])
+                finally:
+                    dialog = Gui.Control.activeTaskDialog(Gui.getDocument(self.Doc.Name))
+                    if dialog:
+                        dialog.reject()
+
     def testRefuseToMoveSingleFeature(self):
         FreeCAD.Console.PrintMessage(
             "Testing refuse to move the feature with dependencies from one body to another\n"
