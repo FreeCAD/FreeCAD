@@ -99,3 +99,18 @@ class TestIfcExportImport2D(TestArchBase.TestArchBase):
         objs = Draft.getObjectsOfType(self.document.Objects, "IfcAnnotation")
         total_edges = sum(len(obj.Shape.Edges) for obj in objs)
         self.assertEqual(total_edges, 14)
+
+    def test_export_non_archsite_with_site_ifctype(self):
+        """Test exporting a non-ArchSite object whose IfcType is Site (#25537)."""
+        import Arch
+
+        box = self.document.addObject("Part::Box", "SiteBox")
+        struct = Arch.makeStructure(box)
+        struct.IfcType = "Site"
+        self.document.recompute()
+
+        exportIFC.export([struct], self.test_filename)
+        ifcfile = ifcopenshell.open(self.test_filename)
+        sites = ifcfile.by_type("IfcSite")
+        self.assertEqual(len(sites), 1)
+        self.assertEqual(sites[0].Name, struct.Label)

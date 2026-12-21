@@ -2541,15 +2541,16 @@ def createProduct(
         "Representation": representation,
     }
     if ifctype == "IfcSite":
-        kwargs.update(
-            {
-                "RefLatitude": dd2dms(obj.Latitude),
-                "RefLongitude": dd2dms(obj.Longitude),
-                "RefElevation": obj.Elevation.Value * preferences["SCALE_FACTOR"],
-                "SiteAddress": buildAddress(obj, ifcfile),
-                "CompositionType": "ELEMENT",
-            }
-        )
+        site_kwargs = {"CompositionType": "ELEMENT"}
+        if hasattr(obj, "Latitude"):
+            site_kwargs["RefLatitude"] = dd2dms(obj.Latitude)
+        if hasattr(obj, "Longitude"):
+            site_kwargs["RefLongitude"] = dd2dms(obj.Longitude)
+        if hasattr(obj, "Elevation"):
+            site_kwargs["RefElevation"] = obj.Elevation.Value * preferences["SCALE_FACTOR"]
+        if hasattr(obj, "Address"):
+            site_kwargs["SiteAddress"] = buildAddress(obj, ifcfile)
+        kwargs.update(site_kwargs)
     if preferences["SCHEMA"] == "IFC2X3":
         kwargs = exportIFC2X3Attributes(obj, kwargs, preferences["SCALE_FACTOR"])
     else:
