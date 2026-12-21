@@ -192,7 +192,6 @@ class BIMWorkbench(Workbench):
             "Arch_ToggleSubs",
             "BIM_Diff",
             "BIM_IfcExplorer",
-            "Arch_IfcSpreadsheet",
             "BIM_ImagePlane",
             "BIM_Rewire",
             "BIM_Glue",
@@ -562,6 +561,9 @@ class BIMWorkbench(Workbench):
             FreeCADGui.draftToolBar.Activated()
         if hasattr(FreeCADGui, "Snapper"):
             FreeCADGui.Snapper.show()
+            from draftutils import init_draft_statusbar
+
+            init_draft_statusbar.show_draft_statusbar()
         if hasattr(WorkingPlane, "_view_observer_start"):
             WorkingPlane._view_observer_start()
         else:
@@ -663,6 +665,9 @@ class BIMWorkbench(Workbench):
             FreeCADGui.draftToolBar.Deactivated()
         if hasattr(FreeCADGui, "Snapper"):
             FreeCADGui.Snapper.hide()
+            from draftutils import init_draft_statusbar
+
+            init_draft_statusbar.hide_draft_statusbar()
         if hasattr(WorkingPlane, "_view_observer_stop"):
             WorkingPlane._view_observer_stop()
         if hasattr(grid_observer, "_view_observer_setup"):

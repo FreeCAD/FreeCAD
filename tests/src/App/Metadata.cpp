@@ -25,7 +25,12 @@
 // NOLINTNEXTLINE
 #include <gtest/gtest.h>
 
+#include <filesystem>
+#include <fstream>
+
 #include "App/Metadata.h"
+#include "Base/Exception.h"
+#include "Base/FileInfo.h"
 #include <xercesc/util/PlatformUtils.hpp>
 
 // NOLINTBEGIN(readability-named-parameter)
@@ -234,6 +239,20 @@ TEST_F(MetadataTest, MetadataInMemoryConstruction)
     auto xml = GivenSimpleMetadataXMLString();
     auto testObject = App::Metadata(std::string {xml});
     AssertMetadataMatches(testObject);
+}
+
+TEST_F(MetadataTest, MetadataRejectsExternalEntity)
+{
+    const std::filesystem::path secret = Base::FileInfo::getTempFileName();
+    std::ofstream(secret) << "secret";
+    const std::string path = secret.generic_string();
+    const std::string url = (path.starts_with('/') ? "file://" : "file:///") + path;
+
+    const std::string xml = R"(<!DOCTYPE package [<!ENTITY leak SYSTEM ")" + url
+        + R"(">]><package format="1"><name>&leak;</name><version>1.0.0</version></package>)";
+
+    EXPECT_THROW(App::Metadata {xml}, Base::XMLBaseException);
+    std::filesystem::remove(secret);
 }
 
 // NOLINTEND(readability-named-parameter)

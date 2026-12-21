@@ -23,6 +23,7 @@
  ***************************************************************************/
 
 #include <cmath>
+#include <cstring>
 #include <limits>
 #include <sstream>
 
@@ -103,6 +104,7 @@
 #include <App/ElementMap.h>
 #include <App/ElementNamingUtils.h>
 #include <Base/BoundBox.h>
+#include <Base/Console.h>
 #include <Base/Exception.h>
 #include <Base/Sequencer.h>
 #include <Base/Tools.h>
@@ -144,12 +146,7 @@ void TopoShape::initCache(int reset) const
 
 Data::ElementMapPtr TopoShape::resetElementMap(Data::ElementMapPtr elementMap)
 {
-    if (_cache && elementMap != this->elementMap(false)) {
-        for (auto& info : _cache->shapeAncestryCache) {
-            info.clear();
-        }
-    }
-    else {
+    if (!_cache || elementMap == this->elementMap(false)) {
         initCache();
     }
     if (elementMap) {
@@ -773,7 +770,7 @@ void TopoShape::setupChild(
         child.tag = 0;
     }
     if (op) {
-        child.postfix = op;
+        child.postfix = Base::ByteBuffer::copy(Base::asBytes(op, std::strlen(op)));
     }
 }
 
@@ -1023,7 +1020,7 @@ std::vector<Data::ElementMap::MappedChildElements> TopoShape::createChildMap(
             child.elementMap = topoShape.elementMap();
             child.tag = topoShape.Tag;
             if (op) {
-                child.postfix = op;
+                child.postfix = Base::ByteBuffer::copy(Base::asBytes(op, std::strlen(op)));
             }
         }
     }
@@ -1087,7 +1084,7 @@ void TopoShape::mapSubElement(const std::vector<TopoShape>& shapes, const char* 
                     child.elementMap = s.elementMap();
                     child.tag = s.Tag;
                     if (op) {
-                        child.postfix = op;
+                        child.postfix = Base::ByteBuffer::copy(Base::asBytes(op, std::strlen(op)));
                     }
                 }
             }
@@ -1745,7 +1742,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                         }
                         name_type = 0;
                     }
-                    sids += other_info.sids;
+                    sids.insert(sids.end(), other_info.sids.begin(), other_info.sids.end());
                     // To avoid the name becoming to long, just put some limit here
                     if (++count == 4) {
                         break;
@@ -1921,7 +1918,7 @@ TopoShape& TopoShape::makeShapeWithElementMap(
                     }
                     auto res = names.emplace(name, prevElement);
                     if (res.second) {
-                        sids += sid;
+                        sids.insert(sids.end(), sid.begin(), sid.end());
                     }
                     else if (prevElement != res.first->second) {
                         // The seam edge will appear twice, which is normal. We
@@ -2855,7 +2852,7 @@ TopoShape& TopoShape::makeElementOffset2D(
             }
 
             // Copying shape to fix strange orientation behavior, OCC7.0.0. See bug #2699
-            //  http://www.freecad.org/tracker/view.php?id=2699
+            //  https://tracker.freecad.org/view.php?id=2699
             offsetShape = shape.makeElementShape(mkOffset, op).makeElementCopy();
         }
         else {
@@ -5464,7 +5461,8 @@ std::vector<Data::MappedName> TopoShape::decodeElementComboName(
     name.appendToBuffer(text, len, pos - len);
 
     if (this->Hasher) {
-        if (auto id = App::StringID::fromString(names.back().toRawBytes())) {
+        const auto rawBytes = names.back().toRawBytes();
+        if (auto id = App::StringID::fromString(rawBytes.view())) {
             if (App::StringIDRef sid = this->Hasher->getID(id)) {
                 names.pop_back();
                 names.emplace_back(sid);
@@ -6267,9 +6265,14 @@ TopoShape& TopoShape::makeElementBoolean(
     else if (tolerance < 0.0) {
         FCBRepAlgoAPIHelper::setAutoFuzzy(mk.get());
     }
-    mk->Build(std::make_unique<Part::ProgressIndicator>()->Start());
-    if (Base::Sequencer().wasCanceled()) {
-        FC_THROWM(Base::CADKernelError, "User aborted");
+    {
+        // Without an enclosing operation the indicator's destruction drops the cancel
+        // request, so it has to be read while the indicator is alive.
+        Part::ProgressIndicator progress;
+        mk->Build(progress.Start());
+        if (progress.UserBreak()) {
+            FC_THROWM(Base::CADKernelError, "User aborted");
+        }
     }
     makeElementShape(*mk, inputs, op, elementMapPolicy);
 

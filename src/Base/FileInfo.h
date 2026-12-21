@@ -85,6 +85,26 @@ public:
     std::string fileName() const;
     /// Returns the name of the file, excluding the path and the extension.
     std::string fileNamePure() const;
+    /**
+     * @brief Checks whether the path refers to a network location or a device namespace.
+     *
+     * This is a purely lexical check that never touches the file system. Paths that begin with
+     * two slashes (UNC paths such as <tt>\\\\server\\share</tt>) are considered network paths,
+     * except for the local-drive forms <tt>\\\\?\\C:\\</tt> and <tt>\\\\.\\C:\\</tt>.
+     *
+     * @return @c true if accessing the path may contact another machine.
+     */
+    bool isNetworkPath() const;
+    /**
+     * @brief Returns the lower-case server name of a UNC path.
+     *
+     * Handles the <tt>\\\\server\\share</tt> and <tt>\\\\?\\UNC\\server\\share</tt> forms. Any
+     * WebDAV suffix such as <tt>@SSL@443</tt> is kept as part of the name.
+     *
+     * @return The server name, or an empty string if the path is local or its server cannot be
+     * determined.
+     */
+    std::string networkHost() const;
     /// Convert the path name into a UTF-16 encoded wide string format.
     /// @note: Use this function on Windows only.
     std::wstring toStdWString() const;

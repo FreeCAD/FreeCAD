@@ -26,10 +26,12 @@
 #include <FCConfig.h>
 
 #include <algorithm>
+#include <cctype>
 #include <codecvt>
 #include <cstring>
 #include <fstream>
 #include <iostream>
+#include <string_view>
 #include <system_error>
 #ifdef FC_OS_WIN32
 # include <Windows.h>
@@ -201,6 +203,73 @@ void FileInfo::setFile(std::string name)
 std::string FileInfo::filePath() const
 {
     return FileName;
+}
+
+namespace
+{
+constexpr std::string_view uncPrefix {"//"};
+
+std::string withForwardSlashes(std::string path)
+{
+    std::ranges::replace(path, '\\', '/');
+    return path;
+}
+
+bool startsWithCaseInsensitive(std::string_view text, std::string_view prefix)
+{
+    return text.size() >= prefix.size()
+        && std::ranges::equal(text.substr(0, prefix.size()), prefix, [](char lhs, char rhs) {
+               return std::tolower(static_cast<unsigned char>(lhs))
+                   == std::tolower(static_cast<unsigned char>(rhs));
+           });
+}
+
+/// Strips a "?/" or "./" device-namespace prefix, returning whether one was present.
+bool removeDeviceNamespacePrefix(std::string_view& path)
+{
+    if (path.starts_with("?/") || path.starts_with("./")) {
+        path.remove_prefix(2);
+        return true;
+    }
+    return false;
+}
+
+bool isDriveRoot(std::string_view path)
+{
+    return path.size() >= 2 && std::isalpha(static_cast<unsigned char>(path[0])) != 0
+        && path[1] == ':' && (path.size() == 2 || path[2] == '/');
+}
+}  // namespace
+
+bool FileInfo::isNetworkPath() const
+{
+    const std::string path = withForwardSlashes(FileName);
+    if (!path.starts_with(uncPrefix)) {
+        return false;
+    }
+    std::string_view rest = std::string_view(path).substr(uncPrefix.size());
+    return !(removeDeviceNamespacePrefix(rest) && isDriveRoot(rest));
+}
+
+std::string FileInfo::networkHost() const
+{
+    const std::string path = withForwardSlashes(FileName);
+    if (!path.starts_with(uncPrefix)) {
+        return {};
+    }
+    std::string_view rest = std::string_view(path).substr(uncPrefix.size());
+    if (removeDeviceNamespacePrefix(rest)) {
+        constexpr std::string_view uncNamespace {"UNC/"};
+        if (!startsWithCaseInsensitive(rest, uncNamespace)) {
+            return {};
+        }
+        rest.remove_prefix(uncNamespace.size());
+    }
+    std::string host {rest.substr(0, rest.find('/'))};
+    std::ranges::transform(host, host.begin(), [](unsigned char character) {
+        return static_cast<char>(std::tolower(character));
+    });
+    return host;
 }
 
 std::string FileInfo::fileName() const

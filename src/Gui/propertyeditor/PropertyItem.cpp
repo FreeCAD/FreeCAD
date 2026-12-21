@@ -3077,7 +3077,7 @@ void PropertyEnumItem::setValue(const QVariant& value)
     }
     else if (value.canConvert<QString>()) {
         std::string str = Base::Tools::escapedUnicodeFromUtf8(value.toString().toUtf8());
-        ss << "u\"" << str << "\"";
+        ss << "u\"" << Base::Tools::escapeQuotesFromString(str) << "\"";
         setPropertyValue(ss.str());
     }
 }

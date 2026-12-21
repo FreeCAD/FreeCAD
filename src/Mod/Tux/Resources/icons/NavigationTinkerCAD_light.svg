@@ -38,13 +38,9 @@
        id="path4209"
        d="m32 1004.4v12" />
   </g>
-  <text
-     xml:space="preserve"
+  <path
+     d="m 27.390295,36.652088 h 7.400391 v 0.996094 h -3.105469 v 7.751953 h -1.189453 v -7.751953 h -3.105469 z"
+     id="text1"
      style="fill:#d1cbc9;stroke:#d1cbc9;stroke-width:2.149"
-     x="27.425451"
-     y="45.400135"
-     id="text1"><tspan
-       id="tspan1"
-       x="27.425451"
-       y="45.400135">T</tspan></text>
+     aria-label="T" />
 </svg>

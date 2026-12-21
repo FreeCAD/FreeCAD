@@ -115,6 +115,10 @@ class MachineState:
         # cancel it.
         self.Plane = "G17"
 
+        # The motion mode, G0 G1 G2 G3 or a drill cycle. A command with no name
+        # continues it, as one that dropped its repeated G2 does.
+        self.Motion = None
+
         # sanity
         if missing := [k for k in self.Tracked if k not in dir(self)]:
             raise Exception(f"Internal: didn't initialize a Tracked Parameter {missing}")
@@ -135,6 +139,9 @@ class MachineState:
         """Processes a command and updates the internal state of the machine.
         Returns true if the command has alterned the machine state"""
         self.previous = self.getState()
+        if command.Name in Constants.GCODE_MOVE_ALL:
+            self.Motion = command.Name
+
         if command.Name == "M6":
             self.T = int(command.Parameters["T"])
             return not self.previous == self.getState()
@@ -223,6 +230,7 @@ class MachineState:
     def copy(self):
         state = MachineState(self.getState())
         state.Plane = self.Plane
+        state.Motion = self.Motion
         return state
 
     def _save(self):

@@ -1,29 +1,27 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
+# SPDX-FileCopyrightText: 2020 sliptonic
+# SPDX-FileNotice: Part of the FreeCAD project.
+
+################################################################################
+#                                                                              #
+#   FreeCAD is free software: you can redistribute it and/or modify            #
+#   it under the terms of the GNU Lesser General Public License as             #
+#   published by the Free Software Foundation, either version 2.1              #
+#   of the License, or (at your option) any later version.                     #
+#                                                                              #
+#   FreeCAD is distributed in the hope that it will be useful,                 #
+#   but WITHOUT ANY WARRANTY; without even the implied warranty                #
+#   of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.                    #
+#   See the GNU Lesser General Public License for more details.                #
+#                                                                              #
+#   You should have received a copy of the GNU Lesser General Public           #
+#   License along with FreeCAD. If not, see https://www.gnu.org/licenses       #
+#                                                                              #
+################################################################################
 
 """
 Testing functions for VCarve operation module
 """
-
-# ***************************************************************************
-# *   Copyright (c) 2020 sliptonic <shopinthewoods@gmail.com>               *
-# *                                                                         *
-# *   This program is free software; you can redistribute it and/or modify  *
-# *   it under the terms of the GNU Lesser General Public License (LGPL)    *
-# *   as published by the Free Software Foundation; either version 2 of     *
-# *   the License, or (at your option) any later version.                   *
-# *   for detail see the LICENCE text file.                                 *
-# *                                                                         *
-# *   This program is distributed in the hope that it will be useful,       *
-# *   but WITHOUT ANY WARRANTY; without even the implied warranty of        *
-# *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the         *
-# *   GNU Library General Public License for more details.                  *
-# *                                                                         *
-# *   You should have received a copy of the GNU Library General Public     *
-# *   License along with this program; if not, write to the Free Software   *
-# *   Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  *
-# *   USA                                                                   *
-# *                                                                         *
-# ***************************************************************************
 
 import FreeCAD
 import Part
@@ -88,6 +86,30 @@ class TestPathVcarve(PathTestWithAssets):
         min_z_with_finish = op.Path.BoundBox.ZMin
 
         self.assertRoughly(min_z_with_finish - min_z_no_finish, finishing_offset, 1.0)
+
+    def testStartsAtClearanceHeight(self):
+        """Up to ClearanceHeight, over to the first cut, then down to SafeHeight"""
+        self.doc = FreeCAD.newDocument()
+        part1 = self.doc.addObject("Part::Feature", "TestShape")
+        part2 = self.doc.addObject("Part::Feature", "TestShape")
+        part1.Shape = Part.makeBox(100, 100, 10)
+        rect = Part.makePolygon(
+            [(20, 20, 10), (25, 20, 10), (25, 30, 10), (20, 30, 10), (20, 20, 10)]
+        )
+        part2.Shape = Part.makeFace(rect, "Part::FaceMakerSimple")
+        job = PathJob.Create("Job", [part1, part2])
+        toolbit = self.assets.get("toolbit://60degree_Vbit")
+        job.Tools.Group[0].Tool = toolbit.attach_to_doc(doc=job.Document)
+
+        op = PathVcarve.Create("TestVCarve")
+        op.BaseShapes = job.Model.Group[1]
+        op.Proxy.execute(op)
+
+        moves = [cmd for cmd in op.Path.Commands if cmd.Name in ("G0", "G1")]
+        self.assertEqual([cmd.Name for cmd in moves[:4]], ["G0", "G0", "G0", "G1"])
+        self.assertEqual(moves[0].Parameters, {"Z": op.ClearanceHeight.Value})
+        self.assertEqual(sorted(moves[1].Parameters), ["X", "Y"])
+        self.assertEqual(moves[2].Parameters, {"Z": op.SafeHeight.Value})
 
     def test00(self):
         """Verify 90 deg depth calculation"""

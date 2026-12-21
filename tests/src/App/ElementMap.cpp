@@ -2,11 +2,24 @@
 
 #include <gtest/gtest.h>
 
+#include <sstream>
+
 #include <App/Application.h>
 #include <App/ElementMap.h>
 #include <src/App/InitApplication.h>
 
+#include <Base/ByteBuffer.h>
+#include <Base/BytesView.h>
+
 // NOLINTBEGIN(readability-magic-numbers)
+
+static Base::ByteBuffer bb(const char* s)
+{
+    if (!s) {
+        return {};
+    }
+    return Base::ByteBuffer::copy(Base::asBytes(s));
+}
 
 
 // this is a "holder" class used for simpler testing of ElementMap in the context of a class
@@ -65,7 +78,7 @@ protected:
 
     std::string _docName;
     Data::ElementIDRefs _sid;
-    QVector<App::StringIDRef>* _sids;
+    Data::ElementIDRefs* _sids;
     App::StringHasherRef _hasher;
 };
 
@@ -149,13 +162,38 @@ TEST_F(ElementMapTest, setElementNameWithHashing)
     const Data::MappedName expectedName(element);
 
     // Act
-    elementMap.encodeElementName(element.getType()[0], elementNameHolder, ss, nullptr, 0, nullptr, 0);
+    elementMap.encodeElementName(
+        element.getType()[0],
+        elementNameHolder,
+        ss,
+        nullptr,
+        0,
+        Base::BytesView {},
+        0
+    );
     auto resultName = elementMap.setElementName(element, elementNameHolder, 0, _sids);
     auto mappedToElement = elementMap.find(element);
 
     // Assert
     EXPECT_EQ(resultName, expectedName);
     EXPECT_EQ(mappedToElement, expectedName);
+}
+
+TEST_F(ElementMapTest, encodeElementNameWithNullPostfix)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    std::ostringstream ss;
+    Data::IndexedName element("Edge", 1);
+    Data::MappedName elementNameHolder(element);
+    const char* postfix = nullptr;
+
+    // Act
+    elementMap.encodeElementName(element.getType()[0], elementNameHolder, ss, nullptr, 0, postfix, 0);
+
+    // Assert
+    EXPECT_EQ(elementNameHolder, Data::MappedName(element));
+    EXPECT_TRUE(ss.str().empty());
 }
 
 TEST_F(ElementMapTest, eraseMappedName)
@@ -383,7 +421,7 @@ TEST_F(ElementMapTest, mimicSimpleUnion)
         ss,
         nullptr,
         unionPart.Tag,
-        nullptr,
+        Base::BytesView {},
         unionPart.Tag
     );
     auto postfixStr = postfixHolder.toString() + Data::ELEMENT_MAP_PREFIX + PartOp;
@@ -397,7 +435,7 @@ TEST_F(ElementMapTest, mimicSimpleUnion)
         ss,
         nullptr,
         unionPart.Tag,
-        postfixStr.c_str(),
+        Base::asBytes(postfixStr.data(), postfixStr.size()),
         cube.Tag
     );
     unionPart.elementMapPtr->setElementName(uface3, uface3Holder, unionPart.Tag, nullptr, true);
@@ -452,7 +490,7 @@ TEST_F(ElementMapTest, mimicOperationAgainstSelf)
         ss,
         nullptr,
         finalPart.Tag,
-        nullptr,
+        Base::BytesView {},
         finalPart.Tag
     );
     auto postfixStr = postfixHolder.toString() + Data::ELEMENT_MAP_PREFIX + PartOp;
@@ -463,7 +501,7 @@ TEST_F(ElementMapTest, mimicOperationAgainstSelf)
         ss,
         nullptr,
         finalPart.Tag,
-        postfixStr.c_str(),
+        Base::asBytes(postfixStr.data(), postfixStr.size()),
         finalPart.Tag
     );
     // override not forced
@@ -487,7 +525,7 @@ TEST_F(ElementMapTest, hasChildElementMapTest)
 {
     // Arrange
     Data::ElementMap::MappedChildElements child
-        = {Data::IndexedName("face", 1), 2, 7, 4L, Data::ElementMapPtr(), QByteArray(""), _sid};
+        = {Data::IndexedName("face", 1), 2, 7, 4L, Data::ElementMapPtr(), bb(""), _sid};
     std::vector<Data::ElementMap::MappedChildElements> children = {child};
     LessComplexPart cubeFull(3L, "FullBox", _hasher);
     cubeFull.elementMapPtr->addChildElements(cubeFull.Tag, children);
@@ -514,7 +552,7 @@ TEST_F(ElementMapTest, hashChildMapsTest)
         7,
         3L,
         Data::ElementMapPtr(),
-        QByteArray("abcdefghij"),  // postfix must be 10 or more bytes to invoke hasher
+        bb("abcdefghij"),  // postfix must be 10 or more bytes to invoke hasher
         _sid
     };
     std::vector<Data::ElementMap::MappedChildElements> children = {childOne};
@@ -540,11 +578,11 @@ TEST_F(ElementMapTest, addAndGetChildElementsTest)
         7,
         3L,
         Data::ElementMapPtr(),
-        QByteArray("abcdefghij"),  // postfix must be 10 or more bytes to invoke hasher
+        bb("abcdefghij"),  // postfix must be 10 or more bytes to invoke hasher
         _sid
     };
     Data::ElementMap::MappedChildElements childTwo
-        = {Data::IndexedName("Pong", 2), 2, 7, 4L, Data::ElementMapPtr(), QByteArray("abc"), _sid};
+        = {Data::IndexedName("Pong", 2), 2, 7, 4L, Data::ElementMapPtr(), bb("abc"), _sid};
     std::vector<Data::ElementMap::MappedChildElements> children = {childOne, childTwo};
 
     // Act
@@ -560,4 +598,85 @@ TEST_F(ElementMapTest, addAndGetChildElementsTest)
         return e.indexedName.toString() == "Pong2";
     }));
 }
+
+TEST_F(ElementMapTest, getElementHistorySkipsLeadingPrefix)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    const auto plain = Data::MappedName::fromRawData("Face1;:H1a,F");
+    const auto prefixed = Data::MappedName::fromRawData(";Face1;:H1a,F");
+    Data::MappedName plainOriginal;
+    Data::MappedName prefixedOriginal;
+
+    // Act
+    const long plainTag = elementMap.getElementHistory(plain, 0, &plainOriginal, nullptr);
+    const long prefixedTag = elementMap.getElementHistory(prefixed, 0, &prefixedOriginal, nullptr);
+
+    // Assert
+    EXPECT_EQ(plainTag, 0x1a);
+    EXPECT_EQ(plainOriginal.toString(), "Face1");
+    EXPECT_EQ(prefixedTag, plainTag);
+    EXPECT_EQ(prefixedOriginal.toString(), plainOriginal.toString());
+}
+
+TEST_F(ElementMapTest, traceElementSkipsLeadingPrefix)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    std::vector<std::string> traced;
+    auto collect = [&traced](const Data::MappedName& name, int, long, long) {
+        traced.push_back(name.toString());
+        return false;
+    };
+
+    // Act
+    elementMap.traceElement(Data::MappedName::fromRawData(";Face1;:H1a,F"), 0, collect);
+
+    // Assert
+    ASSERT_EQ(traced.size(), 2);
+    EXPECT_EQ(traced[1], "Face1");
+}
+
+// A name restored from a postfix with a zero index must not borrow the postfix list, which is
+// local to restore()
+TEST_F(ElementMapTest, restoreNameFromPostfixOwnsData)
+{
+    // Arrange: "Foo" is both a postfix and a whole mapped name, so it is saved as a ':' entry
+    Data::ElementMap elementMap;
+    elementMap.setElementName(
+        Data::IndexedName("Edge", 1),
+        Data::MappedName(Data::MappedName("X"), "Foo"),
+        0
+    );
+    elementMap.setElementName(Data::IndexedName("Edge", 2), Data::MappedName("Foo"), 0);
+    std::stringstream stream;
+    elementMap.save(stream);
+    ASSERT_NE(stream.str().find("\n:"), std::string::npos) << stream.str();
+
+    // Act
+    auto restored = std::make_shared<Data::ElementMap>()->restore(_hasher, stream);
+
+    // Assert
+    auto name = restored->find(Data::IndexedName("Edge", 2));
+    EXPECT_FALSE(name.isRaw());
+    EXPECT_EQ(name.toString(), "Foo");
+}
+
+// The original name must own its bytes: it is built from views of itself while it is reassigned
+TEST_F(ElementMapTest, getElementHistoryOriginalOwnsData)
+{
+    // Arrange
+    Data::ElementMap elementMap;
+    const Data::MappedName name("Face1;:H1a,F");
+    Data::MappedName original;
+
+    // Act
+    const long tag = elementMap.getElementHistory(name, 0, &original, nullptr);
+
+    // Assert
+    EXPECT_EQ(tag, 0x1a);
+    EXPECT_FALSE(original.isRaw());
+    EXPECT_EQ(original.toString(), "Face1");
+}
+
 // NOLINTEND(readability-magic-numbers)

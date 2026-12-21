@@ -767,16 +767,11 @@ class PostProcessDialog:
     # ------------------------------------------------------------------
     # Operations helpers
     # ------------------------------------------------------------------
-
-    def _get_operations(self):
-        ops = getattr(self.job, "Operations", None)
-        if ops and hasattr(ops, "Group"):
-            return ops.Group
-        return []
-
     def _get_active_operations(self):
+        from PathScripts.PathUtils import getOperations
+
         """Return only active operations, matching what the tree widget displays."""
-        return [op for op in self._get_operations() if getattr(op, "Active", True)]
+        return [op for op in getOperations(self.job) if getattr(op, "Active", True)]
 
     def _on_ops_changed(self, _item, _col=None):
         self._update_ops_tab_label()
@@ -825,7 +820,9 @@ class PostProcessDialog:
         text_edit = QtGui.QTextEdit()
         text_edit.setPlainText(workplan_text)
         text_edit.setReadOnly(True)
-        text_edit.setFont(QtGui.QFont("Courier", 9))
+        font = QtGui.QFontDatabase.systemFont(QtGui.QFontDatabase.FixedFont)
+        font.setPointSize(9)
+        text_edit.setFont(font)
         layout.addWidget(text_edit)
 
         # Add close button
@@ -1113,9 +1110,8 @@ class PostProcessDialog:
                 QtGui.QMessageBox.warning(
                     self.dialog,
                     translate("CAM_Post", "Generate Output"),
-                    translate(
-                        "CAM_Post",
-                        "Could not load post-processor '{}'.".format(postprocessor_name),
+                    translate("CAM_Post", "Could not load post-processor '{0}'.").format(
+                        postprocessor_name
                     ),
                 )
                 return

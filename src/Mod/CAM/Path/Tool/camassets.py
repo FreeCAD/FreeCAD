@@ -21,12 +21,15 @@
 
 import json
 import pathlib
-from typing import Optional, Union, Sequence
+import shutil
 import Path
 from Path import Preferences
 from Path.Preferences import addToolPreferenceObserver
-from .assets import AssetManager, AssetUri, Asset, FileStore
+from .assets import AssetManager, AssetUri, FileStore
 from .toolbit.migration import ParameterAccessor, migrate_parameters
+
+# the template for drawing a tool holder's outline, copied into the user's own tool holder folder
+TOOLHOLDER_TEMPLATE = "ToolHolderTemplate.FCStd"
 
 if False:
     Path.Log.setLevel(Path.Log.Level.DEBUG, Path.Log.thisModule())
@@ -44,7 +47,7 @@ def ensure_library_assets_initialized(asset_manager: AssetManager, store_name: s
 
     if asset_manager.is_empty("toolbitlibrary", store=store_name):
         for path in builtin_library_path.glob("*.fctl"):
-            asset_manager.add_file("toolbitlibrary", path)
+            asset_manager.add_file("toolbitlibrary", path, store=store_name)
 
 
 def ensure_toolbits_have_shape_type(asset_manager: AssetManager, store_name: str = "local"):
@@ -103,7 +106,7 @@ def ensure_toolbit_assets_initialized(asset_manager: AssetManager, store_name: s
 
     if asset_manager.is_empty("toolbit", store=store_name):
         for path in builtin_toolbit_path.glob("*.fctb"):
-            asset_manager.add_file("toolbit", path)
+            asset_manager.add_file("toolbit", path, store=store_name)
 
     ensure_toolbits_have_shape_type(asset_manager, store_name)
 
@@ -129,7 +132,7 @@ def ensure_toolbitshape_assets_present(asset_manager: AssetManager, store_name: 
                 asset_id=path.stem,
             )
             if not asset_manager.exists(uri, store=store_name):
-                asset_manager.add_file("toolbitshape", path)
+                asset_manager.add_file("toolbitshape", path, store=store_name)
 
         for path in builtin_shape_path.glob("*.svg"):
             uri = AssetUri.build(
@@ -137,7 +140,9 @@ def ensure_toolbitshape_assets_present(asset_manager: AssetManager, store_name: 
                 asset_id=path.stem + ".svg",
             )
             if not asset_manager.exists(uri, store=store_name):
-                asset_manager.add_file("toolbitshapesvg", path, asset_id=path.stem + ".svg")
+                asset_manager.add_file(
+                    "toolbitshapesvg", path, store=store_name, asset_id=path.stem + ".svg"
+                )
 
         for path in builtin_shape_path.glob("*.png"):
             uri = AssetUri.build(
@@ -145,7 +150,9 @@ def ensure_toolbitshape_assets_present(asset_manager: AssetManager, store_name: 
                 asset_id=path.stem + ".png",
             )
             if not asset_manager.exists(uri, store=store_name):
-                asset_manager.add_file("toolbitshapepng", path, asset_id=path.stem + ".png")
+                asset_manager.add_file(
+                    "toolbitshapepng", path, store=store_name, asset_id=path.stem + ".png"
+                )
 
 
 def ensure_toolbitshape_assets_initialized(asset_manager: AssetManager, store_name: str = "local"):
@@ -159,13 +166,35 @@ def ensure_toolbitshape_assets_initialized(asset_manager: AssetManager, store_na
     shape_path.mkdir(parents=True, exist_ok=True)
 
 
-def ensure_assets_initialized(asset_manager: AssetManager, store="local"):
+def ensure_toolholder_assets_initialized(asset_manager: AssetManager, store_name: str = "local"):
+    """
+    Ensures the store's folder for the user's own tool holders exists, with the template for
+    drawing a holder's outline in it. The built-in holders are not copied there: they are read
+    from where FreeCAD is installed. A store that is not a folder gets neither.
+    """
+    store = asset_manager.stores.get(store_name)
+    if not isinstance(store, FileStore):
+        return
+    holder_path = store._base_dir / "Tools" / "ToolHolder"
+    holder_path.mkdir(parents=True, exist_ok=True)
+    template = Preferences.getBuiltinAssetPath() / "ToolHolder" / TOOLHOLDER_TEMPLATE
+    if template.is_file() and not (holder_path / TOOLHOLDER_TEMPLATE).exists():
+        shutil.copyfile(template, holder_path / TOOLHOLDER_TEMPLATE)
+
+
+def ensure_assets_initialized(asset_manager: AssetManager, store: str = "local"):
     """
     Ensures the given store is initialized with built-in assets.
+
+    The seed target is the user's "local" store, not the configured write
+    store: an addon store (e.g. a team tool server) must never receive the
+    stock assets, and a write store that is not registered must not stop the
+    tool dialogs from opening.
     """
     ensure_library_assets_initialized(asset_manager, store)
     ensure_toolbit_assets_initialized(asset_manager, store)
     ensure_toolbitshape_assets_initialized(asset_manager, store)
+    ensure_toolholder_assets_initialized(asset_manager, store)
 
 
 def _on_asset_path_changed(group, key, value):
@@ -181,6 +210,7 @@ asset_mapping = {
     "toolbitshape": "Tools/Shape/{asset_id}.fcstd",
     "toolbitshapesvg": "Tools/Shape/{asset_id}",  # Asset ID has ".svg" included
     "toolbitshapepng": "Tools/Shape/{asset_id}",  # Asset ID has ".png" included
+    "toolholder": "Tools/ToolHolder/{asset_id}.fcholder",
     "machine": "Machine/{asset_id}.fcm",
 }
 
@@ -191,6 +221,7 @@ builtin_asset_mapping = {
     "toolbitshape": "Shape/{asset_id}.fcstd",
     "toolbitshapesvg": "Shape/{asset_id}",  # Asset ID has ".svg" included
     "toolbitshapepng": "Shape/{asset_id}",  # Asset ID has ".png" included
+    "toolholder": "ToolHolder/{asset_id}.fcholder",
     "machine": "Machine/{asset_id}.fcm",
 }
 
@@ -209,9 +240,11 @@ builtin_asset_store = FileStore(
 
 class CamAssetManager(AssetManager):
     """
-    Custom CAM Asset Manager that extends the base AssetManager, such
-    that the get methods return fallbacks: if the asset is not present
-    in the "local" store, then it falls back to the builtin-asset store.
+    Custom CAM Asset Manager that registers the user's "local" store and the
+    "builtin" store. Read APIs inherited from AssetManager resolve store=None
+    through the configured search order (default "local,builtin"), so local
+    assets shadow the built-in ones and additional stores registered by
+    addons participate without callers naming them.
     """
 
     def __init__(self):
@@ -226,30 +259,6 @@ class CamAssetManager(AssetManager):
             Path.Log.error(f"Failed to initialize CAM assets in {user_asset_store._base_dir}: {e}")
         else:
             Path.Log.debug(f"Using CAM assets in {user_asset_store._base_dir}")
-
-    def get(
-        self,
-        uri: Union[AssetUri, str],
-        store: Union[str, Sequence[str]] = ("local", "builtin"),
-        depth: Optional[int] = None,
-    ) -> Asset:
-        """
-        Gets an asset from the "local" store, falling back to the "builtin"
-        store if not found locally.
-        """
-        return super().get(uri, store=store, depth=depth)
-
-    def get_or_none(
-        self,
-        uri: Union[AssetUri, str],
-        store: Union[str, Sequence[str]] = ("local", "builtin"),
-        depth: Optional[int] = None,
-    ) -> Optional[Asset]:
-        """
-        Gets an asset from the "local" store, falling back to the "builtin"
-        store if not found locally.
-        """
-        return super().get_or_none(uri, store=store, depth=depth)
 
 
 # Set up the CAM asset manager.

@@ -422,13 +422,13 @@ void AssemblyObject::updateSolveStatus()
                 return;
             }
 
-            std::string spec = con->constraintSpec();
-            // A constraint is redundant if its spec starts with "Redundant"
-            if (spec.rfind("Redundant", 0) == 0) {
+            // Equations the solver removed do not restrict the assembly's motion.
+            if (con->isRedundant()) {
                 isJointRedundant = true;
             }
-            // Base::Console().warning("    - {}\n", spec);
-            --lastDoF;
+            else {
+                --lastDoF;
+            }
         });
 
         const std::string fullName = cleanJointName(jm->name);

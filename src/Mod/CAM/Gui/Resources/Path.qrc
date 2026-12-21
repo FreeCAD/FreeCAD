@@ -111,6 +111,7 @@
         <file>icons/flute-fluting-ramp-full.svg</file>
         <file>icons/flute-fluting-ramp-start.svg</file>
         <file>icons/flute-fluting-ramp-start-end.svg</file>
+        <file>icons/grid.svg</file>
         <file>icons/preferences-cam.svg</file>
         <file>panels/AxisMapEdit.ui</file>
         <file>panels/DlgJobCreate.ui</file>
@@ -187,6 +188,9 @@
         <file>gl_simulator/View.png</file>
         <file>gl_simulator/AmbientOclusion.png</file>
         <file>gl_simulator/Home.png</file>
+        <file>gl_simulator/TablePose.png</file>
+        <file>gl_simulator/NextOperation.png</file>
+        <file>gl_simulator/PreviousOperation.png</file>
         <file>preferences/Advanced.ui</file>
         <file>preferences/PathDressupHoldingTags.ui</file>
         <file>preferences/PathJob.ui</file>

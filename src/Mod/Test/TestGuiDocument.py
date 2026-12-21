@@ -114,6 +114,31 @@ class TestGuiDocument(unittest.TestCase):
             self.assertIn("Document.xml", target.namelist())
             self.assertNotIn("GuiDocument.xml", target.namelist())
 
+    def testPropertyEditorSelectsQuotedEnum(self):
+        obj = self.doc.addObject("App::VarSet", "QuoteTest")
+        obj.addProperty("App::PropertyEnumeration", "Size", "Example")
+        sizes = ["1/4 in", '3/8"', 'Ø 1/2"', "5/8 in"]
+        obj.Size = sizes
+        FreeCADGui.Selection.addSelection(obj)
+
+        editor = FreeCADGui.getMainWindow().findChild(QtWidgets.QTreeView, "propertyEditorData")
+        self.assertIsNotNone(editor)
+        model = editor.model()
+        role = QtCore.Qt.ItemDataRole.EditRole
+
+        # Find the initial value independently of the translated property name.
+        def sizeIndexes():
+            return model.match(
+                model.index(0, 1), role, sizes[0], 1, QtCore.Qt.MatchFlag.MatchRecursive
+            )
+
+        self.assertTrue(self._processEventsUntil(sizeIndexes))
+        index = sizeIndexes()[0]
+        for size in sizes[1:]:
+            with self.subTest(size=size):
+                self.assertTrue(model.setData(index, size, role))
+                self.assertEqual(obj.Size, size)
+
     def testGetTreeRootObject(self):
         # Create objects at the root level
         group1 = self.doc.addObject("App::DocumentObjectGroup", "Group1")
@@ -161,6 +186,23 @@ class TestGuiDocument(unittest.TestCase):
         self.doc.undo()
 
         self.assertTrue(True)
+
+    def testIssue33181(self):
+        self.doc.addObject("App::FeaturePython", "Object")
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "hidden.FCStd")
+            self.doc.saveCopy(path)
+            hidden_doc = FreeCAD.openDocument(path, hidden=True, temporary=True)
+            try:
+                FreeCAD.setActiveDocument(self.doc.Name)
+                hidden_doc.restore()
+
+                gui = FreeCADGui.getDocument(hidden_doc.Name)
+                self.assertEqual(gui.mdiViewsOfType("Gui::View3DInventor"), [])
+                self.assertEqual(FreeCAD.ActiveDocument, self.doc)
+            finally:
+                FreeCAD.closeDocument(hidden_doc.Name)
 
     def testViewObjectRequiresMainThread(self):
         obj = self.doc.addObject("App::FeaturePython", "ThreadGuard")

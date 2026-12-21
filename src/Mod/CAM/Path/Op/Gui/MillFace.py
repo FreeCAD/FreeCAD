@@ -55,6 +55,7 @@ class TaskPanelOpPage(PathPocketBaseGui.TaskPanelOpPage):
             ("boundaryShape", "BoundaryShape"),
             ("startAt", "StartAt"),
             ("sorting", "SortingMode"),
+            ("handleMultipleFeatures", "HandleMultipleFeatures"),
         ]
 
         enumTups = PathMillFace.ObjectFace.propertyEnumerations(dataType="raw")
