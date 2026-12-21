@@ -22,10 +22,13 @@
  *                                                                          *
  ***************************************************************************/
 
+#include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <iterator>
 #include <limits>
 #include <sstream>
+#include <vector>
 
 #ifndef _Standard_Version_HeaderFile
 # include <Standard_Version.hxx>
@@ -1129,14 +1132,9 @@ std::vector<TopoShape> TopoShape::getSubTopoShapes(TopAbs_ShapeEnum type, TopAbs
 
     auto res = _cache->getAncestry(type).getTopoShapes(*this);
     if (avoid != TopAbs_SHAPE && hasSubShape(avoid)) {
-        for (auto it = res.begin(); it != res.end();) {
-            if (_cache->findAncestor(_Shape, it->getShape(), avoid).IsNull()) {
-                ++it;
-            }
-            else {
-                it = res.erase(it);
-            }
-        }
+        std::erase_if(res, [this, avoid](const TopoShape& shape) {
+            return !_cache->findAncestor(_Shape, shape.getShape(), avoid).IsNull();
+        });
     }
     return res;
 }
@@ -3876,17 +3874,13 @@ TopoShape& TopoShape::makeElementFilledFace(
         bound = findBoundary(shapes);
         if (bound.isNull()) {
             // If no boundary is found, then try to build one.
+            const auto isEdge = [](const TopoShape& shape) {
+                return shape.shapeType(true) == TopAbs_EDGE;
+            };
             std::vector<TopoShape> edges;
-            for (auto it = shapes.begin(); it != shapes.end();) {
-                if (it->shapeType(true) == TopAbs_EDGE) {
-                    edges.push_back(*it);
-                    it = shapes.erase(it);
-                }
-                else {
-                    ++it;
-                }
-            }
-            if (edges.size()) {
+            std::ranges::copy_if(shapes, std::back_inserter(edges), isEdge);
+            if (!edges.empty()) {
+                std::erase_if(shapes, isEdge);
                 wires = TopoShape(0, Hasher)
                             .makeElementWires(edges, "", 0.0, ConnectionPolicy::mergeWithTolerance, &output)
                             .getSubTopoShapes(TopAbs_WIRE);
