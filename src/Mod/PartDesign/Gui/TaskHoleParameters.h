@@ -28,7 +28,6 @@
 #include "ViewProviderHole.h"
 
 
-class QLabel;
 class Ui_TaskHoleParameters;
 
 namespace App
@@ -167,7 +166,6 @@ private:
 
     std::unique_ptr<Observer> observer;
     QWidget* proxy;
-    QLabel* previewErrorLabel = nullptr;
     std::unique_ptr<Ui_TaskHoleParameters> ui;
 
     std::unique_ptr<Gui::GizmoContainer> gizmoContainer;

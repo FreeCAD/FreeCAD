@@ -105,6 +105,7 @@ protected:
 
     void attachPreview() override;
     void updatePreview() override;
+    void setToolPreviewOpacity(float opacity);
     virtual void updatePreviewColor();
 
     virtual void makeChildrenVisible();

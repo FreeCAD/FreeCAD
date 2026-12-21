@@ -1880,11 +1880,16 @@ App::DocumentObjectExecReturn* Hole::execute()
             );
         }
 
-        if (Tapered.getValue() && radiusBottom < 0.0) {
+        if (Tapered.getValue() && radiusBottom < -Precision::Confusion()) {
             return new App::DocumentObjectExecReturn(QT_TRANSLATE_NOOP(
                 "Exception",
                 "Hole error: Taper intersects the axis before the specified depth"
             ));
+        }
+
+        // Treat a crossing within modeling tolerance as contact with the axis.
+        if (Tapered.getValue() && radiusBottom < 0.0) {
+            radiusBottom = 0.0;
         }
 
         if (isCountersink || isCounterbore || isCounterdrill) {
@@ -1974,6 +1979,12 @@ App::DocumentObjectExecReturn* Hole::execute()
             lastPoint = newPoint;
 
             newPoint = toPnt(-length * zDir);
+            if (Tapered.getValue() && lastPoint.IsEqual(newPoint, Precision::Confusion())) {
+                return new App::DocumentObjectExecReturn(QT_TRANSLATE_NOOP(
+                    "Exception",
+                    "Hole error: Taper reaches the axis at the specified depth"
+                ));
+            }
             mkWire.Add(BRepBuilderAPI_MakeEdge(lastPoint, newPoint));
             lastPoint = newPoint;
         }
@@ -2011,6 +2022,12 @@ App::DocumentObjectExecReturn* Hole::execute()
                 lastPoint = newPoint;
 
                 newPoint = toPnt(-length * zDir);
+                if (Tapered.getValue() && lastPoint.IsEqual(newPoint, Precision::Confusion())) {
+                    return new App::DocumentObjectExecReturn(QT_TRANSLATE_NOOP(
+                        "Exception",
+                        "Hole error: Taper reaches the axis at the specified depth"
+                    ));
+                }
                 mkWire.Add(BRepBuilderAPI_MakeEdge(lastPoint, newPoint));
                 lastPoint = newPoint;
             }

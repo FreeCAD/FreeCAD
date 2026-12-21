@@ -255,6 +255,11 @@ void ViewProvider::attachPreview()
     pcPreviewRoot->addChild(pcToolPreview);
 }
 
+void ViewProvider::setToolPreviewOpacity(float opacity)
+{
+    pcToolPreview->transparency = 1.0F - opacity;
+}
+
 void ViewProvider::updatePreview()
 {
     ViewProviderPreviewExtension::updatePreview();
