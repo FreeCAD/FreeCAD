@@ -2581,8 +2581,7 @@ bool EditModeConstraintCoinManager::configureLinearDatumLabel(
     bool hasLineHelper = false;
     Base::Vector3d lineHelperStart;
     Base::Vector3d lineHelperEnd;
-    if (constraint.SecondPos == Sketcher::PointPos::none
-        && constraint.Second != GeoEnum::GeoUndef) {
+    if (constraint.SecondPos == Sketcher::PointPos::none && constraint.Second != GeoEnum::GeoUndef) {
         const auto* firstGeometry = geolistfacade.getGeometryFromGeoId(constraint.First);
         const auto* secondGeometry = geolistfacade.getGeometryFromGeoId(constraint.Second);
         const bool isPointToLine = constraint.FirstPos != Sketcher::PointPos::none;
@@ -2591,8 +2590,10 @@ bool EditModeConstraintCoinManager::configureLinearDatumLabel(
             && (isPointToLine || (firstGeometry && isCircleOrArc(*firstGeometry)))) {
             lineGeometry = secondGeometry;
         }
-        else if (!isPointToLine && firstGeometry && isLineSegment(*firstGeometry)
-                 && secondGeometry && isCircleOrArc(*secondGeometry)) {
+        else if (
+            !isPointToLine && firstGeometry && isLineSegment(*firstGeometry) && secondGeometry
+            && isCircleOrArc(*secondGeometry)
+        ) {
             lineGeometry = firstGeometry;
         }
         if (lineGeometry) {
@@ -2605,8 +2606,7 @@ bool EditModeConstraintCoinManager::configureLinearDatumLabel(
             if (lineLengthSquared > 0.) {
                 const double projectionParameter = ((projection - l2p1) * lineDir)
                     / lineLengthSquared;
-                constexpr double projectionTolerance = 64.
-                    * std::numeric_limits<double>::epsilon();
+                constexpr double projectionTolerance = 64. * std::numeric_limits<double>::epsilon();
                 if (projectionParameter < -projectionTolerance) {
                     lineHelperStart = l2p1;
                     lineHelperEnd = projection;
