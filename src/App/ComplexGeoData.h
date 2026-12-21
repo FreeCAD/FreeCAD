@@ -54,6 +54,8 @@ namespace Data
 
 // struct MappedChildElements;
 
+class ComplexGeoDataPy;
+
 /// Option for App::GeoFeature::searchElementCache()
 enum class SearchOption: int
 {
@@ -88,6 +90,8 @@ public:
 class AppExport ComplexGeoData: public Base::Persistence, public Base::Handled
 {
     TYPESYSTEM_HEADER_WITH_OVERRIDE();  // NOLINT
+
+    friend class ComplexGeoDataPy;
 
 public:
     /**

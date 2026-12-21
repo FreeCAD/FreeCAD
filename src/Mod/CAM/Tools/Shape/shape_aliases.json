@@ -48,6 +48,14 @@
         ],
         "subtypes": []
     },
+    "FaceMill": {
+        "aliases": [
+            "facemill",
+            "face-mill",
+            "face_mill"
+        ],
+        "subtypes": []
+    },
     "Keyway": {
         "aliases": [
             "keyway",

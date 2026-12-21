@@ -22,6 +22,8 @@
  *                                                                         *
  ***************************************************************************/
 
+#include <optional>
+
 #include <BRep_Builder.hxx>
 #include <BRep_Tool.hxx>
 #include <BRepAdaptor_Curve.hxx>
@@ -29,6 +31,7 @@
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepBuilderAPI_MakePolygon.hxx>
 #include <BRepBuilderAPI_MakeSolid.hxx>
+#include <BRepBuilderAPI_MakeVertex.hxx>
 #include <BRepCheck_Analyzer.hxx>
 #include <BRepFeat_SplitShape.hxx>
 #include <Standard_Version.hxx>
@@ -61,10 +64,12 @@
 #include <ShapeUpgrade_ShellSewing.hxx>
 #include <Standard_DomainError.hxx>
 #include <Standard_Version.hxx>
+#include <TopExp.hxx>
 #include <TopExp_Explorer.hxx>
 #include <TopoDS_Compound.hxx>
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
+#include <TopoDS_Iterator.hxx>
 #include <TopoDS_Shell.hxx>
 #include <TopoDS_Solid.hxx>
 #include <TopTools_ListOfShape.hxx>
@@ -177,12 +182,122 @@ PartExport std::vector<TopoShape> getPyShapes(PyObject* obj)
 namespace
 {
 
+// Fast/cached access to each edge's vertex locations; also stores orientation
 struct EdgePoints
 {
-    gp_Pnt v1, v2;
+    gp_Pnt vStart, vEnd;
     std::list<TopoDS_Edge>::iterator it;
-    TopoDS_Edge edge;
+    bool reversed;
 };
+
+// Geometry data used in accepting or recomputing edge vertexes
+struct EdgeGeometry
+{
+    TopoDS_Vertex vStart, vEnd;  // the input edge's vertices
+    gp_Pnt cStart, cEnd;         // the curve's start and end points
+    bool hasCurve;
+    bool endStoredBeforeStart;
+};
+
+EdgeGeometry computeEdgeGeometry(const EdgePoints& ep)
+{
+    TopoDS_Vertex vStart, vEnd;
+    TopExp::Vertices(*ep.it, vStart, vEnd);
+    gp_Pnt cStart = BRep_Tool::Pnt(vStart);
+    gp_Pnt cEnd = BRep_Tool::Pnt(vEnd);
+    Standard_Real uStart, uEnd;
+    Handle(Geom_Curve) curve = BRep_Tool::Curve(*ep.it, uStart, uEnd);
+    if (curve.IsNull()) {
+        BRepLib::BuildCurves3d(*ep.it);
+        curve = BRep_Tool::Curve(*ep.it, uStart, uEnd);
+    }
+    const bool hasCurve = !curve.IsNull();
+
+    if (hasCurve) {
+        cStart = curve->Value(uStart);
+        cEnd = curve->Value(uEnd);
+    }
+
+    const TopoDS_Iterator vit(*ep.it, /*cumOri=*/false);
+    const bool endStoredBeforeStart = vit.More() && vit.Value().Orientation() == TopAbs_REVERSED;
+
+    if (ep.reversed) {
+        std::swap(vStart, vEnd);
+        std::swap(cStart, cEnd);
+    }
+
+    return {vStart, vEnd, cStart, cEnd, hasCurve, endStoredBeforeStart};
+}
+
+// Compute the shared vertex between two edges, reusing an existing edge vertex if possible
+TopoDS_Vertex sharedVertex(
+    const std::optional<EdgeGeometry>& prev,
+    const std::optional<EdgeGeometry>& next
+)
+{
+    // An edge without a curve can't be rebuilt, so it keeps its vertex
+    if (prev && !prev->hasCurve) {
+        return prev->vEnd;
+    }
+    if (next && !next->hasCurve) {
+        return next->vStart;
+    }
+
+    // If an existing vertex is in spec for both edges, keep it
+    const auto inSpec = [](const TopoDS_Vertex& vertex, const gp_Pnt& curvePoint) {
+        return BRep_Tool::Pnt(vertex).Distance(curvePoint) <= BRep_Tool::Tolerance(vertex);
+    };
+    if (prev && inSpec(prev->vEnd, prev->cEnd) && (!next || inSpec(prev->vEnd, next->cStart))) {
+        return prev->vEnd;
+    }
+    if (next && inSpec(next->vStart, next->cStart) && (!prev || inSpec(next->vStart, prev->cEnd))) {
+        return next->vStart;
+    }
+
+    // If needed, compute a new vertex at the midpoint of the curve ends
+    const gp_Pnt mid = !prev ? next->cStart
+        : !next              ? prev->cEnd
+                             : gp_Pnt((prev->cEnd.XYZ() + next->cStart.XYZ()) / 2);
+    TopoDS_Vertex vertex = BRepBuilderAPI_MakeVertex(mid);
+    const gp_Pnt& curvePoint = prev ? prev->cEnd : next->cStart;
+    BRep_Builder().UpdateVertex(vertex, mid.Distance(curvePoint) + Precision::Confusion());
+    return vertex;
+}
+
+// Rebuilds edges as needed to orient them forward, with vertexes in order
+TopoDS_Edge rebuildEdge(
+    const EdgePoints& ep,
+    const EdgeGeometry& g,
+    const TopoDS_Vertex& start,
+    const TopoDS_Vertex& end
+)
+{
+    // If no change is required (or no change is possible, without a curve), return the existing
+    // edge, oriented in the traversal direction
+    if (!g.hasCurve
+        || (!ep.reversed && !g.endStoredBeforeStart && start.IsSame(g.vStart) && end.IsSame(g.vEnd))) {
+        return TopoDS::Edge(ep.it->Oriented(ep.reversed ? TopAbs_REVERSED : TopAbs_FORWARD));
+    }
+
+    // Handle curve reversal
+    Standard_Real uStart, uEnd;
+    Handle(Geom_Curve) curve = BRep_Tool::Curve(*ep.it, uStart, uEnd);
+    if (ep.reversed) {
+        Standard_Real reversedStart = curve->ReversedParameter(uEnd);
+        uEnd = curve->ReversedParameter(uStart);
+        uStart = reversedStart;
+        curve = curve->Reversed();
+    }
+
+    // Build the new edge from provided vertices
+    BRepBuilderAPI_MakeEdge mkEdge(curve, start, end, uStart, uEnd);
+    if (mkEdge.IsDone()) {
+        return mkEdge.Edge();
+    }
+
+    // Fallback: rebuild vertices
+    return BRepBuilderAPI_MakeEdge(curve, uStart, uEnd);
+}
 
 }  // namespace
 
@@ -190,15 +305,18 @@ PartExport std::list<TopoDS_Edge> sort_Edges(double tol3d, std::list<TopoDS_Edge
 {
     tol3d = tol3d * tol3d;
     std::list<EdgePoints> edge_points;
-    TopExp_Explorer xp;
     for (std::list<TopoDS_Edge>::iterator it = edges.begin(); it != edges.end(); ++it) {
         EdgePoints ep;
-        xp.Init(*it, TopAbs_VERTEX);
-        ep.v1 = BRep_Tool::Pnt(TopoDS::Vertex(xp.Current()));
-        xp.Next();
-        ep.v2 = BRep_Tool::Pnt(TopoDS::Vertex(xp.Current()));
         ep.it = it;
-        ep.edge = *it;
+        TopoDS_Vertex V1, V2;
+        TopExp::Vertices(*it, V1, V2);
+        ep.vStart = BRep_Tool::Pnt(V1);
+        ep.vEnd = BRep_Tool::Pnt(V2);
+        // honor the input orientation
+        ep.reversed = it->Orientation() == TopAbs_REVERSED;
+        if (ep.reversed) {
+            std::swap(ep.vStart, ep.vEnd);
+        }
         edge_points.push_back(ep);
     }
 
@@ -206,76 +324,79 @@ PartExport std::list<TopoDS_Edge> sort_Edges(double tol3d, std::list<TopoDS_Edge
         return {};
     }
 
-    std::list<TopoDS_Edge> sorted;
-    gp_Pnt first, last;
-    first = edge_points.front().v1;
-    last = edge_points.front().v2;
-
-    sorted.push_back(edge_points.front().edge);
-    edges.erase(edge_points.front().it);
+    // sort: grow a chain from both ends, reversing edges as needed
+    std::list<EdgePoints> sorted;
+    sorted.push_back(edge_points.front());
     edge_points.erase(edge_points.begin());
+    gp_Pnt chainStart = sorted.front().vStart;
+    gp_Pnt chainEnd = sorted.back().vEnd;
 
     while (!edge_points.empty()) {
         // search for adjacent edge
         std::list<EdgePoints>::iterator pEI;
         for (pEI = edge_points.begin(); pEI != edge_points.end(); ++pEI) {
-            if (pEI->v1.SquareDistance(last) <= tol3d) {
-                last = pEI->v2;
-                sorted.push_back(pEI->edge);
-                edges.erase(pEI->it);
-                edge_points.erase(pEI);
-                pEI = edge_points.begin();
+            if (pEI->vStart.SquareDistance(chainEnd) <= tol3d) {
+                chainEnd = pEI->vEnd;
+                sorted.push_back(*pEI);
                 break;
             }
-            else if (pEI->v2.SquareDistance(first) <= tol3d) {
-                first = pEI->v1;
-                sorted.push_front(pEI->edge);
-                edges.erase(pEI->it);
-                edge_points.erase(pEI);
-                pEI = edge_points.begin();
+            if (pEI->vEnd.SquareDistance(chainStart) <= tol3d) {
+                chainStart = pEI->vStart;
+                sorted.push_front(*pEI);
                 break;
             }
-            else if (pEI->v2.SquareDistance(last) <= tol3d) {
-                last = pEI->v1;
-                Standard_Real first, last;
-                BRepLib::BuildCurves3d(pEI->edge);
-                const Handle(Geom_Curve) & curve = BRep_Tool::Curve(pEI->edge, first, last);
-                if (!curve.IsNull()) {
-                    first = curve->ReversedParameter(first);
-                    last = curve->ReversedParameter(last);
-                    TopoDS_Edge edgeReversed = BRepBuilderAPI_MakeEdge(curve->Reversed(), last, first);
-                    sorted.push_back(edgeReversed);
-                }
-                edges.erase(pEI->it);
-                edge_points.erase(pEI);
-                pEI = edge_points.begin();
+            if (pEI->vEnd.SquareDistance(chainEnd) <= tol3d) {
+                chainEnd = pEI->vStart;
+                pEI->reversed = !pEI->reversed;
+                sorted.push_back(*pEI);
                 break;
             }
-            else if (pEI->v1.SquareDistance(first) <= tol3d) {
-                first = pEI->v2;
-                Standard_Real first, last;
-                BRepLib::BuildCurves3d(pEI->edge);
-                const Handle(Geom_Curve) & curve = BRep_Tool::Curve(pEI->edge, first, last);
-                if (!curve.IsNull()) {
-                    first = curve->ReversedParameter(first);
-                    last = curve->ReversedParameter(last);
-                    TopoDS_Edge edgeReversed = BRepBuilderAPI_MakeEdge(curve->Reversed(), last, first);
-                    sorted.push_front(edgeReversed);
-                }
-                edges.erase(pEI->it);
-                edge_points.erase(pEI);
-                pEI = edge_points.begin();
+            if (pEI->vStart.SquareDistance(chainStart) <= tol3d) {
+                chainStart = pEI->vEnd;
+                pEI->reversed = !pEI->reversed;
+                sorted.push_front(*pEI);
                 break;
             }
         }
-
-        if ((pEI == edge_points.end()) || (last.SquareDistance(first) <= tol3d)) {
-            // no adjacent edge found or polyline is closed
-            return sorted;
+        if (pEI == edge_points.end()) {
+            // no adjacent edge found
+            break;
+        }
+        edge_points.erase(pEI);
+        if (chainEnd.SquareDistance(chainStart) <= tol3d) {
+            // Exit early if the polyline is closed.
+            // Note that this only applies for loops of > 1 edge. Also note it may not apply if the
+            // loop has a lead-in/out, depending on search order. Perhaps this behavior should be
+            // improved in a future PR
+            break;
         }
     }
+    const bool closed = chainEnd.SquareDistance(chainStart) <= tol3d;
 
-    return sorted;
+    // Build the output list, rebuilding misoriented edges and merging shared edge vertexes
+    const EdgeGeometry startGeom = computeEdgeGeometry(sorted.front());
+    const EdgeGeometry endGeom = sorted.size() > 1 ? computeEdgeGeometry(sorted.back()) : startGeom;
+    const TopoDS_Vertex vStart
+        = sharedVertex(closed ? std::optional(endGeom) : std::nullopt, startGeom);
+
+    std::list<TopoDS_Edge> result;
+    TopoDS_Vertex curVStart = vStart;
+    EdgeGeometry curGeom = startGeom;
+    for (auto it = sorted.begin(); it != sorted.end(); ++it) {
+        const auto nextIt = std::next(it);
+        std::optional<EdgeGeometry> nextGeom;
+        if (nextIt != sorted.end()) {
+            nextGeom = std::next(nextIt) == sorted.end() ? endGeom : computeEdgeGeometry(*nextIt);
+        }
+        const TopoDS_Vertex curVEnd = nextGeom || !closed ? sharedVertex(curGeom, nextGeom) : vStart;
+        result.push_back(rebuildEdge(*it, curGeom, curVStart, curVEnd));
+        edges.erase(it->it);
+        if (nextGeom) {
+            curVStart = curVEnd;
+            curGeom = *nextGeom;
+        }
+    }
+    return result;
 }
 }  // namespace Part
 

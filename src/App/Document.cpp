@@ -2938,6 +2938,7 @@ int Document::recompute(const std::vector<DocumentObject*>& objs,
     try {
         std::set<DocumentObject*> filter;
         size_t idx = 0;
+        bool aborted = false;
         // maximum two passes to allow some form of dependency inversion
         for (int passes = 0; passes < 2 && idx < topoSortedObjects.size(); ++passes) {
             std::unique_ptr<Base::SequencerLauncher> seq;
@@ -2957,11 +2958,23 @@ int Document::recompute(const std::vector<DocumentObject*>& objs,
                     doRecompute = true;
                     ++objectCount;
                     int res = _recomputeFeature(obj);
+                    while (res >= 0 && seq && seq->wasCanceled()) {
+                        // Ask the user: checkAbort() throws when the abort is confirmed
+                        // and drops the request otherwise.
+                        Base::Sequencer().checkAbort();
+                        if (seq->wasCanceled()) {
+                            // No confirmation is possible outside the GUI thread.
+                            throw Base::AbortException("User aborted");
+                        }
+                        d->clearRecomputeLog(obj);
+                        res = _recomputeFeature(obj);
+                    }
                     if (res != 0) {
                         if (hasError) {
                             *hasError = true;
                         }
                         if (res < 0) {
+                            aborted = true;
                             passes = 2;
                             break;
                         }
@@ -3001,7 +3014,11 @@ int Document::recompute(const std::vector<DocumentObject*>& objs,
                 auto obj = topoSortedObjects[i];
                 obj->setStatus(ObjectStatus::Recompute2, false);
                 if (!filter.contains(obj) && obj->isTouched()) {
-                    if (passes > 0) {
+                    if (aborted) {
+                        // expected: the user stopped the recompute before this object
+                        FC_LOG(obj->getFullName() << " still touched after abort");
+                    }
+                    else if (passes > 0) {
                         FC_ERR(obj->getFullName() << " still touched after recompute");
                     }
                     else {

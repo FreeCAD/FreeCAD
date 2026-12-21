@@ -63,3 +63,18 @@ TEST_F(ApplicationTest, fCustomSyntaxEmptyIn)
     Spr exp {"", ""};
     EXPECT_EQ(res, exp);
 };
+
+TEST_F(ApplicationTest, processCmdLineFilesRunsCodeTooLongForAFileName)
+{
+    auto& config = App::Application::Config();
+    const auto savedConfig = config;
+    config["RunMode"] = "Cmd";
+    config["OpenFileCount"] = "1";
+    config["OpenFile0"] = "# " + std::string(300, 'x') + "\nprint('reached')";
+
+    App::Application::processCmdLineFiles();
+    const std::string runMode = config["RunMode"];
+    config = savedConfig;
+
+    EXPECT_EQ(runMode, "Exit");
+}

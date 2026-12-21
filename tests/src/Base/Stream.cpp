@@ -173,7 +173,14 @@ TEST_F(StringStreambufTest, RoundTripBinaryData)
 
 
 // Change this type alias to std::streambuf should still have the tests below pass.
+#ifdef __GNUC__
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
 using BufferStreambuf = Base::BufferStreambuf;
+#ifdef __GNUC__
+# pragma GCC diagnostic pop
+#endif
 
 TEST(BufferStreambuf, emptyBufferIn)
 {
