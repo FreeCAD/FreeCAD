@@ -710,9 +710,9 @@ For stock from the base object&apos;s bounding box it means the extra material i
     </message>
     <message>
       <location filename="../panels/PageBaseGeometryEdit.ui" line="72"/>
-      <location filename="../panels/PropertyBag.ui" line="62"/>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="157"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="43"/>
+      <location filename="../panels/PropertyBag.ui" line="62"/>
       <source>Add</source>
       <translation>追加</translation>
     </message>
@@ -723,9 +723,9 @@ For stock from the base object&apos;s bounding box it means the extra material i
     </message>
     <message>
       <location filename="../panels/PageBaseGeometryEdit.ui" line="82"/>
-      <location filename="../panels/PropertyBag.ui" line="48"/>
       <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="167"/>
       <location filename="../panels/PageBaseLocationEdit.ui" line="53"/>
+      <location filename="../panels/PropertyBag.ui" line="48"/>
       <source>Remove</source>
       <translation>削除</translation>
     </message>
@@ -889,6 +889,46 @@ Reset deletes all current items from the list and fills the list with all circul
       <translation>選択したフィーチャーのZ値を工程の最終深さとして転送</translation>
     </message>
     <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
+      <location filename="../panels/PageHeightsEdit.ui" line="190"/>
+      <location filename="../panels/SetupGlobal.ui" line="68"/>
+      <source>Step down</source>
+      <translation>ステップダウン</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="138"/>
+      <location filename="../panels/PageHeightsEdit.ui" line="197"/>
+      <source>The depth in Z-axis the operation moves downwards between layers. This value depends on the tool being used, the material to be cut, available cooling and many other factors. Consult the tool manufacturers data sheets for the proper value.</source>
+      <translation>工程がレイヤー間を下向きに移動する時のZ軸方向の深さ。 この値は使用するツール、切削する材料、利用可能な冷却方法など、多くの要因に依存します。 適切な値についてはツールメーカーのデータシートを参照してください。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="163"/>
+      <location filename="../panels/PageHeightsEdit.ui" line="222"/>
+      <source>Finish step down</source>
+      <translation>仕上げステップダウン</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDepthsEdit.ui" line="170"/>
+      <source>Depth of the final cut of the operation. Can be used to produce a cleaner finish.</source>
+      <translation>工程の最終切削深さ。よりきれいな仕上げを行うために使用されます。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="20"/>
+      <source>Min Diameter</source>
+      <translation>最小直径</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
+      <source>Max diameter</source>
+      <translation>最大直径</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageDiametersEdit.ui" line="74"/>
+      <source>Transfer the Z value of the selected feature as the final depth for the operation.</source>
+      <translation>選択したフィーチャーのZ値を工程の最終深さとして転送</translation>
+    </message>
+    <message>
       <location filename="../panels/PageHeightsEdit.ui" line="26"/>
       <source>Work plane</source>
       <translation>作業平面</translation>
@@ -897,6 +937,11 @@ Reset deletes all current items from the list and fills the list with all circul
       <location filename="../panels/PageHeightsEdit.ui" line="33"/>
       <source>The frame this operation works in. Heights and depths are measured in it, so changing it makes manually entered values stale.</source>
       <translation>この操作が機能するフレーム。高さと奥行きはフレーム内で測定されるため、これを変更すると手動で入力した値が古くなります。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="119"/>
+      <source>The height above which it is safe to move the tool bit with rapid movements. Below this height all lateral and downward movements are performed with feed rate speeds.</source>
+      <translation>ツールビットを高速な動きで移動させても安全な高さ。 この高さ以下では、すべての横方向・下方向の動きは送り速度で行われます。</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="144"/>
@@ -912,25 +957,6 @@ Reset deletes all current items from the list and fills the list with all circul
       <location filename="../panels/PageHeightsEdit.ui" line="164"/>
       <source>Transfer the Z value of the selected feature as the start height for the operation</source>
       <translation>選択したフィーチャーのZ値を工程の開始高さとして転送</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="190"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="131"/>
-      <location filename="../panels/SetupGlobal.ui" line="68"/>
-      <source>Step down</source>
-      <translation>ステップダウン</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="197"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="138"/>
-      <source>The depth in Z-axis the operation moves downwards between layers. This value depends on the tool being used, the material to be cut, available cooling and many other factors. Consult the tool manufacturers data sheets for the proper value.</source>
-      <translation>工程がレイヤー間を下向きに移動する時のZ軸方向の深さ。 この値は使用するツール、切削する材料、利用可能な冷却方法など、多くの要因に依存します。 適切な値についてはツールメーカーのデータシートを参照してください。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="222"/>
-      <location filename="../panels/PageDepthsEdit.ui" line="163"/>
-      <source>Finish step down</source>
-      <translation>仕上げステップダウン</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="229"/>
@@ -999,32 +1025,6 @@ Tool Shape: safest - checks clearance using the cross section of the tool shape
       <location filename="../panels/PageHeightsEdit.ui" line="366"/>
       <source>Minimum clearance distance between the tool and any solid during linking moves. Applies to all linking modes.</source>
       <translation>リンク移動時のツールとソリッド間の最小クリアランス距離。すべてのリンクモードに適用。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDepthsEdit.ui" line="170"/>
-      <source>Depth of the final cut of the operation. Can be used to produce a cleaner finish.</source>
-      <translation>工程の最終切削深さ。よりきれいな仕上げを行うために使用されます。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="20"/>
-      <source>Min Diameter</source>
-      <translation>最小直径</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="54"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="318"/>
-      <source>Max diameter</source>
-      <translation>最大直径</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageDiametersEdit.ui" line="74"/>
-      <source>Transfer the Z value of the selected feature as the final depth for the operation.</source>
-      <translation>選択したフィーチャーのZ値を工程の最終深さとして転送</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="119"/>
-      <source>The height above which it is safe to move the tool bit with rapid movements. Below this height all lateral and downward movements are performed with feed rate speeds.</source>
-      <translation>ツールビットを高速な動きで移動させても安全な高さ。 この高さ以下では、すべての横方向・下方向の動きは送り速度で行われます。</translation>
     </message>
     <message>
       <location filename="../panels/PageHeightsEdit.ui" line="87"/>
@@ -1131,32 +1131,14 @@ Larger values (further to the right) will calculate faster; smaller values (furt
       <translation>&lt;b&gt;らせんパラメーター&lt;/b&gt;</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="267"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="86"/>
-      <source>Max pitch</source>
-      <translation>最大ピッチ</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="274"/>
       <source>The maximum allowable descent in a single revolution of the helix. Set to zero to disable limitation by pitch.</source>
       <translation>らせんの一回転で許容される最大降下量。ピッチによる制限を無効にするにはゼロに設定してください。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="284"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="100"/>
-      <source>Max ramp angle</source>
-      <translation>最大傾斜角度</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="291"/>
       <source>The maximum allowable angle of the helix ramp entry. Set to zero to disable limitation by ramp angle.</source>
       <translation>らせん傾斜エントリーの最大許容角度。傾斜角度による制限を無効にするにはゼロを設定してください。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="301"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="160"/>
-      <source>Cone angle</source>
-      <translation>円錐の角度</translation>
     </message>
     <message>
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="325"/>
@@ -1172,13 +1154,6 @@ Larger values (further to the right) will calculate faster; smaller values (furt
       <location filename="../panels/PageOpAdaptiveEdit.ui" line="354"/>
       <source>Minimum acceptable entry diameter, as a percentage of the tool diameter.</source>
       <translation>許容可能な最小エントリー径。工具直径に対するパーセンテージとして指定。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
-      <source>Strategy</source>
-      <translation>戦略</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="49"/>
@@ -1324,8 +1299,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>工程タイプ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="152"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="486"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="152"/>
       <source>Lift distance</source>
       <translation>持ち上げ距離</translation>
     </message>
@@ -1346,8 +1321,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="33"/>
-      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="140"/>
+      <location filename="../panels/PageOpDeburrEdit.ui" line="49"/>
       <source>Direction</source>
       <translation>方向</translation>
     </message>
@@ -1378,50 +1353,10 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>留め継ぎジョイント</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="37"/>
-      <source>Reverse the cut direction (enters at the deep end)</source>
-      <translation>切断方向を反転（深い終端から開始）</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="40"/>
-      <source>Reverse Direction</source>
-      <translation>逆方向</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="48"/>
-      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
-      <translation>フルートが深さ (ブラインド エンド) で終了するときに、パスの端を工具半径だけ引き戻します。パスが素材 サーフェスに戻るときは効果がありません。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="51"/>
-      <source>Blind End Compensation</source>
-      <translation>ブラインドエンド補償</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="59"/>
-      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</source>
-      <translation>接線連続的に交わる接続エッジ(同一直線または滑らかに結合した曲線)を単一のフルート パスにマージします。選択したすべてのエッジを独自の独立したフルート パスとして保持するには、チェックを外します。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="62"/>
-      <source>Combine Tangent Segments</source>
-      <translation>接線セグメントを結合</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="70"/>
-      <source>Axial Stock to Leave</source>
-      <translation>軸方向ストック残量</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="77"/>
-      <source>Stock to leave in the axial (depth) direction</source>
-      <translation>軸方向（深さ方向）に残すストック</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="80"/>
-      <location filename="../panels/PageOpFluteEdit.ui" line="173"/>
       <location filename="../panels/PageOpDeburrEdit.ui" line="116"/>
       <location filename="../panels/PageOpDeburrEdit.ui" line="143"/>
+      <location filename="../panels/PageOpFluteEdit.ui" line="80"/>
+      <location filename="../panels/PageOpFluteEdit.ui" line="173"/>
       <location filename="../panels/ToolEditor.ui" line="77"/>
       <location filename="../panels/ToolEditor.ui" line="134"/>
       <location filename="../panels/ToolEditor.ui" line="144"/>
@@ -1433,81 +1368,6 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/ToolEditor.ui" line="280"/>
       <source>mm</source>
       <translation>mm</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="107"/>
-      <source>2D Fluting (flat wire selected)</source>
-      <translation>2D フルーティング (フラット ワイヤーを選択)</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="110"/>
-      <source>font-weight: bold;</source>
-      <translation>フォントの太さ: 太字;</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="118"/>
-      <source>Fluting Type</source>
-      <translation>溝付きタイプ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="125"/>
-      <source>Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</source>
-      <translation>フラット (2D) ワイヤの Z プロファイル: RampFull は全長をランプします。 RampStart はエントリのみをランプします。 RampStartEnd は開始と終了をランプします。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="133"/>
-      <source>Ramp Type</source>
-      <translation>傾斜タイプ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="140"/>
-      <source>Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</source>
-      <translation>Z ランプの形状: リニアは一定率の急降下です。 S カーブは両端で緩やかになります (スムーズステップ)。 Smooth は床に接しており、入口が斜めになっています。フィレは床に接線方向に転がり、底が丸くなります。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="148"/>
-      <source>Ramp Length Type</source>
-      <translation>傾斜長さタイプ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="155"/>
-      <source>Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</source>
-      <translation>ランプ長またはランプ % のどちらによってランプ サイズが定義されます。これらは独立しています。選択されたもののみが使用され、選択されたすべてのワイヤに適用されます。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="163"/>
-      <source>Ramp Length</source>
-      <translation>傾斜長さ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="170"/>
-      <source>Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</source>
-      <translation>各ランプ区間の長さをミリメートルで指定します。ランプ長の種類が「長さ」の場合に使用されます。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="181"/>
-      <source>Ramp %</source>
-      <translation>傾斜 %</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="188"/>
-      <source>Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</source>
-      <translation>各ワイヤ&apos;自体の長さのパーセンテージとしてのランプ サイズ。 [ランプ長タイプ] が [パーセント] に設定されている場合に使用されます。選択したすべてのワイヤに個別に適用されます。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="197"/>
-      <source> %</source>
-      <translation> %</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="205"/>
-      <source>Reverse which end of the flat wire is the ramp entry point.</source>
-      <translation>フラット ワイヤーのどちらの端がランプの入口点であるかを逆にします。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpFluteEdit.ui" line="208"/>
-      <source>Flip Start</source>
-      <translation>フリップスタート</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDeburrEdit.ui" line="113"/>
@@ -1525,10 +1385,11 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>テキストラベル</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
-      <source>Keep tool down</source>
-      <translation>ツール降下を維持</translation>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="35"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="20"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="29"/>
+      <source>Strategy</source>
+      <translation>戦略</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="43"/>
@@ -1541,9 +1402,64 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>タッピング</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="56"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="440"/>
+      <source>Keep tool down</source>
+      <translation>ツール降下を維持</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="68"/>
       <source>Peck</source>
       <translation>ペック</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
+      <source>Extend depth</source>
+      <translation>深さ拡張</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
+      <source>Retract</source>
+      <translation>引き上げ</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
+      <source>Chip break</source>
+      <translation>チップブレーク</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
+      <source>Dwell</source>
+      <translation>休止</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
+      <source>Form</source>
+      <translation>フォーム</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
+      <source>Time</source>
+      <translation>時刻</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
+      <source>Tap tip</source>
+      <translation>タップ先端</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
+      <source>2x tap tip</source>
+      <translation>タップチップ×2</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
+      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
+      <source>None</source>
+      <translation>なし</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="105"/>
@@ -1564,55 +1480,6 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpDrillingEdit.ui" line="145"/>
       <source>Peck retract</source>
       <translation>ペックの引き上げ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="65"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="85"/>
-      <source>Extend depth</source>
-      <translation>深さ拡張</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageHeightsEdit.ui" line="112"/>
-      <source>Retract</source>
-      <translation>引き上げ</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="159"/>
-      <source>Chip break</source>
-      <translation>チップブレーク</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="32"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="125"/>
-      <source>Dwell</source>
-      <translation>休止</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="14"/>
-      <source>Form</source>
-      <translation>フォーム</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="25"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="78"/>
-      <source>Time</source>
-      <translation>時刻</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="45"/>
-      <source>Tap tip</source>
-      <translation>タップ先端</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="50"/>
-      <source>2x tap tip</source>
-      <translation>タップチップ×2</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpTappingEdit.ui" line="40"/>
-      <location filename="../panels/PageOpDrillingEdit.ui" line="100"/>
-      <source>None</source>
-      <translation>なし</translation>
     </message>
     <message>
       <location filename="../panels/PageOpDrillingEdit.ui" line="166"/>
@@ -1647,6 +1514,31 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>切削モード</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="86"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="267"/>
+      <source>Max pitch</source>
+      <translation>最大ピッチ</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="100"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="284"/>
+      <source>Max ramp angle</source>
+      <translation>最大傾斜角度</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
+      <source>%</source>
+      <translation>%</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="140"/>
       <source>Radial stock to leave (outer)</source>
       <translation>半径方向ストック残量（外側）</translation>
@@ -1655,6 +1547,12 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpHelixEdit.ui" line="150"/>
       <source>Radial stock to leave (inner)</source>
       <translation>半径方向ストック残量（内側）</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpHelixEdit.ui" line="160"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="301"/>
+      <source>Cone angle</source>
+      <translation>円錐の角度</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="173"/>
@@ -1762,11 +1660,132 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>境界形状</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
+      <source>°</source>
+      <translation>°</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
+      <source>Ignore holes</source>
+      <translation>穴を無視</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="39"/>
       <location filename="../panels/PageOpMillFacingEdit.ui" line="45"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="29"/>
       <source>Cut Mode</source>
       <translation>切削モード</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
+      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
+      <translation>クライム：回転が正の方向に進みます。従来型：回転が負の方向に進みます。これらは切削動作におけるAの符号に影響します。使用する機械において、工具がどのように材料に切り込むかに合わせて選択してください。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
+      <source>Cut Pattern</source>
+      <translation>切削パターン</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
+      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
+      <translation>渦巻：連続的ならせん状の走査。最も高速で、曲面の連続性にも優れています。平行：角度方向にステップ移動する軸方向にジグザグな走査。円環：軸方向にステップ移動する円状の走査。いずれの手法も、4軸（XYZA）の連続的な動作です。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
+      <source>Feed Mode</source>
+      <translation>フィードモード</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
+      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
+      <translation>ツールコントローラーがHorizFeedをどう解釈するか。軸のみ: 各切削動作ごとにF=HorizFeedを出力。回転軸の追従動作は、コントローラー独自の送り計算によって決定されます。Gコード内のF値は一定のままです。表面速度: 各移動におけるFを、切削工具の接触点が表面上を移動する際のHorizFeed（mm/min）が維持されるようにF = HorizFeed × 360 / (2π·r)で増減させます。Fは半径に応じて変化しますが、最大フィードによって上限が制限されます。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
+      <source>Start X</source>
+      <translation>開始 X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
+      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
+      <translation>回転軸に沿った軸の開始位置（mm）。表面領域の下端を定義します。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
+      <source>Stop X</source>
+      <translation>停止 X</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
+      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
+      <translation>回転軸に沿った軸の停止位置（mm）。開始Xより大きくなければなりません。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
+      <source>Start Angle</source>
+      <translation>開始角度</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
+      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
+      <translation>開始角度の位置 (度、巻き戻し)。ロータリーが始まる場所。部分回転サーフェス加工が可能になります。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
+      <source>Stop Angle</source>
+      <translation>停止角度</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
+      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
+      <translation>角度停止位置 (度、巻き戻し)。 360 は完全な回転をカバーします。マシン&apos;の回転軸の制限を超える場合、実行時に警告します。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
+      <source>Step Over</source>
+      <translation>ステップオーバー</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
+      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
+      <translation>1回転あたりの軸方向の進み量（mm）。渦巻：ピッチ、円環：円間の距離、平行：角度方向のステップオーバーも制御され、その値は「StepOver / max_radius」として算出。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
+      <source>Angular Resolution</source>
+      <translation>角度の解像度</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
+      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
+      <translation>切削方向に沿った角度のサンプル密度（度）。小さいほど滑らかな表面になるが、Gコード量は多くなります。5°～15°がよく使われます。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
+      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
+      <translation>この工程で壁上に残すべきストックの量。 仕上げができるように小さな正の値を使用してくださ。0とすると直接表面まで切削します。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
+      <source>Max Feed</source>
+      <translation>最大フィード</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
+      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
+      <translation>切削動作中に放出される有効回転送り速度の上限(mm/min)。カットが中心線に近づくときに、ロータリーが任意の速度で回転するように要求されるのを防ぎます。 0 = 設定解除; max(HorizRapid、VertRapid、1000) に戻ります。送りモード = 表面速度の場合、表面送りはスケールダウンされるため、ロータリーはこのキャップに留まります。クランプ イベントはパスの終わりのログに要約されます。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
+      <source>Restrict to Selected Faces</source>
+      <translation>選択した面に制限</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
+      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
+      <translation>チェックすると、ツールパスが部品上で選択された面の投影 (軸方向、角度) 領域に制限されます。チェックを外すと、ツールパスは「開始 X…停止 X / 開始角度…停止角度」ウィンドウ全体をカバーします。</translation>
     </message>
     <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="73"/>
@@ -1806,94 +1825,17 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>角度</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
-      <source>Start at</source>
-      <translation>から開始</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
-      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
-      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
-      <source>Sorting</source>
-      <translation>並べ替え</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="86"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="62"/>
-      <source>°</source>
-      <translation>°</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="112"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="113"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="337"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="366"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="185"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="95"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="338"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="553"/>
-      <location filename="../panels/PageOpHelixEdit.ui" line="121"/>
-      <source>%</source>
-      <translation>%</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
-      <source>Finishing passes</source>
-      <translation>終了パス</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
-      <source>Finishing offset</source>
-      <translation>終了オフセット</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
-      <source>Radial stock to leave</source>
-      <translation>半径方向ストック残量</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
-      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
-      <source>Retract threshold</source>
-      <translation>引き上げのしきい値</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
-      <source>Finishing one step down</source>
-      <translation>一段階下がって終了</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="207"/>
-      <source>Ignore holes</source>
-      <translation>穴を無視</translation>
-    </message>
-    <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="228"/>
       <source>Specify if this operation uses a starting point</source>
       <translation>この工程が開始点を使用するかどうかを指定</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="204"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="224"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="415"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="231"/>
       <source>Use start point</source>
       <translation>開始点を使用</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
-      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
-      <source>Set picked point as start point</source>
-      <translation>選択した点を開始点として設定</translation>
     </message>
     <message>
       <location filename="../panels/PageOpPocketFullEdit.ui" line="214"/>
@@ -1977,9 +1919,48 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>円を処理</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="43"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="59"/>
+      <source>Start at</source>
+      <translation>から開始</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="63"/>
+      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="155"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="158"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="214"/>
+      <source>Radial stock to leave</source>
+      <translation>半径方向ストック残量</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="73"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="168"/>
+      <location filename="../panels/PageOpAdaptiveEdit.ui" line="169"/>
+      <source>Retract threshold</source>
+      <translation>引き上げのしきい値</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="87"/>
       <source>Toggle retract threshold between 0 and tool diameter</source>
       <translation>0からツール直径の間で引き上げの閾値を切り替え</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="129"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="131"/>
+      <source>Finishing passes</source>
+      <translation>終了パス</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="146"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="148"/>
+      <source>Finishing offset</source>
+      <translation>終了オフセット</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="162"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="200"/>
+      <source>Finishing one step down</source>
+      <translation>一段階下がって終了</translation>
     </message>
     <message>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="176"/>
@@ -1995,6 +1976,12 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpProfileFullEdit.ui" line="197"/>
       <source>Use longest edge</source>
       <translation>最長エッジを使用</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="211"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="238"/>
+      <source>Set picked point as start point</source>
+      <translation>選択した点を開始点として設定</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="88"/>
@@ -2082,17 +2069,17 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>開始パスを延長</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
+      <source>Layer mode</source>
+      <translation>レイヤーモード</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="313"/>
       <source>Set the cut pattern for the operation</source>
       <translation>工程の切削パターンを設定</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="62"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="51"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="59"/>
-      <location filename="../panels/PageOpSlotEdit.ui" line="306"/>
-      <source>Layer mode</source>
-      <translation>レイヤーモード</translation>
     </message>
     <message>
       <location filename="../panels/PageOpSlotEdit.ui" line="330"/>
@@ -2125,8 +2112,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>正の値でパス終端を延長、負の値で短縮</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="58"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="74"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth</source>
       <translation>工程をある深さでの単一パスで完了するか、最終深さまで複数パスで完了するか</translation>
     </message>
@@ -2146,19 +2133,14 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>切削方向を反転</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
-      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
-      <translation>使用するアルゴリズムを選択: 「OCLドロップカッター*」「OCL適応型*」または「実験的機能」（非OCLベース）。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="23"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="43"/>
       <source>Bounding box</source>
       <translation>バウンディングボックス</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="30"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="55"/>
       <source>Select the overall boundary for the operation</source>
       <translation>工程の境界全体を選択</translation>
     </message>
@@ -2174,8 +2156,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
     </message>
     <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="23"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="65"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="81"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="39"/>
       <source>Cut pattern</source>
       <translation>切削パターン</translation>
@@ -2191,6 +2173,14 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <location filename="../panels/PageOpSlotEdit.ui" line="317"/>
       <source>Directional</source>
       <translation>一方向</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpEngraveEdit.ui" line="44"/>
+      <location filename="../panels/PageOpProfileFullEdit.ui" line="53"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="69"/>
+      <location filename="../panels/PageBaseHoleGeometryEdit.ui" line="31"/>
+      <source>Sorting</source>
+      <translation>並べ替え</translation>
     </message>
     <message>
       <location filename="../panels/PageOpEngraveEdit.ui" line="52"/>
@@ -2216,8 +2206,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>近似</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="72"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="93"/>
       <source>Set the geometric clearing pattern to use for the operation</source>
       <translation>工程に使用する幾何クリアパターンを設定</translation>
     </message>
@@ -2269,13 +2259,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>ドロップカッターラインは、この軸と平行に作成されます。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
-      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
-      <translation>切削工具が連続するパスの間を移動する際の横方向距離（工具直径に対するパーセンテージ）。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="165"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="113"/>
       <source>Set the Z-axis depth offset from the target surface</source>
       <translation>対象表面からのZ軸深さオフセットを設定</translation>
     </message>
@@ -2285,8 +2270,8 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>開始点を指定する場合はTrueを設定</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="234"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="188"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="447"/>
       <source>Optimize linear paths</source>
       <translation>直線パスを最適化</translation>
@@ -2307,24 +2292,19 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>ステップオーバー遷移を最適化</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="211"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="158"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>サンプリング分解能を設定します。小さい値ほど処理時間が急激に増加します。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
-      <source>Min Sample interval</source>
-      <translation>最小サンプル間隔</translation>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="182"/>
+      <source>The sideways distance* the cutting tool moves between successive passes (*percentage of the tool&apos;s diameter).</source>
+      <translation>切削工具が連続するパスの間を移動する際の横方向距離（工具直径に対するパーセンテージ）。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>最小サンプリング分解能を設定します。小さい値ほど処理時間が急激に増加します。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="231"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="185"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>直線パス (同一直線上の点) の最適化を有効化。Gコード出力から不要な同一直線上の点を削除。</translation>
     </message>
@@ -2339,18 +2319,33 @@ Does not affect the toolpath point spacing (Sample Interval).</source>
       <translation>深さオフセット</translation>
     </message>
     <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="30"/>
+      <source>Select the algorithm to use: &apos;OCL Dropcutter*&apos;, &apos;OCL Adaptive*&apos; or &apos;Experimental&apos; (not OCL based).</source>
+      <translation>使用するアルゴリズムを選択: 「OCLドロップカッター*」「OCL適応型*」または「実験的機能」（非OCLベース）。</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpWaterlineEdit.ui" line="106"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="226"/>
       <source>Boundary adjustment</source>
       <translation>境界の調整</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
-      <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
-      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="168"/>
+      <source>Min Sample interval</source>
+      <translation>最小サンプル間隔</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="175"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>最小サンプリング分解能を設定します。小さい値ほど処理時間が急激に増加します。</translation>
+    </message>
+    <message>
       <location filename="../panels/PageOpHelixEdit.ui" line="114"/>
+      <location filename="../panels/PageOpSurfaceEdit.ui" line="175"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="123"/>
+      <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="331"/>
+      <location filename="../panels/PageOpPocketFullEdit.ui" line="105"/>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="88"/>
       <source>Step over</source>
       <translation>ステップオーバー</translation>
     </message>
@@ -2364,8 +2359,8 @@ A step over of 100% results in no overlap between two different cycles.</source>
 ステップオーバーを100%に設定すると、連続するサイクル間で重なりが生じません。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <location filename="../panels/PageOpSurfaceEdit.ui" line="204"/>
+      <location filename="../panels/PageOpWaterlineEdit.ui" line="151"/>
       <location filename="../panels/PageOpPlanarSurfaceEdit.ui" line="154"/>
       <source>Sample interval</source>
       <translation>サンプル間隔</translation>
@@ -2505,8 +2500,8 @@ Default: 3 mm</source>
       <translation>向き</translation>
     </message>
     <message>
-      <location filename="../panels/ToolEditor.ui" line="43"/>
       <location filename="../panels/PageOpThreadMillingEdit.ui" line="40"/>
+      <location filename="../panels/ToolEditor.ui" line="43"/>
       <source>Type</source>
       <translation>タイプ</translation>
     </message>
@@ -2770,134 +2765,119 @@ If the radius is bigger than that which the tag shape itself supports, the resul
       <translation>頂点から開始</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
-      <source>Clearing Pattern</source>
-      <translation>クリアリング・パターン</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="37"/>
+      <source>Reverse the cut direction (enters at the deep end)</source>
+      <translation>切断方向を反転（深い終端から開始）</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
-      <source>Pass Extension</source>
-      <translation>パスの延長</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="40"/>
+      <source>Reverse Direction</source>
+      <translation>逆方向</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
-      <source>Stock Extension</source>
-      <translation>ストックの延長</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="48"/>
+      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
+      <translation>フルートが深さ (ブラインド エンド) で終了するときに、パスの端を工具半径だけ引き戻します。パスが素材 サーフェスに戻るときは効果がありません。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
-      <source>Axial stock to leave</source>
+      <location filename="../panels/PageOpFluteEdit.ui" line="51"/>
+      <source>Blind End Compensation</source>
+      <translation>ブラインドエンド補償</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="59"/>
+      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. Uncheck to keep every selected edge as its own independent flute path.</source>
+      <translation>接線連続的に交わる接続エッジ(同一直線または滑らかに結合した曲線)を単一のフルート パスにマージします。選択したすべてのエッジを独自の独立したフルート パスとして保持するには、チェックを外します。</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="62"/>
+      <source>Combine Tangent Segments</source>
+      <translation>接線セグメントを結合</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpFluteEdit.ui" line="70"/>
+      <source>Axial Stock to Leave</source>
       <translation>軸方向ストック残量</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="36"/>
-      <source>Climb: rotary advances in the positive direction. Conventional: rotary advances in the negative direction. Affects the sign of A in cutting moves; pick to match how the cutter engages the material on your machine.</source>
-      <translation>クライム：回転が正の方向に進みます。従来型：回転が負の方向に進みます。これらは切削動作におけるAの符号に影響します。使用する機械において、工具がどのように材料に切り込むかに合わせて選択してください。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="77"/>
+      <source>Stock to leave in the axial (depth) direction</source>
+      <translation>軸方向（深さ方向）に残すストック</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="43"/>
-      <source>Cut Pattern</source>
-      <translation>切削パターン</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="107"/>
+      <source>2D Fluting (flat wire selected)</source>
+      <translation>2D フルーティング (フラット ワイヤーを選択)</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="50"/>
-      <source>Spiral: continuous helical sweep — fastest, best surface continuity. Parallel: axial zig-zag passes stepped over angularly. Rings: full-revolution rings stepped axially. All three produce continuous 4-axis XYZA motion.</source>
-      <translation>渦巻：連続的ならせん状の走査。最も高速で、曲面の連続性にも優れています。平行：角度方向にステップ移動する軸方向にジグザグな走査。円環：軸方向にステップ移動する円状の走査。いずれの手法も、4軸（XYZA）の連続的な動作です。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="110"/>
+      <source>font-weight: bold;</source>
+      <translation>フォントの太さ: 太字;</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="57"/>
-      <source>Feed Mode</source>
-      <translation>フィードモード</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="118"/>
+      <source>Fluting Type</source>
+      <translation>溝付きタイプ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="64"/>
-      <source>How the tool controller&apos;s HorizFeed is interpreted. Axial Only: emit F=HorizFeed on every cut move; the controller&apos;s own feed math determines how the rotary keeps up — F values in the G-code are constant. Surface Speed: scale F per move so the cutter contact point holds HorizFeed (mm/min) along the surface — F = HorizFeed × 360 / (2π·r). F varies with radius and is capped by Max Feed.</source>
-      <translation>ツールコントローラーがHorizFeedをどう解釈するか。軸のみ: 各切削動作ごとにF=HorizFeedを出力。回転軸の追従動作は、コントローラー独自の送り計算によって決定されます。Gコード内のF値は一定のままです。表面速度: 各移動におけるFを、切削工具の接触点が表面上を移動する際のHorizFeed（mm/min）が維持されるようにF = HorizFeed × 360 / (2π·r)で増減させます。Fは半径に応じて変化しますが、最大フィードによって上限が制限されます。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="125"/>
+      <source>Z profile for a flat (2D) wire: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps entry and exit.</source>
+      <translation>フラット (2D) ワイヤの Z プロファイル: RampFull は全長をランプします。 RampStart はエントリのみをランプします。 RampStartEnd は開始と終了をランプします。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="71"/>
-      <source>Start X</source>
-      <translation>開始 X</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="133"/>
+      <source>Ramp Type</source>
+      <translation>傾斜タイプ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="78"/>
-      <source>Axial start position along the rotary axis (mm). Defines the lower end of the surfaced region.</source>
-      <translation>回転軸に沿った軸の開始位置（mm）。表面領域の下端を定義します。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="140"/>
+      <source>Shape of the Z ramp: Linear is a constant-rate plunge; S-Curve eases at both ends (smoothstep); Smooth is tangent to the floor with an angled entry; Fillet rolls tangentially into the floor for a rounded bottom.</source>
+      <translation>Z ランプの形状: リニアは一定率の急降下です。 S カーブは両端で緩やかになります (スムーズステップ)。 Smooth は床に接しており、入口が斜めになっています。フィレは床に接線方向に転がり、底が丸くなります。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="85"/>
-      <source>Stop X</source>
-      <translation>停止 X</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="148"/>
+      <source>Ramp Length Type</source>
+      <translation>傾斜長さタイプ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="92"/>
-      <source>Axial stop position along the rotary axis (mm). Must be greater than Start X.</source>
-      <translation>回転軸に沿った軸の停止位置（mm）。開始Xより大きくなければなりません。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="155"/>
+      <source>Whether Ramp Length or Ramp % defines the ramp size. They are independent — only the selected one is used, and it applies to every selected wire.</source>
+      <translation>ランプ長またはランプ % のどちらによってランプ サイズが定義されます。これらは独立しています。選択されたもののみが使用され、選択されたすべてのワイヤに適用されます。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="99"/>
-      <source>Start Angle</source>
-      <translation>開始角度</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="163"/>
+      <source>Ramp Length</source>
+      <translation>傾斜長さ</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="106"/>
-      <source>Angular start position (degrees, unwound). Where the rotary begins; allows partial-revolution surfacing.</source>
-      <translation>開始角度の位置 (度、巻き戻し)。ロータリーが始まる場所。部分回転サーフェス加工が可能になります。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="170"/>
+      <source>Length of each ramp segment in mm. Used when Ramp Length Type is set to Length.</source>
+      <translation>各ランプ区間の長さをミリメートルで指定します。ランプ長の種類が「長さ」の場合に使用されます。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="113"/>
-      <source>Stop Angle</source>
-      <translation>停止角度</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="181"/>
+      <source>Ramp %</source>
+      <translation>傾斜 %</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="120"/>
-      <source>Angular stop position (degrees, unwound). 360 covers a full revolution; warns at execute if it exceeds the machine&apos;s rotary axis limits.</source>
-      <translation>角度停止位置 (度、巻き戻し)。 360 は完全な回転をカバーします。マシン&apos;の回転軸の制限を超える場合、実行時に警告します。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="188"/>
+      <source>Ramp size as a percentage of each wire&apos;s own length. Used when Ramp Length Type is set to Percent; applied independently to every selected wire.</source>
+      <translation>各ワイヤ&apos;自体の長さのパーセンテージとしてのランプ サイズ。 [ランプ長タイプ] が [パーセント] に設定されている場合に使用されます。選択したすべてのワイヤに個別に適用されます。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="127"/>
-      <source>Step Over</source>
-      <translation>ステップオーバー</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="197"/>
+      <source> %</source>
+      <translation> %</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="134"/>
-      <source>Axial advance per full revolution (mm). Spiral: pitch. Rings: distance between rings. Parallel: also drives the angular stepover, derived as StepOver / max_radius.</source>
-      <translation>1回転あたりの軸方向の進み量（mm）。渦巻：ピッチ、円環：円間の距離、平行：角度方向のステップオーバーも制御され、その値は「StepOver / max_radius」として算出。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="205"/>
+      <source>Reverse which end of the flat wire is the ramp entry point.</source>
+      <translation>フラット ワイヤーのどちらの端がランプの入口点であるかを逆にします。</translation>
     </message>
     <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="141"/>
-      <source>Angular Resolution</source>
-      <translation>角度の解像度</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="148"/>
-      <source>Angular sample density along the cutting direction (degrees). Smaller = smoother surface but more G-code; 5–15° is typical.</source>
-      <translation>切削方向に沿った角度のサンプル密度（度）。小さいほど滑らかな表面になるが、Gコード量は多くなります。5°～15°がよく使われます。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="162"/>
-      <source>How much stock to leave on the walls for this operation. Use a small positive value for a finish allowance; 0 cuts directly to the surface.</source>
-      <translation>この工程で壁上に残すべきストックの量。 仕上げができるように小さな正の値を使用してくださ。0とすると直接表面まで切削します。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="169"/>
-      <source>Max Feed</source>
-      <translation>最大フィード</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="176"/>
-      <source>Upper cap on the effective rotary feed rate emitted in cutting moves (mm/min). Prevents the rotary from being asked to spin arbitrarily fast as the cut approaches the centerline. 0 = unset; falls back to max(HorizRapid, VertRapid, 1000). When Feed Mode = Surface Speed, the surface feed is scaled down so the rotary stays at this cap; clamp events are summarized in the log at end of path.</source>
-      <translation>切削動作中に放出される有効回転送り速度の上限(mm/min)。カットが中心線に近づくときに、ロータリーが任意の速度で回転するように要求されるのを防ぎます。 0 = 設定解除; max(HorizRapid、VertRapid、1000) に戻ります。送りモード = 表面速度の場合、表面送りはスケールダウンされるため、ロータリーはこのキャップに留まります。クランプ イベントはパスの終わりのログに要約されます。</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="183"/>
-      <source>Restrict to Selected Faces</source>
-      <translation>選択した面に制限</translation>
-    </message>
-    <message>
-      <location filename="../panels/PageOpRotarySurfaceEdit.ui" line="186"/>
-      <source>When checked, restricts the toolpath to the projected (axial, angular) region of the faces selected on the part. When unchecked, the toolpath covers the full Start X…Stop X / Start Angle…Stop Angle window.</source>
-      <translation>チェックすると、ツールパスが部品上で選択された面の投影 (軸方向、角度) 領域に制限されます。チェックを外すと、ツールパスは「開始 X…停止 X / 開始角度…停止角度」ウィンドウ全体をカバーします。</translation>
+      <location filename="../panels/PageOpFluteEdit.ui" line="208"/>
+      <source>Flip Start</source>
+      <translation>フリップスタート</translation>
     </message>
     <message>
       <location filename="../panels/PageOpCustomEdit.ui" line="20"/>
@@ -2947,6 +2927,26 @@ Use ! at the start of the line to individually disable post processing on a give
       <location filename="../panels/PageOpCustomEdit.ui" line="86"/>
       <source>Enter the filename containing the G-code</source>
       <translation>Gコードを含むファイル名を入力してください</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="35"/>
+      <source>Clearing Pattern</source>
+      <translation>クリアリング・パターン</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="117"/>
+      <source>Pass Extension</source>
+      <translation>パスの延長</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="134"/>
+      <source>Stock Extension</source>
+      <translation>ストックの延長</translation>
+    </message>
+    <message>
+      <location filename="../panels/PageOpMillFacingEdit.ui" line="151"/>
+      <source>Axial stock to leave</source>
+      <translation>軸方向ストック残量</translation>
     </message>
   </context>
   <context>
@@ -3560,8 +3560,8 @@ Gコードのハイライト表示を無効にするにはゼロに設定しま�
       <translation>ドッグボーン</translation>
     </message>
     <message>
-      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <location filename="../panels/DogboneEdit.ui" line="35"/>
+      <location filename="../panels/ZCorrectEdit.ui" line="35"/>
       <source>Dressup</source>
       <translation>ドレスアップ</translation>
     </message>
@@ -3864,9 +3864,9 @@ Gコードのハイライト表示を無効にするにはゼロに設定しま�
   <context>
     <name>TaskPathSimulator</name>
     <message>
-      <location filename="../panels/TaskPathCamoticsSim.ui" line="14"/>
       <location filename="../panels/TaskPathSimulator.ui" line="14"/>
       <location filename="../panels/TaskCAMSimulator.ui" line="14"/>
+      <location filename="../panels/TaskPathCamoticsSim.ui" line="14"/>
       <source>Path Simulator</source>
       <translation>パスシミュレーター</translation>
     </message>
@@ -3983,45 +3983,45 @@ Gコードのハイライト表示を無効にするにはゼロに設定しま�
       <translation>ジョブ編集</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1329"/>
+      <location filename="../panels/PathEdit.ui" line="1326"/>
       <source>General</source>
       <translation>標準</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1347"/>
+      <location filename="../panels/PathEdit.ui" line="1344"/>
       <source>Job</source>
       <translation>ジョブ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1353"/>
+      <location filename="../panels/PathEdit.ui" line="1350"/>
       <source>Label</source>
       <translation>ラベル</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="357"/>
-      <location filename="../panels/PathEdit.ui" line="1365"/>
+      <location filename="../panels/PathEdit.ui" line="354"/>
+      <location filename="../panels/PathEdit.ui" line="1362"/>
       <source>Model</source>
       <translation>モデル</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1393"/>
-      <location filename="../panels/PathEdit.ui" line="1843"/>
-      <location filename="../panels/PathEdit.ui" line="2094"/>
+      <location filename="../panels/PathEdit.ui" line="1390"/>
+      <location filename="../panels/PathEdit.ui" line="1840"/>
+      <location filename="../panels/PathEdit.ui" line="2091"/>
       <source>Edit</source>
       <translation>編集</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1405"/>
+      <location filename="../panels/PathEdit.ui" line="1402"/>
       <source>Description</source>
       <translation>説明</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1422"/>
+      <location filename="../panels/PathEdit.ui" line="1419"/>
       <source>Output</source>
       <translation>出力</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1465"/>
+      <location filename="../panels/PathEdit.ui" line="1462"/>
       <source>Enter a path and optionally file name (see below) to be used as the default for the post processor export.
 The following substitutions are performed before the name is resolved at the time of the post processing:
 Substitution allows the following:
@@ -4074,27 +4074,27 @@ See the file save policy below on how to deal with name conflicts.</source>
 名前の競合に対処する方法については、以下のファイル保存ポリシーを参照してください。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1503"/>
+      <location filename="../panels/PathEdit.ui" line="1500"/>
       <source>Processor</source>
       <translation>プロセッサー</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1513"/>
+      <location filename="../panels/PathEdit.ui" line="1510"/>
       <source>Arguments</source>
       <translation>引数</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1533"/>
+      <location filename="../panels/PathEdit.ui" line="1530"/>
       <source>Work Coordinate Systems</source>
       <translation>作業座標系</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1552"/>
+      <location filename="../panels/PathEdit.ui" line="1549"/>
       <source>Systems</source>
       <translation>システム</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1539"/>
+      <location filename="../panels/PathEdit.ui" line="1536"/>
       <source>Ordering by Fixture, will cause all operations to be performed in the first coordinate system before switching to the second. Then all operations will be performed there in the same order.
 
 This is useful if the operator can safely load work into one coordinate system while the machine is doing work in another.
@@ -4111,14 +4111,14 @@ Ordering by operation will do each operation in all coordinate systems before mo
 加工工程順では、一つの工程をすべての座標系で実行してから次の工程に進みます。ワーク座標系が一つだけでも、&apos;出力を分割&apos;と併用すると、工程ごとに別のファイルに出力できて便利です。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1578"/>
+      <location filename="../panels/PathEdit.ui" line="1575"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Work Coordinate Systems&lt;/span&gt; also called &lt;span style=&quot; font-style:italic;&quot;&gt;Work Offsets&lt;/span&gt;, &lt;span style=&quot; font-style:italic;&quot;&gt;Fixture Offsets&lt;/span&gt;, or &lt;span style=&quot; font-style:italic;&quot;&gt;Fixtures &lt;/span&gt;are useful for building efficient production jobs where the same part is done many times on the machine.
 FreeCAD has no knowledge of where a particular coordinate system exists within the machine coordinate system so adding additional coordinate systems to your job will have no visual change within your job. It will, however, change your G-code output. The exact way in which the output is affected is controlled by the &apos;order by&apos; setting.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
       <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;作業座標系&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;とも呼ばれます 作業オフセット&lt;/span&gt;、&lt;span style=&quot; font-style:italic;&quot;&gt;器具オフセット&lt;/span&gt;、または&lt;span style=&quot; font-style:italic;&quot;&gt;器具&lt;/span&gt;は効率的な構築に役立ちます同じ部品がマシン上で何度も実行される生産ジョブ。
 FreeCAD は、特定の座標系が機械座標系内のどこに存在するかを認識していないため、ジョブに座標系を追加してもジョブ内に視覚的な変化はありません。ただし、G コードの出力は変わります。出力がどのように影響を受けるかは、&apos;設定による&apos;順序によって制御されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1733"/>
+      <location filename="../panels/PathEdit.ui" line="1730"/>
       <source>Split Output</source>
       <translation>出力を分割</translation>
     </message>
@@ -4134,7 +4134,7 @@ FreeCAD は、特定の座標系が機械座標系内のどこに存在するか
     </message>
     <message>
       <location filename="../panels/PathEdit.ui" line="45"/>
-      <location filename="../panels/PathEdit.ui" line="378"/>
+      <location filename="../panels/PathEdit.ui" line="375"/>
       <source>Stock</source>
       <translation>ストック</translation>
     </message>
@@ -4144,22 +4144,22 @@ FreeCAD は、特定の座標系が機械座標系内のどこに存在するか
       <translation>更新</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1458"/>
+      <location filename="../panels/PathEdit.ui" line="1455"/>
       <source>Output file</source>
       <translation>出力ファイル</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1520"/>
+      <location filename="../panels/PathEdit.ui" line="1517"/>
       <source>Optional arguments passed to the post processor. The arguments are specific for each post processor, please see its documentation for details.</source>
       <translation>ポストプロセッサーに渡されるオプション引数。引数はポストプロセッサーごとに固有です。詳細についてはそのポストプロセッサーのドキュメントを参照してください。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1559"/>
+      <location filename="../panels/PathEdit.ui" line="1556"/>
       <source>Order by</source>
       <translation>並べ替え</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1721"/>
+      <location filename="../panels/PathEdit.ui" line="1718"/>
       <source>If multiple coordinate systems are in use, setting this to TRUE will cause the G-code to be written to multiple output files as controlled by the &apos;order by&apos; property. For example, if ordering by fixture, the first output file will be for the first fixture and separate file for the second.</source>
       <translation>複数の座標系が使用されている場合、これを TRUE に設定するとGコードが「order by」プロパティに従って複数の出力ファイルに書き込まれます。 例えばFixtureで並べ替えている場合には最初の出力ファイルは最初のフィクスチャー用、次の別ファイルは2番目のもの用となります。</translation>
     </message>
@@ -4184,128 +4184,128 @@ FreeCAD は、特定の座標系が機械座標系内のどこに存在するか
       <translation>既存のソリッドを使用</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="299"/>
+      <location filename="../panels/PathEdit.ui" line="296"/>
       <source>Assign stock material</source>
       <translation>ストック材料を割り当て</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="135"/>
+      <location filename="../panels/PathEdit.ui" line="132"/>
       <source>Ext. X</source>
       <translation>延長量 X</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="162"/>
+      <location filename="../panels/PathEdit.ui" line="159"/>
       <source>Ext. Y</source>
       <translation>延長量 Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="189"/>
+      <location filename="../panels/PathEdit.ui" line="186"/>
       <source>Ext. Z</source>
       <translation>延長量 Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="232"/>
+      <location filename="../panels/PathEdit.ui" line="229"/>
       <source>Radius</source>
       <translation>半径</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="242"/>
-      <location filename="../panels/PathEdit.ui" line="278"/>
+      <location filename="../panels/PathEdit.ui" line="239"/>
+      <location filename="../panels/PathEdit.ui" line="275"/>
       <source>Height</source>
       <translation>高さ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="258"/>
+      <location filename="../panels/PathEdit.ui" line="255"/>
       <source>Length</source>
       <translation>長さ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="268"/>
+      <location filename="../panels/PathEdit.ui" line="265"/>
       <source>Width</source>
       <translation>幅</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="418"/>
+      <location filename="../panels/PathEdit.ui" line="415"/>
       <source>Move to Origin</source>
       <translation>原点へ移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="439"/>
+      <location filename="../panels/PathEdit.ui" line="436"/>
       <source>Set Origin</source>
       <translation>原点を設定</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="505"/>
+      <location filename="../panels/PathEdit.ui" line="502"/>
       <source>X-Axis</source>
       <translation>X 軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="526"/>
+      <location filename="../panels/PathEdit.ui" line="523"/>
       <source>Y-Axis</source>
       <translation>Y軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="547"/>
+      <location filename="../panels/PathEdit.ui" line="544"/>
       <source>Z-Axis</source>
       <translation>Z軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="568"/>
+      <location filename="../panels/PathEdit.ui" line="565"/>
       <source>X=0</source>
       <translation>X=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="578"/>
+      <location filename="../panels/PathEdit.ui" line="575"/>
       <source>Y=0</source>
       <translation>Y=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="588"/>
+      <location filename="../panels/PathEdit.ui" line="585"/>
       <source>Z=0</source>
       <translation>Z=0</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1090"/>
+      <location filename="../panels/PathEdit.ui" line="1087"/>
       <source>Compound</source>
       <translation>コンパウンド</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1150"/>
+      <location filename="../panels/PathEdit.ui" line="1147"/>
       <source>Default values</source>
       <translation>デフォルト値</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1162"/>
+      <location filename="../panels/PathEdit.ui" line="1159"/>
       <source>Start depth</source>
       <translation>開始深さ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1178"/>
+      <location filename="../panels/PathEdit.ui" line="1175"/>
       <source>Final depth</source>
       <translation>最終深さ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1194"/>
+      <location filename="../panels/PathEdit.ui" line="1191"/>
       <source>Step down</source>
       <translation>ステップダウン</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1298"/>
+      <location filename="../panels/PathEdit.ui" line="1295"/>
       <source>Coolant mode</source>
       <translation>冷却モード</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1881"/>
+      <location filename="../panels/PathEdit.ui" line="1878"/>
       <source>Default Values</source>
       <translation>デフォルト値</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1156"/>
+      <location filename="../panels/PathEdit.ui" line="1153"/>
       <source>Depths</source>
       <translation>深さ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1246"/>
+      <location filename="../panels/PathEdit.ui" line="1243"/>
       <source>Expression set as ClearanceHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</source>
@@ -4314,7 +4314,7 @@ Default: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</source>
 デフォルト: &quot;OpStockZMax+SetupSheet.ClearanceHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1271"/>
+      <location filename="../panels/PathEdit.ui" line="1268"/>
       <source>Expression set as SafeHeight for new operations.
 
 Default: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</source>
@@ -4323,7 +4323,7 @@ Default: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</source>
 デフォルト: &quot;OpStockZMax+SetupSheet.SafeHeightOffset&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1280"/>
+      <location filename="../panels/PathEdit.ui" line="1277"/>
       <source>SafeHeightOffset can be for expressions to set the SafeHeight for new operations.
 
 Default: &quot;5mm&quot;</source>
@@ -4332,12 +4332,12 @@ Default: &quot;5mm&quot;</source>
 デフォルト: &quot;5mm&quot;</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1969"/>
+      <location filename="../panels/PathEdit.ui" line="1966"/>
       <source>Active Tool</source>
       <translation>アクティブツール</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1724"/>
+      <location filename="../panels/PathEdit.ui" line="1721"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;If True, post processing will create multiple output files based on the &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; setting.
 
 
@@ -4358,47 +4358,47 @@ If &lt;span style=&quot; font-style:italic;&quot;&gt;order by&lt;/span&gt; is se
       <translation>現在の設定から素材を再作成します。モデルの境界ボックスまたは素材 パラメーターを変更した後に役立ちます。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="222"/>
+      <location filename="../panels/PathEdit.ui" line="219"/>
       <source>Axis</source>
       <translation>軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="302"/>
+      <location filename="../panels/PathEdit.ui" line="299"/>
       <source>Assign Material</source>
       <translation>材料を割り当て</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="333"/>
+      <location filename="../panels/PathEdit.ui" line="330"/>
       <source>Stock material currently assigned. Click the material button to change.</source>
       <translation>現在、ストック材料が割り当てられています。変更するには材料ボタンをクリックしてください。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="351"/>
+      <location filename="../panels/PathEdit.ui" line="348"/>
       <source>Selection Target</source>
       <translation>選択対象</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="360"/>
+      <location filename="../panels/PathEdit.ui" line="357"/>
       <source>Set selection target to Model; stock becomes unselectable</source>
       <translation>選択対象をモデルに設定します。ストックは選択できなくなります。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="381"/>
+      <location filename="../panels/PathEdit.ui" line="378"/>
       <source>Set selection target to Stock; model becomes unselectable</source>
       <translation>選択対象をストックに設定します。モデルは選択できなくなります。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="412"/>
+      <location filename="../panels/PathEdit.ui" line="409"/>
       <source>Origin &amp;&amp; Alignment</source>
       <translation>原点と配置</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="421"/>
+      <location filename="../panels/PathEdit.ui" line="418"/>
       <source>Moves the selection to the origin point</source>
       <translation>選択対象を原点に移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="442"/>
+      <location filename="../panels/PathEdit.ui" line="439"/>
       <source>Sets the origin point to a selected point: a vertex, the center
 of an edge (or arc center), or the center of the selected face.
 The Selection Target buttons control whether the selection comes
@@ -4407,62 +4407,62 @@ from the model or the stock.</source>
 「選択対象」ボタンを使用すると、モデルから選択するか、ストックから選択するかを切り替えられます。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="463"/>
+      <location filename="../panels/PathEdit.ui" line="460"/>
       <source>Center XYZ in Stock</source>
       <translation>ストックのXYZ中心に配置</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="466"/>
+      <location filename="../panels/PathEdit.ui" line="463"/>
       <source>Centers the model in the stock in X, Y and Z</source>
       <translation>ストックのX、Y、Zの中心にモデルを配置</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="484"/>
+      <location filename="../panels/PathEdit.ui" line="481"/>
       <source>Center XY in Stock</source>
       <translation>ストックのXY中心に配置</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="487"/>
+      <location filename="../panels/PathEdit.ui" line="484"/>
       <source>Centers the model in the stock in X and Y; Z is unchanged</source>
       <translation>ストックのX、Yの中心にモデルを配置。Zは変更されません。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="508"/>
+      <location filename="../panels/PathEdit.ui" line="505"/>
       <source>Rotates the model so a picked edge becomes the X-axis</source>
       <translation>選択エッジがX軸になるようにモデルを回転</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="529"/>
+      <location filename="../panels/PathEdit.ui" line="526"/>
       <source>Rotates the model so a picked edge becomes the Y-axis</source>
       <translation>選択エッジがY軸になるようにモデルを回転</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="550"/>
+      <location filename="../panels/PathEdit.ui" line="547"/>
       <source>Rotates the model so a picked edge becomes the Z-axis</source>
       <translation>選択エッジがZ軸になるようにモデルを回転</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="571"/>
+      <location filename="../panels/PathEdit.ui" line="568"/>
       <source>Translates the model so the picked vertex has X = 0</source>
       <translation>選択頂点が X = 0 になるようにモデルを平行移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="581"/>
+      <location filename="../panels/PathEdit.ui" line="578"/>
       <source>Translates the model so the picked vertex has Y = 0</source>
       <translation>選択頂点が Y = 0 になるようにモデルを平行移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="591"/>
+      <location filename="../panels/PathEdit.ui" line="588"/>
       <source>Translates the model so the picked vertex has Z = 0</source>
       <translation>選択頂点が Z = 0 になるようにモデルを平行移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="598"/>
+      <location filename="../panels/PathEdit.ui" line="595"/>
       <source>Link stock and model</source>
       <translation>ストックとモデルをリンク</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="601"/>
+      <location filename="../panels/PathEdit.ui" line="598"/>
       <source>When checked, stock follows model translations and rotations
 performed in this dialog. When unchecked, stock can be
 positioned independently of the model.</source>
@@ -4470,102 +4470,102 @@ positioned independently of the model.</source>
 チェックされていない場合、ストックをモデルとは独立に配置できます。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="613"/>
+      <location filename="../panels/PathEdit.ui" line="610"/>
       <source>Transform</source>
       <translation>変換</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="668"/>
+      <location filename="../panels/PathEdit.ui" line="665"/>
       <source>X/Y</source>
       <translation>X/Y</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="675"/>
+      <location filename="../panels/PathEdit.ui" line="672"/>
       <source>Z</source>
       <translation>Z</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="712"/>
+      <location filename="../panels/PathEdit.ui" line="709"/>
       <source>Moves the selection along the +Z axis by the step distance</source>
       <translation>選択対象を+Z軸に沿ってステップ距離だけ移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="745"/>
+      <location filename="../panels/PathEdit.ui" line="742"/>
       <source>Moves the selection along the -Z axis by the step distance</source>
       <translation>選択対象を-Z軸に沿ってステップ距離だけ移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="793"/>
+      <location filename="../panels/PathEdit.ui" line="790"/>
       <source>Moves the selection along the +Y axis by the step distance</source>
       <translation>選択対象を+Y軸に沿ってステップ距離だけ移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="826"/>
+      <location filename="../panels/PathEdit.ui" line="823"/>
       <source>Moves the selection along the -X axis by the step distance</source>
       <translation>選択対象を-X軸に沿ってステップ距離だけ移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="853"/>
+      <location filename="../panels/PathEdit.ui" line="850"/>
       <source>Step distance for model move buttons (in document units)</source>
       <translation>モデル移動ボタン用のステップ距離（ドキュメントの単位）</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="872"/>
+      <location filename="../panels/PathEdit.ui" line="869"/>
       <source>Moves the selection along the +X axis by the step distance</source>
       <translation>選択対象を+X軸に沿ってステップ距離だけ移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="905"/>
+      <location filename="../panels/PathEdit.ui" line="902"/>
       <source>Moves the selection along the -Y axis by the step distance</source>
       <translation>選択対象を-Y軸に沿ってステップ距離だけ移動</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="944"/>
+      <location filename="../panels/PathEdit.ui" line="941"/>
       <source>Rotate</source>
       <translation>回転</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="974"/>
+      <location filename="../panels/PathEdit.ui" line="971"/>
       <source>Rotates the selection counter-clockwise around the selected axis</source>
       <translation>選択軸を中心に選択対象を反時計回りに回転</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1007"/>
+      <location filename="../panels/PathEdit.ui" line="1004"/>
       <source>Axis the model is rotated around</source>
       <translation>モデルを回転させる軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1011"/>
+      <location filename="../panels/PathEdit.ui" line="1008"/>
       <source>X Axis</source>
       <translation>X軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1016"/>
+      <location filename="../panels/PathEdit.ui" line="1013"/>
       <source>Y Axis</source>
       <translation>Y軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1021"/>
+      <location filename="../panels/PathEdit.ui" line="1018"/>
       <source>Z Axis</source>
       <translation>Z軸</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1038"/>
+      <location filename="../panels/PathEdit.ui" line="1035"/>
       <source>Rotation angle applied by each press of the rotate buttons</source>
       <translation>回転ボタンを押すたびに適用される回転角度</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1041"/>
+      <location filename="../panels/PathEdit.ui" line="1038"/>
       <source>°</source>
       <translation>°</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1069"/>
+      <location filename="../panels/PathEdit.ui" line="1066"/>
       <source>Rotates the selection clockwise around the selected axis</source>
       <translation>選択軸を中心に選択対象を時計回りに回転</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1093"/>
+      <location filename="../panels/PathEdit.ui" line="1090"/>
       <source>Only has an effect when more than one object is selected.
 When checked, all selected objects rotate together around
 the center of their combined bounding box. When unchecked,
@@ -4575,7 +4575,7 @@ each object rotates around its own center.</source>
 チェックを外すとそれぞれのオブジェクトが自身の中心を軸に回転します。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1169"/>
+      <location filename="../panels/PathEdit.ui" line="1166"/>
       <source>Expression set as the StartDepth of a newly created operation.
 
 Default: OpStartDepth</source>
@@ -4584,7 +4584,7 @@ Default: OpStartDepth</source>
 デフォルト: OpStartDepth</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1185"/>
+      <location filename="../panels/PathEdit.ui" line="1182"/>
       <source>Expression set as the FinalDepth for a newly created operation.
 
 Default: OpFinalDepth</source>
@@ -4593,7 +4593,7 @@ Default: OpFinalDepth</source>
 デフォルト: OpFinalDepth</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1201"/>
+      <location filename="../panels/PathEdit.ui" line="1198"/>
       <source>Expression set as the StepDown of a newly created operation.
 
 Default: OpToolDiameter</source>
@@ -4602,27 +4602,27 @@ Default: OpToolDiameter</source>
 デフォルト: OpToolDiameter</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1213"/>
+      <location filename="../panels/PathEdit.ui" line="1210"/>
       <source>Heights</source>
       <translation>高さ</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1219"/>
+      <location filename="../panels/PathEdit.ui" line="1216"/>
       <source>Expression</source>
       <translation>式</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1229"/>
+      <location filename="../panels/PathEdit.ui" line="1226"/>
       <source>Offset</source>
       <translation>オフセット</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1239"/>
+      <location filename="../panels/PathEdit.ui" line="1236"/>
       <source>Clearance</source>
       <translation>クリアランス</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1255"/>
+      <location filename="../panels/PathEdit.ui" line="1252"/>
       <source>ClearanceHeightOffset - can be used by expressions to set the default ClearanceHeight for new operations.
 
 Default: 3 mm</source>
@@ -4631,150 +4631,150 @@ Default: 3 mm</source>
 デフォルト: 3 mm</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1264"/>
+      <location filename="../panels/PathEdit.ui" line="1261"/>
       <source>Safe</source>
       <translation>安全</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1292"/>
-      <location filename="../panels/PathEdit.ui" line="2008"/>
+      <location filename="../panels/PathEdit.ui" line="1289"/>
+      <location filename="../panels/PathEdit.ui" line="2005"/>
       <source>Coolant</source>
       <translation>冷却</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1428"/>
+      <location filename="../panels/PathEdit.ui" line="1425"/>
       <source>Machine</source>
       <translation>マシン</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1441"/>
+      <location filename="../panels/PathEdit.ui" line="1438"/>
       <source>Machine configuration for this job, drawn from machines available in the asset path. New machines can be added with the New Machine button.</source>
       <translation>アセット パスで利用可能なマシンから抽出された、このジョブのマシン構成。新しいマシンは、[新しいマシン] ボタンを使用して追加できます。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1448"/>
+      <location filename="../panels/PathEdit.ui" line="1445"/>
       <source>New Machine</source>
       <translation>新しいマシン</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1451"/>
+      <location filename="../panels/PathEdit.ui" line="1448"/>
       <source>Opens the Machine Editor to create a new machine. The new machine will be available for selection once saved.</source>
       <translation>マシン エディタを開いて新しいマシンを作成します。新しいマシンを保存すると、選択できるようになります。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1757"/>
-      <location filename="../panels/PathEdit.ui" line="1775"/>
+      <location filename="../panels/PathEdit.ui" line="1754"/>
+      <location filename="../panels/PathEdit.ui" line="1772"/>
       <source>Tools</source>
       <translation>ツール</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1794"/>
+      <location filename="../panels/PathEdit.ui" line="1791"/>
       <source>Name</source>
       <translation>名前</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1799"/>
+      <location filename="../panels/PathEdit.ui" line="1796"/>
       <source>Nr.</source>
       <translation>番号。</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1804"/>
-      <location filename="../panels/PathEdit.ui" line="1817"/>
+      <location filename="../panels/PathEdit.ui" line="1801"/>
+      <location filename="../panels/PathEdit.ui" line="1814"/>
       <source>Feed</source>
       <translation>フィード</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1807"/>
+      <location filename="../panels/PathEdit.ui" line="1804"/>
       <source>Horizontal feed</source>
       <translation>水平方向のフィード</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1820"/>
+      <location filename="../panels/PathEdit.ui" line="1817"/>
       <source>Vertical feed</source>
       <translation>垂直方向のフィード</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1830"/>
+      <location filename="../panels/PathEdit.ui" line="1827"/>
       <source>Spindle</source>
       <translation>スピンドル</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1850"/>
+      <location filename="../panels/PathEdit.ui" line="1847"/>
       <source>Add</source>
       <translation>追加</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1860"/>
+      <location filename="../panels/PathEdit.ui" line="1857"/>
       <source>Remove</source>
       <translation>削除</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1887"/>
+      <location filename="../panels/PathEdit.ui" line="1884"/>
       <source>Rapid Speeds</source>
       <translation>高速速度</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1896"/>
+      <location filename="../panels/PathEdit.ui" line="1893"/>
       <source>Horizontal</source>
       <translation>水平方向</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1909"/>
+      <location filename="../panels/PathEdit.ui" line="1906"/>
       <source>Rapid horizontal speed assigned as HorizRapid to new ToolController</source>
       <translation>新しいツールコントローラーにHorizeRapidとして割り当てられる高速水平速度</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1916"/>
+      <location filename="../panels/PathEdit.ui" line="1913"/>
       <source>Vertical</source>
       <translation>垂直方向</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1929"/>
+      <location filename="../panels/PathEdit.ui" line="1926"/>
       <source>Rapid vertical speed assigned to VertRapid of new ToolController</source>
       <translation>新しいツールコントローラーにVertRapidとして割り当てられる高速垂直速度</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1957"/>
+      <location filename="../panels/PathEdit.ui" line="1954"/>
       <source>Workplan</source>
       <translation>ワークプラン</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1985"/>
+      <location filename="../panels/PathEdit.ui" line="1982"/>
       <source>#</source>
       <translation>#</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1990"/>
+      <location filename="../panels/PathEdit.ui" line="1987"/>
       <source>Operation</source>
       <translation>工程</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="1995"/>
+      <location filename="../panels/PathEdit.ui" line="1992"/>
       <source>Tool</source>
       <translation>ツール</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2003"/>
+      <location filename="../panels/PathEdit.ui" line="2000"/>
       <source>Tool Controller</source>
       <translation>ツールコントローラー</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2013"/>
+      <location filename="../panels/PathEdit.ui" line="2010"/>
       <source>Time</source>
       <translation>時刻</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2114"/>
+      <location filename="../panels/PathEdit.ui" line="2111"/>
       <source>Delete</source>
       <translation>削除</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2125"/>
+      <location filename="../panels/PathEdit.ui" line="2122"/>
       <source>Advanced</source>
       <translation>高度な設定</translation>
     </message>
     <message>
-      <location filename="../panels/PathEdit.ui" line="2135"/>
+      <location filename="../panels/PathEdit.ui" line="2132"/>
       <source>Operation Defaults</source>
       <translation>動作の既定</translation>
     </message>
@@ -4915,7 +4915,7 @@ Default: 3 mm</source>
       <translation>正常性検査レポートを保存</translation>
     </message>
     <message>
-      <location filename="../../../PathScripts/PathUtilsGui.py" line="90"/>
+      <location filename="../../../PathScripts/PathUtilsGui.py" line="89"/>
       <source>Choose a CAM Job</source>
       <translation>CAMジョブを選択</translation>
     </message>
@@ -4974,12 +4974,12 @@ Default: 3 mm</source>
       <location filename="../../../Path/Base/PropertyBag.py" line="77"/>
       <location filename="../../../Path/Base/PropertyBag.py" line="114"/>
       <source>List of custom property groups</source>
-      <extracomment>float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=None) bool = field(default=False) str = field(default=&quot;G54&quot;) str = field(default=&quot;off&quot;) str = Z|R for G98/G99, for drill cycles float = field(default=None) int = field(default=0) int = field(default=None)</extracomment>
       <translation>カスタムプロパティグループのリスト</translation>
     </message>
     <message>
       <location filename="../../../Path/Base/SetupSheet.py" line="125"/>
       <source>Default speed for horizontal rapid moves.</source>
+      <extracomment>float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=0) float = field(default=None) bool = field(default=False) str = field(default=&quot;G54&quot;) str = field(default=&quot;off&quot;) str = Z|R for G98/G99, for drill cycles float = field(default=None) int = field(default=0) int = field(default=None)</extracomment>
       <translation>水平方向のデフォルト高速移動速度。</translation>
     </message>
     <message>
@@ -5041,8 +5041,8 @@ Default: 3 mm</source>
       <translation>新規工程でのデフォルトの衝突回避方式</translation>
     </message>
     <message>
+      <location filename="../../../Path/Dressup/Tags.py" line="912"/>
       <location filename="../../../Path/Dressup/Boundary.py" line="63"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="895"/>
       <location filename="../../../Path/Dressup/Gui/AxisMap.py" line="56"/>
       <source>The base path to modify</source>
       <translation>変更するベースパス</translation>
@@ -5056,6 +5056,14 @@ Default: 3 mm</source>
       <location filename="../../../Path/Dressup/Boundary.py" line="84"/>
       <source>Determines if Boundary describes an inclusion or exclusion mask.</source>
       <translation>境界が包含マスク、除外マスクのどちらを記述するかを決定します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
+      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
+      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
+      <translation>不必要な後退を回避する距離を設定します。</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Boundary.py" line="103"/>
@@ -5117,38 +5125,38 @@ Can be useful for multi profile operations, e.g. Pocket with ZigZagOffset patter
 マルチプロファイル操作に役立ちます。 ZigZagOffsetパターンのポケット</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="901"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="918"/>
       <source>Width of tags.</source>
       <translation>タグの幅。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="907"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="924"/>
       <source>Height of tags.</source>
       <translation>タグの高さ。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="913"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="930"/>
       <source>Angle of tag plunge and ascent.</source>
       <translation>タグの下降と上昇の角度。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="919"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="936"/>
       <source>Radius of the fillet for the tag.</source>
       <translation>タグのフィレットの半径。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="925"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="942"/>
       <source>Locations of inserted holding tags</source>
       <translation>挿入された保持タグの位置</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="931"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="948"/>
       <source>IDs of disabled holding tags</source>
       <translation>無効化された保持タグのID</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="940"/>
-      <location filename="../../../Path/Dressup/Tags.py" line="989"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="957"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1006"/>
       <source>Split B-Spline by arcs and ignore not vertical arcs axis (experimental).</source>
       <translation>B スプラインを円弧ごとに分割し、垂直円弧軸を無視します (実験的)。</translation>
     </message>
@@ -5178,11 +5186,11 @@ Affects only to Path repesentation in 3d view.</source>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="43"/>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
+      <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
       <location filename="../../../Path/Dressup/Gui/ZCorrect.py" line="62"/>
       <location filename="../../../Path/Dressup/Gui/Dragknife.py" line="60"/>
       <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="49"/>
-      <location filename="../../../Path/Dressup/Gui/RampEntry.py" line="49"/>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="74"/>
       <source>The base toolpath to modify</source>
       <translation>変更するベースツールパス</translation>
     </message>
@@ -5212,10 +5220,10 @@ Affects only to Path repesentation in 3d view.</source>
       <translation>ツールパスからのリードアウトを変更</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Profile.py" line="202"/>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="94"/>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="358"/>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="70"/>
+      <location filename="../../../Path/Op/Profile.py" line="202"/>
       <source>Set distance which will attempts to avoid unnecessary retractions</source>
       <translation>不要な引き上げを回避するための距離を設定</translation>
     </message>
@@ -5230,6 +5238,16 @@ Affects only to Path repesentation in 3d view.</source>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="243"/>
       <source>The style of motion out of the toolpath</source>
       <translation>ツールパス外の動作スタイル</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="120"/>
+      <source>Angle of the Lead-In</source>
+      <translation>リードインの角度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="126"/>
+      <source>Angle of the Lead-Out</source>
+      <translation>リードアウトの角度</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="171"/>
@@ -5262,16 +5280,6 @@ Only for styles: Arc, Line, Perpendicular and Tangent</source>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="294"/>
       <source>Determine length of the Lead-In</source>
       <translation>リードインの長さを決定</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="120"/>
-      <source>Angle of the Lead-In</source>
-      <translation>リードインの角度</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="126"/>
-      <source>Angle of the Lead-Out</source>
-      <translation>リードアウトの角度</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Gui/LeadInOut.py" line="138"/>
@@ -5598,6 +5606,12 @@ Above this depth ramps are not generated, but motion commands are passed through
       <translation>実験モデル認識機能を有効にして、3D ジオメトリを尊重し、オーバーハングの下での切断を防止します</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
+      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
+      <source>Set how much stock to leave on the floor for the operation.</source>
+      <translation>この工程で床面上に残すべきストックの量を設定</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1981"/>
       <source>The maximum allowable descent in a single revolution of the helix. Set to 0 to disable the pitch limit.</source>
       <translation>らせんの 一回転における最大許容下降量。ピッチ制限を無効にするには、0 に設定します。</translation>
@@ -5631,6 +5645,113 @@ Larger values (further to the right) will calculate faster; smaller values (furt
 大きな値（右へ調整）になるほど高速に計算され、小さい値（左へ調整）になるほど正確なツールパスになります。</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
+      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
+      <translation>3D サーフェス化戦略を選択します。投影ベースの仕上げの場合はサーフェス スキャン、一定の Z 輪郭の場合はウォーターライン、非 OCL フォールバックの場合は Z レベル ハイブリッドです。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
+      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
+      <translation>メッシュの単純化レベル (1 ～ 7): 1= 削減なし、7= 最も高速な処理。平面上の三角形の数を積極的に減らして計算を高速化すると同時に、壁、フィレット、鋭いエッジを安全に維持します。 (注:&apos;pyvista&apos;Python ライブラリをインストールする必要があります)。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
+      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
+      <translation>アダプティブ サンプリングの最小サンプリング解像度を設定します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
+      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
+      <translation>曲率の​​高い領域のサンプリング密度を動的に調整します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
+      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
+      <translation>ツールが回避領域に重なることを許可します (正の値の場合のみ)。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
+      <source>Choose the center point for radial patterns.</source>
+      <translation>放射状パターンの中心点を選択</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
+      <source>A custom center point for radial patterns.</source>
+      <translation>放射状パターンのカスタム中心点</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
+      <source>Number of sub-slices for 3D tool compensation.</source>
+      <translation>3D ツール補正のサブスライスの数。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
+      <source>Material to leave on the part in the XY plane.</source>
+      <translation>XY 平面内のパーツ上に残す材料。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
+      <source>Clears only detected horizontal floors.</source>
+      <translation>検出された水平床のみをクリアします。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
+      <source>Ignore outer waterlines.</source>
+      <translation>外側のウォーターラインを無視</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
+      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
+      <translation>&apos;基準ジオメトリ&apos;で選択した垂直面（一つまたは複数）を埋めるか、ふさぎます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
+      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
+      <translation>特定の基準に基づいて、処理時間を 5% から 150% に大幅に短縮できます。まだベータ版です。問題が発生した場合は無効にしてください。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
+      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
+      <translation>短い移行中は安全な高さまで工具を後退させるのではなく、工具を下げたままにしてください。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
+      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
+      <translation>工具を退避させずに移動できる最大距離を工具径の倍数で指定します（例：2.0は工具径の二倍）。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
+      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
+      <translation>表面スキャン戦略のスマートなリードインおよびリードアウト移動を有効にします。がアクティブな場合、Keep Tool Down を自動的に無効にします。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
+      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
+      <translation>水平送り速度のパーセンテージとしてのリードインおよびリードアウト送り速度。 100% は最大送り速度を意味します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
+      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
+      <translation>リードイン/リードアウトに適用される垂直リフト距離。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
+      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
+      <translation>カット上部の水平送り速度をパーセンテージで増加します (0% はブーストを無効にします)。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
+      <source>Influences calculation performance vs stability and accuracy.
+Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
+      <translation>計算パフォーマンスと安定性および精度に影響します。
+値が大きいほど計算が速くなります。値が小さいほど、ツールパスの精度が高くなります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
+      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
+      <translation>終点間の直接距離の倍数として表される、キープツールダウン リンク パスの最大長 (例: 3.0)。工具径とは関係ありません。長いリンクはクリアランスの高さまで後退します。</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/PlanarSurface.py" line="584"/>
       <location filename="../../../Path/Op/Adaptive.py" line="1669"/>
       <source>Force plunging into material inside and clearing towards the edges</source>
@@ -5641,6 +5762,26 @@ Larger values (further to the right) will calculate faster; smaller values (furt
       <location filename="../../../Path/Op/Adaptive.py" line="1678"/>
       <source>To take a finishing profile path at the end</source>
       <translation>最後に仕上げプロファイルのパスを取得</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
+      <source>The maximum allowable helix ramp entry angle (degrees)
+Set to zero to disable limitation by ramp angle</source>
+      <translation>最大許容螺旋ランプ進入角度 (度)
+ランプ角度による制限を無効にするには、ゼロに設定します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
+      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
+      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
+      <translation>工具径に対する割合で指定する、らせん進入の最大径（公称径）</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
+      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
+      <translation>警告: これを無効にすると、Adaptive2d アルゴリズムがオープン ポケットの素材境界の外側を移動できるようになります。これにより、不規則なプランジ、予測できないツールパス、および機械のクラッシュが発生する可能性があります。細心の注意を払って作業を進めてください。</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Adaptive.py" line="1685"/>
@@ -5818,10 +5959,10 @@ Tool Shape: safest - checks clearance using the cross section of the tool shape<
       <translation>このオペレーションが動作する名前付き作業プレーン。ジョブの他のオペレーションと共有されます。そのローカル +Z は工具軸です。空とは、ジョブ&apos;自身の XY、つまり通常の Z-up フライス加工を意味します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
       <location filename="../../../Path/Op/Slot.py" line="223"/>
-      <location filename="../../../Path/Op/Base.py" line="433"/>
       <location filename="../../../Path/Op/Waterline.py" line="463"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="544"/>
+      <location filename="../../../Path/Op/Base.py" line="433"/>
       <location filename="../../../Path/Op/Surface.py" line="418"/>
       <source>Make True, if specifying a Start Point</source>
       <translation>開始点を指定する場合は True</translation>
@@ -5990,8 +6131,8 @@ instead of drilling the full depth in one pass</source>
       <translation>チップの長さを計算し、最終的な深さから減算</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Engrave.py" line="108"/>
       <location filename="../../../Path/Op/Vcarve.py" line="409"/>
+      <location filename="../../../Path/Op/Engrave.py" line="108"/>
       <source>Additional base objects to be engraved</source>
       <translation>追加の彫刻されるベースオブジェクト</translation>
     </message>
@@ -6208,11 +6349,11 @@ For External profile - profile radius</source>
       <translation>面の内側のフライス加工領域を除外</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
+      <location filename="../../../Path/Op/Profile.py" line="114"/>
       <location filename="../../../Path/Op/Waterline.py" line="267"/>
       <location filename="../../../Path/Op/Pocket.py" line="67"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="289"/>
       <location filename="../../../Path/Op/Surface.py" line="240"/>
-      <location filename="../../../Path/Op/Profile.py" line="114"/>
       <source>Choose how to process multiple Base Geometry features.</source>
       <translation>複数のベースジオメトリーフィーチャーを処理する方法を選択</translation>
     </message>
@@ -6247,43 +6388,10 @@ For External profile - profile radius</source>
       <translation>グリッド、線、ジグザグパターンの角度</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="192"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="347"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="94"/>
-      <location filename="../../../Path/Dressup/Boundary.py" line="145"/>
-      <source>Set distance which will attempts to avoid unnecessary retractions.</source>
-      <translation>不必要な後退を回避する距離を設定します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="212"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="359"/>
-      <location filename="../../../Path/Op/Profile.py" line="213"/>
-      <source>Order processing of the shapes
-Automatic: uses nearest neighbour algorithm to sort shapes
-Manual: uses order of shapes selection</source>
-      <translation>形状のオーダー加工
-自動: 最近傍アルゴリズムを使用して形状を並べ替えます
-手動: 形状選択の順序を使用します</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Op/PocketBase.py" line="221"/>
       <location filename="../../../Path/Op/PocketBase.py" line="337"/>
       <source>Force maximum stepover even if not all area is cleared. Without this flag set, the stepover may be reduced (for large stepover, &gt;50%) to ensure full area coverage.</source>
       <translation>すべてのエリアがクリアされていなくても、最大ステップオーバーを強制します。このフラグが設定されていないと、完全なエリアを確実にカバーするためにステップオーバーが減少する可能性があります (大きなステップオーバーの場合、&gt;50%)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="230"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="385"/>
-      <location filename="../../../Path/Op/Profile.py" line="222"/>
-      <source>Distance between roughing and finishing passes</source>
-      <translation>荒加工パスと仕上げパスの間の距離</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="240"/>
-      <location filename="../../../Path/Op/PocketBase.py" line="408"/>
-      <location filename="../../../Path/Op/Profile.py" line="250"/>
-      <source>Adds an additional finishing pass that clears the stock left over from tool deflection</source>
-      <translation>工具のたわみで残った取り代を除去するため、仕上げパスを追加します</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/PocketBase.py" line="249"/>
@@ -6336,8 +6444,8 @@ Manual: uses order of shapes selection</source>
       <translation>形状によってプローブ領域を制限します。最終的な深さではポイントが形状の内側にある必要があります</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PocketBase.py" line="148"/>
       <location filename="../../../Path/Op/Profile.py" line="105"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="148"/>
       <source>The direction that the toolpath should go around the part ClockWise (CW) or CounterClockWise (CCW)</source>
       <translation>ツールパスが部品の周りを移動する時の方向: 時計回り (CW) または 反時計回り (CCW)</translation>
     </message>
@@ -6397,6 +6505,24 @@ Shoud be used only with Individually HandleMultipleFeaturesand disabled UseStart
 Individually HandleMultipleFunctions および UseStartPoint を無効にした場合にのみ使用する必要があります</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Profile.py" line="213"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="212"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="359"/>
+      <source>Order processing of the shapes
+Automatic: uses nearest neighbour algorithm to sort shapes
+Manual: uses order of shapes selection</source>
+      <translation>形状のオーダー加工
+自動: 最近傍アルゴリズムを使用して形状を並べ替えます
+手動: 形状選択の順序を使用します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Profile.py" line="222"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="230"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="385"/>
+      <source>Distance between roughing and finishing passes</source>
+      <translation>荒加工パスと仕上げパスの間の距離</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Profile.py" line="231"/>
       <source>Finish pass will processing with one step down at final depth</source>
       <translation>仕上げパスでは、最終深さまで一度に切り込みます</translation>
@@ -6407,22 +6533,29 @@ Individually HandleMultipleFunctions および UseStartPoint を無効にした�
       <translation>複数のプロファイルをエッジから、またはエッジの外から開始します</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Profile.py" line="250"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="240"/>
+      <location filename="../../../Path/Op/PocketBase.py" line="408"/>
+      <source>Adds an additional finishing pass that clears the stock left over from tool deflection</source>
+      <translation>工具のたわみで残った取り代を除去するため、仕上げパスを追加します</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Waterline.py" line="205"/>
       <location filename="../../../Path/Op/Surface.py" line="128"/>
       <source>Show the temporary path construction objects when module is in DEBUG mode.</source>
       <translation>DEBUGモード時に一時的なパス構築オブジェクトを表示。</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Waterline.py" line="329"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="335"/>
       <location filename="../../../Path/Op/PlanarSurface.py" line="344"/>
-      <location filename="../../../Path/Op/Waterline.py" line="329"/>
       <location filename="../../../Path/Op/Surface.py" line="284"/>
       <source>Set the geometric clearing pattern to use for the operation.</source>
       <translation>工程に使用する幾何クリアパターンを設定</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
       <location filename="../../../Path/Op/Waterline.py" line="370"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="380"/>
       <location filename="../../../Path/Op/Surface.py" line="319"/>
       <source>Complete the operation in a single pass at depth, or multiple passes to final depth.</source>
       <translation>工程をある深さでの単一パスで完了するか、最終深さまで複数パスで完了するか</translation>
@@ -6488,8 +6621,8 @@ Individually HandleMultipleFunctions および UseStartPoint を無効にした�
       <translation>この工程のツールパスのカスタム開始点</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
       <location filename="../../../Path/Op/Waterline.py" line="457"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="538"/>
       <location filename="../../../Path/Op/Surface.py" line="412"/>
       <source>The custom start point for the path of this operation</source>
       <translation>この工程のパスのカスタム開始点</translation>
@@ -6538,8 +6671,8 @@ Individually HandleMultipleFunctions および UseStartPoint を無効にした�
       <translation>平面:平面、3D表面スキャン。 回転:4軸回転スキャン。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
       <location filename="../../../Path/Op/Waterline.py" line="232"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="271"/>
       <location filename="../../../Path/Op/Surface.py" line="205"/>
       <source>Avoid cutting the last &apos;N&apos; faces in the Base Geometry list of selected faces.</source>
       <translation>選択面のベースジオメトリーリストの最後の「N」面を切削しない。</translation>
@@ -6551,8 +6684,8 @@ Individually HandleMultipleFunctions および UseStartPoint を無効にした�
       <translation>除かれた面の内部フィーチャーを切削しない。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
       <location filename="../../../Path/Op/Waterline.py" line="249"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="307"/>
       <location filename="../../../Path/Op/Surface.py" line="222"/>
       <source>Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary.</source>
       <translation>正の値を指定すると、カッターが境界を超えるようになります。負の値を指定すると、カッターが境界から離れます。</translation>
@@ -6581,41 +6714,36 @@ Individually HandleMultipleFunctions および UseStartPoint を無効にした�
       <translation>使用するアルゴリズムを選択: OCLドロップカッター*、OCL適応型、または実験的機能（非OCLベース）。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Waterline.py" line="403"/>
-      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
-      <translation>最小サンプリング分解能を設定します。小さい値ほど処理時間が急激に増加します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
       <location filename="../../../Path/Op/Waterline.py" line="302"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="317"/>
       <location filename="../../../Path/Op/Surface.py" line="266"/>
       <source>Select the overall boundary for the operation.</source>
       <translation>工程の境界全体を選択。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
       <location filename="../../../Path/Op/Waterline.py" line="320"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="326"/>
       <location filename="../../../Path/Op/Surface.py" line="275"/>
       <source>Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise)</source>
       <translation>切削工具の材料処理方向を設定: クライム（時計回り）または従来型（反時計回り）</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
       <location filename="../../../Path/Op/Waterline.py" line="337"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="353"/>
       <location filename="../../../Path/Op/Surface.py" line="292"/>
       <source>The yaw angle used for certain clearing patterns</source>
       <translation>一定のクリアリング・パターンに使用されるヨー角度</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
       <location filename="../../../Path/Op/Waterline.py" line="346"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="362"/>
       <location filename="../../../Path/Op/Surface.py" line="301"/>
       <source>Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center.</source>
       <translation>ステップオーバーパスの切削順序を反転。円形の切削パターンの場合、外側から始め、中心に向かって作業を進めます。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
       <location filename="../../../Path/Op/Waterline.py" line="355"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="371"/>
       <location filename="../../../Path/Op/Surface.py" line="310"/>
       <source>Set the Z-axis depth offset from the target surface.</source>
       <translation>対象表面からの Z 軸深さオフセットを設定</translation>
@@ -6639,152 +6767,30 @@ Individually HandleMultipleFunctions および UseStartPoint を無効にした�
       <translation>選択されているエッジをプロファイル</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
       <location filename="../../../Path/Op/Waterline.py" line="394"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="243"/>
       <location filename="../../../Path/Op/Surface.py" line="349"/>
       <source>Set the sampling resolution. Smaller values quickly increase processing time.</source>
       <translation>サンプリング分解能を設定します。小さい値ほど処理時間が急激に増加します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="202"/>
-      <source>Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback.</source>
-      <translation>3D サーフェス化戦略を選択します。投影ベースの仕上げの場合はサーフェス スキャン、一定の Z 輪郭の場合はウォーターライン、非 OCL フォールバックの場合は Z レベル ハイブリッドです。</translation>
+      <location filename="../../../Path/Op/Waterline.py" line="403"/>
+      <source>Set the minimum sampling resolution. Smaller values quickly increase processing time.</source>
+      <translation>最小サンプリング分解能を設定します。小さい値ほど処理時間が急激に増加します。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="234"/>
-      <source>Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the &apos;pyvista&apos; Python library to be installed).</source>
-      <translation>メッシュの単純化レベル (1 ～ 7): 1= 削減なし、7= 最も高速な処理。平面上の三角形の数を積極的に減らして計算を高速化すると同時に、壁、フィレット、鋭いエッジを安全に維持します。 (注:&apos;pyvista&apos;Python ライブラリをインストールする必要があります)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="252"/>
-      <source>Set the minimum sampling resolution for Adaptive Sampling.</source>
-      <translation>アダプティブ サンプリングの最小サンプリング解像度を設定します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="261"/>
-      <source>Dynamically adjusts sampling density in high-curvature areas.</source>
-      <translation>曲率の​​高い領域のサンプリング密度を動的に調整します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="280"/>
-      <source>Allows the tool to overlap into the avoided area (For positive values only).</source>
-      <translation>ツールが回避領域に重なることを許可します (正の値の場合のみ)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
       <location filename="../../../Path/Op/Waterline.py" line="412"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="389"/>
       <location filename="../../../Path/Op/Surface.py" line="358"/>
       <source>Set the stepover percentage, based on the tool&apos;s diameter.</source>
       <translation>ツールの直径に基づいてステップオーバーパーセントを設定。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="398"/>
-      <source>Choose the center point for radial patterns.</source>
-      <translation>放射状パターンの中心点を選択</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="407"/>
-      <source>A custom center point for radial patterns.</source>
-      <translation>放射状パターンのカスタム中心点</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="416"/>
-      <source>Number of sub-slices for 3D tool compensation.</source>
-      <translation>3D ツール補正のサブスライスの数。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="425"/>
-      <source>Material to leave on the part in the XY plane.</source>
-      <translation>XY 平面内のパーツ上に残す材料。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="434"/>
-      <source>Clears only detected horizontal floors.</source>
-      <translation>検出された水平床のみをクリアします。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="440"/>
-      <source>Ignore outer waterlines.</source>
-      <translation>外側のウォーターラインを無視</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="449"/>
-      <source>Selected vertical face(s) in the &apos;Base Geometry&apos; will be filled/capped.</source>
-      <translation>&apos;基準ジオメトリ&apos;で選択した垂直面（一つまたは複数）を埋めるか、ふさぎます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
       <location filename="../../../Path/Op/Waterline.py" line="421"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="459"/>
       <location filename="../../../Path/Op/Surface.py" line="367"/>
       <source>Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.</source>
       <translation>直線パス (同一直線上の点) の最適化を有効化。Gコード出力から不要な同一直線上の点を削除。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="469"/>
-      <source>Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues.</source>
-      <translation>特定の基準に基づいて、処理時間を 5% から 150% に大幅に短縮できます。まだベータ版です。問題が発生した場合は無効にしてください。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="478"/>
-      <source>Keep tool down during short transitions instead of retracting to safe height.</source>
-      <translation>短い移行中は安全な高さまで工具を後退させるのではなく、工具を下げたままにしてください。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="488"/>
-      <source>Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter).</source>
-      <translation>工具を退避させずに移動できる最大距離を工具径の倍数で指定します（例：2.0は工具径の二倍）。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="499"/>
-      <source>Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when  is active.</source>
-      <translation>表面スキャン戦略のスマートなリードインおよびリードアウト移動を有効にします。がアクティブな場合、Keep Tool Down を自動的に無効にします。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="509"/>
-      <source>Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate.</source>
-      <translation>水平送り速度のパーセンテージとしてのリードインおよびリードアウト送り速度。 100% は最大送り速度を意味します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="518"/>
-      <source>Vertical lift distance applied to the lead-in / lead-out.</source>
-      <translation>リードイン/リードアウトに適用される垂直リフト距離。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="528"/>
-      <source>Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost).</source>
-      <translation>カット上部の水平送り速度をパーセンテージで増加します (0% はブーストを無効にします)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="555"/>
-      <source>Influences calculation performance vs stability and accuracy.
-Larger values will calculate faster; Smaller values will result in more accurate toolpaths.</source>
-      <translation>計算パフォーマンスと安定性および精度に影響します。
-値が大きいほど計算が速くなります。値が小さいほど、ツールパスの精度が高くなります。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="575"/>
-      <source>Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.</source>
-      <translation>終点間の直接距離の倍数として表される、キープツールダウン リンク パスの最大長 (例: 3.0)。工具径とは関係ありません。長いリンクはクリアランスの高さまで後退します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="603"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1726"/>
-      <source>The maximum allowable helix ramp entry angle (degrees)
-Set to zero to disable limitation by ramp angle</source>
-      <translation>最大許容螺旋ランプ進入角度 (度)
-ランプ角度による制限を無効にするには、ゼロに設定します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="612"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1754"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1950"/>
-      <source>Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter</source>
-      <translation>工具径に対する割合で指定する、らせん進入の最大径（公称径）</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="622"/>
-      <source>WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.</source>
-      <translation>警告: これを無効にすると、Adaptive2d アルゴリズムがオープン ポケットの素材境界の外側を移動できるようになります。これにより、不規則なプランジ、予測できないツールパス、および機械のクラッシュが発生する可能性があります。細心の注意を払って作業を進めてください。</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Waterline.py" line="430"/>
@@ -6922,60 +6928,10 @@ Set to zero to disable limitation by ramp angle</source>
       <translation>この高さ以上の外側の水位線を無視</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <location filename="../../../Path/Dressup/Array.py" line="49"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="78"/>
       <source>Pattern method</source>
       <translation>パターン加工</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
-      <source>Make copies in X direction before Y in Linear 2D pattern</source>
-      <translation>直線2次元パターンでY方向の前にX方向にコピーを作成</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
-      <location filename="../../../Path/Dressup/Array.py" line="66"/>
-      <source>The number of copies in X-direction in linear pattern</source>
-      <translation>直線パターンでのX方向のコピー数</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
-      <location filename="../../../Path/Dressup/Array.py" line="74"/>
-      <source>The number of copies in Y-direction in linear pattern</source>
-      <translation>直線パターンでのY方向のコピー数</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="103"/>
-      <source>Make copies in X-direction before Y in linear 2D pattern</source>
-      <translation>直線2次元パターンでY方向の前にX方向にコピーを作成</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Array.py" line="109"/>
-      <source>Percent of copies to randomly offset</source>
-      <translation>ランダムにオフセットするコピーのパーセント</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
-      <location filename="../../../Path/Dressup/Array.py" line="115"/>
-      <source>Maximum random offset of copies</source>
-      <translation>コピーの最大ランダムオフセット</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
-      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
-      <source>Use randomly offset</source>
-      <translation>ランダムオフセットを使用</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
-      <location filename="../../../Path/Dressup/Array.py" line="121"/>
-      <source>Seed value for jitter randomness</source>
-      <translation>ジッター乱数のシード値</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
-      <source>The toolpaths to array</source>
-      <translation>配列へのツールパス</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="70"/>
@@ -6990,16 +6946,9 @@ Should be identical for all base operations</source>
       <translation>Linear1DとPolarパターンのコピー数</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
-      <location filename="../../../Path/Dressup/Array.py" line="58"/>
-      <source>The spacing between the array copies in linear pattern</source>
-      <translation>直線パターンでの整列コピーの間隔</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
-      <location filename="../../../Path/Dressup/Array.py" line="80"/>
-      <source>Total angle in polar pattern</source>
-      <translation>軸周パターンの合計角度</translation>
+      <location filename="../../../Path/Op/Gui/Array.py" line="132"/>
+      <source>Make copies in X direction before Y in Linear 2D pattern</source>
+      <translation>直線2次元パターンでY方向の前にX方向にコピーを作成</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="141"/>
@@ -7034,10 +6983,67 @@ If selection without sub elements:
       <translation>並べ替えモード</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="182"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="272"/>
+      <source>Use randomly offset</source>
+      <translation>ランダムオフセットを使用</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Gui/Array.py" line="194"/>
       <location filename="../../../Path/Op/Gui/Array.py" line="265"/>
       <source>Max angle of rotation for jitter randomness</source>
       <translation>ジッターランダム性のための最大回転角度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="66"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="103"/>
+      <source>The number of copies in X-direction in linear pattern</source>
+      <translation>直線パターンでのX方向のコピー数</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="74"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="111"/>
+      <source>The number of copies in Y-direction in linear pattern</source>
+      <translation>直線パターンでのY方向のコピー数</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="103"/>
+      <source>Make copies in X-direction before Y in linear 2D pattern</source>
+      <translation>直線2次元パターンでY方向の前にX方向にコピーを作成</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="109"/>
+      <source>Percent of copies to randomly offset</source>
+      <translation>ランダムにオフセットするコピーのパーセント</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="115"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="176"/>
+      <source>Maximum random offset of copies</source>
+      <translation>コピーの最大ランダムオフセット</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="121"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="188"/>
+      <source>Seed value for jitter randomness</source>
+      <translation>ジッター乱数のシード値</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Array.py" line="55"/>
+      <source>The toolpaths to array</source>
+      <translation>配列へのツールパス</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="58"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="95"/>
+      <source>The spacing between the array copies in linear pattern</source>
+      <translation>直線パターンでの整列コピーの間隔</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Array.py" line="80"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="117"/>
+      <source>Total angle in polar pattern</source>
+      <translation>軸周パターンの合計角度</translation>
     </message>
     <message>
       <location filename="../../../Path/Dressup/Array.py" line="88"/>
@@ -7045,8 +7051,8 @@ If selection without sub elements:
       <translation>直線1次元パターンと軸周パターンでのコピー数</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <location filename="../../../Path/Dressup/Array.py" line="94"/>
+      <location filename="../../../Path/Op/Gui/Array.py" line="123"/>
       <source>The centre of rotation in polar pattern</source>
       <translation>軸周パターンでの回転の中心</translation>
     </message>
@@ -7315,18 +7321,18 @@ this gives the pause of the next move</source>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="353"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="859"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="862"/>
       <source>Measurement units for the tool bit</source>
       <translation>バイトの測定単位</translation>
     </message>
     <message>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="371"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="895"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="898"/>
       <source>Tool material</source>
       <translation>ツール材質</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="835"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="838"/>
       <source>Custom property from shape: {name}</source>
       <translation>形状からのカスタム プロパティ:{name}</translation>
     </message>
@@ -7343,7 +7349,7 @@ this gives the pause of the next move</source>
     <message>
       <location filename="../../../Path/Tool/Controller.py" line="158"/>
       <location filename="../../../Path/Tool/toolbit/models/base.py" line="362"/>
-      <location filename="../../../Path/Tool/toolbit/models/base.py" line="876"/>
+      <location filename="../../../Path/Tool/toolbit/models/base.py" line="879"/>
       <source>Direction of spindle rotation</source>
       <translation>スピンドルの回転方向</translation>
     </message>
@@ -7437,110 +7443,104 @@ this gives the pause of the next move</source>
       <translation>1刃あたりのチプロード</translation>
     </message>
     <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
+      <source>The base path for mirroring</source>
+      <translation>鏡像化のベースパス</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
+      <source>The mirroring axis</source>
+      <translation>鏡像軸</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
+      <source>Offset for the mirroring axis </source>
+      <translation>鏡像軸のオフセット </translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
+      <source>Mirroring at the center of base model</source>
+      <translation>ベースモデルの中心で鏡像化</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
+      <source>Add path from base operation</source>
+      <translation>ベース工程からパスを追加</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
+      <source>Center point of selected shape defines offset</source>
+      <translation>選択した形状の中心点がオフセットを定義します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
+      <source>The base path</source>
+      <translation>ベースパス</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
+      <source>Distance between passes</source>
+      <translation>パス間の距離</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
+      <source>Use drilling cycles instead of G1 moves</source>
+      <translation>G1移動の代わりにドリル・サイクルを使用</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
+      <source>Use chipbreaking
+Can be used only if Peck Depth not a zero</source>
+      <translation>チップブレーキングを使用する
+Peck Depth がゼロでない場合にのみ使用できます</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
+      <source>Incremental Drill depth before retracting to clear chips
+Set 0 to disable pecking</source>
+      <translation>切りくずを除去するために後退する前の段階的なドリル深さ
+ペッキングを無効にするには 0 を設定します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
+      <source>R value: height the tool retracts between pecks</source>
+      <translation>R値: ペック間で工具が後退する高さ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
+      <source>The time to dwell between peck cycles
+Set 0 to disable dwell
+Can be used only if Peck Depth is zero</source>
+      <translation>ペックサイクル間の滞在時間
+滞留を無効にするには 0 を設定します
+Peck Depth がゼロの場合にのみ使用できます</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
+      <source>Shape to limit toolpath</source>
+      <translation>ツールパスを制限する形状</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
+      <source>Keep path inside or outside the shape</source>
+      <translation>パスをシェイプの内側または外側に維持する</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
+      <source>Apply boundary to Rest Machining
+Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
+      <translation>残りの加工に境界を適用する
+現在のパスには影響しませんが、残りの加工機能を使用して他の操作で使用できます</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
+      <source>Apply offset to boundary shape</source>
+      <translation>境界形状にオフセットを適用する</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Workplane.py" line="180"/>
       <source>Work coordinate system (G54-G59.9, G54.1 Pn) selected while operations on this plane run. Empty: the Job&apos;s own fixture.</source>
       <translation>この平面での操作の実行中に選択されたワーク座標系 (G54-G59.9、G54.1 Pn)。空: ジョブ&apos;自身のフィクスチャ。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1438"/>
-      <source>Reverse the cut direction (enters at the deep end).</source>
-      <translation>カット方向を逆にします（奥から入ります）。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1447"/>
-      <source>Set the stock to leave in the axial (depth) direction.</source>
-      <translation>軸方向（深さ方向）に残すストックを設定</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1458"/>
-      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
-      <translation>フルートが深さ (ブラインド エンド) で終了するときに、パスの端を工具半径だけ引き戻します。パスが素材 サーフェスに戻るときは効果がありません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1470"/>
-      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. When off, every selected edge is its own independent flute path regardless of tangency.</source>
-      <translation>接線連続的に交わる接続エッジ(同一直線または滑らかに結合した曲線)を単一のフルート パスにマージします。オフの場合、選択されたすべてのエッジは、接線に関係なく、独自の独立したフルート パスになります。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1483"/>
-      <source>Base geometry entries (stored as &apos;ObjectName.SubName&apos;) whose individual edge direction is force-reversed before path generation, regardless of how it was drawn. Set from the checkboxes on the Base Geometry list. Independent of FlipStart2D, which reverses the whole result at the end.</source>
-      <translation>基本ジオメトリ エントリ (&apos;ObjectName.SubName&apos;として保存)。描画方法に関係なく、パス生成前に個々のエッジの方向が強制的に反転されます。 Base Geometryリストのチェックボックスから設定します。最後に全体の結果を反転する FlipStart2D から独立しています。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1494"/>
-      <source>Z profile applied when a flat (2D) wire is selected: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps both entry and exit.</source>
-      <translation>フラット (2D) ワイヤが選択されている場合に適用される Z プロファイル: RampFull は全長をランプします。 RampStart はエントリのみをランプします。 RampStartEnd は、開始と終了の両方をランプします。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1507"/>
-      <source>Shape of the Z ramp on 2D wires: Linear is a straight plunge; S-Curve eases at both ends; Smooth is tangent to the floor with an angled entry; Fillet rounds tangentially into the floor.</source>
-      <translation>2D ワイヤ上の Z ランプの形状: リニアは真っ直ぐなプランジです。 S カーブは両端で緩やかになります。 Smooth は床に接しており、入口が斜めになっています。フィレットは床に対して接線方向に丸くなります。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1518"/>
-      <source>Reverse which end of the flat wire is treated as the entry point for the 2D ramp profile.</source>
-      <translation>フラット ワイヤのどちらの端を 2D ランプ プロファイルのエントリ ポイントとして扱うかを反転します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1529"/>
-      <source>Whether Ramp Length or Ramp % defines the ramp size on 2D wires. Only the selected one is used; they are independent (not converted into each other).</source>
-      <translation>ランプ長またはランプ % のどちらが 2D ワイヤ上のランプ サイズを定義します。選択されたもののみが使用されます。それらは独立しています (相互に変換されません)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1541"/>
-      <source>Length of each ramp segment in mm (2D wires only). Used when Ramp Length Type is Length.</source>
-      <translation>各ランプ区間の長さをミリメートルで指定します（二次元ワイヤのみ）。ランプ長の種類が「長さ」の場合に使用されます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1554"/>
-      <source>Ramp size as a percentage of each wire&apos;s own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap.</source>
-      <translation>‘ワイヤ長&apos;に対するランプ長の割合を指定します（二次元ワイヤのみ）。ランプ長の種類が「パーセント」の場合、選択した各ワイヤに個別に適用します。始端と終端に同じ割合でランプを付ける場合は上限を50%とします。50%を超えると両端のランプが重なります。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1568"/>
-      <source>How roughing passes are distributed across step-down depths. Constant Angle: same ramp slope every pass — entry point walks, path shortens (lower peak chip load). Variable Angle: full path length every pass — angle steepens each depth (uniform XY engagement, longer cycle time).</source>
-      <translation>荒加工パスがステップダウン深さ全体にどのように配分されるか。一定の角度: すべてのパスで同じランプ勾配 — エントリーポイントが歩き、パスが短くなります (ピークチップ負荷が低くなります)。可変角度: パスごとの全経路長 - 角度は各深度を急勾配にします (均一な XY エンゲージメント、より長いサイクル時間)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
-      <source>Set the cut mode for the operation.</source>
-      <translation>動作時のカットモードを設定します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
-      <source>Set the clearing pattern for the operation.</source>
-      <translation>動作の解除パターンを設定します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
-      <source>Set the angle for the operation.</source>
-      <translation>動作する角度を設定します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
-      <source>Set the stepover percentage of tool diameter.</source>
-      <translation>工具直径のステップオーバー率を設定します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="170"/>
-      <location filename="../../../Path/Op/Adaptive.py" line="1920"/>
-      <source>Set how much stock to leave on the floor for the operation.</source>
-      <translation>この工程で床面上に残すべきストックの量を設定</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
-      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
-      <translation>工具を外すためにポリゴンの境界を越えてカットを延長する距離。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
-      <source>Extends the boundary in both direction.</source>
-      <translation>境界を両方向に延長します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
-      <source>Reverse the cutting direction for the selected pattern.</source>
-      <translation>選択したパターンのカット方向を反転します。</translation>
     </message>
     <message>
       <location filename="../../../Path/Op/RotarySurface.py" line="126"/>
@@ -7608,6 +7608,101 @@ this gives the pause of the next move</source>
       <translation>テッセレーションの角度偏向。小さい = メッシュが細かい。</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="134"/>
+      <source>Set the cut mode for the operation.</source>
+      <translation>動作時のカットモードを設定します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="143"/>
+      <source>Set the clearing pattern for the operation.</source>
+      <translation>動作の解除パターンを設定します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="152"/>
+      <source>Set the angle for the operation.</source>
+      <translation>動作する角度を設定します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="161"/>
+      <source>Set the stepover percentage of tool diameter.</source>
+      <translation>工具直径のステップオーバー率を設定します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="179"/>
+      <source>Distance to extend cuts beyond polygon boundary for tool disengagement.</source>
+      <translation>工具を外すためにポリゴンの境界を越えてカットを延長する距離。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="188"/>
+      <source>Extends the boundary in both direction.</source>
+      <translation>境界を両方向に延長します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="197"/>
+      <source>Reverse the cutting direction for the selected pattern.</source>
+      <translation>選択したパターンのカット方向を反転します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1438"/>
+      <source>Reverse the cut direction (enters at the deep end).</source>
+      <translation>カット方向を逆にします（奥から入ります）。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1447"/>
+      <source>Set the stock to leave in the axial (depth) direction.</source>
+      <translation>軸方向（深さ方向）に残すストックを設定</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1458"/>
+      <source>Pull the path end back by the tool radius when the flute terminates at depth (blind end). Has no effect when the path ramps back up to stock surface.</source>
+      <translation>フルートが深さ (ブラインド エンド) で終了するときに、パスの端を工具半径だけ引き戻します。パスが素材 サーフェスに戻るときは効果がありません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1470"/>
+      <source>Merge connected edges that meet tangent-continuously (collinear lines or smoothly-joined curves) into a single flute path. When off, every selected edge is its own independent flute path regardless of tangency.</source>
+      <translation>接線連続的に交わる接続エッジ(同一直線または滑らかに結合した曲線)を単一のフルート パスにマージします。オフの場合、選択されたすべてのエッジは、接線に関係なく、独自の独立したフルート パスになります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1483"/>
+      <source>Base geometry entries (stored as &apos;ObjectName.SubName&apos;) whose individual edge direction is force-reversed before path generation, regardless of how it was drawn. Set from the checkboxes on the Base Geometry list. Independent of FlipStart2D, which reverses the whole result at the end.</source>
+      <translation>基本ジオメトリ エントリ (&apos;ObjectName.SubName&apos;として保存)。描画方法に関係なく、パス生成前に個々のエッジの方向が強制的に反転されます。 Base Geometryリストのチェックボックスから設定します。最後に全体の結果を反転する FlipStart2D から独立しています。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1494"/>
+      <source>Z profile applied when a flat (2D) wire is selected: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps both entry and exit.</source>
+      <translation>フラット (2D) ワイヤが選択されている場合に適用される Z プロファイル: RampFull は全長をランプします。 RampStart はエントリのみをランプします。 RampStartEnd は、開始と終了の両方をランプします。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1507"/>
+      <source>Shape of the Z ramp on 2D wires: Linear is a straight plunge; S-Curve eases at both ends; Smooth is tangent to the floor with an angled entry; Fillet rounds tangentially into the floor.</source>
+      <translation>2D ワイヤ上の Z ランプの形状: リニアは真っ直ぐなプランジです。 S カーブは両端で緩やかになります。 Smooth は床に接しており、入口が斜めになっています。フィレットは床に対して接線方向に丸くなります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1518"/>
+      <source>Reverse which end of the flat wire is treated as the entry point for the 2D ramp profile.</source>
+      <translation>フラット ワイヤのどちらの端を 2D ランプ プロファイルのエントリ ポイントとして扱うかを反転します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1529"/>
+      <source>Whether Ramp Length or Ramp % defines the ramp size on 2D wires. Only the selected one is used; they are independent (not converted into each other).</source>
+      <translation>ランプ長またはランプ % のどちらが 2D ワイヤ上のランプ サイズを定義します。選択されたもののみが使用されます。それらは独立しています (相互に変換されません)。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1541"/>
+      <source>Length of each ramp segment in mm (2D wires only). Used when Ramp Length Type is Length.</source>
+      <translation>各ランプ区間の長さをミリメートルで指定します（二次元ワイヤのみ）。ランプ長の種類が「長さ」の場合に使用されます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1554"/>
+      <source>Ramp size as a percentage of each wire&apos;s own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap.</source>
+      <translation>‘ワイヤ長&apos;に対するランプ長の割合を指定します（二次元ワイヤのみ）。ランプ長の種類が「パーセント」の場合、選択した各ワイヤに個別に適用します。始端と終端に同じ割合でランプを付ける場合は上限を50%とします。50%を超えると両端のランプが重なります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1568"/>
+      <source>How roughing passes are distributed across step-down depths. Constant Angle: same ramp slope every pass — entry point walks, path shortens (lower peak chip load). Variable Angle: full path length every pass — angle steepens each depth (uniform XY engagement, longer cycle time).</source>
+      <translation>荒加工パスがステップダウン深さ全体にどのように配分されるか。一定の角度: すべてのパスで同じランプ勾配 — エントリーポイントが歩き、パスが短くなります (ピークチップ負荷が低くなります)。可変角度: パスごとの全経路長 - 角度は各深度を急勾配にします (均一な XY エンゲージメント、より長いサイクル時間)。</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Op/Gui/Drilling.py" line="244"/>
       <source>Apply G99 retraction: only retract to StartDepth between holes in this operation</source>
       <translation>G99 リトラクトを適用: この操作では穴間の StartDepth までのみリトラクトします</translation>
@@ -7626,101 +7721,6 @@ this gives the pause of the next move</source>
       <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="86"/>
       <source>Per-field provenance: which source set HorizFeed/VertFeed/SpindleSpeed</source>
       <translation>フィールドごとの来歴: どのソース セットが HorizFeed/VertFeed/SpindleSpeed であるか</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="42"/>
-      <source>The base path for mirroring</source>
-      <translation>鏡像化のベースパス</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="48"/>
-      <source>The mirroring axis</source>
-      <translation>鏡像軸</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="54"/>
-      <source>Offset for the mirroring axis </source>
-      <translation>鏡像軸のオフセット </translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="60"/>
-      <source>Mirroring at the center of base model</source>
-      <translation>ベースモデルの中心で鏡像化</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="66"/>
-      <source>Add path from base operation</source>
-      <translation>ベース工程からパスを追加</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="72"/>
-      <source>Center point of selected shape defines offset</source>
-      <translation>選択した形状の中心点がオフセットを定義します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="55"/>
-      <source>Shape to limit toolpath</source>
-      <translation>ツールパスを制限する形状</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="61"/>
-      <source>Keep path inside or outside the shape</source>
-      <translation>パスをシェイプの内側または外側に維持する</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="81"/>
-      <source>Apply boundary to Rest Machining
-Does not affects to current path, but can be used by other operations with Rest Machining feature</source>
-      <translation>残りの加工に境界を適用する
-現在のパスには影響しませんが、残りの加工機能を使用して他の操作で使用できます</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="87"/>
-      <source>Apply offset to boundary shape</source>
-      <translation>境界形状にオフセットを適用する</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="44"/>
-      <source>The base path</source>
-      <translation>ベースパス</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="50"/>
-      <source>Distance between passes</source>
-      <translation>パス間の距離</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="59"/>
-      <source>Use drilling cycles instead of G1 moves</source>
-      <translation>G1移動の代わりにドリル・サイクルを使用</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="67"/>
-      <source>Use chipbreaking
-Can be used only if Peck Depth not a zero</source>
-      <translation>チップブレーキングを使用する
-Peck Depth がゼロでない場合にのみ使用できます</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="77"/>
-      <source>Incremental Drill depth before retracting to clear chips
-Set 0 to disable pecking</source>
-      <translation>切りくずを除去するために後退する前の段階的なドリル深さ
-ペッキングを無効にするには 0 を設定します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="83"/>
-      <source>R value: height the tool retracts between pecks</source>
-      <translation>R値: ペック間で工具が後退する高さ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="94"/>
-      <source>The time to dwell between peck cycles
-Set 0 to disable dwell
-Can be used only if Peck Depth is zero</source>
-      <translation>ペックサイクル間の滞在時間
-滞留を無効にするには 0 を設定します
-Peck Depth がゼロの場合にのみ使用できます</translation>
     </message>
   </context>
   <context>
@@ -7999,7 +7999,7 @@ Peck Depth がゼロの場合にのみ使用できます</translation>
   <context>
     <name>PathVcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="726"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="734"/>
       <source>The Job Base Object has no engraveable element. Engraving operation will produce no output.</source>
       <translation>ジョブベースオブジェクトに彫刻要素がありません。彫刻工程は何も出力しません。</translation>
     </message>
@@ -8663,17 +8663,17 @@ Without sub selection:
   <context>
     <name>CAM_DressupTag</name>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1275"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1295"/>
       <source>Cannot insert holding tags for this path - select a profile path</source>
       <translation>このパスには保持タグを挿入できません - プロファイルパスを選択してください。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1324"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1344"/>
       <source>The selected object is not a path</source>
       <translation>選択されたオブジェクトはパスではありません</translation>
     </message>
     <message>
-      <location filename="../../../Path/Dressup/Tags.py" line="1328"/>
+      <location filename="../../../Path/Dressup/Tags.py" line="1348"/>
       <source>Select a profile object</source>
       <translation>プロファイルオブジェクトを選択してください。</translation>
     </message>
@@ -9814,9 +9814,9 @@ G-code under the cursor defines tool shape placement</source>
       <translation>非平面アダプティブスタートも利用できません。</translation>
     </message>
     <message>
+      <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
       <location filename="../../../Path/Op/Gui/Probe.py" line="59"/>
       <location filename="../../../Path/Op/Gui/ThreadMilling.py" line="78"/>
-      <location filename="../../../Path/Op/Gui/Vcarve.py" line="124"/>
       <source>No valid toolcontroller</source>
       <translation>有効なツールコントローラーがありません</translation>
     </message>
@@ -9826,8 +9826,8 @@ G-code under the cursor defines tool shape placement</source>
       <translation>この工程にはvビットツールを持つツールコントローラが必要です。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Gui/Engrave.py" line="70"/>
       <location filename="../../../Path/Op/Gui/Vcarve.py" line="65"/>
+      <location filename="../../../Path/Op/Gui/Engrave.py" line="70"/>
       <source>Base shape %s already in the list</source>
       <translation>ベースシェイプ %s が既にリストにあります。</translation>
     </message>
@@ -10119,6 +10119,16 @@ This will not delete the toolbits contained within it.</source>
       <translation>{diameter}{pitch}{rotation}タップ、{flutes}- 刃、{cutting_edge_length}切れ刃</translation>
     </message>
     <message>
+      <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
+      <source>Exceeded length in cutTravelEnd</source>
+      <translation>CutTravelEnd で長さを超えました</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
+      <source>Exceeded length in cutTravelBegin</source>
+      <translation>カットトラベル開始で長さを超えました</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="106"/>
       <source>No Job found to add a work plane to.</source>
       <translation>作業平面を追加するジョブが見つかりません。</translation>
@@ -10132,402 +10142,6 @@ This will not delete the toolbits contained within it.</source>
       <location filename="../../../Path/Op/Adaptive.py" line="419"/>
       <source>Adaptive operation couldn&apos;t determine the boundary wire. Did you select base geometry?</source>
       <translation>適応操作では、&apos;は境界線を決定できませんでした。ベースジオメトリを選択しましたか？</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="53"/>
-      <source>{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge</source>
-      <translation>{diameter}チップ、{taper_angle}テーパー、{flutes}- フルートテーパーボールノーズ、{cutting_edge_height}切れ刃</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="438"/>
-      <source>File Extension</source>
-      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
-      <translation>ファイル拡張子</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="444"/>
-      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
-      <translation>出力ファイルの既定のファイル拡張子 (ドットなし)。一般的な拡張子: nc、gcode、tap、ngc、sbp など。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="450"/>
-      <source>Tool Radius Compensation (G41/G42)</source>
-      <translation>工具半径補正(G41/G42)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="456"/>
-      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
-      <translation>このポストプロセッサが G41/G42 工具半径補正コマンドをサポートする場合に有効にします。有効にすると、ポストプロセッサはカッター補正コードを出力できます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="462"/>
-      <source>Supported G-code Commands</source>
-      <translation>サポートされているGコードコマンド</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="468"/>
-      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
-      <translation>このポストプロセッサーでサポートされているGコードコマンドのリスト（1行1コマンド）。このリストにないコマンドは除外されるか警告を引き起こします。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="474"/>
-      <source>Ignore G-code Commands</source>
-      <translation>Gコードコマンドを無視</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="481"/>
-      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
-      <translation>G コード コマンドのリスト。このポストプロセッサでは許容されますが無視されます (一行に 一つ)。このリスト内のコマンドはフィルターで除外されます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="487"/>
-      <source>Drill Cycles to Translate</source>
-      <translation>変換するドリル サイクル</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="494"/>
-      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
-      <translation>G0/G1の移動指令に展開する穴あけサイクルの一覧（一行につき一つ）。標準の穴あけサイクル：{&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}。ポストプロセッサが穴あけサイクルに対応している場合は空欄にしてください。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="500"/>
-      <source>Preamble</source>
-      <translation>前文</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="504"/>
-      <source>G-code commands inserted at the start of the program after the header.</source>
-      <translation>G コード コマンドは、プログラムの先頭のヘッダーの後に挿入されます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="510"/>
-      <source>Postamble</source>
-      <translation>ポストアンブル</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="512"/>
-      <source>G-code commands inserted at the end of the program.</source>
-      <translation>プログラムの最後に挿入される G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="518"/>
-      <source>Safety Block</source>
-      <translation>セーフティブロック</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="523"/>
-      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
-      <translation>機械を既知の安全な状態にリセットするための安全コマンド (G40、G49、G80 など)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="529"/>
-      <source>Pre-Job</source>
-      <translation>プレジョブ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="531"/>
-      <source>G-code commands inserted before each Job.</source>
-      <translation>各ジョブの前に挿入される G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="537"/>
-      <source>Post-Job</source>
-      <translation>就職後</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="539"/>
-      <source>G-code commands inserted after each Job.</source>
-      <translation>各ジョブの後に挿入される G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="545"/>
-      <source>Pre-Fixture</source>
-      <translation>プレフィクスチャ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="547"/>
-      <source>G-code commands inserted before fixture change.</source>
-      <translation>フィクスチャ変更前に挿入された G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="553"/>
-      <source>Post-Fixture</source>
-      <translation>ポストフィクスチャ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="555"/>
-      <source>G-code commands inserted after fixture change.</source>
-      <translation>フィクスチャ変更後に挿入された G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="561"/>
-      <source>Pre-Operation</source>
-      <translation>手術前</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="563"/>
-      <source>G-code commands inserted before each operation.</source>
-      <translation>各操作の前に挿入される G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="569"/>
-      <source>Post-Operation</source>
-      <translation>手術後</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="571"/>
-      <source>G-code commands inserted after each operation.</source>
-      <translation>各操作の後に挿入される G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="577"/>
-      <source>Pre-Tool Change</source>
-      <translation>工具交換前</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="579"/>
-      <source>G-code commands inserted before tool changes.</source>
-      <translation>ツールを変更する前に G コード コマンドが挿入されました。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="585"/>
-      <source>Post-Tool Change</source>
-      <translation>工具交換後</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="590"/>
-      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
-      <translation>工具交換直後 (M6)、主軸がオンになる前に実行する G コード。カスタム工具長オフセット ルーチン、カスタム カッター補正、またはスピンドル開始前の戻り動作に使用します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="596"/>
-      <source>Tool Return after tool changes</source>
-      <translation>工具交換後の工具復帰</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="601"/>
-      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
-      <translation>工具交換後に主軸がオンになった直後に実行される G コード。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="607"/>
-      <source>Pre-Rotary Move</source>
-      <translation>回転前の移動</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="617"/>
-      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
-      <translation>回転軸が移動する前、つまり回転位置決め移動の前、およびコントロールが軸自体を位置決めするときに傾斜した作業平面が宣言される前に、G コード コマンドが挿入されます。工具を部品から遠ざける移動をここに機械座標で入力します (例: G53 G0 Z0)。オペレーション&apos;のクリアランス高さは、それ自体の作業平面で測定され、テーブルが回転している間は工具については何も言われません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="623"/>
-      <source>Post-Rotary Move</source>
-      <translation>回転後の移動</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="629"/>
-      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
-      <translation>回転軸が移動した後、傾斜した作業平面が宣言されて位置合わせされた後に挿入される G コード コマンド。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="635"/>
-      <source>Tilted work plane: control positions the rotaries</source>
-      <translation>傾斜した作業面: ロータリーの位置を制御します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="641"/>
-      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
-      <translation>平面コマンドは回転軸自体の位置を決めます (G53.1、TURN)。オフの場合、プログラムは飛行機を宣言する前に回転移動を命令します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="647"/>
-      <source>Tilted work plane: declare</source>
-      <translation>傾斜した作業平面: 宣言します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="654"/>
-      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
-      <translation>傾斜した作業平面を宣言する行。{x}{y}{z}は平面&apos;の原点、{a1}{a2}{a3}は平面コマンド&apos;の角度を表します。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="660"/>
-      <source>Tilted work plane: align</source>
-      <translation>傾斜した作業平面: 位置合わせ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="666"/>
-      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
-      <translation>コントロールが回転軸自体を配置するときに、宣言された平面に沿ってツールを指す線。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="672"/>
-      <source>Tilted work plane: cancel</source>
-      <translation>傾斜した作業平面: キャンセル</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="678"/>
-      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
-      <translation>宣言された飛行機をキャンセルする行。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="684"/>
-      <source>Show Pre-processing Dialogs</source>
-      <translation>前処理ダイアログを表示する</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="690"/>
-      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
-      <translation>後処理中に対話型ダイアログを表示します。自動操作またはテストの場合は無効にします。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="696"/>
-      <source>Generated Parameter Order for GCode</source>
-      <translation>GCode の生成されたパラメータの順序</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="698"/>
-      <source>Generated Parameter Order for GCode for output</source>
-      <translation>出力用の GCode の生成されたパラメーターの順序</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="704"/>
-      <source>TLO after tool-change</source>
-      <translation>工具交換後のTLO</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="709"/>
-      <source>Output a G43 TLO after tool-change</source>
-      <translation>工具交換後に G43 TLO を出力する</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="715"/>
-      <source>Axis precision in output</source>
-      <translation>出力の軸精度</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="720"/>
-      <source>Decimals of precision for axis motion</source>
-      <translation>軸の動きの精度の小数点</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="726"/>
-      <source>Feedrate precision in output</source>
-      <translation>出力での送り速度の精度</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="731"/>
-      <source>Decimals of precision for feedrate (F)</source>
-      <translation>送り速度の小数点以下の精度 (F)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="737"/>
-      <source>Spindle-speed precision in output</source>
-      <translation>出力の主軸速度精度</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="742"/>
-      <source>Decimals of precision for spindle-speed</source>
-      <translation>主軸速度の小数点以下の精度</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="748"/>
-      <source>Output F parameter for G0 (rapid)</source>
-      <translation>G0のFパラメータを出力（高速）</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="753"/>
-      <source>Whether to output the F parameter for G0 (rapid moves)</source>
-      <translation>G0（早送り）のFパラメータを出力するかどうか</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="761"/>
-      <source>Output non-engaging moves at the no-engagement feed rate</source>
-      <translation>非噛み合い送り速度で非噛み合い移動を出力します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="766"/>
-      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
-      <translation>特定の G0&apos;は、&quot;非係合送り速度&quot;の操作では G1 になります</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2125"/>
-      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
-      <translation>{op}は傾斜した作業平面上にあり、{machine}にはそれに沿って工具を向けるための回転軸がありません。回転軸がない場合、作業面はテーブルと平行でなければなりません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2127"/>
-      <source>the Job</source>
-      <translation>ジョブ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2146"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
-      <translation>{op}は傾斜した作業平面上にあり、マシン&apos;{machine}&apos;は回転をどのように処理するかを示しません。マシン エディタで回転戦略を設定します。動的作業オフセットを持つコントロールの場合は DWO、傾斜した作業平面コマンドを持つコントロールの場合は TWP です。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2156"/>
-      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; declares the post-transform strategy, which is not available yet.</source>
-      <translation>{op}は傾斜した作業平面上にあり、マシン&apos;{machine}&apos;は変換後戦略を宣言していますが、これはまだ使用できません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2166"/>
-      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
-      <translation>{op}は傾斜した作業平面上にあり、このポストプロセッサは{strategy}戦略マシン&apos;{machine}&apos;宣言を発行できません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2329"/>
-      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
-      <translation>{op}は作業平面&apos;{plane}&apos;上にありますが、このマシン&apos;{machine}&apos;は{reason}にインデックスを付けることができません。その回転限界は{limits}です。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="2372"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
-      <translation>作業平面&apos;{plane}&apos;は、治具として&apos;{fixture}&apos;という名前を付けますが、これはワーク座標系 (G54-G59.9、または G54.1 Pn) ではありません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3509"/>
-      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
-      <translation>回転軸は操作間で移動しますが、マシン&apos;{machine}&apos;の Pre-Rotary Move プロパティは空です。工具を部品から遠ざける移動を機械座標に入力します (例: G53 G0 Z0)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3538"/>
-      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
-      <translation>&apos;T# M6&apos;工具交換と初期工具準備の両方が有効になります。マシンによっては、これにより間違ったツールがロードされる可能性があります</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3551"/>
-      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
-      <translation>マシン&apos;{machine}&apos;は、早期ツール準備なしでアサート ツール準備を使用します。ツール準備コマンドは書き込まれません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3578"/>
-      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
-      <translation>作業平面&apos;{plane}&apos;は、治具として&apos;{fixture}&apos;という名前を付けますが、これはワーク座標系 (G54-G59.9、または G54.1 Pn) ではありません。ポストはそれを拒否します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3590"/>
-      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
-      <translation>作業平面&apos;{plane}&apos;は{fixture}を選択します。これは、ジョブがプログラムを繰り返すフィクスチャの 一つでもあります。各繰り返し内では、平面&apos;の選択が優先されます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3735"/>
-      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
-      <translation> (カスタム操作では、ポストプロセス出力のチェックを外すか、特定のコマンドの前に&apos;!&apos;を置きます)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4083"/>
-      <source>S parameter is required for a tapping operation</source>
-      <translation>タップ操作にはSパラメータが必要です</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4091"/>
-      <source>S parameter must be &gt; 0 for a tapping operation</source>
-      <translation>タッピング操作の場合、S パラメータは&gt;0 である必要があります</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="4322"/>
-      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
-      <translation>{op}は傾斜した作業平面上にあります。従来のポストプロセッサ&apos;{post}&apos;は回転マシンの位置を決めることができません。現在の種類のポストプロセッサを選択します。</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="221"/>
@@ -10549,6 +10163,517 @@ This will not delete the toolbits contained within it.</source>
       <location filename="../../../Path/Post/Utils.py" line="239"/>
       <source>Abort</source>
       <translation>中断</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="528"/>
+      <source>File Extension</source>
+      <extracomment>Scope assumed when a schema entry declares none.  Matches the historical behaviour of postprocessor-specific properties without a &quot;runtime&quot; key.</extracomment>
+      <translation>ファイル拡張子</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="534"/>
+      <source>Default file extension for output files (without the dot). Common extensions: nc, gcode, tap, ngc, sbp, etc.</source>
+      <translation>出力ファイルの既定のファイル拡張子 (ドットなし)。一般的な拡張子: nc、gcode、tap、ngc、sbp など。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="540"/>
+      <source>Tool Radius Compensation (G41/G42)</source>
+      <translation>工具半径補正(G41/G42)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="546"/>
+      <source>Enable if this postprocessor supports G41/G42 tool radius compensation commands. When enabled, the postprocessor can output cutter compensation codes.</source>
+      <translation>このポストプロセッサが G41/G42 工具半径補正コマンドをサポートする場合に有効にします。有効にすると、ポストプロセッサはカッター補正コードを出力できます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="552"/>
+      <source>Supported G-code Commands</source>
+      <translation>サポートされているGコードコマンド</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="558"/>
+      <source>List of G-code commands supported by this postprocessor (one per line). Commands not in this list will be filtered out or cause warnings.</source>
+      <translation>このポストプロセッサーでサポートされているGコードコマンドのリスト（1行1コマンド）。このリストにないコマンドは除外されるか警告を引き起こします。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="564"/>
+      <source>Ignore G-code Commands</source>
+      <translation>Gコードコマンドを無視</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="571"/>
+      <source>List of G-code commands, tolerated but ignored by this post-processor (one per line). Commands in this list will be filtered out.</source>
+      <translation>G コード コマンドのリスト。このポストプロセッサでは許容されますが無視されます (一行に 一つ)。このリスト内のコマンドはフィルターで除外されます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="577"/>
+      <source>Drill Cycles to Translate</source>
+      <translation>変換するドリル サイクル</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="584"/>
+      <source>List of drill cycle commands to translate to G0/G1 moves (one per line). Standard drill cycles: {&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}. Leave empty if postprocessor supports drill cycles natively.</source>
+      <translation>G0/G1の移動指令に展開する穴あけサイクルの一覧（一行につき一つ）。標準の穴あけサイクル：{&apos;, &apos;.join(Constants.EXPANDABLE_DRILL_CYCLES)}。ポストプロセッサが穴あけサイクルに対応している場合は空欄にしてください。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="590"/>
+      <source>Preamble</source>
+      <translation>前文</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="594"/>
+      <source>G-code commands inserted at the start of the program after the header.</source>
+      <translation>G コード コマンドは、プログラムの先頭のヘッダーの後に挿入されます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="600"/>
+      <source>Postamble</source>
+      <translation>ポストアンブル</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="602"/>
+      <source>G-code commands inserted at the end of the program.</source>
+      <translation>プログラムの最後に挿入される G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="608"/>
+      <source>Safety Block</source>
+      <translation>セーフティブロック</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="613"/>
+      <source>Safety commands to reset machine to known safe condition (e.g., G40, G49, G80).</source>
+      <translation>機械を既知の安全な状態にリセットするための安全コマンド (G40、G49、G80 など)。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="619"/>
+      <source>Pre-Job</source>
+      <translation>プレジョブ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="621"/>
+      <source>G-code commands inserted before each Job.</source>
+      <translation>各ジョブの前に挿入される G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="627"/>
+      <source>Post-Job</source>
+      <translation>就職後</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="629"/>
+      <source>G-code commands inserted after each Job.</source>
+      <translation>各ジョブの後に挿入される G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="635"/>
+      <source>Pre-Fixture</source>
+      <translation>プレフィクスチャ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="637"/>
+      <source>G-code commands inserted before fixture change.</source>
+      <translation>フィクスチャ変更前に挿入された G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="643"/>
+      <source>Post-Fixture</source>
+      <translation>ポストフィクスチャ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="645"/>
+      <source>G-code commands inserted after fixture change.</source>
+      <translation>フィクスチャ変更後に挿入された G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="651"/>
+      <source>Pre-Operation</source>
+      <translation>手術前</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="653"/>
+      <source>G-code commands inserted before each operation.</source>
+      <translation>各操作の前に挿入される G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="659"/>
+      <source>Post-Operation</source>
+      <translation>手術後</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="661"/>
+      <source>G-code commands inserted after each operation.</source>
+      <translation>各操作の後に挿入される G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="667"/>
+      <source>Pre-Tool Change</source>
+      <translation>工具交換前</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="669"/>
+      <source>G-code commands inserted before tool changes.</source>
+      <translation>ツールを変更する前に G コード コマンドが挿入されました。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="675"/>
+      <source>Post-Tool Change</source>
+      <translation>工具交換後</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="680"/>
+      <source>G-code to execute immediately after a tool change (M6), before the spindle is turned on. Use for a custom tool length offset routine, custom cutter compensation, or a return motion before the spindle starts.</source>
+      <translation>工具交換直後 (M6)、主軸がオンになる前に実行する G コード。カスタム工具長オフセット ルーチン、カスタム カッター補正、またはスピンドル開始前の戻り動作に使用します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="686"/>
+      <source>Tool Return after tool changes</source>
+      <translation>工具交換後の工具復帰</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="691"/>
+      <source>G-code to execute immediately after the spindle is turned on after a tool change.</source>
+      <translation>工具交換後に主軸がオンになった直後に実行される G コード。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="697"/>
+      <source>Pre-Rotary Move</source>
+      <translation>回転前の移動</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="707"/>
+      <source>G-code commands inserted before the rotary axes move: before a rotary positioning move, and before a tilted work plane is declared when the control positions the axes itself. Put the moves that bring the tool clear of the part here, in machine coordinates (for example G53 G0 Z0); an operation&apos;s clearance height is measured in its own work plane and says nothing about the tool while the table turns.</source>
+      <translation>回転軸が移動する前、つまり回転位置決め移動の前、およびコントロールが軸自体を位置決めするときに傾斜した作業平面が宣言される前に、G コード コマンドが挿入されます。工具を部品から遠ざける移動をここに機械座標で入力します (例: G53 G0 Z0)。オペレーション&apos;のクリアランス高さは、それ自体の作業平面で測定され、テーブルが回転している間は工具については何も言われません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="713"/>
+      <source>Post-Rotary Move</source>
+      <translation>回転後の移動</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="719"/>
+      <source>G-code commands inserted after the rotary axes have moved, and after a tilted work plane has been declared and aligned to.</source>
+      <translation>回転軸が移動した後、傾斜した作業平面が宣言されて位置合わせされた後に挿入される G コード コマンド。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="725"/>
+      <source>Tilted work plane: control positions the rotaries</source>
+      <translation>傾斜した作業面: ロータリーの位置を制御します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="731"/>
+      <source>The plane command positions the rotary axes itself (G53.1, TURN). Off, the program commands them with a rotary move before declaring the plane.</source>
+      <translation>平面コマンドは回転軸自体の位置を決めます (G53.1、TURN)。オフの場合、プログラムは飛行機を宣言する前に回転移動を命令します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="737"/>
+      <source>Tilted work plane: declare</source>
+      <translation>傾斜した作業平面: 宣言します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="744"/>
+      <source>The line that declares a tilted work plane, with {x} {y} {z} the plane&apos;s origin and {a1} {a2} {a3} the plane command&apos;s angles. Empty uses the plane command&apos;s own form.</source>
+      <translation>傾斜した作業平面を宣言する行。{x}{y}{z}は平面&apos;の原点、{a1}{a2}{a3}は平面コマンド&apos;の角度を表します。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="750"/>
+      <source>Tilted work plane: align</source>
+      <translation>傾斜した作業平面: 位置合わせ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="756"/>
+      <source>The line that points the tool along a declared plane when the control positions the rotary axes itself. Empty uses the plane command&apos;s own form.</source>
+      <translation>コントロールが回転軸自体を配置するときに、宣言された平面に沿ってツールを指す線。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="762"/>
+      <source>Tilted work plane: cancel</source>
+      <translation>傾斜した作業平面: キャンセル</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="768"/>
+      <source>The line that cancels a declared plane. Empty uses the plane command&apos;s own form.</source>
+      <translation>宣言された飛行機をキャンセルする行。 Empty は、平面コマンド&apos;独自の形式を使用します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="774"/>
+      <source>Show Pre-processing Dialogs</source>
+      <translation>前処理ダイアログを表示する</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="780"/>
+      <source>Show interactive dialogs during post-processing. Disable for automated operation or testing.</source>
+      <translation>後処理中に対話型ダイアログを表示します。自動操作またはテストの場合は無効にします。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="786"/>
+      <source>Generated Parameter Order for GCode</source>
+      <translation>GCode の生成されたパラメータの順序</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="788"/>
+      <source>Generated Parameter Order for GCode for output</source>
+      <translation>出力用の GCode の生成されたパラメーターの順序</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="794"/>
+      <source>TLO after tool-change</source>
+      <translation>工具交換後のTLO</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="799"/>
+      <source>Output a G43 TLO after tool-change</source>
+      <translation>工具交換後に G43 TLO を出力する</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="805"/>
+      <source>Axis precision in output</source>
+      <translation>出力の軸精度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="810"/>
+      <source>Decimals of precision for axis motion</source>
+      <translation>軸の動きの精度の小数点</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="816"/>
+      <source>Feedrate precision in output</source>
+      <translation>出力での送り速度の精度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="821"/>
+      <source>Decimals of precision for feedrate (F)</source>
+      <translation>送り速度の小数点以下の精度 (F)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="827"/>
+      <source>Spindle-speed precision in output</source>
+      <translation>出力の主軸速度精度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="832"/>
+      <source>Decimals of precision for spindle-speed</source>
+      <translation>主軸速度の小数点以下の精度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="838"/>
+      <source>Output F parameter for G0 (rapid)</source>
+      <translation>G0のFパラメータを出力（高速）</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="843"/>
+      <source>Whether to output the F parameter for G0 (rapid moves)</source>
+      <translation>G0（早送り）のFパラメータを出力するかどうか</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="851"/>
+      <source>Output non-engaging moves at the no-engagement feed rate</source>
+      <translation>非噛み合い送り速度で非噛み合い移動を出力します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="856"/>
+      <source>Certain G0&apos;s become G1 for operations that have &quot;No-Engagement Feedrate&quot;</source>
+      <translation>特定の G0&apos;は、&quot;非係合送り速度&quot;の操作では G1 になります</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2332"/>
+      <source>{op} is on a tilted work plane, and {machine} has no rotary axes to point the tool along it. Without rotary axes a work plane must be parallel to the table.</source>
+      <translation>{op}は傾斜した作業平面上にあり、{machine}にはそれに沿って工具を向けるための回転軸がありません。回転軸がない場合、作業面はテーブルと平行でなければなりません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2334"/>
+      <source>the Job</source>
+      <translation>ジョブ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2353"/>
+      <source>{op} is on a tilted work plane, and machine &apos;{machine}&apos; does not say how it handles rotation. Set its Rotation strategy in the Machine Editor: DWO for a control with dynamic work offsets, TWP for one with a tilted work plane command.</source>
+      <translation>{op}は傾斜した作業平面上にあり、マシン&apos;{machine}&apos;は回転をどのように処理するかを示しません。マシン エディタで回転戦略を設定します。動的作業オフセットを持つコントロールの場合は DWO、傾斜した作業平面コマンドを持つコントロールの場合は TWP です。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2363"/>
+      <source>{op} is on a tilted work plane, and this post-processor cannot emit the {strategy} strategy machine &apos;{machine}&apos; declares.</source>
+      <translation>{op}は傾斜した作業平面上にあり、このポストプロセッサは{strategy}戦略マシン&apos;{machine}&apos;宣言を発行できません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2526"/>
+      <source>{op} is on work plane &apos;{plane}&apos;, which machine &apos;{machine}&apos; cannot index to: {reason}. Its rotary limits are {limits}.</source>
+      <translation>{op}は作業平面&apos;{plane}&apos;上にありますが、このマシン&apos;{machine}&apos;は{reason}にインデックスを付けることができません。その回転限界は{limits}です。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="2569"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn).</source>
+      <translation>作業平面&apos;{plane}&apos;は、治具として&apos;{fixture}&apos;という名前を付けますが、これはワーク座標系 (G54-G59.9、または G54.1 Pn) ではありません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3711"/>
+      <source>The rotary axes move between operations and the Pre-Rotary Move property of machine &apos;{machine}&apos; is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</source>
+      <translation>回転軸は操作間で移動しますが、マシン&apos;{machine}&apos;の Pre-Rotary Move プロパティは空です。工具を部品から遠ざける移動を機械座標に入力します (例: G53 G0 Z0)。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3731"/>
+      <source>Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the DWO rotation strategy and its Post-Rotary Move property is empty. The control has to be told to recompute the work offset after the rotary axes move: put that command there (G54.2 P1 on a Fanuc, or the call to a macro that does it).</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3747"/>
+      <source>Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</source>
+      <translation type="unfinished">Machine &apos;{machine}&apos; uses the post transform rotation strategy: the path is rotated about the work offset&apos;s zero and the control applies no pivot offset. Set that zero ({fixtures}) on the rotary axis centerline: anywhere else the cuts land off by its distance from the axis.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3795"/>
+      <source>&apos;T# M6&apos; tool change and early tool prep are both enabled. Depending on the machine this may cause the wrong tool to be loaded</source>
+      <translation>&apos;T# M6&apos;工具交換と初期工具準備の両方が有効になります。マシンによっては、これにより間違ったツールがロードされる可能性があります</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3808"/>
+      <source>Machine &apos;{machine}&apos; uses Assert Tool Prep without Early Tool Prep. No tool prep commands will be written</source>
+      <translation>マシン&apos;{machine}&apos;は、早期ツール準備なしでアサート ツール準備を使用します。ツール準備コマンドは書き込まれません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3835"/>
+      <source>Work plane &apos;{plane}&apos; names &apos;{fixture}&apos; as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</source>
+      <translation>作業平面&apos;{plane}&apos;は、治具として&apos;{fixture}&apos;という名前を付けますが、これはワーク座標系 (G54-G59.9、または G54.1 Pn) ではありません。ポストはそれを拒否します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3847"/>
+      <source>Work plane &apos;{plane}&apos; selects {fixture}, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&apos;s selection wins.</source>
+      <translation>作業平面&apos;{plane}&apos;は{fixture}を選択します。これは、ジョブがプログラムを繰り返すフィクスチャの 一つでもあります。各繰り返し内では、平面&apos;の選択が優先されます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3992"/>
+      <source> (in the Custom op, uncheck Post Process Output, or put &apos;!&apos; in front of specific command)</source>
+      <translation> (カスタム操作では、ポストプロセス出力のチェックを外すか、特定のコマンドの前に&apos;!&apos;を置きます)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4342"/>
+      <source>S parameter is required for a tapping operation</source>
+      <translation>タップ操作にはSパラメータが必要です</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4350"/>
+      <source>S parameter must be &gt; 0 for a tapping operation</source>
+      <translation>タッピング操作の場合、S パラメータは&gt;0 である必要があります</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="4581"/>
+      <source>{op} is on a tilted work plane. Legacy post-processor &apos;{post}&apos; cannot position a rotary machine; select a post-processor of the current kind.</source>
+      <translation>{op}は傾斜した作業平面上にあります。従来のポストプロセッサ&apos;{post}&apos;は回転マシンの位置を決めることができません。現在の種類のポストプロセッサを選択します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="152"/>
+      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
+      <translation>回転軸が移動する前、G255 の前、およびフィーチャ座標系が G253 と位置合わせされる前に挿入される G コード。工具を部品から遠ざける動きをここに機械座標で入力します。 G53 G0 Z0 は工具を機械 Z ゼロまで持ち上げます。ここでは G28 を使用しないでください。コントロールは、その動的な作業オフセットを無視します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="158"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
+      <translation>回転軸が移動した後に挿入される G コード。 DWO ローテーション戦略では、ポストはこのブロックの前に G254 自体を書き込みます。通常は空です。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="166"/>
+      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
+      <translation>宣言されたフィーチャー座標系に沿ってスピンドルを指す線。空は G253 で、G268 で宣言された平面の回転軸を移動します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="183"/>
+      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
+      <translation>先頭の % マークの後に書かれる O の数値。ゼロ埋めされて 5 桁になります。 0 は O 行を書き込みません。制御は、プログラムがロードされるときに、この番号の下にプログラムをファイルします。 O09000 ～ O09999 はコントロールによって予約されています。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="191"/>
+      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
+      <translation>G4 および常駐の固定サイクルの P ワードをミリ秒の整数として書き込みます。 Haas は、小数点のない P をミリ秒として読み取り、小数点付きの P を秒として読み取ります。オフの場合、P は秒単位で小数点で書き込まれます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="199"/>
+      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
+      <translation>各 G84 または G74 ブロックの直前に独自のブロックに S&lt;rpm&gt;を書き込むと、制御はスピンドルと送りを同期させます。 Haas にはリジッドタップ モード ワードがありません。オフの場合、速度はサイクル ブロックに書き込まれます。どちらの場合も、送りはピッチと主軸速度の積になります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="211"/>
+      <source>Haas post processor</source>
+      <translation>Haas ポストプロセッサー</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="292"/>
+      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
+      <translation>{cmd}には、1 から{max}までのオフセット番号 P が必要です。 Haas には G154 P1 ～ P{max}があります</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/haas_post.py" line="325"/>
+      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
+      <translation>機械は傾斜作業平面戦略を宣言しますが、プログラムは工具長オフセットを書き込みません。 Haas では、G268 の前に G43 をアクティブにする必要があります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
+      <source>Marlin post processor</source>
+      <translation>マーリンポストプロセッサー</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
+      <source>Centroid post processor</source>
+      <translation>セントロイドポストプロセッサ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
+      <source>Grbl post processor</source>
+      <translation>Grblポストプロセッサ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
+      <source>Masso G3 post processor</source>
+      <translation>Masso G3 ポストプロセッサ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="114"/>
+      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
+      <translation>回転軸が移動する前、および傾斜した作業平面が G53.1 に合わせられる前に、G コードが挿入されます。工具を部品から遠ざける動きをここに機械座標で入れます。 G53 G0 Z0 は工具先端を機械 Z ゼロまで持ち上げます。 LinuxCNC プル リクエスト #4374 の運動学では、G53.5 G0 Z0 はヘッドが何をしていても Z スライドをパークします。空のままにすると、テーブルが回転する前にパーツをクリアすることができず、健全性チェックでそのように表示されます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="122"/>
+      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</source>
+      <translation type="unfinished">G-code inserted after the rotary axes have moved. Under the DWO rotation strategy this is where the work offset is recomputed for the new table angle: the call to the remap or O-word macro that does it. Under TWP and post transform it is usually empty.</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="131"/>
+      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
+      <translation>指定平面の‘法線方向&apos;に工具を向ける指令です。空欄の場合はG53.1を使用し、回転軸だけを動かして工具先端を旋回させます。G53.1 P1またはP2で二通りの姿勢から選択し、Q1でテーブルも動かします。G53.6では、工具中心点の位置を維持します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="141"/>
+      <source>Path Blending Mode</source>
+      <translation>パスブレンディングモード</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="148"/>
+      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
+      <translation>パス ブレンディング モード: EXACT_PATH (G61) は各点で停止、EXACT_STOP (G61.1) はパスの終点で停止、BLEND (G64) はスムーズなモーションを可能にします</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="154"/>
+      <source>Blend Tolerance</source>
+      <translation>ブレンド許容値</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
+      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
+      <translation>ブレンド モードの許容差 (P 値): 0 = 許容差なし (G64)、&gt;0 = 許容差 (G64 P-)、現在の単位で</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="169"/>
+      <source>Tilted work plane: kinematics select</source>
+      <translation>傾斜した作業平面: キネマティクスの選択</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="177"/>
+      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
+      <translation>ジョブが傾斜した作業平面上で操作を行う場合に、プリアンブルの後に出力される行。 G53.1 には、フレームがマシンを記述する運動学タイプが必要です。アイデンティティキネマティクスで始まる切り替え可能なモジュールでは、これが G12.1 P1 の目的です。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="184"/>
+      <source>LinuxCNC post processor</source>
+      <translation>LinuxCNCポストプロセッサ</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="105"/>
@@ -10638,51 +10763,6 @@ Spindle_Control: M3/M5 コマンドがそのまま出力されます。</transla
       <location filename="../../../Path/Post/scripts/generic_sheet_cutting_post.py" line="200"/>
       <source>Generic Sheet Cutting post processor</source>
       <translation>汎用シートカッティングポストプロセッサー</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="151"/>
-      <source>G-code inserted before the rotary axes move, before G255 and before a feature coordinate system is aligned to with G253. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool to machine Z zero. Do not use G28 here; the control ignores a dynamic work offset for it.</source>
-      <translation>回転軸が移動する前、G255 の前、およびフィーチャ座標系が G253 と位置合わせされる前に挿入される G コード。工具を部品から遠ざける動きをここに機械座標で入力します。 G53 G0 Z0 は工具を機械 Z ゼロまで持ち上げます。ここでは G28 を使用しないでください。コントロールは、その動的な作業オフセットを無視します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="157"/>
-      <source>G-code inserted after the rotary axes have moved. Under the DWO rotation strategy the post writes G254 itself, before this block. Usually empty.</source>
-      <translation>回転軸が移動した後に挿入される G コード。 DWO ローテーション戦略では、ポストはこのブロックの前に G254 自体を書き込みます。通常は空です。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="165"/>
-      <source>The line that points the spindle along a declared feature coordinate system. Empty is G253, which moves the rotary axes for the plane declared by G268.</source>
-      <translation>宣言されたフィーチャー座標系に沿ってスピンドルを指す線。空は G253 で、G268 で宣言された平面の回転軸を移動します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="182"/>
-      <source>The O number written after the leading % mark, zero-padded to 5 digits. 0 writes no O line. The control files the program under this number when it is loaded. O09000 to O09999 are reserved by the control.</source>
-      <translation>先頭の % マークの後に書かれる O の数値。ゼロ埋めされて 5 桁になります。 0 は O 行を書き込みません。制御は、プログラムがロードされるときに、この番号の下にプログラムをファイルします。 O09000 ～ O09999 はコントロールによって予約されています。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="190"/>
-      <source>Write the P word of G4 and of the dwelling canned cycles as an integer number of milliseconds. A Haas reads a P without a decimal point as milliseconds and one with a decimal point as seconds. Off, P is written in seconds with decimals.</source>
-      <translation>G4 および常駐の固定サイクルの P ワードをミリ秒の整数として書き込みます。 Haas は、小数点のない P をミリ秒として読み取り、小数点付きの P を秒として読み取ります。オフの場合、P は秒単位で小数点で書き込まれます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="198"/>
-      <source>Write S&lt;rpm&gt; in a block of its own immediately before every G84 or G74 block, so the control synchronises the spindle with the feed. A Haas has no rigid-tap mode word. Off, the speed is written on the cycle block. The feed is pitch times spindle speed in either case.</source>
-      <translation>各 G84 または G74 ブロックの直前に独自のブロックに S&lt;rpm&gt;を書き込むと、制御はスピンドルと送りを同期させます。 Haas にはリジッドタップ モード ワードがありません。オフの場合、速度はサイクル ブロックに書き込まれます。どちらの場合も、送りはピッチと主軸速度の積になります。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="210"/>
-      <source>Haas post processor</source>
-      <translation>Haas ポストプロセッサー</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="291"/>
-      <source>{cmd} needs an offset number P from 1 to {max}; a Haas has G154 P1 to P{max}</source>
-      <translation>{cmd}には、1 から{max}までのオフセット番号 P が必要です。 Haas には G154 P1 ～ P{max}があります</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/haas_post.py" line="324"/>
-      <source>The machine declares the tilted work plane strategy, but the program writes no tool length offset. A Haas needs G43 active before G268.</source>
-      <translation>機械は傾斜作業平面戦略を宣言しますが、プログラムは工具長オフセットを書き込みません。 Haas では、G268 の前に G43 をアクティブにする必要があります。</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/fanuc_post.py" line="126"/>
@@ -10819,31 +10899,6 @@ The feed is pitch times spindle speed in either case</source>
       <translation>&apos;{op}&apos;は{cmd}とタップしますが、主軸速度は指令しません。リジッドタッピング{mode}には 一つが必要です</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/masso_g3_post.py" line="61"/>
-      <source>Masso G3 post processor</source>
-      <translation>Masso G3 ポストプロセッサ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
-      <source>Mach3_Mach4 post processor</source>
-      <translation>Mach3_Mach4 ポストプロセッサ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/marlin_post.py" line="85"/>
-      <source>Marlin post processor</source>
-      <translation>マーリンポストプロセッサー</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
-      <source>Test post processor</source>
-      <translation>テストポストプロセッサ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/centroid_post.py" line="87"/>
-      <source>Centroid post processor</source>
-      <translation>セントロイドポストプロセッサ</translation>
-    </message>
-    <message>
       <location filename="../../../Path/Post/scripts/estlcam_post.py" line="81"/>
       <source>Use Alternative Tool Change</source>
       <translation>代替ツール変更を使用する</translation>
@@ -10857,41 +10912,6 @@ The feed is pitch times spindle speed in either case</source>
       <location filename="../../../Path/Post/scripts/estlcam_post.py" line="90"/>
       <source>Estlcam post processor</source>
       <translation>Estlcam ポストプロセッサ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/grbl_post.py" line="64"/>
-      <source>Grbl post processor</source>
-      <translation>Grblポストプロセッサ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
-      <source>Automatic Tool Changer</source>
-      <translation>自動ツールチェンジャー</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
-      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
-      <translation>機械に自動工具交換装置がある場合に有効にします。無効にすると、工具の交換は手動介入のために一時停止されます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
-      <source>Automatic Spindle Control</source>
-      <translation>自動主軸制御</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
-      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
-      <translation>機械に自動主軸速度制御機能がある場合に有効にします。無効にすると、スピンドル コマンドで手動調整を求めるプロンプトが表示されます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
-      <source>OpenSBP post processor for ShopBot controllers</source>
-      <translation>ShopBot コントローラー用の OpenSBP ポストプロセッサー</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
-      <source>Refactored SmoothieBoard post processor</source>
-      <translation>リファクタリングされた SmoothieBoard ポストプロセッサ</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/scripts/heidenhain_post.py" line="180"/>
@@ -10990,6 +11010,31 @@ The feed is pitch times spindle speed in either case</source>
       <translation>ハイデンハイン Klartext ポストプロセッサ</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="170"/>
+      <source>Automatic Tool Changer</source>
+      <translation>自動ツールチェンジャー</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="176"/>
+      <source>Enable if machine has automatic tool changer. If disabled, tool changes will pause for manual intervention.</source>
+      <translation>機械に自動工具交換装置がある場合に有効にします。無効にすると、工具の交換は手動介入のために一時停止されます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="182"/>
+      <source>Automatic Spindle Control</source>
+      <translation>自動主軸制御</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="188"/>
+      <source>Enable if machine has automatic spindle speed control. If disabled, spindle commands will prompt for manual adjustment.</source>
+      <translation>機械に自動主軸速度制御機能がある場合に有効にします。無効にすると、スピンドル コマンドで手動調整を求めるプロンプトが表示されます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/scripts/opensbp_post.py" line="195"/>
+      <source>OpenSBP post processor for ShopBot controllers</source>
+      <translation>ShopBot コントローラー用の OpenSBP ポストプロセッサー</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Post/scripts/dynapath_post.py" line="139"/>
       <source>Write G43 H&lt;tool&gt; after every tool change. A Delta applies the tool table&apos;s length with the T word; enable this only on a control set up for separate T and H codes.</source>
       <translation>工具を交換するたびに G43 H&lt;tool&gt;を書き込みます。デルタは、工具テーブル&apos;の長さを T ワードに適用します。これは、個別の T コードと H コードに対して設定されたコントロールでのみ有効になります。</translation>
@@ -11060,59 +11105,24 @@ The feed is pitch times spindle speed in either case</source>
       <translation>シーケンス番号は N{last}に達します。 Dynapath は N{max}で停止します。行番号をオフにするか、増分を下げるか、出力を分割してください。</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="108"/>
-      <source>G-code inserted before the rotary axes move, and before a tilted work plane is aligned to with G53.1. Put the moves that bring the tool clear of the part here, in machine coordinates: G53 G0 Z0 lifts the tool tip to machine Z zero; on the kinematics of LinuxCNC pull request #4374, G53.5 G0 Z0 parks the Z slide whatever the head is doing. Left empty, nothing clears the part before the table turns, and the sanity check says so.</source>
-      <translation>回転軸が移動する前、および傾斜した作業平面が G53.1 に合わせられる前に、G コードが挿入されます。工具を部品から遠ざける動きをここに機械座標で入れます。 G53 G0 Z0 は工具先端を機械 Z ゼロまで持ち上げます。 LinuxCNC プル リクエスト #4374 の運動学では、G53.5 G0 Z0 はヘッドが何をしていても Z スライドをパークします。空のままにすると、テーブルが回転する前にパーツをクリアすることができず、健全性チェックでそのように表示されます。</translation>
+      <location filename="../../../Path/Post/scripts/test_post.py" line="57"/>
+      <source>Test post processor</source>
+      <translation>テストポストプロセッサ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="117"/>
-      <source>The line that points the tool along a declared plane&apos;s normal. Empty is G53.1, which moves the rotaries alone and lets the tool tip swing: G53.1 P1 or P2 names which of the two poses, Q1 lets the table take part. G53.6 keeps the tool center point where it is instead.</source>
-      <translation>指定平面の‘法線方向&apos;に工具を向ける指令です。空欄の場合はG53.1を使用し、回転軸だけを動かして工具先端を旋回させます。G53.1 P1またはP2で二通りの姿勢から選択し、Q1でテーブルも動かします。G53.6では、工具中心点の位置を維持します。</translation>
+      <location filename="../../../Path/Post/scripts/mach3_mach4_post.py" line="59"/>
+      <source>Mach3_Mach4 post processor</source>
+      <translation>Mach3_Mach4 ポストプロセッサ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="127"/>
-      <source>Path Blending Mode</source>
-      <translation>パスブレンディングモード</translation>
+      <location filename="../../../Path/Post/scripts/smoothie_post.py" line="64"/>
+      <source>Refactored SmoothieBoard post processor</source>
+      <translation>リファクタリングされた SmoothieBoard ポストプロセッサ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="134"/>
-      <source>Path blending mode: EXACT_PATH (G61) stops at each point, EXACT_STOP (G61.1) stops at path ends, BLEND (G64) allows smooth motion</source>
-      <translation>パス ブレンディング モード: EXACT_PATH (G61) は各点で停止、EXACT_STOP (G61.1) はパスの終点で停止、BLEND (G64) はスムーズなモーションを可能にします</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="140"/>
-      <source>Blend Tolerance</source>
-      <translation>ブレンド許容値</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="149"/>
-      <source>Tolerance for BLEND mode (P value): 0 = no tolerance (G64), &gt;0 = tolerance (G64 P-), in current units</source>
-      <translation>ブレンド モードの許容差 (P 値): 0 = 許容差なし (G64)、&gt;0 = 許容差 (G64 P-)、現在の単位で</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="155"/>
-      <source>Tilted work plane: kinematics select</source>
-      <translation>傾斜した作業平面: キネマティクスの選択</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="163"/>
-      <source>A line emitted after the preamble when the job has an operation on a tilted work plane. G53.1 needs a kinematics type whose frames describe the machine; on a switchable module that starts in identity kinematics this is where G12.1 P1 goes.</source>
-      <translation>ジョブが傾斜した作業平面上で操作を行う場合に、プリアンブルの後に出力される行。 G53.1 には、フレームがマシンを記述する運動学タイプが必要です。アイデンティティキネマティクスで始まる切り替え可能なモジュールでは、これが G12.1 P1 の目的です。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/scripts/linuxcnc_post.py" line="170"/>
-      <source>LinuxCNC post processor</source>
-      <translation>LinuxCNCポストプロセッサ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Base/Generator/leadinout.py" line="950"/>
-      <source>Exceeded length in cutTravelEnd</source>
-      <translation>CutTravelEnd で長さを超えました</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Base/Generator/leadinout.py" line="971"/>
-      <source>Exceeded length in cutTravelBegin</source>
-      <translation>カットトラベル開始で長さを超えました</translation>
+      <location filename="../../../Path/Tool/toolbit/models/taperedballnose.py" line="53"/>
+      <source>{diameter} tip, {taper_angle} taper, {flutes}-flute tapered ball nose, {cutting_edge_height} cutting edge</source>
+      <translation>{diameter}チップ、{taper_angle}テーパー、{flutes}- フルートテーパーボールノーズ、{cutting_edge_height}切れ刃</translation>
     </message>
   </context>
   <context>
@@ -11795,12 +11805,12 @@ Allowed selection only from one model:
   <context>
     <name>CAM_Vcarve</name>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="685"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="693"/>
       <source>VCarve requires an engraving cutter with a cutting edge angle</source>
       <translation>VCarveには切込み角を持つ彫刻加工カッターが必要です</translation>
     </message>
     <message>
-      <location filename="../../../Path/Op/Vcarve.py" line="691"/>
+      <location filename="../../../Path/Op/Vcarve.py" line="699"/>
       <source>Engraver cutting edge angle must be &lt; 180 degrees.</source>
       <translation>彫刻加工の切込み角は180度未満でなければなりません。</translation>
     </message>
@@ -12039,25 +12049,15 @@ Several operations can be used with identical tool controller and coolant mode</
       <translation>選択したジョブを後処理します</translation>
     </message>
     <message>
+      <location filename="../../../Path/Post/Command.py" line="212"/>
+      <source>Post process not executed. Job not defined</source>
+      <translation type="unfinished">Post process not executed. Job not defined</translation>
+    </message>
+    <message>
       <location filename="../../../Path/Main/Gui/Job.py" line="1542"/>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="176"/>
       <source>(Legacy post-processor)</source>
       <translation>(レガシーポストプロセッサー)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3415"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
-      <translation>&apos;{}&apos;は、機械の最小値{}rpm を下回る主軸速度{}rpm を指令します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3427"/>
-      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
-      <translation>&apos;{}&apos;は、機械の最大値{}rpm を上回る主軸速度{}rpm を指令します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Processor.py" line="3451"/>
-      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
-      <translation>機械に{}個のツールヘッドが定義されているため、それぞれの主軸回転速度の上限は確認されませんでした</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Utils.py" line="197"/>
@@ -12065,6 +12065,21 @@ Several operations can be used with identical tool controller and coolant mode</
 </source>
       <translation>%T、%t、%W、および %O 置換は、分割出力のセクションに名前を付けます。ジョブは出力を分割していないため、無視されます。
 </translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3612"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, below the machine minimum of {} rpm</source>
+      <translation>&apos;{}&apos;は、機械の最小値{}rpm を下回る主軸速度{}rpm を指令します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3624"/>
+      <source>&apos;{}&apos; commands spindle speed {} rpm, above the machine maximum of {} rpm</source>
+      <translation>&apos;{}&apos;は、機械の最大値{}rpm を上回る主軸速度{}rpm を指令します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Processor.py" line="3648"/>
+      <source>Machine defines {} toolheads; spindle speed was not checked against their limits</source>
+      <translation>機械に{}個のツールヘッドが定義されているため、それぞれの主軸回転速度の上限は確認されませんでした</translation>
     </message>
     <message>
       <location filename="../../../Path/Post/Gui/DlgPostProcess.py" line="127"/>
@@ -12595,79 +12610,79 @@ Tool number for {}:</source>
   <context>
     <name>ToolBitShape</name>
     <message>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="46"/>
       <location filename="../../../Path/Tool/shape/models/custom.py" line="42"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="34"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="46"/>
       <source>Cutting edge height</source>
       <translation>切れ刃高さ</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/custom.py" line="46"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/endmill.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/drill.py" line="36"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="38"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="40"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="50"/>
       <source>Diameter</source>
       <translation>直径</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="44"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
-      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="42"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/tap.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="40"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="48"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="52"/>
       <source>Flutes</source>
       <translation>溝</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
-      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="58"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/dovetail.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="54"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="46"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="44"/>
+      <location filename="../../../Path/Tool/shape/models/bullnose.py" line="56"/>
       <source>Overall tool length</source>
       <translation>ツール全体長さ</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
-      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
       <location filename="../../../Path/Tool/shape/models/threadmill.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
+      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/dovetail.py" line="68"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/ballend.py" line="52"/>
-      <location filename="../../../Path/Tool/shape/models/slittingsaw.py" line="60"/>
+      <location filename="../../../Path/Tool/shape/models/radius.py" line="56"/>
       <location filename="../../../Path/Tool/shape/models/taperedballnose.py" line="50"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/reamer.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/bullnose.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="62"/>
       <source>Shank diameter</source>
       <translation>シャンクの直径</translation>
     </message>
@@ -12677,15 +12692,15 @@ Tool number for {}:</source>
       <translation>ボールエンド</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <location filename="../../../Path/Tool/shape/models/chamfer.py" line="42"/>
+      <location filename="../../../Path/Tool/shape/models/vbit.py" line="36"/>
       <source>Cutting edge angle</source>
       <translation>切込み角</translation>
     </message>
     <message>
+      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
       <location filename="../../../Path/Tool/shape/models/radius.py" line="60"/>
       <location filename="../../../Path/Tool/shape/models/vbit.py" line="60"/>
-      <location filename="../../../Path/Tool/shape/models/chamfer.py" line="66"/>
       <source>Tip diameter</source>
       <translation>先端の直径</translation>
     </message>
@@ -12744,8 +12759,8 @@ Tool number for {}:</source>
       <translation>ダブテール</translation>
     </message>
     <message>
-      <location filename="../../../Path/Tool/shape/models/drill.py" line="48"/>
       <location filename="../../../Path/Tool/shape/models/tap.py" line="56"/>
+      <location filename="../../../Path/Tool/shape/models/drill.py" line="48"/>
       <source>Tip angle</source>
       <translation>先端角度</translation>
     </message>
@@ -12873,8 +12888,8 @@ Tool number for {}:</source>
   <context>
     <name>ToolBitToolBitShapeShapeEndMill</name>
     <message>
-      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <location filename="../../../Path/Tool/shape/models/endmill.py" line="52"/>
+      <location filename="../../../Path/Tool/shape/models/custom.py" line="58"/>
       <source>Shank diameter</source>
       <translation>シャフトの直径</translation>
     </message>
@@ -13100,1758 +13115,6 @@ Tool number for {}:</source>
       <location filename="../../../PathSimulator/AppGL/GuiDisplay.cpp" line="99"/>
       <source>x%1</source>
       <translation>×%1</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SimulatorGL</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
-      <source>CAM Simulator</source>
-      <translation>CAMシミュレーター</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
-      <source>Simulates G-code on stock</source>
-      <translation>ストックに対するGコードをシミュレート</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_QuickValidate</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
-      <source>Quick Validate</source>
-      <translation>簡易検証</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
-      <source>Validates the CAM job for common issues without generating a full report</source>
-      <translation>完全なレポートを生成せずに一般的な問題についてCAMジョブを検証</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Workplane</name>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
-      <source>Work Plane</source>
-      <translation>作業平面</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
-      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
-      <translation>選択平面またはジョブ原点から名前付き作業平面を作成します。工程は1つの作業平面を共有できます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
-      <source>Name</source>
-      <translation>名前</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PlanarSurface</name>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
-      <source>This operation requires OpenCamLib to be installed.</source>
-      <translation>この工程ではOpenCamLibをインストールする必要があります。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
-      <source>Surface Scan</source>
-      <translation>表面スキャン</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
-      <source>Waterline</source>
-      <translation>ウォーターライン</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
-      <source>Z-Level Hybrid</source>
-      <translation>Zレベルハイブリッド</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
-      <source>BaseBoundBox</source>
-      <translation>ベースバウンディングボックス</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
-      <source>Stock</source>
-      <translation>ストック</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
-      <source>Center of Boundary</source>
-      <translation>境界の中心</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
-      <source>Custom</source>
-      <translation>カスタム</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
-      <source>Conventional</source>
-      <translation>従来型</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
-      <source>Climb</source>
-      <translation>クライム</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
-      <source>Line</source>
-      <translation>直線</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
-      <source>ZigZag</source>
-      <translation>ジグザグ線</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
-      <source>Circular</source>
-      <translation>円形</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
-      <source>CircularZigZag</source>
-      <translation>円形ジグザグ線</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
-      <source>Spiral</source>
-      <translation>渦巻</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
-      <source>Offset</source>
-      <translation>オフセット</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
-      <source>None</source>
-      <translation>なし</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
-      <source>Adaptive</source>
-      <translation>自動</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
-      <source>Grid</source>
-      <translation>グリッド</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
-      <source>Single-pass</source>
-      <translation>単一パス</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
-      <source>Multi-pass</source>
-      <translation>マルチパス</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
-      <source>Standard</source>
-      <translation>標準</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
-      <source>High</source>
-      <translation>高</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
-      <source>Very High</source>
-      <translation>非常に高い</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
-      <source>Ultra</source>
-      <translation>ウルトラ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
-      <source>Collectively</source>
-      <translation>総合</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
-      <source>Individually</source>
-      <translation>個別</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
-      <source>First</source>
-      <translation>第1</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
-      <source>Last</source>
-      <translation>最後</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
-      <source>Only</source>
-      <translation>のみ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
-      <source>Very Low</source>
-      <translation>非常に低い</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
-      <source>Low</source>
-      <translation>低</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
-      <source>Mesh base objects are not supported with a rotated Workplane.</source>
-      <translation>メッシュ ベース オブジェクトは、回転されたワークプレーンではサポートされません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
-      <source>No JOB</source>
-      <translation>ジョブがありません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
-      <source>Error creating OCL cutter from tool parameters.</source>
-      <translation>ツール パラメータから OCL カッターを作成中にエラーが発生しました。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
-      <source>Planar Surface</source>
-      <translation>平面</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
-      <source>Creates a Planar Surface operation from a model</source>
-      <translation>モデルから平面工程を作成</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_Flute</name>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="293"/>
-      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
-</source>
-      <translation>フェースは V 溝の単一の壁のように見えます (その中心線はフェースのエッジと一致します)。溝の両方の壁を選択するか、谷のエッジを直接選択します。
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="601"/>
-      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
-</source>
-      <translation>CAM_Flute: 工具直径 ({}) が溝幅 ({}) を超えています - パスがオーバーカットされる可能性があります。
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="630"/>
-      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
-</source>
-      <translation>CAM_Flute: V ビットの半角 ({:.1f}°) が溝の半角 ({:.1f}°) を超えています - 側面が深さに達する前に壁に接触する可能性があります。
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="950"/>
-      <source>Selected edges do not form a single connected wire.
-</source>
-      <translation>選択したエッジは単一の接続されたワイヤを形成しません。
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1760"/>
-      <location filename="../../../Path/Op/Flute.py" line="1853"/>
-      <source>No depth to cut for: {}
-</source>
-      <translation>切削する深さがありません:{}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1790"/>
-      <source>No passes computed for: {}
-</source>
-      <translation>計算されたパスはありません:{}
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="1998"/>
-      <source>No base geometry selected for Flute operation.
-</source>
-      <translation>フルート操作用の基準ジオメトリが選択されていません。
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2005"/>
-      <source>StepDown must be greater than zero.
-</source>
-      <translation>StepDown はゼロより大きくなければなりません。
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2038"/>
-      <source>No valid faces or edges found in base geometry.
-</source>
-      <translation>基本ジオメトリに有効な面またはエッジが見つかりません。
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Flute.py" line="2127"/>
-      <source>Could not determine centerline for: {}
-</source>
-      <translation>{}の中心線を特定できませんでした
-</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
-      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
-      <translation>このセグメント&apos;の方向を強制的に反転します (2D ワイヤのみ)。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
-      <source>Flute</source>
-      <translation>フルート</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
-      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
-
-For a 3D face (or pair of faces forming a V-bottom), the path follows
-the face centerline.  For a flat (2D) wire, the path follows the wire
-itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
-Both cases step down in multiple passes to final depth.
-
-Supported tool types: flat, bull-nose, V-bit.</source>
-      <translation>選択した底面またはフラット ワイヤからランピング フルート ツールパスを作成します。
-
-3D 面 (または V 底を形成する面のペア) の場合、パスは次のようになります。
-顔の中心線。  フラット (2D) ワイヤーの場合、パスはワイヤーに従います。
-フルーティング/ランプ タイプ設定によって形成された Z ランプを備えたそれ自体。
-どちらの場合も、最終的な深さまで複数のパスでステップダウンします。
-
-サポートされている工具タイプ: フラット、ブルノーズ、V ビット。</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MillFacing</name>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
-      <source>New property added to</source>
-      <translation>追加される新規プロパティ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
-      <source>Check default value(s).</source>
-      <translation>デフォルト値をチェック</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
-      <source>Climb</source>
-      <translation>クライム</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
-      <source>Conventional</source>
-      <translation>従来型</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
-      <source>ZigZag</source>
-      <translation>ジグザグ線</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
-      <source>Bidirectional</source>
-      <translation>双方向</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
-      <source>Directional</source>
-      <translation>一方向</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
-      <source>Spiral Circular</source>
-      <translation>スパイラル円形</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
-      <source>Spiral Rectangular</source>
-      <translation>スパイラル長方形</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
-      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
-      <translation>%s: 空のツールパスを生成しています。延長量と工具径を確認してください。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
-      <source>Mill Facing</source>
-      <translation>ミルフェーシング</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
-      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
-      <translation>素材の上面を加工するための正面フライス加工工程を作成します</translation>
-    </message>
-  </context>
-  <context>
-    <name>Waterline</name>
-    <message>
-      <location filename="../../../Path/Op/Waterline.py" line="1399"/>
-      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
-      <translation>: モデル&apos;の上部のステップの下のステップは、面のみを処理するものになります。</translation>
-    </message>
-  </context>
-  <context>
-    <name>Pocket_Shape</name>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
-      <source>Pocket_Shape can not process open wire.
-You can enable feature Close Open Path</source>
-      <translation>Pocket_Shape はオープン ワイヤーを処理できません。
-開いたパスを閉じる機能を有効にすることができます</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
-      <source>Processing vertical faces was failed</source>
-      <translation>垂直面の処理に失敗しました</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
-      <source>Processing vertical faces was failed.
-You can enable feature Close Open Path</source>
-      <translation>垂直面の処理に失敗しました。
-開いたパスを閉じる機能を有効にすることができます</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_RotarySurface</name>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="112"/>
-      <source>New property added to</source>
-      <translation>追加される新規プロパティ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="114"/>
-      <source>Check default value(s).</source>
-      <translation>デフォルト値をチェック</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
-      <source>Climb</source>
-      <translation>クライム</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
-      <source>Conventional</source>
-      <translation>従来型</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
-      <source>Spiral</source>
-      <translation>渦巻</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
-      <source>Parallel</source>
-      <translation>平行</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
-      <source>Rings</source>
-      <translation>円環</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
-      <source>Surface Speed</source>
-      <translation>表面速度</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
-      <source>Axial Only</source>
-      <translation>軸方向のみ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
-      <source>Rotary Surface</source>
-      <translation>回転面</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
-      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
-      <translation>単一ロータリーに取り付けられた部品の連続 4 軸ロータリー表面仕上げ。</translation>
-    </message>
-  </context>
-  <context>
-    <name>PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
-      <source>Tool controller not selected for operation %s</source>
-      <translation>ツール コントローラが操作%sに選択されていません</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PathShape</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
-      <source>Path from Shape</source>
-      <translation>シェイプからパス</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
-      <source>Creates path from selected shapes with tool controller</source>
-      <translation>ツールコントローラーで選択した形状からパスを作成</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_SetStartPoint</name>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
-      <source>Start Point Selection</source>
-      <translation>開始点の選択</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
-      <source>Selects the start point</source>
-      <translation>開始点を選択します</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_ToolBitDock</name>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
-      <source>Add Toolbit…</source>
-      <translation>ツールビットを追加…</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
-      <source>Opens the toolbit selection dialog</source>
-      <translation>ツールビット選択ダイアログを開く</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_FeedsSpeeds</name>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
-      <source>Suggest Feeds &amp; Speeds</source>
-      <translation>フィードと速度を提案</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
-      <source>(no tool)</source>
-      <translation>(工具なし)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
-      <source>Tool:</source>
-      <translation>ツール:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>(none — generic resolution)</source>
-      <translation>(なし - 一般的な解決策)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
-      <source>Material:</source>
-      <translation>材料:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
-      <source>(any)</source>
-      <translation>(どれでも)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
-      <source>Op type:</source>
-      <translation>操作タイプ:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
-      <source>Apply preset:</source>
-      <translation>プリセットを適用:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
-      <source>Suggestion</source>
-      <translation>提案</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
-      <source>Source:</source>
-      <translation>出典:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
-      <source>Confidence:</source>
-      <translation>自信:</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
-      <source>Current</source>
-      <translation>現在の</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
-      <source>Suggested</source>
-      <translation>提案された</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
-      <source>Δ</source>
-      <translation>Δ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
-      <source>Auto (use resolver)</source>
-      <translation>自動 (リゾルバを使用)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
-      <source>No suggestion available</source>
-      <translation>利用可能な提案はありません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
-      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
-      <translation>このツールには一致するプリセットがありません。ライブラリからツールを開いてプリセットを追加します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
-      <source>Choose material</source>
-      <translation>素材を選ぶ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
-      <source>e.g. &apos;Aluminum aggressive&apos;</source>
-      <translation>例:&apos;アグレッシブなアルミニウム&apos;</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
-      <source>(none)</source>
-      <translation>(なし)</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
-      <source>Name required</source>
-      <translation>名前は必須です</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
-      <source>Give the preset a name.</source>
-      <translation>プリセットに名前を付けます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
-      <source>Duplicate preset</source>
-      <translation>プリセットの複製</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
-      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
-      <translation>このツールには、このマテリアルと操作タイプ用の&apos;%s&apos;という名前のプリセットがすでにあります。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
-      <source>Name</source>
-      <translation>名前</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
-      <source>Material</source>
-      <translation>マテリアル</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
-      <source>Op type</source>
-      <translation>オペタイプ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
-      <source>Surface speed</source>
-      <translation>表面速度</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
-      <source>Chipload</source>
-      <translation>一刃当たりの送り</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
-      <source>Notes</source>
-      <translation>メモ</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
-      <source>Add preset</source>
-      <translation>プリセットの追加</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
-      <source>Edit</source>
-      <translation>編集</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
-      <source>Copy</source>
-      <translation>コピー</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
-      <source>Delete</source>
-      <translation>削除</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
-      <source>(any material)</source>
-      <translation>(どんな素材でも)</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_PostSelected</name>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="356"/>
-      <source>Post Process Selected</source>
-      <translation>ポストプロセスが選択されました</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Post/Command.py" line="360"/>
-      <source>Post Processes the selected operations</source>
-      <translation>選択した操作を後処理します</translation>
-    </message>
-  </context>
-  <context>
-    <name>MirrorDressup</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
-      <source>No base operation</source>
-      <translation>基本操作なし</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>ベース オブジェクト&apos;%s&apos;は Path::Feature から派生していません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>空のパスを使用した基本操作&apos;%s&apos;</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupMirror</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
-      <source>Mirror</source>
-      <translation>鏡像</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
-      <source>Creates mirror of a selected path</source>
-      <translation>選択したパスの鏡像を作成</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
-      <source>The selected object is not a path</source>
-      <translation>選択されたオブジェクトはパスではありません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
-      <source>Select a profile object</source>
-      <translation>プロファイルオブジェクトを選択してください。</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPathBoundary2</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
-      <source>Boundary model missing</source>
-      <translation>境界モデルがありません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
-      <source>Boundary has no shape</source>
-      <translation>境界には形がない</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
-      <source>Boundary shape is not a solid</source>
-      <translation>境界形状は立体ではありません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
-      <source>No path with such boundary</source>
-      <translation>そのような境界のあるパスはありません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
-      <source>The selected object is not a path</source>
-      <translation>選択されたオブジェクトはパスではありません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
-      <source>Select a profile object</source>
-      <translation>プロファイルオブジェクトを選択してください。</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
-      <source>Boundary2</source>
-      <translation>境界その二</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
-      <source>Creates a boundary dress-up from a selected toolpath</source>
-      <translation>選択したツールパスから境界ドレスアップを作成</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_DressupPlungeMilling</name>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
-      <source>No base operation</source>
-      <translation>基本操作なし</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
-      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
-      <translation>ベース オブジェクト&apos;%s&apos;は Path::Feature から派生していません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
-      <source>Base operation &apos;%s&apos; with empty path</source>
-      <translation>空のパスを使用した基本操作&apos;%s&apos;</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
-      <source>Negative or zero stepover</source>
-      <translation>負のステップオーバーまたはゼロステップオーバー</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
-      <source>Plunge Milling</source>
-      <translation>プランジフライス加工</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
-      <source>Creates plunge milling for a selected path</source>
-      <translation>選択したパスにプランジ加工を作成します</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
-      <source>The selected object is not a path</source>
-      <translation>選択されたオブジェクトはパスではありません</translation>
-    </message>
-    <message>
-      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
-      <source>Select a profile object</source>
-      <translation>プロファイルオブジェクトを選択してください。</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineImport</name>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
-      <source>Imported:</source>
-      <translation>インポート:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
-      <source>Assumed (please review):</source>
-      <translation>想定 (確認してください):</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
-      <source>Not imported:</source>
-      <translation>インポートされていません:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
-      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
-      <translation>回転軸は{label}構成として配線されます。プローブには回転取り付けについては記載されていません。役割とチェーンの順序を確認します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
-      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
-      <translation>回転軸{letter}をテーブルロータリーとします。その役割を見直してください。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
-      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
-      <translation>回転軸{letters}には既定のチェーン配線がありません。エディターで役割と親を割り当てます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
-      <source>Imported from MTConnect probe</source>
-      <translation>MTConnect プローブからインポート</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
-      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
-      <translation>直線コンポーネント&apos;{name}&apos;は認識された軸ではありません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
-      <source>Linear axis {letter}{detail}</source>
-      <translation>直線軸{letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
-      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
-      <translation>回転部品&apos;{name}&apos;は A/B/C 軸でも主軸でもありません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
-      <source>Rotary axis {letter}{detail}</source>
-      <translation>回転軸{letter}{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
-      <source>Spindle{detail}</source>
-      <translation>スピンドル{detail}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
-      <source>Additional spindles found; only the first was imported.</source>
-      <translation>追加のスピンドルが見つかりました。最初のものだけがインポートされました。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
-      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
-      <translation>プローブによってスピンドルが記述されていません。既定の回転ツールヘッドが追加されました。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
-      <source>Axis velocities are not published by this machine; defaults were used.</source>
-      <translation>軸速度はこのマシンでは公開されません。既定が使用されました。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
-      <source>Import assumptions:</source>
-      <translation>インポートの前提条件:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
-      <source>Only http and https URLs are supported.</source>
-      <translation>対応するURLはhttpとhttpsのみです。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
-      <source>Import Machine from MTConnect</source>
-      <translation>MTConnectからマシンをインポート</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
-      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
-      <translation>マシン&apos;の MTConnect エージェント (http://machine:5000/probeなど) の URL を入力するか、保存されたプローブ XML ファイルを選択します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
-      <source>Select a probe XML file</source>
-      <translation>プローブ XML ファイルを選択します</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
-      <source>Import</source>
-      <translation>インポート</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
-      <source>Select Probe XML File</source>
-      <translation>プローブ XML ファイルの選択</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
-      <source>XML files (*.xml);;All files (*)</source>
-      <translation>XML ファイル (*.xml);;すべてのファイル (*)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
-      <source>Select Device</source>
-      <translation>デバイスの選択</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
-      <source>This agent describes several machines:</source>
-      <translation>このエージェントはいくつかのマシンについて説明します。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
-      <source>Import Failed</source>
-      <translation>インポートに失敗しました</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
-      <source>Machine Imported</source>
-      <translation>マシンがインポートされました</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
-      <source>The machine was imported. Review it in the editor.
-
-{summary}</source>
-      <translation>機械は輸入されました。エディターで確認してください。
-
-{summary}</translation>
-    </message>
-  </context>
-  <context>
-    <name>CAM_MachineEditor</name>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
-      <source>Main Options</source>
-      <translation>主なオプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
-      <source>Metric</source>
-      <translation>メートル法</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
-      <source>Imperial</source>
-      <translation>帝国単位</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1154"/>
-      <source>Units</source>
-      <translation>単位</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
-      <source>Output Header</source>
-      <translation>出力ヘッダー</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
-      <source>Output Tool Length Offset (G43)</source>
-      <translation>出力工具長オフセット(G43)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
-      <source>Enable Remote Posting</source>
-      <translation>リモート投稿を有効にする</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
-      <source>Header Options</source>
-      <translation>ヘッダーオプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
-      <source>Comment Options</source>
-      <translation>コメントオプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
-      <source>Formatting Options</source>
-      <translation>書式オプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
-      <source>Precision Options</source>
-      <translation>精度オプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
-      <source>Duplicate Output Options</source>
-      <translation>重複出力オプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
-      <source>Processing Options</source>
-      <translation>処理オプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
-      <source>Include Blank Lines</source>
-      <translation>空白行を含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
-      <source>Path Labels</source>
-      <translation>パスラベル</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
-      <source>Include Machine Name</source>
-      <translation>マシン名を含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
-      <source>Output Duplicate Axis Values</source>
-      <translation>重複した軸の値を出力</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
-      <source>Adaptive Output</source>
-      <translation>適応出力</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
-      <source>Axis Precision</source>
-      <translation>軸の精度</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
-      <source>Feed Precision</source>
-      <translation>フィードの精度</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
-      <source>Toolhead Decimals</source>
-      <translation>ツールヘッドの小数点</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
-      <source>Comment Symbol</source>
-      <translation>コメント記号</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
-      <source>Modal Output (Suppress Repeats)</source>
-      <translation>モーダル出力 (繰り返しの抑制)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
-      <source>Translate Drill Cycles</source>
-      <translation>ドリルサイクルの変換</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
-      <source>Translate Rapid Moves</source>
-      <translation>素早い動きを翻訳する</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
-      <source>Split Arcs</source>
-      <translation>分割アーク</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
-      <source>XY Before Z After Tool Change</source>
-      <translation>XY 前 Z 工具交換後</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
-      <source>Show Editor After Generation</source>
-      <translation>生成後にエディターを表示</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
-      <source>List Tools in Preamble</source>
-      <translation>プリアンブルにツールをリストする</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
-      <source>Show Machine Units</source>
-      <translation>マシンユニットを表示</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
-      <source>Show Operation Labels</source>
-      <translation>操作ラベルを表示</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
-      <source>Output T Before M6</source>
-      <translation>M6 の前の出力 T</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
-      <source>Chipbreaking Amount (mm)</source>
-      <translation>切りくず分断量(mm)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
-      <source>Toolhead Wait Time (seconds)</source>
-      <translation>ツールヘッドの待機時間 (秒)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
-      <source>Post Processor</source>
-      <translation>ポストプロセッサー</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
-      <source>Post Processor Arguments</source>
-      <translation>ポストプロセッサの引数</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
-      <source>Use Tool Length Offset</source>
-      <translation>工具長オフセットを使用</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
-      <source>Stop Toolhead for Tool Change</source>
-      <translation>工具交換のためにツールヘッドを停止します</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
-      <source>Enable Coolant</source>
-      <translation>クーラントを有効にする</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
-      <source>Enable Machine-Specific Commands</source>
-      <translation>マシン固有のコマンドを有効にする</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
-      <source>Output Units</source>
-      <translation>出力ユニット</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
-      <source>Include Date</source>
-      <translation>日付を含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
-      <source>Include Description</source>
-      <translation>説明を含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
-      <source>Include Document Name</source>
-      <translation>ドキュメント名を含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
-      <source>Include Project File</source>
-      <translation>プロジェクトファイルを含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
-      <source>Include Units</source>
-      <translation>単位を含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
-      <source>Include Tool List</source>
-      <translation>ツールリストを含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
-      <source>Include Fixture List</source>
-      <translation>フィクスチャーリストを含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
-      <source>Enable Comments</source>
-      <translation>コメントを有効にする</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
-      <source>Include Operation Labels</source>
-      <translation>操作ラベルを含める</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
-      <source>Output bCNC Comments</source>
-      <translation>bCNC コメントの出力</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
-      <source>Line Numbers</source>
-      <translation>行番号</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
-      <source>Line Number Start</source>
-      <translation>行番号の開始</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
-      <source>Line Number Prefix</source>
-      <translation>行番号プレフィックス</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
-      <source>Line Increment</source>
-      <translation>行の増分</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
-      <source>Command Space</source>
-      <translation>コマンドスペース</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
-      <source>End of Line Chars</source>
-      <translation>行末文字</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
-      <source>Toolhead Precision</source>
-      <translation>ツールヘッドの精度</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
-      <source>Duplicate Commands</source>
-      <translation>重複したコマンド</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
-      <source>Duplicate Parameters</source>
-      <translation>重複したパラメータ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1163"/>
-      <source>Kinematics</source>
-      <translation>運動学</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
-      <source>Base Frame</source>
-      <translation>ベースフレーム</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
-      <source>Origin</source>
-      <translation>原点</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
-      <source>Orientation Quaternion</source>
-      <translation>方向クォータニオン</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
-      <source>TCP Supported</source>
-      <translation>TCP対応</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1203"/>
-      <source>Rotation Strategy</source>
-      <translation>ローテーション戦略</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
-      <source>Kinematics Notes</source>
-      <translation>運動学に関するメモ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1357"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1506"/>
-      <source>Role</source>
-      <translation>役割</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
-      <source>Parent Axis</source>
-      <translation>親軸</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1381"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1530"/>
-      <source>Sequence</source>
-      <translation>シーケンス</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1468"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1610"/>
-      <source>Joint Origin</source>
-      <translation>ジョイント原点</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
-      <source>Joint Axis</source>
-      <translation>関節軸</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1623"/>
-      <source>Solution Preference</source>
-      <translation>ソリューションの好み</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1631"/>
-      <source>Allow Flip</source>
-      <translation>反転を許可</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1653"/>
-      <source>Wrap Strategy</source>
-      <translation>ラップ戦略</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="395"/>
-      <source>Custom Machine</source>
-      <translation>カスタムマシン</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="400"/>
-      <source>2-Axis Lathe (X, Z)</source>
-      <translation>2軸旋盤（X、Z）</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="405"/>
-      <source>3-Axis Mill (XYZ)</source>
-      <translation>3軸ミル(XYZ)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="410"/>
-      <source>4-Axis Mill (XYZ + A)</source>
-      <translation>4軸ミル(XYZ+A)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="415"/>
-      <source>4-Axis Mill (XYZ + B)</source>
-      <translation>4軸ミル(XYZ+B)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="420"/>
-      <source>5-Axis Mill (XYZ + A, C)</source>
-      <translation>5軸ミル(XYZ+A、C)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="425"/>
-      <source>5-Axis Mill (XYZ + B, C)</source>
-      <translation>5軸ミル（XYZ＋B、C）</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="466"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="681"/>
-      <source>Machine Editor</source>
-      <translation>マシンエディター</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="482"/>
-      <source>Machine</source>
-      <translation>マシン</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="487"/>
-      <source>Toolheads</source>
-      <translation>ツールヘッド</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="492"/>
-      <source>Postprocessor</source>
-      <translation>ポストプロセッサー</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="497"/>
-      <source>Options</source>
-      <translation>オプション</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="524"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2450"/>
-      <source>Edit as Text</source>
-      <translation>テキストとして編集</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="528"/>
-      <source>Validate</source>
-      <translation>検証</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="535"/>
-      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
-      <translation>このマシンに、ロードを停止したり、設定を自動的に削除したりする問題がないかどうかを確認してください</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="545"/>
-      <source>Save</source>
-      <translation>保存</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="548"/>
-      <source>Close</source>
-      <translation>閉じる</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="850"/>
-      <source>Remove Toolhead</source>
-      <translation>ツールヘッドの削除</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="851"/>
-      <source>Remove toolhead? This action cannot be undone.</source>
-      <translation>ツールヘッドを削除しますか?この操作は元に戻すことができません。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="910"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1044"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1127"/>
-      <source>Custom</source>
-      <translation>カスタム</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="958"/>
-      <source>Community-maintained machine definitions are available in the Machines addon.</source>
-      <translation>コミュニティが管理するマシン定義は、マシン アドオンで利用できます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="959"/>
-      <source>Open Addon Manager</source>
-      <translation>アドオンマネージャーを開く</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="960"/>
-      <source>Do not show again</source>
-      <translation>今後表示しない</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1052"/>
-      <source>Template Load Error</source>
-      <translation>テンプレートロードエラー</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1053"/>
-      <source>Could not load template</source>
-      <translation>テンプレートを読み込めませんでした</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1110"/>
-      <source>Name</source>
-      <translation>名前</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1133"/>
-      <source>Load settings from an existing machine template</source>
-      <translation>既存のマシンテンプレートから設定をロードする</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1134"/>
-      <source>Template</source>
-      <translation>テンプレート</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1144"/>
-      <source>Manufacturer</source>
-      <translation>メーカー</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1148"/>
-      <source>Description</source>
-      <translation>説明</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1160"/>
-      <source>Type</source>
-      <translation>タイプ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
-      <source>Not declared</source>
-      <translation>宣言されていない</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1179"/>
-      <source>Dynamic work offset (DWO)</source>
-      <translation>動的ワークオフセット (DWO)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1180"/>
-      <source>Tilted work plane (TWP)</source>
-      <translation>傾斜作業平面 (TWP)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1183"/>
-      <source>Post transform (not available yet)</source>
-      <translation>変換後 (まだ利用できません)</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
-      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
-      <translation>コントロールが傾斜した作業平面上で操作を実行する方法。 DWO: ポストは回転軸を指令し、コントロールはそのピボット オフセットを適用します。 TWP: ポストは平面を宣言し、コントロールは回転軸を位置決めします。回転軸を持ち、戦略のないマシンでは、そのような操作を実行できません。飛行機が宣言されるコマンドはポストプロセッサーから来ます。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1212"/>
-      <source>Notes</source>
-      <translation>メモ</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1218"/>
-      <source>Axes</source>
-      <translation>軸</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1246"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1247"/>
-      <source>Add Toolhead</source>
-      <translation>ツールヘッドの追加</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1372"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1521"/>
-      <source>Parent</source>
-      <translation>親</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1399"/>
-      <source>Direction</source>
-      <translation>方向</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1410"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1538"/>
-      <source>Min Limit</source>
-      <translation>最小制限</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1420"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1545"/>
-      <source>Max Limit</source>
-      <translation>最大制限</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1554"/>
-      <source>Max Velocity</source>
-      <translation>最大速度</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1572"/>
-      <source>Rotation Axis</source>
-      <translation>回転軸</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1641"/>
-      <source>Prefer Positive</source>
-      <translation>ポジティブを好む</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2019"/>
-      <source>Postprocessor Selection</source>
-      <translation>ポストプロセッサーの選択</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2029"/>
-      <source>Select the postprocessor file for this machine</source>
-      <translation>このマシン用のポストプロセッサーファイルを選択</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2055"/>
-      <source>Post Processor:</source>
-      <translation>ポストプロセッサー:</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2061"/>
-      <source>Postprocessor Configuration</source>
-      <translation>ポストプロセッサーの設定</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2455"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2617"/>
-      <source>JSON Error</source>
-      <translation>JSONエラー</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2456"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2513"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2618"/>
-      <source>Invalid JSON: {}</source>
-      <translation>無効な JSON:{}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2461"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2480"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2624"/>
-      <source>Error</source>
-      <translation>エラー</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2462"/>
-      <source>Failed to parse data: {}</source>
-      <translation>データの解析に失敗しました:{}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
-      <source>Edit as Form</source>
-      <translation>フォームで編集</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
-      <source>Failed to generate JSON: {}</source>
-      <translation>JSON の生成に失敗しました:{}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2512"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2519"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2535"/>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2551"/>
-      <source>Validation</source>
-      <translation>検証</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2520"/>
-      <source>This machine does not load: {}</source>
-      <translation>このマシンはロードされません:{}</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2536"/>
-      <source>No problems found.</source>
-      <translation>問題は検出されませんでした。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2542"/>
-      <source>{} error(s) and {} warning(s) found.</source>
-      <translation>処理結果にエラー（{}件）と警告（{}件）がありました。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2547"/>
-      <source>{} warning(s) found.</source>
-      <translation>処理結果に警告（{}件）がありました。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2591"/>
-      <source>Duplicate Machine Name</source>
-      <translation>マシン名を複製</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2595"/>
-      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
-      <translation>&apos;{}&apos;という名前のマシンはすでに存在します。別の名前を選択してください。</translation>
-    </message>
-    <message>
-      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2625"/>
-      <source>Failed to save: {}</source>
-      <translation>保存に失敗しました:{}</translation>
     </message>
   </context>
   <context>
@@ -15188,6 +13451,1767 @@ You can enable feature Close Open Path</source>
       <location filename="../panels/DlgPostProcess.ui" line="562"/>
       <source>Note</source>
       <translation>注記</translation>
+    </message>
+  </context>
+  <context>
+    <name>MirrorDressup</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="118"/>
+      <source>No base operation</source>
+      <translation>基本操作なし</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="125"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>ベース オブジェクト&apos;%s&apos;は Path::Feature から派生していません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="132"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>空のパスを使用した基本操作&apos;%s&apos;</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupMirror</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="277"/>
+      <source>Mirror</source>
+      <translation>鏡像</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="279"/>
+      <source>Creates mirror of a selected path</source>
+      <translation>選択したパスの鏡像を作成</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="308"/>
+      <source>The selected object is not a path</source>
+      <translation>選択されたオブジェクトはパスではありません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Mirror.py" line="312"/>
+      <source>Select a profile object</source>
+      <translation>プロファイルオブジェクトを選択してください。</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPlungeMilling</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="137"/>
+      <source>No base operation</source>
+      <translation>基本操作なし</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="146"/>
+      <source>Base object &apos;%s&apos; is not derived from Path::Feature</source>
+      <translation>ベース オブジェクト&apos;%s&apos;は Path::Feature から派生していません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="154"/>
+      <source>Base operation &apos;%s&apos; with empty path</source>
+      <translation>空のパスを使用した基本操作&apos;%s&apos;</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="160"/>
+      <source>Negative or zero stepover</source>
+      <translation>負のステップオーバーまたはゼロステップオーバー</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="278"/>
+      <source>Plunge Milling</source>
+      <translation>プランジフライス加工</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="282"/>
+      <source>Creates plunge milling for a selected path</source>
+      <translation>選択したパスにプランジ加工を作成します</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="312"/>
+      <source>The selected object is not a path</source>
+      <translation>選択されたオブジェクトはパスではありません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/PlungeMilling.py" line="317"/>
+      <source>Select a profile object</source>
+      <translation>プロファイルオブジェクトを選択してください。</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_DressupPathBoundary2</name>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="118"/>
+      <source>Boundary model missing</source>
+      <translation>境界モデルがありません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="122"/>
+      <source>Boundary has no shape</source>
+      <translation>境界には形がない</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="126"/>
+      <source>Boundary shape is not a solid</source>
+      <translation>境界形状は立体ではありません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="172"/>
+      <source>No path with such boundary</source>
+      <translation>そのような境界のあるパスはありません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="281"/>
+      <source>The selected object is not a path</source>
+      <translation>選択されたオブジェクトはパスではありません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="286"/>
+      <source>Select a profile object</source>
+      <translation>プロファイルオブジェクトを選択してください。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="305"/>
+      <source>Boundary2</source>
+      <translation>境界その二</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Dressup/Gui/Boundary2.py" line="309"/>
+      <source>Creates a boundary dress-up from a selected toolpath</source>
+      <translation>選択したツールパスから境界ドレスアップを作成</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Workplane</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="80"/>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="121"/>
+      <source>Work Plane</source>
+      <translation>作業平面</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="85"/>
+      <source>Create a named work plane on the Job, from a selected planar face or at the Job origin. Operations can share one work plane.</source>
+      <translation>選択平面またはジョブ原点から名前付き作業平面を作成します。工程は1つの作業平面を共有できます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/WorkplaneCmd.py" line="122"/>
+      <source>Name</source>
+      <translation>名前</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SimulatorGL</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="366"/>
+      <source>CAM Simulator</source>
+      <translation>CAMシミュレーター</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SimulatorGL.py" line="368"/>
+      <source>Simulates G-code on stock</source>
+      <translation>ストックに対するGコードをシミュレート</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_QuickValidate</name>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="127"/>
+      <source>Quick Validate</source>
+      <translation>簡易検証</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Main/Gui/SanityCmd.py" line="132"/>
+      <source>Validates the CAM job for common issues without generating a full report</source>
+      <translation>完全なレポートを生成せずに一般的な問題についてCAMジョブを検証</translation>
+    </message>
+  </context>
+  <context>
+    <name>Waterline</name>
+    <message>
+      <location filename="../../../Path/Op/Waterline.py" line="1399"/>
+      <source>: Steps below the model&apos;s top Face will be the only ones processed.</source>
+      <translation>: モデル&apos;の上部のステップの下のステップは、面のみを処理するものになります。</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_RotarySurface</name>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="112"/>
+      <source>New property added to</source>
+      <translation>追加される新規プロパティ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="114"/>
+      <source>Check default value(s).</source>
+      <translation>デフォルト値をチェック</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="243"/>
+      <source>Climb</source>
+      <translation>クライム</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="244"/>
+      <source>Conventional</source>
+      <translation>従来型</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="247"/>
+      <source>Spiral</source>
+      <translation>渦巻</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="248"/>
+      <source>Parallel</source>
+      <translation>平行</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="249"/>
+      <source>Rings</source>
+      <translation>円環</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="252"/>
+      <source>Surface Speed</source>
+      <translation>表面速度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/RotarySurface.py" line="253"/>
+      <source>Axial Only</source>
+      <translation>軸方向のみ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="155"/>
+      <source>Rotary Surface</source>
+      <translation>回転面</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/RotarySurface.py" line="159"/>
+      <source>Continuous 4-axis rotary surfacing on a part mounted on a single rotary.</source>
+      <translation>単一ロータリーに取り付けられた部品の連続 4 軸ロータリー表面仕上げ。</translation>
+    </message>
+  </context>
+  <context>
+    <name>Pocket_Shape</name>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="161"/>
+      <source>Pocket_Shape can not process open wire.
+You can enable feature Close Open Path</source>
+      <translation>Pocket_Shape はオープン ワイヤーを処理できません。
+開いたパスを閉じる機能を有効にすることができます</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="342"/>
+      <source>Processing vertical faces was failed</source>
+      <translation>垂直面の処理に失敗しました</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PocketShape.py" line="350"/>
+      <source>Processing vertical faces was failed.
+You can enable feature Close Open Path</source>
+      <translation>垂直面の処理に失敗しました。
+開いたパスを閉じる機能を有効にすることができます</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PlanarSurface</name>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="45"/>
+      <source>This operation requires OpenCamLib to be installed.</source>
+      <translation>この工程ではOpenCamLibをインストールする必要があります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="639"/>
+      <source>Surface Scan</source>
+      <translation>表面スキャン</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="640"/>
+      <source>Waterline</source>
+      <translation>ウォーターライン</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="641"/>
+      <source>Z-Level Hybrid</source>
+      <translation>Zレベルハイブリッド</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="644"/>
+      <source>BaseBoundBox</source>
+      <translation>ベースバウンディングボックス</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="645"/>
+      <source>Stock</source>
+      <translation>ストック</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="648"/>
+      <source>Center of Boundary</source>
+      <translation>境界の中心</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="649"/>
+      <source>Custom</source>
+      <translation>カスタム</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="652"/>
+      <source>Conventional</source>
+      <translation>従来型</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="653"/>
+      <source>Climb</source>
+      <translation>クライム</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="656"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="665"/>
+      <source>Line</source>
+      <translation>直線</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="657"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="666"/>
+      <source>ZigZag</source>
+      <translation>ジグザグ線</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="658"/>
+      <source>Circular</source>
+      <translation>円形</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="659"/>
+      <source>CircularZigZag</source>
+      <translation>円形ジグザグ線</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="660"/>
+      <source>Spiral</source>
+      <translation>渦巻</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="661"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="667"/>
+      <source>Offset</source>
+      <translation>オフセット</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="664"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="686"/>
+      <source>None</source>
+      <translation>なし</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="668"/>
+      <source>Adaptive</source>
+      <translation>自動</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="669"/>
+      <source>Grid</source>
+      <translation>グリッド</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="672"/>
+      <source>Single-pass</source>
+      <translation>単一パス</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="673"/>
+      <source>Multi-pass</source>
+      <translation>マルチパス</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="676"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="694"/>
+      <source>Standard</source>
+      <translation>標準</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="677"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="695"/>
+      <source>High</source>
+      <translation>高</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="678"/>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="696"/>
+      <source>Very High</source>
+      <translation>非常に高い</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="679"/>
+      <source>Ultra</source>
+      <translation>ウルトラ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="682"/>
+      <source>Collectively</source>
+      <translation>総合</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="683"/>
+      <source>Individually</source>
+      <translation>個別</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="687"/>
+      <source>First</source>
+      <translation>第1</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="688"/>
+      <source>Last</source>
+      <translation>最後</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="689"/>
+      <source>Only</source>
+      <translation>のみ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="692"/>
+      <source>Very Low</source>
+      <translation>非常に低い</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="693"/>
+      <source>Low</source>
+      <translation>低</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1604"/>
+      <source>Mesh base objects are not supported with a rotated Workplane.</source>
+      <translation>メッシュ ベース オブジェクトは、回転されたワークプレーンではサポートされません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1659"/>
+      <source>No JOB</source>
+      <translation>ジョブがありません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/PlanarSurface.py" line="1793"/>
+      <source>Error creating OCL cutter from tool parameters.</source>
+      <translation>ツール パラメータから OCL カッターを作成中にエラーが発生しました。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="568"/>
+      <source>Planar Surface</source>
+      <translation>平面</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PlanarSurface.py" line="569"/>
+      <source>Creates a Planar Surface operation from a model</source>
+      <translation>モデルから平面工程を作成</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MillFacing</name>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="98"/>
+      <source>New property added to</source>
+      <translation>追加される新規プロパティ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="100"/>
+      <source>Check default value(s).</source>
+      <translation>デフォルト値をチェック</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="215"/>
+      <source>Climb</source>
+      <translation>クライム</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="216"/>
+      <source>Conventional</source>
+      <translation>従来型</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="219"/>
+      <source>ZigZag</source>
+      <translation>ジグザグ線</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="220"/>
+      <source>Bidirectional</source>
+      <translation>双方向</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="221"/>
+      <source>Directional</source>
+      <translation>一方向</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="222"/>
+      <source>Spiral Circular</source>
+      <translation>スパイラル円形</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="223"/>
+      <source>Spiral Rectangular</source>
+      <translation>スパイラル長方形</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/MillFacing.py" line="443"/>
+      <source>%s: Generating empty toolpath. Take attention to extensions and tool diameter.</source>
+      <translation>%s: 空のツールパスを生成しています。延長量と工具径を確認してください。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="181"/>
+      <source>Mill Facing</source>
+      <translation>ミルフェーシング</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/MillFacing.py" line="184"/>
+      <source>Create a Mill Facing Operation to machine the top surface of stock</source>
+      <translation>素材の上面を加工するための正面フライス加工工程を作成します</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_Flute</name>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="293"/>
+      <source>Face appears to be a single wall of a V-groove (its centerline coincides with a face edge). Select both walls of the groove, or select the valley edge directly.
+</source>
+      <translation>フェースは V 溝の単一の壁のように見えます (その中心線はフェースのエッジと一致します)。溝の両方の壁を選択するか、谷のエッジを直接選択します。
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="601"/>
+      <source>CAM_Flute: tool diameter ({}) exceeds groove width ({}) - path may overcut.
+</source>
+      <translation>CAM_Flute: 工具直径 ({}) が溝幅 ({}) を超えています - パスがオーバーカットされる可能性があります。
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="630"/>
+      <source>CAM_Flute: V-bit half-angle ({:.1f}°) exceeds groove half-angle ({:.1f}°) - flanks may contact walls before reaching depth.
+</source>
+      <translation>CAM_Flute: V ビットの半角 ({:.1f}°) が溝の半角 ({:.1f}°) を超えています - 側面が深さに達する前に壁に接触する可能性があります。
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="950"/>
+      <source>Selected edges do not form a single connected wire.
+</source>
+      <translation>選択したエッジは単一の接続されたワイヤを形成しません。
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1760"/>
+      <location filename="../../../Path/Op/Flute.py" line="1853"/>
+      <source>No depth to cut for: {}
+</source>
+      <translation>切削する深さがありません:{}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1790"/>
+      <source>No passes computed for: {}
+</source>
+      <translation>計算されたパスはありません:{}
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="1998"/>
+      <source>No base geometry selected for Flute operation.
+</source>
+      <translation>フルート操作用の基準ジオメトリが選択されていません。
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2005"/>
+      <source>StepDown must be greater than zero.
+</source>
+      <translation>StepDown はゼロより大きくなければなりません。
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2038"/>
+      <source>No valid faces or edges found in base geometry.
+</source>
+      <translation>基本ジオメトリに有効な面またはエッジが見つかりません。
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Flute.py" line="2127"/>
+      <source>Could not determine centerline for: {}
+</source>
+      <translation>{}の中心線を特定できませんでした
+</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="104"/>
+      <source>Force-reverse this segment&apos;s direction (2D wires only).</source>
+      <translation>このセグメント&apos;の方向を強制的に反転します (2D ワイヤのみ)。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="380"/>
+      <source>Flute</source>
+      <translation>フルート</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Flute.py" line="389"/>
+      <source>Create a ramping flute toolpath from a selected bottom face or flat wire.
+
+For a 3D face (or pair of faces forming a V-bottom), the path follows
+the face centerline.  For a flat (2D) wire, the path follows the wire
+itself, with its Z ramp shaped by the Fluting/Ramp Type settings.
+Both cases step down in multiple passes to final depth.
+
+Supported tool types: flat, bull-nose, V-bit.</source>
+      <translation>選択した底面またはフラット ワイヤからランピング フルート ツールパスを作成します。
+
+3D 面 (または V 底を形成する面のペア) の場合、パスは次のようになります。
+顔の中心線。  フラット (2D) ワイヤーの場合、パスはワイヤーに従います。
+フルーティング/ランプ タイプ設定によって形成された Z ランプを備えたそれ自体。
+どちらの場合も、最終的な深さまで複数のパスでステップダウンします。
+
+サポートされている工具タイプ: フラット、ブルノーズ、V ビット。</translation>
+    </message>
+  </context>
+  <context>
+    <name>PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="417"/>
+      <source>Tool controller not selected for operation %s</source>
+      <translation>ツール コントローラが操作%sに選択されていません</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PathShape</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="674"/>
+      <source>Path from Shape</source>
+      <translation>シェイプからパス</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/PathShape.py" line="677"/>
+      <source>Creates path from selected shapes with tool controller</source>
+      <translation>ツールコントローラーで選択した形状からパスを作成</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_SetStartPoint</name>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1834"/>
+      <source>Start Point Selection</source>
+      <translation>開始点の選択</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Op/Gui/Base.py" line="1835"/>
+      <source>Selects the start point</source>
+      <translation>開始点を選択します</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_PostSelected</name>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="360"/>
+      <source>Post Process Selected</source>
+      <translation>ポストプロセスが選択されました</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Post/Command.py" line="364"/>
+      <source>Post Processes the selected operations</source>
+      <translation>選択した操作を後処理します</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_FeedsSpeeds</name>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="330"/>
+      <source>Suggest Feeds &amp; Speeds</source>
+      <translation>フィードと速度を提案</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="352"/>
+      <source>(no tool)</source>
+      <translation>(工具なし)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="353"/>
+      <source>Tool:</source>
+      <translation>ツール:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>(none — generic resolution)</source>
+      <translation>(なし - 一般的な解決策)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="357"/>
+      <source>Material:</source>
+      <translation>材料:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="360"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="248"/>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="613"/>
+      <source>(any)</source>
+      <translation>(どれでも)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="369"/>
+      <source>Op type:</source>
+      <translation>操作タイプ:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="377"/>
+      <source>Apply preset:</source>
+      <translation>プリセットを適用:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="381"/>
+      <source>Suggestion</source>
+      <translation>提案</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="385"/>
+      <source>Source:</source>
+      <translation>出典:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="391"/>
+      <source>Confidence:</source>
+      <translation>自信:</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="396"/>
+      <source>Current</source>
+      <translation>現在の</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="398"/>
+      <source>Suggested</source>
+      <translation>提案された</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="400"/>
+      <source>Δ</source>
+      <translation>Δ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="436"/>
+      <source>Auto (use resolver)</source>
+      <translation>自動 (リゾルバを使用)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="530"/>
+      <source>No suggestion available</source>
+      <translation>利用可能な提案はありません</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/FeedsSpeedsDialog.py" line="541"/>
+      <source>No matching preset on this tool. Open the tool from the library to add presets.</source>
+      <translation>このツールには一致するプリセットがありません。ライブラリからツールを開いてプリセットを追加します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/Gui/MaterialPicker.py" line="58"/>
+      <source>Choose material</source>
+      <translation>素材を選ぶ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="220"/>
+      <source>e.g. &apos;Aluminum aggressive&apos;</source>
+      <translation>例:&apos;アグレッシブなアルミニウム&apos;</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="443"/>
+      <source>(none)</source>
+      <translation>(なし)</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="449"/>
+      <source>Name required</source>
+      <translation>名前は必須です</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="450"/>
+      <source>Give the preset a name.</source>
+      <translation>プリセットに名前を付けます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="457"/>
+      <source>Duplicate preset</source>
+      <translation>プリセットの複製</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="462"/>
+      <source>This tool already has a preset named &apos;%s&apos; for this material and op type.</source>
+      <translation>このツールには、このマテリアルと操作タイプ用の&apos;%s&apos;という名前のプリセットがすでにあります。</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="562"/>
+      <source>Name</source>
+      <translation>名前</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="563"/>
+      <source>Material</source>
+      <translation>マテリアル</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="564"/>
+      <source>Op type</source>
+      <translation>オペタイプ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="565"/>
+      <source>Surface speed</source>
+      <translation>表面速度</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="566"/>
+      <source>Chipload</source>
+      <translation>一刃当たりの送り</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="567"/>
+      <source>Notes</source>
+      <translation>メモ</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="579"/>
+      <source>Add preset</source>
+      <translation>プリセットの追加</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="583"/>
+      <source>Edit</source>
+      <translation>編集</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="587"/>
+      <source>Copy</source>
+      <translation>コピー</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="591"/>
+      <source>Delete</source>
+      <translation>削除</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/toolbit/ui/presets_tab.py" line="610"/>
+      <source>(any material)</source>
+      <translation>(どんな素材でも)</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_ToolBitDock</name>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="51"/>
+      <source>Add Toolbit…</source>
+      <translation>ツールビットを追加…</translation>
+    </message>
+    <message>
+      <location filename="../../../Path/Tool/library/ui/cmd.py" line="52"/>
+      <source>Opens the toolbit selection dialog</source>
+      <translation>ツールビット選択ダイアログを開く</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineImport</name>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="106"/>
+      <source>Imported:</source>
+      <translation>インポート:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="109"/>
+      <source>Assumed (please review):</source>
+      <translation>想定 (確認してください):</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="112"/>
+      <source>Not imported:</source>
+      <translation>インポートされていません:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="320"/>
+      <source>Rotary axes wired as a {label} configuration; the probe does not describe rotary mounting. Review roles and chain order.</source>
+      <translation>回転軸は{label}構成として配線されます。プローブには回転取り付けについては記載されていません。役割とチェーンの順序を確認します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="331"/>
+      <source>Rotary axis {letter} assumed to be a table rotary. Review its role.</source>
+      <translation>回転軸{letter}をテーブルロータリーとします。その役割を見直してください。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="339"/>
+      <source>Rotary axes {letters} have no default chain wiring; assign roles and parents in the editor.</source>
+      <translation>回転軸{letters}には既定のチェーン配線がありません。エディターで役割と親を割り当てます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="387"/>
+      <source>Imported from MTConnect probe</source>
+      <translation>MTConnect プローブからインポート</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="409"/>
+      <source>Linear component &apos;{name}&apos; is not a recognized axis.</source>
+      <translation>直線コンポーネント&apos;{name}&apos;は認識された軸ではありません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="429"/>
+      <source>Linear axis {letter}{detail}</source>
+      <translation>直線軸{letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="440"/>
+      <source>Rotary component &apos;{name}&apos; is neither an A/B/C axis nor a spindle.</source>
+      <translation>回転部品&apos;{name}&apos;は A/B/C 軸でも主軸でもありません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="454"/>
+      <source>Rotary axis {letter}{detail}</source>
+      <translation>回転軸{letter}{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="484"/>
+      <source>Spindle{detail}</source>
+      <translation>スピンドル{detail}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="491"/>
+      <source>Additional spindles found; only the first was imported.</source>
+      <translation>追加のスピンドルが見つかりました。最初のものだけがインポートされました。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="498"/>
+      <source>No spindle described by the probe; a default rotary toolhead was added.</source>
+      <translation>プローブによってスピンドルが記述されていません。既定の回転ツールヘッドが追加されました。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="507"/>
+      <source>Axis velocities are not published by this machine; defaults were used.</source>
+      <translation>軸速度はこのマシンでは公開されません。既定が使用されました。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/models/mtconnect_import.py" line="511"/>
+      <source>Import assumptions:</source>
+      <translation>インポートの前提条件:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="77"/>
+      <source>Only http and https URLs are supported.</source>
+      <translation>対応するURLはhttpとhttpsのみです。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="88"/>
+      <source>Import Machine from MTConnect</source>
+      <translation>MTConnectからマシンをインポート</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="100"/>
+      <source>Enter the URL of the machine&apos;s MTConnect agent (for example http://machine:5000/probe) or select a saved probe XML file.</source>
+      <translation>マシン&apos;の MTConnect エージェント (http://machine:5000/probeなど) の URL を入力するか、保存されたプローブ XML ファイルを選択します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="110"/>
+      <source>Select a probe XML file</source>
+      <translation>プローブ XML ファイルを選択します</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="116"/>
+      <source>Import</source>
+      <translation>インポート</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="126"/>
+      <source>Select Probe XML File</source>
+      <translation>プローブ XML ファイルの選択</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="128"/>
+      <source>XML files (*.xml);;All files (*)</source>
+      <translation>XML ファイル (*.xml);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="145"/>
+      <source>Select Device</source>
+      <translation>デバイスの選択</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="146"/>
+      <source>This agent describes several machines:</source>
+      <translation>このエージェントはいくつかのマシンについて説明します。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="159"/>
+      <source>Import Failed</source>
+      <translation>インポートに失敗しました</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="174"/>
+      <source>Machine Imported</source>
+      <translation>マシンがインポートされました</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/mtconnect_import_dialog.py" line="178"/>
+      <source>The machine was imported. Review it in the editor.
+
+{summary}</source>
+      <translation>機械は輸入されました。エディターで確認してください。
+
+{summary}</translation>
+    </message>
+  </context>
+  <context>
+    <name>CAM_MachineEditor</name>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="118"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="177"/>
+      <source>Include Blank Lines</source>
+      <translation>空白行を含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="119"/>
+      <source>Path Labels</source>
+      <translation>パスラベル</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="120"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="168"/>
+      <source>Include Machine Name</source>
+      <translation>マシン名を含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="121"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="122"/>
+      <source>Output Duplicate Axis Values</source>
+      <translation>重複した軸の値を出力</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="123"/>
+      <source>Adaptive Output</source>
+      <translation>適応出力</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="124"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="187"/>
+      <source>Axis Precision</source>
+      <translation>軸の精度</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="125"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="188"/>
+      <source>Feed Precision</source>
+      <translation>フィードの精度</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="126"/>
+      <source>Toolhead Decimals</source>
+      <translation>ツールヘッドの小数点</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="127"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="175"/>
+      <source>Comment Symbol</source>
+      <translation>コメント記号</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="128"/>
+      <source>Modal Output (Suppress Repeats)</source>
+      <translation>モーダル出力 (繰り返しの抑制)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="129"/>
+      <source>Translate Drill Cycles</source>
+      <translation>ドリルサイクルの変換</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="130"/>
+      <source>Translate Rapid Moves</source>
+      <translation>素早い動きを翻訳する</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="131"/>
+      <source>Split Arcs</source>
+      <translation>分割アーク</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="134"/>
+      <source>XY Before Z After Tool Change</source>
+      <translation>XY 前 Z 工具交換後</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="135"/>
+      <source>Show Editor After Generation</source>
+      <translation>生成後にエディターを表示</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="136"/>
+      <source>List Tools in Preamble</source>
+      <translation>プリアンブルにツールをリストする</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="137"/>
+      <source>Show Machine Units</source>
+      <translation>マシンユニットを表示</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="138"/>
+      <source>Show Operation Labels</source>
+      <translation>操作ラベルを表示</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="139"/>
+      <source>Output T Before M6</source>
+      <translation>M6 の前の出力 T</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="140"/>
+      <source>Chipbreaking Amount (mm)</source>
+      <translation>切りくず分断量(mm)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="141"/>
+      <source>Toolhead Wait Time (seconds)</source>
+      <translation>ツールヘッドの待機時間 (秒)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="142"/>
+      <source>Post Processor</source>
+      <translation>ポストプロセッサー</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="143"/>
+      <source>Post Processor Arguments</source>
+      <translation>ポストプロセッサの引数</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="144"/>
+      <source>Use Tool Length Offset</source>
+      <translation>工具長オフセットを使用</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="147"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="86"/>
+      <source>Output Tool Length Offset (G43)</source>
+      <translation>出力工具長オフセット(G43)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="148"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="88"/>
+      <source>Enable Remote Posting</source>
+      <translation>リモート投稿を有効にする</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="151"/>
+      <source>Stop Toolhead for Tool Change</source>
+      <translation>工具交換のためにツールヘッドを停止します</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="152"/>
+      <source>Enable Coolant</source>
+      <translation>クーラントを有効にする</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="155"/>
+      <source>Enable Machine-Specific Commands</source>
+      <translation>マシン固有のコマンドを有効にする</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="157"/>
+      <source>Output Units</source>
+      <translation>出力ユニット</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="158"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="105"/>
+      <source>Header Options</source>
+      <translation>ヘッダーオプション</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="159"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="106"/>
+      <source>Comment Options</source>
+      <translation>コメントオプション</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="160"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="107"/>
+      <source>Formatting Options</source>
+      <translation>書式オプション</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="161"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="108"/>
+      <source>Precision Options</source>
+      <translation>精度オプション</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="162"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="109"/>
+      <source>Duplicate Output Options</source>
+      <translation>重複出力オプション</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="163"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="83"/>
+      <source>Output Header</source>
+      <translation>出力ヘッダー</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="165"/>
+      <source>Include Date</source>
+      <translation>日付を含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="166"/>
+      <source>Include Description</source>
+      <translation>説明を含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="167"/>
+      <source>Include Document Name</source>
+      <translation>ドキュメント名を含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="169"/>
+      <source>Include Project File</source>
+      <translation>プロジェクトファイルを含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="170"/>
+      <source>Include Units</source>
+      <translation>単位を含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="171"/>
+      <source>Include Tool List</source>
+      <translation>ツールリストを含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="172"/>
+      <source>Include Fixture List</source>
+      <translation>フィクスチャーリストを含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="174"/>
+      <source>Enable Comments</source>
+      <translation>コメントを有効にする</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="176"/>
+      <source>Include Operation Labels</source>
+      <translation>操作ラベルを含める</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="178"/>
+      <source>Output bCNC Comments</source>
+      <translation>bCNC コメントの出力</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="180"/>
+      <source>Line Numbers</source>
+      <translation>行番号</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="181"/>
+      <source>Line Number Start</source>
+      <translation>行番号の開始</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="182"/>
+      <source>Line Number Prefix</source>
+      <translation>行番号プレフィックス</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="183"/>
+      <source>Line Increment</source>
+      <translation>行の増分</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="184"/>
+      <source>Command Space</source>
+      <translation>コマンドスペース</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="185"/>
+      <source>End of Line Chars</source>
+      <translation>行末文字</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="189"/>
+      <source>Toolhead Precision</source>
+      <translation>ツールヘッドの精度</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="191"/>
+      <source>Duplicate Commands</source>
+      <translation>重複したコマンド</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="192"/>
+      <source>Duplicate Parameters</source>
+      <translation>重複したパラメータ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="194"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1181"/>
+      <source>Kinematics</source>
+      <translation>運動学</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="195"/>
+      <source>Base Frame</source>
+      <translation>ベースフレーム</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="196"/>
+      <source>Origin</source>
+      <translation>原点</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="197"/>
+      <source>Orientation Quaternion</source>
+      <translation>方向クォータニオン</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="198"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1190"/>
+      <source>TCP Supported</source>
+      <translation>TCP対応</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="199"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1223"/>
+      <source>Rotation Strategy</source>
+      <translation>ローテーション戦略</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="200"/>
+      <source>Kinematics Notes</source>
+      <translation>運動学に関するメモ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="202"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1377"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1526"/>
+      <source>Role</source>
+      <translation>役割</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="203"/>
+      <source>Parent Axis</source>
+      <translation>親軸</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="204"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1401"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1550"/>
+      <source>Sequence</source>
+      <translation>シーケンス</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="205"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1488"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1630"/>
+      <source>Joint Origin</source>
+      <translation>ジョイント原点</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="206"/>
+      <source>Joint Axis</source>
+      <translation>関節軸</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="207"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1643"/>
+      <source>Solution Preference</source>
+      <translation>ソリューションの好み</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="208"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1651"/>
+      <source>Allow Flip</source>
+      <translation>反転を許可</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="209"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1673"/>
+      <source>Wrap Strategy</source>
+      <translation>ラップ戦略</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="221"/>
+      <source>After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</source>
+      <translation type="unfinished">After a tool change, the first XY rapid goes before the Z rapids, so the tool moves over the part before it comes down. Only rapids are reordered.
+
+This assumes the tool change leaves the tool at a safe height. Leave it off if it does not, such as a manual change that only pauses the program (M0), or a machine that homes Z at the bottom.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="413"/>
+      <source>Custom Machine</source>
+      <translation>カスタムマシン</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="418"/>
+      <source>2-Axis Lathe (X, Z)</source>
+      <translation>2軸旋盤（X、Z）</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="423"/>
+      <source>3-Axis Mill (XYZ)</source>
+      <translation>3軸ミル(XYZ)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="428"/>
+      <source>4-Axis Mill (XYZ + A)</source>
+      <translation>4軸ミル(XYZ+A)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="433"/>
+      <source>4-Axis Mill (XYZ + B)</source>
+      <translation>4軸ミル(XYZ+B)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="438"/>
+      <source>5-Axis Mill (XYZ + A, C)</source>
+      <translation>5軸ミル(XYZ+A、C)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="443"/>
+      <source>5-Axis Mill (XYZ + B, C)</source>
+      <translation>5軸ミル（XYZ＋B、C）</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="484"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="699"/>
+      <source>Machine Editor</source>
+      <translation>マシンエディター</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="500"/>
+      <source>Machine</source>
+      <translation>マシン</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="505"/>
+      <source>Toolheads</source>
+      <translation>ツールヘッド</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="510"/>
+      <source>Postprocessor</source>
+      <translation>ポストプロセッサー</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="515"/>
+      <source>Options</source>
+      <translation>オプション</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="542"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2470"/>
+      <source>Edit as Text</source>
+      <translation>テキストとして編集</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="546"/>
+      <source>Validate</source>
+      <translation>検証</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="553"/>
+      <source>Check this machine for problems that would stop it loading or would silently drop settings</source>
+      <translation>このマシンに、ロードを停止したり、設定を自動的に削除したりする問題がないかどうかを確認してください</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="563"/>
+      <source>Save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="566"/>
+      <source>Close</source>
+      <translation>閉じる</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="868"/>
+      <source>Remove Toolhead</source>
+      <translation>ツールヘッドの削除</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="869"/>
+      <source>Remove toolhead? This action cannot be undone.</source>
+      <translation>ツールヘッドを削除しますか?この操作は元に戻すことができません。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="928"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1062"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1145"/>
+      <source>Custom</source>
+      <translation>カスタム</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="976"/>
+      <source>Community-maintained machine definitions are available in the Machines addon.</source>
+      <translation>コミュニティが管理するマシン定義は、マシン アドオンで利用できます。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="977"/>
+      <source>Open Addon Manager</source>
+      <translation>アドオンマネージャーを開く</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="978"/>
+      <source>Do not show again</source>
+      <translation>今後表示しない</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1070"/>
+      <source>Template Load Error</source>
+      <translation>テンプレートロードエラー</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1071"/>
+      <source>Could not load template</source>
+      <translation>テンプレートを読み込めませんでした</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1128"/>
+      <source>Name</source>
+      <translation>名前</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1151"/>
+      <source>Load settings from an existing machine template</source>
+      <translation>既存のマシンテンプレートから設定をロードする</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1152"/>
+      <source>Template</source>
+      <translation>テンプレート</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1162"/>
+      <source>Manufacturer</source>
+      <translation>メーカー</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1166"/>
+      <source>Description</source>
+      <translation>説明</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1169"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="67"/>
+      <source>Metric</source>
+      <translation>メートル法</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1170"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="68"/>
+      <source>Imperial</source>
+      <translation>帝国単位</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1172"/>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="77"/>
+      <source>Units</source>
+      <translation>単位</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1178"/>
+      <source>Type</source>
+      <translation>タイプ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1196"/>
+      <source>Not declared</source>
+      <translation>宣言されていない</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1197"/>
+      <source>Dynamic work offset (DWO)</source>
+      <translation>動的ワークオフセット (DWO)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1198"/>
+      <source>Tilted work plane (TWP)</source>
+      <translation>傾斜作業平面 (TWP)</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1201"/>
+      <source>Post transform</source>
+      <translation type="unfinished">Post transform</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1216"/>
+      <source>How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</source>
+      <translation type="unfinished">How the control runs an operation on a tilted work plane. DWO: the post commands the rotary axes and the control applies its pivot offsets. TWP: the post declares the plane and the control positions the rotary axes. Post transform: the post commands the rotary axes and rotates the path about the work offset&apos;s zero, which has to lie on the rotary axes. A machine with rotary axes and no strategy cannot post such an operation. The command the plane is declared with comes from the post-processor.</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1232"/>
+      <source>Notes</source>
+      <translation>メモ</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1238"/>
+      <source>Axes</source>
+      <translation>軸</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1266"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1267"/>
+      <source>Add Toolhead</source>
+      <translation>ツールヘッドの追加</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1392"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1541"/>
+      <source>Parent</source>
+      <translation>親</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1419"/>
+      <source>Direction</source>
+      <translation>方向</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1430"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1558"/>
+      <source>Min Limit</source>
+      <translation>最小制限</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1440"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1565"/>
+      <source>Max Limit</source>
+      <translation>最大制限</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1450"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1574"/>
+      <source>Max Velocity</source>
+      <translation>最大速度</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1592"/>
+      <source>Rotation Axis</source>
+      <translation>回転軸</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="1661"/>
+      <source>Prefer Positive</source>
+      <translation>ポジティブを好む</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2039"/>
+      <source>Postprocessor Selection</source>
+      <translation>ポストプロセッサーの選択</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2049"/>
+      <source>Select the postprocessor file for this machine</source>
+      <translation>このマシン用のポストプロセッサーファイルを選択</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2075"/>
+      <source>Post Processor:</source>
+      <translation>ポストプロセッサー:</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2081"/>
+      <source>Postprocessor Configuration</source>
+      <translation>ポストプロセッサーの設定</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2475"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2637"/>
+      <source>JSON Error</source>
+      <translation>JSONエラー</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2476"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2533"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2638"/>
+      <source>Invalid JSON: {}</source>
+      <translation>無効な JSON:{}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2481"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2500"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2644"/>
+      <source>Error</source>
+      <translation>エラー</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2482"/>
+      <source>Failed to parse data: {}</source>
+      <translation>データの解析に失敗しました:{}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2495"/>
+      <source>Edit as Form</source>
+      <translation>フォームで編集</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2501"/>
+      <source>Failed to generate JSON: {}</source>
+      <translation>JSON の生成に失敗しました:{}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2532"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2539"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2555"/>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2571"/>
+      <source>Validation</source>
+      <translation>検証</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2540"/>
+      <source>This machine does not load: {}</source>
+      <translation>このマシンはロードされません:{}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2556"/>
+      <source>No problems found.</source>
+      <translation>問題は検出されませんでした。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2562"/>
+      <source>{} error(s) and {} warning(s) found.</source>
+      <translation>処理結果にエラー（{}件）と警告（{}件）がありました。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2567"/>
+      <source>{} warning(s) found.</source>
+      <translation>処理結果に警告（{}件）がありました。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2611"/>
+      <source>Duplicate Machine Name</source>
+      <translation>マシン名を複製</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2615"/>
+      <source>A machine with the name &apos;{}&apos; already exists. Please choose a different name.</source>
+      <translation>&apos;{}&apos;という名前のマシンはすでに存在します。別の名前を選択してください。</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/machine_editor.py" line="2645"/>
+      <source>Failed to save: {}</source>
+      <translation>保存に失敗しました:{}</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="63"/>
+      <source>Main Options</source>
+      <translation>主なオプション</translation>
+    </message>
+    <message>
+      <location filename="../../../Machine/ui/editor/output_options_layout.py" line="133"/>
+      <source>Processing Options</source>
+      <translation>処理オプション</translation>
     </message>
   </context>
   <context>

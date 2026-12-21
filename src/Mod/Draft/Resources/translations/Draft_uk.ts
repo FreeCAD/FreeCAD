@@ -1088,10 +1088,10 @@ will be moved to the center of the view.</source>
       <translation>Ширина лінії</translation>
     </message>
     <message>
+      <location filename="../ui/TaskSelectPlane.ui" line="253"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="174"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="202"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="408"/>
-      <location filename="../ui/TaskSelectPlane.ui" line="253"/>
       <source> px</source>
       <translation> пікс.</translation>
     </message>
@@ -1453,9 +1453,9 @@ This setting modifies the Translate property.</source>
       <translation>Типова робоча площина</translation>
     </message>
     <message>
+      <location filename="../ui/preferences-dxf.ui" line="20"/>
       <location filename="../ui/preferences-draft.ui" line="14"/>
       <location filename="../ui/preferences-draft.ui" line="20"/>
-      <location filename="../ui/preferences-dxf.ui" line="20"/>
       <source>General</source>
       <translation>Загальні</translation>
     </message>
@@ -1904,8 +1904,8 @@ in the Draft Scale Widget. If the scale is 1:100 the multiplier is 100.</source>
       <translation>Типова ширина лінії</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-draft.ui" line="338"/>
       <location filename="../ui/preferences-drafttexts.ui" line="240"/>
+      <location filename="../ui/preferences-draft.ui" line="338"/>
       <source> px</source>
       <translation> пікс.</translation>
     </message>
@@ -3092,9 +3092,9 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="834"/>
-      <location filename="../../draftguitools/gui_rotate.py" line="292"/>
       <location filename="../../draftguitools/gui_move.py" line="221"/>
       <location filename="../../draftguitools/gui_scale.py" line="229"/>
+      <location filename="../../draftguitools/gui_rotate.py" line="292"/>
       <source>Copy</source>
       <translation>Копіювати</translation>
     </message>
@@ -3158,6 +3158,26 @@ if they match the X, Y or Z axis of the global coordinate system</source>
       <location filename="../../WorkingPlane.py" line="1456"/>
       <source>Selected shapes do not define a plane</source>
       <translation>Виділені фігури не визначають площину</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="941"/>
+      <source>Object without Part.Shape geometry:'{0}'</source>
+      <translation type="unfinished">Object without Part.Shape geometry:'{0}'</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="949"/>
+      <source>Object with null Part.Shape geometry:'{0}'</source>
+      <translation type="unfinished">Object with null Part.Shape geometry:'{0}'</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="965"/>
+      <source>'{0}' object is not planar</source>
+      <translation type="unfinished">'{0}' object is not planar</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="976"/>
+      <source>{0} and {1} are not coplanar</source>
+      <translation type="unfinished">{0} and {1} are not coplanar</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="1816"/>
@@ -3640,23 +3660,23 @@ or try saving to a lower DWG version.</source>
       <translation>Задати власний масштаб анотацій у форматі x:x або x=x</translation>
     </message>
     <message>
-      <location filename="../../draftutils/utils.py" line="1135"/>
       <location filename="../../draftutils/gui_utils.py" line="944"/>
+      <location filename="../../draftutils/utils.py" line="1135"/>
       <location filename="../../draftutils/groups.py" line="101"/>
+      <location filename="../../draftfunctions/cut.py" line="60"/>
+      <location filename="../../draftmake/make_layer.py" line="57"/>
+      <location filename="../../draftmake/make_layer.py" line="150"/>
+      <location filename="../../draftmake/make_label.py" line="202"/>
+      <location filename="../../draftmake/make_patharray.py" line="179"/>
+      <location filename="../../draftmake/make_patharray.py" line="339"/>
       <location filename="../../draftmake/make_array.py" line="85"/>
       <location filename="../../draftmake/make_pointarray.py" line="92"/>
       <location filename="../../draftmake/make_dimension.py" line="267"/>
       <location filename="../../draftmake/make_dimension.py" line="356"/>
       <location filename="../../draftmake/make_dimension.py" line="484"/>
       <location filename="../../draftmake/make_dimension.py" line="605"/>
-      <location filename="../../draftmake/make_patharray.py" line="179"/>
-      <location filename="../../draftmake/make_patharray.py" line="339"/>
-      <location filename="../../draftmake/make_layer.py" line="57"/>
-      <location filename="../../draftmake/make_layer.py" line="150"/>
       <location filename="../../draftmake/make_text.py" line="95"/>
       <location filename="../../draftmake/make_text.py" line="181"/>
-      <location filename="../../draftmake/make_label.py" line="202"/>
-      <location filename="../../draftfunctions/cut.py" line="60"/>
       <source>No active document. Aborting.</source>
       <translation>Немає активного документа. Перервано.</translation>
     </message>
@@ -3815,9 +3835,9 @@ or try saving to a lower DWG version.</source>
       <translation>%1 вибрати точку тексту</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_lines.py" line="95"/>
       <location filename="../../draftguitools/gui_dimensions.py" line="122"/>
       <location filename="../../draftguitools/gui_rectangles.py" line="71"/>
-      <location filename="../../draftguitools/gui_lines.py" line="95"/>
       <location filename="../../draftguitools/gui_ellipses.py" line="77"/>
       <source>Pick first point</source>
       <translation>Вказати першу точку</translation>
@@ -3828,38 +3848,6 @@ or try saving to a lower DWG version.</source>
       <translation>Ребра не перетинаються!</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="596"/>
-      <source>%1 pick dimension position</source>
-      <translation>%1 вибрати положення розміру</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="598"/>
-      <source>%1 select edge</source>
-      <translation>%1 вибрати ребро</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="615"/>
-      <source>%1 pick next dimension point</source>
-      <translation>%1 вибрати наступну точку розміру</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="617"/>
-      <location filename="../../draftguitools/gui_subelements.py" line="179"/>
-      <location filename="../../draftguitools/gui_edit.py" line="391"/>
-      <source>%1 finish</source>
-      <translation>%1 завершити</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="623"/>
-      <source>%1 pick first dimension point</source>
-      <translation>%1 вибрати першу точку розміру</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="632"/>
-      <source>%1 pick second dimension point</source>
-      <translation>%1 вибрати другу точку розміру</translation>
-    </message>
-    <message>
       <location filename="../../draftguitools/gui_lines.py" line="184"/>
       <source>Create Line</source>
       <translation>Створити лінію</translation>
@@ -3868,13 +3856,6 @@ or try saving to a lower DWG version.</source>
       <location filename="../../draftguitools/gui_lines.py" line="207"/>
       <source>Create Wire</source>
       <translation>Створити полілінію</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_lines.py" line="246"/>
-      <location filename="../../drafttests/test_lines_gui.py" line="56"/>
-      <location filename="../../drafttests/test_lines_gui.py" line="94"/>
-      <source>Point identical to previous point</source>
-      <translation>Точка збігається з попередньою</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_lines.py" line="327"/>
@@ -3897,8 +3878,6 @@ or try saving to a lower DWG version.</source>
       <translation>Полілінія</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_splines.py" line="153"/>
-      <location filename="../../draftguitools/gui_splines.py" line="158"/>
       <location filename="../../draftguitools/gui_lines.py" line="240"/>
       <location filename="../../draftguitools/gui_lines.py" line="259"/>
       <location filename="../../draftguitools/gui_lines.py" line="266"/>
@@ -3906,6 +3885,8 @@ or try saving to a lower DWG version.</source>
       <location filename="../../draftguitools/gui_lines.py" line="285"/>
       <location filename="../../draftguitools/gui_beziers.py" line="158"/>
       <location filename="../../draftguitools/gui_beziers.py" line="161"/>
+      <location filename="../../draftguitools/gui_splines.py" line="153"/>
+      <location filename="../../draftguitools/gui_splines.py" line="158"/>
       <source>Pick next point</source>
       <translation>Вказати наступну точку</translation>
     </message>
@@ -3982,6 +3963,18 @@ or try saving to a lower DWG version.</source>
       <translation>Вказати кінцеву точку</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_move.py" line="195"/>
+      <location filename="../../draftguitools/gui_scale.py" line="126"/>
+      <location filename="../../draftguitools/gui_rotate.py" line="245"/>
+      <source>No valid subelements selected</source>
+      <translation>Не вибрано коректних підоб'єктів</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_move.py" line="223"/>
+      <source>Move</source>
+      <translation>Перемістити</translation>
+    </message>
+    <message>
       <location filename="../../draftguitools/gui_move.py" line="255"/>
       <source>%1 pick start point</source>
       <translation>%1 вибрати початкову точку</translation>
@@ -3990,18 +3983,6 @@ or try saving to a lower DWG version.</source>
       <location filename="../../draftguitools/gui_move.py" line="259"/>
       <source>%1 pick end point</source>
       <translation>%1 вибрати кінцеву точку</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_rotate.py" line="245"/>
-      <location filename="../../draftguitools/gui_move.py" line="195"/>
-      <location filename="../../draftguitools/gui_scale.py" line="126"/>
-      <source>No valid subelements selected</source>
-      <translation>Не вибрано коректних підоб'єктів</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_move.py" line="223"/>
-      <source>Move</source>
-      <translation>Перемістити</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_polygons.py" line="90"/>
@@ -4170,10 +4151,10 @@ or try saving to a lower DWG version.</source>
       <translation>Створити дугу з 3 точок</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_rectangles.py" line="219"/>
       <location filename="../../draftguitools/gui_lines.py" line="318"/>
-      <location filename="../../draftguitools/gui_arcs.py" line="658"/>
+      <location filename="../../draftguitools/gui_rectangles.py" line="219"/>
       <location filename="../../draftguitools/gui_ellipses.py" line="222"/>
+      <location filename="../../draftguitools/gui_arcs.py" line="658"/>
       <source>%1 pick first point</source>
       <translation>%1 вибрати першу точку</translation>
     </message>
@@ -4348,8 +4329,8 @@ or try saving to a lower DWG version.</source>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_shapestring.py" line="216"/>
-      <location filename="../../draftguitools/gui_points.py" line="189"/>
       <location filename="../../draftguitools/gui_texts.py" line="180"/>
+      <location filename="../../draftguitools/gui_points.py" line="189"/>
       <source>%1 pick point</source>
       <translation>%1 вибрати точку</translation>
     </message>
@@ -4775,17 +4756,22 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Замкнути криву</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="831"/>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="818"/>
+      <source>Cannot change knot belonging to pole {0}</source>
+      <translation type="unfinished">Cannot change knot belonging to pole {0}</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="832"/>
       <source>Selection is not a knot</source>
       <translation>Вибране не є вузлом</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="857"/>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="858"/>
       <source>Endpoint of Bézier curve cannot be smoothed</source>
       <translation>Кінцеву точку кривої Безьє неможливо згладити</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="925"/>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="926"/>
       <source>Active object must have more than two points/nodes</source>
       <translation>Активний об'єкт повинен мати більше двох точок/вузлів</translation>
     </message>
@@ -4913,6 +4899,38 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Ребро закоротке!</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="596"/>
+      <source>%1 pick dimension position</source>
+      <translation>%1 вибрати положення розміру</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="598"/>
+      <source>%1 select edge</source>
+      <translation>%1 вибрати ребро</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="615"/>
+      <source>%1 pick next dimension point</source>
+      <translation>%1 вибрати наступну точку розміру</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="617"/>
+      <location filename="../../draftguitools/gui_subelements.py" line="179"/>
+      <location filename="../../draftguitools/gui_edit.py" line="391"/>
+      <source>%1 finish</source>
+      <translation>%1 завершити</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="623"/>
+      <source>%1 pick first dimension point</source>
+      <translation>%1 вибрати першу точку розміру</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="632"/>
+      <source>%1 pick second dimension point</source>
+      <translation>%1 вибрати другу точку розміру</translation>
+    </message>
+    <message>
       <location filename="../../draftguitools/gui_stretch.py" line="80"/>
       <source>Select an object to stretch</source>
       <translation>Виберіть об'єкт для розтягування</translation>
@@ -5029,8 +5047,8 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Неможливо клонувати об'єкти без форми, їх пропущено</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_upgrade.py" line="76"/>
       <location filename="../../draftguitools/gui_downgrade.py" line="76"/>
+      <location filename="../../draftguitools/gui_upgrade.py" line="76"/>
       <source>Select an object to upgrade</source>
       <translation>Виберіть об'єкт для підвищення</translation>
     </message>
@@ -5070,12 +5088,12 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Понизити</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="182"/>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="338"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="232"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="403"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="197"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="361"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="182"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="338"/>
       <source>Object:</source>
       <translation>Об'єкт:</translation>
     </message>
@@ -5105,9 +5123,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Створити полярний масив</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="309"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="374"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="332"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="309"/>
       <source>Fuse:</source>
       <translation>Об'єднати:</translation>
     </message>
@@ -5127,8 +5145,8 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Полярний кут:</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="343"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="368"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="343"/>
       <source>Center of rotation:</source>
       <translation>Центр обертання:</translation>
     </message>
@@ -5153,8 +5171,8 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Створити ортогональний масив</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="322"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="387"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="322"/>
       <source>Create link array:</source>
       <translation>Створити масив посилань:</translation>
     </message>
@@ -5252,9 +5270,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Круговий масив</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="174"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="220"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="185"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="174"/>
       <source>At least 1 element must be selected</source>
       <translation>Потрібно вибрати щонайменше 1 елемент</translation>
     </message>
@@ -5264,9 +5282,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Кількість шарів повинна бути не менше 2</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="181"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="231"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="196"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="181"/>
       <source>Selection is not suitable for array</source>
       <translation>Вибране не підходить для масиву</translation>
     </message>
@@ -5398,6 +5416,16 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Усі форми мають бути пласкими</translation>
     </message>
     <message>
+      <location filename="../../draftmake/make_sketch.py" line="224"/>
+      <source>Cannot delete object {0} with dependency</source>
+      <translation type="unfinished">Cannot delete object {0} with dependency</translation>
+    </message>
+    <message>
+      <location filename="../../draftmake/make_sketch.py" line="243"/>
+      <source>Failed to delete object {0}: {1}</source>
+      <translation type="unfinished">Failed to delete object {0}: {1}</translation>
+    </message>
+    <message>
       <location filename="../../draftmake/make_arc_3points.py" line="91"/>
       <location filename="../../draftmake/make_arc_3points.py" line="96"/>
       <source>Points:</source>
@@ -5434,12 +5462,12 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Не вдалося створити форму:</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_orthoarray.py" line="149"/>
-      <location filename="../../draftmake/make_pointarray.py" line="97"/>
+      <location filename="../../draftmake/make_circulararray.py" line="135"/>
       <location filename="../../draftmake/make_patharray.py" line="184"/>
       <location filename="../../draftmake/make_patharray.py" line="344"/>
       <location filename="../../draftmake/make_polararray.py" line="111"/>
-      <location filename="../../draftmake/make_circulararray.py" line="135"/>
+      <location filename="../../draftmake/make_pointarray.py" line="97"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="149"/>
       <source>Wrong input: base_object not in document.</source>
       <translation>Неправильні вхідні дані: base_object немає в документі.</translation>
     </message>
@@ -5450,18 +5478,24 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Неправильні вхідні дані: path_object немає в документі.</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_orthoarray.py" line="139"/>
+      <location filename="../../draftmake/make_layer.py" line="189"/>
+      <location filename="../../draftmake/make_label.py" line="318"/>
       <location filename="../../draftmake/make_patharray.py" line="195"/>
       <location filename="../../draftmake/make_patharray.py" line="266"/>
       <location filename="../../draftmake/make_patharray.py" line="273"/>
       <location filename="../../draftmake/make_patharray.py" line="354"/>
-      <location filename="../../draftmake/make_layer.py" line="189"/>
       <location filename="../../draftmake/make_polararray.py" line="123"/>
-      <location filename="../../draftmake/make_label.py" line="318"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="139"/>
       <source>Wrong input: must be a number.</source>
       <translation>Неправильні вхідні дані: має бути число.</translation>
     </message>
     <message>
+      <location filename="../../draftmake/make_circulararray.py" line="165"/>
+      <location filename="../../draftmake/make_label.py" line="210"/>
+      <location filename="../../draftmake/make_patharray.py" line="202"/>
+      <location filename="../../draftmake/make_patharray.py" line="253"/>
+      <location filename="../../draftmake/make_patharray.py" line="260"/>
+      <location filename="../../draftmake/make_polararray.py" line="135"/>
       <location filename="../../draftmake/make_dimension.py" line="273"/>
       <location filename="../../draftmake/make_dimension.py" line="279"/>
       <location filename="../../draftmake/make_dimension.py" line="286"/>
@@ -5471,12 +5505,6 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftmake/make_dimension.py" line="611"/>
       <location filename="../../draftmake/make_dimension.py" line="636"/>
       <location filename="../../draftmake/make_dimension.py" line="643"/>
-      <location filename="../../draftmake/make_patharray.py" line="202"/>
-      <location filename="../../draftmake/make_patharray.py" line="253"/>
-      <location filename="../../draftmake/make_patharray.py" line="260"/>
-      <location filename="../../draftmake/make_polararray.py" line="135"/>
-      <location filename="../../draftmake/make_circulararray.py" line="165"/>
-      <location filename="../../draftmake/make_label.py" line="210"/>
       <source>Wrong input: must be a vector.</source>
       <translation>Неправильні вхідні дані: має бути вектор.</translation>
     </message>
@@ -5503,9 +5531,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Вхідні дані: одне значення розгорнуто у вектор.</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_orthoarray.py" line="113"/>
-      <location filename="../../draftmake/make_polararray.py" line="117"/>
       <location filename="../../draftmake/make_circulararray.py" line="153"/>
+      <location filename="../../draftmake/make_polararray.py" line="117"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="113"/>
       <source>Wrong input: must be an integer number.</source>
       <translation>Неправильні вхідні дані: має бути ціле число.</translation>
     </message>
@@ -5517,9 +5545,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Вхідні дані: кількість елементів має бути щонайменше 1. Встановлено 1.</translation>
     </message>
     <message>
+      <location filename="../../draftmake/make_label.py" line="218"/>
       <location filename="../../draftmake/make_pointarray.py" line="119"/>
       <location filename="../../draftmake/make_text.py" line="113"/>
-      <location filename="../../draftmake/make_label.py" line="218"/>
       <source>Wrong input: must be a placement, a vector, or a rotation.</source>
       <translation>Неправильні вхідні дані: має бути розміщення, вектор або поворот.</translation>
     </message>
@@ -5554,10 +5582,10 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Неправильні вхідні дані: label_type має бути одним із таких:</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_text.py" line="101"/>
-      <location filename="../../draftmake/make_text.py" line="105"/>
       <location filename="../../draftmake/make_label.py" line="286"/>
       <location filename="../../draftmake/make_label.py" line="290"/>
+      <location filename="../../draftmake/make_text.py" line="101"/>
+      <location filename="../../draftmake/make_text.py" line="105"/>
       <source>Wrong input: must be a list of strings or a single string.</source>
       <translation>Неправильні вхідні дані: має бути список рядків або один рядок.</translation>
     </message>
@@ -5704,8 +5732,8 @@ The final angle will be the base angle plus this amount.</source>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="284"/>
-      <location filename="../../draftviewproviders/view_hatch.py" line="87"/>
       <location filename="../../draftviewproviders/view_base.py" line="470"/>
+      <location filename="../../draftviewproviders/view_hatch.py" line="87"/>
       <location filename="../../draftviewproviders/view_clone.py" line="71"/>
       <source>Edit</source>
       <translation>Редагувати</translation>
@@ -5810,6 +5838,11 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftfunctions/upgrade.py" line="518"/>
       <source>Found meshes: turning them into Part shapes</source>
       <translation>Знайдено сітки: перетворюються на форми Part</translation>
+    </message>
+    <message>
+      <location filename="../../draftfunctions/upgrade.py" line="569"/>
+      <source>Found several objects: creating a {0}</source>
+      <translation type="unfinished">Found several objects: creating a {0}</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="582"/>
@@ -6157,6 +6190,13 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
       <translation>Немає коректних граней для штрихування</translation>
     </message>
     <message>
+      <location filename="../../drafttests/test_lines_gui.py" line="56"/>
+      <location filename="../../drafttests/test_lines_gui.py" line="94"/>
+      <location filename="../../draftguitools/gui_lines.py" line="246"/>
+      <source>Point identical to previous point</source>
+      <translation>Точка збігається з попередньою</translation>
+    </message>
+    <message>
       <location filename="../../draftviewproviders/view_wpproxy.py" line="97"/>
       <source>Save Camera View</source>
       <translation>Зберегти вид камери</translation>
@@ -6269,16 +6309,16 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
       <translation>Нахил</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="130"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="154"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="134"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="130"/>
       <source>True</source>
       <translation>Так</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="134"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="156"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="138"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="134"/>
       <source>False</source>
       <translation>Ні</translation>
     </message>
@@ -6353,8 +6393,8 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
       <translation>Увімкнено</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_layers.py" line="401"/>
       <location filename="../../draftobjects/label.py" line="326"/>
+      <location filename="../../draftguitools/gui_layers.py" line="401"/>
       <source>Name</source>
       <translation>Назва</translation>
     </message>
@@ -7070,19 +7110,19 @@ True — об'єднати, False — складений об'єкт</translatio
       <translation>Радіус кола</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="61"/>
-      <location filename="../../draftobjects/circle.py" line="61"/>
       <location filename="../../draftobjects/ellipse.py" line="64"/>
+      <location filename="../../draftobjects/circle.py" line="61"/>
+      <location filename="../../draftobjects/rectangle.py" line="61"/>
       <location filename="../../draftobjects/polygon.py" line="67"/>
       <source>Create a face</source>
       <translation>Створити грань</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="70"/>
-      <location filename="../../draftobjects/circle.py" line="64"/>
-      <location filename="../../draftobjects/bspline.py" line="57"/>
-      <location filename="../../draftobjects/wire.py" line="90"/>
       <location filename="../../draftobjects/bezcurve.py" line="66"/>
+      <location filename="../../draftobjects/wire.py" line="90"/>
+      <location filename="../../draftobjects/circle.py" line="64"/>
+      <location filename="../../draftobjects/rectangle.py" line="70"/>
+      <location filename="../../draftobjects/bspline.py" line="57"/>
       <location filename="../../draftobjects/polygon.py" line="70"/>
       <source>The area of this object</source>
       <translation>Площа цього об'єкта</translation>
@@ -7108,15 +7148,15 @@ True — об'єднати, False — складений об'єкт</translatio
       <translation>Як багатокутник будується відносно керувального кола</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="55"/>
       <location filename="../../draftobjects/wire.py" line="78"/>
+      <location filename="../../draftobjects/rectangle.py" line="55"/>
       <location filename="../../draftobjects/polygon.py" line="61"/>
       <source>Radius to use to fillet the corners</source>
       <translation>Радіус заокруглення кутів</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="58"/>
       <location filename="../../draftobjects/wire.py" line="81"/>
+      <location filename="../../draftobjects/rectangle.py" line="58"/>
       <location filename="../../draftobjects/polygon.py" line="64"/>
       <source>Size of the chamfer to give to the corners</source>
       <translation>Розмір фаски на кутах</translation>
@@ -7143,17 +7183,17 @@ True — об'єднати, False — складений об'єкт</translatio
       <translation>Коефіцієнт закручування масиву.</translation>
     </message>
     <message>
+      <location filename="../../draftobjects/pointarray.py" line="112"/>
       <location filename="../../draftobjects/pathtwistedarray.py" line="150"/>
       <location filename="../../draftobjects/array.py" line="325"/>
-      <location filename="../../draftobjects/pointarray.py" line="112"/>
       <location filename="../../draftobjects/patharray.py" line="262"/>
       <source>Show the individual array elements (only for Link arrays)</source>
       <translation>Показувати окремі елементи масиву (лише для масивів посилань)</translation>
     </message>
     <message>
+      <location filename="../../draftobjects/pointarray.py" line="118"/>
       <location filename="../../draftobjects/pathtwistedarray.py" line="159"/>
       <location filename="../../draftobjects/array.py" line="148"/>
-      <location filename="../../draftobjects/pointarray.py" line="118"/>
       <location filename="../../draftobjects/patharray.py" line="269"/>
       <source>The placement for each array element</source>
       <translation>Розміщення кожного елемента масиву</translation>
@@ -7398,9 +7438,9 @@ Otherwise the copies will have the same orientation as the original Base object.
 - Circular: розміщує копії концентричними колами навколо базового об'єкта.</translation>
     </message>
     <message>
+      <location filename="../../draftobjects/pointarray.py" line="86"/>
       <location filename="../../draftobjects/pathtwistedarray.py" line="120"/>
       <location filename="../../draftobjects/array.py" line="129"/>
-      <location filename="../../draftobjects/pointarray.py" line="86"/>
       <location filename="../../draftobjects/patharray.py" line="255"/>
       <source>Specifies if the copies should be fused together if they touch each other (slower)</source>
       <translation>Визначає, чи об'єднувати копії, що торкаються одна одної (повільніше)</translation>
@@ -8120,18 +8160,18 @@ Use 'arch' to force US arch notation</source>
 Введіть 'arch', щоб примусово використовувати американську архітектурну нотацію</translation>
     </message>
     <message>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="144"/>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="159"/>
       <location filename="../../draftviewproviders/view_wire.py" line="67"/>
       <location filename="../../draftviewproviders/view_wire.py" line="80"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="144"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="159"/>
       <source>Arrow size</source>
       <translation>Розмір стрілки</translation>
     </message>
     <message>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="149"/>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="166"/>
       <location filename="../../draftviewproviders/view_wire.py" line="72"/>
       <location filename="../../draftviewproviders/view_wire.py" line="85"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="149"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="166"/>
       <source>Arrow type</source>
       <translation>Тип стрілки</translation>
     </message>

@@ -34,7 +34,7 @@
     <message>
       <location filename="../../Command.cpp" line="314"/>
       <source>Creates an approximated curve on top of a mesh object</source>
-      <translation>Создаёт приблизительную кривую на поверхности объекта сетки</translation>
+      <translation>Строит аппроксимирующую кривую на поверхности объекта полигональной сетки</translation>
     </message>
   </context>
   <context>
@@ -47,7 +47,7 @@
     <message>
       <location filename="../../Command.cpp" line="59"/>
       <source>Mesh From Shape</source>
-      <translation>Сетка из фигуры</translation>
+      <translation>Сетка из формы</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="61"/>
@@ -65,12 +65,12 @@
     <message>
       <location filename="../../Command.cpp" line="192"/>
       <source>Creates a section from a mesh and plane</source>
-      <translation>Создаёт сечение из сетки и плоскости</translation>
+      <translation>Строит сечение полигональной сетки плоскостью</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="191"/>
       <source>Section</source>
-      <translation>Разрез (Сечение)</translation>
+      <translation>Сечение</translation>
     </message>
   </context>
   <context>
@@ -144,7 +144,7 @@
     <message>
       <location filename="../../CrossSections.ui" line="71"/>
       <source>Sections</source>
-      <translation>Разрезы</translation>
+      <translation>Сечения</translation>
     </message>
     <message>
       <location filename="../../CrossSections.ui" line="83"/>
@@ -197,7 +197,7 @@
     <message>
       <location filename="../../CurveOnMesh.cpp" line="615"/>
       <source>Wrong mesh selected</source>
-      <translation>Выбрана неправильная сетка</translation>
+      <translation>Выбрана неподходящая полигональная сетка</translation>
     </message>
     <message>
       <location filename="../../CurveOnMesh.cpp" line="655"/>
@@ -217,14 +217,14 @@
       <source>Press 'Start', then pick points on the mesh; when enough points have been set, right-click and choose 'Create'. Repeat this process to create more splines. Close this task panel to complete the operation.
 
 This command only works with a Mesh object, not a regular face or surface. To convert an object to a mesh use the tools of the Mesh workbench.</source>
-      <translation>Нажмите "Пуск", затем выберите точки на сетке; когда точек будет установлено достаточно, щёлкните правой кнопкой мыши и выберите "Создать". Повторите этот процесс, чтобы создать больше сплайнов. Закройте эту панель задач, чтобы завершить операцию.
+      <translation>Нажмите «Запустить», затем укажите точки на сетке. Когда точек будет достаточно, щёлкните правой кнопкой мыши и выберите «Создать». Повторите эту операцию для создания дополнительных сплайнов. Закройте панель задач для завершения операции.
 
-Эта команда работает только с объектами сетки, а не с обычной гранью или поверхностью. Чтобы преобразовать объект в сетку, воспользуйтесь инструментами верстака Сетка.</translation>
+Команда работает только с объектами Mesh, а не с обычной гранью или поверхностью. Для преобразования объекта в сетку используйте инструменты верстака Mesh.</translation>
     </message>
     <message>
       <location filename="../../TaskCurveOnMesh.ui" line="38"/>
       <source>Wire</source>
-      <translation>Ломаная</translation>
+      <translation>Контур</translation>
     </message>
     <message>
       <location filename="../../TaskCurveOnMesh.ui" line="44"/>
@@ -277,7 +277,7 @@ This command only works with a Mesh object, not a regular face or surface. To co
     <message>
       <location filename="../../Tessellation.ui" line="30"/>
       <source>Standard</source>
-      <translation>Стандартно</translation>
+      <translation>Стандартный</translation>
     </message>
     <message>
       <location filename="../../Tessellation.ui" line="33"/>
@@ -341,7 +341,7 @@ this feature (e.g. the format OBJ).</source>
     <message>
       <location filename="../../Tessellation.ui" line="41"/>
       <source>Surface deviation</source>
-      <translation>Отклонение поверхности</translation>
+      <translation>Отклонение от поверхности</translation>
     </message>
     <message>
       <location filename="../../Tessellation.ui" line="67"/>
@@ -352,7 +352,8 @@ this feature (e.g. the format OBJ).</source>
       <location filename="../../Tessellation.ui" line="98"/>
       <source>The maximal linear deviation of a mesh segment will be the specified
 surface deviation multiplied by the length of the current mesh segment (edge)</source>
-      <translation>Максимальным линейным отклонением сегмента сетки будет заданное отклонение поверхности, умноженное на длину текущего сегмента сетки (ребра)</translation>
+      <translation>Максимальное линейное отклонение участка сетки равно заданному
+отклонению от поверхности, умноженному на длину текущего участка сетки (ребра)</translation>
     </message>
     <message>
       <location filename="../../Tessellation.ui" line="156"/>
@@ -389,17 +390,17 @@ The smallest value is 0.</source>
     <message>
       <location filename="../../Tessellation.ui" line="239"/>
       <source>Coarse</source>
-      <translation>Грубо</translation>
+      <translation>Грубая</translation>
     </message>
     <message>
       <location filename="../../Tessellation.ui" line="244"/>
       <source>Moderate</source>
-      <translation>Умеренно</translation>
+      <translation>Средняя</translation>
     </message>
     <message>
       <location filename="../../Tessellation.ui" line="249"/>
       <source>Fine</source>
-      <translation>Точно</translation>
+      <translation>Мелкая</translation>
     </message>
     <message>
       <location filename="../../Tessellation.ui" line="254"/>
@@ -414,7 +415,7 @@ The smallest value is 0.</source>
     <message>
       <location filename="../../Tessellation.ui" line="269"/>
       <source>Mesh size grading</source>
-      <translation>Градуировка размеров сетки</translation>
+      <translation>Темп изменения размера элементов сетки</translation>
     </message>
     <message>
       <location filename="../../Tessellation.ui" line="302"/>
@@ -496,15 +497,15 @@ A value in the range of 0.2-10.</source>
       <location filename="../../Tessellation.cpp" line="280"/>
       <source>Error: body without a tip selected.
 Either set the tip of the body or select a different shape.</source>
-      <translation>Ошибка: тело без выбранной точки окончания расчётов.
-Либо задайте точки окончания расчётов тела, либо выберите другую форму.</translation>
+      <translation>Ошибка: выбрано тело без заданного конечного элемента (Tip).
+Задайте свойство Tip тела или выберите другую форму.</translation>
     </message>
     <message>
       <location filename="../../Tessellation.cpp" line="288"/>
       <source>Error: shape without faces selected.
 Select a different shape.</source>
-      <translation>Ошибка: выбрана фигура без граней.
-Выберите другую фигуру.</translation>
+      <translation>Ошибка: выбрана форма без граней.
+Выберите другую форму.</translation>
     </message>
     <message>
       <location filename="../../Tessellation.cpp" line="293"/>
@@ -522,7 +523,7 @@ Select a different shape.</source>
     <message>
       <location filename="../../Command.cpp" line="205"/>
       <source>Select a plane to section the mesh with.</source>
-      <translation>Выберите плоскость для сечения сетки.</translation>
+      <translation>Выберите плоскость для построения сечения сетки.</translation>
     </message>
   </context>
   <context>

@@ -624,8 +624,8 @@ Negative values will result in copies produced in the negative direction.</sourc
       <location filename="../ui/TaskPanel_OrthoArray.ui" line="443"/>
       <source>If checked, the resulting objects in the array will be fused if they touch each other.
 This only works if "Link array" is off.</source>
-      <translation>Если флажок установлен, то будет произведено слияние результирующих объектов массива, если они соприкасаются друг с другом.
-Это работает только в том случае, если "Массив объектов-ссылок" отключен.</translation>
+      <translation>При установленном флажке соприкасающиеся объекты массива объединяются.
+Действует только при отключённом параметре «Массив ссылок».</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_OrthoArray.ui" line="447"/>
@@ -660,10 +660,9 @@ A Link array is more efficient when creating multiple copies, but it cannot be f
       <source>Sweeping angle of the polar distribution.
 A negative angle produces a polar pattern in the opposite direction.
 The maximum absolute value is 360 degrees.</source>
-      <translation>Угол охвата полярного распределения.
-Отрицательный угол создаёт полярный массив в 
-противоположном направлении.
-Максимальное абсолютное значение составляет 360 градусов.</translation>
+      <translation>Угол охвата полярного массива.
+Отрицательное значение создаёт массив в противоположном направлении.
+Максимальное абсолютное значение — 360 градусов.</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_PolarArray.ui" line="39"/>
@@ -848,7 +847,7 @@ Uncheck to use working plane coordinate system</source>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="60"/>
       <source>Sets the working plane facing the current view</source>
-      <translation>Устанавливает рабочую плоскость нормально к текущему виду</translation>
+      <translation>Ориентирует рабочую плоскость параллельно плоскости текущего вида</translation>
     </message>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="14"/>
@@ -992,7 +991,7 @@ will be moved to the center of the view.</source>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="287"/>
       <source>Resets the working plane to its next position</source>
-      <translation>Сбрасывает рабочую плоскость в следующее положение</translation>
+      <translation>Восстанавливает следующее положение рабочей плоскости</translation>
     </message>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="290"/>
@@ -1007,7 +1006,7 @@ will be moved to the center of the view.</source>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="20"/>
       <source>Choose an option below. Or define a working plane by selecting 1 to 3 vertices, 1 or more shapes, or a working plane proxy, and then confirm with a click in the 3D view.</source>
-      <translation>Выберите один из вариантов ниже. Или определите рабочую область, выбрав от 1 до 3 вершин, 1 или более фигур, или прокси-объект рабочей плоскости, а затем подтвердите выбор щелчком мыши в 3D просмотре.</translation>
+      <translation>Выберите один из вариантов ниже. Либо задайте рабочую плоскость, выбрав от 1 до 3 вершин, 1 или более форм либо вспомогательный объект рабочей плоскости, затем подтвердите выбор щелчком в 3D-виде.</translation>
     </message>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="214"/>
@@ -1028,7 +1027,7 @@ will be moved to the center of the view.</source>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="274"/>
       <source>Resets the working plane to its previous position</source>
-      <translation>Сбрасывает рабочую плоскость к предыдущему положению</translation>
+      <translation>Восстанавливает предыдущее положение рабочей плоскости</translation>
     </message>
     <message>
       <location filename="../ui/TaskSelectPlane.ui" line="277"/>
@@ -1048,17 +1047,17 @@ will be moved to the center of the view.</source>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="80"/>
       <source>Ambient shape color</source>
-      <translation>Цвет окружающей среды</translation>
+      <translation>Цвет фонового освещения формы</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="91"/>
       <source>Emissive shape color</source>
-      <translation>Цвет излучаемый фигурой</translation>
+      <translation>Цвет собственного свечения формы</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="102"/>
       <source>Specular shape color</source>
-      <translation>Зеркальный цвет фигуры</translation>
+      <translation>Цвет зеркального отражения формы</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="113"/>
@@ -1087,22 +1086,22 @@ will be moved to the center of the view.</source>
       <translation>Толщина линии</translation>
     </message>
     <message>
+      <location filename="../ui/TaskSelectPlane.ui" line="253"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="174"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="202"/>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="408"/>
-      <location filename="../ui/TaskSelectPlane.ui" line="253"/>
       <source> px</source>
       <translation> пикс.</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="212"/>
       <source>Draw style</source>
-      <translation>Стиль отрисовки</translation>
+      <translation>Тип линии</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="220"/>
       <source>Solid</source>
-      <translation>Твёрдое тело</translation>
+      <translation>Сплошная</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="225"/>
@@ -1127,7 +1126,7 @@ will be moved to the center of the view.</source>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="251"/>
       <source>Flat Lines</source>
-      <translation>Каркас с затенением</translation>
+      <translation>Затенение с рёбрами</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="261"/>
@@ -1142,7 +1141,7 @@ will be moved to the center of the view.</source>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="22"/>
       <source>Fill the values below from a stored style preset</source>
-      <translation>Выберите значения из сохранённых настроек стиля</translation>
+      <translation>Заполняет поля ниже значениями сохранённого стиля</translation>
     </message>
     <message>
       <location filename="../ui/TaskPanel_SetStyle.ui" line="184"/>
@@ -1421,7 +1420,7 @@ for linear dimensions.</source>
     <message>
       <location filename="../ui/dialogHatch.ui" line="64"/>
       <source>Rotation</source>
-      <translation>Вращать</translation>
+      <translation>Поворот</translation>
     </message>
     <message>
       <location filename="../ui/dialogHatch.ui" line="81"/>
@@ -1440,7 +1439,7 @@ This setting modifies the Translate property.</source>
     <message>
       <location filename="../ui/dialogHatch.ui" line="27"/>
       <source>Pattern files (*.pat *.PAT)</source>
-      <translation>Файлы шаблонов (*.pat *.PAT)</translation>
+      <translation>Файлы образцов штриховки (*.pat *.PAT)</translation>
     </message>
   </context>
   <context>
@@ -1451,9 +1450,9 @@ This setting modifies the Translate property.</source>
       <translation>Рабочая плоскость по умолчанию</translation>
     </message>
     <message>
+      <location filename="../ui/preferences-dxf.ui" line="20"/>
       <location filename="../ui/preferences-draft.ui" line="14"/>
       <location filename="../ui/preferences-draft.ui" line="20"/>
-      <location filename="../ui/preferences-dxf.ui" line="20"/>
       <source>General</source>
       <translation>Основные</translation>
     </message>
@@ -1536,10 +1535,8 @@ Draft modification commands.</source>
       <location filename="../ui/preferences-draft.ui" line="222"/>
       <source>If checked, Draft Downgrade and Draft Upgrade will keep face colors.
 Only for the splitFaces and makeShell options.</source>
-      <translation>Если этот флажок установлен, при Упрощении и Усложнении
-в Наброске будут сохранены цвета исходных граней.
-Только для операций разделить Поверхность
-и создать Оболочку.</translation>
+      <translation>При установленном флажке команды Draft «Упрощение» и «Усложнение» сохраняют цвета граней.
+Только для операций splitFaces (разделение граней) и makeShell (создание оболочки).</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="226"/>
@@ -1550,9 +1547,8 @@ Only for the splitFaces and makeShell options.</source>
       <location filename="../ui/preferences-draft.ui" line="239"/>
       <source>If checked, Draft Downgrade and Draft Upgrade will keep face names.
 Only for the splitFaces and makeShell options.</source>
-      <translation>Если этот флажок установлен, при Упрощении и Усложнении объектов Наброска имена граней сохранятся.
-Только для операций разделить Поверхность
-и создать Оболочку.</translation>
+      <translation>При установленном флажке команды Draft «Упрощение» и «Усложнение» сохраняют имена граней.
+Только для операций splitFaces (разделение граней) и makeShell (создание оболочки).</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="243"/>
@@ -1577,32 +1573,32 @@ accidentally and modifying the entered value.</source>
     <message>
       <location filename="../ui/preferences-draft.ui" line="328"/>
       <source>Edit node pick radius</source>
-      <translation>Изменить радиус выбора узла</translation>
+      <translation>Радиус выбора узлов редактирования</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="335"/>
       <source>The pick radius of edit nodes</source>
-      <translation>Радиус выбора редактируемых узлов</translation>
+      <translation>Радиус выбора узлов при редактировании</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="357"/>
       <source>Label prefix for clones</source>
-      <translation>Префикс метки для клонов</translation>
+      <translation>Префикс имени клона</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="370"/>
       <source>The default prefix added to the label of new clones</source>
-      <translation>Префикс по умолчанию, добавляемый к ярлыку новых клонов</translation>
+      <translation>Префикс, добавляемый по умолчанию к имени нового клона</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="386"/>
       <source>Construction group label</source>
-      <translation>Метка вспомогательной группы</translation>
+      <translation>Имя группы вспомогательной геометрии</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="399"/>
       <source>The default label for the construction geometry group</source>
-      <translation>Метка по умолчанию для группы вспомогательной геометрии</translation>
+      <translation>Имя группы вспомогательной геометрии по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="422"/>
@@ -1638,7 +1634,8 @@ accidentally and modifying the entered value.</source>
       <location filename="../ui/preferences-draft.ui" line="171"/>
       <source>If checked, Length input, instead of the X coordinate, will have the initial focus.
 This allows indicating a direction and then type a distance.</source>
-      <translation>Если флажок установлен, начальный фокус будет у ввода длины вместо координаты X. Это позволяет указать направление, а затем ввести расстояние.</translation>
+      <translation>При установленном флажке начальный фокус ввода устанавливается в поле длины вместо координаты X.
+Это позволяет указать направление, а затем ввести расстояние.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draft.ui" line="175"/>
@@ -1673,27 +1670,27 @@ This allows indicating a direction and then type a distance.</source>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="326"/>
       <source>Bitsnpieces style</source>
-      <translation>Индивидуальный стиль</translation>
+      <translation>Стиль Bitsnpieces</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftvisual.ui" line="14"/>
       <source>Visual</source>
-      <translation>Визуальный</translation>
+      <translation>Отображение</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftvisual.ui" line="20"/>
       <source>SVG Patterns</source>
-      <translation>Шаблоны SVG</translation>
+      <translation>Образцы штриховки SVG</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftvisual.ui" line="26"/>
       <source>SVG pattern size</source>
-      <translation>Размер шаблона SVG</translation>
+      <translation>Размер образца штриховки SVG</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftvisual.ui" line="39"/>
       <source>The default size for SVG patterns. A higher value results in a denser pattern.</source>
-      <translation>Размер по умолчанию для SVG шаблонов. Чем выше значение, тем более плотнее будет шаблон.</translation>
+      <translation>Размер образца штриховки SVG по умолчанию. Чем больше значение, тем плотнее штриховка.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftvisual.ui" line="65"/>
@@ -1704,8 +1701,8 @@ This allows indicating a direction and then type a distance.</source>
       <location filename="../ui/preferences-draftvisual.ui" line="75"/>
       <source>An optional directory with custom SVG files containing
 pattern definitions to be added to the standard patterns</source>
-      <translation>Дополнительный каталог с пользовательскими файлами SVG, содержащими определения шаблонов, которые будут добавлены 
-к стандартным шаблонам</translation>
+      <translation>Дополнительный каталог с пользовательскими файлами SVG, содержащими
+описания образцов штриховки, добавляемых к стандартным образцам</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftvisual.ui" line="92"/>
@@ -1805,7 +1802,7 @@ pattern definitions to be added to the standard patterns</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="417"/>
       <source>The default ending arrow size</source>
-      <translation>Размер конечной стрелки по умолчанию</translation>
+      <translation>Размер стрелок на концах размерных линий по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="531"/>
@@ -1841,7 +1838,7 @@ in the Draft Scale Widget. If the scale is 1:100 the multiplier is 100.</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="124"/>
       <source>The default height for texts, dimension texts and label texts</source>
-      <translation>Высота по умолчанию для текстов, размерных текстов и текстов меток</translation>
+      <translation>Высота текста, размерных чисел и надписей по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="149"/>
@@ -1876,7 +1873,7 @@ in the Draft Scale Widget. If the scale is 1:100 the multiplier is 100.</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="91"/>
       <source>The default font for texts, dimensions and labels</source>
-      <translation>Шрифт по умолчанию для текстов, размеров и меток</translation>
+      <translation>Шрифт текста, размерных чисел и надписей по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="175"/>
@@ -1886,7 +1883,7 @@ in the Draft Scale Widget. If the scale is 1:100 the multiplier is 100.</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="182"/>
       <source>The default color for texts, dimension texts and label texts</source>
-      <translation>Цвет по умолчанию для текстов, размерных текстов и текстов меток</translation>
+      <translation>Цвет текста, размерных чисел и надписей по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="211"/>
@@ -1909,8 +1906,8 @@ in the Draft Scale Widget. If the scale is 1:100 the multiplier is 100.</source>
       <translation>Толщина линии по умолчанию</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-draft.ui" line="338"/>
       <location filename="../ui/preferences-drafttexts.ui" line="240"/>
+      <location filename="../ui/preferences-draft.ui" line="338"/>
       <source> px</source>
       <translation> пикс.</translation>
     </message>
@@ -1962,8 +1959,7 @@ in the Draft Scale Widget. If the scale is 1:100 the multiplier is 100.</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="478"/>
       <source>If checked, a unit symbol is added to dimension texts by default</source>
-      <translation>Если этот флажок установлен, по умолчанию в тексты размеров
- добавляется символ единицы измерения</translation>
+      <translation>При установленном флажке к размерным числам по умолчанию добавляется обозначение единицы измерения</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="481"/>
@@ -1979,15 +1975,13 @@ in the Draft Scale Widget. If the scale is 1:100 the multiplier is 100.</source>
       <location filename="../ui/preferences-drafttexts.ui" line="510"/>
       <source>The default unit override for dimensions. Enter a unit such as m
 or cm, leave blank to use the current unit defined in FreeCAD.</source>
-      <translation>Переопределение единиц измерения по умолчанию для размеров. 
-Введите единицу измерения, например м или см, оставьте поле 
-пустым, чтобы использовать текущую единицу измерения, 
-определенную в FreeCAD.</translation>
+      <translation>Единица измерения размеров по умолчанию. Введите единицу, например m
+или cm, либо оставьте поле пустым для использования текущих единиц FreeCAD.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="538"/>
       <source>The default number of decimal places for dimension texts</source>
-      <translation>Количество десятичных знаков по умолчанию для текстов размера</translation>
+      <translation>Число знаков после запятой у размерных чисел по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="573"/>
@@ -1997,7 +1991,7 @@ or cm, leave blank to use the current unit defined in FreeCAD.</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="608"/>
       <source>The default distance the dimension line is extended past the extension lines</source>
-      <translation>Расстояние по умолчанию, на которое размерная линия выдвигается за пределы выносных линий</translation>
+      <translation>Величина выступа размерной линии за выносные линии по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="637"/>
@@ -2019,7 +2013,7 @@ used for linear dimensions.</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="676"/>
       <source>The default length of extension lines above the dimension line</source>
-      <translation>Длина выносной линии над размерной линией по умолчанию</translation>
+      <translation>Величина выступа выносных линий за размерную линию по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="705"/>
@@ -2034,7 +2028,7 @@ used for linear dimensions.</source>
     <message>
       <location filename="../ui/preferences-drafttexts.ui" line="560"/>
       <source>Feet separator</source>
-      <translation>Разделитель цифр (для футов)</translation>
+      <translation>Разделитель футов и дюймов</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="14"/>
@@ -2066,28 +2060,29 @@ One unit in the SVG file will be interpreted as one millimeter.</source>
     <message>
       <location filename="../ui/preferences-svg.ui" line="81"/>
       <source>Disable unit scaling</source>
-      <translation>Отключить масштабирование единиц измерения</translation>
+      <translation>Отключить преобразование единиц измерения</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="101"/>
       <source>Add wires for invalid faces</source>
-      <translation>Добавить поли-линии к ошибочным граням </translation>
+      <translation>Добавлять контуры вместо недопустимых граней</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="47"/>
       <source>Method for importing SVG object colors</source>
-      <translation>Метод импорта SVG цветов объектов</translation>
+      <translation>Способ импорта цветов объектов SVG</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="97"/>
       <source>If face generation results in a degenerated face,
 a raw wire from the original shape is added</source>
-      <translation>Если в результате создания грани поверхность получается вырожденной, то добавляется необработанная кривая исходной формы</translation>
+      <translation>Если при построении грани получается вырожденная грань,
+добавляется исходный контур формы</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="117"/>
       <source>Check to cut shapes according to the even/odd SVG fill rule</source>
-      <translation>Позволяет обрезать фигуры в соответствии с правилом заливки SVG «четный/нечетный».</translation>
+      <translation>Включить обрезку форм по правилу заливки SVG even/odd (чётность).</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="120"/>
@@ -2109,14 +2104,16 @@ a raw wire from the original shape is added</source>
     <message>
       <location filename="../ui/preferences-svg.ui" line="190"/>
       <source>Maximum deviation for approximation of complex curves</source>
-      <translation>Максимальное отклонение для аппроксимации комплексной кривой </translation>
+      <translation>Максимальное отклонение при аппроксимации сложных кривых</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="210"/>
       <source>Maximum deviation for the approximation of ellipses, hyperbolas, parabolas, and
 Bézier and B-spline curves to arcs and lines. Can be useful for the CAM Workbench.
 Set to zero to disable approximation.</source>
-      <translation>Максимальное отклонение для аппроксимации эллипсов, гипербол, парабол, а также кривых Безье и B-сплайнов дугами и прямыми. Этот параметр полезен для CAM Workbench. Установите значение ноль, чтобы отключить аппроксимацию. </translation>
+      <translation>Максимальное отклонение при аппроксимации эллипсов, гипербол, парабол, кривых Безье и B-сплайнов
+дугами и отрезками. Может быть полезно в верстаке CAM.
+Для отключения аппроксимации задайте нулевое значение.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="256"/>
@@ -2136,7 +2133,7 @@ Set to zero to disable approximation.</source>
     <message>
       <location filename="../ui/preferences-svg.ui" line="281"/>
       <source>Raw (for CAM)</source>
-      <translation>Сырые данные (для ЧПУ)</translation>
+      <translation>Без преобразования (для ЧПУ)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-svg.ui" line="293"/>
@@ -2158,9 +2155,9 @@ Set to zero to disable approximation.</source>
       <source>Versions of OpenCASCADE older than version 6.8 don't support arc projection.
 In this case arcs will be discretized into small line segments.
 This value is the maximum segment length.</source>
-      <translation>Версии OpenCASCADE старше 6.8 не поддерживают проекцию дуги.
-В этом случае дуги будут разбиты на небольшие отрезки.
-Это значение является максимальной длиной сегмента.</translation>
+      <translation>Версии OpenCASCADE до 6.8 не поддерживают проецирование дуг.
+В этом случае дуги дискретизируются на короткие отрезки.
+Этот параметр задаёт максимальную длину отрезка.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-oca.ui" line="14"/>
@@ -2176,7 +2173,7 @@ This value is the maximum segment length.</source>
     <message>
       <location filename="../ui/preferences-oca.ui" line="46"/>
       <source>Imports the areas (3D faces) too</source>
-      <translation>Импортирует области (3D грани) также</translation>
+      <translation>Также импортирует области (трёхмерные грани)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-oca.ui" line="49"/>
@@ -2226,7 +2223,7 @@ This value is the maximum segment length.</source>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="466"/>
       <source>Render polylines with width</source>
-      <translation>Рендеринг поли-линий с шириной</translation>
+      <translation>Отображать полилинии с заданной шириной</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="512"/>
@@ -2242,12 +2239,12 @@ This value is the maximum segment length.</source>
       <location filename="../ui/preferences-dxf.ui" line="26"/>
       <source>If checked, this preferences dialog will be shown each time you import or export
 a DXF file.</source>
-      <translation>Если этот флажок установлен, диалоговое окно настроек будет отображаться каждый раз при импорте или экспорте файла DXF. </translation>
+      <translation>При установленном флажке этот диалог настроек отображается при каждом импорте или экспорте файла DXF.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="30"/>
       <source>Show the importer dialog when importing a file</source>
-      <translation>Показывать диалоговое окно импорта при импорте файла </translation>
+      <translation>Показывать диалог импорта при открытии файла</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="46"/>
@@ -2272,7 +2269,7 @@ a DXF file.</source>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="81"/>
       <source>Automatic Update (Legacy Only)</source>
-      <translation>Автоматическое обновление (только устаревшие версии) </translation>
+      <translation>Автоматическое обновление (только устаревшие средства импорта и экспорта)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="87"/>
@@ -2312,7 +2309,7 @@ workbench. </source>
       <location filename="../ui/preferences-dxf.ui" line="187"/>
       <location filename="../ui/preferences-dxf.ui" line="211"/>
       <source>DxfImportMode</source>
-      <translation>Режим импорта Dxf </translation>
+      <translation>Режим импорта DXF</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="145"/>
@@ -2320,45 +2317,43 @@ workbench. </source>
 definitions are imported as reusable objects (Part Compounds) and instances
 become `App::Link` objects, maintaining the block structure. Best for
 script-based post-processing and Part workbench integration.</source>
-      <translation>Создаёт параметрические объекты верстака Деталь (например, 
-Part::Line, Part::Circle). Определения блоков импортируются как 
-повторно используемые объекты (Составные объекты верстака 
-Деталь), а экземпляры становятся объектами "App::Link", сохраняя 
-структуру блока. Лучше всего подходит для постобработки на основе 
-скриптов и интеграции с верстаком Деталь.</translation>
+      <translation>Создаёт параметрические объекты Part (например, Part::Line, Part::Circle). Определения блоков
+импортируются как многократно используемые составные объекты Part, а экземпляры
+становятся объектами App::Link с сохранением структуры блоков. Оптимально для
+программной постобработки и интеграции с верстаком Part.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="151"/>
       <source>Editable Part primitives (high fidelity, slower)</source>
-      <translation>Редактируемые примитивы верстака Деталь (высокое разрешение, медленнее)</translation>
+      <translation>Редактируемые примитивы Part (высокая полнота представления, медленнее)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="170"/>
       <source>Creates a non-parametric shape for each DXF entity. Block definitions are
 imported as reusable objects (Part Compounds) and instances become `App::Link`
 objects, maintaining the block structure. Good for referencing and measuring.</source>
-      <translation>Создаёт непараметрическую форму для каждого объекта DXF. 
-Определения блоков импортируются как повторно используемые 
-объекты (Составные объекты верстака Деталь), а экземпляры 
-становятся объектами "App::Link", сохраняя структуру блока. 
-Хорошо подходит для создания привязок и измерений.</translation>
+      <translation>Создаёт непараметрическую форму для каждого элемента DXF. Определения блоков
+импортируются как многократно используемые составные объекты Part, а экземпляры становятся
+объектами App::Link с сохранением структуры блоков. Подходит для привязок и измерений.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="175"/>
       <source>Individual Part shapes (balanced, recommended)</source>
-      <translation>Отдельные фигуры верстака Деталь (сбалансированная, рекомендуемая)</translation>
+      <translation>Отдельные формы Part (сбалансированный режим, рекомендуется)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="197"/>
       <source>Merges all geometry per layer into a single, non-editable shape. Block
 structures are not preserved; their geometry becomes part of the layer's
 shape. Best for importing and viewing very large files with maximum performance.</source>
-      <translation>Объединяет всю геометрию слоя в единую, не редактируемую фигуру. Структуры блоков не сохраняются; их геометрия становится частью формы/фигуры слоя. Лучше всего подходит для импорта и просмотра очень больших файлов с максимальной производительностью.</translation>
+      <translation>Объединяет всю геометрию каждого слоя в единую нередактируемую форму. Структура блоков
+не сохраняется: их геометрия становится частью формы слоя.
+Оптимально для импорта и просмотра очень больших файлов с максимальной производительностью.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="202"/>
       <source>Fused Part shapes (lowest fidelity, fastest)</source>
-      <translation>Слитые формы верстака Деталь (наименьшая точность, максимальная скорость)</translation>
+      <translation>Объединённые формы Part (наименьшая полнота представления, быстрее всего)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="224"/>
@@ -2376,10 +2371,10 @@ shape. Best for importing and viewing very large files with maximum performance.
 between the DXF file's unit and millimeters. Example: for files in
 millimeters: 1, in centimeters: 10, in meters: 1000, in inches: 25.4,
 in feet: 304.8</source>
-      <translation>Коэффициент масштабирования для файлов DXF при импорте. 
-Коэффициент равен преобразованию между единицей DXF файла 
-и миллиметрами. Пример: для файлов в миллиметрах: 1, 
-в сантиметрах: 10, в метрах: 1000, в дюймах: 25.4, в футах: 304.8</translation>
+      <translation>Коэффициент масштабирования при импорте DXF, преобразующий единицы файла
+в миллиметры. Например, для файлов с единицами:
+миллиметры — 1, сантиметры — 10, метры — 1000, дюймы — 25.4,
+футы — 304.8</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="288"/>
@@ -2405,7 +2400,7 @@ only model space is imported</source>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="327"/>
       <source>Paper space objects</source>
-      <translation>Объекты оформления чертежа</translation>
+      <translation>Объекты пространства листа</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="340"/>
@@ -2417,7 +2412,7 @@ These are often used for hatches and dimensions</source>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="344"/>
       <source>Anonymous blocks (*-blocks)</source>
-      <translation>Анонимные блоки (*-блоки) </translation>
+      <translation>Анонимные блоки (имена начинаются с *)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="360"/>
@@ -2462,18 +2457,16 @@ the size defined in the DXF document. (Legacy importer only)</source>
       <location filename="../ui/preferences-dxf.ui" line="442"/>
       <source>If checked, the legacy importer will attempt to join coincident geometric
 objects into wires. This can be slow for large files. (Legacy importer only)</source>
-      <translation>Если этот флажок установлен, устаревший импортёр будет пытаться 
-соединить совпадающие геометрические объекты в кривые. При 
-работе с большими файлами это может замедлить процесс. (Только 
-для устаревшего импортёра)</translation>
+      <translation>При установленном флажке устаревший импортёр пытается соединить совпадающие
+геометрические элементы в контуры. Для больших файлов это может замедлить импорт.
+(Только для устаревшего импортёра)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="462"/>
       <source>If checked, polylines that have a width property will be rendered as faces
 representing that width. (Legacy importer only)</source>
-      <translation>Если этот флажок установлен, полилинии, имеющие свойство 
-ширины, будут отображаться как грани, представляющие эту ширину. 
-(Только для устаревшего импортёра)</translation>
+      <translation>При установленном флажке полилинии со свойством ширины отображаются в виде граней
+соответствующей ширины. (Только для устаревшего импортёра)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="482"/>
@@ -2496,29 +2489,29 @@ instead of Draft or Part objects. This overrides the 'Import As' setting</source
     <message>
       <location filename="../ui/preferences-dxf.ui" line="541"/>
       <source>Maximum spline segment</source>
-      <translation>Максимальный сегмент сплайна</translation>
+      <translation>Максимальная длина сегмента сплайна</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="551"/>
       <source>Maximum length of each of the polyline segments. '0' treats the whole spline as a straight segment.</source>
-      <translation>Максимальная длина каждого из сегментов полилинии. При значении "0" весь сплайн рассматривается как прямой сегмент.</translation>
+      <translation>Максимальная длина каждого отрезка аппроксимирующей полилинии. Значение 0 соответствует аппроксимации всего сплайна одним прямым отрезком.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="586"/>
       <source>Export 3D objects as polyface meshes</source>
-      <translation>Экспорт 3D-объектов в виде многогранных сеток</translation>
+      <translation>Экспортировать 3D-объекты в виде полигональных сеток (Polyface Mesh)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="603"/>
       <source>TechDraw Views will be exported as blocks.
 This might fail for post DXF R12 templates.</source>
-      <translation>Виды из ТехническогоЧертежа будут экспортированы в виде блоков.
-Это может не сработать для шаблонов, созданных по протоколу DXF R12.</translation>
+      <translation>Виды TechDraw экспортируются как блоки.
+Для шаблонов DXF новее R12 это может не работать.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="607"/>
       <source>Export TechDraw Views as blocks</source>
-      <translation>Экспортировать Виды ТехническогоЧертежа как блоки</translation>
+      <translation>Экспортировать виды TechDraw как блоки</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf.ui" line="630"/>
@@ -2558,8 +2551,8 @@ corner of the grid. Only effective if "Show grid border" is enabled.</source>
       <location filename="../ui/preferences-draftsnap.ui" line="145"/>
       <source>The number of squares between major grid lines.
 Major grid lines are thicker than minor grid lines.</source>
-      <translation>Количество квадратов между основными линиями сетки.
-Основные линии сетки толще второстепенных линий сетки.</translation>
+      <translation>Число ячеек между основными линиями сетки.
+Основные линии сетки толще вспомогательных.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="149"/>
@@ -2570,17 +2563,17 @@ Major grid lines are thicker than minor grid lines.</source>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="298"/>
       <source>Snapping and Modifier Keys</source>
-      <translation>Привязка и клавиши модификаторы</translation>
+      <translation>Привязки и клавиши-модификаторы</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="396"/>
       <source>Snap modifier</source>
-      <translation>Модификатор привязки</translation>
+      <translation>Клавиша-модификатор привязки</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="412"/>
       <source>The Snap modifier key</source>
-      <translation>Клавиша модификатор привязки</translation>
+      <translation>Клавиша-модификатор привязки</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="430"/>
@@ -2599,7 +2592,7 @@ Major grid lines are thicker than minor grid lines.</source>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="443"/>
       <source>Constrain modifier</source>
-      <translation>Модификатор ограничения</translation>
+      <translation>Клавиша-модификатор ограничения направления</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="478"/>
@@ -2609,7 +2602,7 @@ Major grid lines are thicker than minor grid lines.</source>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="485"/>
       <source>The Alt modifier key. The function of this key depends on the command.</source>
-      <translation>Клавиша модификатора Alt. Функция клавиши зависит от команды.</translation>
+      <translation>Клавиша-модификатор Alt. Её функция зависит от выполняемой команды.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="26"/>
@@ -2649,15 +2642,14 @@ Use Draft ToggleGrid to change this for the active view.</source>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="53"/>
       <source>Show the grid during commands</source>
-      <translation>Показать сетку во время команд</translation>
+      <translation>Показывать сетку при выполнении команд</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="69"/>
       <source>If checked, an additional border is displayed around the grid,
 showing the main square size in the bottom left corner</source>
-      <translation>Если этот флажок установлен, вокруг сетки отображается 
-дополнительная рамка, показывающая размер основного 
-квадрата в левом нижнем углу</translation>
+      <translation>При установленном флажке вокруг сетки отображается дополнительная рамка,
+в левом нижнем углу которой указан размер основной ячейки</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="73"/>
@@ -2713,7 +2705,7 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="450"/>
       <source>The constrain modifier key</source>
-      <translation>Клавиша модификатора ограничения</translation>
+      <translation>Клавиша-модификатор ограничения направления</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftsnap.ui" line="304"/>
@@ -2939,7 +2931,7 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="20"/>
       <source>In-Command Shortcuts</source>
-      <translation>Горячие клавиши командного режима</translation>
+      <translation>Горячие клавиши при выполнении команд</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="84"/>
@@ -2964,12 +2956,12 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="422"/>
       <source>Cycle snap</source>
-      <translation>Циклическая привязка</translation>
+      <translation>Переключать варианты привязки</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="451"/>
       <source>Add hold</source>
-      <translation>Добавить держатель</translation>
+      <translation>Добавить вспомогательную точку привязки</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="480"/>
@@ -3019,7 +3011,7 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="683"/>
       <source>Recenter</source>
-      <translation>Перецентрировать</translation>
+      <translation>Повторно центрировать</translation>
     </message>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="696"/>
@@ -3062,7 +3054,7 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     <message>
       <location filename="../ui/preferences-draftinterface.ui" line="762"/>
       <source>Show the Draft Scale Widget in the Draft Workbench</source>
-      <translation>Показать виджет Масштаб наброска в верстаке Набросок</translation>
+      <translation>Показывать виджет масштаба в Draft</translation>
     </message>
   </context>
   <context>
@@ -3070,7 +3062,7 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     <message>
       <location filename="../../DraftGui.py" line="741"/>
       <source>Relative</source>
-      <translation>Относительный</translation>
+      <translation>Относительные координаты</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="751"/>
@@ -3086,12 +3078,12 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     <message>
       <location filename="../../DraftGui.py" line="785"/>
       <source>If checked, the command will not finish until pressing the command button again</source>
-      <translation>Если этот флажок установлен, команда не будет завершена до повторного нажатия кнопки команды</translation>
+      <translation>При установленном флажке команда выполняется непрерывно до повторного нажатия её кнопки</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="793"/>
       <source>If checked, the next dimension will be placed in a chain with the previously placed Dimension</source>
-      <translation>При отмеченной опции следующий размер будет помещен в цепочку с ранее размещенным размером</translation>
+      <translation>При установленном флажке следующий размер размещается цепочкой с предыдущим размером</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="807"/>
@@ -3110,9 +3102,9 @@ if they match the X, Y or Z axis of the global coordinate system</source>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="834"/>
-      <location filename="../../draftguitools/gui_rotate.py" line="292"/>
       <location filename="../../draftguitools/gui_move.py" line="221"/>
       <location filename="../../draftguitools/gui_scale.py" line="229"/>
+      <location filename="../../draftguitools/gui_rotate.py" line="292"/>
       <source>Copy</source>
       <translation>Копировать</translation>
     </message>
@@ -3126,12 +3118,12 @@ if they match the X, Y or Z axis of the global coordinate system</source>
       <location filename="../../draftmake/make_sketch.py" line="125"/>
       <location filename="../../draftmake/make_sketch.py" line="141"/>
       <source>All shapes must be coplanar</source>
-      <translation>Все фигуры должны лежать в одной плоскости</translation>
+      <translation>Все формы должны лежать в одной плоскости</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="995"/>
       <source>Selected shapes must define a plane</source>
-      <translation>Выбранные фигуры должны определять плоскость</translation>
+      <translation>Выбранные формы должны определять плоскость</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="1081"/>
@@ -3176,6 +3168,26 @@ if they match the X, Y or Z axis of the global coordinate system</source>
       <location filename="../../WorkingPlane.py" line="1456"/>
       <source>Selected shapes do not define a plane</source>
       <translation>Выбранные фигуры не определяют плоскость</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="941"/>
+      <source>Object without Part.Shape geometry:'{0}'</source>
+      <translation type="unfinished">Object without Part.Shape geometry:'{0}'</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="949"/>
+      <source>Object with null Part.Shape geometry:'{0}'</source>
+      <translation type="unfinished">Object with null Part.Shape geometry:'{0}'</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="965"/>
+      <source>'{0}' object is not planar</source>
+      <translation type="unfinished">'{0}' object is not planar</translation>
+    </message>
+    <message>
+      <location filename="../../WorkingPlane.py" line="976"/>
+      <source>{0} and {1} are not coplanar</source>
+      <translation type="unfinished">{0} and {1} are not coplanar</translation>
     </message>
     <message>
       <location filename="../../WorkingPlane.py" line="1816"/>
@@ -3282,13 +3294,13 @@ if they match the X, Y or Z axis of the global coordinate system</source>
       <location filename="../../DraftGui.py" line="749"/>
       <source>Coordinates relative to last point or to coordinate system origin
 if is the first point to set</source>
-      <translation>Координаты относительно предыдущей точки или относительно 
-центра системы координат если это первая задаваемая точка</translation>
+      <translation>Координаты относительно предыдущей точки, а для первой точки —
+относительно начала системы координат</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="729"/>
       <source>Y coordinate of the point</source>
-      <translation>Y координата точки</translation>
+      <translation>Координата Y точки</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="730"/>
@@ -3298,7 +3310,7 @@ if is the first point to set</source>
     <message>
       <location filename="../../DraftGui.py" line="731"/>
       <source>Enter Point</source>
-      <translation>Введите точку</translation>
+      <translation>Укажите точку</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="736"/>
@@ -3341,13 +3353,12 @@ Uncheck to use working plane coordinate system</source>
     <message>
       <location filename="../../DraftGui.py" line="2298"/>
       <source>Facebinder Elements</source>
-      <translation>Элементы связывания граней</translation>
+      <translation>Элементы объекта Facebinder (связь граней)</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="801"/>
       <source>If checked, an OCC-style offset will be performed instead of the classic offset</source>
-      <translation>Если флажок установлен, будет выполняться смещение 
-в стиле OCC вместо классического смещения</translation>
+      <translation>При установленном флажке смещение строится средствами OpenCASCADE (OCC) вместо классического алгоритма</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="794"/>
@@ -3372,7 +3383,7 @@ Uncheck to use working plane coordinate system</source>
     <message>
       <location filename="../../DraftGui.py" line="732"/>
       <source>Enter a point with given coordinates</source>
-      <translation>Введите новую точку с заданными координатами</translation>
+      <translation>Укажите точку с заданными координатами</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="761"/>
@@ -3383,13 +3394,13 @@ Uncheck to use working plane coordinate system</source>
       <location filename="../../DraftGui.py" line="769"/>
       <source>If checked, the object will be filled with a face.
 Not available if the 'Use Part Primitives' preference is enabled</source>
-      <translation>Если флажок установлен, объект будет заполнен гранью.
-Недоступно, если включена настройка "Использовать примитивы верстака Деталь"</translation>
+      <translation>При установленном флажке контур заполняется гранью.
+Недоступно, если включена настройка «Использовать примитивы Part»</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="786"/>
       <source>Chained mode</source>
-      <translation>Последовательный режим</translation>
+      <translation>Размеры цепочкой</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="809"/>
@@ -3399,12 +3410,12 @@ Not available if the 'Use Part Primitives' preference is enabled</source>
     <message>
       <location filename="../../DraftGui.py" line="818"/>
       <source>Wipes the existing segments of this line and starts again from the last point</source>
-      <translation>Стирает существующие сегменты этой линии и начинает заново с последней точки</translation>
+      <translation>Удаляет уже построенные сегменты линии и начинает построение заново с последней точки</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="824"/>
       <source>Reorients the working plane on the last segment</source>
-      <translation>Переориентирует рабочую плоскость на последнем сегменте</translation>
+      <translation>Изменяет ориентацию рабочей плоскости по последнему сегменту</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="830"/>
@@ -3424,7 +3435,7 @@ Not available if the 'Use Part Primitives' preference is enabled</source>
     <message>
       <location filename="../../DraftGui.py" line="840"/>
       <source>Modify subelements</source>
-      <translation>Изменение дочерних элементов</translation>
+      <translation>Изменять подэлементы</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="846"/>
@@ -3473,7 +3484,7 @@ Not available if the 'Use Part Primitives' preference is enabled</source>
     <message>
       <location filename="../../DraftGui.py" line="1116"/>
       <source>Label</source>
-      <translation>Ярлык</translation>
+      <translation>Надпись</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="1135"/>
@@ -3501,7 +3512,7 @@ Not available if the 'Use Part Primitives' preference is enabled</source>
       <location filename="../../DraftGui.py" line="1160"/>
       <location filename="../../draftguitools/gui_trimex.py" line="84"/>
       <source>Trimex</source>
-      <translation>ОбрезатьПродлить</translation>
+      <translation>Обрезать/удлинить</translation>
     </message>
     <message>
       <location filename="../../DraftGui.py" line="1264"/>
@@ -3658,23 +3669,23 @@ or try saving to a lower DWG version.</source>
       <translation>Задать пользовательский масштаб заметки в формате x:x, x=x</translation>
     </message>
     <message>
-      <location filename="../../draftutils/utils.py" line="1135"/>
       <location filename="../../draftutils/gui_utils.py" line="944"/>
+      <location filename="../../draftutils/utils.py" line="1135"/>
       <location filename="../../draftutils/groups.py" line="101"/>
+      <location filename="../../draftfunctions/cut.py" line="60"/>
+      <location filename="../../draftmake/make_layer.py" line="57"/>
+      <location filename="../../draftmake/make_layer.py" line="150"/>
+      <location filename="../../draftmake/make_label.py" line="202"/>
+      <location filename="../../draftmake/make_patharray.py" line="179"/>
+      <location filename="../../draftmake/make_patharray.py" line="339"/>
       <location filename="../../draftmake/make_array.py" line="85"/>
       <location filename="../../draftmake/make_pointarray.py" line="92"/>
       <location filename="../../draftmake/make_dimension.py" line="267"/>
       <location filename="../../draftmake/make_dimension.py" line="356"/>
       <location filename="../../draftmake/make_dimension.py" line="484"/>
       <location filename="../../draftmake/make_dimension.py" line="605"/>
-      <location filename="../../draftmake/make_patharray.py" line="179"/>
-      <location filename="../../draftmake/make_patharray.py" line="339"/>
-      <location filename="../../draftmake/make_layer.py" line="57"/>
-      <location filename="../../draftmake/make_layer.py" line="150"/>
       <location filename="../../draftmake/make_text.py" line="95"/>
       <location filename="../../draftmake/make_text.py" line="181"/>
-      <location filename="../../draftmake/make_label.py" line="202"/>
-      <location filename="../../draftfunctions/cut.py" line="60"/>
       <source>No active document. Aborting.</source>
       <translation>Нет активного документа. Прерывание.</translation>
     </message>
@@ -3692,7 +3703,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftutils/gui_utils.py" line="304"/>
       <source>Symbol not implemented. Using a default symbol.</source>
-      <translation>Символ не поддерживается. Используйте символ по умолчанию.</translation>
+      <translation>Символ не реализован. Используется символ по умолчанию.</translation>
     </message>
     <message>
       <location filename="../../draftutils/gui_utils.py" line="826"/>
@@ -3702,7 +3713,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftutils/gui_utils.py" line="834"/>
       <source>filename does not exist on the system or in the resource file</source>
-      <translation>имя файла не существует в системе или в файле ресурсов</translation>
+      <translation>Файл с указанным именем отсутствует в файловой системе или в файле ресурсов</translation>
     </message>
     <message>
       <location filename="../../draftutils/gui_utils.py" line="893"/>
@@ -3727,7 +3738,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftutils/utils.py" line="631"/>
       <source>Wires:</source>
-      <translation>Кривые:</translation>
+      <translation>Контуры:</translation>
     </message>
     <message>
       <location filename="../../draftutils/utils.py" line="632"/>
@@ -3747,7 +3758,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftutils/utils.py" line="642"/>
       <source>Wire</source>
-      <translation>Кривая</translation>
+      <translation>Контур</translation>
     </message>
     <message>
       <location filename="../../draftutils/utils.py" line="675"/>
@@ -3763,17 +3774,17 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftutils/utils.py" line="961"/>
       <source>%s cannot be modified because its placement is readonly</source>
-      <translation>%s нельзя изменить, потому что их размещение доступно только для чтения</translation>
+      <translation>Невозможно изменить %s: свойство размещения доступно только для чтения</translation>
     </message>
     <message>
       <location filename="../../draftutils/utils.py" line="1176"/>
       <source>This function will be deprecated in {}. Please use '{}'.</source>
-      <translation>Эта функция будет удалена в {}. Пожалуйста, используйте "{}".</translation>
+      <translation>Эта функция будет объявлена устаревшей в {}. Используйте «{}».</translation>
     </message>
     <message>
       <location filename="../../draftutils/utils.py" line="1182"/>
       <source>This function will be deprecated. Please use '{}'.</source>
-      <translation>Эта функция будет устарела. Пожалуйста, используйте "{}".</translation>
+      <translation>Эта функция будет объявлена устаревшей. Используйте «{}».</translation>
     </message>
     <message>
       <location filename="../../draftutils/utils.py" line="700"/>
@@ -3788,7 +3799,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftutils/utils.py" line="952"/>
       <source>%s shares a base with %d other objects. Please check if you want to modify this.</source>
-      <translation>%s имеет общую базу с %d другими объектами. Пожалуйста, проверьте, хотите ли вы изменить её.</translation>
+      <translation>%s имеет общий базовый объект с %d другими объектами. Убедитесь, что его действительно нужно изменить.</translation>
     </message>
     <message>
       <location filename="../../draftutils/utils.py" line="1098"/>
@@ -3803,7 +3814,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_labels.py" line="163"/>
       <source>Create Label</source>
-      <translation>Создать ярлык</translation>
+      <translation>Создать надпись</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_labels.py" line="195"/>
@@ -3820,7 +3831,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_labels.py" line="243"/>
       <source>%1 pick arrow point</source>
-      <translation>%1 укажите точку стрелки</translation>
+      <translation>%1 укажите точку конца стрелки</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_labels.py" line="247"/>
@@ -3830,12 +3841,12 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_labels.py" line="251"/>
       <source>%1 pick text point</source>
-      <translation>%1 укажите точку текста</translation>
+      <translation>%1 укажите положение текста</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_lines.py" line="95"/>
       <location filename="../../draftguitools/gui_dimensions.py" line="122"/>
       <location filename="../../draftguitools/gui_rectangles.py" line="71"/>
-      <location filename="../../draftguitools/gui_lines.py" line="95"/>
       <location filename="../../draftguitools/gui_ellipses.py" line="77"/>
       <source>Pick first point</source>
       <translation>Укажите первую точку</translation>
@@ -3846,38 +3857,6 @@ or try saving to a lower DWG version.</source>
       <translation>Рёбра не пересекаются!</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="596"/>
-      <source>%1 pick dimension position</source>
-      <translation>%1 укажите положение размера</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="598"/>
-      <source>%1 select edge</source>
-      <translation>%1 выберите ребро</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="615"/>
-      <source>%1 pick next dimension point</source>
-      <translation>%1 укажите следующую точку размера</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="617"/>
-      <location filename="../../draftguitools/gui_subelements.py" line="179"/>
-      <location filename="../../draftguitools/gui_edit.py" line="391"/>
-      <source>%1 finish</source>
-      <translation>%1 закончить</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="623"/>
-      <source>%1 pick first dimension point</source>
-      <translation>%1 укажите первую точку размера</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_dimensions.py" line="632"/>
-      <source>%1 pick second dimension point</source>
-      <translation>%1 укажите вторую точку размера</translation>
-    </message>
-    <message>
       <location filename="../../draftguitools/gui_lines.py" line="184"/>
       <source>Create Line</source>
       <translation>Создать линию</translation>
@@ -3885,14 +3864,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_lines.py" line="207"/>
       <source>Create Wire</source>
-      <translation>Создать кривую</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_lines.py" line="246"/>
-      <location filename="../../drafttests/test_lines_gui.py" line="56"/>
-      <location filename="../../drafttests/test_lines_gui.py" line="94"/>
-      <source>Point identical to previous point</source>
-      <translation>Точка совпадает с предыдущей точкой</translation>
+      <translation>Создать контур</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_lines.py" line="327"/>
@@ -3907,7 +3879,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_lines.py" line="386"/>
       <source>Unable to create a wire from the selected objects</source>
-      <translation>Невозможно создать кривую из выбранных объектов</translation>
+      <translation>Не удалось построить контур из выбранных объектов</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_lines.py" line="418"/>
@@ -3915,8 +3887,6 @@ or try saving to a lower DWG version.</source>
       <translation>Полилиния</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_splines.py" line="153"/>
-      <location filename="../../draftguitools/gui_splines.py" line="158"/>
       <location filename="../../draftguitools/gui_lines.py" line="240"/>
       <location filename="../../draftguitools/gui_lines.py" line="259"/>
       <location filename="../../draftguitools/gui_lines.py" line="266"/>
@@ -3924,13 +3894,15 @@ or try saving to a lower DWG version.</source>
       <location filename="../../draftguitools/gui_lines.py" line="285"/>
       <location filename="../../draftguitools/gui_beziers.py" line="158"/>
       <location filename="../../draftguitools/gui_beziers.py" line="161"/>
+      <location filename="../../draftguitools/gui_splines.py" line="153"/>
+      <location filename="../../draftguitools/gui_splines.py" line="158"/>
       <source>Pick next point</source>
       <translation>Укажите следующую точку</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_lines.py" line="410"/>
       <source>Convert to Wire</source>
-      <translation>Преобразовать в кривую</translation>
+      <translation>Преобразовать в контур</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_join.py" line="72"/>
@@ -4000,6 +3972,18 @@ or try saving to a lower DWG version.</source>
       <translation>Укажите конечную точку</translation>
     </message>
     <message>
+      <location filename="../../draftguitools/gui_move.py" line="195"/>
+      <location filename="../../draftguitools/gui_scale.py" line="126"/>
+      <location filename="../../draftguitools/gui_rotate.py" line="245"/>
+      <source>No valid subelements selected</source>
+      <translation>Не выбраны допустимые подэлементы</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_move.py" line="223"/>
+      <source>Move</source>
+      <translation>Переместить</translation>
+    </message>
+    <message>
       <location filename="../../draftguitools/gui_move.py" line="255"/>
       <source>%1 pick start point</source>
       <translation>%1 укажите начальную точку</translation>
@@ -4010,22 +3994,10 @@ or try saving to a lower DWG version.</source>
       <translation>%1 укажите конечную точку</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_rotate.py" line="245"/>
-      <location filename="../../draftguitools/gui_move.py" line="195"/>
-      <location filename="../../draftguitools/gui_scale.py" line="126"/>
-      <source>No valid subelements selected</source>
-      <translation>Действительные подэлементы не выбраны</translation>
-    </message>
-    <message>
-      <location filename="../../draftguitools/gui_move.py" line="223"/>
-      <source>Move</source>
-      <translation>Переместить</translation>
-    </message>
-    <message>
       <location filename="../../draftguitools/gui_polygons.py" line="90"/>
       <location filename="../../draftguitools/gui_arcs.py" line="94"/>
       <source>Pick center point</source>
-      <translation>Укажите центральную точку</translation>
+      <translation>Укажите центр</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_polygons.py" line="208"/>
@@ -4062,12 +4034,12 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_arcs.py" line="308"/>
       <source>Pick aperture</source>
-      <translation>Укажите раскрытие</translation>
+      <translation>Укажите угол охвата</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="76"/>
       <source>Hold %1 constrain</source>
-      <translation>Удерживайте %1 для ограничения</translation>
+      <translation>Удерживайте %1 для ограничения направления</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="81"/>
@@ -4097,7 +4069,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="116"/>
       <source>%1 select object to modify</source>
-      <translation>Выбран %1 объект для изменения</translation>
+      <translation>%1 выберите объект для изменения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="133"/>
@@ -4107,17 +4079,17 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="143"/>
       <source>%1 toggle relative</source>
-      <translation>%1 переключить относительно</translation>
+      <translation>%1 переключить относительные координаты</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="152"/>
       <source>%1 toggle global</source>
-      <translation>%1 переключить глобально</translation>
+      <translation>%1 переключить глобальные координаты</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="161"/>
       <source>%1 toggle continue</source>
-      <translation>%1 переключить для продолжения</translation>
+      <translation>%1 переключить непрерывный режим</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_tool_utils.py" line="172"/>
@@ -4144,7 +4116,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_arcs.py" line="498"/>
       <source>%1 pick aperture</source>
-      <translation>%1 укажите раскрытие</translation>
+      <translation>%1 указать угол охвата</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_arcs.py" line="338"/>
@@ -4169,7 +4141,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_arcs.py" line="480"/>
       <source>Pick aperture angle</source>
-      <translation>Укажите угол раскрытия</translation>
+      <translation>Укажите угол охвата</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_arcs.py" line="495"/>
@@ -4188,10 +4160,10 @@ or try saving to a lower DWG version.</source>
       <translation>Создать дугу из 3 точек</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_rectangles.py" line="219"/>
       <location filename="../../draftguitools/gui_lines.py" line="318"/>
-      <location filename="../../draftguitools/gui_arcs.py" line="658"/>
+      <location filename="../../draftguitools/gui_rectangles.py" line="219"/>
       <location filename="../../draftguitools/gui_ellipses.py" line="222"/>
+      <location filename="../../draftguitools/gui_arcs.py" line="658"/>
       <source>%1 pick first point</source>
       <translation>%1 укажите первую точку</translation>
     </message>
@@ -4209,7 +4181,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_subelements.py" line="86"/>
       <source>Only Draft lines, wires, and curves can be highlighted</source>
-      <translation>В режиме Draft можно выделять только линии, ломаные линии и кривые. </translation>
+      <translation>Подсвечивать можно только линии, контуры и кривые Draft</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_subelements.py" line="120"/>
@@ -4239,7 +4211,7 @@ or try saving to a lower DWG version.</source>
     <message>
       <location filename="../../draftguitools/gui_edit.py" line="388"/>
       <source>%1 options for hovered node/edge</source>
-      <translation>%1 параметры для подсвеченного узла/ребра</translation>
+      <translation>%1 параметры узла или ребра под указателем</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit.py" line="396"/>
@@ -4366,8 +4338,8 @@ or try saving to a lower DWG version.</source>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_shapestring.py" line="216"/>
-      <location filename="../../draftguitools/gui_points.py" line="189"/>
       <location filename="../../draftguitools/gui_texts.py" line="180"/>
+      <location filename="../../draftguitools/gui_points.py" line="189"/>
       <source>%1 pick point</source>
       <translation>%1 укажите точку</translation>
     </message>
@@ -4420,7 +4392,7 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftguitools/gui_rotate.py" line="201"/>
       <location filename="../../draftguitools/gui_rotate.py" line="323"/>
       <source>Pick base angle</source>
-      <translation>Указать начальный угол</translation>
+      <translation>Укажите базовый угол</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_rotate.py" line="209"/>
@@ -4477,7 +4449,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_groups.py" line="382"/>
       <source>Add to Construction Group</source>
-      <translation>Добавить во Вспомогательную группу</translation>
+      <translation>Добавить во вспомогательную группу</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_groups.py" line="436"/>
@@ -4544,7 +4516,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_polygons.py" line="247"/>
       <source>Create Polygon (Part)</source>
-      <translation>Создать многоугольник (Деталь)</translation>
+      <translation>Создать многоугольник (Part)</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_polygons.py" line="267"/>
@@ -4575,7 +4547,7 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftutils/utils.py" line="417"/>
       <location filename="../../draftguitools/gui_trimex.py" line="159"/>
       <source>Trimex does not support this object type</source>
-      <translation>ОбрезатьПродлить не поддерживает этот тип объекта</translation>
+      <translation>Операция обрезки/удлинения не поддерживает этот тип объекта</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="607"/>
@@ -4627,12 +4599,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="610"/>
       <source>Unable to trim these objects, too many wires</source>
-      <translation>Невозможно обрезать эти объекты, слишком много кривых</translation>
+      <translation>Невозможно обрезать эти объекты: слишком много контуров</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="703"/>
       <source>Trimex: move the mouse into the 3D view before typing a value</source>
-      <translation type="unfinished">Trimex: move the mouse into the 3D view before typing a value</translation>
+      <translation>Обрезка/удлинение: переместите указатель мыши в 3D-вид, прежде чем вводить значение</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="714"/>
@@ -4647,7 +4619,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="719"/>
       <source>Hold %1 keep active endpoint</source>
-      <translation>Удерживайте %1 для сохранения активной конечной точки</translation>
+      <translation>Удерживайте %1, чтобы сохранить активную конечную точку</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="722"/>
@@ -4677,7 +4649,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_styles.py" line="74"/>
       <source>Change Style</source>
-      <translation>Изменить Стиль</translation>
+      <translation>Изменить стиль</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="95"/>
@@ -4694,7 +4666,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="119"/>
       <source>Set Point as First</source>
-      <translation>Установить точку первой</translation>
+      <translation>Сделать точку начальной</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="126"/>
@@ -4705,17 +4677,17 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="135"/>
       <source>Open Wire</source>
-      <translation>Открытая кривая</translation>
+      <translation>Разомкнуть контур</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="138"/>
       <source>Close Wire</source>
-      <translation>Замкнутая кривая</translation>
+      <translation>Замкнуть контур</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="142"/>
       <source>Reverse Wire</source>
-      <translation>Инверсная кривая</translation>
+      <translation>Обратить направление контура</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="185"/>
@@ -4780,30 +4752,35 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="709"/>
       <source>Reverse Curve</source>
-      <translation>Инвертировать кривую </translation>
+      <translation>Обратить направление кривой</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="715"/>
       <source>Open Curve</source>
-      <translation>Открыть кривую </translation>
+      <translation>Разомкнуть кривую</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_edit_draft_objects.py" line="718"/>
       <source>Close Curve</source>
-      <translation>Закрыть кривую </translation>
+      <translation>Замкнуть кривую</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="831"/>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="818"/>
+      <source>Cannot change knot belonging to pole {0}</source>
+      <translation type="unfinished">Cannot change knot belonging to pole {0}</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="832"/>
       <source>Selection is not a knot</source>
-      <translation>Выбранный элемент не является Узлом </translation>
+      <translation>Выбранный элемент не является узлом</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="857"/>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="858"/>
       <source>Endpoint of Bézier curve cannot be smoothed</source>
-      <translation>Конечная точка кривой Безье не может быть сглажена </translation>
+      <translation>Конечную точку кривой Безье нельзя сгладить</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="925"/>
+      <location filename="../../draftguitools/gui_edit_draft_objects.py" line="926"/>
       <source>Active object must have more than two points/nodes</source>
       <translation>Активный объект должен иметь более двух точек/узлов</translation>
     </message>
@@ -4880,12 +4857,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="170"/>
       <source>Pick reference distance from base point</source>
-      <translation>Укажите опорное расстояние от базовой точки</translation>
+      <translation>Укажите исходное расстояние от базовой точки</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="218"/>
       <source>Zero scale factor not allowed</source>
-      <translation>Нулевой коэффициент масштабирования не допускается. </translation>
+      <translation>Нулевой коэффициент масштабирования не допускается.</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="231"/>
@@ -4905,7 +4882,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="298"/>
       <source>%1 pick reference distance</source>
-      <translation>%1 укажите эталонное расстояние</translation>
+      <translation>%1 укажите исходное расстояние</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="300"/>
@@ -4929,6 +4906,38 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftguitools/gui_dimensions.py" line="500"/>
       <source>Edge too short!</source>
       <translation>Ребро слишком короткое!</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="596"/>
+      <source>%1 pick dimension position</source>
+      <translation>%1 укажите положение размера</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="598"/>
+      <source>%1 select edge</source>
+      <translation>%1 выберите ребро</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="615"/>
+      <source>%1 pick next dimension point</source>
+      <translation>%1 укажите следующую точку размера</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="617"/>
+      <location filename="../../draftguitools/gui_subelements.py" line="179"/>
+      <location filename="../../draftguitools/gui_edit.py" line="391"/>
+      <source>%1 finish</source>
+      <translation>%1 закончить</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="623"/>
+      <source>%1 pick first dimension point</source>
+      <translation>%1 укажите первую точку размера</translation>
+    </message>
+    <message>
+      <location filename="../../draftguitools/gui_dimensions.py" line="632"/>
+      <source>%1 pick second dimension point</source>
+      <translation>%1 укажите вторую точку размера</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_stretch.py" line="80"/>
@@ -4998,17 +5007,17 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_rectangles.py" line="149"/>
       <source>Create Rectangle</source>
-      <translation>Создать Прямоугольник</translation>
+      <translation>Создать прямоугольник</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="80"/>
       <source>Select an object to mirror</source>
-      <translation>Выберите объект для отражения</translation>
+      <translation>Выберите объект для зеркального отражения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="96"/>
       <source>Pick start point of mirror line</source>
-      <translation>Выберите начальную точку линии отражения</translation>
+      <translation>Укажите начальную точку линии зеркального отражения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="124"/>
@@ -5019,7 +5028,7 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftguitools/gui_mirror.py" line="169"/>
       <location filename="../../draftguitools/gui_mirror.py" line="197"/>
       <source>Pick end point of mirror line</source>
-      <translation>Выберите конечную точку линии отражения</translation>
+      <translation>Укажите конечную точку линии зеркального отражения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_mirror.py" line="210"/>
@@ -5044,18 +5053,18 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_clone.py" line="105"/>
       <source>Cannot clone objects without a shape, skipping them</source>
-      <translation>Нельзя клонировать объекты без формы, пропускаем их</translation>
+      <translation>Нельзя клонировать объекты без формы. Такие объекты пропускаются</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_upgrade.py" line="76"/>
       <location filename="../../draftguitools/gui_downgrade.py" line="76"/>
+      <location filename="../../draftguitools/gui_upgrade.py" line="76"/>
       <source>Select an object to upgrade</source>
       <translation>Выберите объект для усложнения</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_upgrade.py" line="91"/>
       <source>Upgrade</source>
-      <translation>Апгрейд</translation>
+      <translation>Усложнение</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_offset.py" line="89"/>
@@ -5070,12 +5079,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftguitools/gui_shapestrings.py" line="75"/>
       <source>Pick ShapeString location point</source>
-      <translation>Выберите точку размещения Текстовой Геометрии</translation>
+      <translation>Укажите точку размещения контурного текста (ShapeString)</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_shapestring.py" line="245"/>
       <source>Create ShapeString</source>
-      <translation>Создать Текстовую Геометрию</translation>
+      <translation>Создать контурный текст (ShapeString)</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_heal.py" line="54"/>
@@ -5088,12 +5097,12 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Упрощение</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="182"/>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="338"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="232"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="403"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="197"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="361"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="182"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="338"/>
       <source>Object:</source>
       <translation>Объект:</translation>
     </message>
@@ -5110,12 +5119,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_polararray.py" line="194"/>
       <source>The angle is above 360 degrees. It is set to this value to proceed.</source>
-      <translation>Угол превышает 360 градусов. Чтобы продолжить, необходимо установить это значение.</translation>
+      <translation>Угол превышает 360 градусов. Для продолжения он установлен равным 360 градусам.</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_polararray.py" line="201"/>
       <source>The angle is below -360 degrees. It is set to this value to proceed.</source>
-      <translation>Угол меньше -360 градусов. Для продолжения необходимо установить это значение.</translation>
+      <translation>Угол меньше -360 градусов. Для продолжения он установлен равным -360 градусам.</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_polararray.py" line="256"/>
@@ -5123,9 +5132,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Создать полярный массив</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="309"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="374"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="332"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="309"/>
       <source>Fuse:</source>
       <translation>Объединить:</translation>
     </message>
@@ -5142,11 +5151,11 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_polararray.py" line="340"/>
       <source>Polar angle:</source>
-      <translation>Полярный угол:</translation>
+      <translation>Угол охвата:</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="343"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="368"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="343"/>
       <source>Center of rotation:</source>
       <translation>Центр вращения:</translation>
     </message>
@@ -5158,7 +5167,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="224"/>
       <source>Number of elements must be at least 1</source>
-      <translation>Количество элементов должно быть не менее 1  </translation>
+      <translation>Количество элементов должно быть не менее 1</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="242"/>
@@ -5171,8 +5180,8 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Создать ортогональный массив</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="322"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="387"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="322"/>
       <source>Create link array:</source>
       <translation>Создать массив ссылок:</translation>
     </message>
@@ -5189,7 +5198,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="410"/>
       <source>Number of Y elements:</source>
-      <translation>Количество элементов Y:</translation>
+      <translation>Количество элементов по Y:</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="413"/>
@@ -5199,7 +5208,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="415"/>
       <source>Number of Z elements:</source>
-      <translation>Количество элементов Z:</translation>
+      <translation>Количество элементов по Z:</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="418"/>
@@ -5247,7 +5256,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_shapestring.py" line="57"/>
       <source>ShapeString</source>
-      <translation>ТекстоваяГеометрия</translation>
+      <translation>Текст по контурам (ShapeString)</translation>
     </message>
     <message>
       <location filename="../../draftutils/params.py" line="536"/>
@@ -5262,7 +5271,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="205"/>
       <source>Radial distance is negative. It is made positive to proceed.</source>
-      <translation>Радиальное расстояние отрицательное. Для продолжения его необходимо сделать положительным.</translation>
+      <translation>Радиальное расстояние отрицательное. Для продолжения используется его абсолютное значение.</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="92"/>
@@ -5270,9 +5279,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Круговой массив</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="174"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="220"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="185"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="174"/>
       <source>At least 1 element must be selected</source>
       <translation>Должен быть выбран хотя бы один элемент</translation>
     </message>
@@ -5282,21 +5291,21 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Количество слоёв должно быть не менее 2</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="181"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="231"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="196"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="181"/>
       <source>Selection is not suitable for array</source>
       <translation>Выбор не подходит для массива</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="209"/>
       <source>Tangential distance cannot be 0</source>
-      <translation>Тангенциальное расстояние не может быть 0</translation>
+      <translation>Расстояние вдоль касательной не может быть равно 0</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="216"/>
       <source>Tangential distance is negative. It is made positive to proceed.</source>
-      <translation>Тангенциальное расстояние отрицательное. Для продолжения движения его необходимо сделать положительным.</translation>
+      <translation>Расстояние вдоль касательной отрицательное. Для продолжения используется его абсолютное значение.</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="275"/>
@@ -5311,12 +5320,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="363"/>
       <source>Tangential distance:</source>
-      <translation>Тангенциальное расстояние:</translation>
+      <translation>Расстояние вдоль касательной:</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="364"/>
       <source>Number of concentric circles:</source>
-      <translation>Количество концентрических окружностей: </translation>
+      <translation>Количество концентрических окружностей:</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="365"/>
@@ -5331,7 +5340,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="174"/>
       <source>Specified font file is not a file</source>
-      <translation>Указанный файл не является файлом шрифта</translation>
+      <translation>По указанному пути нет файла</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="178"/>
@@ -5341,32 +5350,32 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="240"/>
       <source>ShapeString: oblique angle must be in the -80 to +80 degree range</source>
-      <translation>ТекстоваяГеометрия: угол наклона должен находиться в диапазоне от -80 до +80 градусов</translation>
+      <translation>ShapeString: угол наклона должен находиться в диапазоне от -80 до +80 градусов</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="255"/>
       <source>ShapeString: string has no wires</source>
-      <translation>ТекстоваяГеометрия: строка не содержит кривых</translation>
+      <translation>ShapeString: строка не содержит контуров</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="291"/>
       <source>ShapeString: face creation failed for one character</source>
-      <translation>ТекстоваяГеометрия: ошибка при создании грани для одного символа</translation>
+      <translation>ShapeString: не удалось построить грань для одного символа</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="402"/>
       <source>, path object does not have 'Edges'.</source>
-      <translation>, объект пути не имеет "Рёбер".</translation>
+      <translation>, объект траектории не содержит Edges (рёбер).</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="626"/>
       <source>Start Offset too large for path length. Using 0 instead.</source>
-      <translation>Начальное смещение слишком велико для длины пути. Вместо этого используется ноль.</translation>
+      <translation>Начальный отступ (Start Offset) превышает допустимую длину траектории. Используется 0.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="636"/>
       <source>End Offset too large for path length minus Start Offset. Using 0 instead.</source>
-      <translation>Конечное смещение слишком велико для длины пути минус начальное смещение. Вместо этого используется 0.</translation>
+      <translation>Конечный отступ (End Offset) слишком велик для длины траектории за вычетом Start Offset. Используется 0.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="776"/>
@@ -5377,17 +5386,17 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftobjects/patharray.py" line="793"/>
       <location filename="../../draftobjects/patharray.py" line="824"/>
       <source>Length of normal vector is 0. Using a default axis instead.</source>
-      <translation>Длина вектора нормали равна нулю. Вместо этого используйте ось по умолчанию.</translation>
+      <translation>Длина вектора нормали равна 0. Используется ось по умолчанию.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="650"/>
       <source>Spacing unit of 0 is not allowed, using default</source>
-      <translation>Единица интервала 0 не допускается, используется значение по умолчанию</translation>
+      <translation>Нулевое значение единицы интервала не допускается; используется значение по умолчанию</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="736"/>
       <source>Operation would generate too many objects. Aborting</source>
-      <translation>Операция будет генерировать слишком много объектов. Прерывание</translation>
+      <translation>Операция привела бы к созданию слишком большого количества объектов. Операция прервана</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="804"/>
@@ -5403,7 +5412,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftobjects/patharray.py" line="841"/>
       <source>AlignMode {} is not implemented</source>
-      <translation>РежимВыравнивания {} не реализован</translation>
+      <translation>Режим выравнивания AlignMode {} не реализован</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_sketch.py" line="105"/>
@@ -5413,7 +5422,17 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftmake/make_sketch.py" line="111"/>
       <source>All shapes must be planar</source>
-      <translation>Все фигуры должны лежать в одной плоскости</translation>
+      <translation>Все формы должны быть плоскими</translation>
+    </message>
+    <message>
+      <location filename="../../draftmake/make_sketch.py" line="224"/>
+      <source>Cannot delete object {0} with dependency</source>
+      <translation type="unfinished">Cannot delete object {0} with dependency</translation>
+    </message>
+    <message>
+      <location filename="../../draftmake/make_sketch.py" line="243"/>
+      <source>Failed to delete object {0}: {1}</source>
+      <translation type="unfinished">Failed to delete object {0}: {1}</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_arc_3points.py" line="91"/>
@@ -5452,12 +5471,12 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Невозможно построить форму:</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_orthoarray.py" line="149"/>
-      <location filename="../../draftmake/make_pointarray.py" line="97"/>
+      <location filename="../../draftmake/make_circulararray.py" line="135"/>
       <location filename="../../draftmake/make_patharray.py" line="184"/>
       <location filename="../../draftmake/make_patharray.py" line="344"/>
       <location filename="../../draftmake/make_polararray.py" line="111"/>
-      <location filename="../../draftmake/make_circulararray.py" line="135"/>
+      <location filename="../../draftmake/make_pointarray.py" line="97"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="149"/>
       <source>Wrong input: base_object not in document.</source>
       <translation>Неверный ввод: base_object отсутствует в документе.</translation>
     </message>
@@ -5468,18 +5487,24 @@ The final angle will be the base angle plus this amount.</source>
       <translation>"Неверный ввод: объекта нет в документе".</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_orthoarray.py" line="139"/>
+      <location filename="../../draftmake/make_layer.py" line="189"/>
+      <location filename="../../draftmake/make_label.py" line="318"/>
       <location filename="../../draftmake/make_patharray.py" line="195"/>
       <location filename="../../draftmake/make_patharray.py" line="266"/>
       <location filename="../../draftmake/make_patharray.py" line="273"/>
       <location filename="../../draftmake/make_patharray.py" line="354"/>
-      <location filename="../../draftmake/make_layer.py" line="189"/>
       <location filename="../../draftmake/make_polararray.py" line="123"/>
-      <location filename="../../draftmake/make_label.py" line="318"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="139"/>
       <source>Wrong input: must be a number.</source>
       <translation>Неверный ввод: должно быть число.</translation>
     </message>
     <message>
+      <location filename="../../draftmake/make_circulararray.py" line="165"/>
+      <location filename="../../draftmake/make_label.py" line="210"/>
+      <location filename="../../draftmake/make_patharray.py" line="202"/>
+      <location filename="../../draftmake/make_patharray.py" line="253"/>
+      <location filename="../../draftmake/make_patharray.py" line="260"/>
+      <location filename="../../draftmake/make_polararray.py" line="135"/>
       <location filename="../../draftmake/make_dimension.py" line="273"/>
       <location filename="../../draftmake/make_dimension.py" line="279"/>
       <location filename="../../draftmake/make_dimension.py" line="286"/>
@@ -5489,12 +5514,6 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftmake/make_dimension.py" line="611"/>
       <location filename="../../draftmake/make_dimension.py" line="636"/>
       <location filename="../../draftmake/make_dimension.py" line="643"/>
-      <location filename="../../draftmake/make_patharray.py" line="202"/>
-      <location filename="../../draftmake/make_patharray.py" line="253"/>
-      <location filename="../../draftmake/make_patharray.py" line="260"/>
-      <location filename="../../draftmake/make_polararray.py" line="135"/>
-      <location filename="../../draftmake/make_circulararray.py" line="165"/>
-      <location filename="../../draftmake/make_label.py" line="210"/>
       <source>Wrong input: must be a vector.</source>
       <translation>Неверный ввод: должен быть вектор.</translation>
     </message>
@@ -5506,7 +5525,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftmake/make_patharray.py" line="247"/>
       <source>Wrong input: must be 'Original', 'Frenet', or 'Tangent'.</source>
-      <translation>Неверный ввод: должно быть «Исходное», «Френе» или «Касательное».</translation>
+      <translation>Неверный ввод: допустимые значения — Original, Frenet или Tangent.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_orthoarray.py" line="89"/>
@@ -5521,9 +5540,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Ввод: одно значение, преобразованное в вектор.</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_orthoarray.py" line="113"/>
-      <location filename="../../draftmake/make_polararray.py" line="117"/>
       <location filename="../../draftmake/make_circulararray.py" line="153"/>
+      <location filename="../../draftmake/make_polararray.py" line="117"/>
+      <location filename="../../draftmake/make_orthoarray.py" line="113"/>
       <source>Wrong input: must be an integer number.</source>
       <translation>Неверный ввод: должно быть целое число.</translation>
     </message>
@@ -5535,9 +5554,9 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Ввод: количество элементов должно быть не меньше 1. Устанавливается равным 1.</translation>
     </message>
     <message>
+      <location filename="../../draftmake/make_label.py" line="218"/>
       <location filename="../../draftmake/make_pointarray.py" line="119"/>
       <location filename="../../draftmake/make_text.py" line="113"/>
-      <location filename="../../draftmake/make_label.py" line="218"/>
       <source>Wrong input: must be a placement, a vector, or a rotation.</source>
       <translation>Неверный ввод: должно быть размещение, вектор или поворот.</translation>
     </message>
@@ -5572,10 +5591,10 @@ The final angle will be the base angle plus this amount.</source>
       <translation>Неверный ввод: label_type должен быть одним из следующих:</translation>
     </message>
     <message>
-      <location filename="../../draftmake/make_text.py" line="101"/>
-      <location filename="../../draftmake/make_text.py" line="105"/>
       <location filename="../../draftmake/make_label.py" line="286"/>
       <location filename="../../draftmake/make_label.py" line="290"/>
+      <location filename="../../draftmake/make_text.py" line="101"/>
+      <location filename="../../draftmake/make_text.py" line="105"/>
       <source>Wrong input: must be a list of strings or a single string.</source>
       <translation>Неверный ввод: должен быть список строк или одна строка.</translation>
     </message>
@@ -5583,7 +5602,7 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftmake/make_label.py" line="302"/>
       <location filename="../../draftmake/make_label.py" line="310"/>
       <source>Wrong input: must be a string, 'Horizontal', 'Vertical', or 'Custom'.</source>
-      <translation>Неверный ввод: должна быть строка, 'Горизонтально', 'Вертикально' или 'Пользовательский'.</translation>
+      <translation>Неверный ввод: требуется строка со значением Horizontal, Vertical или Custom.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_label.py" line="324"/>
@@ -5593,7 +5612,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftmake/make_label.py" line="357"/>
       <source>Direction is not 'Custom'; points won't be used.</source>
-      <translation>Направление не является "Пользовательским"; точки не будут использоваться.</translation>
+      <translation>Направление не задано как Custom; точки не будут использоваться.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_label.py" line="395"/>
@@ -5630,7 +5649,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="377"/>
       <source>Wrong input: object does not have at least 1 element in 'Vertexes' to use for measuring.</source>
-      <translation>Неверный ввод: у объекта нет хотя бы одного элемента в "Vertexes - Вершинах", который можно использовать для измерения.</translation>
+      <translation>Неверный ввод: в Vertexes объекта нет ни одной вершины для измерения.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="383"/>
@@ -5647,22 +5666,22 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftmake/make_dimension.py" line="392"/>
       <location filename="../../draftmake/make_dimension.py" line="412"/>
       <source>Wrong input: vertex not in object.</source>
-      <translation>Неверный ввод: вершина не в объекте.</translation>
+      <translation>Неверный ввод: вершина отсутствует в объекте.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="408"/>
       <source>i2: values below 1 are not allowed; will be set to the last vertex in the object.</source>
-      <translation>i2: значения менее 1 не допускаются; будет установлена последняя вершина в объекте.</translation>
+      <translation>i2: значения меньше 1 не допускаются; будет использован индекс последней вершины объекта.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="501"/>
       <source>Wrong input: object doesn't have at least one element in 'Edges' to use for measuring.</source>
-      <translation>Неверный ввод: у объекта нет хотя бы одного элемента в "Edges - Рёбрах", который можно использовать для измерения.</translation>
+      <translation>Неверный ввод: в Edges объекта нет ни одного ребра для измерения.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="512"/>
       <source>index: values below 1 are not allowed; will be set to 1.</source>
-      <translation>индекс: значения менее 1 не допускаются; будет установлено значение 1.</translation>
+      <translation>index: значения меньше 1 не допускаются; будет установлено значение 1.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="516"/>
@@ -5672,13 +5691,13 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="520"/>
       <source>Wrong input: index doesn't correspond to a circular edge.</source>
-      <translation>Неверный ввод: индекс не соответствует круговому ребру.</translation>
+      <translation>Неверный ввод: индекс не соответствует ребру в форме окружности или её дуги.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="526"/>
       <location filename="../../draftmake/make_dimension.py" line="530"/>
       <source>Wrong input: must be a string, 'radius' or 'diameter'.</source>
-      <translation>Неверный ввод: должно быть строкой, "радиус" или "диаметр".</translation>
+      <translation>Неверный ввод: требуется строка со значением radius или diameter.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_dimension.py" line="618"/>
@@ -5689,7 +5708,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftmake/make_circulararray.py" line="147"/>
       <source>Wrong input: must be a number or quantity.</source>
-      <translation>Неверный ввод: должно быть число или количество.</translation>
+      <translation>Неверный ввод: требуется число или величина с единицей измерения.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_layer.py" line="67"/>
@@ -5713,7 +5732,7 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftmake/make_layer.py" line="200"/>
       <location filename="../../draftmake/make_layer.py" line="208"/>
       <source>Wrong input: must be 'Solid', 'Dashed', 'Dotted', or 'Dashdot'.</source>
-      <translation>Неверный ввод: должно быть "Сплошная", "Штриховая", "Пунктирная" или "Штрихпунктирная".</translation>
+      <translation>Неверный ввод: допустимые значения — Solid, Dashed, Dotted или Dashdot.</translation>
     </message>
     <message>
       <location filename="../../draftmake/make_layer.py" line="216"/>
@@ -5722,8 +5741,8 @@ The final angle will be the base angle plus this amount.</source>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="284"/>
-      <location filename="../../draftviewproviders/view_hatch.py" line="87"/>
       <location filename="../../draftviewproviders/view_base.py" line="470"/>
+      <location filename="../../draftviewproviders/view_hatch.py" line="87"/>
       <location filename="../../draftviewproviders/view_clone.py" line="71"/>
       <source>Edit</source>
       <translation>Редактировать</translation>
@@ -5732,12 +5751,12 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftviewproviders/view_wire.py" line="208"/>
       <location filename="../../draftviewproviders/view_base.py" line="475"/>
       <source>Flatten</source>
-      <translation>Сплющить</translation>
+      <translation>Сделать плоским</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="505"/>
       <source>Upgrade: Unknown force method:</source>
-      <translation>Апгрейд: Неизвестный метод воздействия:</translation>
+      <translation>Усложнение: неизвестный принудительно заданный метод:</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/downgrade.py" line="383"/>
@@ -5807,32 +5826,37 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftfunctions/mirror.py" line="103"/>
       <source>mirrored</source>
-      <translation>зеркально</translation>
+      <translation>отражение</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="546"/>
       <source>Found 1 solidifiable object: solidifying it</source>
-      <translation>Найден 1 объект, пригодный для твёрдых тел: делаю твёрдотелым</translation>
+      <translation>Найден 1 объект, допускающий преобразование в твёрдое тело: создаётся твёрдое тело</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="557"/>
       <source>Found 2 objects: fusing them</source>
-      <translation>Найдено 2 объекта: объединяем их</translation>
+      <translation>Найдены 2 объекта: выполняется объединение</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="512"/>
       <source>Found groups: closing open wires inside</source>
-      <translation>Найдены группы: замыкаю внутренние открытые кривые</translation>
+      <translation>Найдены группы: замыкание содержащихся в них незамкнутых контуров</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="518"/>
       <source>Found meshes: turning them into Part shapes</source>
-      <translation>Найдены сетки: превращаю их в фигуры верстака Деталь</translation>
+      <translation>Найдены полигональные сетки: преобразование в формы Part</translation>
+    </message>
+    <message>
+      <location filename="../../draftfunctions/upgrade.py" line="569"/>
+      <source>Found several objects: creating a {0}</source>
+      <translation type="unfinished">Found several objects: creating a {0}</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="582"/>
       <source>Found object with several coplanar faces: refining them</source>
-      <translation>Найден объект с несколькими копланарными гранями: уточняю их </translation>
+      <translation>Найден объект с несколькими компланарными гранями: уточнение формы</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="612"/>
@@ -5842,28 +5866,28 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="617"/>
       <source>Found closed wires: creating faces</source>
-      <translation>Найдены замкнутые кривые: создаю грани</translation>
+      <translation>Найдены замкнутые контуры: построение граней</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="623"/>
       <source>Found several wires or edges: wiring them</source>
-      <translation>Найдены несколько кривых или рёбер: связываю их</translation>
+      <translation>Найдены несколько контуров или рёбер: соединение в контуры</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="631"/>
       <location filename="../../draftfunctions/upgrade.py" line="668"/>
       <source>Found several non-treatable objects: creating compound</source>
-      <translation>Найдено несколько не обрабатываемых объектов: создаю составной объект</translation>
+      <translation>Найдены несколько объектов, не допускающих других преобразований: создание составного объекта</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="672"/>
       <source>Unable to upgrade these objects</source>
-      <translation>Невозможно выполнить апгрейд этих объектов</translation>
+      <translation>Невозможно выполнить усложнение этих объектов</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="637"/>
       <source>Found 1 open wire: closing it</source>
-      <translation>Найдена одна открытая кривая: замыкаю её</translation>
+      <translation>Найден 1 незамкнутый контур: замыкание</translation>
     </message>
     <message>
       <location filename="../../draftfunctions/upgrade.py" line="597"/>
@@ -5889,7 +5913,7 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftobjects/label.py" line="403"/>
       <source>Invalid label type</source>
-      <translation>Недопустимый тип метки</translation>
+      <translation>Недопустимый тип надписи</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="418"/>
@@ -5899,12 +5923,12 @@ The final angle will be the base angle plus this amount.</source>
     <message>
       <location filename="../../draftobjects/label.py" line="425"/>
       <source>Material not available for object</source>
-      <translation>Материал не доступен для объекта</translation>
+      <translation>Материал недоступен для объекта</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="434"/>
       <source>Position not available for (sub)object</source>
-      <translation>Позиция недоступна для (под)объекта</translation>
+      <translation>Положение недоступно для объекта или подэлемента</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="450"/>
@@ -5955,7 +5979,7 @@ The final angle will be the base angle plus this amount.</source>
       <location filename="../../draftutils/params.py" line="256"/>
       <source>Do you want to update the SVG pattern options
 of existing objects in all opened documents?</source>
-      <translation>Вы хотите обновить параметры шаблона SVG
+      <translation>Обновить параметры образцов штриховки SVG
 существующих объектов во всех открытых документах?</translation>
     </message>
     <message>
@@ -6027,12 +6051,12 @@ of existing objects in all opened documents?</source>
     <message>
       <location filename="../../draftguitools/gui_pathtwistedarray.py" line="116"/>
       <source>Create Path Twisted Array</source>
-      <translation>Создать массив с кручением вдоль траектории</translation>
+      <translation>Создать массив с закручиванием вдоль траектории</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_pointarray.py" line="108"/>
       <source>Select exactly 2 objects, the base object and the point object, before calling this command</source>
-      <translation>Выберите ровно 2 объекта, базовый объект и объект из точек, прежде чем вызывать эту команду</translation>
+      <translation>Перед вызовом команды выберите ровно 2 объекта: базовый объект и объект с точками</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_pointarray.py" line="128"/>
@@ -6062,7 +6086,7 @@ of existing objects in all opened documents?</source>
     <message>
       <location filename="../../draftguitools/gui_togglemodes.py" line="95"/>
       <source>Construction Mode</source>
-      <translation>Режим Вспомогательного построения</translation>
+      <translation>Режим вспомогательной геометрии</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_togglemodes.py" line="136"/>
@@ -6077,27 +6101,27 @@ of existing objects in all opened documents?</source>
     <message>
       <location filename="../../draftmake/make_fillet.py" line="81"/>
       <source>Edges are not connected or radius is too large</source>
-      <translation>Рёбра не сопряжены или радиус слишком большой</translation>
+      <translation>Рёбра не соединены или радиус слишком велик</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="137"/>
       <source>Unable to build facebinder</source>
-      <translation>Невозможно создать связующую грань</translation>
+      <translation>Не удалось построить объект Facebinder</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="140"/>
       <source>No valid faces for facebinder</source>
-      <translation>Нет допустимых граней для связующей грани</translation>
+      <translation>Нет допустимых граней для объекта Facebinder</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="147"/>
       <source>Unable to build facebinder, resuming with sew disabled</source>
-      <translation>Невозможно создать связующую грань, возобновление с отключенным режимом сшивания</translation>
+      <translation>Не удалось построить объект Facebinder; повторное построение без сшивания</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="220"/>
       <source>Converting flat B-spline faces of facebinder to planar faces failed</source>
-      <translation>Преобразование плоских B-сплайновых граней связующей грани в плоские грани не удалось</translation>
+      <translation>Не удалось преобразовать плоские грани Facebinder, заданные B-сплайнами, в грани на плоскости</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="490"/>
@@ -6117,7 +6141,7 @@ of existing objects in all opened documents?</source>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="548"/>
       <source>Add New Layer</source>
-      <translation>Добавить новый Слой</translation>
+      <translation>Добавить новый слой</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="555"/>
@@ -6157,7 +6181,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../draftobjects/hatch.py" line="152"/>
       <source>Specified PAT file is not a file</source>
-      <translation>Указанный PAT файл не является файлом</translation>
+      <translation>По указанному пути PAT нет файла</translation>
     </message>
     <message>
       <location filename="../../draftobjects/hatch.py" line="155"/>
@@ -6167,12 +6191,19 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../draftobjects/hatch.py" line="158"/>
       <source>Pattern not found in PAT file</source>
-      <translation>Шаблон не найден в PAT файле</translation>
+      <translation>Образец штриховки не найден в файле PAT</translation>
     </message>
     <message>
       <location filename="../../draftobjects/hatch.py" line="243"/>
       <source>No valid faces for hatch</source>
       <translation>Нет допустимых граней для штриховки</translation>
+    </message>
+    <message>
+      <location filename="../../drafttests/test_lines_gui.py" line="56"/>
+      <location filename="../../drafttests/test_lines_gui.py" line="94"/>
+      <location filename="../../draftguitools/gui_lines.py" line="246"/>
+      <source>Point identical to previous point</source>
+      <translation>Точка совпадает с предыдущей точкой</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_wpproxy.py" line="97"/>
@@ -6225,7 +6256,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../InitGui.py" line="129"/>
       <source>&amp;Modification</source>
-      <translation>&amp;Модификация</translation>
+      <translation>&amp;Редактирование</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="132"/>
@@ -6287,16 +6318,16 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
       <translation>Наклон</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="130"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="154"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="134"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="130"/>
       <source>True</source>
       <translation>Истина</translation>
     </message>
     <message>
-      <location filename="../../drafttaskpanels/task_polararray.py" line="134"/>
       <location filename="../../drafttaskpanels/task_orthoarray.py" line="156"/>
       <location filename="../../drafttaskpanels/task_circulararray.py" line="138"/>
+      <location filename="../../drafttaskpanels/task_polararray.py" line="134"/>
       <source>False</source>
       <translation>Ложь</translation>
     </message>
@@ -6308,17 +6339,17 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../drafttaskpanels/task_scale.py" line="55"/>
       <source>X-factor</source>
-      <translation>X-фактор</translation>
+      <translation>Коэффициент по X</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_scale.py" line="62"/>
       <source>Y-factor</source>
-      <translation>Y-фактор</translation>
+      <translation>Коэффициент по Y</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_scale.py" line="69"/>
       <source>Z-factor</source>
-      <translation>Z-фактор</translation>
+      <translation>Коэффициент по Z</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_scale.py" line="76"/>
@@ -6338,7 +6369,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../drafttaskpanels/task_scale.py" line="94"/>
       <source>Pick From/To Points</source>
-      <translation>Укажите точки от/до</translation>
+      <translation>Укажите исходную и конечную точки</translation>
     </message>
     <message>
       <location filename="../../drafttaskpanels/task_scale.py" line="211"/>
@@ -6353,7 +6384,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../draftobjects/bspline.py" line="117"/>
       <source>_BSpline.createGeometry: Closed with same first/last Point. Geometry not updated.</source>
-      <translation>_BSpline.createGeometry: Замкнут с той же первой/последней точкой. Геометрия не обновлена.</translation>
+      <translation>_BSpline.createGeometry: первая и последняя точки замкнутого B-сплайна совпадают. Геометрия не обновлена.</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_wpproxy.py" line="111"/>
@@ -6363,7 +6394,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../draftviewproviders/view_wpproxy.py" line="129"/>
       <source>Writing objects shown/hidden state</source>
-      <translation>Запись состояния объектов показан/скрыт</translation>
+      <translation>Запись состояния видимости объектов</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_layers.py" line="400"/>
@@ -6371,8 +6402,8 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
       <translation>Включено</translation>
     </message>
     <message>
-      <location filename="../../draftguitools/gui_layers.py" line="401"/>
       <location filename="../../draftobjects/label.py" line="326"/>
+      <location filename="../../draftguitools/gui_layers.py" line="401"/>
       <source>Name</source>
       <translation>Название</translation>
     </message>
@@ -6384,7 +6415,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../draftguitools/gui_layers.py" line="403"/>
       <source>Draw Style</source>
-      <translation>Стиль отрисовки</translation>
+      <translation>Тип линии</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_layers.py" line="404"/>
@@ -6394,7 +6425,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../draftguitools/gui_layers.py" line="405"/>
       <source>Face Color</source>
-      <translation>Цвет грани </translation>
+      <translation>Цвет грани</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_layers.py" line="407"/>
@@ -6490,8 +6521,7 @@ https://github.com/yorikvanhavre/Draft-dxf-importer
     <message>
       <location filename="../../draftobjects/pointarray.py" line="225"/>
       <source>Point object does not have a discrete point, it cannot be used for an array</source>
-      <translation>Точечный объект не имеет привязки к конкретной точке, 
-его нельзя использовать для массива</translation>
+      <translation>Объект с точками не содержит отдельной точки и не может использоваться для построения массива</translation>
     </message>
     <message>
       <location filename="../../importDXF.py" line="168"/>
@@ -6535,7 +6565,7 @@ from menu Tools → Addon Manager</source>
     <message>
       <location filename="../../importSVG.py" line="1372"/>
       <source>The export list contains no object with a valid bounding box</source>
-      <translation>Список экспорта не содержит объектов с допустимым габаритом</translation>
+      <translation>Список экспорта не содержит объектов с допустимым габаритным параллелепипедом</translation>
     </message>
   </context>
   <context>
@@ -6548,7 +6578,7 @@ from menu Tools → Addon Manager</source>
     <message>
       <location filename="../../draftguitools/gui_labels.py" line="71"/>
       <source>Creates a label, optionally attached to a selected object or subelement</source>
-      <translation>Создаёт метку, которая дополнительно прикрепляется к выбранному объекту или подэлементу</translation>
+      <translation>Создаёт надпись с возможностью привязки к выбранному объекту или подэлементу</translation>
     </message>
   </context>
   <context>
@@ -6643,7 +6673,7 @@ If the "Copy" option is active, it creates displaced copies.</source>
     <message>
       <location filename="../../draftguitools/gui_arcs.py" line="72"/>
       <source>Creates a circular arc from a center point and a radius</source>
-      <translation>Создаёт круговую дугу из центральной точки и радиуса</translation>
+      <translation>Создаёт дугу окружности по центру и радиусу</translation>
     </message>
   </context>
   <context>
@@ -6731,12 +6761,12 @@ If the "Copy" option is active, it will create rotated copies.</source>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="92"/>
       <source>Trimex</source>
-      <translation>ОбрезатьПродлить</translation>
+      <translation>Обрезать/удлинить</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_trimex.py" line="93"/>
       <source>Trims or extends the selected object</source>
-      <translation>Обрезать или продлить выбранный объект</translation>
+      <translation>Обрезает или удлиняет выбранный объект</translation>
     </message>
   </context>
   <context>
@@ -6749,7 +6779,7 @@ If the "Copy" option is active, it will create rotated copies.</source>
     <message>
       <location filename="../../draftguitools/gui_circles.py" line="85"/>
       <source>Creates a circle (full circular arc)</source>
-      <translation>Создаёт окружность (полную круговую дугу)</translation>
+      <translation>Создаёт окружность (дугу с углом охвата 360°)</translation>
     </message>
   </context>
   <context>
@@ -6775,7 +6805,7 @@ If the "Copy" option is active, it will create rotated copies.</source>
     <message>
       <location filename="../../draftguitools/gui_facebinders.py" line="67"/>
       <source>Creates a facebinder from the selected faces</source>
-      <translation>Создаёт связующую грань из выбранных граней</translation>
+      <translation>Создаёт объект Facebinder из выбранных граней</translation>
     </message>
   </context>
   <context>
@@ -6788,7 +6818,7 @@ If the "Copy" option is active, it will create rotated copies.</source>
     <message>
       <location filename="../../draftguitools/gui_orthoarray.py" line="62"/>
       <source>Creates copies of the selected object in an orthogonal pattern</source>
-      <translation>Создаёт копии выбранного объекта в ортогональном порядке</translation>
+      <translation>Создаёт копии выбранного объекта в виде ортогонального массива</translation>
     </message>
   </context>
   <context>
@@ -6801,7 +6831,7 @@ If the "Copy" option is active, it will create rotated copies.</source>
     <message>
       <location filename="../../draftguitools/gui_scale.py" line="74"/>
       <source>Scales the selected objects from a base point</source>
-      <translation>Масштабирует выбранные объекты из базовой точки</translation>
+      <translation>Масштабирует выбранные объекты относительно базовой точки</translation>
     </message>
   </context>
   <context>
@@ -6829,7 +6859,7 @@ Objects added to this layer can share the same visual properties.</source>
     <message>
       <location filename="../../draftguitools/gui_dimensions.py" line="92"/>
       <source>Creates a linear dimension for a straight edge, a circular edge, or 2 picked points, or an angular dimension for 2 straight edges</source>
-      <translation>Создаёт линейный размер для прямого ребра, или дуги, или между двух выбранных точек, либо угловой размер для двух прямых рёбер</translation>
+      <translation>Создаёт линейный размер прямолинейного или кругового ребра либо между 2 указанными точками, или угловой размер между 2 прямолинейными рёбрами</translation>
     </message>
   </context>
   <context>
@@ -6897,14 +6927,10 @@ Objects added to this layer can share the same visual properties.</source>
 The result of the operation depends on the types of objects, which may be able to be upgraded several times in a row.
 For example, it can join the selected objects into one, convert simple edges into parametric polylines,
 convert closed edges into filled faces and parametric polygons, and merge faces into a single face.</source>
-      <translation>Преобразует выбранные объекты в более сложные фигуры.
-Результат операции зависит от типов объектов, которые могут 
-быть преобразованы несколько раз подряд.
-Например, он может объединить выбранные объекты в один, 
-преобразовать простые рёбра в параметрические полилинии,
-преобразовать замкнутые рёбра в заполненные грани и 
-параметрические многоугольники, а также объединить грани 
-в одну грань.</translation>
+      <translation>Преобразует выбранные объекты в более сложные формы.
+Результат зависит от типов объектов; некоторые из них можно усложнять несколько раз подряд.
+Например, можно соединить выбранные объекты в один, преобразовать простые рёбра в параметрические полилинии,
+преобразовать замкнутые рёбра в грани или параметрические многоугольники, а также объединить несколько граней в одну.</translation>
     </message>
   </context>
   <context>
@@ -6918,8 +6944,8 @@ convert closed edges into filled faces and parametric polygons, and merge faces 
       <location filename="../../draftguitools/gui_offset.py" line="76"/>
       <source>Offsets the selected object.
 It can also create an offset copy of the original object.</source>
-      <translation>Смещает выбранный объект.
-Он также может создать смещённую копию исходного объекта.</translation>
+      <translation>Строит смещение выбранного объекта.
+Также позволяет создать его смещённую копию.</translation>
     </message>
   </context>
   <context>
@@ -7000,12 +7026,12 @@ It is a list of strings; each element in the list will be displayed in its own l
     <message>
       <location filename="../../draftobjects/shapestring.py" line="98"/>
       <source>Keep left margin and leading white space when justification is left</source>
-      <translation>Сохранить левое поле и начальный интервал при выравнивании по левому краю</translation>
+      <translation>Сохранять левое поле и начальные пробельные символы при выравнивании по левому краю</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="104"/>
       <source>Scale to ensure cap height is equal to size</source>
-      <translation>Изменить масштаб, чтобы высота козырька соответствовала размеру</translation>
+      <translation>Масштабировать так, чтобы высота прописных букв соответствовала заданному размеру</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="110"/>
@@ -7015,7 +7041,7 @@ It is a list of strings; each element in the list will be displayed in its own l
     <message>
       <location filename="../../draftobjects/shapestring.py" line="114"/>
       <source>Oblique (slant) angle</source>
-      <translation>Косой (наклонный) угол</translation>
+      <translation>Угол наклона символов</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shapestring.py" line="118"/>
@@ -7050,12 +7076,12 @@ It is a list of strings; each element in the list will be displayed in its own l
     <message>
       <location filename="../../draftobjects/hatch.py" line="87"/>
       <source>The pattern rotation used by this object</source>
-      <translation>Угол наклона штриховки, используемой этим объектом</translation>
+      <translation>Угол поворота образца штриховки</translation>
     </message>
     <message>
       <location filename="../../draftobjects/hatch.py" line="98"/>
       <source>If set to False, hatch is applied as is to the faces, without translation (this might give wrong results for non-XY faces)</source>
-      <translation>Если установлено значение Ложь, штриховка применяется к граням как есть, без преобразования (это может дать неверные результаты для граней, расположенных не по оси XY)</translation>
+      <translation>При значении False штриховка применяется к граням без переноса (для граней, не лежащих в плоскости XY, результат может быть неверным)</translation>
     </message>
     <message>
       <location filename="../../draftobjects/clone.py" line="53"/>
@@ -7065,14 +7091,14 @@ It is a list of strings; each element in the list will be displayed in its own l
     <message>
       <location filename="../../draftobjects/clone.py" line="56"/>
       <source>The scale factor of this clone</source>
-      <translation>Масштаб этого клона</translation>
+      <translation>Коэффициент масштабирования клона</translation>
     </message>
     <message>
       <location filename="../../draftobjects/clone.py" line="63"/>
       <source>If Clones includes several objects,
 set True for fusion or False for compound</source>
-      <translation>Если клоны включают несколько объектов, установите значение 
-Истина для слияния или Ложь для создания составного объекта</translation>
+      <translation>Если клон содержит несколько объектов,
+значение True создаёт объединение, а False — составной объект</translation>
     </message>
     <message>
       <location filename="../../draftobjects/clone.py" line="66"/>
@@ -7088,8 +7114,8 @@ set True for fusion or False for compound</source>
       <location filename="../../draftobjects/circle.py" line="55"/>
       <source>End angle of the arc (for a full circle, 
                 give it same value as First Angle)</source>
-      <translation>Конечный угол дуги (для полного круга 
-                укажите то же значение, что и для первого угла)</translation>
+      <translation>Конечный угол дуги (для полной окружности
+задайте то же значение, что и у First Angle)</translation>
     </message>
     <message>
       <location filename="../../draftobjects/circle.py" line="58"/>
@@ -7097,19 +7123,19 @@ set True for fusion or False for compound</source>
       <translation>Радиус окружности</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="61"/>
-      <location filename="../../draftobjects/circle.py" line="61"/>
       <location filename="../../draftobjects/ellipse.py" line="64"/>
+      <location filename="../../draftobjects/circle.py" line="61"/>
+      <location filename="../../draftobjects/rectangle.py" line="61"/>
       <location filename="../../draftobjects/polygon.py" line="67"/>
       <source>Create a face</source>
       <translation>Создать грань</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="70"/>
-      <location filename="../../draftobjects/circle.py" line="64"/>
-      <location filename="../../draftobjects/bspline.py" line="57"/>
-      <location filename="../../draftobjects/wire.py" line="90"/>
       <location filename="../../draftobjects/bezcurve.py" line="66"/>
+      <location filename="../../draftobjects/wire.py" line="90"/>
+      <location filename="../../draftobjects/circle.py" line="64"/>
+      <location filename="../../draftobjects/rectangle.py" line="70"/>
+      <location filename="../../draftobjects/bspline.py" line="57"/>
       <location filename="../../draftobjects/polygon.py" line="70"/>
       <source>The area of this object</source>
       <translation>Площадь этого объекта</translation>
@@ -7135,18 +7161,18 @@ set True for fusion or False for compound</source>
       <translation>Как следует построить многоугольник на основе задающей окружности</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="55"/>
       <location filename="../../draftobjects/wire.py" line="78"/>
+      <location filename="../../draftobjects/rectangle.py" line="55"/>
       <location filename="../../draftobjects/polygon.py" line="61"/>
       <source>Radius to use to fillet the corners</source>
       <translation>Радиус, используемый для скругления углов</translation>
     </message>
     <message>
-      <location filename="../../draftobjects/rectangle.py" line="58"/>
       <location filename="../../draftobjects/wire.py" line="81"/>
+      <location filename="../../draftobjects/rectangle.py" line="58"/>
       <location filename="../../draftobjects/polygon.py" line="64"/>
       <source>Size of the chamfer to give to the corners</source>
-      <translation>Размер фаски, придаваемой углам</translation>
+      <translation>Размер фаски на углах</translation>
     </message>
     <message>
       <location filename="../../draftobjects/pathtwistedarray.py" line="95"/>
@@ -7157,7 +7183,7 @@ set True for fusion or False for compound</source>
       <location filename="../../draftobjects/pathtwistedarray.py" line="108"/>
       <location filename="../../draftobjects/patharray.py" line="228"/>
       <source>The object along which the copies will be distributed. It must contain 'Edges'.</source>
-      <translation>Объект вдоль которого будут распространяться копии. Он должен содержать 'Рёбра'.</translation>
+      <translation>Объект, вдоль которого распределяются копии. Он должен содержать рёбра (Edges).</translation>
     </message>
     <message>
       <location filename="../../draftobjects/pathtwistedarray.py" line="128"/>
@@ -7170,17 +7196,17 @@ set True for fusion or False for compound</source>
       <translation>Коэффициент поворота закрученного массива.</translation>
     </message>
     <message>
+      <location filename="../../draftobjects/pointarray.py" line="112"/>
       <location filename="../../draftobjects/pathtwistedarray.py" line="150"/>
       <location filename="../../draftobjects/array.py" line="325"/>
-      <location filename="../../draftobjects/pointarray.py" line="112"/>
       <location filename="../../draftobjects/patharray.py" line="262"/>
       <source>Show the individual array elements (only for Link arrays)</source>
       <translation>Показать отдельные элементы массива (только для массивов ссылок)</translation>
     </message>
     <message>
+      <location filename="../../draftobjects/pointarray.py" line="118"/>
       <location filename="../../draftobjects/pathtwistedarray.py" line="159"/>
       <location filename="../../draftobjects/array.py" line="148"/>
-      <location filename="../../draftobjects/pointarray.py" line="118"/>
       <location filename="../../draftobjects/patharray.py" line="269"/>
       <source>The placement for each array element</source>
       <translation>Размещение каждого элемента массива</translation>
@@ -7189,8 +7215,8 @@ set True for fusion or False for compound</source>
       <location filename="../../draftobjects/label.py" line="71"/>
       <source>The position of the tip of the leader line.
 This point can be decorated with an arrow or another symbol.</source>
-      <translation>Расположение кончика линии выноски.
-Кончик может быть в виде стрелки или другого символа.</translation>
+      <translation>Положение конца линии-выноски.
+В этой точке может располагаться стрелка или другой символ.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="84"/>
@@ -7198,11 +7224,10 @@ This point can be decorated with an arrow or another symbol.</source>
 as 'Text', depending on 'Label Type'.
 
 'Target' won't be used if 'Label Type' is set to 'Custom'.</source>
-      <translation>Объект и, опционально, подэлемент, свойства которого будут
-отображаться в поле "Текст" в зависимости от "Типа метки".
+      <translation>Объект и, при необходимости, подэлемент, свойства которого отображаются
+как текст (Text) в зависимости от типа надписи (Label Type).
 
-"Цель" не будет использоваться, если "Тип Метки" имеет значение 
-"Пользовательский".</translation>
+Целевой объект (Target) не используется при значении Custom свойства Label Type.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="113"/>
@@ -7215,14 +7240,15 @@ The middle point is calculated automatically depending on the chosen
 
 If 'Straight Direction' is set to 'Custom', the 'Points' property
 can be set as a list of arbitrary points.</source>
-      <translation>Список точек, определяющих линию выноски, обычно список из трёх точек.
+      <translation>Список точек, задающих линию-выноску; обычно состоит из трёх точек.
 
-Первой точкой должна быть позиция текста, то есть "Размещение",
-и последней точкой должен быть кончик линии, то есть "Целевая точка". Средняя точка рассчитывается автоматически в зависимости от выбранного "Прямого направления" и величины и указателя "Прямого расстояния".
+Первая точка задаёт положение текста (Placement),
+а последняя — конец линии-выноски (Target Point).
+Промежуточная точка вычисляется автоматически в зависимости от направления
+полки (Straight Direction), величины и знака её длины (Straight Distance).
 
-Если для параметра "Прямое направление" установлено значение 
-"Пользовательский", то свойство "Точки" можно задать в виде 
-списка произвольных точек.</translation>
+Если Straight Direction имеет значение Custom, в свойстве Points
+можно указать список произвольных точек.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="127"/>
@@ -7230,10 +7256,10 @@ can be set as a list of arbitrary points.</source>
 
 If 'Custom' is chosen, the points of the leader can be specified by
 assigning a custom list to the 'Points' attribute.</source>
-      <translation>Направление прямого сегмента линии выноски.
+      <translation>Направление прямолинейного участка линии-выноски.
 
-Если выбрано "Пользовательский", точки выноски могут быть заданы
-присвоением пользовательского списка атрибуту "Точки".</translation>
+При выборе Custom точки линии-выноски можно задать,
+присвоив свойству Points произвольный список точек.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="146"/>
@@ -7242,22 +7268,21 @@ assigning a custom list to the 'Points' attribute.</source>
 This is an oriented distance; if it is negative, the line will be drawn
 to the left or below the 'Text', otherwise to the right or above it,
 depending on the value of 'Straight Direction'.</source>
-      <translation>Длина прямого сегмента линии выноски.
+      <translation>Длина прямолинейного участка линии-выноски.
 
-Это ориентировочное расстояние; если оно отрицательное, линия 
-будет прочерчена слева или ниже "Текста", в противном случае — 
-справа или выше него, в зависимости от значения "Прямого 
-направления".</translation>
+Это расстояние со знаком: при отрицательном значении линия строится
+слева от текста (Text) или ниже него, иначе — справа или выше,
+в зависимости от направления Straight Direction.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="159"/>
       <source>The placement of the 'Text' element in 3D space</source>
-      <translation>Размещение элемента 'Текст' в 3D-пространстве</translation>
+      <translation>Размещение текста (Text) в трёхмерном пространстве</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="166"/>
       <source>The text to display when 'Label Type' is set to 'Custom'</source>
-      <translation>Отображаемый текст, если 'Тип метки' установлен в 'Пользовательский'</translation>
+      <translation>Текст, отображаемый при значении Custom свойства Label Type</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="180"/>
@@ -7266,12 +7291,11 @@ depending on the value of 'Straight Direction'.</source>
 This property is read-only, as the final text depends on 'Label Type',
 and the object defined in 'Target'.
 The 'Custom Text' is displayed only if 'Label Type' is set to 'Custom'.</source>
-      <translation>Текст, отображаемый этой меткой.
+      <translation>Текст, отображаемый этой надписью.
 
-Это свойство доступно только для чтения, так как окончательный 
-текст зависит от "Типа метки" и объекта, определенного в "Цели".
-"Пользовательский текст" отображается только в том случае, если 
-"Тип метки" установлен в "Пользовательский".</translation>
+Свойство доступно только для чтения, поскольку итоговый текст зависит от Label Type
+и объекта, заданного свойством Target.
+Текст Custom Text отображается только при значении Custom свойства Label Type.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/label.py" line="214"/>
@@ -7283,18 +7307,14 @@ For other types, the string will be calculated automatically from the object def
 
 For 'Position', 'Length', and 'Area' these properties will be extracted from the main object in 'Target',
 or from the subelement 'VertexN', 'EdgeN', or 'FaceN', respectively, if it is specified.</source>
-      <translation>Тип информации, отображаемой этой меткой.
+      <translation>Тип сведений, отображаемых надписью.
 
-Если выбрано "Пользовательский", будет использовано содержимое
-"Пользовательского текста".
-Для других типов текст будет сформирован автоматически на основе 
-объекта, определенного в "Цели".
-"Теги" и "Материал" работают только для объектов, которые имеют 
-эти свойства, например, ТИМ-объекты.
+При выборе Custom используется содержимое Custom Text.
+Для других типов строка вычисляется автоматически по объекту, указанному в Target.
+Tag и Material применимы только к объектам с соответствующими свойствами, например объектам BIM.
 
-Для "Позиции", "Длины" и "Площади" эти свойства будут извлечены из
- главного объекта в "Цели" или из подэлемента "Вершина N", "Ребро N"
- или "Грань N" соответственно, если это указано.</translation>
+Для Position, Length и Area значения извлекаются из основного объекта Target
+либо, если задан подэлемент, соответственно из VertexN, EdgeN или FaceN.</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_draft_annotation.py" line="90"/>
@@ -7325,11 +7345,9 @@ they will only be editable by changing the style through the 'Annotation style e
       <source>List of connected edges in the 'Path Object'.
 If these are present, the copies will be created along these subelements only.
 Leave this property empty to create copies along the entire 'Path Object'.</source>
-      <translation>Список подключенных рёбер в "Path Object - Объекте пути".
-Если они присутствуют, копии будут созданы только вдоль 
-этих подэлементов.
-Оставьте это свойство пустым, чтобы создать копии вдоль
- всего "Объекта пути".</translation>
+      <translation>Список связанных рёбер объекта траектории (Path Object).
+Если они заданы, копии создаются только вдоль этих подэлементов.
+Оставьте свойство пустым для создания копий вдоль всей траектории Path Object.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="296"/>
@@ -7347,20 +7365,18 @@ Leave this property empty to create copies along the entire 'Path Object'.</sour
       <location filename="../../draftobjects/patharray.py" line="281"/>
       <source>Additional translation that will be applied to each copy.
 This is useful to adjust for the difference between shape centre and shape reference point.</source>
-      <translation>Дополнительное смещение, которое будет применяться к 
-каждой копии.
-Это полезно для корректировки разницы между центром 
-фигуры и опорной точкой фигуры.</translation>
+      <translation>Дополнительный перенос каждой копии.
+Позволяет учесть разницу между центром формы и её опорной точкой.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="288"/>
       <source>Alignment vector for 'Tangent' mode</source>
-      <translation>Вектор выравнивания для режима "Tangent - Касательная"</translation>
+      <translation>Вектор выравнивания для режима Tangent (по касательной)</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="303"/>
       <source>Direction of the local Z axis when 'Force Vertical' is true</source>
-      <translation>Направление локальной оси Z, когда "Force Vertical - Принудительная вертикаль" имеет значение истина</translation>
+      <translation>Направление локальной оси Z при включённом параметре Force Vertical</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="311"/>
@@ -7370,18 +7386,12 @@ This is useful to adjust for the difference between shape centre and shape refer
 - Tangent: similar to 'Original' but the local X axis is pre-aligned to 'Tangent Vector'.
 
 To get better results with 'Original' or 'Tangent' you may have to set 'Force Vertical' to true.</source>
-      <translation>Метод ориентации копий вдоль траектории.
-- Оригинал: X — касательная кривой, Y — нормаль, Z — вектор 
-пересечения.
-- Френе: выравнивает объект в соответствии с локальной системой 
-координат вдоль пути.
-- Касательная: аналогично "Оригинальному", но локальная ось X 
-предварительно выровнена вдоль "Вектора касательной".
+      <translation>Способ ориентации копий вдоль траектории.
+- Original: X — касательная к кривой, Y — нормаль, Z — их векторное произведение.
+- Frenet: ориентирует объект по локальной системе координат вдоль траектории.
+- Tangent: аналогичен Original, но локальная ось X предварительно совмещается с Tangent Vector.
 
-Для получения лучших результатов с "Оригинальным" или 
-"Касательным" режимами вам может потребоваться установить 
-параметр "Force Vertical - Принудительная вертикаль" в значение 
-истина.</translation>
+Для улучшения результата в режимах Original или Tangent может потребоваться включить Force Vertical.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="317"/>
@@ -7394,15 +7404,10 @@ To get better results with 'Original' or 'Tangent' you may have to set 'Force Ve
  - Fixed count: available path length (minus start and end offsets) is evenly divided into n.
  - Fixed spacing: start at "Start offset" and place new copies after traveling a fixed distance along the path.
  - Fixed count and spacing: same as "Fixed spacing", but also stop at given number of copies.</source>
-      <translation>Как распределяются копии.
- - Фиксированное количество (Fixed count): доступная длина пути (за 
-вычетом начального и конечного смещений) равномерно делится на n.
- - Фиксированный интервал (Fixed spacing): стартует с "Start offset - 
-Начального смещения" и размещает новые копии на фиксированном 
-расстоянии вдоль пути.
- - Фиксированное количество и интервал (Fixed count and spacing): 
-то же, что и "Фиксированный интервал", но при этом останавливается 
-при достижении заданного количества копий.</translation>
+      <translation>Способ распределения копий.
+ - Fixed count: доступная длина траектории (за вычетом начального и конечного отступов) равномерно делится на n частей.
+ - Fixed spacing: копии размещаются начиная со Start offset с фиксированным шагом вдоль траектории.
+ - Fixed count and spacing: аналогично Fixed spacing, но размещение прекращается по достижении заданного числа копий.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="351"/>
@@ -7412,8 +7417,7 @@ To get better results with 'Original' or 'Tangent' you may have to set 'Force Ve
     <message>
       <location filename="../../draftobjects/patharray.py" line="359"/>
       <source>Use repeating spacing patterns instead of uniform spacing.</source>
-      <translation>Использовать повторяющиеся шаблоны интервалов 
-вместо равномерных интервалов.</translation>
+      <translation>Использовать повторяющуюся последовательность интервалов вместо равномерного шага.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="366"/>
@@ -7428,16 +7432,14 @@ To get better results with 'Original' or 'Tangent' you may have to set 'Force Ve
     <message>
       <location filename="../../draftobjects/patharray.py" line="383"/>
       <source>Length from the end of the path to the last copy.</source>
-      <translation>Длина от конца пути до последней копии.</translation>
+      <translation>Расстояние вдоль траектории от её конца до последней копии.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/patharray.py" line="327"/>
       <source>Orient the copies along the path depending on the 'Align Mode'.
 Otherwise the copies will have the same orientation as the original Base object.</source>
-      <translation>Ориентирует копии вдоль пути в зависимости от "Align Mode - Режима 
-выравнивания".
-В противном случае копии будут иметь ту же ориентацию, что и 
-исходный Base object - Базовый объект.</translation>
+      <translation>Ориентирует копии вдоль траектории согласно режиму Align Mode.
+В противном случае сохраняется ориентация исходного базового объекта Base.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="119"/>
@@ -7446,22 +7448,17 @@ Otherwise the copies will have the same orientation as the original Base object.
 - Polar: places the copies along a circular arc, up to a specified angle, and with certain orientation defined by a center and an axis.
 - Circular: places the copies in concentric circles around the base object.</source>
       <translation>Тип создаваемого массива.
-- Ортогональный: размещает копии в направлении глобальных 
-осей X, Y, Z.
-- Полярный: размещает копии по дуге окружности, в пределах 
-заданного угла и с определённой ориентацией, задаваемой 
-центром и осью.
-- Круговой: размещает копии по концентрическим окружностям 
-вокруг базового объекта.</translation>
+- Ortho (ортогональный): размещает копии вдоль глобальных осей X, Y, Z.
+- Polar (полярный): размещает копии по дуге до заданного угла с ориентацией, определяемой центром и осью.
+- Circular (круговой): размещает копии по концентрическим окружностям вокруг базового объекта.</translation>
     </message>
     <message>
+      <location filename="../../draftobjects/pointarray.py" line="86"/>
       <location filename="../../draftobjects/pathtwistedarray.py" line="120"/>
       <location filename="../../draftobjects/array.py" line="129"/>
-      <location filename="../../draftobjects/pointarray.py" line="86"/>
       <location filename="../../draftobjects/patharray.py" line="255"/>
       <source>Specifies if the copies should be fused together if they touch each other (slower)</source>
-      <translation>Указывает, должны ли копии быть объединены (слиты вместе), 
-если они касаются друг друга (работает медленнее)</translation>
+      <translation>Объединять соприкасающиеся копии (замедляет построение)</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="159"/>
@@ -7503,22 +7500,17 @@ Otherwise the copies will have the same orientation as the original Base object.
       <location filename="../../draftobjects/array.py" line="228"/>
       <source>Center point for polar and circular arrays.
 The 'Axis' passes through this point.</source>
-      <translation>Центральная точка полярных и окружных массивов.
-Ось проходит через эту точку.</translation>
+      <translation>Центр полярного и кругового массивов.
+Ось Axis проходит через эту точку.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="248"/>
       <source>The axis object that overrides the value of 'Axis' and 'Center', for example, a datum line.
 Its placement, position and rotation, will be used when creating polar and circular arrays.
 Leave this property empty to be able to set 'Axis' and 'Center' manually.</source>
-      <translation>Объект оси, который переопределяет значение параметров 
-"Axis - Ось" и "Center - Центр", например, опорная линия.
-
-Её размещение, положение и поворот будут использоваться 
-при создании полярных и круговых массивов.
-
-Оставьте поле пустым, чтобы иметь возможность установить 
-параметры "Ось" и "Центр" вручную.</translation>
+      <translation>Объект оси (например, опорная прямая), переопределяющий свойства Axis и Center.
+Его размещение, положение и ориентация используются при построении полярных и круговых массивов.
+Оставьте свойство пустым, чтобы задавать Axis и Center вручную.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="259"/>
@@ -7528,7 +7520,7 @@ Leave this property empty to be able to set 'Axis' and 'Center' manually.</sourc
     <message>
       <location filename="../../draftobjects/array.py" line="266"/>
       <source>Distance and orientation of intervals in 'Axis' direction</source>
-      <translation>Расстояние и ориентация интервалов в направлении "Axis - Оси"</translation>
+      <translation>Расстояние и ориентация интервалов вдоль оси Axis</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="273"/>
@@ -7538,18 +7530,17 @@ Leave this property empty to be able to set 'Axis' and 'Center' manually.</sourc
     <message>
       <location filename="../../draftobjects/array.py" line="282"/>
       <source>Distance between concentric circles</source>
-      <translation>Расстояние между концентрическими круговыми слоями</translation>
+      <translation>Расстояние между концентрическими окружностями</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="291"/>
       <source>Distance between copies in the same circle</source>
-      <translation>Расстояние между копиями в том же круговом слое</translation>
+      <translation>Расстояние между копиями на одной окружности</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="301"/>
       <source>Number of concentric circle. The 'Base' object counts as one circle.</source>
-      <translation>Количество круговых слоёв. Объект "Base - База" считается 
-одним слоем.</translation>
+      <translation>Количество концентрических окружностей. Базовый объект (Base) считается одной окружностью.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/array.py" line="313"/>
@@ -7580,8 +7571,7 @@ This property is read-only, as the number depends on the parameters of the array
       <source>Number of copies in the array.
 This property is read-only, as the number depends on the points in 'Point Object'.</source>
       <translation>Количество копий в массиве.
-Это свойство доступно только для чтения, так как количество зависит 
-от точек в "Point Object - Объекте Точек".</translation>
+Свойство доступно только для чтения, поскольку количество зависит от точек в объекте Point Object.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/pointarray.py" line="103"/>
@@ -7607,7 +7597,7 @@ This property is read-only, as the number depends on the points in 'Point Object
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="87"/>
       <source>The indices of the faces to be projected in Individual Faces mode</source>
-      <translation>Индексы граней проецируемых в режиме Individual Faces - Отдельных Граней</translation>
+      <translation>Индексы граней, проецируемых в режиме Individual Faces (отдельные грани)</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="90"/>
@@ -7617,12 +7607,12 @@ This property is read-only, as the number depends on the points in 'Point Object
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="96"/>
       <source>Fuse wall and structure objects of same type and material</source>
-      <translation>Выполнить слияние стенок и структурных объектов одного типа и материала</translation>
+      <translation>Объединять стены и конструктивные элементы одинакового типа и материала</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="101"/>
       <source>Tessellate Ellipses and B-splines into line segments</source>
-      <translation>Тесселяция (разбиение) Эллипсов и B-Сплайнов в линейные сегменты</translation>
+      <translation>Аппроксимировать эллипсы и B-сплайны отрезками</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="108"/>
@@ -7652,21 +7642,17 @@ This property is read-only, as the number depends on the points in 'Point Object
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="142"/>
       <source>If this is True, only solid geometry is handled. This overrides the base object's Only Solids property</source>
-      <translation>Если значение Истина, обрабатывается только твёрдотельная 
-геометрия. Это переопределяет свойство "Только твёрдотельные 
-объекты" базового объекта</translation>
+      <translation>При значении True обрабатывается только твёрдотельная геометрия. Переопределяет свойство Only Solids базового объекта</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="148"/>
       <source>If this is True, the contents are clipped to the borders of the section plane, if applicable. This overrides the base object's Clip property</source>
-      <translation>Если значение Истина, содержимое обрезается по границам секущей 
-плоскости, если применимо. Это переопределяет свойство 
-"Clip - Обрезка" базового объекта</translation>
+      <translation>При значении True содержимое обрезается по границам секущей плоскости, если применимо. Переопределяет свойство Clip базового объекта</translation>
     </message>
     <message>
       <location filename="../../draftobjects/shape2dview.py" line="153"/>
       <source>This object will be recomputed only if this is True.</source>
-      <translation>Этот объект будет пересчитан только в случае, если это значение Истина.</translation>
+      <translation>Объект пересчитывается только при значении True этого свойства.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/bezcurve.py" line="48"/>
@@ -7711,7 +7697,7 @@ This property is read-only, as the number depends on the points in 'Point Object
     <message>
       <location filename="../../draftobjects/point.py" line="51"/>
       <source>Y Location</source>
-      <translation>Расположение по Y</translation>
+      <translation>Координата Y</translation>
     </message>
     <message>
       <location filename="../../draftobjects/point.py" line="54"/>
@@ -7728,9 +7714,9 @@ This property is read-only, as the number depends on the points in 'Point Object
       <source>End angle of the elliptical arc 
 
                 (for a full circle, give it same value as First Angle)</source>
-      <translation>Конечный угол эллиптической дуги 
+      <translation>Конечный угол дуги эллипса
 
-                (для полной окружности, задайте такое же значение, как и первый угол)</translation>
+(для полного эллипса задайте то же значение, что и у First Angle)</translation>
     </message>
     <message>
       <location filename="../../draftobjects/ellipse.py" line="58"/>
@@ -7770,7 +7756,7 @@ This property is read-only, as the number depends on the points in 'Point Object
     <message>
       <location filename="../../draftobjects/dimension.py" line="136"/>
       <source>The normal direction of the text of the dimension</source>
-      <translation>Нормальное направление текста размера</translation>
+      <translation>Направление нормали к размерному тексту</translation>
     </message>
     <message>
       <location filename="../../draftobjects/dimension.py" line="144"/>
@@ -7804,11 +7790,11 @@ is to the measured object.
 that displays the measured radius or diameter.
 - For angular dimensions, this controls the radius of the dimension arc
 that displays the measured angle.</source>
-      <translation>Точка, через которую будет проходить размерная линия или ее экстраполяция.
+      <translation>Точка, через которую проходит размерная линия или её продолжение.
 
-- Для линейных размеров это свойство определяет, насколько близко размерная линия находится к измеряемому объекту.
-- Для радиальных размеров этот параметр управляет направлением размерной линии, отображающей измеренный радиус или диаметр.
-- Для угловых размеров этот параметр управляет радиусом размерной дуги, отображающей измеренный угол.</translation>
+- Для линейных размеров задаёт расстояние от размерной линии до измеряемого объекта.
+- Для радиальных размеров задаёт направление размерной линии радиуса или диаметра.
+- Для угловых размеров задаёт радиус размерной дуги, отображающей измеренный угол.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/dimension.py" line="229"/>
@@ -7848,14 +7834,11 @@ from the 'Start' and 'End' properties.
 
 If the 'Linked Geometry' is an arc or circle, this 'Distance'
 is the radius or diameter, depending on the 'Diameter' property.</source>
-      <translation>Значение измерения.
+      <translation>Измеренное значение.
 
-Только для чтения, т. к. значение вычисляется по свойствам
-'Начало' и 'Конец'.
+Свойство доступно только для чтения, поскольку значение вычисляется по свойствам Start и End.
 
-Если 'Связанная геометрия' является дугой или окружностью,
-то данное значение будет радиусом или диаметром
-в зависимости от свойства 'Диаметр'.</translation>
+Если связанная геометрия (Linked Geometry) является дугой или окружностью, значение Distance соответствует радиусу или диаметру в зависимости от свойства Diameter.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/dimension.py" line="287"/>
@@ -7884,12 +7867,9 @@ The arc is drawn counter-clockwise.</source>
 
 This is normally the point where two line segments, or their extensions
 intersect, resulting in the measured 'Angle' between them.</source>
-      <translation>Центральная точка размерной линии, представляющей собой 
-дугу окружности.
+      <translation>Центр размерной дуги.
 
-Обычно это точка, в которой пересекаются два отрезка линии 
-или их продолжения, в результате чего между ними образуется 
-измеренный "Угол".</translation>
+Обычно это точка пересечения двух отрезков или их продолжений, образующих измеряемый угол (Angle).</translation>
     </message>
     <message>
       <location filename="../../draftobjects/dimension.py" line="560"/>
@@ -7897,10 +7877,9 @@ intersect, resulting in the measured 'Angle' between them.</source>
 
 This property is read-only because the value is calculated from
 the 'First Angle' and 'Last Angle' properties.</source>
-      <translation>Значение измерения.
+      <translation>Измеренное значение.
 
-Только для чтения, т. к. значение вычисляется по свойствам
-'Начальный угол' и 'Конечный угол'.</translation>
+Свойство доступно только для чтения, поскольку значение вычисляется по свойствам First Angle и Last Angle.</translation>
     </message>
     <message>
       <location filename="../../draftobjects/rectangle.py" line="49"/>
@@ -7915,12 +7894,12 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftobjects/rectangle.py" line="64"/>
       <source>Horizontal subdivisions of this rectangle</source>
-      <translation>Горизонтальное деление прямоугольника</translation>
+      <translation>Разбиение прямоугольника по горизонтали</translation>
     </message>
     <message>
       <location filename="../../draftobjects/rectangle.py" line="67"/>
       <source>Vertical subdivisions of this rectangle</source>
-      <translation>Вертикальные деления прямоугольника</translation>
+      <translation>Разбиение прямоугольника по вертикали</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="51"/>
@@ -7930,12 +7909,12 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="54"/>
       <source>Specifies if splitter lines must be removed</source>
-      <translation>Указывает, необходимо ли удалять разделительные линии</translation>
+      <translation>Определяет, следует ли удалять разделительные рёбра</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="59"/>
       <source>An optional extrusion value to be applied to all faces</source>
-      <translation>Дополнительное значение экструзии применимо ко всем граням</translation>
+      <translation>Необязательная величина выдавливания для всех граней</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="64"/>
@@ -7946,12 +7925,12 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="67"/>
       <source>This specifies if the shapes sew</source>
-      <translation>Это определяет, нужно ли сшивать фигуры</translation>
+      <translation>Определяет, следует ли сшивать формы</translation>
     </message>
     <message>
       <location filename="../../draftobjects/facebinder.py" line="70"/>
       <source>The area of the faces of this Facebinder</source>
-      <translation>Площадь граней этой Связующей грани - Facebinder</translation>
+      <translation>Площадь граней объекта Facebinder</translation>
     </message>
     <message>
       <location filename="../../draftobjects/block.py" line="46"/>
@@ -7961,22 +7940,22 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftobjects/wire.py" line="53"/>
       <source>The vertices of the wire</source>
-      <translation>Вершины кривой</translation>
+      <translation>Вершины контура</translation>
     </message>
     <message>
       <location filename="../../draftobjects/wire.py" line="56"/>
       <source>If the wire is closed or not</source>
-      <translation>Кривая замкнута или нет</translation>
+      <translation>Замкнут ли контур</translation>
     </message>
     <message>
       <location filename="../../draftobjects/wire.py" line="61"/>
       <source>The base object is the wire, it's formed from 2 objects</source>
-      <translation>Базовым объектом является кривая, состоящая из 2 объектов</translation>
+      <translation>Базовый объект — контур, образованный 2 объектами</translation>
     </message>
     <message>
       <location filename="../../draftobjects/wire.py" line="66"/>
       <source>The tool object is the wire, it's formed from 2 objects</source>
-      <translation>Объектом инструмента является кривая, состоящая из 2 объектов</translation>
+      <translation>Объект-инструмент — контур, образованный 2 объектами</translation>
     </message>
     <message>
       <location filename="../../draftobjects/wire.py" line="69"/>
@@ -8016,7 +7995,7 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftobjects/bspline.py" line="54"/>
       <source>Create a face if this B-spline is closed</source>
-      <translation>Создать грань если этот B-сплайн замкнут</translation>
+      <translation>Создать грань, если B-сплайн замкнут</translation>
     </message>
     <message>
       <location filename="../../draftobjects/bspline.py" line="71"/>
@@ -8026,7 +8005,7 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftobjects/draftlink.py" line="104"/>
       <source>Force sync pattern placements even when array elements are expanded</source>
-      <translation>Принудительная синхронизация размещения деталей, даже при расширении элементов массива</translation>
+      <translation>Принудительно синхронизировать размещение элементов массива даже при их раскрытии</translation>
     </message>
     <message>
       <location filename="../../draftobjects/draftlink.py" line="113"/>
@@ -8088,7 +8067,7 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftviewproviders/view_base.py" line="125"/>
       <source>Defines the size of the SVG pattern.</source>
-      <translation>Определяет размер шаблона SVG.</translation>
+      <translation>Задаёт размер образца штриховки SVG.</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="72"/>
@@ -8113,12 +8092,12 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="111"/>
       <source>The shape color of the objects contained within this layer</source>
-      <translation>Цвет фигур объектов этого слоя</translation>
+      <translation>Цвет форм объектов этого слоя</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="121"/>
       <source>The shape appearance of the objects contained within this layer</source>
-      <translation>Внешний вид объектов, в этом слое</translation>
+      <translation>Внешний вид объектов этого слоя</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="132"/>
@@ -8128,7 +8107,7 @@ the 'First Angle' and 'Last Angle' properties.</source>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="139"/>
       <source>The draw style of the objects contained within this layer</source>
-      <translation>Стиль отрисовки объектов этого слоя</translation>
+      <translation>Тип линий объектов этого слоя</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_layer.py" line="147"/>
@@ -8172,8 +8151,8 @@ Leave '(0,0,0)' for automatic position</source>
       <location filename="../../draftviewproviders/view_dimension.py" line="152"/>
       <source>Text override.
 Write '$dim' so that it is replaced by the dimension length.</source>
-      <translation>Заменить текст.
-Напишите "$dim", чтобы заменить его на длину размера.</translation>
+      <translation>Переопределение размерного текста.
+Укажите $dim, чтобы подставить измеренную длину.</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_dimension.py" line="161"/>
@@ -8191,23 +8170,22 @@ Write '$dim' so that it is replaced by the dimension length.</source>
 Leave blank for system default.
 Use 'arch' to force US arch notation</source>
       <translation>Единица измерения.
-Оставьте поле пустым, чтобы использовать значение по умолчанию.
-Используйте "arch", чтобы принудительно использовать американскую 
-систему измерения</translation>
+Оставьте поле пустым для использования системной единицы.
+Введите arch для принудительного применения американского архитектурного формата (футы и дюймы).</translation>
     </message>
     <message>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="144"/>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="159"/>
       <location filename="../../draftviewproviders/view_wire.py" line="67"/>
       <location filename="../../draftviewproviders/view_wire.py" line="80"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="144"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="159"/>
       <source>Arrow size</source>
       <translation>Размер стрелки</translation>
     </message>
     <message>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="149"/>
-      <location filename="../../draftviewproviders/view_draft_annotation.py" line="166"/>
       <location filename="../../draftviewproviders/view_wire.py" line="72"/>
       <location filename="../../draftviewproviders/view_wire.py" line="85"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="149"/>
+      <location filename="../../draftviewproviders/view_draft_annotation.py" line="166"/>
       <source>Arrow type</source>
       <translation>Тип стрелки</translation>
     </message>
@@ -8220,8 +8198,8 @@ Use 'arch' to force US arch notation</source>
       <location filename="../../draftviewproviders/view_dimension.py" line="193"/>
       <source>The distance the dimension line is extended
 past the extension lines</source>
-      <translation>Расстояние, на которое линия размера продлевается
-за пределы выносных линий</translation>
+      <translation>Величина выступа размерной линии
+за выносные линии</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_dimension.py" line="198"/>
@@ -8232,7 +8210,8 @@ past the extension lines</source>
       <location filename="../../draftviewproviders/view_dimension.py" line="205"/>
       <source>Length of the extension line
 beyond the dimension line</source>
-      <translation>Длина выносной линии за размерной линией</translation>
+      <translation>Величина выступа выносной линии
+за размерную линию</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_dimension.py" line="210"/>
@@ -8247,12 +8226,12 @@ beyond the dimension line</source>
     <message>
       <location filename="../../draftviewproviders/view_wpproxy.py" line="56"/>
       <source>The size of the arrows of this section plane</source>
-      <translation>Размер стрелок в этой плоскости сечения</translation>
+      <translation>Размер стрелок секущей плоскости</translation>
     </message>
     <message>
       <location filename="../../draftviewproviders/view_rectangle.py" line="46"/>
       <source>Defines a texture image (overrides hatch patterns)</source>
-      <translation>Определяет изображение текстуры (переопределяет шаблоны штриховки)</translation>
+      <translation>Задаёт изображение текстуры (вместо образца штриховки)</translation>
     </message>
   </context>
   <context>
@@ -8352,11 +8331,8 @@ beyond the dimension line</source>
       <location filename="../../draftguitools/gui_beziers.py" line="269"/>
       <source>Creates a Bézier curve made of 2nd degree (quadratic) and 3rd degree (cubic) segments. Clicking and dragging allows to define segments.
 Control points and properties of each knot can be edited after creation.</source>
-      <translation>Создаёт кривую Безье, состоящую из сегментов 2-й степени 
-(квадратичных) и 3-й степени (кубических). Щелчок и перетаскивание 
-позволяют задавать сегменты.
-Контрольные точки и свойства каждого узла можно редактировать 
-после создания.</translation>
+      <translation>Создаёт кривую Безье из сегментов 2-й степени (квадратичных) и 3-й степени (кубических). Сегменты задаются щелчком и перетаскиванием.
+Управляющие точки и свойства каждого узла можно изменять после построения.</translation>
     </message>
   </context>
   <context>
@@ -8382,7 +8358,7 @@ Control points and properties of each knot can be edited after creation.</source
     <message>
       <location filename="../../draftguitools/gui_circulararray.py" line="63"/>
       <source>Creates copies of the selected object in a radial pattern with 1 or more circular layers</source>
-      <translation>Создаёт копии выделенного объекта по круговому массиву с одним или более круговыми слоями</translation>
+      <translation>Создаёт копии выбранного объекта в виде радиального массива с одним или несколькими кольцевыми рядами</translation>
     </message>
   </context>
   <context>
@@ -8396,9 +8372,8 @@ Control points and properties of each knot can be edited after creation.</source
       <location filename="../../draftguitools/gui_dimension_ops.py" line="69"/>
       <source>Flips the normal direction of the selected dimensions (linear, radial, angular).
 If other objects are selected they are ignored.</source>
-      <translation>Переворачивает нормальное направление выбранных размеров 
-(линейных, радиальных, угловых).
-Если выбраны другие объекты, они игнорируются.</translation>
+      <translation>Обращает направление нормали выбранных размеров (линейных, радиальных, угловых).
+Другие выбранные объекты игнорируются.</translation>
     </message>
   </context>
   <context>
@@ -8456,8 +8431,7 @@ However, a single sketch with disconnected traces is converted into several indi
     <message>
       <location filename="../../draftguitools/gui_groups.py" line="183"/>
       <source>Selects the contents of selected groups. For selected non-group objects, the contents of the group they are in are selected.</source>
-      <translation>Выбирает содержимое отмеченных групп. Для выбранных объектов, 
-вне групп, выбирается содержимое группы, в которой они находятся.</translation>
+      <translation>Выбирает содержимое выбранных групп. Если выбраны объекты, не являющиеся группами, выбирает содержимое групп, в которые они входят.</translation>
     </message>
   </context>
   <context>
@@ -8465,7 +8439,7 @@ However, a single sketch with disconnected traces is converted into several indi
     <message>
       <location filename="../../draftguitools/gui_groups.py" line="230"/>
       <source>Auto-Group</source>
-      <translation>Авто-группа</translation>
+      <translation>Автоматическая группировка</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_groups.py" line="233"/>
@@ -8585,12 +8559,12 @@ straight Draft lines that are drawn on the XY-plane.</source>
     <message>
       <location filename="../../draftguitools/gui_patharray.py" line="182"/>
       <source>Path Link Array</source>
-      <translation>Массив ссылок траекторий инструмента</translation>
+      <translation>Массив ссылок по траектории</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_patharray.py" line="186"/>
       <source>Creates linked copies of the selected object along a selected path</source>
-      <translation>Создаёт копии ссылок выбранного объекта вдоль выбранной траектории</translation>
+      <translation>Создаёт связанные копии выбранного объекта вдоль заданной траектории</translation>
     </message>
   </context>
   <context>
@@ -8598,7 +8572,7 @@ straight Draft lines that are drawn on the XY-plane.</source>
     <message>
       <location filename="../../draftguitools/gui_pathtwistedarray.py" line="70"/>
       <source>Twisted Path Array</source>
-      <translation>Скрученный массив по траектории</translation>
+      <translation>Массив с закручиванием по траектории</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_pathtwistedarray.py" line="74"/>
@@ -8611,12 +8585,12 @@ straight Draft lines that are drawn on the XY-plane.</source>
     <message>
       <location filename="../../draftguitools/gui_pathtwistedarray.py" line="137"/>
       <source>Twisted Path Link Array</source>
-      <translation>Скрученный массив ссылок по траектории</translation>
+      <translation>Массив ссылок с закручиванием по траектории</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_pathtwistedarray.py" line="141"/>
       <source>Creates twisted linked copies of the selected object along a selected path</source>
-      <translation>Создаёт повёрнутые копии ссылок выбранного объекта вдоль выбранной траектории</translation>
+      <translation>Создаёт связанные копии выбранного объекта с закручиванием вдоль заданной траектории</translation>
     </message>
   </context>
   <context>
@@ -8642,7 +8616,7 @@ straight Draft lines that are drawn on the XY-plane.</source>
     <message>
       <location filename="../../draftguitools/gui_pointarray.py" line="75"/>
       <source>Creates copies of the selected object at the points of a point object</source>
-      <translation>Создаёт копии выбранного объекта в точках точечного объекта</translation>
+      <translation>Создаёт копии выбранного объекта в точках объекта с точками</translation>
     </message>
   </context>
   <context>
@@ -8655,7 +8629,7 @@ straight Draft lines that are drawn on the XY-plane.</source>
     <message>
       <location filename="../../draftguitools/gui_pointarray.py" line="153"/>
       <source>Creates linked copies of the selected object at the points of a point object</source>
-      <translation>Создаёт копии ссылок выбранного объекта в точках точечного объекта</translation>
+      <translation>Создаёт связанные копии выбранного объекта в точках объекта с точками</translation>
     </message>
   </context>
   <context>
@@ -8710,9 +8684,8 @@ straight Draft lines that are drawn on the XY-plane.</source>
       <location filename="../../draftguitools/gui_shape2dview.py" line="70"/>
       <source>Creates a 2D projection of the selected objects on the XY-plane.
 The initial projection direction is the opposite of the current active view direction.</source>
-      <translation>Создаёт 2D-проекцию выбранных объектов на плоскости XY.
-Начальное направление проекции диаметрально противоположно 
-текущему активному направлению вида.</translation>
+      <translation>Создаёт двумерную проекцию выбранных объектов на плоскость XY.
+Начальное направление проецирования противоположно направлению активного вида.</translation>
     </message>
   </context>
   <context>
@@ -8725,7 +8698,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_shapestrings.py" line="67"/>
       <source>Creates a shape from a text string and a specified font</source>
-      <translation>Создаёт фигуру из текстовой строки и указанного шрифта</translation>
+      <translation>Создаёт геометрическую форму из текстовой строки с указанным шрифтом</translation>
     </message>
   </context>
   <context>
@@ -8733,7 +8706,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="70"/>
       <source>Snap Lock</source>
-      <translation>Блокировать привязку</translation>
+      <translation>Включение/отключение привязок</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="73"/>
@@ -8764,7 +8737,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="110"/>
       <source>Snaps to the perpendicular points on faces and edges</source>
-      <translation>Привязывается к точкам, перпендикулярным граням и рёбрам</translation>
+      <translation>Привязывается к основаниям перпендикуляров на гранях и рёбрах</translation>
     </message>
   </context>
   <context>
@@ -8825,12 +8798,12 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="196"/>
       <source>Snap Angle</source>
-      <translation>К узлам по углу</translation>
+      <translation>По углу</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="200"/>
       <source>Snaps to the special cardinal points on circular edges, at multiples of 30° and 45°</source>
-      <translation>Привязывается к специальным узловым точкам на круговых рёбрах, с шагом 30° и 45°</translation>
+      <translation>Привязывается к специальным точкам круговых рёбер при углах, кратных 30° и 45°</translation>
     </message>
   </context>
   <context>
@@ -8843,7 +8816,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="219"/>
       <source>Snaps to the center point of faces and circular edges, and to the placement point of working plane proxies and building parts</source>
-      <translation>Привязка к центральной точке граней и круговых рёбер, а также к точке размещения прокси рабочей плоскости и строительных элементов</translation>
+      <translation>Привязывается к центрам граней и круговых рёбер, а также к точкам размещения вспомогательных объектов рабочих плоскостей и частей здания</translation>
     </message>
   </context>
   <context>
@@ -8882,7 +8855,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="275"/>
       <source>Snaps to imaginary lines that cross the previous point at multiples of 45°</source>
-      <translation>Привязывается к воображаемым линиям, пересекающим предыдущую точку под углом 45°</translation>
+      <translation>Привязывается к воображаемым прямым, проходящим через предыдущую точку под углами, кратными 45°</translation>
     </message>
   </context>
   <context>
@@ -8908,7 +8881,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="311"/>
       <source>Shows temporary X and Y dimensions</source>
-      <translation>Показывает временные X и Y размеры</translation>
+      <translation>Показывает временные размеры по X и Y</translation>
     </message>
   </context>
   <context>
@@ -8921,7 +8894,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_snaps.py" line="329"/>
       <source>Projects snap points onto the current working plane</source>
-      <translation>Проецирует точки на текущую рабочую плоскость</translation>
+      <translation>Проецирует точки привязки на текущую рабочую плоскость</translation>
     </message>
   </context>
   <context>
@@ -8973,7 +8946,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_subelements.py" line="69"/>
       <source>Highlights the subelements of the selected objects, to be able to move, rotate, and scale them</source>
-      <translation>Выделяет субэлементы выбранных объектов, что позволяет перемещать, поворачивать и масштабировать их</translation>
+      <translation>Подсвечивает подэлементы выбранных объектов, позволяя перемещать, поворачивать и масштабировать их</translation>
     </message>
   </context>
   <context>
@@ -8981,7 +8954,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_togglemodes.py" line="104"/>
       <source>Toggle Construction Mode</source>
-      <translation>Переключить Вспомогательный режим</translation>
+      <translation>Переключить режим вспомогательной геометрии</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_togglemodes.py" line="108"/>
@@ -8994,12 +8967,12 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_togglemodes.py" line="144"/>
       <source>Toggle Wireframe</source>
-      <translation>Режим каркас</translation>
+      <translation>Переключить каркасный режим</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_togglemodes.py" line="148"/>
       <source>Switches the view style of the selected objects from Flat Lines to Wireframe and back</source>
-      <translation>Переключает стиль отображения выбранных объектов с "Каркас с затенением" на "Каркас" и обратно</translation>
+      <translation>Переключает отображение выбранных объектов между режимами «Затенение с рёбрами» и «Каркас»</translation>
     </message>
   </context>
   <context>
@@ -9007,7 +8980,7 @@ The initial projection direction is the opposite of the current active view dire
     <message>
       <location filename="../../draftguitools/gui_wire2spline.py" line="65"/>
       <source>Convert Wire/B-Spline</source>
-      <translation>Преобразовать Кривая/В-сплайн</translation>
+      <translation>Преобразовать полилинию/B-сплайн</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_wire2spline.py" line="69"/>
@@ -9051,11 +9024,10 @@ workbench.</source>
 definitions are imported as reusable objects (Part Compounds) and instances
 become `App::Link` objects, maintaining the block structure. Best for
 script-based post-processing.</source>
-      <translation>Создаёт параметрические объекты верстака Деталь (например, 
-Part::Line, Part::Circle). Блоки определяются как повторно используемые 
-объекты (Составные объекты верстака Деталь), а экземпляры 
-становятся объектами "App::Link", сохраняя структуру блока. 
-Лучше всего подходит для постобработки на основе скриптов.</translation>
+      <translation>Создаёт параметрические объекты Part (например, Part::Line, Part::Circle). Определения блоков
+импортируются как многократно используемые составные объекты Part, а экземпляры
+становятся объектами App::Link с сохранением структуры блоков.
+Оптимально для программной постобработки.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf-import.ui" line="45"/>
@@ -9076,22 +9048,21 @@ objects, maintaining the block structure. Good for referencing and measuring.</s
     <message>
       <location filename="../ui/preferences-dxf-import.ui" line="57"/>
       <source>Individual Part shapes (recommended)</source>
-      <translation>Отдельные фигуры верстака Деталь (рекомендуется)</translation>
+      <translation>Отдельные формы Part (рекомендуется)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf-import.ui" line="64"/>
       <source>Merges all geometry per layer into a single, non-editable shape. Block
 structures are not preserved; their geometry becomes part of the layer's
 shape. Best for viewing very large files with maximum performance.</source>
-      <translation>Объединяет всю геометрию по слоям в одну нередактируемую фигуру. 
-Структуры блоков не сохраняются; их геометрия становится частью 
-фигуры самого слоя. Оптимально подходит для просмотра очень 
-больших файлов с максимальной производительностью.</translation>
+      <translation>Объединяет всю геометрию каждого слоя в единую нередактируемую форму.
+Структура блоков не сохраняется: их геометрия становится частью формы слоя.
+Оптимально для просмотра очень больших файлов с максимальной производительностью.</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf-import.ui" line="69"/>
       <source>Fused Part shapes (fastest)</source>
-      <translation>Слитые фигуры верстака Деталь (самый быстрый способ)</translation>
+      <translation>Объединённые формы Part (быстрее всего)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-dxf-import.ui" line="100"/>
@@ -9114,7 +9085,7 @@ shape. Best for viewing very large files with maximum performance.</source>
     <message>
       <location filename="../../Init.py" line="35"/>
       <source>Flattened SVG</source>
-      <translation>Сглаженный SVG</translation>
+      <translation>SVG со сведённой геометрией</translation>
     </message>
   </context>
   <context>
@@ -9122,14 +9093,14 @@ shape. Best for viewing very large files with maximum performance.</source>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="140"/>
       <source>Force 2D View Update</source>
-      <translation>Принудительное обновление 2-мерного вида</translation>
+      <translation>Принудительно обновить двумерный вид</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="144"/>
       <source>Forces an update of the selected 2D Views or all 2D Views in the document.
 The 'Auto Update' property of the views is ignored.</source>
-      <translation>Принудительное обновление выбранных 2-мерных видов или всех 2-мерных видов в документе.
-Свойство 'Автоматическое обновление' не учитывается.</translation>
+      <translation>Принудительно обновляет выбранные двумерные виды или все двумерные виды документа.
+Свойство Auto Update (автоматическое обновление) игнорируется.</translation>
     </message>
   </context>
   <context>
@@ -9137,7 +9108,7 @@ The 'Auto Update' property of the views is ignored.</source>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="176"/>
       <source>2D View Tools</source>
-      <translation>Инструменты 2-мерных видов</translation>
+      <translation>Инструменты двумерных видов</translation>
     </message>
     <message>
       <location filename="../../draftguitools/gui_shape2dview.py" line="180"/>

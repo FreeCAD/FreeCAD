@@ -16,7 +16,7 @@
     <message>
       <location filename="../../Command.cpp" line="77"/>
       <source>Inspects distance information</source>
-      <translation>Получить информацию о расстоянии</translation>
+      <translation>Показывает информацию о расстояниях</translation>
     </message>
   </context>
   <context>
@@ -34,7 +34,7 @@
     <message>
       <location filename="../../Command.cpp" line="51"/>
       <source>Inspects the objects visually</source>
-      <translation>Инспектирует объекты визуально</translation>
+      <translation>Выполняет визуальный контроль объектов</translation>
     </message>
   </context>
   <context>
@@ -100,7 +100,7 @@
     <message>
       <location filename="../../ViewProviderInspection.cpp" line="508"/>
       <source>Leave Info Mode</source>
-      <translation>Выйти из информационного режима</translation>
+      <translation>Выйти из режима просмотра информации</translation>
     </message>
     <message>
       <location filename="../../ViewProviderInspection.cpp" line="649"/>

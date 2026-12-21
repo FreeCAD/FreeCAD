@@ -113,7 +113,7 @@
     <message>
       <location filename="../ui/openscadprefs-base.ui" line="102"/>
       <source>Use ViewProviders in Tree View</source>
-      <translation>Использовать ViewProvider в окне Дерева проекта</translation>
+      <translation>Использовать ViewProvider в дереве проекта</translation>
     </message>
     <message>
       <location filename="../ui/openscadprefs-base.ui" line="182"/>
@@ -168,13 +168,13 @@
     <message>
       <location filename="../../InitGui.py" line="132"/>
       <source>It looks like you may be using a Snap version of OpenSCAD.</source>
-      <translation>Похоже, что вы используете Snap версию привязки OpenSCAD.</translation>
+      <translation>Похоже, используется версия OpenSCAD, установленная через Snap.</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="137"/>
       <location filename="../../InitGui.py" line="150"/>
       <source>If OpenSCAD execution fails to load the temporary file, use FreeCAD's OpenSCAD Workbench Preferences to change the transfer mechanism.</source>
-      <translation>Если выполнение OpenSCAD не загрузит временный файл, используйте настройки верстака OpenSCAD во FreeCAD для изменения механизма передачи.</translation>
+      <translation>Если OpenSCAD не может загрузить временный файл, измените механизм передачи данных в настройках верстака OpenSCAD во FreeCAD.</translation>
     </message>
     <message>
       <location filename="../../InitGui.py" line="145"/>
@@ -216,7 +216,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="371"/>
       <source>as Mesh</source>
-      <translation>как Полигональная сетка</translation>
+      <translation>как полигональная сетка</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="353"/>
@@ -275,7 +275,7 @@
       <location filename="../../OpenSCADCommands.py" line="483"/>
       <location filename="../../OpenSCADCommands.py" line="487"/>
       <source>Mesh Boolean</source>
-      <translation>Полигональная сетка Булевого значения</translation>
+      <translation>Булевы операции с сетками</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="488"/>
@@ -315,7 +315,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="105"/>
       <source>Explodes a fusion or compound and applies random colors</source>
-      <translation>Разрушает объединение или составной объект и применяет случайный цвет</translation>
+      <translation>Разделяет объединение или составной объект и назначает случайные цвета</translation>
     </message>
   </context>
   <context>
@@ -323,12 +323,12 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="118"/>
       <source>Color Shapes</source>
-      <translation>Окраска фигур цветом</translation>
+      <translation>Окрасить формы</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="121"/>
       <source>Colors shapes by validity and type</source>
-      <translation>Раскрасить фигуры по корректности и типу</translation>
+      <translation>Окрашивает формы в зависимости от их корректности и типа</translation>
     </message>
   </context>
   <context>
@@ -336,12 +336,12 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="158"/>
       <source>Refine Shape Feature</source>
-      <translation>Улучшить свойство фигуры</translation>
+      <translation>Уточнить форму</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="161"/>
       <source>Creates a refined shape</source>
-      <translation>Создаёт улучшенную фигуру</translation>
+      <translation>Создаёт уточнённую форму</translation>
     </message>
   </context>
   <context>
@@ -354,7 +354,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="271"/>
       <source>Creates a feature to increase the tolerance</source>
-      <translation>Создаёт операцию/элемент для увеличения допуска</translation>
+      <translation>Создаёт параметрический объект для увеличения допуска</translation>
     </message>
   </context>
   <context>
@@ -362,12 +362,12 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="285"/>
       <source>Expand Placements</source>
-      <translation>Развернуть размещения</translation>
+      <translation>Перенести размещения в дочерние объекты</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="288"/>
       <source>Expands all placements downwards in the Tree View</source>
-      <translation>Разворачивает все размещения вниз по дереву проекта</translation>
+      <translation>Распространяет преобразования размещения вниз по дереву объектов</translation>
     </message>
   </context>
   <context>
@@ -401,12 +401,12 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="567"/>
       <source>Hull</source>
-      <translation>Корпус</translation>
+      <translation>Выпуклая оболочка</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="570"/>
       <source>Creates a hull</source>
-      <translation>Создаёт корпус</translation>
+      <translation>Строит выпуклую оболочку</translation>
     </message>
   </context>
   <context>
@@ -432,7 +432,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="141"/>
       <source>Converts edges to faces</source>
-      <translation>Преобразовать рёбра в грани</translation>
+      <translation>Преобразует рёбра в грани</translation>
     </message>
   </context>
   <context>
@@ -440,7 +440,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="188"/>
       <source>Mirror Mesh Feature</source>
-      <translation>Зеркально отразить сетку</translation>
+      <translation>Зеркально отразить полигональную сетку</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="191"/>
@@ -466,12 +466,12 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="247"/>
       <source>Resize Mesh Feature</source>
-      <translation>Изменить размер ячейки</translation>
+      <translation>Изменить габариты сетки</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="251"/>
       <source>Resizes the mesh</source>
-      <translation>Изменяет размер ячеек сетки</translation>
+      <translation>Изменяет габариты полигональной сетки</translation>
     </message>
   </context>
   <context>
@@ -484,7 +484,7 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="535"/>
       <source>Adds an OpenSCAD element based on entered OpenSCAD code using the OpenSCAD binary</source>
-      <translation>Добавляет элемент OpenSCAD, основанный на введённом коде OpenSCAD, используя бинарный код OpenSCAD</translation>
+      <translation>Добавляет элемент OpenSCAD на основе введённого кода с помощью исполняемого файла OpenSCAD</translation>
     </message>
   </context>
   <context>
@@ -492,12 +492,12 @@
     <message>
       <location filename="../../OpenSCADCommands.py" line="546"/>
       <source>Mesh Boolean</source>
-      <translation>Булевы с сеткой</translation>
+      <translation>Булевы операции с сетками</translation>
     </message>
     <message>
       <location filename="../../OpenSCADCommands.py" line="550"/>
       <source>Performs a boolean operation using the OpenSCAD binary</source>
-      <translation>Выполняет булеву операцию с помощью бинарного файла OpenSCAD</translation>
+      <translation>Выполняет булеву операцию с помощью исполняемого файла OpenSCAD</translation>
     </message>
   </context>
   <context>

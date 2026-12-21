@@ -409,11 +409,11 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ຢູ່ໃນລະບົບຕະຫຼອດການໃຊ້ງານ FreeCAD</translation>
     </message>
     <message>
-      <location filename="../ui/DialogDisplayText.ui" line="14"/>
-      <location filename="../ui/dialogExport.ui" line="14"/>
       <location filename="../ui/dialogPhases.ui" line="14"/>
       <location filename="../ui/dialogQuantitySurveying.ui" line="14"/>
       <location filename="../ui/dialogListWidget.ui" line="14"/>
+      <location filename="../ui/dialogExport.ui" line="14"/>
+      <location filename="../ui/DialogDisplayText.ui" line="14"/>
       <source>Dialog</source>
       <translation>ກ່ອງຂໍ້ຄວາມ</translation>
     </message>
@@ -456,8 +456,8 @@ of that project, no matter if they are expanded or not.</source>
     </message>
     <message>
       <location filename="../ui/dialogIfcQuantities.ui" line="80"/>
-      <location filename="../ui/dialogIfcProperties.ui" line="141"/>
       <location filename="../ui/dialogLayersIFC.ui" line="53"/>
+      <location filename="../ui/dialogIfcProperties.ui" line="141"/>
       <source>Select All</source>
       <translation>ເລືອກທັງໝົດ</translation>
     </message>
@@ -743,9 +743,9 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ເພີ່ມເລເຍີນີ້ເຂົ້າໃນໂຄງການ IFC</translation>
     </message>
     <message>
-      <location filename="../ui/dialogProjectManager.ui" line="679"/>
       <location filename="../ui/dialogPhases.ui" line="55"/>
       <location filename="../ui/dialogLayersIFC.ui" line="46"/>
+      <location filename="../ui/dialogProjectManager.ui" line="679"/>
       <source>Delete</source>
       <translation>ລຶບ</translation>
     </message>
@@ -775,17 +775,17 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ກຳນົດໃຫ້</translation>
     </message>
     <message>
+      <location filename="../ui/dialogLayersIFC.ui" line="97"/>
       <location filename="../ui/dialogProjectManager.ui" line="728"/>
       <location filename="../ui/dialogProjectManager.ui" line="731"/>
-      <location filename="../ui/dialogLayersIFC.ui" line="97"/>
       <source>Cancel</source>
       <translation>ຍົກເລີກ</translation>
     </message>
     <message>
-      <location filename="../ui/dialogProjectManager.ui" line="717"/>
-      <location filename="../ui/dialogQuantitySurveying.ui" line="26"/>
       <location filename="../ui/dialogPreflightResults.ui" line="103"/>
       <location filename="../ui/dialogLayersIFC.ui" line="104"/>
+      <location filename="../ui/dialogProjectManager.ui" line="717"/>
+      <location filename="../ui/dialogQuantitySurveying.ui" line="26"/>
       <source>OK</source>
       <translation>ຕົກລົງ</translation>
     </message>
@@ -847,8 +847,8 @@ of that project, no matter if they are expanded or not.</source>
     <message>
       <location filename="../ui/dialogProjectManager.ui" line="246"/>
       <location filename="../ui/dialogProjectManager.ui" line="366"/>
-      <location filename="../ui/dialogAddPSet.ui" line="43"/>
       <location filename="../ui/dialogAddProperty.ui" line="87"/>
+      <location filename="../ui/dialogAddPSet.ui" line="43"/>
       <source>Name</source>
       <translation>ຊື່</translation>
     </message>
@@ -1178,8 +1178,8 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ລຸ່ມນີ້ແມ່ນໄລຍະ (Phases) ທີ່ຖືກຕັ້ງຄ່າໄວ້ສຳລັບໂມເດລນີ້</translation>
     </message>
     <message>
-      <location filename="../ui/dialogProjectManager.ui" line="665"/>
       <location filename="../ui/dialogPhases.ui" line="48"/>
+      <location filename="../ui/dialogProjectManager.ui" line="665"/>
       <source>Add</source>
       <translation>ເພີ່ມ</translation>
     </message>
@@ -1465,8 +1465,8 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ເອກະສານ IFC ໜຶ່ງ ຫຼື ຫຼາຍອັນໃນ FreeCAD ນີ້ຖືກແກ້ໄຂແຕ່ຍັງບໍ່ທັນບັນທຶກ. ລະບົບຈະບັນທຶກໃຫ້ໂດຍອັດຕະໂນມັດໃນຕອນນີ້.</translation>
     </message>
     <message>
-      <location filename="../ui/dialogExport.ui" line="30"/>
       <location filename="../ui/dialogImport.ui" line="162"/>
+      <location filename="../ui/dialogExport.ui" line="30"/>
       <source>Ask again next time</source>
       <translation>ຖາມອີກຄັ້ງໃນຄັ້ງຕໍ່ໄປ</translation>
     </message>
@@ -1580,8 +1580,8 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ຄວາມໜາທັງໝົດ</translation>
     </message>
     <message>
-      <location filename="../ui/dialogCustomProperties.ui" line="71"/>
       <location filename="../ui/ArchMultiMaterial.ui" line="68"/>
+      <location filename="../ui/dialogCustomProperties.ui" line="71"/>
       <source>Add</source>
       <translation>ເພີ່ມ</translation>
     </message>
@@ -1691,8 +1691,8 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ຢຸດ</translation>
     </message>
     <message>
-      <location filename="../ui/ArchNest.ui" line="177"/>
       <location filename="../ui/dialogLibrary.ui" line="95"/>
+      <location filename="../ui/ArchNest.ui" line="177"/>
       <source>Preview</source>
       <translation>ສະແດງຕົວຢ່າງ</translation>
     </message>
@@ -1714,8 +1714,8 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ວັດສະດຸ</translation>
     </message>
     <message>
-      <location filename="../ui/dialogCustomProperties.ui" line="23"/>
       <location filename="../ui/ArchMultiMaterial.ui" line="37"/>
+      <location filename="../ui/dialogCustomProperties.ui" line="23"/>
       <source>Name</source>
       <translation>ຊື່</translation>
     </message>
@@ -1725,8 +1725,8 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ສາມາດບັນຈຸໄດ້ສະເພາະຕົວອັກສອນ ແລະ ຕົວເລກ, ຫ້າມມີຍະຫວ່າງ. ໃຊ້ການພິມແບບ CamelCase ເພື່ອກຳນົດຍະຫວ່າງອັດຕະໂນມັດ.</translation>
     </message>
     <message>
-      <location filename="../ui/dialogCustomProperties.ui" line="37"/>
       <location filename="../ui/dialogWindows.ui" line="189"/>
+      <location filename="../ui/dialogCustomProperties.ui" line="37"/>
       <source>Description</source>
       <translation>ຄຳອະທິບາຍ</translation>
     </message>
@@ -2111,15 +2111,10 @@ of that project, no matter if they are expanded or not.</source>
       <translation>ໄດ້ປິດການສົ່ງອອກ IfcRectangleProfileDef ແລ້ວຫຼືບໍ່? (ສຳລັບ Revit ເທົ່ານັ້ນ)</translation>
     </message>
     <message>
-      <location filename="../ui/dialogViews.ui" line="14"/>
       <location filename="../ui/dialogReorder.ui" line="14"/>
+      <location filename="../ui/dialogViews.ui" line="14"/>
       <source>Form</source>
       <translation>ຟອມ</translation>
-    </message>
-    <message>
-      <location filename="../ui/dialogViews.ui" line="69"/>
-      <source>Elevation</source>
-      <translation>ລະດັບຄວາມສູງ</translation>
     </message>
     <message>
       <location filename="../ui/dialogReorder.ui" line="20"/>
@@ -2192,6 +2187,11 @@ p, li { white-space: pre-wrap; }
       <translation>ອົງປະກອບ</translation>
     </message>
     <message>
+      <location filename="../ui/dialogViews.ui" line="69"/>
+      <source>Elevation</source>
+      <translation>ລະດັບຄວາມສູງ</translation>
+    </message>
+    <message>
       <location filename="../ui/dialogViews.ui" line="84"/>
       <source>2D Views</source>
       <translation>ມຸມເບິ່ງ 2D</translation>
@@ -2260,8 +2260,8 @@ p, li { white-space: pre-wrap; }
       <translation>ປ້າຍຊື່</translation>
     </message>
     <message>
-      <location filename="../ui/dialogViews.ui" line="74"/>
       <location filename="../ui/dialogWindows.ui" line="175"/>
+      <location filename="../ui/dialogViews.ui" line="74"/>
       <source>Height</source>
       <translation>ຄວາມສູງ</translation>
     </message>
@@ -3140,6 +3140,11 @@ One object is the base object, the others are clones.</source>
       <translation>ໜຶ່ງກຸ່ມວັດຖຸ (Compound) ຕໍ່ຊັ້ນ</translation>
     </message>
     <message>
+      <location filename="../ui/preferences-ifc.ui" line="236"/>
+      <source>Root element</source>
+      <translation>ອົງປະກອບຫຼັກ (Root)</translation>
+    </message>
+    <message>
       <location filename="../ui/preferences-ifc.ui" line="14"/>
       <source>IFC Import</source>
       <translation>ການນຳເຂົ້າ IFC</translation>
@@ -3165,8 +3170,8 @@ if crashes occur when multiple cores are set.</source>
 ຫາກເກີດການຄ້າງ ເມື່ອຕັ້ງຄ່າຫຼາຍຄໍ.</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="135"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="67"/>
+      <location filename="../ui/preferences-ifc.ui" line="135"/>
       <source>Import Options</source>
       <translation>ຕົວເລືອກການນຳເຂົ້າ</translation>
     </message>
@@ -3189,11 +3194,6 @@ if crashes occur when multiple cores are set.</source>
       <location filename="../ui/preferences-ifc.ui" line="224"/>
       <source>Do not import structural objects</source>
       <translation>ບໍ່ຕ້ອງນຳເຂົ້າວັດຖຸທາງໂຄງສ້າງ</translation>
-    </message>
-    <message>
-      <location filename="../ui/preferences-ifc.ui" line="236"/>
-      <source>Root element</source>
-      <translation>ອົງປະກອບຫຼັກ (Root)</translation>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="243"/>
@@ -3260,62 +3260,52 @@ they will be treated as one.</source>
     </message>
     <message>
       <location filename="../ui/preferences-ifc.ui" line="345"/>
-      <source>Each object will have their IFC properties stored in a spreadsheet object</source>
-      <translation>ແຕ່ລະວັດຖຸຈະມີຄຸນສົມບັດ IFC ຖືກເກັບໄວ້ໃນວັດຖຸຕາຕະລາງ (Spreadsheet)</translation>
-    </message>
-    <message>
-      <location filename="../ui/preferences-ifc.ui" line="348"/>
-      <source>Import IFC properties in spreadsheet</source>
-      <translation>ນຳເຂົ້າຄຸນສົມບັດ IFC ໃນຕາຕະລາງ</translation>
-    </message>
-    <message>
-      <location filename="../ui/preferences-ifc.ui" line="361"/>
       <source>IFC files can contain unclean or non-solid geometry. If this option is checked, all the geometry is imported, regardless of their validity.</source>
       <translation>ໄຟລ໌ IFC ອາດຈະມີເລຂາຄະນິດທີ່ບໍ່ສະອາດ ຫຼື ບໍ່ແມ່ນວັດຖຸແຂງ. ຫາກໝາຍເອົາຕົວເລືອກນີ້, ເລຂາຄະນິດທັງໝົດຈະຖືກນຳເຂົ້າ ໂດຍບໍ່ຄຳນຶງເຖິງຄວາມຖືກຕ້ອງ.</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="364"/>
+      <location filename="../ui/preferences-ifc.ui" line="348"/>
       <source>Allow invalid shapes</source>
       <translation>ອະນຸຍາດຮູບຊົງທີ່ບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="379"/>
+      <location filename="../ui/preferences-ifc.ui" line="363"/>
       <source>Exclude list</source>
       <translation>ລາຍການທີ່ຍົກເວັ້ນ</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="386"/>
+      <location filename="../ui/preferences-ifc.ui" line="370"/>
       <source>Comma-separated list of IFC entities to be excluded from imports</source>
       <translation>ລາຍຊື່ອົງປະກອບ IFC ທີ່ຈະຍົກເວັ້ນຈາກການນຳເຂົ້າ (ແຍກດ້ວຍຈຸດ)</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="407"/>
+      <location filename="../ui/preferences-ifc.ui" line="391"/>
       <source>Fit view during import on the imported objects.
 This will slow down the import, but one can watch the import.</source>
       <translation>ປັບມຸມມອງໃຫ້ພໍດີກັບວັດຖຸທີ່ກຳລັງນຳເຂົ້າ.
 ອັນນີ້ຈະເຮັດໃຫ້ການນຳເຂົ້າຊ້າລົງ, ແຕ່ສາມາດເບິ່ງຂັ້ນຕອນການນຳເຂົ້າໄດ້.</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="411"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="464"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="467"/>
+      <location filename="../ui/preferences-ifc.ui" line="395"/>
       <source>Fit view while importing</source>
       <translation>ປັບມຸມມອງໃນລະຫວ່າງການນຳເຂົ້າ</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="424"/>
+      <location filename="../ui/preferences-ifc.ui" line="408"/>
       <source>Creates a full parametric model on import using stored
 FreeCAD object properties</source>
       <translation>ສ້າງໂມເດວພາຣາເມທຣິກແບບເຕັມຮູບແບບເມື່ອນຳເຂົ້າ ໂດຍໃຊ້ຄຸນສົມບັດ
 ວັດຖຸຂອງ FreeCAD ທີ່ເກັບໄວ້</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="428"/>
+      <location filename="../ui/preferences-ifc.ui" line="412"/>
       <source>Import full FreeCAD parametric definitions if available</source>
       <translation>ນຳເຂົ້າຄຳນິຍາມພາຣາເມທຣິກຂອງ FreeCAD ແບບເຕັມຮູບແບບ ຫາກມີ</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="441"/>
+      <location filename="../ui/preferences-ifc.ui" line="425"/>
       <source>If this option is checked, the default 'Project', 'Site', 'Building', and 'Storeys'
 objects that are usually found in an IFC file are not imported, and all objects
 are placed in a 'Group' instead.
@@ -3325,7 +3315,7 @@ are placed in a 'Group' instead.
 'Buildings' ແລະ 'Storeys' ຍັງຄົງຖືກນຳເຂົ້າ ຫາກມີຫຼາຍກວ່າໜຶ່ງອັນ.</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="447"/>
+      <location filename="../ui/preferences-ifc.ui" line="431"/>
       <source>Replace 'Project', 'Site', 'Building', and 'Storey' with 'Group'</source>
       <translation>ແທນທີ່ 'Project', 'Site', 'Building', ແລະ 'Storey' ດ້ວຍ 'Group'</translation>
     </message>
@@ -3383,8 +3373,8 @@ If using Netgen, make sure that it is available.</source>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="35"/>
-      <location filename="../ui/preferences-dae.ui" line="26"/>
       <location filename="../ui/preferences-webgl.ui" line="26"/>
+      <location filename="../ui/preferences-dae.ui" line="26"/>
       <source>Export Options</source>
       <translation>ຕົວເລືອກການສົ່ງອອກ</translation>
     </message>
@@ -3578,7 +3568,7 @@ unit to work with when opening the file.</source>
     </message>
     <message>
       <location filename="../ui/preferences-ifc-export.ui" line="353"/>
-      <location filename="../ui/preferences-ifc.ui" line="460"/>
+      <location filename="../ui/preferences-ifc.ui" line="444"/>
       <source>Check also native-IFC-specific preferences under BIM -&gt; Native IFC</source>
       <translation>ກວດເບິ່ງການຕັ້ງຄ່າສະເພາະຂອງ Native IFC ທີ່ BIM -&gt; Native IFC</translation>
     </message>
@@ -3620,8 +3610,8 @@ Warning: The IFC standard asks for at least one building in each file. By turnin
       <translation>ການສົ່ງອອກ IFC</translation>
     </message>
     <message>
-      <location filename="../ui/preferences-ifc.ui" line="26"/>
       <location filename="../ui/preferences-sh3d-import.ui" line="26"/>
+      <location filename="../ui/preferences-ifc.ui" line="26"/>
       <source>General Options</source>
       <translation>ຕົວເລືອກທົ່ວໄປ</translation>
     </message>
@@ -3799,45 +3789,440 @@ The default template is located at:
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="461"/>
-      <location filename="../../ArchCommands.py" line="1728"/>
       <location filename="../../bimcommands/BimProfile.py" line="96"/>
       <source>Category</source>
       <translation>ໝວດໝູ່</translation>
     </message>
     <message>
-      <location filename="../../ArchStructure.py" line="468"/>
+      <location filename="../../ArchCoveringGui.py" line="524"/>
+      <source>Solid Tiles</source>
+      <translation>ກະເບື້ອງເນື້ອແຂງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="525"/>
+      <source>Parametric Pattern</source>
+      <translation>ຮູບແບບພາຣາເມຕຣິກ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="526"/>
+      <source>Monolithic</source>
+      <translation>ເນື້ອດຽວ (Monolithic)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="527"/>
+      <source>Hatch Pattern</source>
+      <translation>ຮູບແບບເສັ້ນແຮງເງົາ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="531"/>
+      <source>Top Left</source>
+      <translation>ເທິງຊ້າຍ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="532"/>
+      <source>Top Right</source>
+      <translation>ເທິງຂວາ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="533"/>
+      <source>Bottom Left</source>
+      <translation>ລຸ່ມຊ້າຍ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="534"/>
+      <source>Bottom Right</source>
+      <translation>ລຸ່ມຂວາ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="537"/>
+      <source>Stacked (None)</source>
+      <translation>ຊ້ອນກັນ (ບໍ່ມີ)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="538"/>
+      <source>Half Bond (1/2)</source>
+      <translation>ການກໍ່ເຄິ່ງແຜ່ນ (1/2)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="539"/>
+      <source>Third Bond (1/3)</source>
+      <translation>ການກໍ່ໜຶ່ງໃນສາມ (1/3)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="540"/>
+      <source>Quarter Bond (1/4)</source>
+      <translation>ການກໍ່ໜຶ່ງໃນສີ່ (1/4)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="541"/>
+      <location filename="../../ArchCoveringGui.py" line="862"/>
+      <source>Custom</source>
+      <translation>ກຳນົດເອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="619"/>
+      <source>Covering Definition</source>
+      <translation>ຄຳນິຍາມການປົກຫຸ້ມ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="634"/>
+      <source>Layout and Boundaries</source>
+      <translation>ການຈັດວາງ ແລະ ຂອບເຂດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="640"/>
+      <source>Visuals</source>
+      <translation>ການສະແດງຜົນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="672"/>
+      <location filename="../../ArchCoveringGui.py" line="683"/>
+      <location filename="../../ArchCoveringGui.py" line="742"/>
+      <location filename="../../bimtests/TestArchCoveringGui.py" line="173"/>
+      <source>No selection</source>
+      <translation>ບໍ່ມີການເລືອກ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="675"/>
+      <location filename="../../ArchCoveringGui.py" line="731"/>
+      <source>The object or face this covering is applied to:</source>
+      <translation>ວັດຖຸ ຫຼື ໜ້າທີ່ການປົກຫຸ້ມນີ້ຖືກນຳໃຊ້ໃສ່:</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="686"/>
+      <location filename="../../ArchCoveringGui.py" line="746"/>
+      <source>The object or face this covering is applied to</source>
+      <translation>ວັດຖຸ ຫຼື ໜ້າທີ່ການປົກຫຸ້ມນີ້ຖືກນຳໃຊ້ໃສ່</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="718"/>
+      <source>%1 (%2 faces)</source>
+      <translation>%1 (%2 ໜ້າ)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="725"/>
+      <source>%1 objects selected</source>
+      <translation>ເລືອກ %1 ວັດຖຸແລ້ວ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="748"/>
+      <location filename="../../ArchCoveringGui.py" line="771"/>
+      <source>Pick</source>
+      <translation>ເລືອກ (Pick)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="752"/>
+      <source>Enable interactive face selection in the 3D view</source>
+      <translation>ເປີດໃຊ້ງານການເລືອກໜ້າແບບໂຕ້ຕອບໃນມຸມມອງ 3 ມິຕິ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="770"/>
+      <source>Picking…</source>
+      <translation>ກຳລັງເລືອກ...</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="779"/>
+      <source>Base</source>
+      <translation>ຖານ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="793"/>
+      <source>How the finish is created and displayed:
+- Solid Tiles: Physical 3D tiles with real gaps. Best for accurate detail and counting.
+- Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
+- Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
+- Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</source>
+      <translation>ວິທີການສ້າງ ແລະ ສະແດງຜົນການຕົກແຕ່ງຜິວ:
+- ກະເບື້ອງເນື້ອແຂງ: ແຜ່ນກະເບື້ອງ 3 ມິຕິທີ່ມີຮ່ອງແທ້. ເໝາະສຳລັບລາຍລະອຽດທີ່ຊັດເຈນ ແລະ ການນັບຈຳນວນ.
+- ຮູບແບບພາຣາເມຕຣິກ: ຕາໜ່າງເສັ້ນເທິງແຜ່ນດຽວ. ສະແດງຜົນໄດ້ໄວກວ່າກະເບື້ອງແທ້.
+- ເນື້ອດຽວ (Monolithic): ພື້ນຜິວລຽບແຜ່ນດຽວ. ເໝາະສຳລັບວຽກທາສີ, ປູນໂບກ ຫຼື ພື້ນທີ່ບໍ່ມີຮອຍຕໍ່.
+- ຮູບແບບເສັ້ນແຮງເງົາ: ສັນຍະລັກການຂຽນແບບເຕັກນິກ (ເສັ້ນແຮງເງົາ) ເທິງແຜ່ນດຽວ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="796"/>
+      <source>Mode</source>
+      <translation>ໂໝດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="801"/>
+      <source>The thickness of the finish</source>
+      <translation>ຄວາມໜາຂອງການຕົກແຕ່ງຜິວ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="817"/>
+      <source>Continue</source>
+      <translation>ຕໍ່ໄປ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="824"/>
+      <source>If checked, the dialog stays open after creating the covering, allowing to pick another face</source>
+      <translation>ຖ້າເລືອກໄວ້, ກ່ອງຂໍ້ຄວາມຈະຍັງຄົງເປີດຢູ່ຫຼັງຈາກສ້າງການປົກຫຸ້ມແລ້ວ, ເພື່ອໃຫ້ສາມາດເລືອກໜ້າອື່ນໄດ້</translation>
+    </message>
+    <message>
       <location filename="../../ArchCoveringGui.py" line="842"/>
+      <location filename="../../ArchStructure.py" line="468"/>
+      <location filename="../../bimcommands/BimProfile.py" line="103"/>
       <location filename="../../bimcommands/BimWindow.py" line="447"/>
       <location filename="../../bimcommands/BimPanel.py" line="201"/>
-      <location filename="../../bimcommands/BimProfile.py" line="103"/>
       <source>Preset</source>
       <translation>ຄ່າທີ່ກຳນົດໄວ້ລ່ວງໜ້າ</translation>
     </message>
     <message>
-      <location filename="../../ArchPrecast.py" line="1719"/>
-      <location filename="../../ArchStructure.py" line="477"/>
-      <location filename="../../ArchStructure.py" line="1610"/>
-      <location filename="../../ArchPanel.py" line="576"/>
-      <location filename="../../ArchWall.py" line="1814"/>
+      <location filename="../../ArchCoveringGui.py" line="847"/>
+      <source>Use standard corner or center alignment relative to the boundary</source>
+      <translation>ໃຊ້ການຈັດວາງມຸມ ຫຼື ກາງຕາມມາດຕະຖານທີ່ກ່ຽວຂ້ອງກັບຂອບເຂດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="855"/>
+      <source>Select which part of the usable boundary to anchor the pattern origin to</source>
+      <translation>ເລືອກສ່ວນຂອງຂອບເຂດທີ່ສາມາດໃຊ້ໄດ້ເພື່ອຍຶດຈຸດເລີ່ມຕົ້ນຂອງຮູບແບບໃສ່</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="867"/>
+      <source>Use a manually picked 3D point or match the current Working Plane</source>
+      <translation>ໃຊ້ຈຸດ 3 ມິຕິທີ່ເລືອກເອງ ຫຼື ຈັບຄູ່ກັບລະນາບວຽກປັດຈຸບັນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="868"/>
+      <source>Interactive</source>
+      <translation>ແບບໂຕ້ຕອບ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="878"/>
+      <source>Enter interactive mode to visually place the grid origin and rotate the grid. Click to finish and set the origin. Optionally press R / Shift+R to rotate the tile preview by the PickRotationStep angle (configurable in the View properties).</source>
+      <translation>ເຂົ້າສູ່ໂໝດໂຕ້ຕອບເພື່ອວາງຈຸດເລີ່ມຕົ້ນຂອງຕາໜ່າງ ແລະ ໝູນຕາໜ່າງດ້ວຍຕົນເອງ. ຄລິກເພື່ອສຳເລັດ ແລະ ກຳນົດຈຸດເລີ່ມຕົ້ນ. ສາມາດກົດ R / Shift+R ເພື່ອໝູນຕົວຢ່າງກະເບື້ອງຕາມມຸມ PickRotationStep (ກຳນົດຄ່າໄດ້ໃນຄຸນສົມບັດມຸມມອງ).</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="879"/>
+      <source>Match Working Plane</source>
+      <translation>ຈັບຄູ່ກັບລະນາບວຽກ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="885"/>
+      <source>Use the position and orientation of the active Working Plane for the covering</source>
+      <translation>ໃຊ້ຕຳແໜ່ງ ແລະ ທິດທາງຂອງລະນາບວຽກທີ່ກຳລັງໃຊ້ງານສຳລັບການປົກຫຸ້ມ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="895"/>
+      <source>Shift the grid along U</source>
+      <translation>ເລື່ອນຕາໜ່າງຕາມແກນ U</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="900"/>
+      <source>Shift the grid along V</source>
+      <translation>ເລື່ອນຕາໜ່າງຕາມແກນ V</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="904"/>
+      <source>U offset</source>
+      <translation>ຄ່າເຍື້ອງ U</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="905"/>
+      <source>V offset</source>
+      <translation>ຄ່າເຍື້ອງ V</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="912"/>
+      <source>Manual rotation of the tile grid</source>
+      <translation>ການໝູນຕາໜ່າງກະເບື້ອງດ້ວຍຕົນເອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="925"/>
+      <source>Boundaries</source>
+      <translation>ຂອບເຂດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="930"/>
+      <source>Distance to offset the covering inwards from the boundary</source>
+      <translation>ໄລຍະຫ່າງເພື່ອເຍື້ອງການປົກຫຸ້ມເຂົ້າຂ້າງໃນຈາກຂອບເຂດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="932"/>
+      <source>Border setback</source>
+      <translation>ການຍັບຂອບເຂົ້າ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="995"/>
+      <source>The length of the tiles</source>
+      <translation>ຄວາມຍາວຂອງກະເບື້ອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1001"/>
+      <source>The width of the tiles</source>
+      <translation>ຄວາມກວ້າງຂອງກະເບື້ອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1007"/>
+      <source>The width of the joints between tiles</source>
+      <translation>ຄວາມກວ້າງຂອງຮ່ອງລະຫວ່າງກະເບື້ອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1008"/>
+      <source>Joint width</source>
+      <translation>ຄວາມກວ້າງຮ່ອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1022"/>
+      <source>The horizontal shift applied to every second row:
+- Stacked: all joints align vertically
+- Half/Third/Quarter Bond: shifts by a fraction of the tile length
+- Custom: manual offset value</source>
+      <translation>ການເລື່ອນແນວນອນທີ່ໃຊ້ກັບທຸກໆແຖວທີສອງ:
+- ຊ້ອນກັນ: ທຸກໆຮ່ອງຈັດວາງຊື່ກັນໃນແນວຕັ້ງ
+- ການກໍ່ 1/2, 1/3, 1/4: ເລື່ອນຕາມສ່ວນສ່ວນຂອງຄວາມຍາວກະເບື້ອງ
+- ກຳນົດເອງ: ຄ່າການເຍື້ອງດ້ວຍຕົນເອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1028"/>
+      <source>Custom offset for running bond rows</source>
+      <translation>ຄ່າການເຍື້ອງທີ່ກຳນົດເອງສຳລັບແຖວການກໍ່ແບບສະຫຼັບ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1030"/>
+      <source>Stagger</source>
+      <translation>ການຈັດວາງແບບສະຫຼັບ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1041"/>
+      <source>The PAT file to use for hatching</source>
+      <translation>ໄຟລ໌ PAT ທີ່ໃຊ້ສຳລັບການຂີດເສັ້ນແຮງເງົາ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1048"/>
+      <source>Pattern file</source>
+      <translation>ໄຟລ໌ລວດລາຍ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1052"/>
+      <source>The name of the pattern to use</source>
+      <translation>ຊື່ຂອງຮູບແບບທີ່ຕ້ອງການໃຊ້</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1053"/>
+      <source>Pattern name</source>
+      <translation>ຊື່ຮູບແບບ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1058"/>
+      <source>The scale of the hatch pattern</source>
+      <translation>ມາດຕາສ່ວນຂອງຮູບແບບເສັ້ນແຮງເງົາ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1060"/>
+      <source>Pattern scale</source>
+      <translation>ມາດຕາສ່ວນຮູບແບບ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1072"/>
+      <source>Texture repeat interval along U</source>
+      <translation>ໄລຍະຫ່າງການເຮັດຊ້ຳຂອງລວດລາຍຕາມແກນ U</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1075"/>
+      <source>Texture repeat interval along V</source>
+      <translation>ໄລຍະຫ່າງການເຮັດຊ້ຳຂອງລວດລາຍຕາມແກນ V</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1086"/>
+      <source>Note: In Monolithic mode, dimensions control the repeat interval of the optional surface texture.</source>
+      <translation>ໝາຍເຫດ: ໃນໂໝດ Monolithic, ຂະໜາດຕ່າງໆຈະຄວບຄຸມໄລຍະຫ່າງການເຮັດຊ້ຳຂອງລວດລາຍພື້ນຜິວທີ່ເລືອກໄດ້.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1097"/>
+      <source>An image file to map onto each tile or substrate</source>
+      <translation>ໄຟລ໌ຮູບພາບເພື່ອວາງລົງເທິງກະເບື້ອງ ຫຼື ພື້ນຜິວ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1104"/>
+      <source>Texture image</source>
+      <translation>ຮູບພາບລວດລາຍພື້ນຜິວ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1111"/>
+      <source>Horizontal texture multiplier</source>
+      <translation>ຕົວຄູນລວດລາຍແນວນອນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1115"/>
+      <source>Vertical texture multiplier</source>
+      <translation>ຕົວຄູນລວດລາຍແນວຕັ້ງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1118"/>
+      <source>Texture scale</source>
+      <translation>ມາດຕາສ່ວນລວດລາຍພື້ນຜິວ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1165"/>
+      <source>Select Texture</source>
+      <translation>ເລືອກລວດລາຍພື້ນຜິວ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1174"/>
+      <source>Select Pattern</source>
+      <translation>ເລືອກຮູບແບບ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1390"/>
+      <source>Could not resolve base geometry.</source>
+      <translation>ບໍ່ສາມາດແກ້ໄຂເລຂາຄະນິດພື້ນຖານໄດ້.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1589"/>
+      <source>%1 pick tile origin</source>
+      <translation>%1 ເລືອກຈຸດເລີ່ມຕົ້ນກະເບື້ອງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1593"/>
+      <source>%1 rotate tile CW / Shift+%1 rotate tile CCW</source>
+      <translation>%1 ໝູນກະເບື້ອງຕາມເຂັມໂມງ / Shift+%1 ໝູນກະເບື້ອງທວນເຂັມໂມງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1601"/>
+      <source>%1 pick new base face or object</source>
+      <translation>%1 ເລືອກໜ້າພື້ນຖານ ຫຼື ວັດຖຸໃໝ່</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1605"/>
+      <source>%1+%2 add face or object</source>
+      <translation>%1+%2 ເພີ່ມໜ້າ ຫຼື ວັດຖຸ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1612"/>
+      <source>%1 pick planar face or object</source>
+      <translation>%1 ເລືອກໜ້າລະນາບ ຫຼື ວັດຖຸ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1616"/>
+      <source>%1+%2 add planar face or object</source>
+      <translation>%1+%2 ເພີ່ມໜ້າລະນາບ ຫຼື ວັດຖຸ</translation>
+    </message>
+    <message>
       <location filename="../../ArchCommands.py" line="1361"/>
       <location filename="../../ArchCoveringGui.py" line="996"/>
       <location filename="../../ArchCoveringGui.py" line="1077"/>
-      <location filename="../../bimcommands/BimPanel.py" line="211"/>
+      <location filename="../../ArchPrecast.py" line="1719"/>
+      <location filename="../../ArchStructure.py" line="477"/>
+      <location filename="../../ArchStructure.py" line="1610"/>
+      <location filename="../../ArchWall.py" line="1814"/>
+      <location filename="../../ArchPanel.py" line="576"/>
       <location filename="../../bimcommands/BimWall.py" line="506"/>
+      <location filename="../../bimcommands/BimPanel.py" line="211"/>
       <source>Length</source>
       <translation>ຄວາມຍາວ</translation>
     </message>
     <message>
+      <location filename="../../ArchCoveringGui.py" line="1002"/>
+      <location filename="../../ArchCoveringGui.py" line="1078"/>
       <location filename="../../ArchPrecast.py" line="1720"/>
       <location filename="../../ArchStructure.py" line="484"/>
       <location filename="../../ArchStructure.py" line="1611"/>
       <location filename="../../ArchWindow.py" line="1212"/>
-      <location filename="../../ArchPanel.py" line="577"/>
       <location filename="../../ArchWall.py" line="1823"/>
-      <location filename="../../ArchCoveringGui.py" line="1002"/>
-      <location filename="../../ArchCoveringGui.py" line="1078"/>
-      <location filename="../../bimcommands/BimPanel.py" line="218"/>
+      <location filename="../../ArchPanel.py" line="577"/>
       <location filename="../../bimcommands/BimWall.py" line="513"/>
+      <location filename="../../bimcommands/BimPanel.py" line="218"/>
       <source>Width</source>
       <translation>ຄວາມກວ້າງ</translation>
     </message>
@@ -4075,6 +4460,12 @@ The default template is located at:
       <translation>ສ້າງໂປຣໄຟລ໌</translation>
     </message>
     <message>
+      <location filename="../../bimcommands/BimProfile.py" line="76"/>
+      <location filename="../../bimcommands/BimPanel.py" line="126"/>
+      <source>%1 pick point</source>
+      <translation>%1 ເລືອກຈຸດ</translation>
+    </message>
+    <message>
       <location filename="../../bimcommands/BimProfile.py" line="92"/>
       <source>Profile Settings</source>
       <translation>ການຕັ້ງຄ່າໂປຣໄຟລ໌</translation>
@@ -4099,6 +4490,12 @@ The default template is located at:
       <location filename="../../bimcommands/BimRoof.py" line="78"/>
       <source>Create Roof</source>
       <translation>ສ້າງຫຼັງຄາ</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimRoof.py" line="94"/>
+      <location filename="../../bimcommands/BimSpace.py" line="71"/>
+      <source>%1 select a base object</source>
+      <translation>%1 ເລືອກວັດຖຸພື້ນຖານ</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="829"/>
@@ -4163,8 +4560,8 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <translation>ປະຕູ</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1218"/>
       <location filename="../../ArchWindowPresets.py" line="566"/>
+      <location filename="../../ArchWindow.py" line="1218"/>
       <source>Opening</source>
       <translation>ຊ່ອງເປີດ</translation>
     </message>
@@ -4512,186 +4909,37 @@ If Run = 0 then the run is calculated so that the height is the same as the rela
       <translation>ດຶງຂໍ້ມູນຂອບທີ່ເລືອກ</translation>
     </message>
     <message>
-      <location filename="../../ArchAxisSystem.py" line="338"/>
-      <location filename="../../ArchComponent.py" line="2467"/>
       <location filename="../../ArchAxis.py" line="999"/>
-      <location filename="../../ArchSpace.py" line="954"/>
-      <location filename="../../ArchWindow.py" line="1733"/>
+      <location filename="../../ArchAxisSystem.py" line="338"/>
       <location filename="../../ArchSectionPlane.py" line="1805"/>
+      <location filename="../../ArchWindow.py" line="1733"/>
+      <location filename="../../ArchComponent.py" line="2467"/>
+      <location filename="../../ArchSpace.py" line="954"/>
       <source>Remove</source>
       <translation>ລຶບອອກ</translation>
     </message>
     <message>
-      <location filename="../../ArchAxisSystem.py" line="339"/>
-      <location filename="../../ArchComponent.py" line="2468"/>
       <location filename="../../ArchAxis.py" line="1000"/>
-      <location filename="../../ArchSpace.py" line="949"/>
+      <location filename="../../ArchAxisSystem.py" line="339"/>
       <location filename="../../ArchWindow.py" line="1734"/>
+      <location filename="../../ArchComponent.py" line="2468"/>
+      <location filename="../../ArchSpace.py" line="949"/>
       <source>Add</source>
       <translation>ເພີ່ມ</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="1053"/>
-      <source>Solar Diagrams</source>
-      <translation>ແຜນວາດແສງຕາເວັນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1057"/>
-      <source>Location</source>
-      <translation>ສະຖານທີ່ຕັ້ງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1072"/>
-      <source>The latitude of this site in decimal degrees.
-Positive values are north of the Equator, negative values are south.</source>
-      <translation>ເສັ້ນຂະໜານຂອງສະຖານທີ່ນີ້ໃນຮູບແບບເລກທົດສະນິຍົມ.
-ຄ່າບວກແມ່ນຢູ່ທາງເໜືອຂອງເສັ້ນສູນສູດ, ຄ່າລົບແມ່ນຢູ່ທາງໃຕ້.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1073"/>
-      <source>Latitude</source>
-      <translation>ເສັ້ນຂະໜານ (Latitude)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1087"/>
-      <source>The longitude of this site in decimal degrees.
-Positive values are east of the Prime Meridian, negative values are west.</source>
-      <translation>ເສັ້ນແວງຂອງສະຖານທີ່ນີ້ໃນຮູບແບບເລກທົດສະນິຍົມ.
-ຄ່າບວກແມ່ນຢູ່ທາງຕາເວັນອອກຂອງເສັ້ນເມຣິດຽນຫຼັກ, ຄ່າລົບແມ່ນຢູ່ທາງຕາເວັນຕົກ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1088"/>
-      <source>Longitude</source>
-      <translation>ເສັ້ນແວງ (Longitude)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1100"/>
-      <source>The UTC offset of the time zone where this site is located.
-Used when calculating the sun position.</source>
-      <translation>ຄ່າຄວາມຕ່າງເວລາ (UTC offset) ຂອງເຂດເວລາທີ່ສະຖານທີ່ນີ້ຕັ້ງຢູ່.
-ໃຊ້ສຳລັບການຄິດໄລ່ຕຳແໜ່ງຂອງດວງອາທິດ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1101"/>
-      <source>Time zone</source>
-      <translation>ເຂດເວລາ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1118"/>
-      <source>The angle between the model's north and geographic north.
-Drives the compass orientation and the declination used to
-align the solar diagram and sun path.</source>
-      <translation>ມຸມລະຫວ່າງທິດເໜືອຂອງແບບຈຳລອງ ແລະ ທິດເໜືອທາງພູມສາດ.
-ໃຊ້ກຳນົດທິດທາງຂອງເຂັມທິດ ແລະ ຄ່າການບ່ຽງເບນເພື່ອ
-ຈັດວາງແຜນວາດແສງຕາເວັນ ແລະ ເສັ້ນທາງຂອງດວງອາທິດ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1119"/>
-      <source>North offset</source>
-      <translation>ຄ່າບ່ຽງເບນທິດເໜືອ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1123"/>
-      <source>Diagrams</source>
-      <translation>ແຜນວາດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1126"/>
-      <source>Solar Diagram</source>
-      <translation>ແຜນວາດແສງຕາເວັນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1136"/>
-      <source>Shows a sun path arc diagram projected onto the site,
-computed from the site's latitude, longitude and north offset.</source>
-      <translation>ສະແດງແຜນວາດເສັ້ນໂຄ້ງທາງເດີນຂອງດວງອາທິດທີ່ສາຍລົງໃນສະຖານທີ່,
-ເຊິ່ງຄິດໄລ່ຈາກເສັ້ນຂະໜານ, ເສັ້ນແວງ ແລະ ຄ່າບ່ຽງເບນທິດເໜືອຂອງສະຖານທີ່.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1139"/>
-      <source>Compass</source>
-      <translation>ເຂັມທິດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1147"/>
-      <source>Shows a compass rose overlay on the site,
-oriented according to the north offset.</source>
-      <translation>ສະແດງຮູບເຂັມທິດຊ້ອນທັບລົງໃນສະຖານທີ່,
-ໂດຍວາງທິດທາງຕາມຄ່າບ່ຽງເບນທິດເໜືອ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1153"/>
-      <source>Sun Position</source>
-      <translation>ຕຳແໜ່ງດວງອາທິດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1164"/>
-      <source>Shows a sphere and ray indicating the sun position
-for the selected date and time.</source>
-      <translation>ສະແດງຮູບຊົງກົມ ແລະ ລັງສີເພື່ອບອກຕຳແໜ່ງຂອງດວງອາທິດ
-ສຳລັບວັນທີ ແລະ ເວລາທີ່ເລືອກ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1184"/>
-      <source>The day and month for which the sun position is shown.
-The year is ignored.</source>
-      <translation>ວັນ ແລະ ເດືອນ ທີ່ສະແດງຕຳແໜ່ງຂອງດວງອາທິດ.
-ປີຈະຖືກລະເວັ້ນ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1185"/>
-      <source>Date</source>
-      <translation>ວັນທີ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1196"/>
-      <source>The time of day for which the sun position is shown,
-in 24-hour local time. Steps in half-hour increments.</source>
-      <translation>ເວລາຂອງມື້ທີ່ສະແດງຕຳແໜ່ງຂອງດວງອາທິດ,
-ໃນຮູບແບບເວລາທ້ອງຖິ່ນ 24 ຊົ່ວໂມງ. ປັບຂຶ້ນເທື່ອລະເຄິ່ງຊົ່ວໂມງ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1209"/>
-      <source>Hour</source>
-      <translation>ຊົ່ວໂມງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1214"/>
-      <source>Show Hour Labels</source>
-      <translation>ສະແດງປ້າຍບອກຊົ່ວໂມງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1220"/>
-      <source>Shows text labels at key hours along the sun path arc</source>
-      <translation>ສະແດງປ້າຍຂໍ້ຄວາມໃນຊົ່ວໂມງທີ່ສຳຄັນຕາມເສັ້ນໂຄ້ງທາງເດີນຂອງດວງອາທິດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1233"/>
-      <source>Solar calculations require the ladybug or pysolar Python module,
-which was not found.</source>
-      <translation>ການຄິດໄລ່ແສງຕາເວັນຕ້ອງໃຊ້ໂມດູນ ladybug ຫຼື pysolar ຂອງ Python,
-ເຊິ່ງຫາບໍ່ພົບ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1243"/>
-      <source>Solar calculations unavailable.
-The ladybug or pysolar Python module is required.</source>
-      <translation>ບໍ່ສາມາດຄິດໄລ່ແສງຕາເວັນໄດ້.
-ຈຳເປັນຕ້ອງມີໂມດູນ ladybug ຫຼື pysolar ຂອງ Python.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchSite.py" line="1588"/>
-      <location filename="../../ArchAxisSystem.py" line="222"/>
-      <location filename="../../ArchComponent.py" line="1975"/>
-      <location filename="../../ArchIFCView.py" line="63"/>
-      <location filename="../../ArchGrid.py" line="384"/>
       <location filename="../../ArchAxis.py" line="831"/>
-      <location filename="../../ArchWindow.py" line="1735"/>
+      <location filename="../../ArchAxisSystem.py" line="222"/>
       <location filename="../../ArchSchedule.py" line="765"/>
       <location filename="../../ArchSectionPlane.py" line="1592"/>
-      <location filename="../../ArchReference.py" line="717"/>
       <location filename="../../ArchMaterial.py" line="471"/>
       <location filename="../../ArchMaterial.py" line="798"/>
+      <location filename="../../ArchWindow.py" line="1735"/>
+      <location filename="../../ArchSite.py" line="1588"/>
+      <location filename="../../ArchReference.py" line="717"/>
+      <location filename="../../ArchComponent.py" line="1975"/>
+      <location filename="../../ArchGrid.py" line="384"/>
+      <location filename="../../ArchIFCView.py" line="63"/>
       <source>Edit</source>
       <translation>ແກ້ໄຂ</translation>
     </message>
@@ -4707,33 +4955,32 @@ The ladybug or pysolar Python module is required.</source>
       <translation>ເສັ້ນໂຄງຮ່າງ (Wires)</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="2475"/>
       <location filename="../../ArchWindow.py" line="1741"/>
+      <location filename="../../ArchComponent.py" line="2475"/>
       <source>Components</source>
       <translation>ອົງປະກອບ</translation>
     </message>
     <message>
-      <location filename="../../ArchWindow.py" line="1743"/>
       <location filename="../../ArchMaterial.py" line="895"/>
       <location filename="../../ArchMaterial.py" line="921"/>
+      <location filename="../../ArchWindow.py" line="1743"/>
       <source>Name</source>
       <translation>ຊື່</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="2543"/>
       <location filename="../../ArchWindow.py" line="1744"/>
-      <location filename="../../ArchCommands.py" line="1730"/>
+      <location filename="../../ArchComponent.py" line="2543"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="476"/>
       <source>Type</source>
       <translation>ປະເພດ</translation>
     </message>
     <message>
       <location filename="../../ArchRoof.py" line="1084"/>
-      <location filename="../../ArchStructure.py" line="1605"/>
-      <location filename="../../ArchPanel.py" line="578"/>
       <location filename="../../ArchCoveringGui.py" line="802"/>
+      <location filename="../../ArchStructure.py" line="1605"/>
       <location filename="../../ArchMaterial.py" line="897"/>
       <location filename="../../ArchMaterial.py" line="923"/>
+      <location filename="../../ArchPanel.py" line="578"/>
       <location filename="../../bimcommands/BimPanel.py" line="225"/>
       <source>Thickness</source>
       <translation>ຄວາມໜາ</translation>
@@ -4786,9 +5033,9 @@ The ladybug or pysolar Python module is required.</source>
       <translation>ເລືອກຢ່າງໜ້ອຍໜຶ່ງແກນ</translation>
     </message>
     <message>
+      <location filename="../../ArchAxis.py" line="998"/>
       <location filename="../../ArchAxisSystem.py" line="337"/>
       <location filename="../../ArchComponent.py" line="2474"/>
-      <location filename="../../ArchAxis.py" line="998"/>
       <location filename="../../Arch.py" line="102"/>
       <source>Axes</source>
       <translation>ແກນ</translation>
@@ -4799,8 +5046,8 @@ The ladybug or pysolar Python module is required.</source>
       <translation>ອົງປະກອບລະບົບແກນ</translation>
     </message>
     <message>
-      <location filename="../../importers/importWebGL.py" line="372"/>
       <location filename="../../importers/importJSON.py" line="62"/>
+      <location filename="../../importers/importWebGL.py" line="372"/>
       <location filename="../../importers/importOBJ.py" line="300"/>
       <location filename="../../importers/importOBJ.py" line="338"/>
       <source>Successfully written</source>
@@ -5157,8 +5404,8 @@ The ladybug or pysolar Python module is required.</source>
       <translation>ລະດັບ</translation>
     </message>
     <message>
-      <location filename="../../ArchPrecast.py" line="1724"/>
       <location filename="../../ArchCoveringGui.py" line="913"/>
+      <location filename="../../ArchPrecast.py" line="1724"/>
       <source>Rotation</source>
       <translation>ການໝູນ</translation>
     </message>
@@ -5177,12 +5424,6 @@ The ladybug or pysolar Python module is required.</source>
       <location filename="../../bimcommands/BimPanel.py" line="145"/>
       <source>Create Panel</source>
       <translation>ສ້າງແຜ່ນ</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimPanel.py" line="126"/>
-      <location filename="../../bimcommands/BimProfile.py" line="76"/>
-      <source>%1 pick point</source>
-      <translation>%1 ເລືອກຈຸດ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimPanel.py" line="197"/>
@@ -5440,15 +5681,6 @@ The ladybug or pysolar Python module is required.</source>
       <location filename="../../ArchReport.py" line="1048"/>
       <source>SQL Query:</source>
       <translation>ການສອບຖາມ SQL:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="1050"/>
-      <location filename="../../ArchReport.py" line="1872"/>
-      <location filename="../../ArchSql.py" line="2255"/>
-      <location filename="../../ArchSql.py" line="2282"/>
-      <location filename="../../ArchSql.py" line="2304"/>
-      <source>Ready</source>
-      <translation>ພ້ອມແລ້ວ</translation>
     </message>
     <message>
       <location filename="../../ArchReport.py" line="1078"/>
@@ -5917,10 +6149,26 @@ The ladybug or pysolar Python module is required.</source>
       <translation>ການດຳເນີນການ</translation>
     </message>
     <message>
-      <location filename="../../ArchSchedule.py" line="936"/>
       <location filename="../../ArchCommands.py" line="1454"/>
+      <location filename="../../ArchSchedule.py" line="936"/>
       <source>Export CSV File</source>
       <translation>ສົ່ງອອກໄຟລ໌ CSV</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSchedule.py" line="963"/>
+      <source>Unable to recognize that file type</source>
+      <translation>ບໍ່ສາມາດລະບຸປະເພດໄຟລ໌ນັ້ນໄດ້</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCommands.py" line="1360"/>
+      <location filename="../../ArchReport.py" line="893"/>
+      <source>Description</source>
+      <translation>ຄຳອະທິບາຍ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCommands.py" line="1497"/>
+      <source>Object does not have settable IFC attributes</source>
+      <translation>ວັດຖຸບໍ່ມີຄຸນລັກສະນະ IFC ທີ່ສາມາດຕັ້ງຄ່າໄດ້</translation>
     </message>
     <message>
       <location filename="../../ArchSchedule.py" line="771"/>
@@ -5938,26 +6186,9 @@ The ladybug or pysolar Python module is required.</source>
       <translation>ນຳເຂົ້າໄຟລ໌ CSV</translation>
     </message>
     <message>
-      <location filename="../../ArchSchedule.py" line="963"/>
-      <source>Unable to recognize that file type</source>
-      <translation>ບໍ່ສາມາດລະບຸປະເພດໄຟລ໌ນັ້ນໄດ້</translation>
-    </message>
-    <message>
-      <location filename="../../ArchReport.py" line="893"/>
-      <location filename="../../ArchCommands.py" line="1360"/>
-      <source>Description</source>
-      <translation>ຄຳອະທິບາຍ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCommands.py" line="1497"/>
-      <source>Object does not have settable IFC attributes</source>
-      <translation>ວັດຖຸບໍ່ມີຄຸນລັກສະນະ IFC ທີ່ສາມາດຕັ້ງຄ່າໄດ້</translation>
-    </message>
-    <message>
-      <location filename="../../ArchComponent.py" line="2544"/>
       <location filename="../../ArchSchedule.py" line="988"/>
       <location filename="../../ArchSchedule.py" line="1013"/>
-      <location filename="../../ArchCommands.py" line="1731"/>
+      <location filename="../../ArchComponent.py" line="2544"/>
       <location filename="../../bimcommands/BimIfcProperties.py" line="477"/>
       <source>Value</source>
       <translation>ຄ່າ (Value)</translation>
@@ -5965,7 +6196,6 @@ The ladybug or pysolar Python module is required.</source>
     <message>
       <location filename="../../ArchSchedule.py" line="989"/>
       <location filename="../../ArchSchedule.py" line="1015"/>
-      <location filename="../../ArchCommands.py" line="1732"/>
       <source>Unit</source>
       <translation>ຫົວໜ່ວຍ</translation>
     </message>
@@ -6095,6 +6325,155 @@ Floor creation aborted.</source>
       <translation>ປະເພດພື້ນຖານບໍ່ຖືກຕ້ອງ</translation>
     </message>
     <message>
+      <location filename="../../ArchSite.py" line="1053"/>
+      <source>Solar Diagrams</source>
+      <translation>ແຜນວາດແສງຕາເວັນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1057"/>
+      <source>Location</source>
+      <translation>ສະຖານທີ່ຕັ້ງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1072"/>
+      <source>The latitude of this site in decimal degrees.
+Positive values are north of the Equator, negative values are south.</source>
+      <translation>ເສັ້ນຂະໜານຂອງສະຖານທີ່ນີ້ໃນຮູບແບບເລກທົດສະນິຍົມ.
+ຄ່າບວກແມ່ນຢູ່ທາງເໜືອຂອງເສັ້ນສູນສູດ, ຄ່າລົບແມ່ນຢູ່ທາງໃຕ້.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1073"/>
+      <source>Latitude</source>
+      <translation>ເສັ້ນຂະໜານ (Latitude)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1087"/>
+      <source>The longitude of this site in decimal degrees.
+Positive values are east of the Prime Meridian, negative values are west.</source>
+      <translation>ເສັ້ນແວງຂອງສະຖານທີ່ນີ້ໃນຮູບແບບເລກທົດສະນິຍົມ.
+ຄ່າບວກແມ່ນຢູ່ທາງຕາເວັນອອກຂອງເສັ້ນເມຣິດຽນຫຼັກ, ຄ່າລົບແມ່ນຢູ່ທາງຕາເວັນຕົກ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1088"/>
+      <source>Longitude</source>
+      <translation>ເສັ້ນແວງ (Longitude)</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1100"/>
+      <source>The UTC offset of the time zone where this site is located.
+Used when calculating the sun position.</source>
+      <translation>ຄ່າຄວາມຕ່າງເວລາ (UTC offset) ຂອງເຂດເວລາທີ່ສະຖານທີ່ນີ້ຕັ້ງຢູ່.
+ໃຊ້ສຳລັບການຄິດໄລ່ຕຳແໜ່ງຂອງດວງອາທິດ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1101"/>
+      <source>Time zone</source>
+      <translation>ເຂດເວລາ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1118"/>
+      <source>The angle between the model's north and geographic north.
+Drives the compass orientation and the declination used to
+align the solar diagram and sun path.</source>
+      <translation>ມຸມລະຫວ່າງທິດເໜືອຂອງແບບຈຳລອງ ແລະ ທິດເໜືອທາງພູມສາດ.
+ໃຊ້ກຳນົດທິດທາງຂອງເຂັມທິດ ແລະ ຄ່າການບ່ຽງເບນເພື່ອ
+ຈັດວາງແຜນວາດແສງຕາເວັນ ແລະ ເສັ້ນທາງຂອງດວງອາທິດ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1119"/>
+      <source>North offset</source>
+      <translation>ຄ່າບ່ຽງເບນທິດເໜືອ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1123"/>
+      <source>Diagrams</source>
+      <translation>ແຜນວາດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1126"/>
+      <source>Solar Diagram</source>
+      <translation>ແຜນວາດແສງຕາເວັນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1136"/>
+      <source>Shows a sun path arc diagram projected onto the site,
+computed from the site's latitude, longitude and north offset.</source>
+      <translation>ສະແດງແຜນວາດເສັ້ນໂຄ້ງທາງເດີນຂອງດວງອາທິດທີ່ສາຍລົງໃນສະຖານທີ່,
+ເຊິ່ງຄິດໄລ່ຈາກເສັ້ນຂະໜານ, ເສັ້ນແວງ ແລະ ຄ່າບ່ຽງເບນທິດເໜືອຂອງສະຖານທີ່.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1139"/>
+      <source>Compass</source>
+      <translation>ເຂັມທິດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1147"/>
+      <source>Shows a compass rose overlay on the site,
+oriented according to the north offset.</source>
+      <translation>ສະແດງຮູບເຂັມທິດຊ້ອນທັບລົງໃນສະຖານທີ່,
+ໂດຍວາງທິດທາງຕາມຄ່າບ່ຽງເບນທິດເໜືອ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1153"/>
+      <source>Sun Position</source>
+      <translation>ຕຳແໜ່ງດວງອາທິດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1164"/>
+      <source>Shows a sphere and ray indicating the sun position
+for the selected date and time.</source>
+      <translation>ສະແດງຮູບຊົງກົມ ແລະ ລັງສີເພື່ອບອກຕຳແໜ່ງຂອງດວງອາທິດ
+ສຳລັບວັນທີ ແລະ ເວລາທີ່ເລືອກ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1184"/>
+      <source>The day and month for which the sun position is shown.
+The year is ignored.</source>
+      <translation>ວັນ ແລະ ເດືອນ ທີ່ສະແດງຕຳແໜ່ງຂອງດວງອາທິດ.
+ປີຈະຖືກລະເວັ້ນ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1185"/>
+      <source>Date</source>
+      <translation>ວັນທີ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1196"/>
+      <source>The time of day for which the sun position is shown,
+in 24-hour local time. Steps in half-hour increments.</source>
+      <translation>ເວລາຂອງມື້ທີ່ສະແດງຕຳແໜ່ງຂອງດວງອາທິດ,
+ໃນຮູບແບບເວລາທ້ອງຖິ່ນ 24 ຊົ່ວໂມງ. ປັບຂຶ້ນເທື່ອລະເຄິ່ງຊົ່ວໂມງ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1209"/>
+      <source>Hour</source>
+      <translation>ຊົ່ວໂມງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1214"/>
+      <source>Show Hour Labels</source>
+      <translation>ສະແດງປ້າຍບອກຊົ່ວໂມງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1220"/>
+      <source>Shows text labels at key hours along the sun path arc</source>
+      <translation>ສະແດງປ້າຍຂໍ້ຄວາມໃນຊົ່ວໂມງທີ່ສຳຄັນຕາມເສັ້ນໂຄ້ງທາງເດີນຂອງດວງອາທິດ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1233"/>
+      <source>Solar calculations require the ladybug or pysolar Python module,
+which was not found.</source>
+      <translation>ການຄິດໄລ່ແສງຕາເວັນຕ້ອງໃຊ້ໂມດູນ ladybug ຫຼື pysolar ຂອງ Python,
+ເຊິ່ງຫາບໍ່ພົບ.</translation>
+    </message>
+    <message>
+      <location filename="../../ArchSite.py" line="1243"/>
+      <source>Solar calculations unavailable.
+The ladybug or pysolar Python module is required.</source>
+      <translation>ບໍ່ສາມາດຄິດໄລ່ແສງຕາເວັນໄດ້.
+ຈຳເປັນຕ້ອງມີໂມດູນ ladybug ຫຼື pysolar ຂອງ Python.</translation>
+    </message>
+    <message>
       <location filename="../../ArchSite.py" line="1594"/>
       <location filename="../../ArchComponent.py" line="1982"/>
       <source>Toggle Subcomponents</source>
@@ -6106,17 +6485,10 @@ Floor creation aborted.</source>
       <translation>ກຳລັງປິດການແກ້ໄຂ Sketch</translation>
     </message>
     <message>
-      <location filename="../../ArchComponent.py" line="2466"/>
       <location filename="../../ArchCommands.py" line="315"/>
+      <location filename="../../ArchComponent.py" line="2466"/>
       <source>Component</source>
       <translation>ສ່ວນປະກອບ (Component)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchComponent.py" line="2136"/>
-      <location filename="../../bimcommands/BimSpace.py" line="68"/>
-      <location filename="../../bimcommands/BimRoof.py" line="91"/>
-      <source>Select a base object</source>
-      <translation>ເລືອກວັດຖຸພື້ນຖານ</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="1439"/>
@@ -6145,6 +6517,13 @@ Floor creation aborted.</source>
 </source>
       <translation>ເກີດຂໍ້ຜິດພາດໃນການຄຳນວນເນື້ອທີ່ສຳລັບ {self.obj.Label}: ບໍ່ສາມາດລວມໜ້າແນວນອນທີ່ສາຍແສງແລ້ວເຂົ້າກັນໄດ້. ຄ່າເນື້ອທີ່ຈະຖືກຕັ້ງເປັນ 0 ຄືເກົ່າ.
 </translation>
+    </message>
+    <message>
+      <location filename="../../ArchComponent.py" line="2136"/>
+      <location filename="../../bimcommands/BimRoof.py" line="91"/>
+      <location filename="../../bimcommands/BimSpace.py" line="68"/>
+      <source>Select a base object</source>
+      <translation>ເລືອກວັດຖຸພື້ນຖານ</translation>
     </message>
     <message>
       <location filename="../../ArchComponent.py" line="2470"/>
@@ -6346,8 +6725,8 @@ Floor creation aborted.</source>
       <translation>ປັບຂະໜາດລະນາບໃຫ້ພໍດີກັບວັດຖຸໃນລາຍການດ້ານເທິງ</translation>
     </message>
     <message>
-      <location filename="../../ArchWall.py" line="1837"/>
       <location filename="../../ArchCoveringGui.py" line="530"/>
+      <location filename="../../ArchWall.py" line="1837"/>
       <location filename="../../bimcommands/BimWall.py" line="529"/>
       <source>Center</source>
       <translation>ກາງ</translation>
@@ -6404,12 +6783,6 @@ Building creation aborted.</source>
       <location filename="../../bimcommands/BimSpace.py" line="56"/>
       <source>Create Space</source>
       <translation>ສ້າງພື້ນທີ່</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimSpace.py" line="71"/>
-      <location filename="../../bimcommands/BimRoof.py" line="94"/>
-      <source>%1 select a base object</source>
-      <translation>%1 ເລືອກວັດຖຸພື້ນຖານ</translation>
     </message>
     <message>
       <location filename="../../ArchSpace.py" line="920"/>
@@ -6504,8 +6877,8 @@ Building creation aborted.</source>
       <translation>ສະເກັດ (Sketch)</translation>
     </message>
     <message>
-      <location filename="../../ArchWall.py" line="1860"/>
       <location filename="../../ArchCoveringGui.py" line="837"/>
+      <location filename="../../ArchWall.py" line="1860"/>
       <location filename="../../bimcommands/BimWall.py" line="527"/>
       <source>Alignment</source>
       <translation>ການຈັດວາງ (Alignment)</translation>
@@ -6515,6 +6888,28 @@ Building creation aborted.</source>
       <location filename="../../bimcommands/BimWall.py" line="529"/>
       <source>Left</source>
       <translation>ດ້ານຊ້າຍ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchWall.py" line="1838"/>
+      <location filename="../../bimcommands/BimWall.py" line="530"/>
+      <source>Right</source>
+      <translation>ດ້ານຂວາ</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimArchUtils.py" line="546"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="571"/>
+      <source>Merge Walls</source>
+      <translation>ລວມຝາເຂົ້າກັນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchWall.py" line="1615"/>
+      <source>Cannot compute blocks for wall</source>
+      <translation>ບໍ່ສາມາດຄຳນວນບລັອກສຳລັບຝາໄດ້</translation>
+    </message>
+    <message>
+      <location filename="../../ArchWall.py" line="720"/>
+      <source>Error: Unable to modify the base object of this wall</source>
+      <translation>ຂໍ້ຜິດພາດ: ບໍ່ສາມາດປ່ຽນແປງວັດຖຸພື້ນຖານຂອງຝານີ້ໄດ້</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="642"/>
@@ -6531,28 +6926,6 @@ Building creation aborted.</source>
       <location filename="../../bimcommands/BimWall.py" line="480"/>
       <source>Wall Options</source>
       <translation>ທາງເລືອກຝາ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchWall.py" line="1838"/>
-      <location filename="../../bimcommands/BimWall.py" line="530"/>
-      <source>Right</source>
-      <translation>ດ້ານຂວາ</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="581"/>
-      <location filename="../../bimcommands/BimArchUtils.py" line="606"/>
-      <source>Merge Walls</source>
-      <translation>ລວມຝາເຂົ້າກັນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchWall.py" line="1615"/>
-      <source>Cannot compute blocks for wall</source>
-      <translation>ບໍ່ສາມາດຄຳນວນບລັອກສຳລັບຝາໄດ້</translation>
-    </message>
-    <message>
-      <location filename="../../ArchWall.py" line="720"/>
-      <source>Error: Unable to modify the base object of this wall</source>
-      <translation>ຂໍ້ຜິດພາດ: ບໍ່ສາມາດປ່ຽນແປງວັດຖຸພື້ນຖານຂອງຝານີ້ໄດ້</translation>
     </message>
     <message>
       <location filename="../../ArchWall.py" line="2082"/>
@@ -6625,12 +6998,7 @@ Building creation aborted.</source>
       <translation>ທັງໝົດ</translation>
     </message>
     <message>
-      <location filename="../../ArchCommands.py" line="1744"/>
-      <source>The object does not have an IfcProperties attribute. Cancel spreadsheet creation for object:</source>
-      <translation>ວັດຖຸບໍ່ມີຄຸນລັກສະນະ IfcProperties. ຍົກເລີກການສ້າງສະເປຣດຊີດສຳລັບວັດຖຸ:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCommands.py" line="1959"/>
+      <location filename="../../ArchCommands.py" line="1923"/>
       <source>No closed wires found.</source>
       <translation>ບໍ່ພົບເສັ້ນໂຄງ (wires) ທີ່ເປັນເສັ້ນປິດ.</translation>
     </message>
@@ -6701,18 +7069,18 @@ Building creation aborted.</source>
       <translation>ບໍ່ພົບບັນຫາໃດໆ!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="589"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="554"/>
       <source>The selected wall contains no subwalls to merge</source>
       <translation>ຝາທີ່ເລືອກບໍ່ມີຝາຍ່ອຍທີ່ຈະລວມເຂົ້າກັນ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="592"/>
-      <location filename="../../bimcommands/BimArchUtils.py" line="596"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="557"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="561"/>
       <source>Select only wall objects</source>
       <translation>ເລືອກສະເພາະວັດຖຸຝາເທົ່ານັ້ນ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="604"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="569"/>
       <source>Walls with different 'Width', 'Height' and 'Align' properties cannot be merged</source>
       <translation>ຝາທີ່ມີຄຸນສົມບັດ 'ຄວາມກວ້າງ', 'ຄວາມສູງ' ແລະ 'ການຈັດວາງ' ທີ່ແຕກຕ່າງກັນ ບໍ່ສາມາດລວມເຂົ້າກັນໄດ້</translation>
     </message>
@@ -6721,16 +7089,6 @@ Building creation aborted.</source>
       <location filename="../../bimcommands/BimArchUtils.py" line="445"/>
       <source>Create Component</source>
       <translation>ສ້າງສ່ວນປະກອບ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCommands.py" line="1729"/>
-      <source>Key</source>
-      <translation>ຄີ (Key)</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="479"/>
-      <source>Create IFC properties spreadsheet</source>
-      <translation>ສ້າງສະເປຣດຊີດຄຸນສົມບັດ IFC</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimBuildingPart.py" line="57"/>
@@ -6768,22 +7126,6 @@ Building creation aborted.</source>
       <translation>ບັນທຶກມຸມມອງກ້ອງ</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="1183"/>
-      <source>New Group</source>
-      <translation>ກຸ່ມໃໝ່</translation>
-    </message>
-    <message>
-      <location filename="../../ArchBuildingPart.py" line="1187"/>
-      <location filename="../../ArchMaterial.py" line="100"/>
-      <source>Reorder Children Alphabetically</source>
-      <translation>ຈັດລຽງລາຍການຍ່ອຍຕາມຕົວອັກສອນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchBuildingPart.py" line="1191"/>
-      <source>Clone Level Up</source>
-      <translation>ສຳເນົາຂຶ້ນໄປຊັ້ນເທິງ</translation>
-    </message>
-    <message>
       <location filename="../../ArchBuildingPart.py" line="1219"/>
       <source>Active working plane set to Top</source>
       <translation>ໜ້າພຽງເຮັດວຽກທີ່ໃຊ້ງານຢູ່ຖືກກຳນົດເປັນ ດ້ານເທິງ</translation>
@@ -6794,54 +7136,39 @@ Building creation aborted.</source>
       <translation>ໜ້າພຽງເຮັດວຽກທີ່ໃຊ້ງານຢູ່ຖືກກຳນົດເປັນ {self.Object.Label}</translation>
     </message>
     <message>
-      <location filename="../../ArchCurtainWall.py" line="725"/>
-      <source>Vertical Sections</source>
-      <translation>ສ່ວນຕັດແນວຕັ້ງ</translation>
+      <location filename="../../ArchBuildingPart.py" line="1183"/>
+      <source>New Group</source>
+      <translation>ກຸ່ມໃໝ່</translation>
     </message>
     <message>
-      <location filename="../../ArchCurtainWall.py" line="726"/>
-      <source>Horizontal Sections</source>
-      <translation>ສ່ວນຕັດແນວນອນ</translation>
+      <location filename="../../ArchMaterial.py" line="100"/>
+      <location filename="../../ArchBuildingPart.py" line="1187"/>
+      <source>Reorder Children Alphabetically</source>
+      <translation>ຈັດລຽງລາຍການຍ່ອຍຕາມຕົວອັກສອນ</translation>
     </message>
     <message>
-      <location filename="../../ArchCurtainWall.py" line="727"/>
-      <source>Vertical Mullion Width</source>
-      <translation>ຄວາມກວ້າງວົງກົບແນວຕັ້ງ</translation>
+      <location filename="../../ArchBuildingPart.py" line="1191"/>
+      <source>Clone Level Up</source>
+      <translation>ສຳເນົາຂຶ້ນໄປຊັ້ນເທິງ</translation>
     </message>
     <message>
-      <location filename="../../ArchCurtainWall.py" line="730"/>
-      <source>Vertical Mullion Height</source>
-      <translation>ຄວາມສູງວົງກົບແນວຕັ້ງ</translation>
+      <location filename="../../ArchSql.py" line="2255"/>
+      <location filename="../../ArchSql.py" line="2282"/>
+      <location filename="../../ArchSql.py" line="2304"/>
+      <location filename="../../ArchReport.py" line="1050"/>
+      <location filename="../../ArchReport.py" line="1872"/>
+      <source>Ready</source>
+      <translation>ພ້ອມແລ້ວ</translation>
     </message>
     <message>
-      <location filename="../../ArchCurtainWall.py" line="734"/>
-      <source>Horizontal Mullion Width</source>
-      <translation>ຄວາມກວ້າງວົງກົບແນວນອນ</translation>
+      <location filename="../../ArchSql.py" line="2312"/>
+      <source>Typing…</source>
+      <translation>ກຳລັງພິມ...</translation>
     </message>
     <message>
-      <location filename="../../ArchCurtainWall.py" line="738"/>
-      <source>Horizontal Mullion Height</source>
-      <translation>ຄວາມສູງວົງກົບແນວນອນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCurtainWall.py" line="740"/>
-      <source>Panel Thickness</source>
-      <translation>ຄວາມໜາຂອງແຜ່ນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCurtainWall.py" line="741"/>
-      <source>Refine</source>
-      <translation>ປັບປຸງໃຫ້ລະອຽດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchEquipment.py" line="64"/>
-      <source>Model</source>
-      <translation>ແບບຈຳລອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchEquipment.py" line="65"/>
-      <source>Equipment Power</source>
-      <translation>ກຳລັງໄຟຟ້າຂອງອຸປະກອນ</translation>
+      <location filename="../../ArchSql.py" line="2320"/>
+      <source>Query is valid, but found 0 objects.</source>
+      <translation>ຄຳສັ່ງສອບຖາມຖືກຕ້ອງ, ແຕ່ບໍ່ພົບວັດຖຸໃດໆ.</translation>
     </message>
     <message>
       <location filename="../../ArchTruss.py" line="414"/>
@@ -6884,14 +7211,44 @@ Building creation aborted.</source>
       <translation>ປະເພດຂອງແກນ</translation>
     </message>
     <message>
-      <location filename="../../ArchSql.py" line="2312"/>
-      <source>Typing…</source>
-      <translation>ກຳລັງພິມ...</translation>
+      <location filename="../../ArchCurtainWall.py" line="725"/>
+      <source>Vertical Sections</source>
+      <translation>ສ່ວນຕັດແນວຕັ້ງ</translation>
     </message>
     <message>
-      <location filename="../../ArchSql.py" line="2320"/>
-      <source>Query is valid, but found 0 objects.</source>
-      <translation>ຄຳສັ່ງສອບຖາມຖືກຕ້ອງ, ແຕ່ບໍ່ພົບວັດຖຸໃດໆ.</translation>
+      <location filename="../../ArchCurtainWall.py" line="726"/>
+      <source>Horizontal Sections</source>
+      <translation>ສ່ວນຕັດແນວນອນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCurtainWall.py" line="727"/>
+      <source>Vertical Mullion Width</source>
+      <translation>ຄວາມກວ້າງວົງກົບແນວຕັ້ງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCurtainWall.py" line="730"/>
+      <source>Vertical Mullion Height</source>
+      <translation>ຄວາມສູງວົງກົບແນວຕັ້ງ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCurtainWall.py" line="734"/>
+      <source>Horizontal Mullion Width</source>
+      <translation>ຄວາມກວ້າງວົງກົບແນວນອນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCurtainWall.py" line="738"/>
+      <source>Horizontal Mullion Height</source>
+      <translation>ຄວາມສູງວົງກົບແນວນອນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCurtainWall.py" line="740"/>
+      <source>Panel Thickness</source>
+      <translation>ຄວາມໜາຂອງແຜ່ນ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCurtainWall.py" line="741"/>
+      <source>Refine</source>
+      <translation>ປັບປຸງໃຫ້ລະອຽດ</translation>
     </message>
     <message>
       <location filename="../../ArchCovering.py" line="505"/>
@@ -6924,400 +7281,14 @@ Building creation aborted.</source>
       <translation>ຮູມີຂະໜາດໃຫຍ່ກວ່າພື້ນທີ່ທີ່ຖືກຫຍໍ້ລົງ. ຈະຂ້າມຮູນີ້ໄປ.</translation>
     </message>
     <message>
-      <location filename="../../ArchCoveringGui.py" line="524"/>
-      <source>Solid Tiles</source>
-      <translation>ກະເບື້ອງເນື້ອແຂງ</translation>
+      <location filename="../../ArchEquipment.py" line="64"/>
+      <source>Model</source>
+      <translation>ແບບຈຳລອງ</translation>
     </message>
     <message>
-      <location filename="../../ArchCoveringGui.py" line="525"/>
-      <source>Parametric Pattern</source>
-      <translation>ຮູບແບບພາຣາເມຕຣິກ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="526"/>
-      <source>Monolithic</source>
-      <translation>ເນື້ອດຽວ (Monolithic)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="527"/>
-      <source>Hatch Pattern</source>
-      <translation>ຮູບແບບເສັ້ນແຮງເງົາ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="531"/>
-      <source>Top Left</source>
-      <translation>ເທິງຊ້າຍ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="532"/>
-      <source>Top Right</source>
-      <translation>ເທິງຂວາ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="533"/>
-      <source>Bottom Left</source>
-      <translation>ລຸ່ມຊ້າຍ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="534"/>
-      <source>Bottom Right</source>
-      <translation>ລຸ່ມຂວາ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="537"/>
-      <source>Stacked (None)</source>
-      <translation>ຊ້ອນກັນ (ບໍ່ມີ)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="538"/>
-      <source>Half Bond (1/2)</source>
-      <translation>ການກໍ່ເຄິ່ງແຜ່ນ (1/2)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="539"/>
-      <source>Third Bond (1/3)</source>
-      <translation>ການກໍ່ໜຶ່ງໃນສາມ (1/3)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="540"/>
-      <source>Quarter Bond (1/4)</source>
-      <translation>ການກໍ່ໜຶ່ງໃນສີ່ (1/4)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="541"/>
-      <location filename="../../ArchCoveringGui.py" line="862"/>
-      <source>Custom</source>
-      <translation>ກຳນົດເອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="619"/>
-      <source>Covering Definition</source>
-      <translation>ຄຳນິຍາມການປົກຫຸ້ມ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="634"/>
-      <source>Layout and Boundaries</source>
-      <translation>ການຈັດວາງ ແລະ ຂອບເຂດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="640"/>
-      <source>Visuals</source>
-      <translation>ການສະແດງຜົນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="672"/>
-      <location filename="../../ArchCoveringGui.py" line="683"/>
-      <location filename="../../ArchCoveringGui.py" line="742"/>
-      <location filename="../../bimtests/TestArchCoveringGui.py" line="173"/>
-      <source>No selection</source>
-      <translation>ບໍ່ມີການເລືອກ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="675"/>
-      <location filename="../../ArchCoveringGui.py" line="731"/>
-      <source>The object or face this covering is applied to:</source>
-      <translation>ວັດຖຸ ຫຼື ໜ້າທີ່ການປົກຫຸ້ມນີ້ຖືກນຳໃຊ້ໃສ່:</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="686"/>
-      <location filename="../../ArchCoveringGui.py" line="746"/>
-      <source>The object or face this covering is applied to</source>
-      <translation>ວັດຖຸ ຫຼື ໜ້າທີ່ການປົກຫຸ້ມນີ້ຖືກນຳໃຊ້ໃສ່</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="718"/>
-      <source>%1 (%2 faces)</source>
-      <translation>%1 (%2 ໜ້າ)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="725"/>
-      <source>%1 objects selected</source>
-      <translation>ເລືອກ %1 ວັດຖຸແລ້ວ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="748"/>
-      <location filename="../../ArchCoveringGui.py" line="771"/>
-      <source>Pick</source>
-      <translation>ເລືອກ (Pick)</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="752"/>
-      <source>Enable interactive face selection in the 3D view</source>
-      <translation>ເປີດໃຊ້ງານການເລືອກໜ້າແບບໂຕ້ຕອບໃນມຸມມອງ 3 ມິຕິ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="770"/>
-      <source>Picking…</source>
-      <translation>ກຳລັງເລືອກ...</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="779"/>
-      <source>Base</source>
-      <translation>ຖານ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="793"/>
-      <source>How the finish is created and displayed:
-- Solid Tiles: Physical 3D tiles with real gaps. Best for accurate detail and counting.
-- Parametric Pattern: A grid of lines on a single slab. Faster to display than real tiles.
-- Monolithic: A single smooth surface. Ideal for paint, plaster, or seamless flooring.
-- Hatch Pattern: Technical drafting symbols (hatching) on a single slab.</source>
-      <translation>ວິທີການສ້າງ ແລະ ສະແດງຜົນການຕົກແຕ່ງຜິວ:
-- ກະເບື້ອງເນື້ອແຂງ: ແຜ່ນກະເບື້ອງ 3 ມິຕິທີ່ມີຮ່ອງແທ້. ເໝາະສຳລັບລາຍລະອຽດທີ່ຊັດເຈນ ແລະ ການນັບຈຳນວນ.
-- ຮູບແບບພາຣາເມຕຣິກ: ຕາໜ່າງເສັ້ນເທິງແຜ່ນດຽວ. ສະແດງຜົນໄດ້ໄວກວ່າກະເບື້ອງແທ້.
-- ເນື້ອດຽວ (Monolithic): ພື້ນຜິວລຽບແຜ່ນດຽວ. ເໝາະສຳລັບວຽກທາສີ, ປູນໂບກ ຫຼື ພື້ນທີ່ບໍ່ມີຮອຍຕໍ່.
-- ຮູບແບບເສັ້ນແຮງເງົາ: ສັນຍະລັກການຂຽນແບບເຕັກນິກ (ເສັ້ນແຮງເງົາ) ເທິງແຜ່ນດຽວ.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="796"/>
-      <source>Mode</source>
-      <translation>ໂໝດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="801"/>
-      <source>The thickness of the finish</source>
-      <translation>ຄວາມໜາຂອງການຕົກແຕ່ງຜິວ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="817"/>
-      <source>Continue</source>
-      <translation>ຕໍ່ໄປ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="824"/>
-      <source>If checked, the dialog stays open after creating the covering, allowing to pick another face</source>
-      <translation>ຖ້າເລືອກໄວ້, ກ່ອງຂໍ້ຄວາມຈະຍັງຄົງເປີດຢູ່ຫຼັງຈາກສ້າງການປົກຫຸ້ມແລ້ວ, ເພື່ອໃຫ້ສາມາດເລືອກໜ້າອື່ນໄດ້</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="847"/>
-      <source>Use standard corner or center alignment relative to the boundary</source>
-      <translation>ໃຊ້ການຈັດວາງມຸມ ຫຼື ກາງຕາມມາດຕະຖານທີ່ກ່ຽວຂ້ອງກັບຂອບເຂດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="855"/>
-      <source>Select which part of the usable boundary to anchor the pattern origin to</source>
-      <translation>ເລືອກສ່ວນຂອງຂອບເຂດທີ່ສາມາດໃຊ້ໄດ້ເພື່ອຍຶດຈຸດເລີ່ມຕົ້ນຂອງຮູບແບບໃສ່</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="867"/>
-      <source>Use a manually picked 3D point or match the current Working Plane</source>
-      <translation>ໃຊ້ຈຸດ 3 ມິຕິທີ່ເລືອກເອງ ຫຼື ຈັບຄູ່ກັບລະນາບວຽກປັດຈຸບັນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="868"/>
-      <source>Interactive</source>
-      <translation>ແບບໂຕ້ຕອບ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="878"/>
-      <source>Enter interactive mode to visually place the grid origin and rotate the grid. Click to finish and set the origin. Optionally press R / Shift+R to rotate the tile preview by the PickRotationStep angle (configurable in the View properties).</source>
-      <translation>ເຂົ້າສູ່ໂໝດໂຕ້ຕອບເພື່ອວາງຈຸດເລີ່ມຕົ້ນຂອງຕາໜ່າງ ແລະ ໝູນຕາໜ່າງດ້ວຍຕົນເອງ. ຄລິກເພື່ອສຳເລັດ ແລະ ກຳນົດຈຸດເລີ່ມຕົ້ນ. ສາມາດກົດ R / Shift+R ເພື່ອໝູນຕົວຢ່າງກະເບື້ອງຕາມມຸມ PickRotationStep (ກຳນົດຄ່າໄດ້ໃນຄຸນສົມບັດມຸມມອງ).</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="879"/>
-      <source>Match Working Plane</source>
-      <translation>ຈັບຄູ່ກັບລະນາບວຽກ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="885"/>
-      <source>Use the position and orientation of the active Working Plane for the covering</source>
-      <translation>ໃຊ້ຕຳແໜ່ງ ແລະ ທິດທາງຂອງລະນາບວຽກທີ່ກຳລັງໃຊ້ງານສຳລັບການປົກຫຸ້ມ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="895"/>
-      <source>Shift the grid along U</source>
-      <translation>ເລື່ອນຕາໜ່າງຕາມແກນ U</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="900"/>
-      <source>Shift the grid along V</source>
-      <translation>ເລື່ອນຕາໜ່າງຕາມແກນ V</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="904"/>
-      <source>U offset</source>
-      <translation>ຄ່າເຍື້ອງ U</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="905"/>
-      <source>V offset</source>
-      <translation>ຄ່າເຍື້ອງ V</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="912"/>
-      <source>Manual rotation of the tile grid</source>
-      <translation>ການໝູນຕາໜ່າງກະເບື້ອງດ້ວຍຕົນເອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="925"/>
-      <source>Boundaries</source>
-      <translation>ຂອບເຂດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="930"/>
-      <source>Distance to offset the covering inwards from the boundary</source>
-      <translation>ໄລຍະຫ່າງເພື່ອເຍື້ອງການປົກຫຸ້ມເຂົ້າຂ້າງໃນຈາກຂອບເຂດ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="932"/>
-      <source>Border setback</source>
-      <translation>ການຍັບຂອບເຂົ້າ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="995"/>
-      <source>The length of the tiles</source>
-      <translation>ຄວາມຍາວຂອງກະເບື້ອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1001"/>
-      <source>The width of the tiles</source>
-      <translation>ຄວາມກວ້າງຂອງກະເບື້ອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1007"/>
-      <source>The width of the joints between tiles</source>
-      <translation>ຄວາມກວ້າງຂອງຮ່ອງລະຫວ່າງກະເບື້ອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1008"/>
-      <source>Joint width</source>
-      <translation>ຄວາມກວ້າງຮ່ອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1022"/>
-      <source>The horizontal shift applied to every second row:
-- Stacked: all joints align vertically
-- Half/Third/Quarter Bond: shifts by a fraction of the tile length
-- Custom: manual offset value</source>
-      <translation>ການເລື່ອນແນວນອນທີ່ໃຊ້ກັບທຸກໆແຖວທີສອງ:
-- ຊ້ອນກັນ: ທຸກໆຮ່ອງຈັດວາງຊື່ກັນໃນແນວຕັ້ງ
-- ການກໍ່ 1/2, 1/3, 1/4: ເລື່ອນຕາມສ່ວນສ່ວນຂອງຄວາມຍາວກະເບື້ອງ
-- ກຳນົດເອງ: ຄ່າການເຍື້ອງດ້ວຍຕົນເອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1028"/>
-      <source>Custom offset for running bond rows</source>
-      <translation>ຄ່າການເຍື້ອງທີ່ກຳນົດເອງສຳລັບແຖວການກໍ່ແບບສະຫຼັບ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1030"/>
-      <source>Stagger</source>
-      <translation>ການຈັດວາງແບບສະຫຼັບ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1041"/>
-      <source>The PAT file to use for hatching</source>
-      <translation>ໄຟລ໌ PAT ທີ່ໃຊ້ສຳລັບການຂີດເສັ້ນແຮງເງົາ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1048"/>
-      <source>Pattern file</source>
-      <translation>ໄຟລ໌ລວດລາຍ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1052"/>
-      <source>The name of the pattern to use</source>
-      <translation>ຊື່ຂອງຮູບແບບທີ່ຕ້ອງການໃຊ້</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1053"/>
-      <source>Pattern name</source>
-      <translation>ຊື່ຮູບແບບ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1058"/>
-      <source>The scale of the hatch pattern</source>
-      <translation>ມາດຕາສ່ວນຂອງຮູບແບບເສັ້ນແຮງເງົາ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1060"/>
-      <source>Pattern scale</source>
-      <translation>ມາດຕາສ່ວນຮູບແບບ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1072"/>
-      <source>Texture repeat interval along U</source>
-      <translation>ໄລຍະຫ່າງການເຮັດຊ້ຳຂອງລວດລາຍຕາມແກນ U</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1075"/>
-      <source>Texture repeat interval along V</source>
-      <translation>ໄລຍະຫ່າງການເຮັດຊ້ຳຂອງລວດລາຍຕາມແກນ V</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1086"/>
-      <source>Note: In Monolithic mode, dimensions control the repeat interval of the optional surface texture.</source>
-      <translation>ໝາຍເຫດ: ໃນໂໝດ Monolithic, ຂະໜາດຕ່າງໆຈະຄວບຄຸມໄລຍະຫ່າງການເຮັດຊ້ຳຂອງລວດລາຍພື້ນຜິວທີ່ເລືອກໄດ້.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1097"/>
-      <source>An image file to map onto each tile or substrate</source>
-      <translation>ໄຟລ໌ຮູບພາບເພື່ອວາງລົງເທິງກະເບື້ອງ ຫຼື ພື້ນຜິວ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1104"/>
-      <source>Texture image</source>
-      <translation>ຮູບພາບລວດລາຍພື້ນຜິວ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1111"/>
-      <source>Horizontal texture multiplier</source>
-      <translation>ຕົວຄູນລວດລາຍແນວນອນ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1115"/>
-      <source>Vertical texture multiplier</source>
-      <translation>ຕົວຄູນລວດລາຍແນວຕັ້ງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1118"/>
-      <source>Texture scale</source>
-      <translation>ມາດຕາສ່ວນລວດລາຍພື້ນຜິວ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1165"/>
-      <source>Select Texture</source>
-      <translation>ເລືອກລວດລາຍພື້ນຜິວ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1174"/>
-      <source>Select Pattern</source>
-      <translation>ເລືອກຮູບແບບ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1390"/>
-      <source>Could not resolve base geometry.</source>
-      <translation>ບໍ່ສາມາດແກ້ໄຂເລຂາຄະນິດພື້ນຖານໄດ້.</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1589"/>
-      <source>%1 pick tile origin</source>
-      <translation>%1 ເລືອກຈຸດເລີ່ມຕົ້ນກະເບື້ອງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1593"/>
-      <source>%1 rotate tile CW / Shift+%1 rotate tile CCW</source>
-      <translation>%1 ໝູນກະເບື້ອງຕາມເຂັມໂມງ / Shift+%1 ໝູນກະເບື້ອງທວນເຂັມໂມງ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1601"/>
-      <source>%1 pick new base face or object</source>
-      <translation>%1 ເລືອກໜ້າພື້ນຖານ ຫຼື ວັດຖຸໃໝ່</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1605"/>
-      <source>%1+%2 add face or object</source>
-      <translation>%1+%2 ເພີ່ມໜ້າ ຫຼື ວັດຖຸ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1612"/>
-      <source>%1 pick planar face or object</source>
-      <translation>%1 ເລືອກໜ້າລະນາບ ຫຼື ວັດຖຸ</translation>
-    </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="1616"/>
-      <source>%1+%2 add planar face or object</source>
-      <translation>%1+%2 ເພີ່ມໜ້າລະນາບ ຫຼື ວັດຖຸ</translation>
+      <location filename="../../ArchEquipment.py" line="65"/>
+      <source>Equipment Power</source>
+      <translation>ກຳລັງໄຟຟ້າຂອງອຸປະກອນ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSketch.py" line="54"/>
@@ -7412,9 +7383,16 @@ Building creation aborted.</source>
       <translation>ຄວາມກວ້າງຂອງອົງປະກອບນີ້, ຖ້າບໍ່ໄດ້ອີງຕາມໂປຣໄຟລ໌</translation>
     </message>
     <message>
+      <location filename="../../ArchStructure.py" line="801"/>
+      <source>The height or extrusion depth of this element.
+Keep 0 to automatically match the height of the enclosing Level or Building.</source>
+      <translation type="unfinished">The height or extrusion depth of this element.
+Keep 0 to automatically match the height of the enclosing Level or Building.</translation>
+    </message>
+    <message>
       <location filename="../../ArchStructure.py" line="812"/>
-      <location filename="../../ArchPanel.py" line="209"/>
       <location filename="../../ArchWall.py" line="272"/>
+      <location filename="../../ArchPanel.py" line="209"/>
       <source>The normal extrusion direction of this object (keep (0,0,0) for automatic normal)</source>
       <translation>ທິດທາງການດຶງຂຶ້ນປົກກະຕິຂອງວັດຖຸນີ້ (ໃສ່ (0,0,0) ສຳລັບອັດຕະໂນມັດ)</translation>
     </message>
@@ -7423,13 +7401,6 @@ Building creation aborted.</source>
       <location filename="../../ArchStructure.py" line="820"/>
       <source>The structural nodes of this element</source>
       <translation>ຈຸດເຊື່ອມຕໍ່ໂຄງສ້າງ (nodes) ຂອງອົງປະກອບນີ້</translation>
-    </message>
-    <message>
-      <location filename="../../ArchStructure.py" line="801"/>
-      <source>The height or extrusion depth of this element.
-Keep 0 to automatically match the height of the enclosing Level or Building.</source>
-      <translation type="unfinished">The height or extrusion depth of this element.
-Keep 0 to automatically match the height of the enclosing Level or Building.</translation>
     </message>
     <message>
       <location filename="../../ArchStructure.py" line="831"/>
@@ -7454,8 +7425,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ຂອບທີ່ເລືອກ (ຫຼື ກຸ່ມຂອບ) ຂອງ ArchSketch ພື້ນຖານ, ເພື່ອໃຊ້ໃນການສ້າງຮູບຮ່າງຂອງໂຄງສ້າງ BIM ນີ້ (ແທນທີ່ຈະໃຊ້ຂອບທັງໝົດ). ຂໍ້ມູນທີ່ປ້ອນແມ່ນເລກລໍາດັບຂອງຂອບ ຫຼື ກຸ່ມ.</translation>
     </message>
     <message>
-      <location filename="../../ArchStructure.py" line="904"/>
       <location filename="../../ArchStairs.py" line="547"/>
+      <location filename="../../ArchStructure.py" line="904"/>
       <source>Select User Defined PropertySet to use in creating variant shape, with same ArchSketch </source>
       <translation>ເລືອກ PropertySet ທີ່ຜູ້ໃຊ້ກຳນົດເອງ ເພື່ອໃຊ້ໃນການສ້າງຮູບຮ່າງທີ່ຫຼາກຫຼາຍ ໂດຍໃຊ້ ArchSketch ດຽວກັນ </translation>
     </message>
@@ -7510,8 +7481,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>URL ຂອງໜ້າສິນຄ້າຂອງອຸປະກອນນີ້</translation>
     </message>
     <message>
-      <location filename="../../ArchEquipment.py" line="131"/>
       <location filename="../../ArchMaterial.py" line="208"/>
+      <location filename="../../ArchEquipment.py" line="131"/>
       <source>A standard code (MasterFormat, OmniClass,…)</source>
       <translation>ລະຫັດມາດຕະຖານ (MasterFormat, OmniClass,...)</translation>
     </message>
@@ -7533,8 +7504,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ປະເພດຂອງສິ່ງປຸກສ້າງນີ້</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="230"/>
       <location filename="../../ArchFloor.py" line="236"/>
+      <location filename="../../ArchBuildingPart.py" line="230"/>
       <source>The height of this object</source>
       <translation>ຄວາມສູງຂອງວັດຖຸນີ້</translation>
     </message>
@@ -7549,8 +7520,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ລະດັບຂອງຈຸດ (0,0,0) ຂອງຊັ້ນນີ້</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="258"/>
       <location filename="../../ArchFloor.py" line="244"/>
+      <location filename="../../ArchBuildingPart.py" line="258"/>
       <source>The computed floor area of this floor</source>
       <translation>ພື້ນທີ່ພື້ນທີ່ຄິດໄລ່ໄດ້ຂອງຊັ້ນນີ້</translation>
     </message>
@@ -7567,8 +7538,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ແທັກ (tag) ທາງເລືອກສຳລັບສ່ວນປະກອບນີ້</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="282"/>
       <location filename="../../ArchSectionPlane.py" line="1049"/>
+      <location filename="../../ArchBuildingPart.py" line="282"/>
       <source>The shape of this object</source>
       <translation>ຮູບຮ່າງຂອງວັດຖຸນີ້</translation>
     </message>
@@ -7588,8 +7559,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ແຜນຜັງ MaterialName:SolidIndexesList ທີ່ເຊື່ອມໂຍງຊື່ວັດສະດຸກັບລຳດັບວັດຖຸແຂງ ເພື່ອໃຊ້ໃນການອ້າງອີງຈາກໄຟລ໌ອື່ນ</translation>
     </message>
     <message>
-      <location filename="../../ArchBuildingPart.py" line="548"/>
       <location filename="../../ArchSectionPlane.py" line="1221"/>
+      <location filename="../../ArchBuildingPart.py" line="548"/>
       <source>The line width of this object</source>
       <translation>ຄວາມກວ້າງຂອງເສັ້ນຂອງວັດຖຸນີ້</translation>
     </message>
@@ -7935,8 +7906,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ໄລຍະຫ່າງທາງເລືອກລະຫວ່າງຈຸດກຳເນີດ (0,0,0) ຂອງແບບຈຳລອງ ແລະ ຈຸດທີ່ລະບຸໂດຍພິກັດທາງພູມສາດ</translation>
     </message>
     <message>
-      <location filename="../../ArchSite.py" line="744"/>
       <location filename="../../ArchIFC.py" line="88"/>
+      <location filename="../../ArchSite.py" line="744"/>
       <source>The type of this object</source>
       <translation>ປະເພດຂອງວັດຖຸນີ້</translation>
     </message>
@@ -9142,8 +9113,8 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ຖ້າເປັນຈິງ (True), ແຖວເພີ່ມເຕີມຂອງແຕ່ລະວັດຖຸຈະຖືກເພີ່ມເຂົ້າໃນຜົນການຄິດໄລ່</translation>
     </message>
     <message>
-      <location filename="../../ArchSectionPlane.py" line="1041"/>
       <location filename="../../ArchFloor.py" line="253"/>
+      <location filename="../../ArchSectionPlane.py" line="1041"/>
       <source>The placement of this object</source>
       <translation>ການວາງຕຳແໜ່ງຂອງວັດຖຸນີ້</translation>
     </message>
@@ -9429,14 +9400,14 @@ Keep 0 to automatically match the height of the enclosing Level or Building.</tr
       <translation>ສະແດງປ້າຍຊື່ໃນມຸມມອງ 3D</translation>
     </message>
     <message>
-      <location filename="../../ArchSpace.py" line="579"/>
       <location filename="../../ArchSectionPlane.py" line="1267"/>
+      <location filename="../../ArchSpace.py" line="579"/>
       <source>The name of the font</source>
       <translation>ຊື່ຂອງຟອນ</translation>
     </message>
     <message>
-      <location filename="../../ArchSpace.py" line="597"/>
       <location filename="../../ArchSectionPlane.py" line="1276"/>
+      <location filename="../../ArchSpace.py" line="597"/>
       <source>The size of the text font</source>
       <translation>ຂະໜາດຂອງຟອນຂໍ້ຄວາມ</translation>
     </message>
@@ -9674,6 +9645,11 @@ Ignored if this wall is based on a solid.</translation>
       <translation>ໃຊ້ຂໍ້ມູນຈາກ Base ArchSketch (ຖ້າມີການໃຊ້) (ເຊັ່ນ: ຄວາມກວ້າງ, ການຈັດວາງ, ໄລຍະເຍື້ອງ) ແທນຄຸນສົມບັດຂອງຝາ</translation>
     </message>
     <message>
+      <location filename="../../ArchCoveringGui.py" line="62"/>
+      <source>Rotation step (degrees) applied per R / Shift+R keypress during interactive grid placement.</source>
+      <translation>ຂັ້ນຕອນການໝູນ (ອົງສາ) ທີ່ຈະນຳໃຊ້ຕໍ່ການກົດປຸ່ມ R / Shift+R ໃນລະຫວ່າງການວາງຕາຕະລາງແບບໂຕ້ຕອບ.</translation>
+    </message>
+    <message>
       <location filename="../../ArchReport.py" line="483"/>
       <source>The list of SQL statements to execute (managed by the Task Panel)</source>
       <translation>ລາຍການຄຳສັ່ງ SQL ທີ່ຈະປະຕິບັດ (ຈັດການໂດຍແຜງໜ້າວຽກ)</translation>
@@ -9841,11 +9817,6 @@ Ignored if this wall is based on a solid.</translation>
       <source>The specific IFC subtype of this covering. Exported as IfcCovering.PredefinedType.</source>
       <translation>ປະເພດຍ່ອຍ IFC ສະເພາະຂອງສິ່ງປົກຄຸມນີ້. ສົ່ງອອກເປັນ IfcCovering.PredefinedType.</translation>
     </message>
-    <message>
-      <location filename="../../ArchCoveringGui.py" line="62"/>
-      <source>Rotation step (degrees) applied per R / Shift+R keypress during interactive grid placement.</source>
-      <translation>ຂັ້ນຕອນການໝູນ (ອົງສາ) ທີ່ຈະນຳໃຊ້ຕໍ່ການກົດປຸ່ມ R / Shift+R ໃນລະຫວ່າງການວາງຕາຕະລາງແບບໂຕ້ຕອບ.</translation>
-    </message>
   </context>
   <context>
     <name>Arch_StructureTools</name>
@@ -9884,102 +9855,102 @@ Ignored if this wall is based on a solid.</translation>
   <context>
     <name>Workbench</name>
     <message>
-      <location filename="../../InitGui.py" line="548"/>
+      <location filename="../../InitGui.py" line="547"/>
       <source>&amp;2D Drafting</source>
       <translation>&amp;ການແຕ້ມແບບ 2D</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="549"/>
+      <location filename="../../InitGui.py" line="548"/>
       <source>&amp;3D/BIM</source>
       <translation>&amp;3D/BIM</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="527"/>
+      <location filename="../../InitGui.py" line="526"/>
       <source>Drafting Tools</source>
       <translation>ເຄື່ອງມືແຕ້ມແບບ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="528"/>
+      <location filename="../../InitGui.py" line="527"/>
       <source>Draft Snap</source>
       <translation>ການດຶງດູດ (Snap) ຂອງ Draft</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="529"/>
+      <location filename="../../InitGui.py" line="528"/>
       <source>3D/BIM Tools</source>
       <translation>ເຄື່ອງມື 3D/BIM</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="530"/>
+      <location filename="../../InitGui.py" line="529"/>
       <source>Annotation Tools</source>
       <translation>ເຄື່ອງມືຄຳບັນຍາຍ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="531"/>
+      <location filename="../../InitGui.py" line="530"/>
       <source>2D Tools</source>
       <translation>ເຄື່ອງມື 2D</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="532"/>
+      <location filename="../../InitGui.py" line="531"/>
       <source>Manage Tools</source>
       <translation>ເຄື່ອງມືການຈັດການ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="533"/>
+      <location filename="../../InitGui.py" line="532"/>
       <source>General Tools</source>
       <translation>ເຄື່ອງມືທົ່ວໄປ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="534"/>
+      <location filename="../../InitGui.py" line="533"/>
       <source>Object Tools</source>
       <translation>ເຄື່ອງມືວັດຖຸ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="535"/>
+      <location filename="../../InitGui.py" line="534"/>
       <source>3D Tools</source>
       <translation>ເຄື່ອງມື 3D</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="550"/>
+      <location filename="../../InitGui.py" line="549"/>
       <source>&amp;Reinforcement Tools</source>
       <translation>&amp;ເຄື່ອງມືເຫຼັກເສີມ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="553"/>
+      <location filename="../../InitGui.py" line="552"/>
       <source>M&amp;odify</source>
       <translation>&amp;ປັບປ່ຽນ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="555"/>
+      <location filename="../../InitGui.py" line="554"/>
       <source>Ma&amp;nage</source>
       <translation>&amp;ຈັດການ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="557"/>
+      <location filename="../../InitGui.py" line="556"/>
       <source>Fas&amp;teners</source>
       <translation>&amp;ຕົວຍຶດ (Fasteners)</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="551"/>
+      <location filename="../../InitGui.py" line="550"/>
       <source>&amp;Annotation</source>
       <translation>&amp;ຄຳບັນຍາຍ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="552"/>
+      <location filename="../../InitGui.py" line="551"/>
       <source>&amp;Snapping</source>
       <translation>&amp;ການດຶງດູດ (Snapping)</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="556"/>
+      <location filename="../../InitGui.py" line="555"/>
       <source>&amp;Flamingo</source>
       <translation>&amp;Flamingo</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="558"/>
+      <location filename="../../InitGui.py" line="557"/>
       <source>&amp;Utils</source>
       <translation>&amp;ເຄື່ອງມືເສີມ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="563"/>
+      <location filename="../../InitGui.py" line="562"/>
       <source>Nudge</source>
       <translation>ການຂະຫຍັບ (Nudge)</translation>
     </message>
@@ -10482,12 +10453,12 @@ Ignored if this wall is based on a solid.</translation>
   <context>
     <name>Arch_MergeWalls</name>
     <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="543"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="508"/>
       <source>Merge Walls</source>
       <translation>ລວມຝາ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="546"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="511"/>
       <source>Merges the selected walls, if possible</source>
       <translation>ລວມຝາທີ່ເລືອກເຂົ້າກັນ, ຖ້າເປັນໄປໄດ້</translation>
     </message>
@@ -10612,12 +10583,12 @@ Ignored if this wall is based on a solid.</translation>
   <context>
     <name>Arch_ToggleSubs</name>
     <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="500"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="465"/>
       <source>Toggle Subcomponents</source>
       <translation>ເປີດ-ປິດ ສ່ວນປະກອບຍ່ອຍ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="503"/>
+      <location filename="../../bimcommands/BimArchUtils.py" line="468"/>
       <source>Shows or hides the subcomponents of this object</source>
       <translation>ສະແດງ ຫຼື ຊ່ອນ ສ່ວນປະກອບຍ່ອຍຂອງວັດຖຸນີ້</translation>
     </message>
@@ -10625,17 +10596,17 @@ Ignored if this wall is based on a solid.</translation>
   <context>
     <name>QObject</name>
     <message>
-      <location filename="../../InitGui.py" line="616"/>
+      <location filename="../../InitGui.py" line="615"/>
       <source>BIM</source>
       <translation>BIM</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="617"/>
+      <location filename="../../InitGui.py" line="616"/>
       <source>Draft</source>
       <translation>Draft</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="877"/>
+      <location filename="../../InitGui.py" line="876"/>
       <source>Import-Export</source>
       <translation>ນຳເຂົ້າ-ສົ່ງອອກ</translation>
     </message>
@@ -10686,22 +10657,22 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>BIM</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="697"/>
+      <location filename="../../InitGui.py" line="696"/>
       <source>2D Drafting</source>
       <translation type="unfinished">2D Drafting</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="698"/>
+      <location filename="../../InitGui.py" line="697"/>
       <source>3D/BIM Geometry</source>
       <translation type="unfinished">3D/BIM Geometry</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="699"/>
+      <location filename="../../InitGui.py" line="698"/>
       <source>Modify</source>
       <translation>ແກ້ໄຂ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="802"/>
+      <location filename="../../InitGui.py" line="801"/>
       <source>Snapping</source>
       <translation>ການດຶງດູດ (Snapping)</translation>
     </message>
@@ -10828,14 +10799,14 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
     </message>
     <message>
       <location filename="../../bimcommands/BimIfcQuantities.py" line="244"/>
-      <location filename="../../bimcommands/BimIfcProperties.py" line="203"/>
       <location filename="../../bimcommands/BimIfcElements.py" line="136"/>
+      <location filename="../../bimcommands/BimIfcProperties.py" line="203"/>
       <source>Label</source>
       <translation>ປ້າຍຊື່</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcProperties.py" line="204"/>
       <location filename="../../bimcommands/BimIfcElements.py" line="137"/>
+      <location filename="../../bimcommands/BimIfcProperties.py" line="204"/>
       <source>IFC type</source>
       <translation>ປະເພດ IFC</translation>
     </message>
@@ -10845,8 +10816,8 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ວັດສະດຸ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimIfcExplorer.py" line="57"/>
       <location filename="../../nativeifc/__init__.py" line="45"/>
+      <location filename="../../bimcommands/BimIfcExplorer.py" line="57"/>
       <source>IfcOpenShell was not found on this system. IFC support is disabled</source>
       <translation>ບໍ່ພົບ IfcOpenShell ໃນລະບົບນີ້. ການຮອງຮັບ IFC ຖືກປິດໃຊ້ງານ</translation>
     </message>
@@ -11238,38 +11209,6 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ວັດສະດຸໃໝ່</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimMaterial.py" line="145"/>
-      <source>Merge Duplicates</source>
-      <translation>ຮວມສິ່ງທີ່ຊໍ້າກັນ</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimMaterial.py" line="154"/>
-      <source>Delete Unused</source>
-      <translation>ລົບສິ່ງທີ່ບໍ່ໄດ້ໃຊ້</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimViews.py" line="105"/>
-      <location filename="../../bimcommands/BimMaterial.py" line="172"/>
-      <source>Rename</source>
-      <translation>ປ່ຽນຊື່</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimMaterial.py" line="174"/>
-      <source>Duplicate</source>
-      <translation>ສຳເນົາຊ້ຳ</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimMaterial.py" line="176"/>
-      <source>Merge To…</source>
-      <translation>ຮວມໄປທີ່...</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimViews.py" line="100"/>
-      <location filename="../../bimcommands/BimMaterial.py" line="178"/>
-      <source>Delete</source>
-      <translation>ລົບ</translation>
-    </message>
-    <message>
       <location filename="../../bimcommands/BimMaterial.py" line="85"/>
       <source>Select Material</source>
       <translation>ເລືອກວັດສະດຸ</translation>
@@ -11288,6 +11227,38 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <location filename="../../bimcommands/BimMaterial.py" line="138"/>
       <source>New Multi-Material</source>
       <translation>ວັດສະດຸປະສົມໃໝ່ (Multi-Material)</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimMaterial.py" line="145"/>
+      <source>Merge Duplicates</source>
+      <translation>ຮວມສິ່ງທີ່ຊໍ້າກັນ</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimMaterial.py" line="154"/>
+      <source>Delete Unused</source>
+      <translation>ລົບສິ່ງທີ່ບໍ່ໄດ້ໃຊ້</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimMaterial.py" line="172"/>
+      <location filename="../../bimcommands/BimViews.py" line="105"/>
+      <source>Rename</source>
+      <translation>ປ່ຽນຊື່</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimMaterial.py" line="174"/>
+      <source>Duplicate</source>
+      <translation>ສຳເນົາຊ້ຳ</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimMaterial.py" line="176"/>
+      <source>Merge To…</source>
+      <translation>ຮວມໄປທີ່...</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimMaterial.py" line="178"/>
+      <location filename="../../bimcommands/BimViews.py" line="100"/>
+      <source>Delete</source>
+      <translation>ລົບ</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimMaterial.py" line="234"/>
@@ -11346,57 +11317,57 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ifcopenshell ບໍ່ໄດ້ຖືກຕິດຕັ້ງໃນລະບົບ ຫຼື ບໍ່ພ້ອມໃຊ້ງານສຳລັບ FreeCAD. ຄັງ (library) ນີ້ເຮັດໜ້າທີ່ຮອງຮັບ IFC ໃນ FreeCAD, ດັ່ງນັ້ນການຮອງຮັບ IFC ຈຶ່ງຖືກປິດໄວ້ໃນຕອນນີ້. ກະລຸນາກວດສອບ %1 ເພື່ອເບິ່ງຂໍ້ມູນເພີ່ມເຕີມ.</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="325"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="323"/>
       <source>The version of Ifcopenshell installed on the system could not be parsed</source>
       <translation>ບໍ່ສາມາດກວດສອບເວີຊັນຂອງ Ifcopenshell ທີ່ຕິດຕັ້ງໃນລະບົບໄດ້</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="337"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="335"/>
       <source>The version of Ifcopenshell installed on the system will produce files with this schema version:</source>
       <translation>ເວີຊັນຂອງ Ifcopenshell ທີ່ຕິດຕັ້ງໃນລະບົບຈະສ້າງໄຟລ໌ດ້ວຍເວີຊັນໂຄງສ້າງ (schema) ນີ້:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="438"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="436"/>
       <source>The following building objects have been found to not be included in any Site. You can resolve the situation by creating a Site object, if none is present in your model, and drag and drop the building objects into it in the tree view:</source>
       <translation>ພົບວັດຖຸສິ່ງກໍ່ສ້າງຕໍ່ໄປນີ້ບໍ່ໄດ້ຢູ່ໃນພື້ນທີ່ (Site) ໃດໆ. ທ່ານສາມາດແກ້ໄຂໄດ້ໂດຍການສ້າງວັດຖຸພື້ນທີ່ (Site), ຖ້າຍັງບໍ່ມີໃນໂມເດວຂອງທ່ານ, ແລ້ວລາກວັດຖຸສິ່ງກໍ່ສ້າງໄປໃສ່ໃນມຸມມອງຕົ້ນໄມ້ (tree view):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="484"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="482"/>
       <source>The following building storey (building parts with their IFC role set as "building storey") objects have been found to not be included in any building. Resolve the situation by creating a building object, if none is present in the model, and drag and drop the building storey objects into it in the tree view:</source>
       <translation>ພົບວັດຖຸຊັ້ນອາຄານຕໍ່ໄປນີ້ບໍ່ໄດ້ຢູ່ໃນອາຄານໃດໆ. ແກ້ໄຂໄດ້ໂດຍການສ້າງວັດຖຸອາຄານ, ຖ້າຍັງບໍ່ມີໃນໂມເດວ, ແລ້ວລາກວັດຖຸຊັ້ນອາຄານເຫຼົ່ານັ້ນໄປໃສ່ໃນມຸມມອງຕົ້ນໄມ້:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="545"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="543"/>
       <source>The following BIM objects have been found to not be included in any building storey (building parts with their IFC role set as "building storey"). Resolve the situation by creating a building storey object, if none is present in the model, and drag and drop these objects into it in the tree view:</source>
       <translation>ພົບວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ໄດ້ຢູ່ໃນຊັ້ນອາຄານໃດໆ. ແກ້ໄຂໄດ້ໂດຍການສ້າງວັດຖຸຊັ້ນອາຄານ, ຖ້າຍັງບໍ່ມີໃນໂມເດວ, ແລ້ວລາກວັດຖຸເຫຼົ່ານີ້ໄປໃສ່ໃນມຸມມອງຕົ້ນໄມ້:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="682"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="680"/>
       <source>The objects below have length, width or height properties, but these properties won't be explicitly exported to IFC. This is not necessarily an issue, unless these quantities are desired to be exported:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ມີຄຸນສົມບັດ ຄວາມຍາວ, ຄວາມກວ້າງ ຫຼື ຄວາມສູງ, ແຕ່ຄຸນສົມບັດເຫຼົ່ານີ້ຈະບໍ່ຖືກສົ່ງອອກໄປຫາ IFC ໂດຍກົງ. ນີ້ບໍ່ແມ່ນບັນຫາໃຫຍ່, ຍົກເວັ້ນແຕ່ທ່ານຕ້ອງການສົ່ງອອກຄ່າເຫຼົ່ານັ້ນ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="690"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="688"/>
       <source>To enable exporting of these quantities, use the IFC quantities manager tool located under menu Manage -&gt; Manage IFC Quantities</source>
       <translation>ເພື່ອເປີດການສົ່ງອອກຄ່າເຫຼົ່ານີ້, ໃຫ້ໃຊ້ເຄື່ອງມືຈັດການຄ່າ IFC ທີ່ຢູ່ໃນເມນູ ຈັດການ (Manage) -&gt; ຈັດການຄ່າ IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="762"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="760"/>
       <source>To add common property sets to these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>ເພື່ອເພີ່ມຊຸດຄຸນສົມບັດທົ່ວໄປໃຫ້ກັບວັດຖຸເຫຼົ່ານີ້, ໃຫ້ໃຊ້ເຄື່ອງມືຈັດການຄຸນສົມບັດ IFC ທີ່ຢູ່ໃນເມນູ ຈັດການ (Manage) -&gt; ຈັດການຄຸນສົມບັດ IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="855"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="853"/>
       <source>To fix the property sets of these objects, use the IFC properties manager tool located under menu Manage -&gt; Manage IFC Properties</source>
       <translation>ເພື່ອແກ້ໄຂຊຸດຄຸນສົມບັດຂອງວັດຖຸເຫຼົ່ານີ້, ໃຫ້ໃຊ້ເຄື່ອງມືຈັດການຄຸນສົມບັດ IFC ທີ່ຢູ່ໃນເມນູ ຈັດການ (Manage) -&gt; ຈັດການຄຸນສົມບັດ IFC</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1071"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1069"/>
       <source>An additional object, called "TinyLinesResult" has been added to this model, and selected. It contains all the tiny lines found, for inspection. Be sure to delete the TinyLinesResult object when done!</source>
       <translation>ວັດຖຸເພີ່ມເຕີມທີ່ຊື່ວ່າ "TinyLinesResult" ໄດ້ຖືກເພີ່ມເຂົ້າໃນໂມເດວນີ້ ແລະ ຖືກເລືອກໄວ້. ມັນປະກອບມີເສັ້ນນ້ອຍໆທັງໝົດທີ່ກວດພົບເພື່ອໃຫ້ກວດສອບ. ຢ່າລືມລົບວັດຖຸ TinyLinesResult ນີ້ອອກເມື່ອກວດສອບແລ້ວ!</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="383"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="381"/>
       <source>The following types were not found in the project:</source>
       <translation>ບໍ່ພົບປະເພດ (types) ຕໍ່ໄປນີ້ໃນໂຄງການ:</translation>
     </message>
@@ -11407,67 +11378,67 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ດຳເນີນການທົດສອບ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="592"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="590"/>
       <source>The following BIM objects have the "Undefined" type:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ມີປະເພດເປັນ "Undefined" (ບໍ່ໄດ້ກຳນົດ):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="597"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="595"/>
       <source>The following objects are not BIM objects:</source>
       <translation>ວັດຖຸຕໍ່ໄປນີ້ບໍ່ແມ່ນວັດຖຸ BIM:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="604"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="602"/>
       <source>You can turn these objects into BIM objects by using the Modify -&gt; Add Component tool.</source>
       <translation>ທ່ານສາມາດປ່ຽນວັດຖຸເຫຼົ່ານີ້ໃຫ້ເປັນວັດຖຸ BIM ໄດ້ໂດຍການໃຊ້ເຄື່ອງມື ແກ້ໄຂ (Modify) -&gt; ເພີ່ມສ່ວນປະກອບ (Add Component).</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="639"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="637"/>
       <source>The following BIM objects have an invalid or non-solid geometry:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ມີຮູບຊົງທີ່ບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ແມ່ນຮູບຊົງຕັນ (non-solid):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="754"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="752"/>
       <source>The objects below have a defined IFC type but do not have the associated common property set:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ໄດ້ກຳນົດປະເພດ IFC ແລ້ວ ແຕ່ຍັງບໍ່ມີຊຸດຄຸນສົມບັດທົ່ວໄປທີ່ກ່ຽວຂ້ອງ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="836"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="834"/>
       <source>The objects below have a common property set but that property set doesn't contain all the needed properties:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ມີຊຸດຄຸນສົມບັດທົ່ວໄປແລ້ວ ແຕ່ຊຸດຄຸນສົມບັດນັ້ນບໍ່ມີຄຸນສົມບັດທີ່ຈຳເປັນທັງໝົດ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="845"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="843"/>
       <source>Verify which properties a certain property set must contain on %1</source>
       <translation>ກວດສອບວ່າຊຸດຄຸນສົມບັດໃດໜຶ່ງຕ້ອງມີຄຸນສົມບັດຫຍັງແດ່ຢູ່ທີ່ %1</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="884"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="882"/>
       <source>The following BIM objects have no material attributed:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ໄດ້ມີການກຳນົດວັດສະດຸ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="925"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="923"/>
       <source>The following BIM objects have no defined standard code:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ໄດ້ກຳນົດລະຫັດມາດຕະຖານ:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="975"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="973"/>
       <source>The following BIM objects are not extrusions:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ແມ່ນຮູບຊົງຍືດ (extrusions):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1012"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1010"/>
       <source>The following BIM objects are not standard cases:</source>
       <translation>ວັດຖຸ BIM ຕໍ່ໄປນີ້ບໍ່ແມ່ນກໍລະນີມາດຕະຖານ (standard cases):</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1061"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1059"/>
       <source>The objects below have lines smaller than 1/32 inch or 0.79 mm, which is the smallest line size that Revit accepts. These objects will be discarded when imported into Revit:</source>
       <translation>ວັດຖຸລຸ່ມນີ້ມີເສັ້ນທີ່ນ້ອຍກວ່າ 1/32 ນິ້ວ ຫຼື 0.79 ມມ, ເຊິ່ງເປັນຂະໜາດເສັ້ນທີ່ນ້ອຍທີ່ສຸດທີ່ Revit ຮອງຮັບ. ວັດຖຸເຫຼົ່ານີ້ຈະຖືກຍົກເລີກເມື່ອນຳເຂົ້າສູ່ Revit:</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimPreflight.py" line="1077"/>
+      <location filename="../../bimcommands/BimPreflight.py" line="1075"/>
       <source>Tip: The results are best viewed in Wireframe mode (menu Views -&gt; Draw Style -&gt; Wireframe)</source>
       <translation>ຄຳແນະນຳ: ການເບິ່ງຜົນລັດຈະດີທີ່ສຸດໃນໂໝດ Wireframe (ເມນູ ມຸມມອງ (Views) -&gt; ຮູບແບບການແຕ້ມ -&gt; Wireframe)</translation>
     </message>
@@ -11552,8 +11523,8 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ໂຫຼດແມ່ແບບເຂົ້າສູ່ເອກະສານປັດຈຸບັນສຳເລັດແລ້ວ</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimProjectManager.py" line="433"/>
       <location filename="../../nativeifc/ifc_viewproviders.py" line="153"/>
+      <location filename="../../bimcommands/BimProjectManager.py" line="433"/>
       <source>New Group</source>
       <translation>ກຸ່ມໃໝ່</translation>
     </message>
@@ -11586,16 +11557,6 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <location filename="../../bimcommands/BimSetup.py" line="182"/>
       <source>Unit system updated for all opened documents</source>
       <translation>ອັບເດດລະບົບຫົວໜ່ວຍສຳລັບທຸກເອກະສານທີ່ເປີດຢູ່ແລ້ວ</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimSetup.py" line="628"/>
-      <source>IfcOpenShell Not Found</source>
-      <translation>ບໍ່ພົບ IfcOpenShell</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimSetup.py" line="632"/>
-      <source>IfcOpenShell is needed to import and export IFC files. It appears to be missing on the system. Download and install it now? It will be installed in FreeCAD's macros directory.</source>
-      <translation>ຈຳເປັນຕ້ອງມີ IfcOpenShell ເພື່ອນຳເຂົ້າ ແລະ ສົ່ງອອກໄຟລ໌ IFC. ເບິ່ງຄືວ່າມັນຍັງບໍ່ມີໃນລະບົບ. ດາວໂຫຼດ ແລະ ຕິດຕັ້ງດຽວນີ້ເລີຍບໍ່? ມັນຈະຖືກຕິດຕັ້ງໃນໂຟນເດີ macros ຂອງ FreeCAD.</translation>
     </message>
     <message>
       <location filename="../../bimcommands/BimSlab.py" line="56"/>
@@ -11780,52 +11741,62 @@ Alt+PgUp ເພື່ອຢືດການດຶງຍືດ Alt+PgDown ເພ�
       <translation>ບໍ່ມີການປ່ຽນແປງທີ່ຈະສະແດງ.</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="72"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="79"/>
       <source>IfcOpenShell Update</source>
       <translation>ອັບເດດ IfcOpenShell</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="76"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="83"/>
       <source>The update is installed in your FreeCAD's user directory and will not affect the rest of your system.</source>
       <translation>ການອັບເດດຈະຖືກຕິດຕັ້ງໃນໂຟນເດີຜູ້ໃຊ້ຂອງ FreeCAD ແລະ ຈະບໍ່ສົ່ງຜົນກະທົບຕໍ່ລະບົບສ່ວນອື່ນໆຂອງທ່ານ.</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="78"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="85"/>
+      <source>Your version of IfcOpenShell is included with FreeCAD.</source>
+      <translation type="unfinished">Your version of IfcOpenShell is included with FreeCAD.</translation>
+    </message>
+    <message>
+      <location filename="../../nativeifc/ifc_openshell.py" line="87"/>
+      <source>It cannot be updated.</source>
+      <translation type="unfinished">It cannot be updated.</translation>
+    </message>
+    <message>
+      <location filename="../../nativeifc/ifc_openshell.py" line="90"/>
       <source>An update to your installed IfcOpenShell version is available</source>
       <translation>ມີການອັບເດດສຳລັບ IfcOpenShell ເວີຊັນທີ່ທ່ານຕິດຕັ້ງໄວ້</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="80"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="92"/>
       <source>Would you like to install that update?</source>
       <translation>ທ່ານຕ້ອງການຕິດຕັ້ງການອັບເດດນັ້ນບໍ່?</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="84"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="96"/>
       <source>Your version of IfcOpenShell is already up to date</source>
       <translation>IfcOpenShell ເວີຊັນຂອງທ່ານເປັນເວີຊັນຫຼ້າສຸດແລ້ວ</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="87"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="99"/>
       <source>No existing IfcOpenShell installation found on this system.</source>
       <translation>ບໍ່ພົບການຕິດຕັ້ງ IfcOpenShell ໃນລະບົບນີ້.</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="89"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="101"/>
       <source>Would you like to install the most recent version?</source>
       <translation>ທ່ານຕ້ອງການຕິດຕັ້ງເວີຊັນຫຼ້າສຸດບໍ່?</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="96"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="108"/>
       <source>IfcOpenShell is not installed, and FreeCAD failed to find a suitable version to install. You can still install IfcOpenShell manually, visit https://wiki.freecad.org/IfcOpenShell for further instructions.</source>
       <translation>IfcOpenShell ບໍ່ໄດ້ຖືກຕິດຕັ້ງ ແລະ FreeCAD ບໍ່ສາມາດຊອກຫາເວີຊັນທີ່ເໝາະສົມເພື່ອຕິດຕັ້ງໄດ້. ທ່ານຍັງສາມາດຕິດຕັ້ງ IfcOpenShell ດ້ວຍຕົນເອງໄດ້, ໃຫ້ໄປທີ່ https://wiki.freecad.org/IfcOpenShell ເພື່ອເບິ່ງຄຳແນະນຳເພີ່ມເຕີມ.</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="104"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="116"/>
       <source>IfcOpenShell update successfully installed.</source>
       <translation>ຕິດຕັ້ງການອັບເດດ IfcOpenShell ສຳເລັດແລ້ວ.</translation>
     </message>
     <message>
-      <location filename="../../nativeifc/ifc_openshell.py" line="152"/>
+      <location filename="../../nativeifc/ifc_openshell.py" line="164"/>
       <source>Unable to run pip. Ensure pip is installed on your system.</source>
       <translation>ບໍ່ສາມາດລັນ pip ໄດ້. ກະລຸນາກວດສອບໃຫ້ແນ່ໃຈວ່າ pip ໄດ້ຖືກຕິດຕັ້ງໃນລະບົບຂອງທ່ານແລ້ວ.</translation>
     </message>
@@ -12037,12 +12008,12 @@ Please check your FreeCAD installation or provide a custom template under menu P
   <context>
     <name>Arch_RebarTools</name>
     <message>
-      <location filename="../../InitGui.py" line="433"/>
+      <location filename="../../InitGui.py" line="432"/>
       <source>Reinforcement Tools</source>
       <translation>ເຄື່ອງມືສຳລັບເຫຼັກເສີມ</translation>
     </message>
     <message>
-      <location filename="../../InitGui.py" line="434"/>
+      <location filename="../../InitGui.py" line="433"/>
       <source>Reinforcement tools</source>
       <translation>ເຄື່ອງມືສຳລັບເຫຼັກເສີມ</translation>
     </message>
@@ -12916,8 +12887,8 @@ Please check your FreeCAD installation or provide a custom template under menu P
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="637"/>
-      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
-      <translation>&lt;b&gt;IfcOpenShell&lt;/b&gt; ບໍ່ພົບໃນລະບົບຂອງທ່ານ. IfcOpenShell ແມ່ນຈຳເປັນໃນການນຳເຂົ້າ ຫຼື ສົ່ງອອກໄຟລ໌ IFC ໄປຍັງ/ຈາກ FreeCAD. ກວດເບິ່ງ &lt;a href="https://www.freecad.org/wiki/Arch_IFC"&gt;ໜ້າວິກິນີ້&lt;/a&gt; ເພື່ອສຶກສາເພີ່ມເຕີມ, ຫຼື &lt;a href="#install"&gt;ດາວໂຫຼດ ແລະ ຕິດຕັ້ງມັນ&lt;/a&gt; ໂດຍກົງ.&lt;/p&gt;</translation>
+      <source>&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</source>
+      <translation type="unfinished">&lt;b&gt;IfcOpenShell&lt;/b&gt; is missing on your system. IfcOpenShell is needed to import or export IFC files to/from FreeCAD. Check &lt;a href="https://wiki.freecad.org/Arch_IFC"&gt;this wiki page&lt;/a&gt; to know more, or &lt;a href="#install"&gt;download and install it&lt;/a&gt; directly.&lt;/p&gt;</translation>
     </message>
     <message>
       <location filename="../ui/dialogSetup.ui" line="223"/>
@@ -13141,7 +13112,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
   <context>
     <name>BIM_GenericTools</name>
     <message>
-      <location filename="../../InitGui.py" line="382"/>
+      <location filename="../../InitGui.py" line="381"/>
       <source>Generic 3D Tools</source>
       <translation>ເຄື່ອງມື 3D ທົ່ວໄປ</translation>
     </message>
@@ -13149,7 +13120,7 @@ Please check your FreeCAD installation or provide a custom template under menu P
   <context>
     <name>BIM_Create2DViews</name>
     <message>
-      <location filename="../../InitGui.py" line="400"/>
+      <location filename="../../InitGui.py" line="399"/>
       <source>Create 2D Views</source>
       <translation>ສ້າງມຸມເບິ່ງ 2D</translation>
     </message>
@@ -13178,19 +13149,6 @@ Please check your FreeCAD installation or provide a custom template under menu P
       <location filename="../../bimcommands/BimArchUtils.py" line="378"/>
       <source>Forces an object to be exported as B-rep or not</source>
       <translation>ບັງຄັບໃຫ້ວັດຖຸຖືກສົ່ງອອກເປັນ B-rep ຫຼື ບໍ່</translation>
-    </message>
-  </context>
-  <context>
-    <name>Arch_IfcSpreadsheet</name>
-    <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="464"/>
-      <source>New IFC Spreadsheet</source>
-      <translation>ສະເປຣດຊີດ IFC ໃໝ່</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimArchUtils.py" line="468"/>
-      <source>Creates a spreadsheet to store IFC properties of an object</source>
-      <translation>ສ້າງສະເປຣດຊີດເພື່ອເກັບຄຸນສົມບັດ IFC ຂອງວັດຖຸ</translation>
     </message>
   </context>
   <context>
@@ -13533,15 +13491,6 @@ select both the view and the page before executing the command.</source>
     </message>
   </context>
   <context>
-    <name>BIMStatusWidget</name>
-    <message>
-      <location filename="../../BimStatus.py" line="105"/>
-      <source>BIM Status Widget</source>
-      <comment>A context menu action used to show or hide this toolbar widget</comment>
-      <translation>ວິດເຈັດສະຖານະ BIM</translation>
-    </message>
-  </context>
-  <context>
     <name>ArchSql</name>
     <message>
       <location filename="../../ArchSql.py" line="578"/>
@@ -13635,7 +13584,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_ArcTools</name>
     <message>
-      <location filename="../../InitGui.py" line="239"/>
+      <location filename="../../InitGui.py" line="238"/>
       <source>Arc Tools</source>
       <translation>ເຄື່ອງມືເສັ້ນໂຄ້ງ</translation>
     </message>
@@ -13643,7 +13592,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_SplineTools</name>
     <message>
-      <location filename="../../InitGui.py" line="251"/>
+      <location filename="../../InitGui.py" line="250"/>
       <source>Spline Tools</source>
       <translation>ເຄື່ອງມືເສັ້ນໂຄ້ງສະປລາຍ (Spline)</translation>
     </message>
@@ -13651,7 +13600,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_AxisTools</name>
     <message>
-      <location filename="../../InitGui.py" line="263"/>
+      <location filename="../../InitGui.py" line="262"/>
       <source>Axis Tools</source>
       <translation>ເຄື່ອງມືແກນ</translation>
     </message>
@@ -13659,7 +13608,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_OffsetTools</name>
     <message>
-      <location filename="../../InitGui.py" line="276"/>
+      <location filename="../../InitGui.py" line="275"/>
       <source>Offset Tools</source>
       <translation>ເຄື່ອງມືໄລຍະຫ່າງ (Offset)</translation>
     </message>
@@ -13667,7 +13616,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_ArrayTools</name>
     <message>
-      <location filename="../../InitGui.py" line="294"/>
+      <location filename="../../InitGui.py" line="293"/>
       <source>Array Tools</source>
       <translation>ເຄື່ອງມືອາເຣ</translation>
     </message>
@@ -13675,7 +13624,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_BooleanTools</name>
     <message>
-      <location filename="../../InitGui.py" line="307"/>
+      <location filename="../../InitGui.py" line="306"/>
       <source>Boolean Tools</source>
       <translation>ເຄື່ອງມືບູລີນ</translation>
     </message>
@@ -13683,7 +13632,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_ExtrudeTools</name>
     <message>
-      <location filename="../../InitGui.py" line="320"/>
+      <location filename="../../InitGui.py" line="319"/>
       <source>Extrude Tools</source>
       <translation type="unfinished">Extrude Tools</translation>
     </message>
@@ -13691,7 +13640,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_IfcManageTools</name>
     <message>
-      <location filename="../../InitGui.py" line="337"/>
+      <location filename="../../InitGui.py" line="336"/>
       <source>IFC Management</source>
       <translation>ການຈັດການ IFC</translation>
     </message>
@@ -13699,7 +13648,7 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_ReportTools</name>
     <message>
-      <location filename="../../InitGui.py" line="349"/>
+      <location filename="../../InitGui.py" line="348"/>
       <source>Report Tools</source>
       <translation>ເຄື່ອງມືລາຍງານ</translation>
     </message>
@@ -13707,9 +13656,32 @@ select both the view and the page before executing the command.</source>
   <context>
     <name>BIM_CloneTools</name>
     <message>
-      <location filename="../../InitGui.py" line="361"/>
+      <location filename="../../InitGui.py" line="360"/>
       <source>Cloning Tools</source>
       <translation>ເຄື່ອງມືໂຄນນິ່ງ</translation>
+    </message>
+  </context>
+  <context>
+    <name>Command</name>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="128"/>
+      <source>Edit Covering</source>
+      <translation>ແກ້ໄຂສິ່ງປົກຄຸມ</translation>
+    </message>
+    <message>
+      <location filename="../../ArchCoveringGui.py" line="1758"/>
+      <location filename="../../bimcommands/BimCovering.py" line="97"/>
+      <source>Create Covering</source>
+      <translation>ສ້າງສິ່ງປົກຄຸມ</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIMStatusWidget</name>
+    <message>
+      <location filename="../../BimStatus.py" line="105"/>
+      <source>BIM Status Widget</source>
+      <comment>A context menu action used to show or hide this toolbar widget</comment>
+      <translation>ວິດເຈັດສະຖານະ BIM</translation>
     </message>
   </context>
   <context>
@@ -13733,17 +13705,16 @@ Do you want to proceed?</source>
     </message>
   </context>
   <context>
-    <name>Command</name>
+    <name>BIM_LinkMake</name>
     <message>
-      <location filename="../../ArchCoveringGui.py" line="128"/>
-      <source>Edit Covering</source>
-      <translation>ແກ້ໄຂສິ່ງປົກຄຸມ</translation>
+      <location filename="../../bimcommands/BimLink.py" line="15"/>
+      <source>Make Link</source>
+      <translation>ສ້າງລິ້ງ</translation>
     </message>
     <message>
-      <location filename="../../ArchCoveringGui.py" line="1758"/>
-      <location filename="../../bimcommands/BimCovering.py" line="97"/>
-      <source>Create Covering</source>
-      <translation>ສ້າງສິ່ງປົກຄຸມ</translation>
+      <location filename="../../bimcommands/BimLink.py" line="19"/>
+      <source>Creates a Link to the selected object and immediately enables moving it</source>
+      <translation>ສ້າງລິ້ງໄປຫາວັດຖຸທີ່ເລືອກ ແລະ ເປີດໃຫ້ຍ້າຍມັນໄດ້ທັນທີ</translation>
     </message>
   </context>
   <context>
@@ -13760,16 +13731,16 @@ Do you want to proceed?</source>
     </message>
   </context>
   <context>
-    <name>BIM_Shape2DCut</name>
+    <name>BIM_Compound</name>
     <message>
-      <location filename="../../bimcommands/BimShape2DView.py" line="115"/>
-      <source>Section Cut</source>
-      <translation type="unfinished">Section Cut</translation>
+      <location filename="../../bimcommands/BimCompound.py" line="35"/>
+      <source>Compound</source>
+      <translation>ວັດຖຸປະສົມ (Compound)</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimShape2DView.py" line="120"/>
-      <source>Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.</source>
-      <translation type="unfinished">Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.</translation>
+      <location filename="../../bimcommands/BimCompound.py" line="36"/>
+      <source>Creates a compound of several shapes</source>
+      <translation>ສ້າງວັດຖຸປະສົມຈາກຫຼາຍໆຮູບຊົງ</translation>
     </message>
   </context>
   <context>
@@ -13786,29 +13757,42 @@ Do you want to proceed?</source>
     </message>
   </context>
   <context>
-    <name>BIM_Fuse</name>
+    <name>BIM_Shape2DCut</name>
     <message>
-      <location filename="../../bimcommands/BimFuse.py" line="34"/>
-      <source>Union</source>
-      <translation>ການຮວມ (Union)</translation>
+      <location filename="../../bimcommands/BimShape2DView.py" line="115"/>
+      <source>Section Cut</source>
+      <translation type="unfinished">Section Cut</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimFuse.py" line="35"/>
-      <source>Creates a union of several shapes</source>
-      <translation type="unfinished">Creates a union of several shapes</translation>
+      <location filename="../../bimcommands/BimShape2DView.py" line="120"/>
+      <source>Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.</source>
+      <translation type="unfinished">Creates a 2D projection of only the intersecting faces of the selected objects on the XY-plane.</translation>
     </message>
   </context>
   <context>
-    <name>BIM_Compound</name>
+    <name>BIM_Offset2D</name>
     <message>
-      <location filename="../../bimcommands/BimCompound.py" line="35"/>
-      <source>Compound</source>
-      <translation>ວັດຖຸປະສົມ (Compound)</translation>
+      <location filename="../../bimcommands/BimOffset.py" line="35"/>
+      <source>2D Offset</source>
+      <translation type="unfinished">2D Offset</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimCompound.py" line="36"/>
-      <source>Creates a compound of several shapes</source>
-      <translation>ສ້າງວັດຖຸປະສົມຈາກຫຼາຍໆຮູບຊົງ</translation>
+      <location filename="../../bimcommands/BimOffset.py" line="36"/>
+      <source>Utility to offset planar shapes</source>
+      <translation type="unfinished">Utility to offset planar shapes</translation>
+    </message>
+  </context>
+  <context>
+    <name>BIM_Ungroup</name>
+    <message>
+      <location filename="../../bimcommands/BimUngroup.py" line="35"/>
+      <source>Remove From Group</source>
+      <translation type="unfinished">Remove From Group</translation>
+    </message>
+    <message>
+      <location filename="../../bimcommands/BimUngroup.py" line="38"/>
+      <source>Removes this object from its parent group</source>
+      <translation type="unfinished">Removes this object from its parent group</translation>
     </message>
   </context>
   <context>
@@ -13846,42 +13830,16 @@ Do you want to proceed?</source>
     </message>
   </context>
   <context>
-    <name>BIM_Ungroup</name>
+    <name>BIM_Fuse</name>
     <message>
-      <location filename="../../bimcommands/BimUngroup.py" line="35"/>
-      <source>Remove From Group</source>
-      <translation type="unfinished">Remove From Group</translation>
+      <location filename="../../bimcommands/BimFuse.py" line="34"/>
+      <source>Union</source>
+      <translation>ການຮວມ (Union)</translation>
     </message>
     <message>
-      <location filename="../../bimcommands/BimUngroup.py" line="38"/>
-      <source>Removes this object from its parent group</source>
-      <translation type="unfinished">Removes this object from its parent group</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_LinkMake</name>
-    <message>
-      <location filename="../../bimcommands/BimLink.py" line="15"/>
-      <source>Make Link</source>
-      <translation>ສ້າງລິ້ງ</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimLink.py" line="19"/>
-      <source>Creates a Link to the selected object and immediately enables moving it</source>
-      <translation>ສ້າງລິ້ງໄປຫາວັດຖຸທີ່ເລືອກ ແລະ ເປີດໃຫ້ຍ້າຍມັນໄດ້ທັນທີ</translation>
-    </message>
-  </context>
-  <context>
-    <name>BIM_Offset2D</name>
-    <message>
-      <location filename="../../bimcommands/BimOffset.py" line="35"/>
-      <source>2D Offset</source>
-      <translation type="unfinished">2D Offset</translation>
-    </message>
-    <message>
-      <location filename="../../bimcommands/BimOffset.py" line="36"/>
-      <source>Utility to offset planar shapes</source>
-      <translation type="unfinished">Utility to offset planar shapes</translation>
+      <location filename="../../bimcommands/BimFuse.py" line="35"/>
+      <source>Creates a union of several shapes</source>
+      <translation type="unfinished">Creates a union of several shapes</translation>
     </message>
   </context>
 </TS>

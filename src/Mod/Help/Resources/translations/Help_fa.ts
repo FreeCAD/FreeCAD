@@ -52,7 +52,7 @@ the default location ($USERAPPDATADIR/Mod/offline-documentation).</source>
       <location filename="../../dlgPreferencesHelp.ui" line="72"/>
       <source>A translation suffix to use, for example &quot;fr&quot;
 to get French translation of the documentation.</source>
-      <translation>پسوند ترجمه‌ای را وارد کنید؛ برای مثال «fr»
+      <translation>پسوند ترجمه‌ای را وارد کنید؛ برای مثال &quot;fr&quot;
 تا ترجمهٔ فرانسوی مستندات دریافت شود.</translation>
     </message>
     <message>

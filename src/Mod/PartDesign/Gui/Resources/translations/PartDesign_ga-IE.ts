@@ -134,17 +134,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignAdditiveHelix</name>
     <message>
-      <location filename="../../Command.cpp" line="1715"/>
+      <location filename="../../Command.cpp" line="1725"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1716"/>
+      <location filename="../../Command.cpp" line="1726"/>
       <source>Additive Helix</source>
       <translation>Héilics Breiseáin</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1717"/>
+      <location filename="../../Command.cpp" line="1727"/>
       <source>Sweeps the selected sketch or profile along a helix and adds it to the body</source>
       <translation>Scuabann an sceitse nó an phróifíl roghnaithe feadh héilics agus cuireann sé leis an gcorp é</translation>
     </message>
@@ -152,17 +152,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignAdditiveLoft</name>
     <message>
-      <location filename="../../Command.cpp" line="1617"/>
+      <location filename="../../Command.cpp" line="1627"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1618"/>
+      <location filename="../../Command.cpp" line="1628"/>
       <source>Additive Loft</source>
       <translation>Loft Breiseáin</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1619"/>
+      <location filename="../../Command.cpp" line="1629"/>
       <source>Lofts the selected sketch or profile through one or more sections and adds it to the body</source>
       <translation>Ardaíonn an sceitse nó an phróifíl roghnaithe trí chuid amháin nó níos mó agus cuireann sé leis an gcorp é</translation>
     </message>
@@ -170,17 +170,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignAdditivePipe</name>
     <message>
-      <location filename="../../Command.cpp" line="1517"/>
+      <location filename="../../Command.cpp" line="1527"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1518"/>
+      <location filename="../../Command.cpp" line="1528"/>
       <source>Additive Pipe</source>
       <translation>Píopa Breiseáin</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1519"/>
+      <location filename="../../Command.cpp" line="1529"/>
       <source>Sweeps the selected sketch or profile along a path and adds it to the body</source>
       <translation>Scuabann an sceitse nó an phróifíl roghnaithe feadh cosáin agus cuireann sé leis an gcorp é</translation>
     </message>
@@ -188,17 +188,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignBody</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="109"/>
+      <location filename="../../CommandBody.cpp" line="110"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="110"/>
+      <location filename="../../CommandBody.cpp" line="111"/>
       <source>New Body</source>
       <translation>Comhlacht Nua</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="111"/>
+      <location filename="../../CommandBody.cpp" line="112"/>
       <source>Creates a new body and activates it</source>
       <translation>Cruthaíonn sé corp nua agus gníomhaíonn sé é</translation>
     </message>
@@ -206,17 +206,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignBoolean</name>
     <message>
-      <location filename="../../Command.cpp" line="2872"/>
+      <location filename="../../Command.cpp" line="2882"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2873"/>
+      <location filename="../../Command.cpp" line="2883"/>
       <source>Boolean Operation</source>
       <translation>Oibríocht Booleánach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2874"/>
+      <location filename="../../Command.cpp" line="2884"/>
       <source>Applies boolean operations with the selected objects and the active body</source>
       <translation>Cuireann sé oibríochtaí booléacha i bhfeidhm leis na réada roghnaithe agus leis an gcorp gníomhach</translation>
     </message>
@@ -224,17 +224,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignCS</name>
     <message>
-      <location filename="../../Command.cpp" line="306"/>
+      <location filename="../../Command.cpp" line="307"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="307"/>
+      <location filename="../../Command.cpp" line="308"/>
       <source>Local Coordinate System</source>
       <translation>Córas Comhordanáidí Áitiúil</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="308"/>
+      <location filename="../../Command.cpp" line="309"/>
       <source>Creates a new local coordinate system</source>
       <translation>Cruthaíonn córas comhordanáidí áitiúil nua</translation>
     </message>
@@ -242,17 +242,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignChamfer</name>
     <message>
-      <location filename="../../Command.cpp" line="2043"/>
+      <location filename="../../Command.cpp" line="2053"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2044"/>
+      <location filename="../../Command.cpp" line="2054"/>
       <source>Chamfer</source>
       <translation>Seaimféaráil</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2045"/>
+      <location filename="../../Command.cpp" line="2055"/>
       <source>Applies a chamfer to the selected edges or faces</source>
       <translation>Cuireann sé seaimféaráil i bhfeidhm ar na himill nó na haghaidheanna roghnaithe</translation>
     </message>
@@ -260,17 +260,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignClone</name>
     <message>
-      <location filename="../../Command.cpp" line="522"/>
+      <location filename="../../Command.cpp" line="523"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="523"/>
+      <location filename="../../Command.cpp" line="524"/>
       <source>Clone</source>
       <translation>Clónáil</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="524"/>
+      <location filename="../../Command.cpp" line="525"/>
       <source>Copies a solid object parametrically as the base feature of a new body</source>
       <translation>Cóipeálann réad soladach go paraiméadrach mar ghné bhunúsach coirp nua</translation>
     </message>
@@ -278,17 +278,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignDraft</name>
     <message>
-      <location filename="../../Command.cpp" line="2160"/>
+      <location filename="../../Command.cpp" line="2170"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2161"/>
+      <location filename="../../Command.cpp" line="2171"/>
       <source>Draft</source>
       <translation>Dréacht</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2162"/>
+      <location filename="../../Command.cpp" line="2172"/>
       <source>Applies a draft to the selected faces</source>
       <translation>Cuireann dréacht i bhfeidhm ar na haghaidheanna roghnaithe</translation>
     </message>
@@ -296,17 +296,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignDuplicateSelection</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="756"/>
+      <location filename="../../CommandBody.cpp" line="768"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="757"/>
+      <location filename="../../CommandBody.cpp" line="769"/>
       <source>Duplicate &amp;Object</source>
       <translation>Dúblaigh &amp;Réad</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="758"/>
+      <location filename="../../CommandBody.cpp" line="770"/>
       <source>Duplicates the selected object and adds it to the active body</source>
       <translation>Déanann sé an réad roghnaithe a dhúbailt agus cuireann sé leis an gcorp gníomhach é</translation>
     </message>
@@ -314,17 +314,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignFillet</name>
     <message>
-      <location filename="../../Command.cpp" line="2015"/>
+      <location filename="../../Command.cpp" line="2025"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2016"/>
+      <location filename="../../Command.cpp" line="2026"/>
       <source>Fillet</source>
       <translation>Filléad</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2017"/>
+      <location filename="../../Command.cpp" line="2027"/>
       <source>Applies a fillet to the selected edges or faces</source>
       <translation>Cuirtear filléad i bhfeidhm ar na himill nó na haghaidheanna roghnaithe</translation>
     </message>
@@ -332,17 +332,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignGroove</name>
     <message>
-      <location filename="../../Command.cpp" line="1447"/>
+      <location filename="../../Command.cpp" line="1457"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1448"/>
+      <location filename="../../Command.cpp" line="1458"/>
       <source>Groove</source>
       <translation>Eitre</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1449"/>
+      <location filename="../../Command.cpp" line="1459"/>
       <source>Revolves the sketch or profile around a line or axis and removes it from the body</source>
       <translation>Casann sé an sceitse nó an phróifíl timpeall líne nó ais agus baintear den chorp é</translation>
     </message>
@@ -350,17 +350,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignHole</name>
     <message>
-      <location filename="../../Command.cpp" line="1340"/>
+      <location filename="../../Command.cpp" line="1350"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1341"/>
+      <location filename="../../Command.cpp" line="1351"/>
       <source>Hole</source>
       <translation>Poll</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1343"/>
+      <location filename="../../Command.cpp" line="1353"/>
       <source>Creates holes in the active body at the center points of circles or arcs of the selected sketch or profile</source>
       <translation>Cruthaíonn sé poill sa chorp gníomhach ag pointí lárnacha ciorcail nó áirsí an sceitse nó an phróifíl roghnaithe</translation>
     </message>
@@ -368,17 +368,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignLine</name>
     <message>
-      <location filename="../../Command.cpp" line="246"/>
+      <location filename="../../Command.cpp" line="247"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="247"/>
+      <location filename="../../Command.cpp" line="248"/>
       <source>Datum Line</source>
       <translation>Líne Dáta</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="248"/>
+      <location filename="../../Command.cpp" line="249"/>
       <source>Creates a new datum line</source>
       <translation>Cruthaíonn líne sonraí nua</translation>
     </message>
@@ -386,17 +386,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignLinearPattern</name>
     <message>
-      <location filename="../../Command.cpp" line="2415"/>
+      <location filename="../../Command.cpp" line="2425"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2416"/>
+      <location filename="../../Command.cpp" line="2426"/>
       <source>Linear Pattern</source>
       <translation>Patrún Líneach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2417"/>
+      <location filename="../../Command.cpp" line="2427"/>
       <source>Duplicates the selected features or the active body in a linear pattern</source>
       <translation>Déanann sé na gnéithe roghnaithe nó an corp gníomhach a dhúbailt i bpatrún líneach</translation>
     </message>
@@ -404,17 +404,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignMigrate</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="391"/>
+      <location filename="../../CommandBody.cpp" line="403"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="392"/>
+      <location filename="../../CommandBody.cpp" line="404"/>
       <source>Migrate</source>
       <translation>Imirce</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="393"/>
+      <location filename="../../CommandBody.cpp" line="405"/>
       <source>Migrates the document to the modern Part Design workflow</source>
       <translation>Aistríonn an doiciméad chuig an sreabhadh oibre nua-aimseartha Dearaidh Páirteanna</translation>
     </message>
@@ -422,17 +422,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignMirrored</name>
     <message>
-      <location filename="../../Command.cpp" line="2358"/>
+      <location filename="../../Command.cpp" line="2368"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2359"/>
+      <location filename="../../Command.cpp" line="2369"/>
       <source>Mirror</source>
       <translation>Scáthán</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2360"/>
+      <location filename="../../Command.cpp" line="2370"/>
       <source>Mirrors the selected features or active body</source>
       <translation>Scáthánaíonn sé na gnéithe roghnaithe nó an corp gníomhach</translation>
     </message>
@@ -440,17 +440,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignMoveFeature</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="824"/>
+      <location filename="../../CommandBody.cpp" line="836"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="825"/>
+      <location filename="../../CommandBody.cpp" line="837"/>
       <source>Move Object To…</source>
       <translation>Bog Réad Chuig…</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="826"/>
+      <location filename="../../CommandBody.cpp" line="838"/>
       <source>Moves the selected object to another body</source>
       <translation>Bogann an réad roghnaithe go corp eile</translation>
     </message>
@@ -458,17 +458,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignMoveFeatureInTree</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="1021"/>
+      <location filename="../../CommandBody.cpp" line="1033"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1022"/>
+      <location filename="../../CommandBody.cpp" line="1034"/>
       <source>Move Feature After…</source>
       <translation>Bog Gné Tar éis…</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1023"/>
+      <location filename="../../CommandBody.cpp" line="1035"/>
       <source>Moves the selected feature after another feature in the same body</source>
       <translation>Bogann an ghné roghnaithe i ndiaidh gné eile sa chorp céanna</translation>
     </message>
@@ -476,17 +476,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignMoveTip</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="657"/>
+      <location filename="../../CommandBody.cpp" line="669"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="658"/>
+      <location filename="../../CommandBody.cpp" line="670"/>
       <source>Set Tip</source>
       <translation>Socraigh Leid</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="659"/>
+      <location filename="../../CommandBody.cpp" line="671"/>
       <source>Moves the tip of the body to the selected feature</source>
       <translation>Bogann barr an choirp go dtí an ghné roghnaithe</translation>
     </message>
@@ -494,17 +494,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignMultiTransform</name>
     <message>
-      <location filename="../../Command.cpp" line="2741"/>
+      <location filename="../../Command.cpp" line="2751"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2742"/>
+      <location filename="../../Command.cpp" line="2752"/>
       <source>Multi-Transform</source>
       <translation>Il-Chlaochlú</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2743"/>
+      <location filename="../../Command.cpp" line="2753"/>
       <source>Applies multiple transformations to the selected features or active body</source>
       <translation>Cuireann sé ilchlaochluithe i bhfeidhm ar na gnéithe nó ar an gcorp gníomhach roghnaithe</translation>
     </message>
@@ -512,17 +512,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignNewSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="612"/>
+      <location filename="../../Command.cpp" line="613"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="613"/>
+      <location filename="../../Command.cpp" line="614"/>
       <source>New Sketch</source>
       <translation>Sceitse Nua</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="614"/>
+      <location filename="../../Command.cpp" line="615"/>
       <source>Creates a new sketch</source>
       <translation>Cruthaíonn sceitse nua</translation>
     </message>
@@ -530,17 +530,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignPad</name>
     <message>
-      <location filename="../../Command.cpp" line="1282"/>
+      <location filename="../../Command.cpp" line="1292"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1283"/>
+      <location filename="../../Command.cpp" line="1293"/>
       <source>Pad</source>
       <translation>Ceap</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1284"/>
+      <location filename="../../Command.cpp" line="1294"/>
       <source>Extrudes the selected sketch or profile and adds it to the body</source>
       <translation>Easbhrúitear an sceitse nó an phróifíl roghnaithe agus cuirtear leis an gcorp é</translation>
     </message>
@@ -548,17 +548,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignPlane</name>
     <message>
-      <location filename="../../Command.cpp" line="216"/>
+      <location filename="../../Command.cpp" line="217"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="217"/>
+      <location filename="../../Command.cpp" line="218"/>
       <source>Datum Plane</source>
       <translation>Plána Dáta</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="218"/>
+      <location filename="../../Command.cpp" line="219"/>
       <source>Creates a new datum plane</source>
       <translation>Cruthaíonn sé plána sonraí nua</translation>
     </message>
@@ -566,17 +566,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignPocket</name>
     <message>
-      <location filename="../../Command.cpp" line="1311"/>
+      <location filename="../../Command.cpp" line="1321"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1312"/>
+      <location filename="../../Command.cpp" line="1322"/>
       <source>Pocket</source>
       <translation>Póca</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1313"/>
+      <location filename="../../Command.cpp" line="1323"/>
       <source>Extrudes the selected sketch or profile and removes it from the body</source>
       <translation>Easbhrúitear an sceitse nó an phróifíl roghnaithe agus baintear den chorp é</translation>
     </message>
@@ -584,17 +584,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignPoint</name>
     <message>
-      <location filename="../../Command.cpp" line="276"/>
+      <location filename="../../Command.cpp" line="277"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="277"/>
+      <location filename="../../Command.cpp" line="278"/>
       <source>Datum Point</source>
       <translation>Pointe Sonraí</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="278"/>
+      <location filename="../../Command.cpp" line="279"/>
       <source>Creates a new datum point</source>
       <translation>Cruthaíonn pointe sonraí nua</translation>
     </message>
@@ -602,17 +602,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignPolarPattern</name>
     <message>
-      <location filename="../../Command.cpp" line="2636"/>
+      <location filename="../../Command.cpp" line="2646"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2637"/>
+      <location filename="../../Command.cpp" line="2647"/>
       <source>Polar Pattern</source>
       <translation>Patrún Polar</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2638"/>
+      <location filename="../../Command.cpp" line="2648"/>
       <source>Duplicates the selected features or the active body in a circular pattern</source>
       <translation>Déanann sé na gnéithe roghnaithe nó an corp gníomhach a dhúbailt i bpatrún ciorclach</translation>
     </message>
@@ -620,17 +620,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignRevolution</name>
     <message>
-      <location filename="../../Command.cpp" line="1385"/>
+      <location filename="../../Command.cpp" line="1395"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1386"/>
+      <location filename="../../Command.cpp" line="1396"/>
       <source>Revolve</source>
       <translation>Rothlaigh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1387"/>
+      <location filename="../../Command.cpp" line="1397"/>
       <source>Revolves the selected sketch or profile around a line or axis and adds it to the body</source>
       <translation>Casann sé an sceitse nó an phróifíl roghnaithe timpeall líne nó ais agus cuireann sé leis an gcorp é</translation>
     </message>
@@ -638,17 +638,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignScaled</name>
     <message>
-      <location filename="../../Command.cpp" line="2698"/>
+      <location filename="../../Command.cpp" line="2708"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2699"/>
+      <location filename="../../Command.cpp" line="2709"/>
       <source>Scale</source>
       <translation>Scála</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2700"/>
+      <location filename="../../Command.cpp" line="2710"/>
       <source>Scales the selected features or the active body</source>
       <translation>Scálaíonn sé na gnéithe roghnaithe nó an corp gníomhach</translation>
     </message>
@@ -656,17 +656,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignShapeBinder</name>
     <message>
-      <location filename="../../Command.cpp" line="340"/>
+      <location filename="../../Command.cpp" line="341"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="341"/>
+      <location filename="../../Command.cpp" line="342"/>
       <source>Shape Binder</source>
       <translation>Ceanglóir Cruthanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="342"/>
+      <location filename="../../Command.cpp" line="343"/>
       <source>Creates a new shape binder</source>
       <translation>Cruthaíonn ceanglóir cruthanna nua</translation>
     </message>
@@ -674,17 +674,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignSubShapeBinder</name>
     <message>
-      <location filename="../../Command.cpp" line="410"/>
+      <location filename="../../Command.cpp" line="411"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="411"/>
+      <location filename="../../Command.cpp" line="412"/>
       <source>Sub-Shape Binder</source>
       <translation>Ceanglóir Fo-Chruth</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="412"/>
+      <location filename="../../Command.cpp" line="413"/>
       <source>Creates a reference to geometry from one or more objects, allowing it to be used inside or outside a body. It tracks relative placements, supports multiple geometry types (solids, faces, edges, vertices), and can work with objects in the same or external documents.</source>
       <translation>Cruthaíonn sé tagairt do gheoiméadracht ó réad amháin nó níos mó, rud a ligeann dó a bheith in úsáid laistigh nó lasmuigh de chorp. Rianaíonn sé suíomhanna coibhneasta, tacaíonn sé le cineálacha geoiméadrachta iolracha (solaid, aghaidheanna, imill, buaicphointí), agus is féidir leis oibriú le réada sna doiciméid chéanna nó i ndoiciméid sheachtracha.</translation>
     </message>
@@ -692,17 +692,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignSubtractiveHelix</name>
     <message>
-      <location filename="../../Command.cpp" line="1799"/>
+      <location filename="../../Command.cpp" line="1809"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1800"/>
+      <location filename="../../Command.cpp" line="1810"/>
       <source>Subtractive Helix</source>
       <translation>Héilics Dealaitheach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1801"/>
+      <location filename="../../Command.cpp" line="1811"/>
       <source>Sweeps the selected sketch or profile along a helix and removes it from the body</source>
       <translation>Scuabann sé an sceitse nó an phróifíl roghnaithe feadh héilics agus baintear den chorp é</translation>
     </message>
@@ -710,17 +710,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignSubtractiveLoft</name>
     <message>
-      <location filename="../../Command.cpp" line="1667"/>
+      <location filename="../../Command.cpp" line="1677"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1668"/>
+      <location filename="../../Command.cpp" line="1678"/>
       <source>Subtractive Loft</source>
       <translation>Loft Dealaitheach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1670"/>
+      <location filename="../../Command.cpp" line="1680"/>
       <source>Lofts the selected sketch or profile through one or more sections and removes it from the body</source>
       <translation>Ardaíonn an sceitse nó an phróifíl roghnaithe trí chuid amháin nó níos mó agus baintear den chorp é</translation>
     </message>
@@ -728,17 +728,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignSubtractivePipe</name>
     <message>
-      <location filename="../../Command.cpp" line="1567"/>
+      <location filename="../../Command.cpp" line="1577"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1568"/>
+      <location filename="../../Command.cpp" line="1578"/>
       <source>Subtractive Pipe</source>
       <translation>Píopa Dealaitheach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1569"/>
+      <location filename="../../Command.cpp" line="1579"/>
       <source>Sweeps the selected sketch or profile along a path and removes it from the body</source>
       <translation>Scuabann sé an sceitse nó an phróifíl roghnaithe feadh cosáin agus baintear den chorp é</translation>
     </message>
@@ -746,17 +746,17 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>CmdPartDesignThickness</name>
     <message>
-      <location filename="../../Command.cpp" line="2230"/>
+      <location filename="../../Command.cpp" line="2240"/>
       <source>PartDesign</source>
       <translation>DearadhPáirteanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2231"/>
+      <location filename="../../Command.cpp" line="2241"/>
       <source>Thickness</source>
       <translation>Tiús</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2232"/>
+      <location filename="../../Command.cpp" line="2242"/>
       <source>Applies thickness and removes the selected faces</source>
       <translation>Cuireann sé tiús i bhfeidhm agus baintear na haghaidheanna roghnaithe</translation>
     </message>
@@ -880,32 +880,32 @@ ionas go seachnófar féin-trasnú.</translation>
   <context>
     <name>Command</name>
     <message>
-      <location filename="../../Command.cpp" line="362"/>
+      <location filename="../../Command.cpp" line="363"/>
       <source>Edit Shape Binder</source>
       <translation>Cuir Ceanglóir Cruthanna in Eagar</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="373"/>
+      <location filename="../../Command.cpp" line="374"/>
       <source>Create Shape Binder</source>
       <translation>Cruthaigh Ceanglóir Cruthanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="472"/>
+      <location filename="../../Command.cpp" line="473"/>
       <source>Create Sub-Shape Binder</source>
       <translation>Cruthaigh Ceanglóir Fo-Chrutha</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="542"/>
+      <location filename="../../Command.cpp" line="543"/>
       <source>Create Clone</source>
       <translation>Cruthaigh Clón</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1166"/>
+      <location filename="../../Command.cpp" line="1176"/>
       <source>Make Copy</source>
       <translation>Déan Cóip</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2796"/>
+      <location filename="../../Command.cpp" line="2806"/>
       <source>Convert to Multi-Transform feature</source>
       <translation>Tiontaigh go gné Il-Chlaochlaithe</translation>
     </message>
@@ -926,38 +926,38 @@ ionas go seachnófar féin-trasnú.</translation>
       <translation>Sceitse Nua</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2893"/>
+      <location filename="../../Command.cpp" line="2903"/>
       <source>Create Boolean</source>
       <translation>Cruthaigh Booleánach</translation>
     </message>
     <message>
+      <location filename="../../CommandBody.cpp" line="226"/>
       <location filename="../../DlgActiveBody.cpp" line="102"/>
-      <location filename="../../CommandBody.cpp" line="225"/>
       <source>Add a Body</source>
       <translation>Cuir Corp leis</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="528"/>
+      <location filename="../../CommandBody.cpp" line="540"/>
       <source>Migrate legacy Part Design features to bodies</source>
       <translation>Gnéithe Dearaidh Páirteanna Seanbhunaithe a aistriú chuig comhlachtaí</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="770"/>
+      <location filename="../../CommandBody.cpp" line="782"/>
       <source>Duplicate a Part Design object</source>
       <translation>Déan réad Dearaidh Páirte a Dhúbláil</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1115"/>
+      <location filename="../../CommandBody.cpp" line="1127"/>
       <source>Move a feature inside body</source>
       <translation>Bog gné laistigh den chorp</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="724"/>
+      <location filename="../../CommandBody.cpp" line="736"/>
       <source>Move tip to selected feature</source>
       <translation>Bog an leid chuig an ngné roghnaithe</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="929"/>
+      <location filename="../../CommandBody.cpp" line="941"/>
       <source>Move an object</source>
       <translation>Bog réad</translation>
     </message>
@@ -3493,12 +3493,12 @@ fad a thomhas feadh an treo shonraithe</translation>
   <context>
     <name>PartDesign_MoveFeature</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="911"/>
+      <location filename="../../CommandBody.cpp" line="923"/>
       <source>Select Body</source>
       <translation>Roghnaigh Comhlacht</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="912"/>
+      <location filename="../../CommandBody.cpp" line="924"/>
       <source>Select a body from the list</source>
       <translation>Roghnaigh corp ón liosta</translation>
     </message>
@@ -3506,27 +3506,27 @@ fad a thomhas feadh an treo shonraithe</translation>
   <context>
     <name>PartDesign_MoveFeatureInTree</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="1100"/>
+      <location filename="../../CommandBody.cpp" line="1112"/>
       <source>Move Feature After…</source>
       <translation>Bog Gné Tar éis…</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1101"/>
+      <location filename="../../CommandBody.cpp" line="1113"/>
       <source>Select a feature from the list</source>
       <translation>Roghnaigh gné ón liosta</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1188"/>
+      <location filename="../../CommandBody.cpp" line="1200"/>
       <source>Move Tip</source>
       <translation>Leid Bogtha</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1194"/>
+      <location filename="../../CommandBody.cpp" line="1206"/>
       <source>Set tip to last feature?</source>
       <translation>Socraigh an leid mar an ghné dheireanach?</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1189"/>
+      <location filename="../../CommandBody.cpp" line="1201"/>
       <source>The moved feature appears after the currently set tip.</source>
       <translation>Feictear an ghné bhogtha i ndiaidh an leid atá socraithe faoi láthair.</translation>
     </message>
@@ -3534,14 +3534,14 @@ fad a thomhas feadh an treo shonraithe</translation>
   <context>
     <name>QObject</name>
     <message>
-      <location filename="../../Command.cpp" line="174"/>
+      <location filename="../../Command.cpp" line="175"/>
       <source>There are no attachment modes that fit selected objects. Select something else.</source>
       <translation>Níl aon mhodhanna ceangail ann a oireann do na rudaí roghnaithe. Roghnaigh rud éigin eile.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="187"/>
-      <location filename="../../Command.cpp" line="195"/>
-      <location filename="../../Command.cpp" line="202"/>
+      <location filename="../../Command.cpp" line="188"/>
+      <location filename="../../Command.cpp" line="196"/>
+      <location filename="../../Command.cpp" line="203"/>
       <source>Error</source>
       <translation>Earráid</translation>
     </message>
@@ -3586,305 +3586,305 @@ fad a thomhas feadh an treo shonraithe</translation>
       <translation>Níl aon eitleáin bhailí sa cháipéis seo</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
-      <location filename="../../SketchWorkflow.cpp" line="778"/>
-      <location filename="../../ViewProvider.cpp" line="164"/>
-      <location filename="../../Command.cpp" line="1194"/>
       <location filename="../../ViewProviderDatum.cpp" line="259"/>
+      <location filename="../../ViewProvider.cpp" line="170"/>
+      <location filename="../../Command.cpp" line="1204"/>
+      <location filename="../../SketchWorkflow.cpp" line="778"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <source>A dialog is already open in the task panel</source>
       <translation>Tá dialóg oscailte cheana féin sa phainéal tascanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1048"/>
+      <location filename="../../Command.cpp" line="1049"/>
       <source>Cannot use this command as there is no solid to subtract from.</source>
       <translation>Ní féidir an t-ordú seo a úsáid mar níl aon solad ann le baint uaidh.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1051"/>
+      <location filename="../../Command.cpp" line="1052"/>
       <source>Ensure that the body contains a feature before attempting a subtractive command.</source>
       <translation>Cinntigh go bhfuil gné sa chorp sula ndéanann tú iarracht ordú dealaitheach a úsáid.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1075"/>
+      <location filename="../../Command.cpp" line="1076"/>
       <source>Cannot use selected object. Selected object must belong to the active body</source>
       <translation>Ní féidir an réad roghnaithe a úsáid. Caithfidh an réad roghnaithe a bheith mar chuid den chorp gníomhach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="188"/>
+      <location filename="../../Command.cpp" line="189"/>
       <source>There is no active body. Please activate a body before inserting a datum entity.</source>
       <translation>Níl aon chorp gníomhach ann. Gníomhachtaigh corp le do thoil sula gcuirtear eintiteas sonraí isteach.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="173"/>
+      <location filename="../../Command.cpp" line="174"/>
       <source>Invalid Selection</source>
       <translation>Rogha Neamhbhailí</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="500"/>
+      <location filename="../../Command.cpp" line="501"/>
       <source>Sub-shape binder</source>
       <translation>Ceanglóir fo-chrutha</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1107"/>
+      <location filename="../../Command.cpp" line="1108"/>
       <source>No sketch to work on</source>
       <translation>Gan aon sceitse le hobair air</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1108"/>
+      <location filename="../../Command.cpp" line="1109"/>
       <source>No sketch is available in the document</source>
       <translation>Níl aon sceitse ar fáil sa doiciméad</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2085"/>
-      <location filename="../../Command.cpp" line="2113"/>
+      <location filename="../../Command.cpp" line="2095"/>
+      <location filename="../../Command.cpp" line="2123"/>
       <source>Wrong Selection</source>
       <translation>Rogha Mícheart</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2086"/>
+      <location filename="../../Command.cpp" line="2096"/>
       <source>Select faces from a single body</source>
       <translation>Roghnaigh aghaidheanna ó chorp amháin</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2093"/>
+      <location filename="../../Command.cpp" line="2103"/>
       <source>Selection Outside Active Body</source>
       <translation>Roghnú Lasmuigh den Chomhlacht Gníomhach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2094"/>
+      <location filename="../../Command.cpp" line="2104"/>
       <source>Select faces from the active body</source>
       <translation>Roghnaigh aghaidheanna ón gcorp gníomhach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2102"/>
+      <location filename="../../Command.cpp" line="2112"/>
       <source>Wrong Object Type</source>
       <translation>Cineál Réada Mícheart</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2103"/>
-      <location filename="../../Command.cpp" line="2114"/>
+      <location filename="../../Command.cpp" line="2113"/>
+      <location filename="../../Command.cpp" line="2124"/>
       <source>Defeaturing works only on faces</source>
       <translation>Ní oibríonn an scriosadh ach ar aghaidheanna</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2336"/>
+      <location filename="../../Command.cpp" line="2346"/>
       <source>Select only one feature in an active body.</source>
       <translation>Roghnaigh gné amháin i gcorp gníomhach.</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
-      <location filename="../../SketchWorkflow.cpp" line="779"/>
-      <location filename="../../ViewProvider.cpp" line="165"/>
-      <location filename="../../Command.cpp" line="1195"/>
       <location filename="../../ViewProviderDatum.cpp" line="260"/>
+      <location filename="../../ViewProvider.cpp" line="171"/>
+      <location filename="../../Command.cpp" line="1205"/>
+      <location filename="../../SketchWorkflow.cpp" line="779"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <source>Close this dialog?</source>
       <translation>An bhfuil tú ag iarraidh an dialóg seo a dhúnadh?</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1876"/>
-      <location filename="../../Command.cpp" line="1911"/>
+      <location filename="../../Command.cpp" line="1886"/>
+      <location filename="../../Command.cpp" line="1921"/>
       <source>Wrong selection</source>
       <translation>Rogha mícheart</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1877"/>
+      <location filename="../../Command.cpp" line="1887"/>
       <source>Select an edge, face, or body from a single body.</source>
       <translation>Roghnaigh imeall, aghaidh, nó corp ó chorp amháin.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1884"/>
-      <location filename="../../Command.cpp" line="2335"/>
+      <location filename="../../Command.cpp" line="1894"/>
+      <location filename="../../Command.cpp" line="2345"/>
       <source>Selection is not in the active body</source>
       <translation>Níl an roghnú sa chorp gníomhach</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1912"/>
+      <location filename="../../Command.cpp" line="1922"/>
       <source>Shape of the selected part is empty</source>
       <translation>Tá cruth na coda roghnaithe folamh</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1885"/>
+      <location filename="../../Command.cpp" line="1895"/>
       <source>Select an edge, face, or body from an active body.</source>
       <translation>Roghnaigh imeall, aghaidh, nó corp ó chorp gníomhach.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1078"/>
+      <location filename="../../Command.cpp" line="1079"/>
       <source>Consider using a shape binder or a base feature to reference external geometry in a body</source>
       <translation>Smaoinigh ar úsáid a bhaint as ceanglóir cruthanna nó gné bhunúsach chun tagairt a dhéanamh do gheoiméadracht sheachtrach i gcorp</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1898"/>
+      <location filename="../../Command.cpp" line="1908"/>
       <source>Wrong object type</source>
       <translation>Cineál réada mícheart</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1899"/>
+      <location filename="../../Command.cpp" line="1909"/>
       <source>%1 works only on parts.</source>
       <translation>Ní oibríonn %1 ach ar chodanna.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="90"/>
+      <location filename="../../CommandBody.cpp" line="91"/>
       <source>Part creation failed</source>
       <translation>Theip ar chruthú páirte</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="91"/>
+      <location filename="../../CommandBody.cpp" line="92"/>
       <source>Failed to create a part object.</source>
       <translation>Theip ar chruthú réad páirte.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="139"/>
-      <location filename="../../CommandBody.cpp" line="147"/>
-      <location filename="../../CommandBody.cpp" line="166"/>
-      <location filename="../../CommandBody.cpp" line="218"/>
+      <location filename="../../CommandBody.cpp" line="140"/>
+      <location filename="../../CommandBody.cpp" line="148"/>
+      <location filename="../../CommandBody.cpp" line="167"/>
+      <location filename="../../CommandBody.cpp" line="219"/>
       <source>Bad base feature</source>
       <translation>Drochghné bhunúsach</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="140"/>
+      <location filename="../../CommandBody.cpp" line="141"/>
       <source>A body cannot be based on a Part Design feature.</source>
       <translation>Ní féidir corp a bhunú ar ghné Dearaidh Cuid.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="148"/>
+      <location filename="../../CommandBody.cpp" line="149"/>
       <source>%1 already belongs to a body and cannot be used as a base feature for another body.</source>
       <translation>Tá %1 i gcorp cheana féin agus ní féidir é a úsáid mar ghné bhunúsach do chorp eile.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="185"/>
+      <location filename="../../CommandBody.cpp" line="186"/>
       <source>The selected shape consists of multiple solids.
 This may lead to unexpected results.</source>
       <translation>Tá roinnt solad sa chruth roghnaithe.
 D’fhéadfadh torthaí gan choinne a bheith mar thoradh air seo.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="191"/>
+      <location filename="../../CommandBody.cpp" line="192"/>
       <source>The selected shape consists of multiple shells.
 This may lead to unexpected results.</source>
       <translation>Tá roinnt sliogán sa chruth roghnaithe. D’fhéadfadh torthaí
 gan choinne a bheith mar thoradh air seo.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="197"/>
+      <location filename="../../CommandBody.cpp" line="198"/>
       <source>The selected shape consists of only a shell.
 This may lead to unexpected results.</source>
       <translation>Níl sa chruth roghnaithe ach sliogán. D’fhéadfadh torthaí gan choinne a bheith mar thoradh air seo.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="203"/>
+      <location filename="../../CommandBody.cpp" line="204"/>
       <source>The selected shape consists of multiple solids or shells.
 This may lead to unexpected results.</source>
       <translation>Tá roinnt solad nó sliogán sa chruth roghnaithe.
 D’fhéadfadh torthaí gan choinne a bheith mar thoradh air seo.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="210"/>
+      <location filename="../../CommandBody.cpp" line="211"/>
       <source>Base feature</source>
       <translation>Gné bhunúsach</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="219"/>
+      <location filename="../../CommandBody.cpp" line="220"/>
       <source>Body may be based on no more than one feature.</source>
       <translation>Ní fhéadfaidh corp a bheith bunaithe ar níos mó ná gné amháin.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="234"/>
+      <location filename="../../CommandBody.cpp" line="235"/>
       <source>Body</source>
       <translation>Corp</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="427"/>
+      <location filename="../../CommandBody.cpp" line="439"/>
       <source>Nothing to migrate</source>
       <translation>Ní rud ar bith le himirce</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="616"/>
+      <location filename="../../CommandBody.cpp" line="628"/>
       <source>Edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</source>
       <translation>Cuir '%1' in eagar agus athshainigh é chun eitleán Bonn nó Dáta a úsáid mar an eitleán sceitse.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="691"/>
+      <location filename="../../CommandBody.cpp" line="703"/>
       <source>Select exactly one Part Design feature or a body.</source>
       <translation>Roghnaigh gné amháin nó corp de Dhearadh Cuid go díreach.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="699"/>
+      <location filename="../../CommandBody.cpp" line="711"/>
       <source>Could not determine a body for the selected feature '%s'.</source>
       <translation>Níorbh fhéidir corp a chinneadh don ghné roghnaithe '%s'.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="880"/>
+      <location filename="../../CommandBody.cpp" line="892"/>
       <source>Only features of a single source body can be moved</source>
       <translation>Ní féidir ach gnéithe de chorp foinse amháin a bhogadh</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="615"/>
+      <location filename="../../CommandBody.cpp" line="627"/>
       <source>Sketch plane cannot be migrated</source>
       <translation>Ní féidir an plána sceitse a aistriú</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="167"/>
+      <location filename="../../CommandBody.cpp" line="168"/>
       <source>Base feature (%1) has an empty shape.</source>
       <translation>Tá cruth folamh ar an ngné bhunúsach (%1).</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="428"/>
+      <location filename="../../CommandBody.cpp" line="440"/>
       <source>No Part Design features without body found Nothing to migrate.</source>
       <translation>Gan Gnéithe Dearaidh Cuid gan chorp aimsithe. Ní raibh aon rud le haistriú.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="690"/>
-      <location filename="../../CommandBody.cpp" line="698"/>
-      <location filename="../../CommandBody.cpp" line="712"/>
-      <location filename="../../CommandBody.cpp" line="1066"/>
-      <location filename="../../CommandBody.cpp" line="1076"/>
+      <location filename="../../CommandBody.cpp" line="702"/>
+      <location filename="../../CommandBody.cpp" line="710"/>
+      <location filename="../../CommandBody.cpp" line="724"/>
+      <location filename="../../CommandBody.cpp" line="1078"/>
+      <location filename="../../CommandBody.cpp" line="1088"/>
       <source>Selection error</source>
       <translation>Earráid roghnúcháin</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="713"/>
+      <location filename="../../CommandBody.cpp" line="725"/>
       <source>Only a solid feature can be the tip of a body.</source>
       <translation>Ní féidir ach le gné sholadach a bheith ina bharr coirp.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="849"/>
-      <location filename="../../CommandBody.cpp" line="879"/>
-      <location filename="../../CommandBody.cpp" line="897"/>
+      <location filename="../../CommandBody.cpp" line="861"/>
+      <location filename="../../CommandBody.cpp" line="891"/>
+      <location filename="../../CommandBody.cpp" line="909"/>
       <source>Features cannot be moved</source>
       <translation>Ní féidir gnéithe a bhogadh</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="850"/>
+      <location filename="../../CommandBody.cpp" line="862"/>
       <source>Some of the selected features have dependencies in the source body</source>
       <translation>Tá spleáchais ag cuid de na gnéithe roghnaithe i gcorp an fhoinse</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="898"/>
+      <location filename="../../CommandBody.cpp" line="910"/>
       <source>There are no other bodies to move to</source>
       <translation>Níl aon choirp eile le bogadh chucu</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1067"/>
+      <location filename="../../CommandBody.cpp" line="1079"/>
       <source>Impossible to move the base feature of a body.</source>
       <translation>Dodhéanta gné bhunúsach coirp a bhogadh.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1077"/>
+      <location filename="../../CommandBody.cpp" line="1089"/>
       <source>Select one or more features from the same body.</source>
       <translation>Roghnaigh gné amháin nó níos mó ón gcorp céanna.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1092"/>
+      <location filename="../../CommandBody.cpp" line="1104"/>
       <source>Beginning of the body</source>
       <translation>Tús an choirp</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1173"/>
+      <location filename="../../CommandBody.cpp" line="1185"/>
       <source>Dependency violation</source>
       <translation>Sárú spleáchais</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1174"/>
+      <location filename="../../CommandBody.cpp" line="1186"/>
       <source>Early feature must not depend on later feature.
 
 </source>
@@ -3903,14 +3903,14 @@ D’fhéadfadh torthaí gan choinne a bheith mar thoradh air seo.</translation>
       <translation>Ní féidir gné dhealúch a chruthú gan ghné bhunúsach a bheith ar fáil</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="519"/>
       <location filename="../../TaskRevolutionParameters.cpp" line="299"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="519"/>
       <source>Vertical sketch axis</source>
       <translation>Ais sceitse ingearach</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="525"/>
       <location filename="../../TaskRevolutionParameters.cpp" line="300"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="525"/>
       <source>Horizontal sketch axis</source>
       <translation>Ais sceitse cothrománach</translation>
     </message>
@@ -3964,10 +3964,10 @@ I gcás doiciméad oidhreachta nach bhfuil corp ag réada Dearaidh Cuid iontu, b
       <translation>Chun an ghné seo a úsáid ní mór di a bheith bainteach le réad páirteach sa doiciméad.</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
-      <location filename="../../ViewProviderDressUp.cpp" line="71"/>
       <location filename="../../ViewProvider.cpp" line="121"/>
+      <location filename="../../ViewProviderDressUp.cpp" line="71"/>
       <location filename="../../ViewProviderTransformed.cpp" line="68"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
       <source>Edit %1</source>
       <translation>Cuir %1 in Eagar</translation>
     </message>
@@ -4960,20 +4960,20 @@ os cionn 90: ga poill níos mó ag an mbun</translation>
       <location filename="../../../App/FeaturePipe.cpp" line="529"/>
       <location filename="../../../App/FeaturePipe.cpp" line="554"/>
       <location filename="../../../App/FeaturePipe.cpp" line="572"/>
-      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
-      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
-      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
+      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
       <location filename="../../../App/FeatureHelix.cpp" line="419"/>
       <location filename="../../../App/FeatureHelix.cpp" line="435"/>
       <location filename="../../../App/FeatureHelix.cpp" line="453"/>
-      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
-      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
       <location filename="../../../App/FeatureLoft.cpp" line="387"/>
       <location filename="../../../App/FeatureLoft.cpp" line="422"/>
       <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
+      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureHole.cpp" line="2142"/>
       <source>Result has multiple solids: enable 'Allow Compound' in the active body.</source>
       <translation>Tá il-sholaid sa toradh: cumasaigh 'Ceadaigh Comhdhúil' sa chorp gníomhach.</translation>
     </message>
@@ -5009,9 +5009,9 @@ os cionn 90: ga poill níos mó ag an mbun</translation>
     </message>
     <message>
       <location filename="../../../App/FeaturePipe.cpp" line="564"/>
-      <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
-      <location filename="../../../App/FeatureHelix.cpp" line="445"/>
       <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
+      <location filename="../../../App/FeatureHelix.cpp" line="445"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
       <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <source>Resulting shape is not a solid</source>
       <translation>Ní cruth soladach é an cruth a eascraíonn as</translation>
@@ -5022,8 +5022,8 @@ os cionn 90: ga poill níos mó ag an mbun</translation>
       <translation>Theip ar chamfer a chruthú</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureFillet.cpp" line="122"/>
       <location filename="../../../App/FeatureDraft.cpp" line="330"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="122"/>
       <source>Resulting shape is null</source>
       <translation>Is nialasach an cruth mar thoradh air sin</translation>
     </message>
@@ -5088,8 +5088,8 @@ os cionn 90: ga poill níos mó ag an mbun</translation>
       <translation>Theip ar an gcruthú mar go bhfuil an treo ortagónach le veicteoir gnáth an sceitse</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureExtrude.cpp" line="528"/>
       <location filename="../../../App/FeatureRevolved.cpp" line="298"/>
+      <location filename="../../../App/FeatureExtrude.cpp" line="528"/>
       <source>Creating a face from sketch failed</source>
       <translation>Theip ar aghaidh a chruthú ó sceitse</translation>
     </message>
@@ -5658,12 +5658,12 @@ Ní cheadaítear eintitis sceitse nó il-aghaidheanna a thrasnaíonn a chéile i
   <context>
     <name>CmdPartDesignCompDatums</name>
     <message>
-      <location filename="../../Command.cpp" line="2940"/>
+      <location filename="../../Command.cpp" line="2950"/>
       <source>Create Datum</source>
       <translation>Cruthaigh Dáta</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2941"/>
+      <location filename="../../Command.cpp" line="2951"/>
       <source>Creates a datum object or local coordinate system</source>
       <translation>Cruthaíonn réad sonraí nó córas comhordanáidí áitiúil</translation>
     </message>
@@ -5671,12 +5671,12 @@ Ní cheadaítear eintitis sceitse nó il-aghaidheanna a thrasnaíonn a chéile i
   <context>
     <name>CmdPartDesignCompSketches</name>
     <message>
-      <location filename="../../Command.cpp" line="2975"/>
+      <location filename="../../Command.cpp" line="2985"/>
       <source>Create Datum</source>
       <translation>Cruthaigh Dáta</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2976"/>
+      <location filename="../../Command.cpp" line="2986"/>
       <source>Creates a datum object or local coordinate system</source>
       <translation>Cruthaíonn réad sonraí nó córas comhordanáidí áitiúil</translation>
     </message>
@@ -5959,112 +5959,6 @@ Ní cheadaítear eintitis sceitse nó il-aghaidheanna a thrasnaíonn a chéile i
     </message>
   </context>
   <context>
-    <name>PartDesignGui::ViewProviderCircularPattern</name>
-    <message>
-      <location filename="../../ViewProviderCircularPattern.h" line="18"/>
-      <source>Circular Pattern Parameters</source>
-      <translation>Paraiméadair na Patrúin Chiorclaigh</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
-      <source>Edit Circular Pattern</source>
-      <translation>Cuir Patrún Ciorclach in Eagar</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderDefeaturing</name>
-    <message>
-      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
-      <source>Defeaturing Parameters</source>
-      <translation>Paraiméadair a Shárú</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderPathPattern</name>
-    <message>
-      <location filename="../../ViewProviderPathPattern.h" line="18"/>
-      <source>Path Pattern Parameters</source>
-      <translation>Paraiméadair Phatrún Conaire</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
-      <source>Edit Path Pattern</source>
-      <translation>Cuir Patrún Conaire in Eagar</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignDefeaturing</name>
-    <message>
-      <location filename="../../Command.cpp" line="2132"/>
-      <source>PartDesign</source>
-      <translation>DearadhPáirteanna</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2133"/>
-      <source>Defeaturing</source>
-      <translation>Ag ruaigeadh</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2134"/>
-      <source>Removes selected faces from a solid</source>
-      <translation>Baintear aghaidheanna roghnaithe as soladach</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignCircularPattern</name>
-    <message>
-      <location filename="../../Command.cpp" line="2489"/>
-      <source>PartDesign</source>
-      <translation>DearadhPáirteanna</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2490"/>
-      <source>Circular Pattern</source>
-      <translation>Patrún Ciorclach</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2491"/>
-      <source>Duplicates the selected features or the active body in concentric circular patterns</source>
-      <translation>Déanann sé cóipeanna de na gnéithe roghnaithe nó den chorp gníomhach i bpatrúin chiorclacha chomhlárnacha</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignPathPattern</name>
-    <message>
-      <location filename="../../Command.cpp" line="2556"/>
-      <source>PartDesign</source>
-      <translation>DearadhPáirteanna</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2557"/>
-      <source>Path Pattern</source>
-      <translation>Patrún Cosáin</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2558"/>
-      <source>Duplicates the selected features or the active body along a path</source>
-      <translation>Déanann sé cóipeanna de na gnéithe roghnaithe nó den chorp gníomhach feadh conaire</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignPointPattern</name>
-    <message>
-      <location filename="../../Command.cpp" line="2596"/>
-      <source>PartDesign</source>
-      <translation>DearadhPáirteanna</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2597"/>
-      <source>Point Pattern</source>
-      <translation>Patrún Pointí</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2598"/>
-      <source>Duplicates the selected features or the active body at points from a shape</source>
-      <translation>Déanann sé cóipeanna de na gnéithe roghnaithe nó den chorp gníomhach ag pointí ar chruth</translation>
-    </message>
-  </context>
-  <context>
     <name>PartDesignGui::ViewProviderPointPattern</name>
     <message>
       <location filename="../../ViewProviderPointPattern.h" line="18"/>
@@ -6078,6 +5972,19 @@ Ní cheadaítear eintitis sceitse nó il-aghaidheanna a thrasnaíonn a chéile i
     </message>
   </context>
   <context>
+    <name>PartDesignGui::ViewProviderPathPattern</name>
+    <message>
+      <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
+      <source>Edit Path Pattern</source>
+      <translation>Cuir Patrún Conaire in Eagar</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPathPattern.h" line="18"/>
+      <source>Path Pattern Parameters</source>
+      <translation>Paraiméadair Phatrún Conaire</translation>
+    </message>
+  </context>
+  <context>
     <name>BooleanToolSelection</name>
     <message>
       <location filename="../../TaskBooleanParameters.cpp" line="83"/>
@@ -6086,11 +5993,96 @@ Ní cheadaítear eintitis sceitse nó il-aghaidheanna a thrasnaíonn a chéile i
     </message>
   </context>
   <context>
-    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <name>CmdPartDesignDefeaturing</name>
     <message>
-      <location filename="../../TaskShapeBinder.cpp" line="443"/>
-      <source>Input Error</source>
-      <translation>Earráid Ionchuir</translation>
+      <location filename="../../Command.cpp" line="2142"/>
+      <source>PartDesign</source>
+      <translation>DearadhPáirteanna</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2143"/>
+      <source>Defeaturing</source>
+      <translation>Ag ruaigeadh</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2144"/>
+      <source>Removes selected faces from a solid</source>
+      <translation>Baintear aghaidheanna roghnaithe as soladach</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignCircularPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2499"/>
+      <source>PartDesign</source>
+      <translation>DearadhPáirteanna</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2500"/>
+      <source>Circular Pattern</source>
+      <translation>Patrún Ciorclach</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2501"/>
+      <source>Duplicates the selected features or the active body in concentric circular patterns</source>
+      <translation>Déanann sé cóipeanna de na gnéithe roghnaithe nó den chorp gníomhach i bpatrúin chiorclacha chomhlárnacha</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignPathPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2566"/>
+      <source>PartDesign</source>
+      <translation>DearadhPáirteanna</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2567"/>
+      <source>Path Pattern</source>
+      <translation>Patrún Cosáin</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2568"/>
+      <source>Duplicates the selected features or the active body along a path</source>
+      <translation>Déanann sé cóipeanna de na gnéithe roghnaithe nó den chorp gníomhach feadh conaire</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignPointPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2606"/>
+      <source>PartDesign</source>
+      <translation>DearadhPáirteanna</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2607"/>
+      <source>Point Pattern</source>
+      <translation>Patrún Pointí</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2608"/>
+      <source>Duplicates the selected features or the active body at points from a shape</source>
+      <translation>Déanann sé cóipeanna de na gnéithe roghnaithe nó den chorp gníomhach ag pointí ar chruth</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderCircularPattern</name>
+    <message>
+      <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
+      <source>Edit Circular Pattern</source>
+      <translation>Cuir Patrún Ciorclach in Eagar</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderCircularPattern.h" line="18"/>
+      <source>Circular Pattern Parameters</source>
+      <translation>Paraiméadair na Patrúin Chiorclaigh</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderDefeaturing</name>
+    <message>
+      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
+      <source>Defeaturing Parameters</source>
+      <translation>Paraiméadair a Shárú</translation>
     </message>
   </context>
   <context>
@@ -6116,6 +6108,14 @@ Adjust the parameters and try again.</source>
       <translation>Níorbh fhéidir an ghné a chruthú leis na paraiméadair tugtha.
 B’fhéidir go bhfuil an geoiméadracht neamhbhailí nó go bhfuil na paraiméadair neamh-chomhoiriúnach.
 Coigeartaigh na paraiméadair agus déan iarracht arís.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="443"/>
+      <source>Input Error</source>
+      <translation>Earráid Ionchuir</translation>
     </message>
   </context>
 </TS>

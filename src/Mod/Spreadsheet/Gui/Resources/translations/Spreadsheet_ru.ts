@@ -160,7 +160,7 @@
     <message>
       <location filename="../../Command.cpp" line="190"/>
       <source>Imports a CSV file into a new spreadsheet</source>
-      <translation>Импортирует CSV файл в новую электронную таблицу</translation>
+      <translation>Импортирует CSV-файл в новую электронную таблицу</translation>
     </message>
   </context>
   <context>
@@ -209,7 +209,7 @@
     <message>
       <location filename="../../Command.cpp" line="124"/>
       <source>Sp&amp;lit Cell</source>
-      <translation>&amp;Разделить ячейки</translation>
+      <translation>&amp;Разделить ячейку</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="125"/>
@@ -232,7 +232,7 @@
     <message>
       <location filename="../../Command.cpp" line="639"/>
       <source>Sets the text in the selected cells bold</source>
-      <translation>Форматирует текст в выделенных ячейках жирным шрифтом</translation>
+      <translation>Выделяет текст в выбранных ячейках полужирным шрифтом</translation>
     </message>
   </context>
   <context>
@@ -369,7 +369,7 @@
     <message>
       <location filename="../../Workbench.cpp" line="206"/>
       <source>Clear text color</source>
-      <translation>Очистить цвет текста</translation>
+      <translation>Сбросить цвет текста</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="243"/>
@@ -379,22 +379,22 @@
     <message>
       <location filename="../../Workbench.cpp" line="283"/>
       <source>Clear background color</source>
-      <translation>Очистить цвет фона</translation>
+      <translation>Сбросить цвет фона</translation>
     </message>
     <message>
       <location filename="../../SheetTableView.cpp" line="327"/>
       <source>Insert Rows</source>
-      <translation>Вставка строк</translation>
+      <translation>Вставить строки</translation>
     </message>
     <message>
       <location filename="../../SheetTableView.cpp" line="354"/>
       <source>Remove Rows</source>
-      <translation>Удаление строк</translation>
+      <translation>Удалить строки</translation>
     </message>
     <message>
       <location filename="../../SheetTableView.cpp" line="340"/>
       <source>Insert Columns</source>
-      <translation>Вставка столбцов</translation>
+      <translation>Вставить столбцы</translation>
     </message>
     <message>
       <location filename="../../SheetTableView.cpp" line="226"/>
@@ -410,7 +410,7 @@
       <location filename="../../SheetTableView.cpp" line="582"/>
       <location filename="../../SpreadsheetView.cpp" line="179"/>
       <source>Clear Cells</source>
-      <translation>Очистка ячеек</translation>
+      <translation>Очистить ячейки</translation>
     </message>
     <message>
       <location filename="../../DlgBindSheet.cpp" line="243"/>
@@ -477,16 +477,16 @@ The expression must evaluate to a string of some cell address.</source>
     <message>
       <location filename="../../DlgBindSheet.ui" line="69"/>
       <source>To cells</source>
-      <translation>С ячейками</translation>
+      <translation>К ячейкам</translation>
     </message>
     <message>
       <location filename="../../DlgBindSheet.ui" line="97"/>
       <source>End cell address to bind to.
 Type '=' to use an expression.
 The expression must evaluate to a string of some cell address.</source>
-      <translation>Адрес последней ячейки, к которой осуществляется привязка.
-Используйте '=', если хотите использовать формулу.
-Формула должна возвращать строчный параметр с адресом ячейки.</translation>
+      <translation>Адрес конечной ячейки для привязки.
+Введите '=' для использования выражения.
+Выражение должно возвращать строку с адресом ячейки.</translation>
     </message>
     <message>
       <location filename="../../DlgBindSheet.ui" line="110"/>
@@ -599,7 +599,7 @@ switch the design configuration. The property will be created if not exist.</sou
     <message>
       <location filename="../../DlgSheetConf.ui" line="79"/>
       <source>Optional property group name</source>
-      <translation>Необязательное название группы свойства</translation>
+      <translation>Необязательное имя группы свойств</translation>
     </message>
     <message>
       <location filename="../../DlgSheetConf.ui" line="86"/>
@@ -739,8 +739,8 @@ switch the design configuration. The property will be created if not exist.</sou
       <location filename="../../PropertiesDialog.cpp" line="47"/>
       <source>Allows referring to a cell by an alias name, for example
 Spreadsheet.my_alias_name instead of Spreadsheet.B1</source>
-      <translation type="unfinished">Allows referring to a cell by an alias name, for example
-Spreadsheet.my_alias_name instead of Spreadsheet.B1</translation>
+      <translation>Позволяет ссылаться на ячейку по псевдониму, например
+Spreadsheet.my_alias_name вместо Spreadsheet.B1</translation>
     </message>
   </context>
   <context>
@@ -944,14 +944,14 @@ Spreadsheet.my_alias_name вместо Spreadsheet.B1</translation>
     <message>
       <location filename="../../DlgBindSheet.cpp" line="231"/>
       <source>Bind Cells</source>
-      <translation>Связать ячейки</translation>
+      <translation>Привязать ячейки</translation>
     </message>
     <message>
       <location filename="../../DlgBindSheet.cpp" line="232"/>
       <source>Source and target cell count mismatch. Partial binding may still work.
 
 Continue?</source>
-      <translation>Несоответствие количества исходных и целевых ячеек. Частичное связывание может всё ещё работать.
+      <translation>Количество исходных и целевых ячеек не совпадает. Частичная привязка всё ещё возможна.
 
 Продолжить?</translation>
     </message>
@@ -1094,13 +1094,13 @@ Defaults to: %V = %A
         <numerusform>Вставить %n несмежную строку</numerusform>
         <numerusform>Вставить %n несмежные строки</numerusform>
         <numerusform>Вставить %n несмежных строк</numerusform>
-        <numerusform>Вставить %n несмежных строк</numerusform>
+        <numerusform>Вставить %n несмежной строки</numerusform>
       </translation>
     </message>
     <message>
       <location filename="../../SheetTableView.cpp" line="152"/>
       <source>Remove Rows</source>
-      <translation>Удаление строк</translation>
+      <translation>Удалить строки</translation>
     </message>
     <message numerus="yes">
       <location filename="../../SheetTableView.cpp" line="169"/>
@@ -1109,7 +1109,7 @@ Defaults to: %V = %A
         <numerusform>Вставить %n несмежный столбец</numerusform>
         <numerusform>Вставить %n несмежных столбца</numerusform>
         <numerusform>Вставить %n несмежных столбцов</numerusform>
-        <numerusform>Вставить %n несмежных столбцов</numerusform>
+        <numerusform>Вставить %n несмежного столбца</numerusform>
       </translation>
     </message>
     <message>
@@ -1141,7 +1141,7 @@ Defaults to: %V = %A
         <numerusform>Вставить %n строку сверху</numerusform>
         <numerusform>Вставить %n строки сверху</numerusform>
         <numerusform>Вставить %n строк сверху</numerusform>
-        <numerusform>Вставить %n строк сверху</numerusform>
+        <numerusform>Вставить %n строки сверху</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -1151,7 +1151,7 @@ Defaults to: %V = %A
         <numerusform>Вставить %n строку снизу</numerusform>
         <numerusform>Вставить %n строки снизу</numerusform>
         <numerusform>Вставить %n строк снизу</numerusform>
-        <numerusform>Вставить %n строк снизу</numerusform>
+        <numerusform>Вставить %n строки снизу</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -1161,7 +1161,7 @@ Defaults to: %V = %A
         <numerusform>Вставить %n столбец слева</numerusform>
         <numerusform>Вставить %n столбца слева</numerusform>
         <numerusform>Вставить %n столбцов слева</numerusform>
-        <numerusform>Вставить %n столбцов слева</numerusform>
+        <numerusform>Вставить %n столбца слева</numerusform>
       </translation>
     </message>
     <message numerus="yes">
@@ -1171,7 +1171,7 @@ Defaults to: %V = %A
         <numerusform>Вставить %n столбец справа</numerusform>
         <numerusform>Вставить %n столбца справа</numerusform>
         <numerusform>Вставить %n столбцов справа</numerusform>
-        <numerusform>Вставить %n столбцов справа</numerusform>
+        <numerusform>Вставить %n столбца справа</numerusform>
       </translation>
     </message>
     <message>
@@ -1270,7 +1270,7 @@ Defaults to: %V = %A
     <message>
       <location filename="../../ZoomableView.cpp" line="118"/>
       <source>Zoom Level</source>
-      <translation>Уровень масштабирования</translation>
+      <translation>Масштаб</translation>
     </message>
   </context>
   <context>
@@ -1283,7 +1283,7 @@ Defaults to: %V = %A
     <message>
       <location filename="../../DlgSheetConf.cpp" line="430"/>
       <source>Unsetup Configuration Table</source>
-      <translation>Удалить таблицу конфигурации</translation>
+      <translation>Отключить таблицу конфигурации</translation>
     </message>
   </context>
   <context>
@@ -1291,22 +1291,22 @@ Defaults to: %V = %A
     <message>
       <location filename="../../PropertiesDialog.cpp" line="342"/>
       <source>Alias conflicts with a reserved unit token used by expressions</source>
-      <translation type="unfinished">Alias conflicts with a reserved unit token used by expressions</translation>
+      <translation>Псевдоним конфликтует с зарезервированным обозначением единицы измерения в выражениях</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="343"/>
       <source>Invalid: reserved unit token</source>
-      <translation type="unfinished">Invalid: reserved unit token</translation>
+      <translation>Недопустимо: зарезервированное обозначение единицы измерения</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="346"/>
       <source>Alias conflicts with a reserved constant token used by expressions</source>
-      <translation type="unfinished">Alias conflicts with a reserved constant token used by expressions</translation>
+      <translation>Псевдоним конфликтует с зарезервированным обозначением константы в выражениях</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="347"/>
       <source>Invalid: reserved constant token</source>
-      <translation type="unfinished">Invalid: reserved constant token</translation>
+      <translation>Недопустимо: зарезервированное обозначение константы</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="350"/>
@@ -1321,22 +1321,22 @@ Defaults to: %V = %A
     <message>
       <location filename="../../PropertiesDialog.cpp" line="354"/>
       <source>Alias cannot look like a cell address such as A1 or C12</source>
-      <translation>Псевдоним не может выглядеть как сотовый адрес типа A1 или C12</translation>
+      <translation>Псевдоним не должен иметь вид адреса ячейки, например A1 или C12</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="355"/>
       <source>Invalid: alias matches cell address pattern</source>
-      <translation type="unfinished">Invalid: alias matches cell address pattern</translation>
+      <translation>Недопустимо: псевдоним соответствует шаблону адреса ячейки</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="358"/>
       <source>Alias conflicts with an existing spreadsheet property name</source>
-      <translation type="unfinished">Alias conflicts with an existing spreadsheet property name</translation>
+      <translation>Псевдоним конфликтует с именем существующего свойства электронной таблицы</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="359"/>
       <source>Invalid: conflicts with existing property name</source>
-      <translation type="unfinished">Invalid: conflicts with existing property name</translation>
+      <translation>Недопустимо: конфликт с именем существующего свойства</translation>
     </message>
     <message>
       <location filename="../../PropertiesDialog.cpp" line="362"/>
@@ -1346,7 +1346,7 @@ Defaults to: %V = %A
     <message>
       <location filename="../../PropertiesDialog.cpp" line="363"/>
       <source>Invalid: bad alias syntax</source>
-      <translation type="unfinished">Invalid: bad alias syntax</translation>
+      <translation>Недопустимо: неверный синтаксис псевдонима</translation>
     </message>
   </context>
 </TS>

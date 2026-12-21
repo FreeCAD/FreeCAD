@@ -148,7 +148,7 @@
       <location filename="../../AttacherTexts.cpp" line="759"/>
       <source>Point is put at object's placement position. Works on objects with placements, and ellipse/parabola/hyperbola edges.</source>
       <comment>AttachmentPoint mode tooltip</comment>
-      <translation>Точка ставится в позицию размещения объекта. Работает с объектами с размещениями и краями эллипса/параболы/гиперболы.</translation>
+      <translation>Точка помещается в начало координат объекта, заданное его размещением. Работает для объектов со свойством Placement и рёбер в форме эллипса, параболы или гиперболы.</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="768"/>
@@ -314,7 +314,7 @@
       <location filename="../../AttacherTexts.cpp" line="599"/>
       <source>Line that is an axis of osculating circle of curved edge. Optional vertex defines where.</source>
       <comment>AttachmentLine mode tooltip</comment>
-      <translation>Линия, являющаяся осью окружности, охватывающей изгиб ребра. Опциональное указание вершины определяет местоположение.</translation>
+      <translation>Прямая, совпадающая с осью соприкасающейся окружности криволинейного ребра. Дополнительная привязка к вершине задаёт положение точки на ребре.</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="608"/>
@@ -570,13 +570,13 @@
       <location filename="../../AttacherTexts.cpp" line="354"/>
       <source>XY parallel to plane</source>
       <comment>AttachmentPlane mode caption</comment>
-      <translation>Параллельно XY плоскости</translation>
+      <translation>XY параллельна плоскости</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="355"/>
       <source>X' Y' plane is parallel to the plane (object's XY) and passes through the vertex</source>
       <comment>AttachmentPlane mode tooltip</comment>
-      <translation>Плоскость X' Y' параллельна плоскости (объект XY) и проходит через вершину</translation>
+      <translation>Плоскость X' Y' параллельна плоскости XY объекта и проходит через вершину</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="364"/>
@@ -588,7 +588,7 @@
       <location filename="../../AttacherTexts.cpp" line="365"/>
       <source>Plane origin is midway between two planar faces and its orientation equally bisects their angle. For non-parallel faces the plane contains their intersection line.</source>
       <comment>AttachmentPlane mode tooltip</comment>
-      <translation>Начало плоскости находится посередине между двумя плоскими гранями, а ее ориентация делит их угол пополам. Для непараллельных граней плоскость содержит линию их пересечения.</translation>
+      <translation>Начало координат плоскости находится посередине между двумя плоскими гранями, а плоскость делит угол между ними пополам. Для непараллельных граней она проходит через прямую их пересечения.</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="375"/>
@@ -638,7 +638,7 @@
       <location filename="../../AttacherTexts.cpp" line="423"/>
       <source>Align to Frenet-Serret coordinate system of curved edge. Optional vertex link defines where.</source>
       <comment>AttachmentPlane mode tooltip</comment>
-      <translation>Выровнить по координатной системе трёхгранника Френе этой кривой. Дополнительная ссылка на вершину определяет точку соприкосновения.</translation>
+      <translation>Плоскость ориентируется по трёхграннику Френе криволинейного ребра. Дополнительная привязка к вершине задаёт положение точки на ребре.</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="412"/>
@@ -901,7 +901,7 @@
       <location filename="../../AttacherTexts.cpp" line="112"/>
       <source>Plane origin is midway between two planar faces and its orientation equally bisects their angle. For non-parallel faces the plane contains their intersection line.</source>
       <comment>Attachment3D mode tooltip</comment>
-      <translation>Начало плоскости находится посередине между двумя плоскими гранями, а ее ориентация делит их угол пополам. Для непараллельных граней плоскость содержит линию их пересечения.</translation>
+      <translation>Начало координат плоскости находится посередине между двумя плоскими гранями, а плоскость делит угол между ними пополам. Для непараллельных граней она проходит через прямую их пересечения.</translation>
     </message>
     <message>
       <location filename="../../AttacherTexts.cpp" line="200"/>
@@ -1205,7 +1205,7 @@
     <message>
       <location filename="../../Command.cpp" line="2391"/>
       <source>Box Selection</source>
-      <translation>Выделить область</translation>
+      <translation>Выделение рамкой</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2392"/>
@@ -1215,7 +1215,7 @@
     <message>
       <location filename="../../Command.cpp" line="2394"/>
       <source>Box selection</source>
-      <translation>Выделить область</translation>
+      <translation>Выделение рамкой</translation>
     </message>
   </context>
   <context>
@@ -1269,7 +1269,7 @@
     <message>
       <location filename="../../Command.cpp" line="1403"/>
       <source>Applies a boolean operation with the selected shapes</source>
-      <translation>Применяет булеву операцию к выбранным фигурам</translation>
+      <translation>Выполняет булеву операцию над выбранными геометрическими формами</translation>
     </message>
   </context>
   <context>
@@ -1342,7 +1342,7 @@
     <message>
       <location filename="../../Command.cpp" line="1703"/>
       <source>Advanced utility to create shapes</source>
-      <translation>Продвинутый инструмент для создания фигур</translation>
+      <translation>Расширенный инструмент построения геометрических форм</translation>
     </message>
   </context>
   <context>
@@ -1777,7 +1777,7 @@
     <message>
       <location filename="../../Command.cpp" line="1790"/>
       <source>Offsets shapes in 3D</source>
-      <translation>Создаёт трансформированную смещенную трёхмерную фигуру</translation>
+      <translation>Строит эквидистантные формы в трёхмерном пространстве</translation>
     </message>
   </context>
   <context>
@@ -2128,12 +2128,12 @@ of the projection.</source>
       <location filename="../../Command.cpp" line="148"/>
       <location filename="../../Command.cpp" line="191"/>
       <source>Part Box Create</source>
-      <translation>Деталь создать Блок</translation>
+      <translation>Создать параллелепипед</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="371"/>
       <source>Part Cut</source>
-      <translation>Деталь Вырезать</translation>
+      <translation>Вычитание тел</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="448"/>
@@ -2168,7 +2168,7 @@ of the projection.</source>
     <message>
       <location filename="../../Command.cpp" line="1346"/>
       <source>Reverse</source>
-      <translation>Вывернуть</translation>
+      <translation>Обратить ориентацию</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1509"/>
@@ -2198,7 +2198,7 @@ of the projection.</source>
     <message>
       <location filename="../../Command.cpp" line="2643"/>
       <source>Circular Link Array</source>
-      <translation>Круговой массив ссылок</translation>
+      <translation>Круговой массив связей Link</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2678"/>
@@ -2213,12 +2213,12 @@ of the projection.</source>
     <message>
       <location filename="../../Command.cpp" line="2748"/>
       <source>Linear Link Array</source>
-      <translation>Линейный массив ссылок</translation>
+      <translation>Линейный массив связей Link</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2783"/>
       <source>Polar Link Array</source>
-      <translation>Полярный массив ссылок</translation>
+      <translation>Полярный массив связей Link</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2811"/>
@@ -2263,17 +2263,17 @@ of the projection.</source>
     <message>
       <location filename="../../ShapeFromMesh.cpp" line="76"/>
       <source>Convert mesh</source>
-      <translation>Конвертировать сетку</translation>
+      <translation>Преобразовать сетку</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1658"/>
       <source>Edit attachment</source>
-      <translation>Редактировать присоединение</translation>
+      <translation>Редактировать привязку</translation>
     </message>
     <message>
       <location filename="../../TaskFaceAppearances.cpp" line="523"/>
       <source>Change face colors</source>
-      <translation>Изменить цвет грани</translation>
+      <translation>Изменить цвета граней</translation>
     </message>
     <message>
       <location filename="../../TaskLoft.cpp" line="214"/>
@@ -2288,7 +2288,7 @@ of the projection.</source>
     <message>
       <location filename="../../TaskShapeBuilder.cpp" line="308"/>
       <source>Wire</source>
-      <translation>Кривая</translation>
+      <translation>Контур (цепочка рёбер)</translation>
     </message>
     <message>
       <location filename="../../TaskShapeBuilder.cpp" line="363"/>
@@ -2395,7 +2395,7 @@ Note: The placement is expressed in local space of object being attached.</sourc
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.ui" line="190"/>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.ui" line="222"/>
       <source>Note: The placement is expressed in local space of object being attached.</source>
-      <translation>Примечание: Размещение выражается в локальном пространстве присоединяемого объекта.</translation>
+      <translation>Примечание: размещение задаётся в локальной системе координат привязываемого объекта.</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.ui" line="101"/>
@@ -2658,10 +2658,10 @@ Note: The placement is expressed in local space of object being attached.</sourc
 a single object. When importing back the STEP file, the
 placement will be encoded into the shape geometry, instead of keeping
 it inside the placement property.</source>
-      <translation>Сохраняет информацию о размещении при экспорте одного объекта. 
-При повторном импорте файла STEP размещение будет 
-закодировано в геометрии фигуры, вместо сохранения
-в свойстве Размещение.</translation>
+      <translation>Сохраняет сведения о размещении при экспорте одного объекта.
+При обратном импорте файла STEP размещение будет учтено
+непосредственно в геометрии формы, а не сохранено
+в свойстве Placement (размещение).</translation>
     </message>
     <message>
       <location filename="../../DlgExportStep.ui" line="139"/>
@@ -2671,7 +2671,7 @@ it inside the placement property.</source>
     <message>
       <location filename="../../DlgExportStep.ui" line="123"/>
       <source>Uncheck this to skip invisible objects when exporting, which is useful for CADs that do not support invisibility STEP styling.</source>
-      <translation>Снимите этот флажок, чтобы пропустить невидимые объекты при экспорте, что полезно для САПР, которые не поддерживают невидимость стилей STEP.</translation>
+      <translation>Снимите флажок, чтобы исключать скрытые объекты при экспорте. Это полезно для САПР, не поддерживающих атрибуты невидимости STEP.</translation>
     </message>
     <message>
       <location filename="../../DlgExportStep.ui" line="14"/>
@@ -2686,7 +2686,7 @@ it inside the placement property.</source>
     <message>
       <location filename="../../DlgExportStep.ui" line="110"/>
       <source>Export single object placement</source>
-      <translation>Экспорт размещения отдельного объекта</translation>
+      <translation>Экспортировать размещение одиночного объекта</translation>
     </message>
     <message>
       <location filename="../../DlgExportStep.ui" line="91"/>
@@ -2751,13 +2751,13 @@ the size of the resulting STEP file.</source>
       <location filename="../../DlgExtrusion.ui" line="204"/>
       <source>Length to extrude along direction (can be negative).
 If both lengths are zero, magnitude of direction is used.</source>
-      <translation>Длина выдавливания вдоль направления (может быть отрицательной).
-Если обе длины равны нулю, используется длина направляющей.</translation>
+      <translation>Длина выдавливания вдоль заданного направления (может быть отрицательной).
+Если обе длины равны нулю, используется модуль вектора направления.</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.ui" line="32"/>
       <source>Extrudes perpendicularly to the plane of the input shape</source>
-      <translation>Выдавливание перпендикулярно плоскости заданной фигуры</translation>
+      <translation>Выполняет выдавливание перпендикулярно плоскости исходной формы</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.ui" line="48"/>
@@ -2812,7 +2812,7 @@ If both lengths are zero, magnitude of direction is used.</source>
     <message>
       <location filename="../../DlgExtrusion.ui" line="243"/>
       <source>Length to extrude against the direction (can be negative)</source>
-      <translation>Длина выдавливания обратно заданного направления (может быть отрицательным)</translation>
+      <translation>Длина выдавливания против заданного направления (может быть отрицательной)</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.ui" line="262"/>
@@ -2827,7 +2827,7 @@ If both lengths are zero, magnitude of direction is used.</source>
     <message>
       <location filename="../../DlgExtrusion.ui" line="277"/>
       <source>Taper angle along</source>
-      <translation>Угол сужения по направлению</translation>
+      <translation>Угол уклона по направлению</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.ui" line="290"/>
@@ -2837,7 +2837,7 @@ If both lengths are zero, magnitude of direction is used.</source>
     <message>
       <location filename="../../DlgExtrusion.ui" line="306"/>
       <source>Taper angle against</source>
-      <translation>Угол сужения против</translation>
+      <translation>Угол уклона против направления</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.ui" line="319"/>
@@ -2878,8 +2878,8 @@ If both lengths are zero, magnitude of direction is used.</source>
       <location filename="../../DlgExtrusion.cpp" line="598"/>
       <source>Creating extrusion failed.
 No shape could be extruded.</source>
-      <translation>Не удалось создать выдавливание.
-Нет формы для выдавливания.</translation>
+      <translation>Не удалось выполнить выдавливание.
+Ни одну форму не удалось выдавить.</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.cpp" line="627"/>
@@ -2936,12 +2936,12 @@ No shape could be extruded.</source>
     <message>
       <location filename="../../DlgExtrusion.cpp" line="858"/>
       <source>Extrusion direction vector is zero-length. It must be non-zero.</source>
-      <translation>Вектор направления выдавливания имеет нулевую длину. Он должен быть не нулевым.</translation>
+      <translation>Вектор направления выдавливания должен иметь ненулевую длину.</translation>
     </message>
     <message>
       <location filename="../../DlgExtrusion.cpp" line="876"/>
       <source>Total extrusion length is zero (length1 == -length2). It must be nonzero.</source>
-      <translation>Итоговая длина выдавливания равна нулю (длина1 = -длина2). Она должна быть не нулевой.</translation>
+      <translation>Суммарная длина выдавливания равна нулю (length1 == -length2). Она должна быть ненулевой.</translation>
     </message>
   </context>
   <context>
@@ -3155,7 +3155,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgImportExportIges.ui" line="71"/>
       <source>Solids and shells will be exported as trimmed surface</source>
-      <translation>Твёрдые тела и оболочки будут экспортированы как подогнанные поверхности</translation>
+      <translation>Твёрдые тела и оболочки экспортируются в виде обрезанных поверхностей</translation>
     </message>
     <message>
       <location filename="../../DlgImportExportIges.ui" line="74"/>
@@ -3185,7 +3185,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgImportExportIges.ui" line="106"/>
       <source>Blank entities will not be imported</source>
-      <translation>Пустые объекты не будут импортированы</translation>
+      <translation>Скрытые элементы IGES не будут импортироваться</translation>
     </message>
     <message>
       <location filename="../../DlgImportExportIges.ui" line="109"/>
@@ -3238,7 +3238,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgImportStep.ui" line="29"/>
       <source>Merges all shapes into a single compound during import, resolving part instances and applying transforms. Increases import time but does not affect geometry accuracy or rendering quality.</source>
-      <translation>Объединяет все фигуры в один составной объект при импорте, разрешая экземпляры деталей и применяя преобразования. Увеличивает время импорта, но не влияет на точность геометрии или качество отображения.</translation>
+      <translation>При импорте объединяет все формы в один составной объект с раскрытием экземпляров деталей и применением их геометрических преобразований. Увеличивает время импорта, но не влияет на точность геометрии или качество отображения.</translation>
     </message>
     <message>
       <location filename="../../DlgImportStep.ui" line="32"/>
@@ -3273,12 +3273,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgImportStep.ui" line="93"/>
       <source>Expand compound shape with multiple solids</source>
-      <translation>Разложить фигуру составного объекта на несколько твёрдых тел</translation>
+      <translation>Разложить составную форму, содержащую несколько твёрдых тел</translation>
     </message>
     <message>
       <location filename="../../DlgImportStep.ui" line="96"/>
       <source>Expand compound shape</source>
-      <translation>Разложить фигуру составного объекта</translation>
+      <translation>Разложить составную форму</translation>
     </message>
     <message>
       <location filename="../../DlgImportStep.ui" line="109"/>
@@ -3299,7 +3299,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgImportStep.ui" line="152"/>
       <source>CodePage</source>
-      <translation>Код страницы</translation>
+      <translation>Кодовая страница</translation>
     </message>
     <message>
       <location filename="../../DlgImportStep.ui" line="179"/>
@@ -3309,12 +3309,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgImportStep.ui" line="199"/>
       <source>Single document</source>
-      <translation>Одиночный документ</translation>
+      <translation>Один документ</translation>
     </message>
     <message>
       <location filename="../../DlgImportStep.ui" line="204"/>
       <source>Assembly per document</source>
-      <translation>Сборка на документ</translation>
+      <translation>Каждая сборка в отдельном документе</translation>
     </message>
     <message>
       <location filename="../../DlgImportStep.ui" line="209"/>
@@ -3324,7 +3324,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgImportStep.ui" line="214"/>
       <source>Object per document</source>
-      <translation>Объект на документ</translation>
+      <translation>Каждый объект в отдельном документе</translation>
     </message>
     <message>
       <location filename="../../DlgImportStep.ui" line="219"/>
@@ -3385,7 +3385,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPartImportIges.ui" line="14"/>
       <source>IGES Input File</source>
-      <translation>Входной файл IGES</translation>
+      <translation>Исходный файл IGES</translation>
     </message>
     <message>
       <location filename="../../DlgPartImportIges.ui" line="20"/>
@@ -3486,13 +3486,13 @@ Check one or more edge entities first.</source>
       <location filename="../../DlgPrimitives.ui" line="117"/>
       <location filename="../../DlgPrimitives.cpp" line="1474"/>
       <source>Helix</source>
-      <translation>Объёмная Спираль</translation>
+      <translation>Винтовая линия</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="126"/>
       <location filename="../../DlgPrimitives.cpp" line="1582"/>
       <source>Spiral</source>
-      <translation>Плоская Спираль</translation>
+      <translation>Плоская спираль</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="135"/>
@@ -3537,7 +3537,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="250"/>
       <source>Length of the plane in the local X direction</source>
-      <translation>Длина плоскости в направлении локальной оси X</translation>
+      <translation>Длина плоской грани вдоль локальной оси X</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="266"/>
@@ -3548,17 +3548,17 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="273"/>
       <source>Width of the plane in the local Y direction</source>
-      <translation>Ширина плоскости в направлении локальной оси Y</translation>
+      <translation>Ширина плоской грани вдоль локальной оси Y</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="347"/>
       <source>Length of the box in the local X direction</source>
-      <translation>Длина куба в направлении локальной оси X</translation>
+      <translation>Длина параллелепипеда вдоль локальной оси X</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="370"/>
       <source>Width of the box in the local Y direction</source>
-      <translation>Ширина куба в направлении локальной оси Y</translation>
+      <translation>Ширина параллелепипеда вдоль локальной оси Y</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="386"/>
@@ -3572,7 +3572,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="393"/>
       <source>Height of the box in the local Z direction</source>
-      <translation>Высота куба в направлении локальной оси Z</translation>
+      <translation>Высота параллелепипеда вдоль локальной оси Z</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="463"/>
@@ -3623,7 +3623,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="677"/>
       <source>Radius of the cone at the bottom</source>
-      <translation>Радиус конуса у основания</translation>
+      <translation>Радиус нижнего основания конуса</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="693"/>
@@ -3635,7 +3635,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="700"/>
       <source>Radius of the cone at the top</source>
-      <translation>Радиус конуса у вершины</translation>
+      <translation>Радиус верхнего основания конуса</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="723"/>
@@ -3688,12 +3688,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1033"/>
       <source>Radius of the ellipsoid along the local Z axis</source>
-      <translation>Радиус эллипсоида вдоль локальной оси Z</translation>
+      <translation>Полуось эллипсоида вдоль локальной оси Z</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1056"/>
       <source>Radius of the ellipsoid along the local X axis</source>
-      <translation>Радиус эллипсоида вдоль локальной оси X</translation>
+      <translation>Полуось эллипсоида вдоль локальной оси X</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1072"/>
@@ -3703,7 +3703,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1079"/>
       <source>Radius of the ellipsoid along the local Y axis</source>
-      <translation>Радиус эллипсоида вдоль локальной оси Y</translation>
+      <translation>Полуось эллипсоида вдоль локальной оси Y</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1131"/>
@@ -3729,12 +3729,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1260"/>
       <source>Radius from the center of the torus to the center of the cross-section</source>
-      <translation>Радиус от центра тора до центра поперечного сечения</translation>
+      <translation>Большой радиус тора (от центра тора до центра поперечного сечения)</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1283"/>
       <source>Radius of the torus cross-section</source>
-      <translation>Радиус поперечного сечения тора</translation>
+      <translation>Малый радиус тора (радиус поперечного сечения)</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1335"/>
@@ -3760,7 +3760,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1467"/>
       <source>Number of sides of the polygon cross-section</source>
-      <translation>Количество сторон поперечного сечения многоугольника</translation>
+      <translation>Число сторон многоугольника поперечного сечения</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1486"/>
@@ -3771,7 +3771,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1493"/>
       <source>Circumradius of the polygon cross-section</source>
-      <translation>Радиус описанной окружности поперечного сечения многоугольника</translation>
+      <translation>Радиус описанной окружности многоугольника поперечного сечения</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1516"/>
@@ -3871,22 +3871,22 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1855"/>
       <source>Distance between consecutive turns of the helix</source>
-      <translation>Расстояние между соседними витками спирали</translation>
+      <translation>Шаг винтовой линии (расстояние между соседними витками)</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1878"/>
       <source>Total height of the helix</source>
-      <translation>Общая высота спирали</translation>
+      <translation>Полная высота винтовой линии</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1901"/>
       <source>Radius of the helix</source>
-      <translation>Радиус спирали</translation>
+      <translation>Радиус винтовой линии</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1924"/>
       <source>Taper angle of the helix</source>
-      <translation>Угол конусности спирали</translation>
+      <translation>Угол конусности винтовой линии</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1937"/>
@@ -3896,7 +3896,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgPrimitives.ui" line="1944"/>
       <source>Handedness of the helix: right-handed or left-handed</source>
-      <translation>Направление спирали: правосторонняя или левосторонняя</translation>
+      <translation>Направление навивки винтовой линии: правое или левое</translation>
     </message>
     <message>
       <location filename="../../DlgPrimitives.ui" line="2012"/>
@@ -4149,7 +4149,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgProjectionOnSurface.ui" line="38"/>
       <source>Add Wire</source>
-      <translation>Добавить кривую</translation>
+      <translation>Добавить контур</translation>
     </message>
     <message>
       <location filename="../../DlgProjectionOnSurface.ui" line="45"/>
@@ -4169,7 +4169,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgProjectionOnSurface.ui" line="116"/>
       <source>Solid depth</source>
-      <translation>Глубина залегания в тело</translation>
+      <translation>Глубина вхождения в твёрдое тело</translation>
     </message>
     <message>
       <location filename="../../DlgProjectionOnSurface.ui" line="141"/>
@@ -4222,7 +4222,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgRevolution.ui" line="42"/>
       <source>Shape</source>
-      <translation>Фигура</translation>
+      <translation>Форма</translation>
     </message>
     <message>
       <location filename="../../DlgRevolution.ui" line="56"/>
@@ -4279,7 +4279,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgRevolution.ui" line="315"/>
       <source>Extends the revolution forwards and backwards by half the angle</source>
-      <translation>Выполняет вращение вперёд и назад на половину угла</translation>
+      <translation>Строит форму вращением в обе стороны на половину заданного угла</translation>
     </message>
     <message>
       <location filename="../../DlgRevolution.ui" line="325"/>
@@ -4325,12 +4325,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgRevolution.cpp" line="336"/>
       <source>Revolution axis direction is zero-length. It must be non-zero.</source>
-      <translation>Направление оси вращения имеет нулевую длину. Оно должно быть отлично от нуля.</translation>
+      <translation>Вектор направления оси вращения должен иметь ненулевую длину.</translation>
     </message>
     <message>
       <location filename="../../DlgRevolution.cpp" line="349"/>
       <source>Revolution angle span is zero. It must be non-zero.</source>
-      <translation>Угол вращения равен нулю. Он должен быть отличен от нуля.</translation>
+      <translation>Угол вращения должен быть ненулевым.</translation>
     </message>
     <message>
       <location filename="../../DlgRevolution.cpp" line="516"/>
@@ -4338,14 +4338,14 @@ Check one or more edge entities first.</source>
       <source>Creating Revolve failed.
 
 %1</source>
-      <translation>Не удалось создать вращение
+      <translation>Не удалось построить форму вращением.
 
 %1</translation>
     </message>
     <message>
       <location filename="../../DlgRevolution.cpp" line="538"/>
       <source>Selecting… (Line or Arc)</source>
-      <translation>Выбор… (Линия или Дуга)</translation>
+      <translation>Выбор… (прямая или дуга)</translation>
     </message>
   </context>
   <context>
@@ -4363,7 +4363,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="46"/>
       <source>Defines the deviation of tessellation to the actual surface</source>
-      <translation>Определяет отклонение тесселяции от фактической поверхности</translation>
+      <translation>Задаёт отклонение полигональной аппроксимации от исходной поверхности</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="49"/>
@@ -4373,22 +4373,22 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="52"/>
       <source>Maximum deviation depending on the model bounding box</source>
-      <translation>Максимальное отклонение в зависимости от габаритов модели</translation>
+      <translation>Максимальное отклонение относительно габаритного параллелепипеда модели</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="87"/>
       <source>Maximum angular deflection</source>
-      <translation>Максимальное угловое искривление</translation>
+      <translation>Максимальное угловое отклонение</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="139"/>
       <source>Applies these tessellation settings to all objects in currently open documents</source>
-      <translation type="unfinished">Applies these tessellation settings to all objects in currently open documents</translation>
+      <translation>Применяет эти параметры тесселяции ко всем объектам в открытых документах</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPart.ui" line="142"/>
       <source>Apply to Open Documents</source>
-      <translation type="unfinished">Apply to Open Documents</translation>
+      <translation>Применить к открытым документам</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPartImp.cpp" line="94"/>
@@ -4403,12 +4403,12 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettings3DViewPartImp.cpp" line="119"/>
       <source>Angle deflection</source>
-      <translation>Угол искривления</translation>
+      <translation>Угловое отклонение</translation>
     </message>
     <message>
       <location filename="../../DlgSettings3DViewPartImp.cpp" line="120"/>
       <source>Setting a too small angle deviation causes the tessellation to take longer and thus freezes or slows down the GUI.</source>
-      <translation>Установка слишком малого угла искривления приведет к увеличению времени тесселяции и, как следствие, к зависанию или замедлению работы графического интерфейса.</translation>
+      <translation>Слишком малое угловое отклонение увеличивает время построения полигональной сетки, что может замедлить работу графического интерфейса или привести к его зависанию.</translation>
     </message>
   </context>
   <context>
@@ -4441,7 +4441,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="145"/>
       <source>Currently not implemented: this option does not yet modify automatically generated Part feature names</source>
-      <translation>В настоящее время не реализовано: этот параметр пока не изменяет автоматически генерируемые имена функций Part</translation>
+      <translation>Пока не реализовано: этот параметр ещё не изменяет автоматически создаваемые имена операций Part</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="164"/>
@@ -4451,7 +4451,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="178"/>
       <source>Specifies which profile geometry types are accepted by the Part Design Hole feature</source>
-      <translation>Определяет, какие типы геометрии профиля принимаются функцией Part Design Hole</translation>
+      <translation>Задаёт типы геометрии профиля, допустимые для операции «Отверстие» в Part Design</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="181"/>
@@ -4496,7 +4496,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="292"/>
       <source>Show final result by default when editing features</source>
-      <translation>Показывать конечный результат по умолчанию при редактировании функций/операций</translation>
+      <translation>По умолчанию показывать конечный результат при редактировании операций</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="295"/>
@@ -4546,27 +4546,27 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="408"/>
       <source>Disable recompute while dragging</source>
-      <translation>Отключить повторные вычисления при перетаскивании</translation>
+      <translation>Отключить пересчёт при перетаскивании</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="411"/>
       <source>Prevents the model from recalculating while manipulating draggers. The shape updates only after release of the mouse button.</source>
-      <translation>Предотвращает пересчет модели при манипулировании перетаскивателями. Фигура обновляется только после отпускания кнопки мыши.</translation>
+      <translation>Предотвращает пересчёт модели при перемещении интерактивных ручек. Форма обновляется только после отпускания кнопки мыши.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="424"/>
       <source>Enable coarse snapping while dragging</source>
-      <translation>Включить грубую привязку при перетаскивании</translation>
+      <translation>Включить привязку с увеличенным шагом при перетаскивании</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="427"/>
       <source>Enables larger snapping increments while  manipulating draggers</source>
-      <translation>Включает более крупные шаги привязки при манипулировании перетаскивателями</translation>
+      <translation>Включает увеличенные шаги привязки при перемещении интерактивных ручек</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="445"/>
       <source>Fine snap modifier</source>
-      <translation>Модификатор точной привязки</translation>
+      <translation>Клавиша-модификатор точной привязки</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="452"/>
@@ -4576,32 +4576,32 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="472"/>
       <source>Default coarse drag behavior</source>
-      <translation>Поведение грубого перетаскивания по умолчанию</translation>
+      <translation>Режим привязки при перетаскивании по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="479"/>
       <source>Determines whether the drag is coarse or fine without holding the modifier key</source>
-      <translation>Определяет, является ли перетаскивание грубым или точным без удержания клавиши-модификатора</translation>
+      <translation>Определяет, используется ли обычный или увеличенный шаг привязки без удержания клавиши-модификатора</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="499"/>
       <source>Coarse movement multiplier</source>
-      <translation>Множитель грубого перемещения</translation>
+      <translation>Множитель увеличенного шага перемещения</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="515"/>
       <source>Multiplies the base movement increment when coarse snapping is active</source>
-      <translation>Умножает базовое приращение перемещения, когда активна грубая привязка</translation>
+      <translation>Умножает базовый шаг перемещения при активной привязке с увеличенным шагом</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="532"/>
       <source>Coarse rotation step (degrees)</source>
-      <translation>Шаг грубого поворота (градусы)</translation>
+      <translation>Увеличенный шаг поворота (градусы)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="548"/>
       <source>Sets the rotation step in degrees applied when coarse snapping is active</source>
-      <translation>Устанавливает шаг поворота в градусах, применяемый при активной грубой привязке</translation>
+      <translation>Задаёт шаг поворота в градусах при активной привязке с увеличенным шагом</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="233"/>
@@ -4616,27 +4616,27 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="55"/>
       <source>Automatic refinement of Part Boolean results</source>
-      <translation>Автоматическое улучшение результатов булевых операций верстака Деталь</translation>
+      <translation>Автоматическое уточнение результатов булевых операций Part</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="58"/>
       <source>Refines Part Boolean results by removing redundant edges and merging adjacent faces</source>
-      <translation type="unfinished">Refines Part Boolean results by removing redundant edges and merging adjacent faces</translation>
+      <translation>Уточняет результат булевых операций Part, удаляя лишние рёбра и объединяя смежные грани</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="80"/>
       <source>Automatic refinement of Part Design features</source>
-      <translation type="unfinished">Automatic refinement of Part Design features</translation>
+      <translation>Автоматическое уточнение элементов Part Design</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="83"/>
       <source>Refines Part Design features after creation by removing unnecessary edges</source>
-      <translation type="unfinished">Refines Part Design features after creation by removing unnecessary edges</translation>
+      <translation>Уточняет элементы Part Design после создания, удаляя лишние рёбра</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="108"/>
       <source>Sets new bodies to allow multiple disconnected solids (compounds). If unchecked, a body is strictly limited to a single contiguous solid.</source>
-      <translation>Устанавливает новые тела, чтобы разрешить несколько несвязанных твердых тел (составных). Если флажок снят, тело строго ограничено одним непрерывным твердым телом.</translation>
+      <translation>Разрешает новым объектам Body содержать несколько несвязанных твёрдых тел (составные объекты). Если флажок снят, объект Body может содержать только одно связное твёрдое тело.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="280"/>
@@ -4646,7 +4646,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsGeneral.ui" line="105"/>
       <source>Allow multiple solids in Part Design bodies by default</source>
-      <translation>Разрешить по умолчанию использование нескольких твёрдых тел в Телах Проектной Детали</translation>
+      <translation>По умолчанию разрешать несколько твёрдых тел в объектах Body верстака Part Design</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsGeneral.cpp" line="53"/>
@@ -4720,7 +4720,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="123"/>
       <source>The default emissive color for new shapes</source>
-      <translation>Цвет излучения по умолчанию для новых фигур</translation>
+      <translation>Цвет собственного свечения новых форм по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="149"/>
@@ -4765,7 +4765,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="288"/>
       <source>Line width</source>
-      <translation>Ширина линии</translation>
+      <translation>Толщина линии</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="295"/>
@@ -4805,7 +4805,7 @@ Check one or more edge entities first.</source>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="424"/>
       <source>Bounding box font size</source>
-      <translation>Размер шрифта габаритной рамки</translation>
+      <translation>Размер шрифта надписей габаритного параллелепипеда</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="431"/>
@@ -4827,7 +4827,7 @@ will be used or black.</source>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="471"/>
       <source>Two-side rendering</source>
-      <translation>Двухсторонняя отрисовка</translation>
+      <translation>Двустороннее отображение поверхностей</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsObjectColor.ui" line="505"/>
@@ -4866,7 +4866,7 @@ will be used or black.</source>
       <location filename="../../Location.ui" line="40"/>
       <location filename="../../Location.ui" line="50"/>
       <source>X coordinate of the placement location</source>
-      <translation>Координата X места размещения</translation>
+      <translation>Координата X размещения</translation>
     </message>
     <message>
       <location filename="../../Location.ui" line="43"/>
@@ -4878,7 +4878,7 @@ will be used or black.</source>
       <location filename="../../Location.ui" line="63"/>
       <location filename="../../Location.ui" line="73"/>
       <source>Y coordinate of the placement location</source>
-      <translation>Координата Y места размещения</translation>
+      <translation>Координата Y размещения</translation>
     </message>
     <message>
       <location filename="../../Location.ui" line="66"/>
@@ -4890,7 +4890,7 @@ will be used or black.</source>
       <location filename="../../Location.ui" line="86"/>
       <location filename="../../Location.ui" line="96"/>
       <source>Z coordinate of the placement location</source>
-      <translation>Координата Z места размещения</translation>
+      <translation>Координата Z размещения</translation>
     </message>
     <message>
       <location filename="../../Location.ui" line="89"/>
@@ -4901,7 +4901,7 @@ will be used or black.</source>
     <message>
       <location filename="../../Location.ui" line="137"/>
       <source>Rotation Axis</source>
-      <translation>Оси вращения</translation>
+      <translation>Ось вращения</translation>
     </message>
     <message>
       <location filename="../../Location.ui" line="145"/>
@@ -5065,7 +5065,7 @@ the sketch plane's normal vector will be used</source>
     <message>
       <location filename="../../Mirroring.ui" line="166"/>
       <source>Mirror plane reference</source>
-      <translation>Привязка плоскости симметрии</translation>
+      <translation>Опорная плоскость симметрии</translation>
     </message>
     <message>
       <location filename="../../Mirroring.cpp" line="236"/>
@@ -5080,7 +5080,7 @@ the sketch plane's normal vector will be used</source>
     <message>
       <location filename="../../Mirroring.cpp" line="319"/>
       <source>No such document '%1'.</source>
-      <translation>Нет такого документа '%1'.</translation>
+      <translation>Такого документа нет '%1'.</translation>
     </message>
   </context>
   <context>
@@ -5114,7 +5114,7 @@ the sketch plane's normal vector will be used</source>
     <message>
       <location filename="../../SectionCutting.ui" line="20"/>
       <source>Persistent Section Cut</source>
-      <translation>Постоянный секционный разрез</translation>
+      <translation>Постоянный разрез</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="32"/>
@@ -5133,7 +5133,7 @@ the sketch plane's normal vector will be used</source>
       <location filename="../../SectionCutting.ui" line="145"/>
       <location filename="../../SectionCutting.ui" line="213"/>
       <source>Flip</source>
-      <translation>Переворот</translation>
+      <translation>Обратить направление</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="106"/>
@@ -5148,13 +5148,13 @@ the sketch plane's normal vector will be used</source>
     <message>
       <location filename="../../SectionCutting.ui" line="242"/>
       <source>Cut Face</source>
-      <translation>Секущая поверхность</translation>
+      <translation>Поверхность разреза</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="254"/>
       <location filename="../../SectionCutting.ui" line="394"/>
       <source>Color of the cut face</source>
-      <translation>Цвет секущая поверхности</translation>
+      <translation>Цвет поверхности разреза</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="302"/>
@@ -5163,20 +5163,21 @@ the sketch plane's normal vector will be used</source>
 from the cut objects.
 Works only properly if all objects
 have the same values.</source>
-      <translation>Принимает цвет и прозрачность от вырезаемых объектов. 
-Работает правильно только в том случае, если у всех 
-объектов одинаковые значения.</translation>
+      <translation>Использует цвет и прозрачность
+рассекаемых объектов.
+Корректно работает только при одинаковых
+значениях этих параметров у всех объектов.</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="330"/>
       <location filename="../../SectionCutting.ui" line="473"/>
       <source>Transparency of the cut face</source>
-      <translation>Прозрачность секущей поверхности</translation>
+      <translation>Прозрачность поверхности разреза</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="376"/>
       <source>Cut Intersecting Objects</source>
-      <translation>Обрезать пересекающиеся объекты</translation>
+      <translation>Рассекать пересекающиеся объекты</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="514"/>
@@ -5206,9 +5207,9 @@ have the same values.</source>
       <source>Allows cutting objects intersecting each other
 for the price that all cut objects
 will get the same color</source>
-      <translation>Позволяет вырезать пересекающиеся объекты
-при условии, что все вырезанные объекты
-будут иметь одинаковый цвет</translation>
+      <translation>Позволяет рассекать пересекающиеся объекты,
+но все рассечённые объекты при этом
+получают одинаковый цвет</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="419"/>
@@ -5224,8 +5225,8 @@ will get the same color</source>
       <location filename="../../SectionCutting.ui" line="544"/>
       <source>When the dialog is closed,
 only created cuts will be visible</source>
-      <translation>Когда диалог будет закрыт,
-только созданные резы будут видны</translation>
+      <translation>После закрытия диалога
+будут видны только созданные разрезы</translation>
     </message>
     <message>
       <location filename="../../SectionCutting.ui" line="548"/>
@@ -5235,7 +5236,7 @@ only created cuts will be visible</source>
     <message>
       <location filename="../../SectionCutting.cpp" line="1126"/>
       <source>Sliders are disabled for assemblies</source>
-      <translation>Слайдеры отключены для сборки</translation>
+      <translation>Для сборок ползунки отключены</translation>
     </message>
   </context>
   <context>
@@ -5281,7 +5282,7 @@ only created cuts will be visible</source>
     <message>
       <location filename="../../TaskShapeBuilder.cpp" line="498"/>
       <source>Select only 1 shape object</source>
-      <translation>Выбрать только 1 объект фигуры</translation>
+      <translation>Выберите только 1 объект с геометрической формой</translation>
     </message>
     <message>
       <location filename="../../TaskShapeBuilder.cpp" line="570"/>
@@ -5334,7 +5335,7 @@ only created cuts will be visible</source>
     <message>
       <location filename="../../TaskSweep.cpp" line="377"/>
       <source>At least one edge or wire is required.</source>
-      <translation>Требуется по крайней мере одно ребро или кривая.</translation>
+      <translation>Требуется хотя бы одно ребро или контур.</translation>
     </message>
     <message>
       <location filename="../../TaskSweep.cpp" line="384"/>
@@ -5374,13 +5375,13 @@ only created cuts will be visible</source>
     <message>
       <location filename="../../TaskSweep.cpp" line="476"/>
       <source>Select one or more connected edges in the 3D view and press 'Done'</source>
-      <translation>Выберите одно или несколько соединенных рёбер в 3D-виде и нажмите 'Готово'</translation>
+      <translation>Выберите одно или несколько связанных рёбер в 3D-виде и нажмите «Готово»</translation>
     </message>
     <message>
       <location filename="../../TaskSweep.cpp" line="500"/>
       <location filename="../../TaskSweep.cpp" line="508"/>
       <source>The selected sweep path is invalid.</source>
-      <translation>Выбранная траектория построения недействительна.</translation>
+      <translation>Выбранная траектория построения недопустима.</translation>
     </message>
     <message>
       <location filename="../../TaskSweep.cpp" line="500"/>
@@ -5438,7 +5439,7 @@ only created cuts will be visible</source>
       <source>The offset is expressed in the local coordinate system
 of the object being attached</source>
       <translation>Смещение задаётся в локальной системе координат
-присоединяемого объекта</translation>
+привязываемого объекта</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="136"/>
@@ -5470,7 +5471,7 @@ of the object being attached</source>
       <source>Rotation around the local X-axis. The offset is expressed in the local coordinate system
 of the object being attached.</source>
       <translation>Поворот вокруг локальной оси X. Смещение задаётся в локальной системе координат
-присоединяемого объекта.</translation>
+привязываемого объекта.</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="283"/>
@@ -5482,7 +5483,7 @@ of the object being attached.</source>
       <source>Rotation around the local Y-axis. The offset is expressed in the local coordinate system
 of the object being attached.</source>
       <translation>Поворот вокруг локальной оси Y. Смещение задаётся в локальной системе координат
-прикрепленного объекта.</translation>
+привязываемого объекта.</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="322"/>
@@ -5494,12 +5495,12 @@ of the object being attached.</source>
       <source>Rotation around the local Z-axis. The offset is expressed in the local coordinate system
 of the object being attached.</source>
       <translation>Поворот вокруг локальной оси Z. Смещение задаётся в локальной системе координат
-прикрепленного объекта.</translation>
+привязываемого объекта.</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="358"/>
       <source>Flip side of attachment and offset</source>
-      <translation>Перевернуть сторону присоединения и смещения</translation>
+      <translation>Обратить сторону привязки и смещения</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.ui" line="361"/>
@@ -5524,12 +5525,12 @@ of the object being attached.</source>
     <message>
       <location filename="../../TaskAttacher.cpp" line="432"/>
       <source>Not attached</source>
-      <translation>Не присоединён</translation>
+      <translation>Не привязан</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="440"/>
       <source>Attached with mode %1</source>
-      <translation>Присоединён в режиме %1</translation>
+      <translation>Привязан в режиме %1</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1080"/>
@@ -5544,7 +5545,7 @@ of the object being attached.</source>
     <message>
       <location filename="../../TaskAttacher.cpp" line="444"/>
       <source>Attachment Offset (in its local coordinate system):</source>
-      <translation>Смещение привязки (в ее локальной системе координат):</translation>
+      <translation>Смещение привязки (в локальной системе координат):</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="445"/>
@@ -5569,7 +5570,7 @@ of the object being attached.</source>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1155"/>
       <source>Not editable because rotation of AttachmentOffset is bound by expressions.</source>
-      <translation>Не доступно для редактирования, поскольку поворот СмещенияПрисоединения (AttachmentOffset) ограничен выражениями.</translation>
+      <translation>Редактирование недоступно, поскольку поворот в свойстве AttachmentOffset (смещение привязки) задан выражениями.</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1238"/>
@@ -5603,21 +5604,21 @@ of the object being attached.</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1211"/>
       <source>Default: false</source>
-      <translation>По умолчанию: ложь</translation>
+      <translation>По умолчанию: выключено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1218"/>
       <source>Run boolean operation check</source>
-      <translation>Запустить проверку логической операции</translation>
+      <translation>Выполнить проверку булевых операций</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1220"/>
       <source>Extra boolean operations check that can sometimes find errors that
 the standard BRep geometry check misses. These errors do not always
 mean the checked object is unusable.  Default: false</source>
-      <translation>Дополнительная проверка булевых операций, которая иногда может обнаружить ошибки, которые
-не обнаруживает стандартная проверка геометрии ПограничногоПредставления. Эти ошибки не всегда
-означают, что проверенный объект непригоден для использования.  По умолчанию: ложь</translation>
+      <translation>Дополнительная проверка булевых операций иногда выявляет ошибки,
+пропущенные стандартной проверкой геометрии BRep. Такие ошибки не всегда
+означают, что проверяемый объект непригоден к использованию. По умолчанию: выключено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1229"/>
@@ -5628,7 +5629,8 @@ mean the checked object is unusable.  Default: false</source>
       <location filename="../../TaskCheckGeometry.cpp" line="1231"/>
       <source>Run the geometry check in a single thread.  This is slower,
 but more stable.  Default: false</source>
-      <translation>Запустить проверку геометрии в одном потоке.  Это медленнее, но более стабильно.  По умолчанию: ложь</translation>
+      <translation>Выполнять проверку геометрии в одном потоке. Это медленнее,
+но стабильнее. По умолчанию: выключено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1244"/>
@@ -5638,7 +5640,7 @@ but more stable.  Default: false</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1245"/>
       <source>Log errors to report view.  Default: true</source>
-      <translation>Посмотреть журнал ошибок в Отчёте. По умолчанию: истина</translation>
+      <translation>Выводить ошибки в окно отчёта. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1256"/>
@@ -5654,7 +5656,7 @@ the check geometry tool.  Default: false</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1271"/>
       <source>Advanced shape content</source>
-      <translation>Расширенное содержимое фигуры</translation>
+      <translation>Подробные сведения о составе формы</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1273"/>
@@ -5723,7 +5725,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1289"/>
       <source>Check for bad argument types.  Default: true</source>
-      <translation>Отметьте для некорректных типов аргументов. По умолчанию: истина</translation>
+      <translation>Проверять допустимость типов аргументов. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1208"/>
@@ -5738,7 +5740,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1301"/>
       <source>Check for self-intersections.  Default: true</source>
-      <translation>Проверка на самопересечения. По умолчанию: истина</translation>
+      <translation>Проверять наличие самопересечений. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1313"/>
@@ -5748,27 +5750,27 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1325"/>
       <source>Check for nonrecoverable faces.  Default: true</source>
-      <translation>Проверка на наличие невоспроизводимых граней.  По умолчанию: истина</translation>
+      <translation>Проверять наличие невосстанавливаемых граней. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1337"/>
       <source>Check for continuity.  Default: true</source>
-      <translation>Проверка на непрерывность.  По умолчанию: истина</translation>
+      <translation>Проверять непрерывность. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1349"/>
       <source>Check for incompatible faces.  Default: true</source>
-      <translation>Проверка на наличие несовместимых граней.  По умолчанию: истина</translation>
+      <translation>Проверять наличие несовместимых граней. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1361"/>
       <source>Check for incompatible vertices.  Default: true</source>
-      <translation>Проверка на наличие несовместимых вершин.  По умолчанию: истина</translation>
+      <translation>Проверять наличие несовместимых вершин. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1373"/>
       <source>Check for incompatible edges.  Default: true</source>
-      <translation>Проверка на наличие несовместимых рёбер.  По умолчанию: истина</translation>
+      <translation>Проверять наличие несовместимых рёбер. По умолчанию: включено</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="1385"/>
@@ -5796,7 +5798,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="455"/>
       <source>Boolean operation check…</source>
-      <translation>Проверка логической операции…</translation>
+      <translation>Проверка булевых операций…</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="458"/>
@@ -5806,7 +5808,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="490"/>
       <source>Null shape</source>
-      <translation>Пустая фигура</translation>
+      <translation>Нулевая форма (Null)</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="491"/>
@@ -5837,7 +5839,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="591"/>
       <source>%1 processed out of %2 selected</source>
-      <translation>%1 обработано из %2 выбрано</translation>
+      <translation>Обработано %1 из %2 выбранных</translation>
     </message>
     <message numerus="yes">
       <location filename="../../TaskCheckGeometry.cpp" line="592"/>
@@ -5852,7 +5854,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="593"/>
       <source>to report view.</source>
-      <translation>смотреть отчёт.</translation>
+      <translation>в окно отчёта.</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="740"/>
@@ -5885,12 +5887,12 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1543"/>
       <source>Attachment</source>
-      <translation>Присоединение</translation>
+      <translation>Привязка</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1564"/>
       <source>%1 select reference</source>
-      <translation>%1 выберите ссылку</translation>
+      <translation>%1 выберите опорный элемент</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1570"/>
@@ -5900,7 +5902,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskAttacher.cpp" line="1731"/>
       <source>Datum dialog: input error</source>
-      <translation>Диалог Опорный элемент: ошибка ввода</translation>
+      <translation>Опорный элемент: ошибка ввода</translation>
     </message>
   </context>
   <context>
@@ -6012,7 +6014,7 @@ Individual boolean operation checks:</source>
     <message>
       <location filename="../../TaskShapeBuilder.ui" line="33"/>
       <source>Wire from edges</source>
-      <translation>Кривая из рёбер</translation>
+      <translation>Контур из рёбер</translation>
     </message>
     <message>
       <location filename="../../TaskShapeBuilder.ui" line="40"/>
@@ -6086,7 +6088,8 @@ Individual boolean operation checks:</source>
       <location filename="../../TaskSweep.cpp" line="546"/>
       <source>Select at least 1 profile and an edge or wire
 in the 3D view for the sweep path.</source>
-      <translation>Выберите как минимум 1 профиль и ребро или кривую в 3D-виде для траектории построения.</translation>
+      <translation>Выберите не менее 1 профиля и ребро или контур
+в 3D-виде в качестве траектории построения.</translation>
     </message>
   </context>
   <context>
@@ -6129,7 +6132,7 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../TaskThickness.cpp" line="205"/>
       <source>Select faces of the source object and press 'Done'</source>
-      <translation>Выберите поверхность исходного объекта и нажмите 'Готово'</translation>
+      <translation>Выберите грани исходного объекта и нажмите «Готово»</translation>
     </message>
     <message>
       <location filename="../../TaskThickness.cpp" line="208"/>
@@ -6155,7 +6158,7 @@ in the 3D view for the sweep path.</source>
     <message>
       <location filename="../../AppPartGui.cpp" line="254"/>
       <source>Part and Part Design workbench</source>
-      <translation>Верстак Деталь и Проектная Деталь</translation>
+      <translation>Верстаки Part и Part Design</translation>
     </message>
     <message>
       <location filename="../../AppPartGui.cpp" line="255"/>
@@ -6175,13 +6178,13 @@ in the 3D view for the sweep path.</source>
       <location filename="../../Command.cpp" line="431"/>
       <location filename="../../Command.cpp" line="531"/>
       <source>Non-solids selected</source>
-      <translation>Выбраны не твёрдотельные объекты</translation>
+      <translation>Выбраны объекты, не являющиеся твёрдыми телами</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="338"/>
       <location filename="../../Command.cpp" line="1014"/>
       <source>Select 2 shapes</source>
-      <translation>Выберите 2 фигуры</translation>
+      <translation>Выберите 2 формы</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="337"/>
@@ -6201,38 +6204,35 @@ in the 3D view for the sweep path.</source>
       <location filename="../../Command.cpp" line="532"/>
       <source>The use of non-solids for boolean operations may lead to unexpected results.
 Continue?</source>
-      <translation>Использование не твёрдотельных типов для булевых операций может привести к неожиданным результатам.
+      <translation>Булевы операции над объектами, не являющимися твёрдыми телами, могут привести к неожиданным результатам.
 Продолжить?</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="415"/>
       <source>Select at least 2 shapes. Alternatively, select 1 compound containing 2 or more shapes to compute the intersection between.</source>
-      <translation>Выберите не менее 2 фигур. Или выберите 1 составной объект, 
-содержащий 2 или более фигур, для вычисления пересечения 
-между ними.</translation>
+      <translation>Выберите не менее 2 форм. Либо выберите 1 составной объект, содержащий 2 или более форм, для вычисления их пересечения.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="515"/>
       <source>Select at least 2 shapes. Alternatively, select 1 compound containing 2 or more shapes to be fused.</source>
-      <translation>Выберите не менее 2 фигур. Или выберите 1 составной объект, 
-содержащий 2 или более фигур, которые необходимо объединить.</translation>
+      <translation>Выберите не менее 2 форм. Либо выберите 1 составной объект, содержащий 2 или более форм для объединения.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="951"/>
       <source>Select at least one shape</source>
-      <translation>Выберите хотя бы одну фигуру</translation>
+      <translation>Выберите хотя бы одну форму</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1078"/>
       <location filename="../../Command.cpp" line="1148"/>
       <source>STEP with colors</source>
-      <translation>STEP с цветами</translation>
+      <translation>STEP с сохранением цветов</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1080"/>
       <location filename="../../Command.cpp" line="1150"/>
       <source>IGES with colors</source>
-      <translation>IGES с цветами</translation>
+      <translation>IGES с сохранением цветов</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1199"/>
@@ -6242,17 +6242,17 @@ Continue?</source>
     <message>
       <location filename="../../Command.cpp" line="2545"/>
       <source>Select at most one object to array.</source>
-      <translation type="unfinished">Select at most one object to array.</translation>
+      <translation>Выберите не более одного объекта для создания массива.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2555"/>
       <source>Select one object from the active document.</source>
-      <translation type="unfinished">Select one object from the active document.</translation>
+      <translation>Выберите один объект из активного документа.</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2274"/>
       <source>Select either 2 edges or 2 wires.</source>
-      <translation>Выберите либо 2 ребра, либо 2 кривых.</translation>
+      <translation>Выберите либо 2 ребра, либо 2 контура.</translation>
     </message>
     <message>
       <location filename="../../TaskAttacher.cpp" line="88"/>
@@ -6318,7 +6318,7 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="105"/>
       <source>Invalid point on curve on surface</source>
-      <translation>Неверная точка на кривой на поверхности</translation>
+      <translation>Недопустимая точка на кривой, лежащей на поверхности</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="107"/>
@@ -6328,17 +6328,17 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="108"/>
       <source>No 3D curve</source>
-      <translation>Нет 3D кривой</translation>
+      <translation>Нет пространственной кривой</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="109"/>
       <source>Multiple 3D curves</source>
-      <translation>Множественная 3D кривая</translation>
+      <translation>Несколько пространственных кривых</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="110"/>
       <source>Invalid 3D curve</source>
-      <translation>Недопустимая 3D кривая</translation>
+      <translation>Недопустимая пространственная кривая</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="111"/>
@@ -6358,12 +6358,12 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="116"/>
       <source>Invalid same range flag</source>
-      <translation>Недопустимый флаг того же диапазона</translation>
+      <translation>Недопустимый флаг совпадения диапазонов параметров (SameRange)</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="117"/>
       <source>Invalid same parameter flag</source>
-      <translation>Недопустимый флаг того же параметра</translation>
+      <translation>Недопустимый флаг совпадения параметров (SameParameter)</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="118"/>
@@ -6388,7 +6388,7 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="122"/>
       <source>Empty wire</source>
-      <translation>Пустая кривая</translation>
+      <translation>Пустой контур</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="123"/>
@@ -6398,7 +6398,7 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="124"/>
       <source>Self-intersecting wire</source>
-      <translation>Самопересекающаяся кривая</translation>
+      <translation>Самопересекающийся контур</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="125"/>
@@ -6408,22 +6408,22 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="126"/>
       <source>Invalid wire</source>
-      <translation>Недопустимая кривая</translation>
+      <translation>Недопустимый контур</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="127"/>
       <source>Redundant wire</source>
-      <translation>Избыточная кривая</translation>
+      <translation>Избыточный контур</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="128"/>
       <source>Intersecting wires</source>
-      <translation>Пересекающиеся кривые</translation>
+      <translation>Пересекающиеся контуры</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="129"/>
       <source>Invalid imbrication of wires</source>
-      <translation>Неправильное присоединение кривых</translation>
+      <translation>Недопустимая вложенность контуров</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="130"/>
@@ -6438,7 +6438,7 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="132"/>
       <source>Unorientable shape</source>
-      <translation>Неориентированная фигура</translation>
+      <translation>Неориентируемая форма</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="133"/>
@@ -6448,12 +6448,12 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="134"/>
       <source>Not connected</source>
-      <translation>Не присоединено</translation>
+      <translation>Не связана</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="135"/>
       <source>Sub-shape not in shape</source>
-      <translation>Подформа не находится в форме</translation>
+      <translation>Подформа не входит в состав формы</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="136"/>
@@ -6483,12 +6483,12 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="151"/>
       <source>Out of enum range:</source>
-      <translation>Вне диапазона:</translation>
+      <translation>Вне диапазона значений перечисления:</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="163"/>
       <source>Boolean operation: unknown check</source>
-      <translation>Булевая операция: проверка неизвестного</translation>
+      <translation>Булева операция: неизвестный тип проверки</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="164"/>
@@ -6503,12 +6503,12 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="166"/>
       <source>Boolean operation: edge too small</source>
-      <translation>Булева операция: ребро слишком мало</translation>
+      <translation>Булева операция: слишком короткое ребро</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="167"/>
       <source>Boolean operation: non-recoverable face</source>
-      <translation>Булева операция: невоссоздаваемая грань</translation>
+      <translation>Булева операция: невосстанавливаемая грань</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="169"/>
@@ -6538,7 +6538,7 @@ Continue?</source>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="182"/>
       <source>Boolean operation: not valid</source>
-      <translation>Булева операция: недопустимо</translation>
+      <translation>Булева операция: недопустимый результат</translation>
     </message>
     <message>
       <location filename="../../TaskCheckGeometry.cpp" line="178"/>
@@ -6593,7 +6593,7 @@ Continue?</source>
     <message>
       <location filename="../../ViewProviderExt.cpp" line="1012"/>
       <source>Appearance per Face</source>
-      <translation>Внешний вид грани</translation>
+      <translation>Внешний вид отдельных граней</translation>
     </message>
     <message>
       <location filename="../../ViewProviderProjectOnSurface.cpp" line="53"/>
@@ -6603,7 +6603,7 @@ Continue?</source>
     <message>
       <location filename="../../ViewProviderSpline.cpp" line="93"/>
       <source>Show Control Points</source>
-      <translation>Показать контрольные точки</translation>
+      <translation>Показать управляющие точки</translation>
     </message>
     <message>
       <location filename="../../ViewProviderBoolean.cpp" line="71"/>
@@ -6618,7 +6618,7 @@ Continue?</source>
     <message>
       <location filename="../../ViewProviderBoolean.cpp" line="236"/>
       <source>base and tool objects</source>
-      <translation>базовые и инструментальные объекты</translation>
+      <translation>базовые объекты и объекты-инструменты</translation>
     </message>
     <message>
       <location filename="../../ViewProviderBoolean.cpp" line="239"/>
@@ -6628,7 +6628,7 @@ Continue?</source>
     <message>
       <location filename="../../ViewProviderBoolean.cpp" line="242"/>
       <source>tool object</source>
-      <translation>объект инструмента</translation>
+      <translation>объект-инструмент</translation>
     </message>
     <message>
       <location filename="../../ViewProviderBoolean.cpp" line="247"/>
@@ -6659,7 +6659,7 @@ Continue?</source>
     <message>
       <location filename="../../ViewProviderCompound.cpp" line="95"/>
       <source>The compound '%1' has %2 child objects. Do you want to delete them as well?</source>
-      <translation>У составного объекта "%1" есть дочерние объекты %2. Вы тоже хотите их удалить?</translation>
+      <translation>Составной объект «%1» содержит %2 дочерних объектов. Удалить и их?</translation>
     </message>
     <message>
       <location filename="../../ViewProviderAttachExtension.cpp" line="101"/>
@@ -6807,10 +6807,10 @@ Continue?</source>
       <translation>Некорректный выбор</translation>
     </message>
     <message>
-      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="198"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="402"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="644"/>
+      <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="137"/>
       <source>Continue</source>
       <translation>Продолжить</translation>
     </message>
@@ -6818,17 +6818,13 @@ Continue?</source>
       <location filename="../../../BOPTools/SplitFeatures.py" line="244"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="692"/>
       <source>Select at least two objects, or one or more compounds. If only one compound is selected, the compounded shapes will be intersected between each other (otherwise, compounds with self-intersections are invalid).</source>
-      <translation>Выберите как минимум два объекта или один или несколько 
-составных объектов. Если выбран только один составной объект, 
-составные фигуры будут пересекаться между собой (в противном 
-случае составные объекты с самопересечениями будут считаться 
-недействительными).</translation>
+      <translation>Выберите не менее двух объектов либо один или несколько составных объектов. Если выбран только один составной объект, вычисляются взаимные пересечения входящих в него форм (в остальных случаях составные объекты с самопересечениями недопустимы).</translation>
     </message>
     <message>
       <location filename="../../../BOPTools/SplitFeatures.py" line="465"/>
       <location filename="../../../BOPTools/SplitFeatures.py" line="504"/>
       <source>Select at least two objects. The first one is the object to be sliced; the rest are objects to slice with.</source>
-      <translation>Выберите как минимум два объекта. Первый — это объект, который нужно разрезать, остальные — объекты, которыми предстоит разрезать.</translation>
+      <translation>Выберите не менее двух объектов. Первый объект будет рассечён, остальные используются как инструменты рассечения.</translation>
     </message>
   </context>
   <context>
@@ -6841,9 +6837,7 @@ Continue?</source>
     <message>
       <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="87"/>
       <source>First select a shape that is a compound. If a second object is selected (optional) it will be treated as a stencil.</source>
-      <translation>Сначала выберите фигуру, которая является составным объектом. 
-Если выбран второй объект (необязательно), он будет рассматриваться
- в качестве трафарета.</translation>
+      <translation>Сначала выберите составную форму. Второй объект, если он выбран, используется в качестве трафарета.</translation>
     </message>
     <message>
       <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="67"/>
@@ -6851,12 +6845,10 @@ Continue?</source>
 area, or length, or by choosing specific items.
 If a second object is selected, it will be used as reference, for example,
 for collision or distance filtering.</source>
-      <translation>Отфильтровывает объекты из выбранного составного 
-объекта по таким характеристикам, как объём, площадь 
-или длина, либо путём выбора определённых элементов.
-Если выбран второй объект, он будет использоваться 
-в качестве эталона, например, для фильтрации по 
-столкновениям или расстоянию.</translation>
+      <translation>Фильтрует объекты выбранного составного объекта по характеристикам,
+таким как объём, площадь или длина, либо по выбранным элементам.
+Если выбран второй объект, он используется как опорный объект, например,
+при фильтрации по пересечениям или расстоянию.</translation>
     </message>
     <message>
       <location filename="../../../CompoundTools/_CommandCompoundFilter.py" line="88"/>
@@ -6890,7 +6882,7 @@ for collision or distance filtering.</source>
     <message>
       <location filename="../../../CompoundTools/_CommandExplodeCompound.py" line="74"/>
       <source>First select a shape that is a compound.</source>
-      <translation>Сначала выберите геометрию, которая является составной.</translation>
+      <translation>Сначала выберите составную форму.</translation>
     </message>
     <message>
       <location filename="../../../CompoundTools/_CommandExplodeCompound.py" line="75"/>
@@ -6913,7 +6905,7 @@ for collision or distance filtering.</source>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="253"/>
       <source>Object {} is neither movable nor attachable, can't edit attachment</source>
-      <translation>Объект {} не может быть ни перемещён, ни присоединён, отредактировать присоединение невозможно</translation>
+      <translation>Объект {} нельзя ни переместить, ни привязать; редактирование привязки невозможно</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="266"/>
@@ -6935,17 +6927,17 @@ for collision or distance filtering.</source>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="345"/>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="392"/>
       <source>Edit attachment of {}</source>
-      <translation>Редактировать присоединение {}</translation>
+      <translation>Редактировать привязку объекта {}</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="462"/>
       <source>Ignored. Can't attach object to itself!</source>
-      <translation>Проигнорировано. Нельзя присоединить объект к самому себе!</translation>
+      <translation>Выбор проигнорирован. Нельзя привязать объект к самому себе!</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="470"/>
       <source>{} depends on object being attached, can't use it for attachment</source>
-      <translation>{} зависит от присоединяемого объекта, нельзя использовать для присоединения</translation>
+      <translation>Объект {} зависит от привязываемого объекта и не может использоваться для привязки</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="641"/>
@@ -6955,7 +6947,7 @@ for collision or distance filtering.</source>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="645"/>
       <source>{} (add more references)</source>
-      <translation>{} (добавить больше ориентиров)</translation>
+      <translation>{} (добавить опорные элементы)</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="681"/>
@@ -6965,7 +6957,7 @@ for collision or distance filtering.</source>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="696"/>
       <source>Reference{}</source>
-      <translation>Ориентир{}</translation>
+      <translation>Опорный элемент {}</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="703"/>
@@ -6985,7 +6977,7 @@ for collision or distance filtering.</source>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="746"/>
       <source>Attached with mode {}</source>
-      <translation>Присоединён в режиме {}</translation>
+      <translation>Привязан в режиме {}</translation>
     </message>
     <message>
       <location filename="../../../AttachmentEditor/TaskAttachmentEditor.py" line="756"/>
@@ -7023,7 +7015,7 @@ for collision or distance filtering.</source>
     <message>
       <location filename="../../../BasicShapes/ShapeContent.py" line="35"/>
       <source>Wires</source>
-      <translation>Кривые</translation>
+      <translation>Контуры</translation>
     </message>
     <message>
       <location filename="../../../BasicShapes/ShapeContent.py" line="36"/>
@@ -7133,8 +7125,9 @@ for collision or distance filtering.</source>
       <source>Performs an 'exclusive OR' boolean operation with two or more selected objects,
 or with the shapes inside a compound.
 Overlapping volumes of the shapes will be removed.</source>
-      <translation>Выполняет булеву операцию 'исключающее ИЛИ' с двумя или более выбранными объектами или с фигурами внутри составного объекта.
-Пересекающиеся объёмы фигур будут удалены.</translation>
+      <translation>Выполняет булеву операцию «исключающее ИЛИ» над двумя или более выбранными объектами
+либо над формами, входящими в составной объект.
+Перекрывающиеся объёмы форм удаляются.</translation>
     </message>
   </context>
   <context>
@@ -7177,7 +7170,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../DlgScale.ui" line="119"/>
       <source>Specify a different scale factor for each cardinal direction</source>
-      <translation>Укажите разный коэффициент масштабирования для каждого основного направления</translation>
+      <translation>Задаёт отдельный коэффициент масштабирования для каждого координатного направления</translation>
     </message>
     <message>
       <location filename="../../DlgScale.ui" line="122"/>
@@ -7228,7 +7221,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="1463"/>
       <source>Scales the selected shape</source>
-      <translation>Масштабирует выбранную фигуру/форму</translation>
+      <translation>Масштабирует выбранную форму</translation>
     </message>
   </context>
   <context>
@@ -7284,7 +7277,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../App/FeatureExtrusion.cpp" line="427"/>
       <source>Part Extrude facemaker</source>
-      <translation>Грани выдавливанием</translation>
+      <translation>Построитель граней Part Extrude</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureExtrusion.cpp" line="432"/>
@@ -7327,7 +7320,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskFaceAppearances.ui" line="91"/>
       <source>Set to Default</source>
-      <translation>Установить по умолчанию</translation>
+      <translation>Восстановить значения по умолчанию</translation>
     </message>
     <message>
       <location filename="../../TaskFaceAppearances.ui" line="98"/>
@@ -7373,7 +7366,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../BOPTools/ToleranceFeatures.py" line="237"/>
       <source>Creates a parametric copy of the selected object with all contained tolerances set to at least a certain minimum value</source>
-      <translation>Создаёт параметрическую копию выбранного объекта со всеми содержащимися допусками, установленными по крайней мере на определённое минимальное значение</translation>
+      <translation>Создаёт параметрическую копию выбранного объекта, в которой все геометрические допуски не меньше заданного минимального значения</translation>
     </message>
     <message>
       <location filename="../../../BOPTools/ToleranceFeatures.py" line="249"/>
@@ -7383,7 +7376,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../BOPTools/ToleranceFeatures.py" line="248"/>
       <source>Select at least one object or compounds</source>
-      <translation>Выберите хотя бы один единичный или составной объекты</translation>
+      <translation>Выберите хотя бы один объект или составной объект</translation>
     </message>
   </context>
   <context>
@@ -7401,7 +7394,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2801"/>
       <source>Creates a coordinate system that can be attached to other objects</source>
-      <translation>Создаёт систему координат, которую можно присоединить к другим объектам</translation>
+      <translation>Создаёт систему координат, которую можно привязать к другим объектам</translation>
     </message>
   </context>
   <context>
@@ -7419,7 +7412,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2980"/>
       <source>Creates a datum object (coordinate system, plane, line, or point) that can be attached to other objects</source>
-      <translation>Создаёт опорный объект (система координат, плоскость, линия или точка), который может быть присоединён к другим объектам</translation>
+      <translation>Создаёт опорный элемент (систему координат, плоскость, прямую или точку), который можно привязать к другим объектам</translation>
     </message>
   </context>
   <context>
@@ -7445,7 +7438,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2840"/>
       <source>Creates a datum plane that can be attached to other objects</source>
-      <translation>Создаёт опорную плоскость, которая может быть присоединена к другим объектам</translation>
+      <translation>Создаёт опорную плоскость, которую можно привязать к другим объектам</translation>
     </message>
   </context>
   <context>
@@ -7463,7 +7456,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2874"/>
       <source>Creates a datum line that can be attached to other objects</source>
-      <translation>Создаёт опорную линию, которая может быть присоединена к другим объектам</translation>
+      <translation>Создаёт опорную прямую, которую можно привязать к другим объектам</translation>
     </message>
   </context>
   <context>
@@ -7481,7 +7474,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2908"/>
       <source>Creates a datum point that can be attached to other objects</source>
-      <translation>Создаёт опорную точку, которая может быть присоединена к другим объектам</translation>
+      <translation>Создаёт опорную точку, которую можно привязать к другим объектам</translation>
     </message>
   </context>
   <context>
@@ -7494,7 +7487,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../AttachmentEditor/Commands.py" line="95"/>
       <source>Opens the attachment editor to change the attachment of the selected object</source>
-      <translation>Открывает редактор присоединения для изменения присоединения выбранного объекта</translation>
+      <translation>Открывает редактор для изменения привязки выбранного объекта</translation>
     </message>
   </context>
   <context>
@@ -7546,7 +7539,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../BOPTools/SplitFeatures.py" line="227"/>
       <source>Creates a boolean union which is sliced at the intersections of the selected shapes</source>
-      <translation>Создаёт булево объединение, которое нарезается на пересечениях выбранных фигур</translation>
+      <translation>Создаёт булево объединение, разделённое по пересечениям выбранных форм</translation>
     </message>
   </context>
   <context>
@@ -7559,9 +7552,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../BOPTools/SplitFeatures.py" line="448"/>
       <source>Slices the selected object by using other objects as cutting tools and storing the results in one compound</source>
-      <translation>Разрезает выбранный объект, используя другие объекты в качестве 
-режущих инструментов, и сохраняет результаты в одном составном 
-объекте</translation>
+      <translation>Разрезает выбранный объект другими объектами и сохраняет результаты в одном составном объекте</translation>
     </message>
   </context>
   <context>
@@ -7574,8 +7565,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../../BOPTools/SplitFeatures.py" line="487"/>
       <source>Slices the selected object by other objects, and splits it apart, creating a compound filter for each slide</source>
-      <translation>Разрезает выбранный объект на части другими объектами и разделяет
-его, создавая фильтр составного объекта для каждого среза</translation>
+      <translation>Разрезает выбранный объект другими объектами на отдельные части, создавая фильтр составного объекта для каждой части</translation>
     </message>
   </context>
   <context>
@@ -7583,7 +7573,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../DlgPartBox.ui" line="14"/>
       <source>Box Definition</source>
-      <translation>Параметры блока</translation>
+      <translation>Параметры параллелепипеда</translation>
     </message>
     <message>
       <location filename="../../DlgPartBox.ui" line="20"/>
@@ -7641,7 +7631,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../ShapeFromMesh.ui" line="20"/>
       <source>Sew Shape</source>
-      <translation>Сшивание фигуры</translation>
+      <translation>Сшить форму</translation>
     </message>
     <message>
       <location filename="../../ShapeFromMesh.ui" line="32"/>
@@ -7652,14 +7642,14 @@ Overlapping volumes of the shapes will be removed.</source>
   <context>
     <name>Part::FaceMakerRing</name>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="367"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="369"/>
       <source>Ring facemaker</source>
       <translation>Кольцевая грань</translation>
     </message>
     <message>
-      <location filename="../../../App/FaceMakerBullseye.cpp" line="372"/>
+      <location filename="../../../App/FaceMakerBullseye.cpp" line="374"/>
       <source>Supports making planar faces with holes and holes as faces</source>
-      <translation>Поддерживает создание плоских граней с отверстиями и отверстиями в качестве граней</translation>
+      <translation>Поддерживает построение плоских граней с отверстиями, а также построение отдельных граней в областях отверстий</translation>
     </message>
   </context>
   <context>
@@ -7667,12 +7657,12 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../Command.cpp" line="2456"/>
       <source>Persiste&amp;nt Section Cut</source>
-      <translation>Постоянный секционный разрез</translation>
+      <translation>Постоя&amp;нный разрез</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2457"/>
       <source>Creates a new object as a boolean intersection of all visible shapes and the selected axis planes</source>
-      <translation>Создаёт новый объект как булево пересечение всех видимых фигур и выбранных координатных плоскостей</translation>
+      <translation>Создаёт новый объект как результат булева пересечения всех видимых форм с выбранными координатными плоскостями</translation>
     </message>
   </context>
   <context>
@@ -7771,7 +7761,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternParametersWidget.ui" line="50"/>
       <source>Reverse the direction of the pattern.</source>
-      <translation>Развернуть направление шаблона.</translation>
+      <translation>Обратить направление массива.</translation>
     </message>
     <message>
       <location filename="../../PatternParametersWidget.ui" line="68"/>
@@ -7797,7 +7787,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternParametersWidget.ui" line="141"/>
       <source>Add spacing to create spacing patterns.</source>
-      <translation>Добавьте интервалы, чтобы создать шаблоны с интервалами.</translation>
+      <translation>Добавьте интервалы для построения массива с заданными интервалами.</translation>
     </message>
     <message>
       <location filename="../../PatternParametersWidget.ui" line="158"/>
@@ -7830,7 +7820,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternParametersWidget.cpp" line="387"/>
       <source>Remove this spacing definition.</source>
-      <translation>Удалите это значение интервала.</translation>
+      <translation>Удалить заданный интервал.</translation>
     </message>
     <message>
       <location filename="../../PatternParametersWidget.cpp" line="903"/>
@@ -7843,7 +7833,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="161"/>
       <source>Preview requires a Part-based view provider; none found for %1.</source>
-      <translation type="unfinished">Preview requires a Part-based view provider; none found for %1.</translation>
+      <translation>Для предварительного просмотра требуется поставщик представления на основе Part; для %1 он не найден.</translation>
     </message>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="162"/>
@@ -7853,7 +7843,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../ViewProviderPreviewExtension.cpp" line="306"/>
       <source>Failure while rendering preview: %1. That usually indicates an error with model.</source>
-      <translation>Ошибка при отрисовке предварительного просмотра: %1. Обычно это указывает на ошибку с моделью.</translation>
+      <translation>Ошибка отображения предварительного результата: %1. Обычно это указывает на ошибку в модели.</translation>
     </message>
   </context>
   <context>
@@ -7862,7 +7852,7 @@ Overlapping volumes of the shapes will be removed.</source>
       <location filename="../../../Init.py" line="42"/>
       <source>STEP with colors</source>
       <extracomment>Translation note: "STEP" is a file type end should not be translated</extracomment>
-      <translation>STEP с цветами</translation>
+      <translation>STEP с сохранением цветов</translation>
     </message>
   </context>
   <context>
@@ -7870,12 +7860,116 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="17"/>
       <source>Linked object</source>
-      <translation type="unfinished">Linked object</translation>
+      <translation>Связанный объект</translation>
     </message>
     <message>
       <location filename="../../TaskLinkArrayParameters.ui" line="27"/>
       <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
+      <translation>Выбрать объект</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartGui::PatternPathParametersWidget</name>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="17"/>
+      <source>Path</source>
+      <translation>Траектория</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="24"/>
+      <location filename="../../PatternPathParametersWidget.cpp" line="240"/>
+      <source>Select Path</source>
+      <translation>Выбрать траекторию</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="31"/>
+      <source>Spacing mode</source>
+      <translation>Режим задания шага</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="41"/>
+      <source>Occurrences</source>
+      <translation>События</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="51"/>
+      <source>Spacing</source>
+      <translation>Интервал</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="65"/>
+      <source>Start offset</source>
+      <translation>Начальное смещение</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="79"/>
+      <source>End offset</source>
+      <translation>Конечное смещение</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="93"/>
+      <source>Reverse path</source>
+      <translation>Обратить направление траектории</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="100"/>
+      <source>Align to path</source>
+      <translation>Ориентировать по траектории</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="107"/>
+      <source>Tangent Axis</source>
+      <translation>Ось касательной</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="117"/>
+      <source>Flip tangent axis</source>
+      <translation>Обратить направление оси касательной</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="124"/>
+      <source>Vertical axis</source>
+      <translation>Вертикальная ось</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="134"/>
+      <source>Flip vertical axis</source>
+      <translation>Обратить направление вертикальной оси</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="141"/>
+      <source>Origin point index</source>
+      <translation>Индекс исходной точки</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="151"/>
+      <source>Total offset</source>
+      <translation>Суммарное смещение</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.ui" line="161"/>
+      <source>Relative to first</source>
+      <translation>Относительно первого экземпляра</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
+      <source>Fixed count</source>
+      <translation>Фиксированное количество</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
+      <source>Fixed spacing</source>
+      <translation>Фиксированный шаг</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
+      <source>Fixed count and spacing</source>
+      <translation>Фиксированные количество и шаг</translation>
+    </message>
+    <message>
+      <location filename="../../PatternPathParametersWidget.cpp" line="252"/>
+      <source>(+%1)</source>
+      <translation>(+%1)</translation>
     </message>
   </context>
   <context>
@@ -7883,7 +7977,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="29"/>
       <source>Circular Pattern</source>
-      <translation>Радиальный паттерн</translation>
+      <translation>Круговой массив</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="35"/>
@@ -7903,7 +7997,7 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="82"/>
       <source>Concentric circles</source>
-      <translation type="unfinished">Concentric circles</translation>
+      <translation>Концентрические окружности</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="95"/>
@@ -7913,17 +8007,17 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="108"/>
       <source>Start at selected shape</source>
-      <translation type="unfinished">Start at selected shape</translation>
+      <translation>Начать с выбранной формы</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="115"/>
       <source>Binormal axis</source>
-      <translation type="unfinished">Binormal axis</translation>
+      <translation>Ось бинормали</translation>
     </message>
     <message>
       <location filename="../../PatternCircularParametersWidget.ui" line="125"/>
       <source>Flip binormal direction</source>
-      <translation type="unfinished">Flip binormal direction</translation>
+      <translation>Обратить направление бинормали</translation>
     </message>
   </context>
   <context>
@@ -7931,153 +8025,28 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="19"/>
       <source>Point object</source>
-      <translation>Точечный объект</translation>
+      <translation>Объект-точка</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="29"/>
-      <location filename="../../PatternPointParametersWidget.cpp" line="85"/>
+      <location filename="../../PatternPointParametersWidget.cpp" line="100"/>
       <source>Select Point Object</source>
       <translation>Выбрать объект-точку</translation>
     </message>
     <message>
-      <location filename="../../PatternPointParametersWidget.ui" line="36"/>
-      <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="39"/>
+      <source>Origin point index</source>
+      <translation>Индекс исходной точки</translation>
     </message>
     <message>
       <location filename="../../PatternPointParametersWidget.ui" line="46"/>
-      <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartGui::PatternPathParametersWidget</name>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="17"/>
-      <source>Path</source>
-      <translation>Траектория</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="24"/>
-      <location filename="../../PatternPathParametersWidget.cpp" line="240"/>
-      <source>Select Path</source>
-      <translation>Выбрать траекторию</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="31"/>
-      <source>Spacing mode</source>
-      <translation type="unfinished">Spacing mode</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="41"/>
-      <source>Occurrences</source>
-      <translation>События</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="51"/>
-      <source>Spacing</source>
-      <translation>Интервал</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="65"/>
-      <source>Start offset</source>
-      <translation type="unfinished">Start offset</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="79"/>
-      <source>End offset</source>
-      <translation type="unfinished">End offset</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="93"/>
-      <source>Reverse path</source>
-      <translation type="unfinished">Reverse path</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="100"/>
-      <source>Align to path</source>
-      <translation type="unfinished">Align to path</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="107"/>
-      <source>Tangent Axis</source>
-      <translation type="unfinished">Tangent Axis</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="117"/>
-      <source>Flip tangent axis</source>
-      <translation type="unfinished">Flip tangent axis</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="124"/>
-      <source>Vertical axis</source>
-      <translation type="unfinished">Vertical axis</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="134"/>
-      <source>Flip vertical axis</source>
-      <translation type="unfinished">Flip vertical axis</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="141"/>
-      <source>Origin point index</source>
-      <translation type="unfinished">Origin point index</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="151"/>
-      <source>Total offset</source>
-      <translation type="unfinished">Total offset</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.ui" line="161"/>
       <source>Relative to first</source>
-      <translation type="unfinished">Relative to first</translation>
+      <translation>Относительно первого экземпляра</translation>
     </message>
     <message>
-      <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
-      <source>Fixed count</source>
-      <translation type="unfinished">Fixed count</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
-      <source>Fixed spacing</source>
-      <translation type="unfinished">Fixed spacing</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.cpp" line="180"/>
-      <source>Fixed count and spacing</source>
-      <translation type="unfinished">Fixed count and spacing</translation>
-    </message>
-    <message>
-      <location filename="../../PatternPathParametersWidget.cpp" line="252"/>
-      <source>(+%1)</source>
-      <translation>(+%1)</translation>
-    </message>
-  </context>
-  <context>
-    <name>Part::FaceMakerBuildFace</name>
-    <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
-      <source>BuildFace facemaker</source>
-      <translation>Построитель граней BuildFace</translation>
-    </message>
-    <message>
-      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
-      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
-      <translation>Разбивает ребра в точках пересечения и находит все ограниченные области граней. Обрабатывает произвольную перекрывающуюся геометрию.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Part::FaceMakerUnified</name>
-    <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
-      <source>Unified facemaker</source>
-      <translation>Унифицированный построитель граней</translation>
-    </message>
-    <message>
-      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
-      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
-      <translation>Унифицированный: обрабатывает вложенные отверстия, перекрывающиеся контуры и криволинейные поверхности</translation>
+      <location filename="../../PatternPointParametersWidget.ui" line="53"/>
+      <source>Distance-based index</source>
+      <translation type="unfinished">Distance-based index</translation>
     </message>
   </context>
   <context>
@@ -8085,120 +8054,20 @@ Overlapping volumes of the shapes will be removed.</source>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="226"/>
       <source>Restores this instance</source>
-      <translation type="unfinished">Restores this instance</translation>
+      <translation>Восстанавливает этот экземпляр</translation>
     </message>
     <message>
       <location filename="../../PatternInstanceControls.cpp" line="231"/>
       <source>Suppresses this instance</source>
-      <translation type="unfinished">Suppresses this instance</translation>
+      <translation>Подавляет этот экземпляр</translation>
     </message>
   </context>
   <context>
-    <name>CmdPartLinkArrayCircular</name>
+    <name>PartGui::TaskPatternParameters</name>
     <message>
-      <location filename="../../Command.cpp" line="2628"/>
-      <source>Part</source>
-      <translation>Деталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2629"/>
-      <source>Circular Link Array</source>
-      <translation>Круговой массив ссылок</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2630"/>
-      <source>Creates a concentric circular array of linked objects</source>
-      <translation type="unfinished">Creates a concentric circular array of linked objects</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayPath</name>
-    <message>
-      <location filename="../../Command.cpp" line="2663"/>
-      <source>Part</source>
-      <translation>Деталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2664"/>
-      <source>Path Link Array</source>
-      <translation>Массив ссылок траекторий инструмента</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2665"/>
-      <source>Creates an array of linked objects along a path</source>
-      <translation type="unfinished">Creates an array of linked objects along a path</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayPoint</name>
-    <message>
-      <location filename="../../Command.cpp" line="2698"/>
-      <source>Part</source>
-      <translation>Деталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2699"/>
-      <source>Point Link Array</source>
-      <translation>Массив ссылок по точкам</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2700"/>
-      <source>Creates an array of linked objects at each point of a sketch or shape</source>
-      <translation type="unfinished">Creates an array of linked objects at each point of a sketch or shape</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayLinear</name>
-    <message>
-      <location filename="../../Command.cpp" line="2733"/>
-      <source>Part</source>
-      <translation>Деталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2734"/>
-      <source>Linear Link Array</source>
-      <translation>Линейный массив ссылок</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2735"/>
-      <source>Creates a linear array of linked objects</source>
-      <translation type="unfinished">Creates a linear array of linked objects</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrayPolar</name>
-    <message>
-      <location filename="../../Command.cpp" line="2768"/>
-      <source>Part</source>
-      <translation>Деталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2769"/>
-      <source>Polar Link Array</source>
-      <translation>Полярный массив ссылок</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2770"/>
-      <source>Creates a polar array of linked objects</source>
-      <translation type="unfinished">Creates a polar array of linked objects</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartLinkArrays</name>
-    <message>
-      <location filename="../../Command.cpp" line="2941"/>
-      <source>Part</source>
-      <translation>Деталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2942"/>
-      <source>Link Arrays</source>
-      <translation type="unfinished">Link Arrays</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2943"/>
-      <source>Creates link arrays</source>
-      <translation type="unfinished">Creates link arrays</translation>
+      <location filename="../../TaskPatternParameters.cpp" line="147"/>
+      <source>Direction 2</source>
+      <translation>Направление 2</translation>
     </message>
   </context>
   <context>
@@ -8229,89 +8098,223 @@ Overlapping volumes of the shapes will be removed.</source>
       <translation>Линейный массив ссылок</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="321"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="352"/>
       <source>Selecting…</source>
       <translation>Выбор…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="327"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="358"/>
       <source>Select Object</source>
-      <translation type="unfinished">Select Object</translation>
+      <translation>Выбрать объект</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="345"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="376"/>
       <source>Select an object to link</source>
       <translation>Выберите объект для связывания</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="571"/>
-      <source>No reference</source>
-      <translation type="unfinished">No reference</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="577"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="595"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="610"/>
-      <source>Object X-axis</source>
-      <translation type="unfinished">Object X-axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="581"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="598"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="616"/>
-      <source>Object Y-axis</source>
-      <translation type="unfinished">Object Y-axis</translation>
-    </message>
-    <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="587"/>
       <location filename="../../TaskLinkArrayParameters.cpp" line="602"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="619"/>
-      <source>Object Z-axis</source>
-      <translation type="unfinished">Object Z-axis</translation>
+      <source>No reference</source>
+      <translation>Нет ссылки</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="625"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="608"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="626"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="641"/>
+      <source>Object X-axis</source>
+      <translation>Ось X объекта</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="612"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="629"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="647"/>
+      <source>Object Y-axis</source>
+      <translation>Ось Y объекта</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="618"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="633"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="650"/>
+      <source>Object Z-axis</source>
+      <translation>Ось Z объекта</translation>
+    </message>
+    <message>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="656"/>
       <source>Select reference…</source>
       <translation>Выберите ориентир…</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="754"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="785"/>
       <source>Select connected path edges</source>
-      <translation type="unfinished">Select connected path edges</translation>
+      <translation>Выберите соединённые рёбра траектории</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="757"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="788"/>
       <source>Select a sketch or shape containing points</source>
-      <translation type="unfinished">Select a sketch or shape containing points</translation>
+      <translation>Выберите эскиз или форму, содержащую точки</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="761"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="792"/>
       <source>Select a rotation axis</source>
-      <translation type="unfinished">Select a rotation axis</translation>
+      <translation>Выберите ось вращения</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="763"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="794"/>
       <source>Select a direction reference</source>
-      <translation type="unfinished">Select a direction reference</translation>
+      <translation>Выберите опорный элемент для направления</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="930"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="962"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>
     <message>
-      <location filename="../../TaskLinkArrayParameters.cpp" line="913"/>
+      <location filename="../../TaskLinkArrayParameters.cpp" line="945"/>
       <source>Select an object to link.</source>
-      <translation type="unfinished">Select an object to link.</translation>
+      <translation>Выберите объект для создания ссылки.</translation>
     </message>
   </context>
   <context>
-    <name>PartGui::TaskPatternParameters</name>
+    <name>CmdPartLinkArrayCircular</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="147"/>
-      <source>Direction 2</source>
-      <translation>Направление 2</translation>
+      <location filename="../../Command.cpp" line="2628"/>
+      <source>Part</source>
+      <translation>Деталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2629"/>
+      <source>Circular Link Array</source>
+      <translation>Круговой массив ссылок</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2630"/>
+      <source>Creates a concentric circular array of linked objects</source>
+      <translation>Создаёт концентрический круговой массив связанных объектов</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayPath</name>
+    <message>
+      <location filename="../../Command.cpp" line="2663"/>
+      <source>Part</source>
+      <translation>Деталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2664"/>
+      <source>Path Link Array</source>
+      <translation>Массив ссылок траекторий инструмента</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2665"/>
+      <source>Creates an array of linked objects along a path</source>
+      <translation>Создаёт массив связанных объектов вдоль траектории</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayPoint</name>
+    <message>
+      <location filename="../../Command.cpp" line="2698"/>
+      <source>Part</source>
+      <translation>Деталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2699"/>
+      <source>Point Link Array</source>
+      <translation>Массив ссылок по точкам</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2700"/>
+      <source>Creates an array of linked objects at each point of a sketch or shape</source>
+      <translation>Создаёт массив связанных объектов в каждой точке эскиза или формы</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayLinear</name>
+    <message>
+      <location filename="../../Command.cpp" line="2733"/>
+      <source>Part</source>
+      <translation>Деталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2734"/>
+      <source>Linear Link Array</source>
+      <translation>Линейный массив ссылок</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2735"/>
+      <source>Creates a linear array of linked objects</source>
+      <translation>Создаёт линейный массив связанных объектов</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrayPolar</name>
+    <message>
+      <location filename="../../Command.cpp" line="2768"/>
+      <source>Part</source>
+      <translation>Деталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2769"/>
+      <source>Polar Link Array</source>
+      <translation>Полярный массив ссылок</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2770"/>
+      <source>Creates a polar array of linked objects</source>
+      <translation>Создаёт полярный массив связанных объектов</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartLinkArrays</name>
+    <message>
+      <location filename="../../Command.cpp" line="2941"/>
+      <source>Part</source>
+      <translation>Деталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2942"/>
+      <source>Link Arrays</source>
+      <translation>Массивы ссылок</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2943"/>
+      <source>Creates link arrays</source>
+      <translation>Создаёт массивы ссылок</translation>
+    </message>
+  </context>
+  <context>
+    <name>Notifications</name>
+    <message>
+      <location filename="../../../App/AttachExtension.cpp" line="767"/>
+      <source>Placement changed on open: FreeCAD 1.1 to 26.3 could save a wrong direction for objects attached to a datum line or axis. Check the attachment, then use Mark to Recompute and Recompute to update dependent objects.</source>
+      <translation>Размещение изменено при открытии: версии FreeCAD с 1.1 по 26.3 могли сохранять неверное направление объектов, прикреплённых к опорной линии или оси. Проверьте прикрепление, затем пометьте объекты для пересчёта и выполните пересчёт, чтобы обновить зависимые объекты.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Part::FaceMakerBuildFace</name>
+    <message>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="60"/>
+      <source>BuildFace facemaker</source>
+      <translation>Построитель граней BuildFace</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FaceMakerBuildFace.cpp" line="65"/>
+      <source>Splits edges at intersections and finds all bounded face regions. Handles arbitrary overlapping geometry.</source>
+      <translation>Разделяет рёбра в точках пересечения и находит все ограниченные области для построения граней. Поддерживает произвольную перекрывающуюся геометрию.</translation>
+    </message>
+  </context>
+  <context>
+    <name>Part::FaceMakerUnified</name>
+    <message>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="53"/>
+      <source>Unified facemaker</source>
+      <translation>Унифицированный построитель граней</translation>
+    </message>
+    <message>
+      <location filename="../../../App/FaceMakerUnified.cpp" line="58"/>
+      <source>Unified: handles nested holes, overlapping wires, and curved surfaces</source>
+      <translation>Унифицированный: обрабатывает вложенные отверстия, перекрывающиеся контуры и криволинейные поверхности</translation>
     </message>
   </context>
 </TS>

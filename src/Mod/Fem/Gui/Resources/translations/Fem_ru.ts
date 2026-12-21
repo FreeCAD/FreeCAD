@@ -34,7 +34,7 @@
     <message>
       <location filename="../../Command.cpp" line="295"/>
       <source>Creates a contact constraint between faces</source>
-      <translation>Создаёт ограничение контакта между гранями</translation>
+      <translation>Создаёт контактное ограничение между гранями</translation>
     </message>
   </context>
   <context>
@@ -47,12 +47,12 @@
     <message>
       <location filename="../../Command.cpp" line="372"/>
       <source>Displacement Boundary Condition</source>
-      <translation>Граничное условие смещения</translation>
+      <translation>Граничное условие заданного перемещения</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="373"/>
       <source>Creates a displacement boundary condition for a geometric entity</source>
-      <translation>Создаёт пограничное условие смещения для геометрического объекта</translation>
+      <translation>Создаёт граничное условие заданного перемещения для геометрического элемента</translation>
     </message>
   </context>
   <context>
@@ -65,12 +65,12 @@
     <message>
       <location filename="../../Command.cpp" line="426"/>
       <source>Fixed Boundary Condition</source>
-      <translation>Фиксированное граничное условие</translation>
+      <translation>Закрепление</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="427"/>
       <source>Creates a fixed boundary condition for a geometric entity</source>
-      <translation>Создаёт фиксированное граничное условие для геометрического объекта</translation>
+      <translation>Задаёт неподвижное закрепление геометрического элемента</translation>
     </message>
   </context>
   <context>
@@ -88,7 +88,7 @@
     <message>
       <location filename="../../Command.cpp" line="537"/>
       <source>Create fluid boundary condition on face entity for Computional Fluid Dynamics</source>
-      <translation>Создание граничных условий для течения на поверхностях объекта вычислительной гидродинамики</translation>
+      <translation>Создаёт граничное условие на грани для расчёта течения жидкости или газа методами вычислительной гидродинамики</translation>
     </message>
   </context>
   <context>
@@ -119,12 +119,12 @@
     <message>
       <location filename="../../Command.cpp" line="658"/>
       <source>Gear Constraint</source>
-      <translation>Передаточное ограничение</translation>
+      <translation>Ограничение зубчатой передачи</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="659"/>
       <source>Creates a gear constraint</source>
-      <translation>Создаёт передаточное ограничение</translation>
+      <translation>Создаёт ограничение зубчатой передачи</translation>
     </message>
   </context>
   <context>
@@ -137,12 +137,12 @@
     <message>
       <location filename="../../Command.cpp" line="706"/>
       <source>Heat Flux Load</source>
-      <translation>Тепловая нагрузка</translation>
+      <translation>Нагрузка тепловым потоком</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="707"/>
       <source>Creates a heat flux load acting on a face</source>
-      <translation>Создаёт поток тепловой нагрузки, воздействующий на поверхность</translation>
+      <translation>Задаёт нагрузку в виде теплового потока на грани</translation>
     </message>
   </context>
   <context>
@@ -155,7 +155,7 @@
     <message>
       <location filename="../../Command.cpp" line="779"/>
       <source>Initial Temperature</source>
-      <translation>Исходная температура</translation>
+      <translation>Начальная температура</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="780"/>
@@ -227,12 +227,12 @@
     <message>
       <location filename="../../Command.cpp" line="957"/>
       <source>Spring Boundary Condition</source>
-      <translation>Граничные условия пружины</translation>
+      <translation>Пружинное граничное условие</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="958"/>
       <source>Creates a spring boundary condition on a face</source>
-      <translation>Создаёт пружинное пограничное условие на грани</translation>
+      <translation>Создаёт пружинное граничное условие на грани</translation>
     </message>
   </context>
   <context>
@@ -332,7 +332,7 @@
     <message>
       <location filename="../../Command.cpp" line="2849"/>
       <source>Apply Changes to Pipeline</source>
-      <translation>Применить изменения к Конвейеру</translation>
+      <translation>Применить изменения к конвейеру постобработки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2850"/>
@@ -350,7 +350,7 @@
     <message>
       <location filename="../../Command.cpp" line="2213"/>
       <source>Region Clip Filter</source>
-      <translation>Фильтр области обрезки</translation>
+      <translation>Фильтр обрезки по области</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2214"/>
@@ -378,12 +378,12 @@
     <message>
       <location filename="../../Command.cpp" line="2252"/>
       <source>Function Cut Filter</source>
-      <translation>Функция фильтра обрезки</translation>
+      <translation>Фильтр сечения по функции</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2253"/>
       <source>Cuts the data along an implicit function</source>
-      <translation>Обрезает данные согласно некоторой заданной функции</translation>
+      <translation>Строит сечение данных по неявно заданной функции</translation>
     </message>
   </context>
   <context>
@@ -396,12 +396,12 @@
     <message>
       <location filename="../../Command.cpp" line="2289"/>
       <source>Line Clip Filter</source>
-      <translation>Фильтр линейной обрезки</translation>
+      <translation>Фильтр данных вдоль линии</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2290"/>
       <source>Defines a clip filter which clips a field along a line</source>
-      <translation>Создаёт фильтр обрезки, который обрезает область вдоль линии</translation>
+      <translation>Создаёт фильтр для извлечения значений поля вдоль линии</translation>
     </message>
   </context>
   <context>
@@ -414,12 +414,12 @@
     <message>
       <location filename="../../Command.cpp" line="2326"/>
       <source>Data at Point Clip Filter</source>
-      <translation>Фильтр обрезки данных в точке</translation>
+      <translation>Фильтр данных в точке</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2327"/>
       <source>Defines a clip filter which clips a field data at point</source>
-      <translation>Создаёт фильтр обрезки, который обрезает, данные в точке</translation>
+      <translation>Создаёт фильтр для извлечения значений поля в заданной точке</translation>
     </message>
   </context>
   <context>
@@ -457,7 +457,7 @@
     <message>
       <location filename="../../Command.cpp" line="2820"/>
       <source>Box</source>
-      <translation>Блок</translation>
+      <translation>Параллелепипед</translation>
     </message>
   </context>
   <context>
@@ -506,18 +506,18 @@
     <message>
       <location filename="../../Command.cpp" line="2364"/>
       <source>Stress Linearization Plot</source>
-      <translation>График линейных напряжений</translation>
+      <translation>График линеаризации напряжений</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2365"/>
       <source>Defines a stress linearization plot</source>
-      <translation>Строит график распределения линейных напряжений</translation>
+      <translation>Строит график линеаризации напряжений</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2404"/>
       <location filename="../../Command.cpp" line="2415"/>
       <source>Select a clip filter which clips a stress field along a line</source>
-      <translation>Выберите фильтр обрезки, который обрезает поле напряжений вдоль линии</translation>
+      <translation>Выберите фильтр извлечения поля напряжений вдоль линии</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2403"/>
@@ -536,7 +536,7 @@
     <message>
       <location filename="../../Command.cpp" line="2890"/>
       <source>Post Pipeline From Result</source>
-      <translation>Создать конвейер из результата</translation>
+      <translation>Конвейер постобработки из результатов</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2891"/>
@@ -564,12 +564,12 @@
     <message>
       <location filename="../../Command.cpp" line="2444"/>
       <source>Scalar Clip Filter</source>
-      <translation>Скалярный фильтр обрезки</translation>
+      <translation>Фильтр обрезки по скалярному значению</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2445"/>
       <source>Defines a clip filter which clips a field with a scalar value</source>
-      <translation>Создаёт фильтр обрезки, который обрезает область со скалярным значением</translation>
+      <translation>Создаёт фильтр, ограничивающий область поля по значению скалярной величины</translation>
     </message>
   </context>
   <context>
@@ -610,17 +610,17 @@
     <message>
       <location filename="../../Command.cpp" line="389"/>
       <source>Make displacement boundary condition on face</source>
-      <translation>Создать граничное условие смещения на грани</translation>
+      <translation>Создать граничное условие заданного перемещения на грани</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="443"/>
       <source>Make fixed boundary condition for geometry</source>
-      <translation>Создать фиксированное граничное условие для геометрии</translation>
+      <translation>Задать неподвижное закрепление геометрии</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="493"/>
       <source>Make rigid body constraint</source>
-      <translation>Создать жёсткое ограничение тела</translation>
+      <translation>Создать ограничение абсолютно твёрдого тела</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="612"/>
@@ -635,22 +635,22 @@
     <message>
       <location filename="../../Command.cpp" line="723"/>
       <source>Make heat flux load on face</source>
-      <translation>Создать нагрузку теплового потока на грань</translation>
+      <translation>Задать нагрузку тепловым потоком на грани</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="796"/>
       <source>Make initial temperature condition on body</source>
-      <translation>Установить начальные температурные условия для тела</translation>
+      <translation>Задать начальную температуру тела</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="853"/>
       <source>Make plane multi-point constraint on face</source>
-      <translation>Создать многоточечное ограничение плоскости на грани</translation>
+      <translation>Создать плоскостное многоточечное ограничение на грани</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="910"/>
       <source>Make pressure load on face</source>
-      <translation>Создать прижимную нагрузку на грань</translation>
+      <translation>Задать нагрузку давлением на грани</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="974"/>
@@ -665,7 +665,7 @@
     <message>
       <location filename="../../Command.cpp" line="1086"/>
       <source>Make temperature boundary condition on face</source>
-      <translation>Создать граничное температурное условие на грани</translation>
+      <translation>Создать температурное граничное условие на грани</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1143"/>
@@ -716,14 +716,14 @@
     <message>
       <location filename="../../ViewProviderShapeExtension.cpp" line="189"/>
       <source>Edit Shape</source>
-      <translation>Редактировать ссылку</translation>
+      <translation>Редактировать форму</translation>
     </message>
   </context>
   <context>
     <name>Dialog</name>
     <message>
-      <location filename="../../TaskPanelConstraintTemperature.ui" line="14"/>
       <location filename="../../TaskPanelInitialTemperature.ui" line="14"/>
+      <location filename="../../TaskPanelConstraintTemperature.ui" line="14"/>
       <location filename="../ui/MeshGroupXDMFExport.ui" line="14"/>
       <source>Dialog</source>
       <translation>Диалог</translation>
@@ -731,7 +731,7 @@
     <message>
       <location filename="../ui/MeshGroupXDMFExport.ui" line="23"/>
       <source>Mesh groups detected. Choose values for the different groups.</source>
-      <translation>Обнаружены группы сеток. Выберите значения для разных групп.</translation>
+      <translation>Обнаружены группы элементов сетки. Выберите значения для каждой группы.</translation>
     </message>
     <message>
       <location filename="../ui/MeshGroupXDMFExport.ui" line="62"/>
@@ -764,14 +764,14 @@
       <translation>Выберите вершины, линии и поверхности</translation>
     </message>
     <message>
-      <location filename="../../TaskPanelConstraintTemperature.ui" line="39"/>
       <location filename="../../TaskPanelInitialTemperature.ui" line="42"/>
+      <location filename="../../TaskPanelConstraintTemperature.ui" line="39"/>
       <source>Temperature</source>
       <translation>Температура</translation>
     </message>
     <message>
-      <location filename="../../TaskPanelConstraintTemperature.ui" line="68"/>
       <location filename="../../TaskPanelInitialTemperature.ui" line="71"/>
+      <location filename="../../TaskPanelConstraintTemperature.ui" line="68"/>
       <source>ºC</source>
       <translation>ºC</translation>
     </message>
@@ -796,7 +796,7 @@
     <message>
       <location filename="../../Command.cpp" line="2792"/>
       <source>Create a plane function, defined by its origin and normal</source>
-      <translation>Создать плоскую функцию, определяемую её началом координат и нормалью</translation>
+      <translation>Создать функцию плоскости, определяемой точкой и нормалью</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2802"/>
@@ -811,7 +811,7 @@
     <message>
       <location filename="../../Command.cpp" line="2822"/>
       <source>Create a box function, defined by its center, length, width and height</source>
-      <translation>Создать функцию блока, определяемую его центром, длиной, шириной и высотой</translation>
+      <translation>Создать функцию параллелепипеда, определяемого центром, длиной, шириной и высотой</translation>
     </message>
   </context>
   <context>
@@ -826,7 +826,7 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="77"/>
       <source>Leave blank to use default CalculiX ccx binary file</source>
-      <translation>Оставьте поле пустым, чтобы использовать бинарный файл CalculiX ccx по умолчанию</translation>
+      <translation>Оставьте поле пустым, чтобы использовать исполняемый файл CalculiX ccx по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="90"/>
@@ -876,7 +876,7 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="229"/>
       <source>Initial time increment</source>
-      <translation>Начальное время приращения</translation>
+      <translation>Начальный шаг по времени</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="236"/>
@@ -891,7 +891,7 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="266"/>
       <source>3D output, unchecked for 2D output</source>
-      <translation>3D вывод, снимите для 2D вывода</translation>
+      <translation>Трёхмерный вывод результатов; снимите флажок для двумерного вывода</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="282"/>
@@ -911,17 +911,17 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="426"/>
       <source>Advanced solver controls</source>
-      <translation>Расширенное управление решателем</translation>
+      <translation>Дополнительные параметры решателя</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="446"/>
       <source>Maximum number of increments</source>
-      <translation>Максимальное количество приращений</translation>
+      <translation>Максимальное число шагов приращения</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="453"/>
       <source>Minimum time increment</source>
-      <translation>Минимальное приращение времени</translation>
+      <translation>Минимальный шаг по времени</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="504"/>
@@ -936,7 +936,7 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="583"/>
       <source>Maximum time increment</source>
-      <translation>Максимальное приращение времени</translation>
+      <translation>Максимальный шаг по времени</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="597"/>
@@ -946,12 +946,12 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="649"/>
       <source>Thermo-Mechanical Defaults</source>
-      <translation>Термо-механические параметры по умолчанию</translation>
+      <translation>Параметры термомеханического расчёта по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="685"/>
       <source>Frequency Defaults</source>
-      <translation>Частота по умолчанию</translation>
+      <translation>Параметры расчёта собственных частот по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="718"/>
@@ -961,7 +961,7 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="725"/>
       <source>Number of eigenmodes</source>
-      <translation>Количество собственных мод</translation>
+      <translation>Число собственных форм колебаний</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="779"/>
@@ -981,12 +981,12 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="121"/>
       <source>Analysis Defaults</source>
-      <translation>Анализ по умолчанию</translation>
+      <translation>Параметры анализа по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="208"/>
       <source>Solver Defaults</source>
-      <translation>Решатель по умолчанию</translation>
+      <translation>Параметры решателя по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="259"/>
@@ -1016,20 +1016,19 @@
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="46"/>
       <source>CalculiX path</source>
-      <translation>Путь CalculiX</translation>
+      <translation>Путь к CalculiX</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="590"/>
       <source>Result object</source>
-      <translation>Результаты</translation>
+      <translation>Объект результатов</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="600"/>
       <source>Load results as pipeline instead of CCX_Results objects.
 After unchecking this option, the CalculiX command behaves like SolverCalculiXCcxTools</source>
-      <translation>Загружать результаты в виде конвейера вместо объектов CCX_Results.
-После снятия этой опции команды CalculiX ведут себя как 
-SolverCalculiXCcxTools</translation>
+      <translation>Загружать результаты в виде конвейера постобработки вместо объектов CCX_Results.
+При отключении этого параметра команда CalculiX работает аналогично SolverCalculiXCcxTools</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemCcx.ui" line="617"/>
@@ -1080,7 +1079,7 @@ Only takes effect if 'Pipeline only' is enabled</source>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="44"/>
       <source>ElmerSolver path</source>
-      <translation>Путь ElmerSolver</translation>
+      <translation>Путь к ElmerSolver</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="75"/>
@@ -1090,7 +1089,7 @@ Only takes effect if 'Pipeline only' is enabled</source>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="94"/>
       <source>ElmerGrid path</source>
-      <translation>Путь ElmerGrid</translation>
+      <translation>Путь к ElmerGrid</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="199"/>
@@ -1100,7 +1099,7 @@ Only takes effect if 'Pipeline only' is enabled</source>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="209"/>
       <source>Maximum output level</source>
-      <translation>Максимальный выходной уровень</translation>
+      <translation>Максимальный уровень подробности вывода</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="231"/>
@@ -1110,13 +1109,7 @@ Only takes effect if 'Pipeline only' is enabled</source>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="241"/>
       <source>Number of parallel tasks. Set to `1` if Elmer does not use MPI.&lt;br&gt;It is recommended to use an even number of cores to benefit from mesh symmetries&lt;br&gt;(Using 8 cores can be faster than 9 cores).&lt;br&gt;In extreme cases ElmerSolver might not converge if the core number is too high.</source>
-      <translation>Количество параллельных задач. Установите значение "1", 
-если Elmer не использует MPI.
-Рекомендуется использовать четное количество ядер, 
-чтобы использовать преимущества симметрии сетки 
-(использование 8 ядер может быть быстрее, чем 9 ядер). 
-В крайних случаях ElmerSolver может не сходиться, если 
-количество ядер слишком велико.</translation>
+      <translation>Число параллельных задач. Установите значение 1, если Elmer не использует MPI.&lt;br&gt;Для использования симметрии сетки рекомендуется чётное число ядер&lt;br&gt;(8 ядер могут работать быстрее, чем 9).&lt;br&gt;В крайних случаях при слишком большом числе ядер решатель ElmerSolver может не достичь сходимости.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="257"/>
@@ -1126,7 +1119,7 @@ Only takes effect if 'Pipeline only' is enabled</source>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="267"/>
       <source>Number of threads per task. Take effect if Elmer uses OpenMP.</source>
-      <translation>Количество потоков в одной задаче. Примените, если Elmer использует OpenMP.</translation>
+      <translation>Число потоков на задачу. Действует, если Elmer использует OpenMP.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="288"/>
@@ -1146,7 +1139,7 @@ Only takes effect if 'Pipeline only' is enabled</source>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="313"/>
       <source>Save the index of geometric entities</source>
-      <translation>Сохранить индекс геометрических сущностей</translation>
+      <translation>Сохранять индексы геометрических элементов</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="316"/>
@@ -1171,7 +1164,7 @@ Only takes effect if 'Pipeline only' is enabled</source>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="175"/>
       <source>Leave blank to use default MPI binary file</source>
-      <translation>Оставьте пустым для использования файла MPI по умолчанию</translation>
+      <translation>Оставьте поле пустым, чтобы использовать исполняемый файл MPI по умолчанию</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemElmer.ui" line="191"/>
@@ -1222,9 +1215,7 @@ not belonging to faces and faces not belonging to volumes.</source>
     <message>
       <location filename="../../DlgSettingsFemExportAbaqus.ui" line="46"/>
       <source>element parameter: All: all elements, Highest: highest elements only, FEM: FEM elements only (only edges not belonging to faces and faces not belonging to volumes)</source>
-      <translation>параметр элемента: Все: все элементы, Наивысшие: только элементы 
-с наивысшими уровнями, FEM: только элементы FEM (только рёбра, 
-не принадлежащие граням, и грани, не принадлежащие объёмам)</translation>
+      <translation>Параметр элементов: Все — все элементы; Наибольшая размерность — только элементы наибольшей размерности; МКЭ — только конечные элементы (рёбра, не принадлежащие граням, и грани, не принадлежащие объёмам)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemExportAbaqus.ui" line="84"/>
@@ -1232,10 +1223,10 @@ not belonging to faces and faces not belonging to volumes.</source>
 Every analysis feature and, if there are different materials,
 material consists of two mesh groups - faces and nodes where
 the constraint or material is applied.</source>
-      <translation>Группы сеток также экспортируются.
-Каждый элемент анализа и, если имеются разные материалы, 
-материал состоит из двух групп сеток — граней и узлов, к 
-которым применяется ограничение или материал.</translation>
+      <translation>Группы элементов сетки также экспортируются.
+Каждый объект анализа и, при наличии разных материалов,
+каждый материал представлены двумя группами сетки — гранями и узлами,
+к которым применяется соответствующее ограничение или материал.</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemExportAbaqus.ui" line="59"/>
@@ -1290,7 +1281,7 @@ the constraint or material is applied.</source>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="34"/>
       <source>Working Directory for Solving Analysis and Meshing</source>
-      <translation>Рабочий каталог для решения, анализа и построения сетки</translation>
+      <translation>Рабочий каталог для расчёта и построения сетки</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="79"/>
@@ -1319,7 +1310,7 @@ Leave blank to use user home directory.</source>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="178"/>
       <source>Editor path</source>
-      <translation>Редактор траектории</translation>
+      <translation>Путь к редактору</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="188"/>
@@ -1329,8 +1320,7 @@ Leave blank to use user home directory.</source>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="217"/>
       <source>Create mesh groups for analysis reference shapes (experimental)</source>
-      <translation>Создание групп сеток для создания эталонных форм 
-анализа (экспериментально)</translation>
+      <translation>Создавать группы элементов сетки для опорной геометрии анализа (экспериментально)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="238"/>
@@ -1371,7 +1361,7 @@ when the results dialog is opened</source>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="296"/>
       <source>Hide analysis features when opening result dialog</source>
-      <translation>Скрывать функции анализа при открытии диалогового окна результатов</translation>
+      <translation>Скрывать объекты анализа при открытии диалога результатов</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="320"/>
@@ -1387,8 +1377,7 @@ when the results dialog is opened</source>
       <location filename="../../DlgSettingsFemGeneral.ui" line="341"/>
       <source>Default solver to be added when
 adding an analysis container</source>
-      <translation>Решатель по умолчанию, добавляемый при добавлении
-контейнера анализа</translation>
+      <translation>Решатель, добавляемый по умолчанию при создании контейнера анализа</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemGeneral.ui" line="352"/>
@@ -1403,7 +1392,7 @@ adding an analysis container</source>
     <message>
       <location filename="../../DlgSettingsFemGeneralImp.cpp" line="141"/>
       <source>Directory '%1' not found</source>
-      <translation>Директория '%1' не найдена</translation>
+      <translation>Каталог «%1» не найден</translation>
     </message>
   </context>
   <context>
@@ -1427,7 +1416,7 @@ adding an analysis container</source>
     <message>
       <location filename="../../DlgSettingsFemGmsh.ui" line="89"/>
       <source>Gmsh path</source>
-      <translation>Путь Gmsh</translation>
+      <translation>Путь к Gmsh</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemGmsh.ui" line="101"/>
@@ -1462,7 +1451,7 @@ adding an analysis container</source>
     <message>
       <location filename="../../DlgSettingsFemGmshImp.cpp" line="99"/>
       <source>Silent</source>
-      <translation>Бесшумный</translation>
+      <translation>Без вывода</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemGmshImp.cpp" line="100"/>
@@ -1510,7 +1499,7 @@ adding an analysis container</source>
     <message>
       <location filename="../../DlgSettingsFemInOutVtk.ui" line="31"/>
       <source>Which object to import into</source>
-      <translation>Какой объект импортировать в</translation>
+      <translation>Тип объекта для импорта</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemInOutVtk.ui" line="38"/>
@@ -1533,7 +1522,7 @@ exported from FreeCAD.</source>
     <message>
       <location filename="../../DlgSettingsFemInOutVtk.ui" line="53"/>
       <source>Choose in which object to import into</source>
-      <translation>Выберите, в какой объект импортировать</translation>
+      <translation>Выберите тип объекта для импорта</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemInOutVtk.ui" line="66"/>
@@ -1563,7 +1552,7 @@ exported from FreeCAD.</source>
     <message>
       <location filename="../../DlgSettingsFemInOutVtk.ui" line="102"/>
       <source>Mesh element level to export</source>
-      <translation>Уровень сетчатого элемента для экспорта</translation>
+      <translation>Размерность экспортируемых элементов сетки</translation>
     </message>
   </context>
   <context>
@@ -1582,7 +1571,7 @@ exported from FreeCAD.</source>
     <message>
       <location filename="../../DlgSettingsFemMystran.ui" line="49"/>
       <source>Mystran path</source>
-      <translation>Путь Mystran</translation>
+      <translation>Путь к Mystran</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemMystran.ui" line="80"/>
@@ -1621,7 +1610,7 @@ exported from FreeCAD.</source>
     <message>
       <location filename="../../DlgSettingsFemZ88.ui" line="52"/>
       <source>z88r path</source>
-      <translation>Путь z88r</translation>
+      <translation>Путь к z88r</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemZ88.ui" line="83"/>
@@ -1683,12 +1672,12 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../DlgSettingsFemZ88Imp.cpp" line="88"/>
       <source>Successive over-relaxation (SOR)</source>
-      <translation>Последовательная верхняя релаксация (SOR)</translation>
+      <translation>Метод последовательной верхней релаксации (SOR)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemZ88Imp.cpp" line="89"/>
       <source>Shifted incomplete Cholesky (SIC)</source>
-      <translation>Сдвинутое неполное разложение Холецкого (SIC)</translation>
+      <translation>Неполное разложение Холецкого со сдвигом (SIC)</translation>
     </message>
     <message>
       <location filename="../../DlgSettingsFemZ88Imp.cpp" line="90"/>
@@ -1728,7 +1717,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraint.cpp" line="240"/>
       <source>You must specify at least one reference</source>
-      <translation>Необходимо указать как минимум одну опорную</translation>
+      <translation>Необходимо указать хотя бы один опорный элемент</translation>
     </message>
   </context>
   <context>
@@ -1757,7 +1746,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraint.cpp" line="58"/>
       <source>Analysis Feature Properties</source>
-      <translation>Свойства функции анализа</translation>
+      <translation>Свойства объекта анализа</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraint.cpp" line="184"/>
@@ -1780,12 +1769,12 @@ that "MAXGS" needs to be increased.</source>
       <location filename="../../TaskFemConstraintBearing.cpp" line="217"/>
       <location filename="../../TaskFemConstraintBearing.cpp" line="226"/>
       <source>Selection Error</source>
-      <translation>Выделение ошибок</translation>
+      <translation>Ошибка выбора</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintBearing.cpp" line="173"/>
       <source>Use only a single reference for bearing constraint</source>
-      <translation>Используйте только одну привязку для ограничения подшипника</translation>
+      <translation>Для ограничения подшипника укажите только один опорный элемент</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintBearing.cpp" line="178"/>
@@ -1829,7 +1818,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="149"/>
       <source>Select slave geometry of type: </source>
-      <translation>Выберите тип подчинённой геометрии: </translation>
+      <translation>Выберите ведомую геометрию типа: </translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="137"/>
@@ -1864,18 +1853,18 @@ that "MAXGS" needs to be increased.</source>
       <location filename="../../TaskFemConstraintContact.cpp" line="150"/>
       <location filename="../../TaskFemConstraintContact.cpp" line="154"/>
       <source>Edge, Face</source>
-      <translation>Кромка, грань</translation>
+      <translation>Ребро, грань</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="153"/>
       <source>Select master geometry of type: </source>
-      <translation>Выберите тип основной геометрии: </translation>
+      <translation>Выберите ведущую геометрию типа: </translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="204"/>
       <location filename="../../TaskFemConstraintContact.cpp" line="350"/>
       <source>Only one master face and one slave face for a contact constraint!</source>
-      <translation>Только одна главная грань и одна зависимая грань для контактного ограничения!</translation>
+      <translation>Для контактного ограничения допускается только одна ведущая и одна ведомая грань!</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="210"/>
@@ -1889,7 +1878,7 @@ that "MAXGS" needs to be increased.</source>
       <location filename="../../TaskFemConstraintContact.cpp" line="217"/>
       <location filename="../../TaskFemConstraintContact.cpp" line="247"/>
       <source>Only one slave face for a contact constraint!</source>
-      <translation>Только одна зависимая грань для ограничения контакта!</translation>
+      <translation>Для контактного ограничения допускается только одна ведомая грань!</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="228"/>
@@ -1914,12 +1903,12 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="363"/>
       <source>Only one master for a contact constraint!</source>
-      <translation>Только одна главная грань для контактного ограничения!</translation>
+      <translation>Для контактного ограничения допускается только один ведущий элемент!</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.cpp" line="392"/>
       <source>Only one master face for a contact constraint!</source>
-      <translation>Только одна главная грань для контактного ограничения!</translation>
+      <translation>Для контактного ограничения допускается только одна ведущая грань!</translation>
     </message>
   </context>
   <context>
@@ -1927,7 +1916,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintDisplacement.cpp" line="160"/>
       <source>Select geometry of type: </source>
-      <translation>Выберите тип геометрии: </translation>
+      <translation>Выберите геометрический элемент типа: </translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintDisplacement.cpp" line="160"/>
@@ -2027,7 +2016,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="349"/>
       <source>Thermal</source>
-      <translation>Тепловой</translation>
+      <translation>Тепловые</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="351"/>
@@ -2052,7 +2041,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="530"/>
       <source>Dissipation Rate [m2/s3]</source>
-      <translation>Коэффициент рассеивания [м2/с3]</translation>
+      <translation>Скорость диссипации [м²/с³]</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="533"/>
@@ -2248,7 +2237,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintHeatflux.cpp" line="158"/>
       <source>Edge, Face</source>
-      <translation>Кромка, профильгрань</translation>
+      <translation>Ребро, грань</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintHeatflux.cpp" line="284"/>
@@ -2282,7 +2271,7 @@ that "MAXGS" needs to be increased.</source>
       <location filename="../../TaskFemConstraintHeatflux.cpp" line="314"/>
       <location filename="../../TaskFemConstraintHeatflux.cpp" line="383"/>
       <source>Selection must only consist of faces! (edges in 2D models)</source>
-      <translation>Выделение должно состоять только из граней! (края в 2D моделях)</translation>
+      <translation>Можно выбирать только грани (рёбра в двумерных моделях)!</translation>
     </message>
   </context>
   <context>
@@ -2290,7 +2279,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintPlaneRotation.cpp" line="100"/>
       <source>Select single geometry of type: </source>
-      <translation>Выберите одну геометрию типа: </translation>
+      <translation>Выберите один геометрический элемент типа: </translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintPlaneRotation.cpp" line="100"/>
@@ -2386,7 +2375,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintPressure.cpp" line="160"/>
       <source>Only faces (edges in 2D models) can be picked</source>
-      <translation>Можно выбрать только грани (края 2D модели)</translation>
+      <translation>Можно выбирать только грани (рёбра в двумерных моделях)</translation>
     </message>
   </context>
   <context>
@@ -2517,12 +2506,12 @@ that "MAXGS" needs to be increased.</source>
       <location filename="../../TaskFemConstraintTransform.cpp" line="320"/>
       <location filename="../../TaskFemConstraintTransform.cpp" line="330"/>
       <source>Only one face (edge in 2D model) for rectangular local coordinate system!</source>
-      <translation>Только одна грань (ребро в 2D модели) для прямоугольной локальной системы координат!</translation>
+      <translation>Для локальной прямоугольной системы координат допускается только одна грань (ребро в двумерной модели)!</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintTransform.cpp" line="363"/>
       <source>Only one face (edge in 2D model) for local coordinate system!</source>
-      <translation>Только одна грань (ребро в 2D модели) для локальной системы координат!</translation>
+      <translation>Для локальной системы координат допускается только одна грань (ребро в двумерной модели)!</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintTransform.cpp" line="377"/>
@@ -2537,7 +2526,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintTransform.cpp" line="439"/>
       <source>Only transformable faces (edges in 2D model) can be selected! Apply a displacement boundary condition or a force load to a boundary first then apply the local coordinate system.</source>
-      <translation>Можно выбирать только трансформируемые грани (ребра в 2D модели)! Сначала примените граничное условие перемещения или силовую нагрузку к границе, затем примените локальную систему координат.</translation>
+      <translation>Можно выбирать только грани (рёбра в двумерной модели), допускающие преобразование! Сначала задайте граничное условие перемещения или силовую нагрузку на границе, затем задайте локальную систему координат.</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintTransform.cpp" line="312"/>
@@ -2564,7 +2553,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskFemConstraintTransform.cpp" line="215"/>
       <source>The transformable faces have changed. Add only the transformable faces and remove non-transformable faces!</source>
-      <translation>Преобразуемые грани изменились. Пожалуйста, добавьте только преобразованные грани и удалите непреобразованные!</translation>
+      <translation>Набор граней, допускающих преобразование, изменился. Добавьте только грани, допускающие преобразование, и удалите остальные!</translation>
     </message>
   </context>
   <context>
@@ -2572,7 +2561,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="689"/>
       <source>Data Along a Line Options</source>
-      <translation>Данные по параметрам строки</translation>
+      <translation>Параметры извлечения данных вдоль линии</translation>
     </message>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="1097"/>
@@ -2586,7 +2575,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="1131"/>
       <source>Data at Point Options</source>
-      <translation>Данные в точке</translation>
+      <translation>Параметры извлечения данных в точке</translation>
     </message>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="1472"/>
@@ -2668,12 +2657,12 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/Material.ui" line="303"/>
       <source>Expansion coefficient</source>
-      <translation>Коэффициент расширения</translation>
+      <translation>Коэффициент теплового расширения</translation>
     </message>
     <message>
       <location filename="../ui/Material.ui" line="343"/>
       <source>Reference temperature</source>
-      <translation>Эталонная температура</translation>
+      <translation>Опорная температура</translation>
     </message>
     <message>
       <location filename="../ui/Material.ui" line="386"/>
@@ -2698,7 +2687,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/Material.ui" line="346"/>
       <source>Reference temperature for thermal expansion</source>
-      <translation>Эталонная температура для теплового расширения</translation>
+      <translation>Опорная температура для расчёта теплового расширения</translation>
     </message>
   </context>
   <context>
@@ -2727,7 +2716,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="45"/>
       <source>Liquid section parameter</source>
-      <translation>Параметр раздела жидкости</translation>
+      <translation>Параметры сечения потока жидкости</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="64"/>
@@ -2737,7 +2726,7 @@ that "MAXGS" needs to be increased.</source>
       <location filename="../ui/ElementFluid1D.ui" line="561"/>
       <location filename="../ui/ElementFluid1D.ui" line="717"/>
       <source>Pipe area</source>
-      <translation>Площадь труб</translation>
+      <translation>Площадь поперечного сечения трубы</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="85"/>
@@ -2748,23 +2737,23 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="106"/>
       <source>Manning coefficient</source>
-      <translation>Коэффициент расширения</translation>
+      <translation>Коэффициент шероховатости Маннинга</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="134"/>
       <location filename="../ui/ElementFluid1D.ui" line="180"/>
       <source>Initial area</source>
-      <translation>Начальная область</translation>
+      <translation>Начальная площадь сечения</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="155"/>
       <source>Enlarged area</source>
-      <translation>Увеличенная площадь</translation>
+      <translation>Площадь расширенного сечения</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="201"/>
       <source>Contracted area</source>
-      <translation>Контрактная зона</translation>
+      <translation>Площадь суженного сечения</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="224"/>
@@ -2787,13 +2776,13 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="260"/>
       <source>Inlet Mass Flow Rate</source>
-      <translation>Расход входного масса потока</translation>
+      <translation>Массовый расход на входе</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="271"/>
       <location filename="../ui/ElementFluid1D.ui" line="341"/>
       <source>Mass flow rate</source>
-      <translation>Масс. расход потока</translation>
+      <translation>Массовый расход</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="278"/>
@@ -2804,22 +2793,22 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="297"/>
       <source>Outlet Pressure</source>
-      <translation>Давление на трубке</translation>
+      <translation>Давление на выходе</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="330"/>
       <source>Outlet Mass Flow Rate</source>
-      <translation>Процент массового потока на выходе</translation>
+      <translation>Массовый расход на выходе</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="390"/>
       <source>Entrance area</source>
-      <translation>Входная зона</translation>
+      <translation>Площадь входного сечения</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="436"/>
       <source>Diaphragm area</source>
-      <translation>Диафрагма</translation>
+      <translation>Площадь отверстия диафрагмы</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="482"/>
@@ -2839,27 +2828,27 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="651"/>
       <source>Head Loss [mm]</source>
-      <translation>Потери напора [mm]</translation>
+      <translation>Потери напора [мм]</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="829"/>
       <source>Gas section parameter</source>
-      <translation>Параметр раздела "Газ"</translation>
+      <translation>Параметры сечения потока газа</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="843"/>
       <source>Open channel section parameter</source>
-      <translation>Параметр раздела открытого канала</translation>
+      <translation>Параметры сечения открытого канала</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="533"/>
       <source>Head loss coefficient</source>
-      <translation>Коэффициент потери напора</translation>
+      <translation>Коэффициент потерь напора</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="582"/>
       <source>Gate valve closing coefficient</source>
-      <translation>Коэффициент закрытия ворот</translation>
+      <translation>Коэффициент закрытия задвижки</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="646"/>
@@ -2874,12 +2863,12 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="780"/>
       <source>Cross section form factor</source>
-      <translation>Коэффициент поперечной формы</translation>
+      <translation>Коэффициент формы поперечного сечения</translation>
     </message>
     <message>
       <location filename="../ui/ConstraintTie.ui" line="14"/>
       <source>Tie Parameter</source>
-      <translation>Параметр связи</translation>
+      <translation>Параметры связанного контакта</translation>
     </message>
     <message>
       <location filename="../ui/ConstraintTie.ui" line="56"/>
@@ -2889,17 +2878,17 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ConstraintTie.ui" line="63"/>
       <source>Enable adjust</source>
-      <translation>Включить регулировку</translation>
+      <translation>Разрешить корректировку положения</translation>
     </message>
     <message>
       <location filename="../ui/ConstraintTie.ui" line="70"/>
       <source>Reverse master</source>
-      <translation>Инвертировать главную поверхность</translation>
+      <translation>Обратить ведущую поверхность</translation>
     </message>
     <message>
       <location filename="../ui/ConstraintTie.ui" line="77"/>
       <source>Reverse slave</source>
-      <translation>Инвертировать подчиненную поверхность</translation>
+      <translation>Обратить ведомую поверхность</translation>
     </message>
     <message>
       <location filename="../ui/ElementFluid1D.ui" line="92"/>
@@ -2914,19 +2903,19 @@ that "MAXGS" needs to be increased.</source>
       <translation>Оборотов в секунду</translation>
     </message>
     <message>
-      <location filename="../ui/ConstraintSectionPrint.ui" line="26"/>
-      <location filename="../ui/MeshBoundaryLayer.ui" line="26"/>
-      <location filename="../ui/MeshRegion.ui" line="26"/>
       <location filename="../ui/ConstraintCentrif.ui" line="26"/>
       <location filename="../ui/ConstraintTie.ui" line="26"/>
+      <location filename="../ui/ConstraintSectionPrint.ui" line="26"/>
+      <location filename="../ui/MeshRegion.ui" line="26"/>
       <location filename="../ui/ElementGeometry2D.ui" line="26"/>
+      <location filename="../ui/MeshBoundaryLayer.ui" line="26"/>
       <source>Parameter</source>
       <translation>Параметр</translation>
     </message>
     <message>
       <location filename="../ui/ConstraintCentrif.ui" line="14"/>
       <source>Centrif Parameter</source>
-      <translation>Параметр Центрифугирования</translation>
+      <translation>Параметры центробежной нагрузки</translation>
     </message>
     <message>
       <location filename="../ui/ConstraintCentrif.ui" line="34"/>
@@ -2941,7 +2930,7 @@ that "MAXGS" needs to be increased.</source>
     <message>
       <location filename="../ui/ConstraintSectionPrint.ui" line="14"/>
       <source>Section Print Parameter</source>
-      <translation>Параметр печати раздела</translation>
+      <translation>Параметры вывода результатов по сечению</translation>
     </message>
     <message>
       <location filename="../ui/ConstraintSectionPrint.ui" line="34"/>
@@ -2979,64 +2968,64 @@ with a harmonic/oscillating driving force</source>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="140"/>
       <source>Real part of scalar potential</source>
-      <translation>Реальная часть скалярного потенциала</translation>
+      <translation>Действительная часть скалярного потенциала</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="191"/>
       <source>Real part of vector potential x-component
 Note: has no effect if a solid was selected</source>
-      <translation>Действительная часть x-компоненты комплексного потенциала
-Примечание: не влияет если выбрано твердое тело </translation>
+      <translation>Действительная часть X-компоненты векторного потенциала
+Примечание: не влияет на результат при выборе твёрдого тела</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="214"/>
       <source>Imaginary part of vector potential x-component
 Note: has no effect if a solid was selected</source>
-      <translation>Мнимая часть комплексного потенциала
-Примечание: не влияет если выбрано твердое тело </translation>
+      <translation>Мнимая часть X-компоненты векторного потенциала
+Примечание: не влияет на результат при выборе твёрдого тела</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="244"/>
       <source>Real part of vector potential y-component
 Note: has no effect if a solid was selected</source>
-      <translation>Действительная часть x-компоненты комплексного потенциала
-Примечание: не влияет если выбрано твердое тело  </translation>
+      <translation>Действительная часть Y-компоненты векторного потенциала
+Примечание: не влияет на результат при выборе твёрдого тела</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="267"/>
       <source>Imaginary part of vector potential y-component
 Note: has no effect if a solid was selected</source>
-      <translation>Мнимая часть y-компоненты векторного потенциала
-Примечание: не имеет эффекта, если выбрано твердое тело</translation>
+      <translation>Мнимая часть Y-компоненты векторного потенциала
+Примечание: не влияет на результат при выборе твёрдого тела</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="297"/>
       <source>Real part of vector potential z-component
 Note: has no effect if a solid was selected</source>
-      <translation>Действительная часть z-компоненты векторного потенциала
-Примечание: не имеет эффекта, если выбрано твердое тело</translation>
+      <translation>Действительная часть Z-компоненты векторного потенциала
+Примечание: не влияет на результат при выборе твёрдого тела</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="320"/>
       <source>Imaginary part of vector potential z-component
 Note: has no effect if a solid was selected</source>
-      <translation>Мнимая часть z-компоненты векторного потенциала
-Примечание: не имеет эффекта, если выбрано твердое тело</translation>
+      <translation>Мнимая часть Z-компоненты векторного потенциала
+Примечание: не влияет на результат при выборе твёрдого тела</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="381"/>
       <source>Electric flux density</source>
-      <translation>Плотность электрического потока</translation>
+      <translation>Электрическая индукция</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="614"/>
       <source>Capacitance body</source>
-      <translation>Ёмкостное тело</translation>
+      <translation>Тело с электрической ёмкостью</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="617"/>
       <source>Enabled by 'Calculate capacity matrix' in Electrostatic equation</source>
-      <translation>Включено с помощью «Расчета матрицы емкости» в уравнении электростатики</translation>
+      <translation>Включается параметром «Вычислить матрицу ёмкостей» в уравнении электростатики</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="358"/>
@@ -3056,57 +3045,57 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="361"/>
       <source>Potential constant</source>
-      <translation>Потенциальная константа</translation>
+      <translation>Постоянный потенциал</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="373"/>
       <source>Neumann</source>
-      <translation>Нойманн</translation>
+      <translation>Условие Неймана</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="388"/>
       <source>Normal component of electric displacement field</source>
-      <translation>Нормальная составляющая электрического поля смещения</translation>
+      <translation>Нормальная составляющая вектора электрической индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="400"/>
       <source>To define magnetic flux density</source>
-      <translation>Для определения плотности магнитного потока</translation>
+      <translation>Для задания магнитной индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="403"/>
       <source>Magnetic flux density</source>
-      <translation>Плотность магнитного потока</translation>
+      <translation>Магнитная индукция</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="459"/>
       <source>Real part of magnetic flux density x-component</source>
-      <translation>Действительная часть x-компоненты плотности магнитного потока</translation>
+      <translation>Действительная часть X-компоненты магнитной индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="481"/>
       <source>Imaginary part of magnetic flux density x-component</source>
-      <translation>Мнимая часть x-компоненты плотности магнитного потока</translation>
+      <translation>Мнимая часть X-компоненты магнитной индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="510"/>
       <source>Real part of magnetic flux density y-component</source>
-      <translation>Действительная часть y-компоненты плотности магнитного потока</translation>
+      <translation>Действительная часть Y-компоненты магнитной индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="532"/>
       <source>Imaginary part of magnetic flux density y-component</source>
-      <translation>Мнимая часть y-компоненты плотности магнитного потока</translation>
+      <translation>Мнимая часть Y-компоненты магнитной индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="561"/>
       <source>Real part of magnetic flux density z-component</source>
-      <translation>Действительная часть z-компоненты плотности магнитного потока</translation>
+      <translation>Действительная часть Z-компоненты магнитной индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="583"/>
       <source>Imaginary part of magnetic flux density z-component</source>
-      <translation>Мнимая часть z-компоненты плотности магнитного потока</translation>
+      <translation>Мнимая часть Z-компоненты магнитной индукции</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="608"/>
@@ -3116,12 +3105,12 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="39"/>
       <source>Dirichlet</source>
-      <translation>Дирихле</translation>
+      <translation>Условие Дирихле</translation>
     </message>
     <message>
       <location filename="../ui/Electromagnetic.ui" line="81"/>
       <source>To define scalar potential and magnetic vector potential</source>
-      <translation>Определить скалярный потенциал и магнитный векторный потенциал</translation>
+      <translation>Задаёт скалярный потенциал и магнитный векторный потенциал</translation>
     </message>
     <message>
       <location filename="../ui/Magnetization.ui" line="39"/>
@@ -3159,7 +3148,7 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/ElementRotation1D.ui" line="14"/>
       <source>Beam Section Rotation</source>
-      <translation>Вращение секции балки</translation>
+      <translation>Поворот поперечного сечения балки</translation>
     </message>
     <message>
       <location filename="../ui/ElementRotation1D.ui" line="61"/>
@@ -3174,7 +3163,7 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/MeshBoundaryLayer.ui" line="14"/>
       <source>Mesh Boundary Layer Settings</source>
-      <translation>Настройки пограничного слоя ячейки</translation>
+      <translation>Параметры сетки пограничного слоя</translation>
     </message>
     <message>
       <location filename="../ui/MeshBoundaryLayer.ui" line="34"/>
@@ -3184,22 +3173,22 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/MeshBoundaryLayer.ui" line="51"/>
       <source>Minimum/1st thickness</source>
-      <translation>Минимум/1я толщина</translation>
+      <translation>Минимальная толщина / толщина первого слоя</translation>
     </message>
     <message>
       <location filename="../ui/MeshBoundaryLayer.ui" line="77"/>
       <source>Growth ratio</source>
-      <translation>Коэффициент роста</translation>
+      <translation>Коэффициент роста толщины слоёв</translation>
     </message>
     <message>
       <location filename="../ui/MeshGroup.ui" line="14"/>
       <source>Mesh Group</source>
-      <translation>Группа сетки</translation>
+      <translation>Группа элементов сетки</translation>
     </message>
     <message>
       <location filename="../ui/MeshGroup.ui" line="26"/>
       <source>Identifier Used for Mesh Export</source>
-      <translation>Идентификатор, используемый для экспорта сеток</translation>
+      <translation>Идентификатор для экспорта сетки</translation>
     </message>
     <message>
       <location filename="../ui/MeshGroup.ui" line="37"/>
@@ -3214,13 +3203,13 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="14"/>
       <source>Beam Section Parameter</source>
-      <translation>Параметр секции балки</translation>
+      <translation>Параметры сечения балки</translation>
     </message>
     <message>
       <location filename="../ui/ElementRotation1D.ui" line="20"/>
       <location filename="../ui/ElementGeometry1D.ui" line="20"/>
       <source>Cross-Section Parameter</source>
-      <translation>Перекрёстный параметр</translation>
+      <translation>Параметры поперечного сечения</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="41"/>
@@ -3234,9 +3223,9 @@ Note: has no effect if a solid was selected</source>
       <location filename="../ui/ElementGeometry1D.ui" line="111"/>
       <location filename="../ui/ElementGeometry1D.ui" line="148"/>
       <location filename="../ui/ElementGeometry1D.ui" line="174"/>
-      <location filename="../ui/MeshBoundaryLayer.ui" line="58"/>
       <location filename="../ui/MeshRegion.ui" line="44"/>
       <location filename="../ui/ElementGeometry2D.ui" line="44"/>
+      <location filename="../ui/MeshBoundaryLayer.ui" line="58"/>
       <source>mm</source>
       <translation>мм</translation>
     </message>
@@ -3254,80 +3243,128 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="141"/>
       <source>Outer diameter</source>
-      <translation>Внешний диаметр</translation>
+      <translation>Наружный диаметр</translation>
     </message>
     <message>
+      <location filename="../ui/MeshShape.ui" line="38"/>
+      <source>Define mesh size inside and outside of the shape, with possible transition layer thickness</source>
+      <translation>Задаёт размер элементов сетки внутри и снаружи формы с возможностью задания толщины переходного слоя</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="54"/>
+      <location filename="../ui/MeshShape.ui" line="70"/>
+      <source>Mesh size within the shape</source>
+      <translation>Размер элементов сетки внутри формы</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="57"/>
+      <source>Size inside</source>
+      <translation>Размер внутри</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="80"/>
+      <location filename="../ui/MeshShape.ui" line="96"/>
+      <source>Mesh size outside of the shape</source>
+      <translation>Размер элементов сетки снаружи формы</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="83"/>
+      <source>Size outside</source>
+      <translation>Размер снаружи</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="106"/>
+      <location filename="../ui/MeshShape.ui" line="122"/>
+      <source>Thickness of transition layer between in/out mesh sizes (added outside of the shape)</source>
+      <translation>Толщина переходного слоя между областями с внутренним и внешним размером элементов сетки (слой добавляется снаружи формы)</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="109"/>
       <location filename="../ui/ElementGeometry1D.ui" line="167"/>
       <location filename="../ui/ElementGeometry2D.ui" line="37"/>
-      <location filename="../ui/MeshShape.ui" line="109"/>
       <source>Thickness</source>
       <translation>Толщина</translation>
     </message>
     <message>
+      <location filename="../ui/MeshShape.ui" line="145"/>
+      <source>Box</source>
+      <translation>Куб</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="150"/>
+      <source>Sphere</source>
+      <translation>Сфера</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshShape.ui" line="155"/>
+      <source>Cylinder</source>
+      <translation>Цилиндр</translation>
+    </message>
+    <message>
       <location filename="../ui/ElementGeometry1D.ui" line="204"/>
       <source>Axis1 length</source>
-      <translation>Длина оси1</translation>
+      <translation>Длина оси 1</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="236"/>
       <source>Axis2 length</source>
-      <translation>Длина оси2</translation>
+      <translation>Длина оси 2</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="343"/>
       <source>T1 thickness</source>
-      <translation>T1 толщина</translation>
+      <translation>Толщина T1</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="375"/>
       <source>T2 thickness</source>
-      <translation>T2 толщина</translation>
+      <translation>Толщина T2</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="407"/>
       <source>T3 thickness</source>
-      <translation>T3 Толщина</translation>
+      <translation>Толщина T3</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry1D.ui" line="439"/>
       <source>T4 thickness</source>
-      <translation>T4 толщина</translation>
+      <translation>Толщина T4</translation>
     </message>
     <message>
-      <location filename="../ui/FlowVelocity.ui" line="25"/>
-      <location filename="../ui/FlowVelocity.ui" line="73"/>
-      <location filename="../ui/FlowVelocity.ui" line="131"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="25"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="73"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="131"/>
+      <location filename="../ui/FlowVelocity.ui" line="25"/>
+      <location filename="../ui/FlowVelocity.ui" line="73"/>
+      <location filename="../ui/FlowVelocity.ui" line="131"/>
       <source>Formula</source>
       <translation>Формула</translation>
     </message>
     <message>
-      <location filename="../ui/FlowVelocity.ui" line="32"/>
-      <location filename="../ui/FlowVelocity.ui" line="87"/>
-      <location filename="../ui/FlowVelocity.ui" line="118"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="32"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="87"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="118"/>
+      <location filename="../ui/FlowVelocity.ui" line="32"/>
+      <location filename="../ui/FlowVelocity.ui" line="87"/>
+      <location filename="../ui/FlowVelocity.ui" line="118"/>
       <source>Unspecified</source>
       <translation>Не указана</translation>
     </message>
     <message>
-      <location filename="../ui/FlowVelocity.ui" line="42"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="42"/>
+      <location filename="../ui/FlowVelocity.ui" line="42"/>
       <source>Velocity X</source>
-      <translation>Скорость по оси y</translation>
+      <translation>Скорость по оси X</translation>
     </message>
     <message>
-      <location filename="../ui/FlowVelocity.ui" line="80"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="80"/>
+      <location filename="../ui/FlowVelocity.ui" line="80"/>
       <source>Velocity Y</source>
       <translation>Скорость по оси y</translation>
     </message>
     <message>
-      <location filename="../ui/FlowVelocity.ui" line="138"/>
       <location filename="../ui/InitialFlowVelocity.ui" line="138"/>
+      <location filename="../ui/FlowVelocity.ui" line="138"/>
       <source>Velocity Z</source>
       <translation>Скорость по оси z</translation>
     </message>
@@ -3338,13 +3375,13 @@ Note: has no effect if a solid was selected</source>
     </message>
     <message>
       <location filename="../ui/Magnetization.ui" line="14"/>
-      <location filename="../ui/BodyHeatSource.ui" line="14"/>
-      <location filename="../ui/FlowVelocity.ui" line="14"/>
       <location filename="../ui/ElectricChargeDensity.ui" line="14"/>
+      <location filename="../ui/BodyHeatSource.ui" line="14"/>
+      <location filename="../ui/InitialFlowVelocity.ui" line="14"/>
       <location filename="../ui/InitialPressure.ui" line="14"/>
+      <location filename="../ui/FlowVelocity.ui" line="14"/>
       <location filename="../ui/CurrentDensity.ui" line="14"/>
       <location filename="../ui/Electromagnetic.ui" line="14"/>
-      <location filename="../ui/InitialFlowVelocity.ui" line="14"/>
       <source>Analysis Feature Properties</source>
       <translation>Свойства функции анализа</translation>
     </message>
@@ -3354,8 +3391,8 @@ Note: has no effect if a solid was selected</source>
       <translation>Источник нагрева</translation>
     </message>
     <message>
-      <location filename="../ui/BodyHeatSource.ui" line="35"/>
       <location filename="../ui/ElectricChargeDensity.ui" line="25"/>
+      <location filename="../ui/BodyHeatSource.ui" line="35"/>
       <location filename="../ui/CurrentDensity.ui" line="29"/>
       <source>Mode</source>
       <translation>Режим</translation>
@@ -3368,7 +3405,7 @@ Note: has no effect if a solid was selected</source>
     <message>
       <location filename="../ui/BodyHeatSource.ui" line="86"/>
       <source>Dissipation rate</source>
-      <translation>Скорость рассеивания</translation>
+      <translation>Скорость диссипации</translation>
     </message>
     <message>
       <location filename="../ui/Magnetization.ui" line="26"/>
@@ -3390,22 +3427,22 @@ with harmonic/oscillating driving current</source>
     <message>
       <location filename="../ui/Magnetization.ui" line="117"/>
       <source>Real part of magnetization y-component</source>
-      <translation>Реальная часть намагничивания y-компонента </translation>
+      <translation>Действительная часть Y-компоненты намагниченности</translation>
     </message>
     <message>
       <location filename="../ui/Magnetization.ui" line="139"/>
       <source>Imaginary part of magnetization y-component</source>
-      <translation>Мнимая часть намагничивания  y-компонента</translation>
+      <translation>Мнимая часть Y-компоненты намагниченности</translation>
     </message>
     <message>
       <location filename="../ui/Magnetization.ui" line="168"/>
       <source>Real part of magnetization z-component</source>
-      <translation>Реальная часть намагничивания z-компонента  </translation>
+      <translation>Действительная часть Z-компоненты намагниченности</translation>
     </message>
     <message>
       <location filename="../ui/Magnetization.ui" line="190"/>
       <source>Imaginary part of magnetization z-component</source>
-      <translation>Мнимая часть намагничивания  z-компонента </translation>
+      <translation>Мнимая часть Z-компоненты намагниченности</translation>
     </message>
     <message>
       <location filename="../ui/ElectricChargeDensity.ui" line="50"/>
@@ -3426,7 +3463,7 @@ with harmonic/oscillating driving current</source>
     <message>
       <location filename="../ui/ElectricChargeDensity.ui" line="136"/>
       <source>Free total charge</source>
-      <translation>Свободный полный заряд</translation>
+      <translation>Полный свободный заряд</translation>
     </message>
     <message>
       <location filename="../ui/ElectricChargeDensity.ui" line="141"/>
@@ -3441,12 +3478,136 @@ with harmonic/oscillating driving current</source>
     <message>
       <location filename="../ui/CurrentDensity.ui" line="23"/>
       <source>Select custom mode to enable vector current density</source>
-      <translation>Выберите пользовательский режим для включения векторной плотности</translation>
+      <translation>Выберите пользовательский режим для задания вектора плотности тока</translation>
     </message>
     <message>
+      <location filename="../ui/MeshManipulate.ui" line="56"/>
+      <source>Drag the refinement that should be altered into the Manipulate object in the document tree</source>
+      <translation>Перетащите уточнение, которое нужно изменить, в объект Manipulate в дереве документа</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="84"/>
+      <source>Restrict</source>
+      <translation>Ограничить</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="89"/>
+      <source>Threshold</source>
+      <translation>Порог</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="94"/>
+      <location filename="../ui/MeshManipulate.ui" line="609"/>
+      <source>Mean</source>
+      <translation>Среднее</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="99"/>
+      <source>Gradient</source>
+      <translation>Градиент</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="104"/>
+      <source>Curvature</source>
+      <translation>Кривизна</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="109"/>
+      <source>Laplacian</source>
+      <translation>Лапласиан</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="138"/>
+      <source>Restrict the application of the child refinement to the selected reference elements.</source>
+      <translation>Ограничивает действие дочернего уточнения сетки выбранными опорными элементами.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="160"/>
+      <location filename="../ui/MeshManipulate.ui" line="173"/>
+      <source>Include the boundary of the selected reference elements</source>
+      <translation>Включает границу выбранных опорных элементов</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="163"/>
+      <source>Include boundary</source>
+      <translation>Включать границу</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="209"/>
+      <source>Apply a threshold to the child refinements value</source>
+      <translation>Применяет порог к значению дочерних уточнений</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="308"/>
+      <source>Output size</source>
+      <translation>Выходной размер</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="365"/>
+      <source>Input value</source>
+      <translation>Входное значение</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="452"/>
+      <source>Linear interpolation</source>
+      <translation>Линейная интерполяция</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="462"/>
+      <location filename="../ui/MeshDistance.ui" line="326"/>
+      <source>Defines if interpolation of mesh size between SizeMinimum and SizeMaximum should be a linear or a sigmoid function</source>
+      <translation>Определяет, используется ли линейная или сигмоидальная функция для интерполяции размера элементов сетки между SizeMinimum и SizeMaximum</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="472"/>
+      <source>Stop at max input</source>
+      <translation>Остановить интерполяцию на максимальном входном значении</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="493"/>
+      <source>Calculates the mean value of child refinement G:
+
+F = (G(x + delta, y, z) + G(x - delta, y, z) + G(x, y + delta, z) + G(x, y - delta, z) + G(x, y, z + delta) + G(x, y, z - delta) + G(x, y, z)) / 7
+</source>
+      <translation>Вычисляет среднее значение дочернего уточнения G:
+
+F = (G(x + delta, y, z) + G(x - delta, y, z) + G(x, y + delta, z) + G(x, y - delta, z) + G(x, y, z + delta) + G(x, y, z - delta) + G(x, y, z)) / 7</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="508"/>
+      <location filename="../ui/MeshManipulate.ui" line="617"/>
+      <location filename="../ui/MeshManipulate.ui" line="689"/>
+      <location filename="../ui/MeshManipulate.ui" line="761"/>
+      <source>Delta</source>
+      <translation>Дельта</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="527"/>
+      <location filename="../ui/MeshManipulate.ui" line="636"/>
+      <location filename="../ui/MeshManipulate.ui" line="708"/>
+      <location filename="../ui/MeshManipulate.ui" line="780"/>
+      <source>Delta in the aforementioned equation</source>
+      <translation>Delta в приведённом выше уравнении</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="565"/>
+      <source>Compute the finite difference gradient of child refinement G:
+
+F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
+</source>
+      <translation>Вычисляет градиент методом конечных разностей дочернего уточнения G:
+
+F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="580"/>
+      <source>Kind</source>
+      <translation>Вид</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshManipulate.ui" line="594"/>
       <location filename="../ui/Magnetization.ui" line="56"/>
       <location filename="../ui/CurrentDensity.ui" line="78"/>
-      <location filename="../ui/MeshManipulate.ui" line="594"/>
       <location filename="../ui/Electromagnetic.ui" line="181"/>
       <location filename="../ui/Electromagnetic.ui" line="449"/>
       <source>X</source>
@@ -3463,9 +3624,9 @@ with harmonic/oscillating driving current</source>
       <translation>Мнимая часть x-компоненты плотности тока</translation>
     </message>
     <message>
+      <location filename="../ui/MeshManipulate.ui" line="599"/>
       <location filename="../ui/Magnetization.ui" line="107"/>
       <location filename="../ui/CurrentDensity.ui" line="129"/>
-      <location filename="../ui/MeshManipulate.ui" line="599"/>
       <location filename="../ui/Electromagnetic.ui" line="234"/>
       <location filename="../ui/Electromagnetic.ui" line="500"/>
       <source>Y</source>
@@ -3482,9 +3643,9 @@ with harmonic/oscillating driving current</source>
       <translation>Мнимая часть y-компоненты плотности тока</translation>
     </message>
     <message>
+      <location filename="../ui/MeshManipulate.ui" line="604"/>
       <location filename="../ui/Magnetization.ui" line="158"/>
       <location filename="../ui/CurrentDensity.ui" line="180"/>
-      <location filename="../ui/MeshManipulate.ui" line="604"/>
       <location filename="../ui/Electromagnetic.ui" line="287"/>
       <location filename="../ui/Electromagnetic.ui" line="551"/>
       <source>Z</source>
@@ -3503,12 +3664,12 @@ with harmonic/oscillating driving current</source>
     <message>
       <location filename="../ui/CurrentDensity.ui" line="237"/>
       <source>Current density normal to surface</source>
-      <translation>Плотность тока нормальна к поверхности</translation>
+      <translation>Плотность тока по нормали к поверхности</translation>
     </message>
     <message>
       <location filename="../ui/CurrentDensity.ui" line="263"/>
       <source>Normal</source>
-      <translation>Обычные</translation>
+      <translation>Нормаль</translation>
     </message>
     <message>
       <location filename="../ui/ElementGeometry2D.ui" line="14"/>
@@ -3526,266 +3687,21 @@ with harmonic/oscillating driving current</source>
       <translation>Максимальный размер элемента</translation>
     </message>
     <message>
+      <location filename="../ui/MeshAdvanced.ui" line="14"/>
       <location filename="../ui/MeshPreview.ui" line="14"/>
       <location filename="../ui/MeshPreviewSettings.ui" line="14"/>
-      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="14"/>
-      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="14"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="14"/>
-      <location filename="../ui/MeshAdvanced.ui" line="14"/>
-      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="14"/>
       <location filename="../ui/MeshManipulate.ui" line="14"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="14"/>
+      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="14"/>
       <location filename="../ui/MeshTransfiniteVolume.ui" line="14"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="14"/>
       <location filename="../ui/MeshShape.ui" line="14"/>
-      <location filename="../ui/MeshDistance.ui" line="14"/>
+      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="14"/>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="14"/>
+      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="14"/>
       <location filename="../ui/PostLineplotFieldAppEdit.ui" line="14"/>
+      <location filename="../ui/MeshDistance.ui" line="14"/>
       <source>Form</source>
       <translation>Форма</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="96"/>
-      <location filename="../ui/MeshPreview.ui" line="109"/>
-      <source>The smallest mesh size in the refinement, marked green in the mesh preview.</source>
-      <translation>Наименьший размер сетки в уточнении, отмечен зеленым в предварительном просмотре сетки.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="99"/>
-      <source>Min</source>
-      <translation>Мин</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="112"/>
-      <source>1.00e+02</source>
-      <translation>1.00e+02</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="138"/>
-      <location filename="../ui/MeshPreview.ui" line="151"/>
-      <source>The largest mesh size in the refinement, marked red in the mesh preview.</source>
-      <translation>Наибольший размер сетки в уточнении, отмечен красным в предварительном просмотре сетки.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="141"/>
-      <source>Max</source>
-      <translation>Макс</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="154"/>
-      <source>1.00e+03</source>
-      <translation>1.00e+03</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="184"/>
-      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visualizes the refinement mesh size output - it shows the mesh sizes given by the refinement as colors on a preview mesh. Note that the preview evaluates the refinement on a coarse mesh; thus, details smaller than the mesh size may not be visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Визуализирует выходной размер сетки уточнения - отображает размеры сетки, заданные уточнением, в виде цветов на предварительной сетке. Обратите внимание, что предварительный просмотр оценивает уточнение на грубой сетке; поэтому детали меньше размера сетки могут быть не видны.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="187"/>
-      <source>Visualize</source>
-      <translation>Визуализировать</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreview.ui" line="197"/>
-      <source>…</source>
-      <translation>…</translation>
-    </message>
-    <message>
-      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="34"/>
-      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="34"/>
-      <location filename="../ui/MeshAdvanced.ui" line="971"/>
-      <source>Field</source>
-      <translation>Поле</translation>
-    </message>
-    <message>
-      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="61"/>
-      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="86"/>
-      <source>Frames</source>
-      <translation>Кадры</translation>
-    </message>
-    <message>
-      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="68"/>
-      <source>One field for each frame</source>
-      <translation>По одному полю для каждого кадра</translation>
-    </message>
-    <message>
-      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="61"/>
-      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="59"/>
-      <source>Index</source>
-      <translation>Индекс</translation>
-    </message>
-    <message>
-      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="32"/>
-      <source>X field</source>
-      <translation>Поле X</translation>
-    </message>
-    <message>
-      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="32"/>
-      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="59"/>
-      <source>Y field</source>
-      <translation>Y поле</translation>
-    </message>
-    <message>
-      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="93"/>
-      <source>One Y field for each frame</source>
-      <translation>Одно поле Y для каждого кадра</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreviewSettings.ui" line="26"/>
-      <source>Global refinement preview settings</source>
-      <translation>Глобальные настройки предварительного просмотра уточнения</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreviewSettings.ui" line="35"/>
-      <location filename="../ui/MeshPreviewSettings.ui" line="51"/>
-      <source>Automatically enables the visualization of the refinement mesh size when opening a refinement task dialog.</source>
-      <translation>Автоматически включает визуализацию размера сетки уточнения при открытии диалогового окна задачи уточнения.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreviewSettings.ui" line="54"/>
-      <source>Auto enable on open</source>
-      <translation>Автоматически включать при открытии</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreviewSettings.ui" line="80"/>
-      <source>Determines how fine the preview mesh is. Larger number means finer mesh (smaller mesh elements)</source>
-      <translation>Определяет степень детализации предварительной сетки. Большее число означает более мелкую сетку (меньшие элементы сетки)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshPreviewSettings.ui" line="83"/>
-      <source>Preview mesh fineness</source>
-      <translation>Детализация предварительной сетки</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="59"/>
-      <location filename="../ui/MeshAdvanced.ui" line="257"/>
-      <location filename="../ui/MeshManipulate.ui" line="434"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="185"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="91"/>
-      <location filename="../ui/MeshDistance.ui" line="266"/>
-      <source>Diagram</source>
-      <translation>Диаграмма</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="95"/>
-      <source>Select multiple faces with 3 or 4 edges, optionally with corner vertices of 3-sided faces.</source>
-      <translation>Выберите несколько граней с 3 или 4 ребрами, возможно с угловыми вершинами 3-сторонних граней.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="108"/>
-      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;or&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;или&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="124"/>
-      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a single face with more than 4 edges and additionally select the 3 or 4 corner nodes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выберите одну грань с более чем 4 ребрами и дополнительно выберите 3 или 4 угловых узла.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="147"/>
-      <location filename="../ui/MeshAdvanced.ui" line="121"/>
-      <location filename="../ui/MeshAdvanced.ui" line="526"/>
-      <location filename="../ui/MeshAdvanced.ui" line="646"/>
-      <location filename="../ui/MeshAdvanced.ui" line="682"/>
-      <location filename="../ui/MeshManipulate.ui" line="43"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="150"/>
-      <source>Icon</source>
-      <translation>Значок</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="160"/>
-      <source>The opposite edges (or wires between corner points) must have an equal number of mesh nodes. The easiest way to achieve this is with transfinite curves.</source>
-      <translation>Противоположные ребра (или линии между угловыми точками) должны иметь одинаковое количество узлов сетки. Самый простой способ добиться этого - использовать трансфинитные кривые.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="178"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="201"/>
-      <source>Define if the triangles on the surface shall be recombined into quads</source>
-      <translation>Определяет, должны ли треугольники на поверхности быть перекомбинированы в четырехугольники</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="181"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="323"/>
-      <source>Recombine</source>
-      <translation>Рекомбинировать</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="188"/>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="217"/>
-      <source>Define how the triangles are oriented within the transfinite mesh (if not recombined)</source>
-      <translation>Определяет ориентацию треугольников внутри трансфинитной сетки (если не перекомбинированы)</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="191"/>
-      <source>Triangle Orientation</source>
-      <translation>Ориентация треугольников</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="227"/>
-      <source>If activated, all edges of the selected surfaces that do not have a transfinite curve defined already become transfinite automatically.
-Use strategically placed transfinite curve definitions to guide the automatic algorithm.
-
-Notes:
-1. User defined curves propagate to the opposite edges of faces, over all selected faces.
-2. Works only for 3- or 4-sided faces. Multi-sided faces need to be done manually.
-3. Works with most faces, either connected or unconnected </source>
-      <translation>Если активировано, все ребра выбранных поверхностей, для которых еще не определена трансфинитная кривая, автоматически становятся трансфинитными.
-Используйте стратегически размещенные определения трансфинитных кривых для направления автоматического алгоритма.
-
-Примечания:
-1. Определенные пользователем кривые распространяются на противоположные ребра граней по всем выбранным граням.
-2. Работает только для 3- или 4-сторонних граней. Многосторонние грани необходимо обрабатывать вручную.
-3. Работает с большинством граней, как соединенных, так и несоединенных.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="236"/>
-      <source>Auto apply transfinite curves</source>
-      <translation>Автоматически применять трансфинитные кривые</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="245"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="137"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="222"/>
-      <source>Nodes</source>
-      <translation>Узлы</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="252"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="229"/>
-      <source>Distribution</source>
-      <translation>Распределение</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="268"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="163"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="245"/>
-      <source>Constant</source>
-      <translation>Постоянный профиль</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="273"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="150"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="250"/>
-      <source>Bump</source>
-      <translation>Двустороннее сгущение</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="278"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="255"/>
-      <source>Bump Inverted</source>
-      <translation>Инвертированное двустороннее сгущение</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="283"/>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="111"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="260"/>
-      <source>Progression</source>
-      <translation>Прогресс</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteSurface.ui" line="288"/>
-      <location filename="../ui/MeshTransfiniteVolume.ui" line="265"/>
-      <source>Progression Inverted</source>
-      <translation>Инвертированная прогрессия</translation>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="34"/>
@@ -3824,7 +3740,18 @@ Notes:
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="100"/>
       <source>Compute the distance to the selected reference edges and specify the mesh size independently in the direction normal and parallel to the nearest curve. For efficiency each curve is replaced by a set of Sampling points, to which the distance is actually computed.</source>
-      <translation>Вычисляет расстояние до выбранных эталонных ребер и задает размер сетки независимо в направлении, нормальном и параллельном ближайшей кривой. Для эффективности каждая кривая заменяется набором точек выборки, до которых фактически вычисляется расстояние.</translation>
+      <translation>Вычисляет расстояние до выбранных опорных рёбер и независимо задаёт размер элементов сетки по нормали и касательной к ближайшей кривой. Для ускорения вычислений каждая кривая заменяется набором точек дискретизации (Sampling), до которых вычисляется расстояние.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshAdvanced.ui" line="121"/>
+      <location filename="../ui/MeshAdvanced.ui" line="526"/>
+      <location filename="../ui/MeshAdvanced.ui" line="646"/>
+      <location filename="../ui/MeshAdvanced.ui" line="682"/>
+      <location filename="../ui/MeshManipulate.ui" line="43"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="150"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="147"/>
+      <source>Icon</source>
+      <translation>Значок</translation>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="134"/>
@@ -3848,9 +3775,19 @@ Notes:
       <translation>Размер сетки при расстоянии = DistanceMaximum</translation>
     </message>
     <message>
+      <location filename="../ui/MeshAdvanced.ui" line="257"/>
+      <location filename="../ui/MeshManipulate.ui" line="434"/>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="91"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="59"/>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="185"/>
+      <location filename="../ui/MeshDistance.ui" line="266"/>
+      <source>Diagram</source>
+      <translation>Диаграмма</translation>
+    </message>
+    <message>
       <location filename="../ui/MeshAdvanced.ui" line="315"/>
       <source>Size Tangent</source>
-      <translation>Касательный размер</translation>
+      <translation>Размер по касательной</translation>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="337"/>
@@ -3870,7 +3807,7 @@ Notes:
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="449"/>
       <source>Size Normal</source>
-      <translation>Нормальный размер</translation>
+      <translation>Размер по нормали</translation>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="460"/>
@@ -3975,7 +3912,7 @@ Example: "F2 + Sin(z)"</source>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="904"/>
       <source>Compute the distance to the selected reference geometry (vertex, edge and surfaces). For efficiency, curves and surfaces are replaced by a set of points</source>
-      <translation>Вычисляет расстояние до выбранной эталонной геометрии (вершины, ребра и поверхности). Для эффективности кривые и поверхности заменяются набором точек</translation>
+      <translation>Вычисляет расстояние до выбранной опорной геометрии (вершин, рёбер и поверхностей). Для ускорения вычислений кривые и поверхности заменяются набором точек</translation>
     </message>
     <message>
       <location filename="../ui/MeshAdvanced.ui" line="952"/>
@@ -3983,158 +3920,122 @@ Example: "F2 + Sin(z)"</source>
       <translation>Использует поле данных из конвейера постобработки МКЭ в качестве размера сетки. Это позволяет адаптировать сетку в соответствии с физическим поведением результата.</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="56"/>
-      <source>Drag the refinement that should be altered into the Manipulate object in the document tree</source>
-      <translation>Перетащите уточнение, которое нужно изменить, в объект Manipulate в дереве документа</translation>
+      <location filename="../ui/MeshAdvanced.ui" line="971"/>
+      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="34"/>
+      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="34"/>
+      <source>Field</source>
+      <translation>Поле</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="84"/>
-      <source>Restrict</source>
-      <translation>Ограничить</translation>
+      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="61"/>
+      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="86"/>
+      <source>Frames</source>
+      <translation>Кадры</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="89"/>
-      <source>Threshold</source>
-      <translation>Порог</translation>
+      <location filename="../ui/PostHistogramFieldAppEdit.ui" line="68"/>
+      <source>One field for each frame</source>
+      <translation>По одному полю для каждого кадра</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="94"/>
-      <location filename="../ui/MeshManipulate.ui" line="609"/>
-      <source>Mean</source>
-      <translation>Среднее</translation>
+      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="59"/>
+      <location filename="../ui/PostHistogramIndexAppEdit.ui" line="61"/>
+      <source>Index</source>
+      <translation>Индекс</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="99"/>
-      <source>Gradient</source>
-      <translation>Градиент</translation>
+      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="32"/>
+      <source>X field</source>
+      <translation>Поле X</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="104"/>
-      <source>Curvature</source>
-      <translation>Кривизна</translation>
+      <location filename="../ui/PostLineplotIndexAppEdit.ui" line="32"/>
+      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="59"/>
+      <source>Y field</source>
+      <translation>Поле Y</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="109"/>
-      <source>Laplacian</source>
-      <translation>Лапласиан</translation>
+      <location filename="../ui/PostLineplotFieldAppEdit.ui" line="93"/>
+      <source>One Y field for each frame</source>
+      <translation>Одно поле Y для каждого кадра</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="138"/>
-      <source>Restrict the application of the child refinement to the selected reference elements.</source>
-      <translation>Ограничивает применение дочернего уточнения к выбранным эталонным элементам.</translation>
+      <location filename="../ui/MeshPreview.ui" line="96"/>
+      <location filename="../ui/MeshPreview.ui" line="109"/>
+      <source>The smallest mesh size in the refinement, marked green in the mesh preview.</source>
+      <translation>Наименьший размер сетки в уточнении, отмечен зеленым в предварительном просмотре сетки.</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="160"/>
-      <location filename="../ui/MeshManipulate.ui" line="173"/>
-      <source>Include the boundary of the selected reference elements</source>
-      <translation>Включает границу выбранных эталонных элементов</translation>
+      <location filename="../ui/MeshPreview.ui" line="99"/>
+      <source>Min</source>
+      <translation>Мин</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="163"/>
-      <source>Include boundary</source>
-      <translation>Включать границу</translation>
+      <location filename="../ui/MeshPreview.ui" line="112"/>
+      <source>1.00e+02</source>
+      <translation>1.00e+02</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="209"/>
-      <source>Apply a threshold to the child refinements value</source>
-      <translation>Применяет порог к значению дочерних уточнений</translation>
+      <location filename="../ui/MeshPreview.ui" line="138"/>
+      <location filename="../ui/MeshPreview.ui" line="151"/>
+      <source>The largest mesh size in the refinement, marked red in the mesh preview.</source>
+      <translation>Наибольший размер сетки в уточнении, отмечен красным в предварительном просмотре сетки.</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="308"/>
-      <source>Output size</source>
-      <translation>Выходной размер</translation>
+      <location filename="../ui/MeshPreview.ui" line="141"/>
+      <source>Max</source>
+      <translation>Макс</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="365"/>
-      <source>Input value</source>
-      <translation>Входное значение</translation>
+      <location filename="../ui/MeshPreview.ui" line="154"/>
+      <source>1.00e+03</source>
+      <translation>1.00e+03</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="452"/>
-      <source>Linear interpolation</source>
-      <translation>Линейная интерполяция</translation>
+      <location filename="../ui/MeshPreview.ui" line="184"/>
+      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Visualizes the refinement mesh size output - it shows the mesh sizes given by the refinement as colors on a preview mesh. Note that the preview evaluates the refinement on a coarse mesh; thus, details smaller than the mesh size may not be visible.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Отображает размеры элементов, заданные уточнением, цветом на предварительной сетке. Учтите, что для предварительного просмотра уточнение вычисляется на грубой сетке, поэтому особенности меньшего размера могут быть не видны.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="462"/>
-      <location filename="../ui/MeshDistance.ui" line="326"/>
-      <source>Defines if interpolation of mesh size between SizeMinimum and SizeMaximum should be a linear or a sigmoid function</source>
-      <translation>Определяет, должна ли интерполяция размера сетки между SizeMinimum и SizeMaximum быть линейной или сигмоидальной функцией</translation>
+      <location filename="../ui/MeshPreview.ui" line="187"/>
+      <source>Visualize</source>
+      <translation>Визуализировать</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="472"/>
-      <source>Stop at max input</source>
-      <translation>Остановить на максимальном входе</translation>
+      <location filename="../ui/MeshPreview.ui" line="197"/>
+      <source>…</source>
+      <translation>…</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="493"/>
-      <source>Calculates the mean value of child refinement G:
-
-F = (G(x + delta, y, z) + G(x - delta, y, z) + G(x, y + delta, z) + G(x, y - delta, z) + G(x, y, z + delta) + G(x, y, z - delta) + G(x, y, z)) / 7
-</source>
-      <translation>Вычисляет среднее значение дочернего уточнения G:
-
-F = (G(x + delta, y, z) + G(x - delta, y, z) + G(x, y + delta, z) + G(x, y - delta, z) + G(x, y, z + delta) + G(x, y, z - delta) + G(x, y, z)) / 7</translation>
+      <location filename="../ui/MeshPreviewSettings.ui" line="26"/>
+      <source>Global refinement preview settings</source>
+      <translation>Общие параметры предварительного просмотра уточнений сетки</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="508"/>
-      <location filename="../ui/MeshManipulate.ui" line="617"/>
-      <location filename="../ui/MeshManipulate.ui" line="689"/>
-      <location filename="../ui/MeshManipulate.ui" line="761"/>
-      <source>Delta</source>
-      <translation>Дельта</translation>
+      <location filename="../ui/MeshPreviewSettings.ui" line="35"/>
+      <location filename="../ui/MeshPreviewSettings.ui" line="51"/>
+      <source>Automatically enables the visualization of the refinement mesh size when opening a refinement task dialog.</source>
+      <translation>Автоматически включает визуализацию размера элементов сетки при открытии диалога уточнения.</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="527"/>
-      <location filename="../ui/MeshManipulate.ui" line="636"/>
-      <location filename="../ui/MeshManipulate.ui" line="708"/>
-      <location filename="../ui/MeshManipulate.ui" line="780"/>
-      <source>Delta in the aforementioned equation</source>
-      <translation>Delta в вышеупомянутом уравнении</translation>
+      <location filename="../ui/MeshPreviewSettings.ui" line="54"/>
+      <source>Auto enable on open</source>
+      <translation>Автоматически включать при открытии</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="565"/>
-      <source>Compute the finite difference gradient of child refinement G:
-
-F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta
-</source>
-      <translation>Вычисляет градиент методом конечных разностей дочернего уточнения G:
-
-F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta</translation>
+      <location filename="../ui/MeshPreviewSettings.ui" line="80"/>
+      <source>Determines how fine the preview mesh is. Larger number means finer mesh (smaller mesh elements)</source>
+      <translation>Определяет степень детализации предварительной сетки. Большее число означает более мелкую сетку (меньшие элементы сетки)</translation>
     </message>
     <message>
-      <location filename="../ui/MeshManipulate.ui" line="580"/>
-      <source>Kind</source>
-      <translation>Вид</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="41"/>
-      <source>Create a defined number of mesh nodes on edges with a structured algorithm.</source>
-      <translation>Создает определенное количество узлов сетки на ребрах с помощью структурированного алгоритма.</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="89"/>
-      <source>Number of nodes on the edge</source>
-      <translation>Количество узлов на ребре</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="124"/>
-      <source>Invert</source>
-      <translation>Инвертировать</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="195"/>
-      <source>Coefficient</source>
-      <translation>Коэффициент</translation>
-    </message>
-    <message>
-      <location filename="../ui/MeshTransfiniteCurve.ui" line="217"/>
-      <source>Coefficient for bump/progression growth rate</source>
-      <translation>Коэффициент для скорости роста двустороннего сгущения/прогрессии</translation>
+      <location filename="../ui/MeshPreviewSettings.ui" line="83"/>
+      <source>Preview mesh fineness</source>
+      <translation>Детализация предварительной сетки</translation>
     </message>
     <message>
       <location filename="../ui/MeshTransfiniteVolume.ui" line="38"/>
       <source>Creates a structured mesh in a volume guided by its transfinite surfaces.</source>
-      <translation>Создает структурированную сетку в объеме, управляемую его трансфинитными поверхностями.</translation>
+      <translation>Создаёт структурированную объёмную сетку по заданным трансфинитным поверхностям.</translation>
     </message>
     <message>
       <location filename="../ui/MeshTransfiniteVolume.ui" line="116"/>
@@ -4144,7 +4045,7 @@ F = (G(Kind + Delta/2) - G(Kind - Delta/2)) / Delta</translation>
     <message>
       <location filename="../ui/MeshTransfiniteVolume.ui" line="163"/>
       <source>All volume surfaces must be transfinite. If the surfaces have different mesh types (quads vs. triangles) the volume must also be meshed with mixed elements enabled.</source>
-      <translation>Все поверхности объема должны быть трансфинитными. Если поверхности имеют разные типы сетки (четырехугольники против треугольников), объем также должен быть построен с включенными смешанными элементами.</translation>
+      <translation>Для всех поверхностей объёма необходимо задать трансфинитную сетку. Если поверхности имеют разные типы элементов (четырёхугольники и треугольники), для объёмной сетки также необходимо разрешить смешанные элементы.</translation>
     </message>
     <message>
       <location filename="../ui/MeshTransfiniteVolume.ui" line="183"/>
@@ -4172,62 +4073,150 @@ Notes:
       <translation>Автоматически применять трансфинитные поверхности и кривые</translation>
     </message>
     <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="222"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="245"/>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="137"/>
+      <source>Nodes</source>
+      <translation>Узлы</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="229"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="252"/>
+      <source>Distribution</source>
+      <translation>Распределение</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="245"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="268"/>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="163"/>
+      <source>Constant</source>
+      <translation>Постоянный профиль</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="250"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="273"/>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="150"/>
+      <source>Bump</source>
+      <translation>Двустороннее сгущение</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="255"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="278"/>
+      <source>Bump Inverted</source>
+      <translation>Инвертированное двустороннее сгущение</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="260"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="283"/>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="111"/>
+      <source>Progression</source>
+      <translation>Геометрическая прогрессия</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="265"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="288"/>
+      <source>Progression Inverted</source>
+      <translation>Обратная геометрическая прогрессия</translation>
+    </message>
+    <message>
       <location filename="../ui/MeshTransfiniteVolume.ui" line="304"/>
       <source>Surface</source>
       <translation>Поверхность</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="38"/>
-      <source>Define mesh size inside and outside of the shape, with possible transition layer thickness</source>
-      <translation>Определяет размер сетки внутри и снаружи фигуры, с возможной толщиной переходного слоя</translation>
+      <location filename="../ui/MeshTransfiniteVolume.ui" line="323"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="181"/>
+      <source>Recombine</source>
+      <translation>Объединить треугольники</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="54"/>
-      <location filename="../ui/MeshShape.ui" line="70"/>
-      <source>Mesh size within the shape</source>
-      <translation>Размер сетки внутри фигуры</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="95"/>
+      <source>Select multiple faces with 3 or 4 edges, optionally with corner vertices of 3-sided faces.</source>
+      <translation>Выберите несколько граней с 3 или 4 ребрами, возможно с угловыми вершинами 3-сторонних граней.</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="57"/>
-      <source>Size inside</source>
-      <translation>Размер внутри</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="108"/>
+      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;or&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;или&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="80"/>
-      <location filename="../ui/MeshShape.ui" line="96"/>
-      <source>Mesh size outside of the shape</source>
-      <translation>Размер сетки снаружи фигуры</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="124"/>
+      <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Select a single face with more than 4 edges and additionally select the 3 or 4 corner nodes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выберите одну грань с более чем 4 ребрами и дополнительно выберите 3 или 4 угловых узла.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="83"/>
-      <source>Size outside</source>
-      <translation>Размер снаружи</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="160"/>
+      <source>The opposite edges (or wires between corner points) must have an equal number of mesh nodes. The easiest way to achieve this is with transfinite curves.</source>
+      <translation>Противоположные рёбра (или контуры между угловыми точками) должны иметь одинаковое число узлов сетки. Проще всего обеспечить это с помощью трансфинитных кривых.</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="106"/>
-      <location filename="../ui/MeshShape.ui" line="122"/>
-      <source>Thickness of transition layer between in/out mesh sizes (added outside of the shape)</source>
-      <translation>Толщина переходного слоя между внутренним и внешним размерами сетки (добавляется снаружи фигуры)</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="178"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="201"/>
+      <source>Define if the triangles on the surface shall be recombined into quads</source>
+      <translation>Определяет, следует ли объединять треугольники на поверхности в четырёхугольники</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="145"/>
-      <source>Box</source>
-      <translation>Куб</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="188"/>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="217"/>
+      <source>Define how the triangles are oriented within the transfinite mesh (if not recombined)</source>
+      <translation>Определяет ориентацию треугольников в трансфинитной сетке, если они не объединяются в четырёхугольники</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="150"/>
-      <source>Sphere</source>
-      <translation>Сфера</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="191"/>
+      <source>Triangle Orientation</source>
+      <translation>Ориентация треугольников</translation>
     </message>
     <message>
-      <location filename="../ui/MeshShape.ui" line="155"/>
-      <source>Cylinder</source>
-      <translation>Цилиндр</translation>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="227"/>
+      <source>If activated, all edges of the selected surfaces that do not have a transfinite curve defined already become transfinite automatically.
+Use strategically placed transfinite curve definitions to guide the automatic algorithm.
+
+Notes:
+1. User defined curves propagate to the opposite edges of faces, over all selected faces.
+2. Works only for 3- or 4-sided faces. Multi-sided faces need to be done manually.
+3. Works with most faces, either connected or unconnected </source>
+      <translation>Если активировано, все ребра выбранных поверхностей, для которых еще не определена трансфинитная кривая, автоматически становятся трансфинитными.
+Используйте стратегически размещенные определения трансфинитных кривых для направления автоматического алгоритма.
+
+Примечания:
+1. Определенные пользователем кривые распространяются на противоположные ребра граней по всем выбранным граням.
+2. Работает только для 3- или 4-сторонних граней. Многосторонние грани необходимо обрабатывать вручную.
+3. Работает с большинством граней, как соединенных, так и несоединенных.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteSurface.ui" line="236"/>
+      <source>Auto apply transfinite curves</source>
+      <translation>Автоматически применять трансфинитные кривые</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="41"/>
+      <source>Create a defined number of mesh nodes on edges with a structured algorithm.</source>
+      <translation>Создаёт заданное число узлов на рёбрах с помощью алгоритма структурированного построения сетки.</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="89"/>
+      <source>Number of nodes on the edge</source>
+      <translation>Количество узлов на ребре</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="124"/>
+      <source>Invert</source>
+      <translation>Инвертировать</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="195"/>
+      <source>Coefficient</source>
+      <translation>Коэффициент</translation>
+    </message>
+    <message>
+      <location filename="../ui/MeshTransfiniteCurve.ui" line="217"/>
+      <source>Coefficient for bump/progression growth rate</source>
+      <translation>Коэффициент сгущения или геометрической прогрессии</translation>
     </message>
     <message>
       <location filename="../ui/MeshDistance.ui" line="41"/>
       <source>Define mesh element size based on the distance to the chosen reference geometries.</source>
-      <translation>Определяет размер элемента сетки на основе расстояния до выбранной эталонной геометрии.</translation>
+      <translation>Задаёт размер элементов сетки в зависимости от расстояния до выбранной опорной геометрии.</translation>
     </message>
     <message>
       <location filename="../ui/MeshDistance.ui" line="140"/>
@@ -4242,12 +4231,12 @@ Notes:
     <message>
       <location filename="../ui/MeshDistance.ui" line="291"/>
       <source>Sampling size</source>
-      <translation>Размер выборки</translation>
+      <translation>Число точек дискретизации</translation>
     </message>
     <message>
       <location filename="../ui/MeshDistance.ui" line="304"/>
       <source>Number of sampling points used to discretize curves and surfaces. For surfaces, it is the sampling size per direction.</source>
-      <translation>Количество точек выборки, используемых для дискретизации кривых и поверхностей. Для поверхностей это размер выборки на направление.</translation>
+      <translation>Число точек для дискретизации кривых и поверхностей. Для поверхностей задаётся число точек по каждому направлению.</translation>
     </message>
     <message>
       <location filename="../ui/MeshDistance.ui" line="329"/>
@@ -4290,7 +4279,7 @@ Notes:
     <message>
       <location filename="../ui/MeshGmsh.ui" line="91"/>
       <source>Element dimension</source>
-      <translation>Размер элемента</translation>
+      <translation>Размерность элемента</translation>
     </message>
     <message>
       <location filename="../ui/MeshGmsh.ui" line="101"/>
@@ -4448,7 +4437,7 @@ Notes:
     <message>
       <location filename="../../ViewProviderFemConstraint.cpp" line="165"/>
       <source>Edit Analysis Feature</source>
-      <translation>Редактировать функцию анализа</translation>
+      <translation>Редактировать объект анализа</translation>
     </message>
   </context>
   <context>
@@ -4481,7 +4470,7 @@ Notes:
     <message>
       <location filename="../ui/ResultShow.ui" line="229"/>
       <source>Displacement Scaling</source>
-      <translation>Масштабирование смещения</translation>
+      <translation>Масштаб перемещений</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="264"/>
@@ -4496,7 +4485,7 @@ Notes:
     <message>
       <location filename="../ui/ResultShow.ui" line="496"/>
       <source>Toggles between Start and Stop</source>
-      <translation>Переключатели между началом и остановкой</translation>
+      <translation>Запускает или останавливает анимацию</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="499"/>
@@ -4521,27 +4510,27 @@ Notes:
     <message>
       <location filename="../ui/ResultShow.ui" line="56"/>
       <source>Displacement magnitude</source>
-      <translation>Величина смещения</translation>
+      <translation>Модуль вектора перемещений</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="63"/>
       <source>von Mises stress</source>
-      <translation>Напряжение фон Мизеса</translation>
+      <translation>Эквивалентное напряжение по Мизесу</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="83"/>
       <source>Maximum principal stress</source>
-      <translation>Максимальное основное напряжение</translation>
+      <translation>Максимальное главное напряжение</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="103"/>
       <source>Minimum principal stress</source>
-      <translation>Минимальное основное напряжение</translation>
+      <translation>Минимальное главное напряжение</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="123"/>
       <source>Maximum shear stress (Tresca)</source>
-      <translation>Максимальное напряжение сдвига (Tresca)</translation>
+      <translation>Максимальное касательное напряжение (Треска)</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="136"/>
@@ -4556,7 +4545,7 @@ Notes:
     <message>
       <location filename="../ui/ResultShow.ui" line="163"/>
       <source>Network pressure</source>
-      <translation>Давление сети</translation>
+      <translation>Давление в сети</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="181"/>
@@ -4576,7 +4565,7 @@ Notes:
     <message>
       <location filename="../ui/ResultShow.ui" line="300"/>
       <source>Slider maximum</source>
-      <translation>Максимум ползунка</translation>
+      <translation>Максимальное значение ползунка</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="373"/>
@@ -4613,9 +4602,9 @@ Notes:
       <source>Runs the equation given in the field below,
 outputs the results to the Min and Max fields
 and colors the result mesh accordingly</source>
-      <translation>Запускает уравнение, указанное в поле ниже,
+      <translation>Вычисляет выражение, заданное в поле ниже,
 выводит результаты в поля Min и Max
-и соответственно цвета сетки результата</translation>
+и окрашивает сетку результатов согласно вычисленным значениям</translation>
     </message>
     <message>
       <location filename="../ui/ResultShow.ui" line="553"/>
@@ -4647,12 +4636,12 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../ui/ResultHints.ui" line="90"/>
       <source>stress: sxx, syy, szz, sxy, sxz, syz</source>
-      <translation>стресс: sxx, syy, szz, sxy, sxz, syz</translation>
+      <translation>напряжения: sxx, syy, szz, sxy, sxz, syz</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="118"/>
       <source>network pressure: NP</source>
-      <translation>сетевое давление: NP</translation>
+      <translation>давление в сети: NP</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="128"/>
@@ -4662,22 +4651,22 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../ui/ResultHints.ui" line="138"/>
       <source>mass flow rate: MF</source>
-      <translation>расход массы: MF</translation>
+      <translation>массовый расход: MF</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="158"/>
       <source>von Mises stress: vM</source>
-      <translation>деформация по фон Мизес: vM</translation>
+      <translation>эквивалентное напряжение по Мизесу: vM</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="178"/>
       <source>maximum shear stress: MS</source>
-      <translation>максимальное напряжение сдвига: MS</translation>
+      <translation>максимальное касательное напряжение: MS</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="188"/>
       <source>maximum princ. stress vector: s3x, s3y, s3z</source>
-      <translation>максимальный главный вектор напряжения: s3x, s3y, s3z</translation>
+      <translation>вектор максимального главного напряжения: s3x, s3y, s3z</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="198"/>
@@ -4687,22 +4676,22 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../ui/ResultHints.ui" line="208"/>
       <source>medium princ. stress vector: s2x, s2y, s2z</source>
-      <translation>средний главный вектор напряжений: s2x, s2y, s2z</translation>
+      <translation>вектор промежуточного главного напряжения: s2x, s2y, s2z</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="218"/>
       <source>medium principal stress: P2</source>
-      <translation>усреднённое главное напряжение: P2</translation>
+      <translation>промежуточное главное напряжение: P2</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="228"/>
       <source>minimum princ. stress vector: s1x, s1y, s1z</source>
-      <translation>минимальный вектор главного напряжения: s1x, s1y, s1z</translation>
+      <translation>вектор минимального главного напряжения: s1x, s1y, s1z</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="238"/>
       <source>minimum principal stress: P3</source>
-      <translation>минимальное главное напряжение: Р3</translation>
+      <translation>минимальное главное напряжение: P3</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="248"/>
@@ -4712,7 +4701,7 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../ui/ResultHints.ui" line="148"/>
       <source>reinforcement ratio: rx, ry, rz</source>
-      <translation>коэффициент усиления: rx, ry, rz</translation>
+      <translation>коэффициент армирования: rx, ry, rz</translation>
     </message>
     <message>
       <location filename="../ui/ResultHints.ui" line="14"/>
@@ -4735,7 +4724,7 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../ui/SolverCcxTools.ui" line="14"/>
       <source>Mechanical Analysis</source>
-      <translation>Механический анализ</translation>
+      <translation>Механический расчёт</translation>
     </message>
     <message>
       <location filename="../ui/SolverCcxTools.ui" line="20"/>
@@ -4760,7 +4749,7 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../ui/SolverCcxTools.ui" line="84"/>
       <source>Thermo mechanical</source>
-      <translation>Термо-Механический</translation>
+      <translation>Термомеханический</translation>
     </message>
     <message>
       <location filename="../ui/SolverCcxTools.ui" line="91"/>
@@ -4887,12 +4876,12 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../../TaskCreateNodeSet.ui" line="111"/>
       <source>Stop angle</source>
-      <translation>Угол остановки</translation>
+      <translation>Предельный угол поиска</translation>
     </message>
     <message>
       <location filename="../../TaskCreateNodeSet.ui" line="102"/>
       <source>Collect adjacent nodes</source>
-      <translation>Собрать близлежащие узлы</translation>
+      <translation>Собрать смежные узлы</translation>
     </message>
   </context>
   <context>
@@ -4900,7 +4889,7 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../../TaskFemConstraint.ui" line="23"/>
       <source>Add Reference</source>
-      <translation>Добавить ссылку</translation>
+      <translation>Добавить опорный элемент</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraint.ui" line="35"/>
@@ -4958,7 +4947,7 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../../TaskFemConstraintBearing.ui" line="59"/>
       <source>Other pulley diameter</source>
-      <translation>Другой диаметр шкива</translation>
+      <translation>Диаметр второго шкива</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintBearing.ui" line="80"/>
@@ -5028,12 +5017,12 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="20"/>
       <source>Select master geometry of type: Edge, Face; click Add or Remove</source>
-      <translation>Выберите главную геометрию типа: Ребро, Грань; нажмите Добавить или Удалить</translation>
+      <translation>Выберите ведущую геометрию (ребро или грань) и нажмите «Добавить» или «Удалить»</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="79"/>
       <source>Select slave geometry of type: Edge, Face; click Add or Remove</source>
-      <translation>Выберите подчиненную геометрию типа: Ребро, Грань; нажмите Добавить или Удалить</translation>
+      <translation>Выберите ведомую геометрию (ребро или грань) и нажмите «Добавить» или «Удалить»</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="150"/>
@@ -5048,7 +5037,7 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="179"/>
       <source>Clearance adjustment</source>
-      <translation>Регулировка зазора</translation>
+      <translation>Корректировка зазора</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="202"/>
@@ -5063,17 +5052,17 @@ For possible variables, see the description box below.</source>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="232"/>
       <source>Stick slope</source>
-      <translation>Наклон ребра</translation>
+      <translation>Жёсткость при сцеплении (без проскальзывания)</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="255"/>
       <source>Reverse master</source>
-      <translation>Инвертировать главную поверхность</translation>
+      <translation>Обратить ведущую поверхность</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintContact.ui" line="262"/>
       <source>Reverse slave</source>
-      <translation>Инвертировать подчиненную поверхность</translation>
+      <translation>Обратить ведомую поверхность</translation>
     </message>
   </context>
   <context>
@@ -5158,17 +5147,17 @@ generated by the flow
     <message>
       <location filename="../../TaskFemConstraintDisplacement.ui" line="245"/>
       <source>Rotation X</source>
-      <translation>Вращение X</translation>
+      <translation>Поворот вокруг X</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintDisplacement.ui" line="264"/>
       <source>Rotation Y</source>
-      <translation>Вращение Y</translation>
+      <translation>Поворот вокруг Y</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintDisplacement.ui" line="283"/>
       <source>Rotation Z</source>
-      <translation>Вращение Z</translation>
+      <translation>Поворот вокруг Z</translation>
     </message>
   </context>
   <context>
@@ -5229,12 +5218,12 @@ generated by the flow
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="176"/>
       <source>Value [Unit]</source>
-      <translation>Значение [Unit]</translation>
+      <translation>Значение [ед. изм.]</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="239"/>
       <source>Select a planar edge or face, then press this button</source>
-      <translation>Выберите плоскость или грань, затем нажмите эту кнопку</translation>
+      <translation>Выберите плоское ребро или грань, затем нажмите эту кнопку</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="242"/>
@@ -5260,8 +5249,8 @@ generated by the flow
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="273"/>
       <source>The direction of the edge or the direction of the
 normal vector of the face is used as direction</source>
-      <translation>Направление края или направление
-нормального вектора грани используется в качестве направления</translation>
+      <translation>В качестве направления используется направление ребра
+или нормали к грани</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="298"/>
@@ -5276,12 +5265,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="312"/>
       <source>Turbulence specification</source>
-      <translation>Спецификация турбулентности</translation>
+      <translation>Параметры турбулентности</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="357"/>
       <source>Length [m]</source>
-      <translation>Длина [m]</translation>
+      <translation>Длина [м]</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="383"/>
@@ -5291,12 +5280,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="434"/>
       <source>Heat flux [W/m2]</source>
-      <translation>Тепловой поток [W/m2]</translation>
+      <translation>Плотность теплового потока [Вт/м²]</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintFluidBoundary.ui" line="441"/>
       <source>HT coeff</source>
-      <translation>Коэфф HT</translation>
+      <translation>Коэффициент теплоотдачи</translation>
     </message>
   </context>
   <context>
@@ -5304,7 +5293,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintForce.ui" line="26"/>
       <source>Prescribed Force</source>
-      <translation>Предписанные силы</translation>
+      <translation>Заданная сила</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintForce.ui" line="32"/>
@@ -5329,7 +5318,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintForce.ui" line="100"/>
       <source>N</source>
-      <translation>N</translation>
+      <translation>Н</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintForce.ui" line="117"/>
@@ -5359,7 +5348,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintHeatflux.ui" line="14"/>
       <source>Task Heat Flux Load</source>
-      <translation>Задача - нагрузка тепловым потоком</translation>
+      <translation>Нагрузка тепловым потоком</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintHeatflux.ui" line="20"/>
@@ -5384,7 +5373,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintHeatflux.ui" line="96"/>
       <source>Surface heat flux</source>
-      <translation>Удельный тепловой поток</translation>
+      <translation>Плотность поверхностного теплового потока</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintHeatflux.ui" line="133"/>
@@ -5395,12 +5384,12 @@ normal vector of the face is used as direction</source>
       <location filename="../../TaskFemConstraintHeatflux.ui" line="156"/>
       <location filename="../../TaskFemConstraintHeatflux.ui" line="218"/>
       <source>Ambient temperature</source>
-      <translation>Окружающая температура</translation>
+      <translation>Температура окружающей среды</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintHeatflux.ui" line="193"/>
       <source>Emissivity</source>
-      <translation>Коэффициент излучения</translation>
+      <translation>Коэффициент излучения (степень черноты)</translation>
     </message>
   </context>
   <context>
@@ -5421,7 +5410,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintPlaneRotation.ui" line="20"/>
       <source>Select single geometry of type: Face</source>
-      <translation>Выберите тип геометрии:Грань</translation>
+      <translation>Выберите одну грань</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintPlaneRotation.ui" line="35"/>
@@ -5477,12 +5466,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintSpring.ui" line="75"/>
       <source>Normal stiffness</source>
-      <translation>Нормальная жесткость</translation>
+      <translation>Нормальная жёсткость</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintSpring.ui" line="122"/>
       <source>Stiffness used for the Elmer solver</source>
-      <translation>Жесткость, используемая для метода Элмера</translation>
+      <translation>Жёсткость, используемая решателем Elmer</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintSpring.ui" line="82"/>
@@ -5498,7 +5487,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintSpring.ui" line="98"/>
       <source>Tangential stiffness</source>
-      <translation>Тангенциальная жесткость</translation>
+      <translation>Касательная жёсткость</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintSpring.ui" line="115"/>
@@ -5544,17 +5533,17 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintTransform.ui" line="22"/>
       <source>Rectangular transform</source>
-      <translation>Прямоугольное преобразование</translation>
+      <translation>Преобразование в прямоугольную систему координат</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintTransform.ui" line="32"/>
       <source>Cylindrical transform</source>
-      <translation>Преобразование цилиндрической формы</translation>
+      <translation>Преобразование в цилиндрическую систему координат</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintTransform.ui" line="44"/>
       <source>Select single geometry of type: Face</source>
-      <translation>Выберите тип геометрии: Грань</translation>
+      <translation>Выберите одну грань</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintTransform.ui" line="59"/>
@@ -5569,7 +5558,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskFemConstraintTransform.ui" line="110"/>
       <source>System Rotation</source>
-      <translation>Вращение системы</translation>
+      <translation>Поворот системы координат</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintTransform.ui" line="116"/>
@@ -5595,7 +5584,7 @@ normal vector of the face is used as direction</source>
       <location filename="../../TaskFemConstraintTransform.ui" line="190"/>
       <location filename="../../TaskFemConstraintTransform.ui" line="209"/>
       <source>Transformable Surfaces</source>
-      <translation>Трансформационные поверхности</translation>
+      <translation>Поверхности, допускающие преобразование</translation>
     </message>
   </context>
   <context>
@@ -5608,12 +5597,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskPostClip.ui" line="73"/>
       <source>Inside out</source>
-      <translation>Наизнанку</translation>
+      <translation>Инвертировать область отсечения</translation>
     </message>
     <message>
       <location filename="../../TaskPostClip.ui" line="80"/>
       <source>Cut cells</source>
-      <translation>Вырезать ячейки</translation>
+      <translation>Разрезать ячейки</translation>
     </message>
   </context>
   <context>
@@ -5684,7 +5673,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskPostDataAlongLine.ui" line="292"/>
       <source>Create Plot</source>
-      <translation>Создать участок (Plot)</translation>
+      <translation>Построить график</translation>
     </message>
   </context>
   <context>
@@ -5748,18 +5737,18 @@ normal vector of the face is used as direction</source>
       <location filename="../../TaskPostDisplay.ui" line="52"/>
       <location filename="../../TaskPostDisplay.ui" line="103"/>
       <source>Surface with Edges</source>
-      <translation>Поверхность с краями</translation>
+      <translation>Поверхность с рёбрами</translation>
     </message>
     <message>
       <location filename="../../TaskPostDisplay.ui" line="57"/>
       <location filename="../../TaskPostDisplay.ui" line="108"/>
       <source>Wireframe</source>
-      <translation>Каркасная сетка</translation>
+      <translation>Каркас</translation>
     </message>
     <message>
       <location filename="../../TaskPostDisplay.ui" line="73"/>
       <source>Coloring</source>
-      <translation>Раскраска</translation>
+      <translation>Окрашивание</translation>
     </message>
     <message>
       <location filename="../../TaskPostDisplay.ui" line="79"/>
@@ -5774,7 +5763,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskPostDisplay.ui" line="136"/>
       <source>Styling</source>
-      <translation>Стилизация</translation>
+      <translation>Стиль отображения</translation>
     </message>
     <message>
       <location filename="../../TaskPostDisplay.ui" line="142"/>
@@ -5812,22 +5801,22 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskPostScalarClip.ui" line="101"/>
       <source>Minimum scalar</source>
-      <translation>Минимальный скаляр</translation>
+      <translation>Минимальное скалярное значение</translation>
     </message>
     <message>
       <location filename="../../TaskPostScalarClip.ui" line="121"/>
       <source>Maximum scalar</source>
-      <translation>Максимальный скаляр</translation>
+      <translation>Максимальное скалярное значение</translation>
     </message>
     <message>
       <location filename="../../TaskPostScalarClip.ui" line="108"/>
       <source>Clip scalar</source>
-      <translation>Вырезать скаляр</translation>
+      <translation>Отсечь по скалярному значению</translation>
     </message>
     <message>
       <location filename="../../TaskPostScalarClip.ui" line="209"/>
       <source>Clip inside out</source>
-      <translation>Вырезать внутрь</translation>
+      <translation>Инвертировать область отсечения</translation>
     </message>
   </context>
   <context>
@@ -5840,17 +5829,17 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskPostWarpVector.ui" line="42"/>
       <source>warp vectors</source>
-      <translation>деформация вектора</translation>
+      <translation>векторы деформации</translation>
     </message>
     <message>
       <location filename="../../TaskPostWarpVector.ui" line="98"/>
       <source>Minimum warp</source>
-      <translation>Минимальный зазор</translation>
+      <translation>Минимальная величина деформации</translation>
     </message>
     <message>
       <location filename="../../TaskPostWarpVector.ui" line="118"/>
       <source>Maximum warp</source>
-      <translation>Максимальный зазор</translation>
+      <translation>Максимальная величина деформации</translation>
     </message>
     <message>
       <location filename="../../TaskPostWarpVector.ui" line="105"/>
@@ -5913,7 +5902,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../TaskTetParameter.ui" line="115"/>
       <source>Growth rate</source>
-      <translation>Темпы роста</translation>
+      <translation>Коэффициент роста размера элементов</translation>
     </message>
     <message>
       <location filename="../../TaskTetParameter.ui" line="129"/>
@@ -6001,12 +5990,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../Workbench.cpp" line="52"/>
       <source>Fluid Boundary Conditions</source>
-      <translation>Граничное условие для жидкости</translation>
+      <translation>Граничные условия течения жидкости и газа</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="53"/>
       <source>&amp;Fluid Boundary Conditions</source>
-      <translation>&amp;Граничное условие для жидкости</translation>
+      <translation>&amp;Граничные условия течения жидкости и газа</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="54"/>
@@ -6021,12 +6010,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../Workbench.cpp" line="56"/>
       <source>Geometrical Analysis Features</source>
-      <translation>Особенности геометрического анализа</translation>
+      <translation>Геометрические объекты анализа</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="57"/>
       <source>&amp;Geometrical Analysis Features</source>
-      <translation>&amp;Особенности геометрического анализа</translation>
+      <translation>&amp;Геометрические объекты анализа</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="58"/>
@@ -6051,7 +6040,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../Workbench.cpp" line="62"/>
       <source>Analysis Features Without Solver</source>
-      <translation>Анализ функций без решения</translation>
+      <translation>Объекты анализа без решателя</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="63"/>
@@ -6135,12 +6124,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../Command.cpp" line="2012"/>
       <source>Error: Object not in a post processing group</source>
-      <translation>Ошибка: Объект не входит в группу пост-процессинга</translation>
+      <translation>Ошибка: объект не входит в группу постобработки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2013"/>
       <source>The filter could not be set up: Object not in a post processing group.</source>
-      <translation>Фильтр не может быть настроен: объект не входит в группу пост-процессинга.</translation>
+      <translation>Не удалось настроить фильтр: объект не входит в группу постобработки.</translation>
     </message>
   </context>
   <context>
@@ -6161,7 +6150,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="165"/>
       <source>Remove All Clipping Planes</source>
-      <translation>Удалить все секущие плоскости</translation>
+      <translation>Удалить все плоскости отсечения</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="168"/>
@@ -6200,12 +6189,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="635"/>
       <source>Reinforced Material (Concrete)</source>
-      <translation>Усиленный материал (бетон)</translation>
+      <translation>Армированный материал (бетон)</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="639"/>
       <source>Creates a material for reinforced matrix material such as concrete</source>
-      <translation>Создает материал для армированного матричного материала, такого как бетон</translation>
+      <translation>Создаёт материал для армированного матричного материала, например железобетона</translation>
     </message>
   </context>
   <context>
@@ -6265,7 +6254,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="1176"/>
       <source>Solver CalculiX Standard</source>
-      <translation>Решатель CalculiX Standard</translation>
+      <translation>Стандартный решатель CalculiX</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="1181"/>
@@ -6278,12 +6267,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="1219"/>
       <source>Solver Job Control</source>
-      <translation>Управление работой Решателя</translation>
+      <translation>Управление расчётом</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="1224"/>
       <source>Changes solver attributes and runs the calculations for the selected solver</source>
-      <translation>Изменяет атрибуты решателя и выполняет алгоритмы вычисления выбранного решателя</translation>
+      <translation>Изменяет параметры решателя и запускает расчёт выбранным решателем</translation>
     </message>
   </context>
   <context>
@@ -6317,7 +6306,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="1287"/>
       <source>Run Solver</source>
-      <translation>Запуск Решателя</translation>
+      <translation>Запустить решатель</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="1291"/>
@@ -6410,12 +6399,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="163"/>
       <source>Select Faces/Edges/Vertexes</source>
-      <translation>Выбрать Грани/Ребра/Вершины</translation>
+      <translation>Выбрать грани, рёбра или вершины</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="164"/>
       <source>To add references: select them in the 3D view and click "Add".</source>
-      <translation>Чтобы добавить ссылки: выберите их в 3D-виде и нажмите «Добавить».</translation>
+      <translation>Чтобы добавить опорные элементы, выберите их в 3D-виде и нажмите «Добавить».</translation>
     </message>
   </context>
   <context>
@@ -6423,12 +6412,12 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="179"/>
       <source>Select Solids</source>
-      <translation>Выберите твердые вещества</translation>
+      <translation>Выбрать твёрдые тела</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="185"/>
       <source>Select elements part of the solid that shall be added to the list. To add the solid click "Add".</source>
-      <translation>Выберите части элементов твёрдотельного объекта, которые должны быть добавлены в список. Чтобы добавить объект нажмите кнопку "Добавить".</translation>
+      <translation>Выберите элементы твёрдого тела, которое требуется добавить в список. Чтобы добавить тело, нажмите «Добавить».</translation>
     </message>
   </context>
   <context>
@@ -6456,7 +6445,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="338"/>
       <source>{}If no geometry is added to the list, all remaining ones are used.</source>
-      <translation>{}В случае если геометрия не добавлена в список, используются вся оставшиеся геометрия.</translation>
+      <translation>{}Если в список не добавлена геометрия, используются все оставшиеся геометрические элементы.</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="314"/>
@@ -6466,7 +6455,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="299"/>
       <source>Geometry Reference Selector</source>
-      <translation>Селектор геометрической ссылки</translation>
+      <translation>Выбор опорной геометрии</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/selection_widgets.py" line="316"/>
@@ -6504,7 +6493,7 @@ normal vector of the face is used as direction</source>
     <message>
       <location filename="../../../femtaskpanels/task_result_mechanical.py" line="364"/>
       <source>von Mises stress</source>
-      <translation>Напряжение фон Мизеса</translation>
+      <translation>Эквивалентное напряжение по Мизесу</translation>
     </message>
     <message>
       <location filename="../../../femtaskpanels/task_result_mechanical.py" line="376"/>
@@ -6561,13 +6550,13 @@ Please select a result type first.</source>
     <message>
       <location filename="../../../femtaskpanels/task_result_mechanical.py" line="771"/>
       <source>Result mesh is empty</source>
-      <translation>Результат сетки пуст</translation>
+      <translation>Сетка результатов пуста</translation>
     </message>
     <message>
       <location filename="../../../femtaskpanels/task_result_mechanical.py" line="785"/>
       <location filename="../../../femtaskpanels/task_result_mechanical.py" line="794"/>
       <source>No result object</source>
-      <translation>Нет результирующего объекта</translation>
+      <translation>Нет объекта результатов</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/vtk_module_handling.py" line="168"/>
@@ -6577,8 +6566,8 @@ Correct module found in:
 {}</source>
       <translation>
 
-Правильный модуль находится здесь:
-{} </translation>
+Подходящий модуль найден в: 
+{}</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/vtk_module_handling.py" line="176"/>
@@ -6599,17 +6588,17 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femguiutils/vtk_module_handling.py" line="197"/>
       <source>VTK Python module conflict</source>
-      <translation>Конфликт модуля VTK Python</translation>
+      <translation>Конфликт модулей VTK для Python</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/vtk_module_handling.py" line="223"/>
       <source>VTK Python Module Conflict</source>
-      <translation>Конфликт Модуля VTK Python</translation>
+      <translation>Конфликт модулей VTK для Python</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/vtk_module_handling.py" line="226"/>
       <source>This functionality is not available due to VTK Python module conflict</source>
-      <translation>Эта функциональность недоступна из-за конфликта модуля VTK python</translation>
+      <translation>Эта функция недоступна из-за конфликта модулей VTK для Python</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/extract_link_view.py" line="58"/>
@@ -6644,12 +6633,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femguiutils/extract_link_view.py" line="532"/>
       <source>Data used in:</source>
-      <translation>Используемые данные:</translation>
+      <translation>Данные используются в:</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/extract_link_view.py" line="534"/>
       <source>Data used from:</source>
-      <translation>Используемые данные:</translation>
+      <translation>Данные получены из:</translation>
     </message>
     <message>
       <location filename="../../../femguiutils/extract_link_view.py" line="543"/>
@@ -6694,26 +6683,26 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femobjects/base_fempostextractors.py" line="149"/>
       <source>The field to use as X data</source>
-      <translation>Поле для использования как данные X</translation>
+      <translation>Поле данных для оси X</translation>
     </message>
     <message>
       <location filename="../../../femobjects/base_fempostextractors.py" line="158"/>
       <source>Which part of the X field vector to use for the X axis</source>
-      <translation>Какую часть вектора поля X использовать для оси X</translation>
+      <translation>Компонента вектора поля, используемая для оси X</translation>
     </message>
     <message>
       <location filename="../../../femobjects/base_fempostextractors.py" line="288"/>
       <source>The field to use as Y data</source>
-      <translation>Поле для использования как данные Y</translation>
+      <translation>Поле данных для оси Y</translation>
     </message>
     <message>
       <location filename="../../../femobjects/base_fempostextractors.py" line="297"/>
       <source>Which part of the Y field vector to use for the Y axis</source>
-      <translation>Какую часть вектора поля Y использовать для оси Y</translation>
+      <translation>Компонента вектора поля, используемая для оси Y</translation>
     </message>
     <message>
-      <location filename="../../../femobjects/post_extract2D.py" line="66"/>
       <location filename="../../../femobjects/post_extract1D.py" line="66"/>
+      <location filename="../../../femobjects/post_extract2D.py" line="66"/>
       <source>Specify if the field shall be extracted for every available frame</source>
       <translation>Укажите, следует ли извлекать поле для каждого доступного кадра.</translation>
     </message>
@@ -6730,7 +6719,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femtaskpanels/base_fempostpanel.py" line="71"/>
       <source>Edit {}</source>
-      <translation>Правка {}</translation>
+      <translation>Редактировать {}</translation>
     </message>
     <message>
       <location filename="../../../femtaskpanels/task_post_histogram.py" line="58"/>
@@ -6752,17 +6741,17 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femtaskpanels/task_post_histogram.py" line="78"/>
       <source>Histogram View Settings</source>
-      <translation>Настройки просмотра гистограммы</translation>
+      <translation>Настройки отображения гистограммы</translation>
     </message>
     <message>
       <location filename="../../../femtaskpanels/task_post_lineplot.py" line="71"/>
       <source>Lineplot Data</source>
-      <translation>Данные диаграммы</translation>
+      <translation>Данные линейного графика</translation>
     </message>
     <message>
       <location filename="../../../femtaskpanels/task_post_lineplot.py" line="78"/>
       <source>Lineplot View Settings</source>
-      <translation>Настройки отображения диаграммы</translation>
+      <translation>Настройки отображения линейного графика</translation>
     </message>
     <message>
       <location filename="../../../femtaskpanels/task_post_table.py" line="56"/>
@@ -6775,119 +6764,119 @@ No matching module was found in the current Python path.</source>
       <translation>Данные таблицы</translation>
     </message>
     <message>
-      <location filename="../../../femviewprovider/view_post_histogram.py" line="269"/>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="285"/>
+      <location filename="../../../femviewprovider/view_post_histogram.py" line="269"/>
       <source>The name used in the plots legend</source>
-      <translation>Имя, использованное в легенде графика</translation>
+      <translation>Название в легенде графика</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="276"/>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="297"/>
       <source>The color the data bin area is drawn with</source>
-      <translation>Цвет, которым отображается область ячейки данных</translation>
+      <translation>Цвет заливки столбца интервала гистограммы</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="283"/>
       <source>The hatch pattern drawn in the bar</source>
-      <translation>Рисунок штриховки области</translation>
+      <translation>Образец штриховки столбца</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="290"/>
       <source>The line width of the hatch)</source>
-      <translation>Толщина линии штриховки)</translation>
+      <translation>Толщина линий штриховки</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="306"/>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="418"/>
       <source>The width of the bar, between 0 and 1 (1 being without gaps)</source>
-      <translation>Ширина полосы, от 0 до 1 (1 — без пробелов)</translation>
+      <translation>Относительная ширина столбца от 0 до 1 (1 — без промежутков)</translation>
     </message>
     <message>
-      <location filename="../../../femviewprovider/view_post_histogram.py" line="313"/>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="299"/>
+      <location filename="../../../femviewprovider/view_post_histogram.py" line="313"/>
       <source>The style the line is drawn in</source>
-      <translation>Стиль, в котором нарисована линия</translation>
+      <translation>Тип линии графика</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="402"/>
       <source>If the bars should show the cumulative sum left to right</source>
-      <translation>Если столбцы должны показывать накопленную сумму слева направо</translation>
+      <translation>Отображать в столбцах накопленную сумму слева направо</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="409"/>
       <source>The type of histogram plotted</source>
-      <translation>Тип диаграммы гистограммы </translation>
+      <translation>Тип гистограммы</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="425"/>
       <source>The line width of all drawn hatch patterns</source>
-      <translation>Толщина линии всех нарисованных штрихов</translation>
+      <translation>Толщина линий всех образцов штриховки</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_histogram.py" line="432"/>
       <source>The number of bins the data is split into</source>
-      <translation>Количество ячеек, на которые разделены данные</translation>
+      <translation>Количество интервалов разбиения данных</translation>
     </message>
     <message>
-      <location filename="../../../femviewprovider/view_post_histogram.py" line="439"/>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="423"/>
+      <location filename="../../../femviewprovider/view_post_histogram.py" line="439"/>
       <source>The histogram plot title</source>
-      <translation>Название графика гистограммы </translation>
+      <translation>Заголовок гистограммы</translation>
     </message>
     <message>
-      <location filename="../../../femviewprovider/view_post_histogram.py" line="446"/>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="430"/>
+      <location filename="../../../femviewprovider/view_post_histogram.py" line="446"/>
       <source>The label shown for the histogram X axis</source>
-      <translation>Метка, показанная для оси X гистограммы</translation>
+      <translation>Подпись оси X гистограммы</translation>
     </message>
     <message>
-      <location filename="../../../femviewprovider/view_post_histogram.py" line="453"/>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="437"/>
+      <location filename="../../../femviewprovider/view_post_histogram.py" line="453"/>
       <source>The label shown for the histogram Y axis</source>
-      <translation>Метка, показанная для оси Y гистограммы</translation>
+      <translation>Подпись оси Y гистограммы</translation>
     </message>
     <message>
-      <location filename="../../../femviewprovider/view_post_histogram.py" line="460"/>
-      <location filename="../../../femviewprovider/view_post_histogram.py" line="467"/>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="444"/>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="451"/>
+      <location filename="../../../femviewprovider/view_post_histogram.py" line="460"/>
+      <location filename="../../../femviewprovider/view_post_histogram.py" line="467"/>
       <source>Determines if the legend is plotted</source>
-      <translation>Определяет, наносится ли легенда</translation>
+      <translation>Определяет, отображается ли легенда</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="292"/>
       <source>The color the line and the markers are drawn with</source>
-      <translation>Цвет линии и маркеров рисуются с помощью</translation>
+      <translation>Цвет линии и маркеров</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="306"/>
       <source>The width the line is drawn with</source>
-      <translation>Толщина линии, нарисованной с помощью</translation>
+      <translation>Толщина линии</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="313"/>
       <source>The style the data markers are drawn with</source>
-      <translation>Стиль маркеров данных, нарисованной с помощью</translation>
+      <translation>Стиль маркеров данных</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="320"/>
       <source>The size the data markers are drawn in</source>
-      <translation>Размер маркеров данных, нарисованной с помощью</translation>
+      <translation>Размер маркеров данных</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="409"/>
       <source>If be the bars should show the cumulative sum left to right</source>
-      <translation>Если столбцы должны показывать накопленную сумму слева направо</translation>
+      <translation>Отображать в столбцах накопленную сумму слева направо</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_lineplot.py" line="416"/>
       <source>The scale the axis are drawn in</source>
-      <translation>Масштаб, в котором нарисованы оси</translation>
+      <translation>Тип шкалы осей</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_table.py" line="190"/>
       <source>The name used in the table header. Default name is used if empty</source>
-      <translation>Название, используемое в заголовке таблицы. Имя по умолчанию используется, если пустое</translation>
+      <translation>Название в заголовке таблицы. Если поле пусто, используется название по умолчанию</translation>
     </message>
     <message>
       <location filename="../../../femviewprovider/view_post_table.py" line="211"/>
@@ -6905,7 +6894,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../Command.cpp" line="1505"/>
       <source>Fem</source>
-      <translation>МКЭ (метод конечных элементов)</translation>
+      <translation>МКЭ</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1506"/>
@@ -6933,7 +6922,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../TaskPostContours.ui" line="77"/>
       <source>Enable Laplacian smoothing</source>
-      <translation>Включить сглаживание Лаплассиана</translation>
+      <translation>Включить лапласовское сглаживание</translation>
     </message>
     <message>
       <location filename="../../TaskPostContours.ui" line="80"/>
@@ -6943,7 +6932,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../TaskPostContours.ui" line="97"/>
       <source>Factor to control vertex displacement</source>
-      <translation>Фактор для управления смещением вершины</translation>
+      <translation>Коэффициент, управляющий перемещением вершин</translation>
     </message>
     <message>
       <location filename="../../TaskPostContours.ui" line="113"/>
@@ -6953,7 +6942,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../TaskPostContours.ui" line="116"/>
       <source>No Color</source>
-      <translation>Нет цвета</translation>
+      <translation>Без окрашивания</translation>
     </message>
   </context>
   <context>
@@ -6961,7 +6950,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../Command.cpp" line="1669"/>
       <source>Fem</source>
-      <translation>МКЭ (метод конечных элементов)</translation>
+      <translation>МКЭ</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1670"/>
@@ -6979,17 +6968,17 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../Command.cpp" line="2517"/>
       <source>Fem</source>
-      <translation>МКЭ (метод конечных элементов)</translation>
+      <translation>МКЭ</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2518"/>
       <source>Contours Filter</source>
-      <translation>Фильтр контуров</translation>
+      <translation>Фильтр изолиний и изоповерхностей</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2519"/>
       <source>Defines a contours filter that displays iso contours</source>
-      <translation>Определяет фильтр контуров, который отображает изолинии</translation>
+      <translation>Создаёт фильтр для отображения изолиний и изоповерхностей</translation>
     </message>
   </context>
   <context>
@@ -7089,12 +7078,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="210"/>
       <source>Body Heat Source</source>
-      <translation>Источник тепла тела</translation>
+      <translation>Объёмный источник тепла</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="213"/>
       <source>Creates a body heat source</source>
-      <translation>Создает источник тепла тела</translation>
+      <translation>Создаёт объёмный источник тепла</translation>
     </message>
   </context>
   <context>
@@ -7107,7 +7096,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="224"/>
       <source>Creates a centrifugal load</source>
-      <translation>Создает центрифужную нагрузку</translation>
+      <translation>Создаёт центробежную нагрузку</translation>
     </message>
   </context>
   <context>
@@ -7120,7 +7109,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="241"/>
       <source>Creates a current density boundary condition</source>
-      <translation>Создает граничное условие плотности потока</translation>
+      <translation>Создаёт граничное условие для плотности тока</translation>
     </message>
   </context>
   <context>
@@ -7128,12 +7117,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="286"/>
       <source>Flow Velocity Boundary Condition</source>
-      <translation>Условие для границы скорости потока</translation>
+      <translation>Граничное условие скорости течения</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="289"/>
       <source>Creates a flow velocity boundary condition</source>
-      <translation>Создает условия для границы скорости потока</translation>
+      <translation>Создаёт граничное условие скорости течения</translation>
     </message>
   </context>
   <context>
@@ -7154,12 +7143,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="332"/>
       <source>Magnetization Boundary Condition</source>
-      <translation>Граничные условия намагничивания</translation>
+      <translation>Граничное условие намагниченности</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="335"/>
       <source>Creates a magnetization boundary condition</source>
-      <translation>Создает условия для границы намагничивания</translation>
+      <translation>Создаёт граничное условие намагниченности</translation>
     </message>
   </context>
   <context>
@@ -7167,12 +7156,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="345"/>
       <source>Section Print Feature</source>
-      <translation>Функция печати раздела</translation>
+      <translation>Вывод результатов по сечению</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="348"/>
       <source>Creates a section print feature</source>
-      <translation>Создает функцию печати раздела</translation>
+      <translation>Создаёт объект вывода результатов по сечению</translation>
     </message>
   </context>
   <context>
@@ -7185,7 +7174,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="359"/>
       <source>Creates a gravity load</source>
-      <translation>Создает гравитацию нагрузки</translation>
+      <translation>Создаёт нагрузку от силы тяжести</translation>
     </message>
   </context>
   <context>
@@ -7193,12 +7182,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="369"/>
       <source>Tie Constraint</source>
-      <translation>Ограничение связи</translation>
+      <translation>Связанный контакт</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="370"/>
       <source>Creates a tie constraint</source>
-      <translation>Создает ограничение связи</translation>
+      <translation>Создаёт связанный контакт</translation>
     </message>
   </context>
   <context>
@@ -7282,7 +7271,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../TaskFemConstraintRigidBody.ui" line="225"/>
       <source>Displacement</source>
-      <translation>Смещение</translation>
+      <translation>Перемещение</translation>
     </message>
     <message>
       <location filename="../../TaskFemConstraintRigidBody.ui" line="303"/>
@@ -7320,12 +7309,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../Command.cpp" line="476"/>
       <source>Rigid Body Constraint</source>
-      <translation>Ограничение жесткого тела</translation>
+      <translation>Ограничение абсолютно твёрдого тела</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="477"/>
       <source>Creates a rigid body constraint for a geometric entity</source>
-      <translation>Создает жесткое ограничение для геометрического объекта</translation>
+      <translation>Создаёт ограничение абсолютно твёрдого тела для геометрического элемента</translation>
     </message>
   </context>
   <context>
@@ -7388,7 +7377,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../TaskCreateElementSet.ui" line="35"/>
       <source>Erase elements by polygon</source>
-      <translation>Стереть элементы из полигона</translation>
+      <translation>Удалить элементы по многоугольнику</translation>
     </message>
     <message>
       <location filename="../../TaskCreateElementSet.ui" line="56"/>
@@ -7398,7 +7387,7 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../TaskCreateElementSet.ui" line="77"/>
       <source>Copy result mesh</source>
-      <translation>Копировать итоговую сетку</translation>
+      <translation>Копировать сетку результатов</translation>
     </message>
     <message>
       <location filename="../../TaskCreateElementSet.ui" line="49"/>
@@ -7419,23 +7408,23 @@ No matching module was found in the current Python path.</source>
       <translation>Удалить элементы</translation>
     </message>
     <message>
+      <location filename="../../Command.cpp" line="1481"/>
       <location filename="../../TaskCreateElementSet.cpp" line="242"/>
       <location filename="../../TaskCreateElementSet.cpp" line="253"/>
       <location filename="../../TaskCreateElementSet.cpp" line="512"/>
       <location filename="../../TaskCreateElementSet.cpp" line="609"/>
-      <location filename="../../Command.cpp" line="1481"/>
       <source>Wrong selection</source>
       <translation>Неправильный выбор</translation>
     </message>
     <message>
       <location filename="../../TaskCreateElementSet.cpp" line="243"/>
       <source>Cannot copy ResultMesh to ResultMesh</source>
-      <translation>Невозможно скопировать итоговую сетку в итоговую сетку</translation>
+      <translation>Невозможно скопировать ResultMesh в ResultMesh</translation>
     </message>
     <message>
       <location filename="../../TaskCreateElementSet.cpp" line="254"/>
       <source>Mesh must be a ResultMesh</source>
-      <translation>Сетка должна быть итоговой</translation>
+      <translation>Сетка должна быть объектом ResultMesh</translation>
     </message>
     <message>
       <location filename="../../TaskCreateElementSet.cpp" line="610"/>
@@ -7483,12 +7472,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../../Command.cpp" line="1382"/>
       <source>Element Set From Polygon</source>
-      <translation>Набор элементов из полигона</translation>
+      <translation>Набор элементов по многоугольнику</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="1383"/>
       <source>Creates a collection of elements selected by a polygon</source>
-      <translation>Создает коллекцию элементов, выбранных многоугольником</translation>
+      <translation>Создаёт набор элементов, выбранных с помощью многоугольника</translation>
     </message>
   </context>
   <context>
@@ -7546,12 +7535,12 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../ui/MeshNetgen.ui" line="178"/>
       <source>Growth rate</source>
-      <translation>Темпы роста</translation>
+      <translation>Коэффициент роста размера элементов</translation>
     </message>
     <message>
       <location filename="../ui/MeshNetgen.ui" line="201"/>
       <source>Curvature safety</source>
-      <translation>Безопасность кривизны</translation>
+      <translation>Коэффициент учёта кривизны</translation>
     </message>
     <message>
       <location filename="../ui/MeshNetgen.ui" line="218"/>
@@ -7595,14 +7584,14 @@ No matching module was found in the current Python path.</source>
     <message>
       <location filename="../ui/DlgSettingsNetgen.ui" line="54"/>
       <source>Python path</source>
-      <translation>Python path</translation>
+      <translation>Путь к Python</translation>
     </message>
     <message>
       <location filename="../ui/DlgSettingsNetgen.ui" line="85"/>
       <source>Python executable for which Netgen Python bindings are installed.
 Leave blank to use default Python executable</source>
-      <translation>Исполняемый файл Python, для которого установлены привязки Netgen Python.
-Оставьте пустым, чтобы использовать исполняемый файл Python по умолчанию.</translation>
+      <translation>Исполняемый файл Python, для которого установлены Python-привязки Netgen.
+Оставьте поле пустым, чтобы использовать исполняемый файл Python по умолчанию</translation>
     </message>
     <message>
       <location filename="../ui/DlgSettingsNetgen.ui" line="102"/>
@@ -7683,7 +7672,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostCalculator.ui" line="105"/>
       <source>Replacement value for invalid operations</source>
-      <translation>Значение замены некорректных операций</translation>
+      <translation>Значение для замены недопустимых результатов операций</translation>
     </message>
   </context>
   <context>
@@ -7691,7 +7680,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBranch.ui" line="34"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selects the input, the child filter will receive:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Serial:&lt;/span&gt; The first filter in the branch will get the Branches input as its own input. The next filter will then receive the firsts filters output as input, and so on.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Parallel: &lt;/span&gt;All filter in the branch will receive the Branches input as their own input. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выбирает входные данные, которые получит дочерний фильтр:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Последовательный:&lt;/span&gt; Первый фильтр в ветви получит входные данные Branches в качестве своих собственных входных данных. Следующий фильтр затем получит выходные данные первого фильтра в качестве входных данных и т.д.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Параллельный:&lt;/span&gt; Все фильтры в ветви получат входные данные Branches в качестве своих собственных входных данных.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Определяет входные данные дочернего фильтра:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Последовательный:&lt;/span&gt; Первый фильтр ветви получает входные данные ветви. Каждый следующий фильтр получает выходные данные предыдущего.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Параллельный:&lt;/span&gt; Все фильтры ветви получают одни и те же входные данные ветви.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../../TaskPostBranch.ui" line="37"/>
@@ -7701,12 +7690,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBranch.ui" line="50"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selects the input, the child filters will receive:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Serial:&lt;/span&gt; The first filter in the branch will get the Branches input as its own input. The next filter will then receive the firsts filters output as input, and so on.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Parallel: &lt;/span&gt;All filter in the branch will receive the Branches input as their own input. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выбирает входные данные, которые получат дочерние фильтры:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Последовательный:&lt;/span&gt; Первый фильтр в ветви получит входные данные Branches в качестве своих собственных входных данных. Следующий фильтр затем получит выходные данные первых фильтров в качестве входных данных и т.д.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Параллельный:&lt;/span&gt; Все фильтры в ветви получат входные данные Branches в качестве своих собственных входных данных.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Определяет входные данные дочерних фильтров:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Последовательный:&lt;/span&gt; Первый фильтр ветви получает входные данные ветви. Каждый следующий фильтр получает выходные данные предыдущего.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Параллельный:&lt;/span&gt; Все фильтры ветви получают одни и те же входные данные ветви.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../../TaskPostBranch.ui" line="54"/>
       <source>Serial</source>
-      <translation>Серийный</translation>
+      <translation>Последовательный</translation>
     </message>
     <message>
       <location filename="../../TaskPostBranch.ui" line="59"/>
@@ -7717,17 +7706,17 @@ Leave blank to use default Python executable</source>
       <location filename="../../TaskPostBranch.ui" line="73"/>
       <location filename="../../TaskPostBranch.ui" line="90"/>
       <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Selects the how the output of the branch is determined:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Passthrough:&lt;/span&gt; The branches output is the same as its input, no matter what the branch child filter do.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Append:&lt;/span&gt; The branches output is a collection of all child filter: it appends child outputs together and offers this as branch output.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выбирает, как определяется выход ветви:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Сквозной:&lt;/span&gt; Выход ветви совпадает с ее входом, независимо от того, что делает дочерний фильтр ветви.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Добавление:&lt;/span&gt; Выход ветви представляет собой коллекцию всех дочерних фильтров: он добавляет дочерние выходы вместе и предлагает это как выход ветви.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+      <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Определяет выходные данные ветви:&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Сквозной:&lt;/span&gt; Выходные данные ветви совпадают с её входными данными независимо от работы дочерних фильтров.&lt;/p&gt;&lt;p&gt;&lt;span style=" font-weight:600;"&gt;Объединение:&lt;/span&gt; Ветвь объединяет выходные данные всех дочерних фильтров и возвращает полученный набор данных.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
       <location filename="../../TaskPostBranch.ui" line="77"/>
       <source>Passthrough</source>
-      <translation>Проходной</translation>
+      <translation>Сквозной</translation>
     </message>
     <message>
       <location filename="../../TaskPostBranch.ui" line="82"/>
       <source>Append</source>
-      <translation>Добавить</translation>
+      <translation>Объединение</translation>
     </message>
     <message>
       <location filename="../../TaskPostBranch.ui" line="93"/>
@@ -7816,7 +7805,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/MaterialReinforcement.ui" line="14"/>
       <source>FEM Material Reinforcement</source>
-      <translation>Укрепление материала МКЭ</translation>
+      <translation>Армирование материала МКЭ</translation>
     </message>
     <message>
       <location filename="../ui/MaterialReinforcement.ui" line="29"/>
@@ -7832,10 +7821,10 @@ Leave blank to use default Python executable</source>
   <context>
     <name>TaskPostGlyph</name>
     <message>
-      <location filename="../ui/TaskPostGlyph.ui" line="22"/>
-      <location filename="../ui/TaskPostGlyph.ui" line="38"/>
       <location filename="../ui/TaskPostHistogram.ui" line="37"/>
       <location filename="../ui/TaskPostLineplot.ui" line="37"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="22"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="38"/>
       <source>The form of the glyph</source>
       <translation>Форма глифа</translation>
     </message>
@@ -7875,12 +7864,12 @@ Leave blank to use default Python executable</source>
       <translation>Сфера</translation>
     </message>
     <message>
-      <location filename="../ui/TaskPostGlyph.ui" line="75"/>
-      <location filename="../ui/TaskPostGlyph.ui" line="91"/>
       <location filename="../ui/TaskPostHistogram.ui" line="66"/>
       <location filename="../ui/TaskPostHistogram.ui" line="82"/>
       <location filename="../ui/TaskPostLineplot.ui" line="81"/>
       <location filename="../ui/TaskPostLineplot.ui" line="97"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="75"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="91"/>
       <source>Which vector field is used to orient the glyphs</source>
       <translation>Какое векторное поле используется для ориентации глифов</translation>
     </message>
@@ -7890,10 +7879,10 @@ Leave blank to use default Python executable</source>
       <translation>Ориентация</translation>
     </message>
     <message>
-      <location filename="../ui/TaskPostGlyph.ui" line="95"/>
-      <location filename="../ui/TaskPostGlyph.ui" line="148"/>
       <location filename="../ui/TaskPostHistogram.ui" line="86"/>
       <location filename="../ui/TaskPostLineplot.ui" line="101"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="95"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="148"/>
       <source>None</source>
       <translation>Ничего</translation>
     </message>
@@ -7914,12 +7903,12 @@ Leave blank to use default Python executable</source>
       <translation>Данные</translation>
     </message>
     <message>
-      <location filename="../ui/TaskPostGlyph.ui" line="158"/>
-      <location filename="../ui/TaskPostGlyph.ui" line="176"/>
       <location filename="../ui/TaskPostHistogram.ui" line="176"/>
       <location filename="../ui/TaskPostLineplot.ui" line="155"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="158"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="176"/>
       <source>A constant multiplier the glyphs are scaled with</source>
-      <translation>Постоянный мультипликатор глифов масштабируется с</translation>
+      <translation>Постоянный множитель масштаба глифов</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="161"/>
@@ -7929,14 +7918,14 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="199"/>
       <source>Changes the scale factor by +/- 50% of the set scale factor</source>
-      <translation>Изменяет коэффициент шкалы на +/- 50% от заданного коэффициента шкалы</translation>
+      <translation>Изменяет коэффициент масштаба на +/- 50% от заданного значения</translation>
     </message>
     <message>
-      <location filename="../ui/TaskPostGlyph.ui" line="226"/>
       <location filename="../ui/TaskPostHistogram.ui" line="166"/>
       <location filename="../ui/TaskPostLineplot.ui" line="145"/>
+      <location filename="../ui/TaskPostGlyph.ui" line="226"/>
       <source>If the scale data is a vector this property decides if the glyph is scaled by vector magnitude or by the individual components</source>
-      <translation>Если данные масштаба являются вектором, то это свойство определяет, масштабируется ли глиф по векторной величине или по отдельным компонентам</translation>
+      <translation>Для векторного поля определяет, масштабируются ли глифы по модулю вектора или по его отдельным компонентам</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="230"/>
@@ -7946,7 +7935,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="235"/>
       <source>By magnitude</source>
-      <translation>По величине</translation>
+      <translation>По модулю вектора</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="240"/>
@@ -7956,13 +7945,13 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="251"/>
       <source>Vertex Mas&amp;king</source>
-      <translation>Вершинная мас&amp;ка</translation>
+      <translation>&amp;Выбор вершин</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="263"/>
       <location filename="../ui/TaskPostGlyph.ui" line="349"/>
       <source>Which vertices are used as glyph locations</source>
-      <translation>Какие вершины используются в качестве расположения глифов</translation>
+      <translation>Какие вершины используются для размещения глифов</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostGlyph.ui" line="266"/>
@@ -8013,7 +8002,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/TaskPostHistogram.ui" line="40"/>
       <source>Bins</source>
-      <translation>Двоичный</translation>
+      <translation>Интервалы гистограммы</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostHistogram.ui" line="69"/>
@@ -8023,13 +8012,13 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/TaskPostHistogram.ui" line="94"/>
       <source>Cumulative</source>
-      <translation>Возрастающий</translation>
+      <translation>Накопительная</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostHistogram.ui" line="103"/>
       <location filename="../ui/TaskPostLineplot.ui" line="64"/>
       <source>Legend</source>
-      <translation> Условное обозначение</translation>
+      <translation>Легенда</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostHistogram.ui" line="112"/>
@@ -8074,7 +8063,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/TaskPostHistogram.ui" line="215"/>
       <source>Bar width</source>
-      <translation>Ширина полосы</translation>
+      <translation>Ширина столбца</translation>
     </message>
     <message>
       <location filename="../ui/TaskPostLineplot.ui" line="40"/>
@@ -8102,12 +8091,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../Command.cpp" line="2555"/>
       <source>Calculator Filter</source>
-      <translation>Фильтр калькулятора</translation>
+      <translation>Фильтр вычисления выражений</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2556"/>
       <source>Creates a new field from current data</source>
-      <translation>Создать новые поля из текущих данных</translation>
+      <translation>Создаёт новое поле на основе текущих данных</translation>
     </message>
   </context>
   <context>
@@ -8120,12 +8109,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../Command.cpp" line="2997"/>
       <source>Pipeline Branch</source>
-      <translation>Ветвь Трубопровода</translation>
+      <translation>Ветвь конвейера постобработки</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="2998"/>
       <source>Branches the pipeline into a new path</source>
-      <translation>Разветвляет линию обработки  в новый путь</translation>
+      <translation>Создаёт новую ветвь конвейера постобработки</translation>
     </message>
   </context>
   <context>
@@ -8133,7 +8122,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="565"/>
       <source>Result Frames</source>
-      <translation>Результирующие фреймы</translation>
+      <translation>Кадры результатов</translation>
     </message>
   </context>
   <context>
@@ -8141,7 +8130,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="2259"/>
       <source>Calculator options</source>
-      <translation>Параметры калькулятора</translation>
+      <translation>Параметры вычисления выражений</translation>
     </message>
   </context>
   <context>
@@ -8149,12 +8138,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="104"/>
       <source>Clipping Plane on Face</source>
-      <translation>Плоскость сечения на грань</translation>
+      <translation>Плоскость отсечения по грани</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="107"/>
       <source>Adds a clipping plane on a selected face</source>
-      <translation>Добавление плоскости сечения на выбранной грани</translation>
+      <translation>Добавляет плоскость отсечения по выбранной грани</translation>
     </message>
   </context>
   <context>
@@ -8162,12 +8151,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="194"/>
       <source>Constant Vacuum Permittivity</source>
-      <translation>Постоянная диэлектрическая проницаемость вакуума</translation>
+      <translation>Электрическая постоянная</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="198"/>
       <source>Creates a constant vacuum permittivity to overwrite standard value</source>
-      <translation>Создает постоянную диэлектрическую проницаемость вакуума для перезаписи стандартного значения</translation>
+      <translation>Задаёт электрическую постоянную (диэлектрическую проницаемость вакуума), переопределяя стандартное значение</translation>
     </message>
   </context>
   <context>
@@ -8180,7 +8169,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="257"/>
       <source>Creates an electric charge density</source>
-      <translation>Создает плотность электрического заряда</translation>
+      <translation>Задаёт плотность электрического заряда</translation>
     </message>
   </context>
   <context>
@@ -8188,12 +8177,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="301"/>
       <source>Initial Flow Velocity Condition</source>
-      <translation>Начальное условие скорости потока</translation>
+      <translation>Начальное условие для скорости течения</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="305"/>
       <source>Creates an initial flow velocity condition</source>
-      <translation>Создает начальное условие скорости потока</translation>
+      <translation>Задаёт начальное условие для скорости течения</translation>
     </message>
   </context>
   <context>
@@ -8201,12 +8190,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="380"/>
       <source>Fluid Section for 1D Flow</source>
-      <translation>Секция текущего вещества для одномерного потока</translation>
+      <translation>Сечение одномерного потока</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="383"/>
       <source>Creates a fluid section for 1D flow</source>
-      <translation>Создает секцию текущего вещества в однонаправленном потоке</translation>
+      <translation>Задаёт параметры сечения для одномерного течения жидкости или газа</translation>
     </message>
   </context>
   <context>
@@ -8219,7 +8208,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="394"/>
       <source>Creates a beam cross section</source>
-      <translation>Создает поперечное сечение пучка</translation>
+      <translation>Создаёт поперечное сечение балки</translation>
     </message>
   </context>
   <context>
@@ -8227,12 +8216,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="404"/>
       <source>Shell Plate Thickness</source>
-      <translation>Толщина листа оболочки</translation>
+      <translation>Толщина оболочки</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="407"/>
       <source>Creates a shell plate thickness</source>
-      <translation>Создает толщины листа оболочки</translation>
+      <translation>Задаёт толщину оболочки</translation>
     </message>
   </context>
   <context>
@@ -8240,12 +8229,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="417"/>
       <source>Beam Rotation</source>
-      <translation>Вращение балки</translation>
+      <translation>Поворот сечения балки</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="418"/>
       <source>Creates a beam rotation</source>
-      <translation>Создает вращение балки</translation>
+      <translation>Задаёт поворот поперечного сечения балки</translation>
     </message>
   </context>
   <context>
@@ -8258,7 +8247,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="432"/>
       <source>Creates an equation for deformation (nonlinear elasticity)</source>
-      <translation>Создать уравнение для деформации (нелинейная эластичность)</translation>
+      <translation>Создаёт уравнение деформации (нелинейная упругость)</translation>
     </message>
   </context>
   <context>
@@ -8266,12 +8255,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="442"/>
       <source>Elasticity Equation</source>
-      <translation>Уравнение гибкости</translation>
+      <translation>Уравнение упругости</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="445"/>
       <source>Creates an equation for elasticity (stress)</source>
-      <translation>Создает уравнение для эластичности (стресс)</translation>
+      <translation>Создаёт уравнение теории упругости (напряжения)</translation>
     </message>
   </context>
   <context>
@@ -8279,7 +8268,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="455"/>
       <source>Electricforce Equation</source>
-      <translation>Уравнение электросилы</translation>
+      <translation>Уравнение электрических сил</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="458"/>
@@ -8305,12 +8294,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="481"/>
       <source>Flow Equation</source>
-      <translation>Уравнение потока</translation>
+      <translation>Уравнение течения</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="482"/>
       <source>Creates an equation for flow</source>
-      <translation>Создать уравнение для потока</translation>
+      <translation>Создаёт уравнение течения</translation>
     </message>
   </context>
   <context>
@@ -8318,12 +8307,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="492"/>
       <source>Flux Equation</source>
-      <translation>Уравнение излучения</translation>
+      <translation>Уравнение потока</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="493"/>
       <source>Creates an equation for flux</source>
-      <translation>Создает уравнение для излучения</translation>
+      <translation>Создаёт уравнение потока</translation>
     </message>
   </context>
   <context>
@@ -8331,12 +8320,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="503"/>
       <source>Heat Equation</source>
-      <translation>Уравнение теплообмена</translation>
+      <translation>Уравнение теплопроводности</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="504"/>
       <source>Creates an equation for heat</source>
-      <translation>Создает уравнение для теплообмена</translation>
+      <translation>Создаёт уравнение теплопроводности</translation>
     </message>
   </context>
   <context>
@@ -8370,12 +8359,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="546"/>
       <source>Static Current Equation</source>
-      <translation>Уравнение статических токов</translation>
+      <translation>Уравнение стационарного электрического тока</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="549"/>
       <source>Creates an equation for static current</source>
-      <translation>Создает уравнение  для статических токов</translation>
+      <translation>Создаёт уравнение стационарного электрического тока</translation>
     </message>
   </context>
   <context>
@@ -8383,12 +8372,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="591"/>
       <source>Fluid Material</source>
-      <translation>Жидкий материал</translation>
+      <translation>Материал жидкости или газа</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="592"/>
       <source>Creates a fluid material</source>
-      <translation>Создаёт жидкий материал</translation>
+      <translation>Создаёт материал жидкости или газа</translation>
     </message>
   </context>
   <context>
@@ -8396,12 +8385,12 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="604"/>
       <source>Non-Linear Mechanical Material</source>
-      <translation>Нелинейный механический материал</translation>
+      <translation>Материал с нелинейными механическими свойствами</translation>
     </message>
     <message>
       <location filename="../../../femcommands/commands.py" line="608"/>
       <source>Add non-linear mechanical properties to material</source>
-      <translation>Добавить нелинейные механические свойства к материалу</translation>
+      <translation>Добавляет материалу нелинейные механические свойства</translation>
     </message>
   </context>
   <context>
@@ -8440,7 +8429,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="835"/>
       <source>Creates a mesh group</source>
-      <translation>Создает сетку группы</translation>
+      <translation>Создаёт группу элементов сетки</translation>
     </message>
   </context>
   <context>
@@ -8479,7 +8468,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femcommands/commands.py" line="1351"/>
       <source>Adds a post-processing filter that adds glyphs to the mesh vertices for vertex data visualization</source>
-      <translation>Добавляет фильтр постобработки: отображает стрелки в вершинах полигональной сетки для визуализации данных в узлах</translation>
+      <translation>Добавляет фильтр постобработки, размещающий глифы в вершинах сетки для визуализации узловых данных</translation>
     </message>
   </context>
   <context>
@@ -8505,7 +8494,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostExtraction.ui" line="62"/>
       <source>Data used in</source>
-      <translation>Используемые данные</translation>
+      <translation>Данные используются в</translation>
     </message>
     <message>
       <location filename="../../TaskPostExtraction.ui" line="92"/>
@@ -8522,36 +8511,36 @@ Leave blank to use default Python executable</source>
     <name>PostHistogramEdit</name>
     <message>
       <location filename="../ui/PostTableFieldViewEdit.ui" line="14"/>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="14"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="14"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="14"/>
       <source>Form</source>
       <translation>Форма</translation>
     </message>
     <message>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="40"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="75"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="40"/>
       <source>Outline draw style (None does not draw outlines)</source>
-      <translation>Стиль рисования контуров (Нет — контуры не рисуются)</translation>
+      <translation>Стиль контурных линий (Нет — контуры не отображаются)</translation>
     </message>
     <message>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="44"/>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="81"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="51"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="79"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="44"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="81"/>
       <source>None</source>
       <translation>Ничего</translation>
     </message>
     <message>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="58"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="129"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="58"/>
       <source>Width of all lines (outline and hatch)</source>
       <translation>Толщина всех линий (контура и штриховки)</translation>
     </message>
     <message>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="77"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="47"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="77"/>
       <source>Hatch pattern</source>
-      <translation>Шаблон штриховки</translation>
+      <translation>Образец штриховки</translation>
     </message>
     <message>
       <location filename="../ui/PostHistogramFieldViewEdit.ui" line="89"/>
@@ -8561,29 +8550,29 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../ui/PostHistogramFieldViewEdit.ui" line="102"/>
       <source>Density of hatch pattern</source>
-      <translation>Задать шаблон штриховки</translation>
+      <translation>Плотность штриховки</translation>
     </message>
     <message>
       <location filename="../ui/PostHistogramFieldViewEdit.ui" line="112"/>
       <source>Bars</source>
-      <translation>Полосы</translation>
+      <translation>Столбцы</translation>
     </message>
     <message>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="122"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="62"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="122"/>
       <source>Legend</source>
       <translation>Легенда</translation>
     </message>
     <message>
       <location filename="../ui/PostHistogramFieldViewEdit.ui" line="135"/>
       <source>Color of all lines (bar outline and hatches)</source>
-      <translation>Цвет всех линий (контура полосы и штриховки)</translation>
+      <translation>Цвет всех линий (контуров столбцов и штриховки)</translation>
     </message>
     <message>
-      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="148"/>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="100"/>
+      <location filename="../ui/PostHistogramFieldViewEdit.ui" line="148"/>
       <source>Color of the bars in histogram</source>
-      <translation>Цвет полос в гистограмме</translation>
+      <translation>Цвет столбцов гистограммы</translation>
     </message>
     <message>
       <location filename="../ui/PostLineplotFieldViewEdit.ui" line="34"/>
@@ -8606,7 +8595,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="464"/>
       <source>Result Display Options</source>
-      <translation>Параметры отображения результата</translation>
+      <translation>Параметры отображения результатов</translation>
     </message>
   </context>
   <context>
@@ -8614,7 +8603,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="634"/>
       <source>Branch Behaviour</source>
-      <translation>Поведение ветви</translation>
+      <translation>Режим работы ветви</translation>
     </message>
   </context>
   <context>
@@ -8622,7 +8611,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="1506"/>
       <source>Clip Region, Choose Implicit Function</source>
-      <translation>Область клипа, выбрать неявную функцию</translation>
+      <translation>Область отсечения: выбрать неявную функцию</translation>
     </message>
   </context>
   <context>
@@ -8630,7 +8619,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="1657"/>
       <source>Contours Filter Options</source>
-      <translation>Параметры фильтра контуров</translation>
+      <translation>Параметры фильтра изолиний и изоповерхностей</translation>
     </message>
   </context>
   <context>
@@ -8638,7 +8627,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="1821"/>
       <source>Function Cut, Choose Implicit Function</source>
-      <translation>Вырезать, выбрать неявную функцию</translation>
+      <translation>Сечение по функции: выбрать неявную функцию</translation>
     </message>
   </context>
   <context>
@@ -8646,7 +8635,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="1954"/>
       <source>Scalar Clip Options</source>
-      <translation>Параметры скалярного клипа</translation>
+      <translation>Параметры отсечения по скалярному значению</translation>
     </message>
   </context>
   <context>
@@ -8654,7 +8643,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostBoxes.cpp" line="2078"/>
       <source>Warp Options</source>
-      <translation>Опции деформации</translation>
+      <translation>Параметры деформации</translation>
     </message>
   </context>
   <context>
@@ -8662,7 +8651,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../TaskPostExtraction.cpp" line="52"/>
       <source>Data and Extractions</source>
-      <translation>Данные и извлечения</translation>
+      <translation>Данные и извлечение данных</translation>
     </message>
   </context>
   <context>
@@ -8686,7 +8675,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../fempreferencepages/dlg_settings_netgen.py" line="84"/>
       <source>Executable '{}' not found</source>
-      <translation>Исполняемый '{}' не найден</translation>
+      <translation>Исполняемый файл «{}» не найден</translation>
     </message>
   </context>
   <context>
@@ -8694,7 +8683,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femtaskpanels/task_constraint_centrif.py" line="69"/>
       <source>Axis Reference Selector</source>
-      <translation>Селектор опорных осей</translation>
+      <translation>Выбор опорной оси</translation>
     </message>
   </context>
   <context>
@@ -8745,7 +8734,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femtaskpanels/task_constraint_tie.py" line="81"/>
       <source>Master Geometry Reference Selector</source>
-      <translation>Селектор ссылок на главную геометрию</translation>
+      <translation>Выбор ведущей опорной геометрии</translation>
     </message>
   </context>
   <context>
@@ -8753,224 +8742,7 @@ Leave blank to use default Python executable</source>
     <message>
       <location filename="../../../femtaskpanels/task_constraint_tie.py" line="86"/>
       <source>Slave Geometry Reference Selector</source>
-      <translation>Селектор ссылок на подчиненную геометрию</translation>
-    </message>
-  </context>
-  <context>
-    <name>FemToolsCcx</name>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="423"/>
-      <source>No or wrong CalculiX binary ccx</source>
-      <translation>Отсутствует или неправильный двоичный ccx CalculiX</translation>
-    </message>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="457"/>
-      <source>FEM: wrong ccx binary</source>
-      <translation>МКЭ: Некорректный исполняемый файл ccx</translation>
-    </message>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="470"/>
-      <source>FEM: CalculiX binary ccx '{}' not found. Please set the CalculiX binary ccx path in FEM preferences tab CalculiX.</source>
-      <translation>МКЭ: Программа CalculiX ccx '{}' не найдена.
-Укажите путь к исполняемому файлу CalculiX ccx на вкладке настроек CalculiX МКЭ.</translation>
-    </message>
-    <message>
-      <location filename="../../../femtools/ccxtools.py" line="482"/>
-      <source>FEM: CalculiX ccx '{}' output '{}' doesn't contain expected phrase '{}'. There are some problems when running the ccx binary. Check if ccx runs standalone without FreeCAD.</source>
-      <translation>МКЭ: CalculiX ccx '{}' Выводит '{}', что не содержит ожидаемой фразы '{}'.
-При запуске исполняемого файла ccx возникли какие-то проблемы.
-Проверьте, работает ли ccx автономно, без FreeCAD.</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_ConstraintElectromagnetic</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="270"/>
-      <source>Electromagnetic Boundary Condition</source>
-      <translation>Электромагнитное граничное условие</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="274"/>
-      <source>Creates an electromagnetic boundary condition</source>
-      <translation>Создает электромагнитное граничное условие</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshBoundaryLayer</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="703"/>
-      <source>2D Boundary Layer</source>
-      <translation>2D пограничный слой</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="707"/>
-      <source>Adds a structured layer of mesh elements on 2D model boundaries</source>
-      <translation>Добавляет структурированный слой элементов сетки на границы 2D модели</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshClearGroups</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="737"/>
-      <source>Clear Mesh Groups</source>
-      <translation>Очистить группы сетки</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="738"/>
-      <source>Remove groups from FEM mesh</source>
-      <translation>Удалить группы из сетки МКЭ</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshDistance</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="910"/>
-      <source>Distance-Based Refinement</source>
-      <translation>Уточнение на основе расстояния</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="913"/>
-      <source>Sets mesh size based on the distance to vertices, edges, and faces</source>
-      <translation>Устанавливает размер сетки на основе расстояния до вершин, ребер и граней</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshManipulate</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="923"/>
-      <source>Manipulate Refinement</source>
-      <translation>Манипулировать уточнением</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="926"/>
-      <source>Allows to manipulate the output of a refinement in various ways</source>
-      <translation>Позволяет различными способами манипулировать выходными данными уточнения</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshAdvanced</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="936"/>
-      <source>Advanced Refinement Types</source>
-      <translation>Расширенные типы уточнений</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="939"/>
-      <source>Allows to define the mesh size by various advanced means</source>
-      <translation>Позволяет определять размер сетки различными расширенными способами</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshShape</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="949"/>
-      <source>Shape-Based Refinement</source>
-      <translation>Уточнение на основе фигуры</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="953"/>
-      <source>Sets mesh size within and outside of a geometric shape (box, sphere, cylinder)</source>
-      <translation>Устанавливает размер сетки внутри и снаружи геометрической фигуры (куб, сфера, цилиндр)</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshTransfiniteCurve</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="965"/>
-      <source>Structured Transfinite Curve</source>
-      <translation>Структурированная трансфинитная кривая</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="969"/>
-      <source>Creates a fixed number of nodes on an edge with a structured algorithm</source>
-      <translation>Создает фиксированное количество узлов на ребре с помощью структурированного алгоритма</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshTransfiniteSurface</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="981"/>
-      <source>Structured Transfinite Surface</source>
-      <translation>Структурированная трансфинитная поверхность</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="984"/>
-      <source>Creates a structured mesh on a face</source>
-      <translation>Создает структурированную сетку на грани</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_MeshTransfiniteVolume</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="996"/>
-      <source>Structured Transfinite Volume</source>
-      <translation>Структурированный трансфинитный объем</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="1000"/>
-      <source>Creates a structured mesh in a 4- or 5-sided volume bounded by transfinite surfaces</source>
-      <translation>Создает структурированную сетку в 4- или 5-стороннем объеме, ограниченном трансфинитными поверхностями</translation>
-    </message>
-  </context>
-  <context>
-    <name>FEM_CompSolvers</name>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="1360"/>
-      <source>Solvers</source>
-      <translation>Решатели</translation>
-    </message>
-    <message>
-      <location filename="../../../femcommands/commands.py" line="1361"/>
-      <source>Creates a FEM solver</source>
-      <translation>Создает решатель МКЭ</translation>
-    </message>
-  </context>
-  <context>
-    <name>SolverZ88</name>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="14"/>
-      <source>Solver Z88 Control</source>
-      <translation>Управление решателем Z88</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="20"/>
-      <source>Working directory</source>
-      <translation>Рабочий каталог</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="35"/>
-      <source>Write</source>
-      <translation>Записать</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="45"/>
-      <source>Edit</source>
-      <translation>Редактировать</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="56"/>
-      <source>Path to working directory. Leave blank to use user preferences</source>
-      <translation>Путь к рабочему каталогу. Оставьте пустым для использования пользовательских настроек</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="74"/>
-      <source>Solver Parameters</source>
-      <translation>Параметры решателя</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="82"/>
-      <source>Solver type</source>
-      <translation>Тип решателя</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="122"/>
-      <source>Time</source>
-      <translation>Время</translation>
-    </message>
-    <message>
-      <location filename="../ui/SolverZ88.ui" line="129"/>
-      <source>Solver Version</source>
-      <translation>Версия решателя</translation>
+      <translation>Выбор ведомой опорной геометрии</translation>
     </message>
   </context>
   <context>
@@ -9022,6 +8794,80 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
+    <name>SolverZ88</name>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="14"/>
+      <source>Solver Z88 Control</source>
+      <translation>Управление решателем Z88</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="20"/>
+      <source>Working directory</source>
+      <translation>Рабочий каталог</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="35"/>
+      <source>Write</source>
+      <translation>Записать</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="45"/>
+      <source>Edit</source>
+      <translation>Редактировать</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="56"/>
+      <source>Path to working directory. Leave blank to use user preferences</source>
+      <translation>Путь к рабочему каталогу. Оставьте пустым для использования пользовательских настроек</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="74"/>
+      <source>Solver Parameters</source>
+      <translation>Параметры решателя</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="82"/>
+      <source>Solver type</source>
+      <translation>Тип решателя</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="122"/>
+      <source>Time</source>
+      <translation>Время</translation>
+    </message>
+    <message>
+      <location filename="../ui/SolverZ88.ui" line="129"/>
+      <source>Solver Version</source>
+      <translation>Версия решателя</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemToolsCcx</name>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="423"/>
+      <source>No or wrong CalculiX binary ccx</source>
+      <translation>Исполняемый файл CalculiX ccx отсутствует или некорректен</translation>
+    </message>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="457"/>
+      <source>FEM: wrong ccx binary</source>
+      <translation>МКЭ: Некорректный исполняемый файл ccx</translation>
+    </message>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="470"/>
+      <source>FEM: CalculiX binary ccx '{}' not found. Please set the CalculiX binary ccx path in FEM preferences tab CalculiX.</source>
+      <translation>МКЭ: Программа CalculiX ccx '{}' не найдена.
+Укажите путь к исполняемому файлу CalculiX ccx на вкладке настроек CalculiX МКЭ.</translation>
+    </message>
+    <message>
+      <location filename="../../../femtools/ccxtools.py" line="482"/>
+      <source>FEM: CalculiX ccx '{}' output '{}' doesn't contain expected phrase '{}'. There are some problems when running the ccx binary. Check if ccx runs standalone without FreeCAD.</source>
+      <translation>МКЭ: CalculiX ccx '{}' Выводит '{}', что не содержит ожидаемой фразы '{}'.
+При запуске исполняемого файла ccx возникли какие-то проблемы.
+Проверьте, работает ли ccx автономно, без FreeCAD.</translation>
+    </message>
+  </context>
+  <context>
     <name>FEM_PostVisualization</name>
     <message>
       <location filename="../../../femguiutils/post_visualization.py" line="110"/>
@@ -9035,35 +8881,146 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintFluidBoundary</name>
+    <name>FEM_ConstraintElectromagnetic</name>
     <message>
-      <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="1158"/>
-      <source>Input Error</source>
-      <translation>Ошибка ввода</translation>
+      <location filename="../../../femcommands/commands.py" line="270"/>
+      <source>Electromagnetic Boundary Condition</source>
+      <translation>Электромагнитное граничное условие</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="274"/>
+      <source>Creates an electromagnetic boundary condition</source>
+      <translation>Создает электромагнитное граничное условие</translation>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintGear</name>
+    <name>FEM_MeshBoundaryLayer</name>
     <message>
-      <location filename="../../TaskFemConstraintGear.cpp" line="357"/>
-      <source>Input Error</source>
-      <translation>Ошибка ввода</translation>
+      <location filename="../../../femcommands/commands.py" line="703"/>
+      <source>2D Boundary Layer</source>
+      <translation>Двумерный пограничный слой</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="707"/>
+      <source>Adds a structured layer of mesh elements on 2D model boundaries</source>
+      <translation>Добавляет структурированный слой элементов сетки на границах двумерной модели</translation>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintDisplacement</name>
+    <name>FEM_MeshClearGroups</name>
     <message>
-      <location filename="../../TaskFemConstraintDisplacement.cpp" line="634"/>
-      <source>Input Error</source>
-      <translation>Ошибка ввода</translation>
+      <location filename="../../../femcommands/commands.py" line="737"/>
+      <source>Clear Mesh Groups</source>
+      <translation>Удалить группы элементов сетки</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="738"/>
+      <source>Remove groups from FEM mesh</source>
+      <translation>Удалить группы из сетки МКЭ</translation>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintRigidBody</name>
+    <name>FEM_MeshDistance</name>
     <message>
-      <location filename="../../TaskFemConstraintRigidBody.cpp" line="811"/>
-      <source>Input Error</source>
-      <translation>Ошибка ввода</translation>
+      <location filename="../../../femcommands/commands.py" line="910"/>
+      <source>Distance-Based Refinement</source>
+      <translation>Уточнение сетки по расстоянию</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="913"/>
+      <source>Sets mesh size based on the distance to vertices, edges, and faces</source>
+      <translation>Задаёт размер элементов сетки в зависимости от расстояния до вершин, рёбер и граней</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_MeshManipulate</name>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="923"/>
+      <source>Manipulate Refinement</source>
+      <translation>Преобразование уточнения сетки</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="926"/>
+      <source>Allows to manipulate the output of a refinement in various ways</source>
+      <translation>Позволяет различными способами преобразовывать значения размера элементов, заданные уточнением сетки</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_MeshAdvanced</name>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="936"/>
+      <source>Advanced Refinement Types</source>
+      <translation>Дополнительные способы уточнения сетки</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="939"/>
+      <source>Allows to define the mesh size by various advanced means</source>
+      <translation>Позволяет определять размер сетки различными расширенными способами</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_MeshShape</name>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="949"/>
+      <source>Shape-Based Refinement</source>
+      <translation>Уточнение сетки по форме</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="953"/>
+      <source>Sets mesh size within and outside of a geometric shape (box, sphere, cylinder)</source>
+      <translation>Задаёт размер элементов сетки внутри и снаружи геометрической формы (параллелепипед, сфера, цилиндр)</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_MeshTransfiniteCurve</name>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="965"/>
+      <source>Structured Transfinite Curve</source>
+      <translation>Трансфинитная кривая</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="969"/>
+      <source>Creates a fixed number of nodes on an edge with a structured algorithm</source>
+      <translation>Создает фиксированное количество узлов на ребре с помощью структурированного алгоритма</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_MeshTransfiniteSurface</name>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="981"/>
+      <source>Structured Transfinite Surface</source>
+      <translation>Трансфинитная поверхность</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="984"/>
+      <source>Creates a structured mesh on a face</source>
+      <translation>Создает структурированную сетку на грани</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_MeshTransfiniteVolume</name>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="996"/>
+      <source>Structured Transfinite Volume</source>
+      <translation>Трансфинитный объём</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="1000"/>
+      <source>Creates a structured mesh in a 4- or 5-sided volume bounded by transfinite surfaces</source>
+      <translation>Создает структурированную сетку в 4- или 5-стороннем объеме, ограниченном трансфинитными поверхностями</translation>
+    </message>
+  </context>
+  <context>
+    <name>FEM_CompSolvers</name>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="1360"/>
+      <source>Solvers</source>
+      <translation>Решатели</translation>
+    </message>
+    <message>
+      <location filename="../../../femcommands/commands.py" line="1361"/>
+      <source>Creates a FEM solver</source>
+      <translation>Создает решатель МКЭ</translation>
     </message>
   </context>
   <context>
@@ -9083,9 +9040,9 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintTransform</name>
+    <name>FemGui::TaskDlgFemConstraintPulley</name>
     <message>
-      <location filename="../../TaskFemConstraintTransform.cpp" line="651"/>
+      <location filename="../../TaskFemConstraintPulley.cpp" line="231"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>
@@ -9099,25 +9056,25 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintPulley</name>
+    <name>FemGui::TaskDlgFemConstraintFluidBoundary</name>
     <message>
-      <location filename="../../TaskFemConstraintPulley.cpp" line="231"/>
+      <location filename="../../TaskFemConstraintFluidBoundary.cpp" line="1158"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintContact</name>
+    <name>FemGui::TaskDlgFemConstraintTemperature</name>
     <message>
-      <location filename="../../TaskFemConstraintContact.cpp" line="645"/>
+      <location filename="../../TaskFemConstraintTemperature.cpp" line="408"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintForce</name>
+    <name>FemGui::TaskDlgFemConstraintDisplacement</name>
     <message>
-      <location filename="../../TaskFemConstraintForce.cpp" line="471"/>
+      <location filename="../../TaskFemConstraintDisplacement.cpp" line="634"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>
@@ -9136,14 +9093,6 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintInitialTemperature</name>
-    <message>
-      <location filename="../../TaskFemConstraintInitialTemperature.cpp" line="123"/>
-      <source>Input Error</source>
-      <translation>Ошибка ввода</translation>
-    </message>
-  </context>
-  <context>
     <name>FemGui::TaskDlgFemConstraintPressure</name>
     <message>
       <location filename="../../TaskFemConstraintPressure.cpp" line="323"/>
@@ -9152,9 +9101,17 @@ Leave blank to use default Python executable</source>
     </message>
   </context>
   <context>
-    <name>FemGui::TaskDlgFemConstraintTemperature</name>
+    <name>FemGui::TaskDlgFemConstraintRigidBody</name>
     <message>
-      <location filename="../../TaskFemConstraintTemperature.cpp" line="408"/>
+      <location filename="../../TaskFemConstraintRigidBody.cpp" line="811"/>
+      <source>Input Error</source>
+      <translation>Ошибка ввода</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintTransform</name>
+    <message>
+      <location filename="../../TaskFemConstraintTransform.cpp" line="651"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>
@@ -9163,6 +9120,38 @@ Leave blank to use default Python executable</source>
     <name>FemGui::TaskDlgFemConstraintBearing</name>
     <message>
       <location filename="../../TaskFemConstraintBearing.cpp" line="394"/>
+      <source>Input Error</source>
+      <translation>Ошибка ввода</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintContact</name>
+    <message>
+      <location filename="../../TaskFemConstraintContact.cpp" line="645"/>
+      <source>Input Error</source>
+      <translation>Ошибка ввода</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintInitialTemperature</name>
+    <message>
+      <location filename="../../TaskFemConstraintInitialTemperature.cpp" line="123"/>
+      <source>Input Error</source>
+      <translation>Ошибка ввода</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintForce</name>
+    <message>
+      <location filename="../../TaskFemConstraintForce.cpp" line="471"/>
+      <source>Input Error</source>
+      <translation>Ошибка ввода</translation>
+    </message>
+  </context>
+  <context>
+    <name>FemGui::TaskDlgFemConstraintGear</name>
+    <message>
+      <location filename="../../TaskFemConstraintGear.cpp" line="357"/>
       <source>Input Error</source>
       <translation>Ошибка ввода</translation>
     </message>

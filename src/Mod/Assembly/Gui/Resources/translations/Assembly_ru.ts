@@ -75,7 +75,7 @@
     <message>
       <location filename="../../../App/BomObject.cpp" line="332"/>
       <source>N/A</source>
-      <translation>Н/Д </translation>
+      <translation>Н/Д</translation>
     </message>
     <message>
       <location filename="../../../App/BomObject.cpp" line="356"/>
@@ -130,7 +130,7 @@
     </message>
     <message>
       <location filename="../../../JointObject.py" line="55"/>
-      <location filename="../../../JointObject.py" line="2068"/>
+      <location filename="../../../JointObject.py" line="2074"/>
       <source>Distance</source>
       <translation>Расстояние</translation>
     </message>
@@ -170,39 +170,39 @@
       <translation>Ремённое</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="819"/>
+      <location filename="../../../JointObject.py" line="825"/>
       <source>Broken link in: </source>
       <translation>Неисправная ссылка в: </translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1249"/>
+      <location filename="../../../JointObject.py" line="1255"/>
       <source>Edit Joint</source>
       <translation>Редактировать соединение</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1431"/>
+      <location filename="../../../JointObject.py" line="1437"/>
       <source>Update Stored Positions</source>
       <translation>Обновить сохраненные положения</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="1876"/>
+      <location filename="../../../JointObject.py" line="1882"/>
       <source>Select 2 elements from 2 separate parts</source>
       <translation>Выберите 2 элемента из 2 отдельных деталей</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2070"/>
+      <location filename="../../../JointObject.py" line="2076"/>
       <source>Radius 1</source>
       <translation>Радиус 1</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2072"/>
+      <location filename="../../../JointObject.py" line="2078"/>
       <source>Thread pitch</source>
-      <translation>Шаг витков</translation>
+      <translation>Шаг резьбы</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="2074"/>
+      <location filename="../../../JointObject.py" line="2080"/>
       <source>Pitch radius</source>
-      <translation>Радиус шага</translation>
+      <translation>Делительный радиус</translation>
     </message>
     <message>
       <location filename="../../../Preferences.py" line="49"/>
@@ -277,7 +277,7 @@
     <message>
       <location filename="../../../CommandCreateBom.py" line="384"/>
       <source>Only parts: adds only part containers and sub-assemblies to the bill of materials. Solids like Part Design bodies, fasteners, or Part workbench primitives are ignored.</source>
-      <translation>Только детали: добавляет в спецификацию материалов только контейнеры деталей и сборочных узлов. Твёрдые тела, такие как тела Проектной Детали (Part Design), крепёжные детали или примитивы верстака Деталь (Part), игнорируются.</translation>
+      <translation>Только детали: в спецификацию добавляются только контейнеры Part и сборочные узлы. Твёрдые тела, например тела Part Design, крепёж и примитивы верстака Part, не учитываются.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateBom.py" line="386"/>
@@ -307,7 +307,7 @@
     <message>
       <location filename="../../../CommandCreateBom.py" line="393"/>
       <source>Auto columns :  (Index, Quantity, Name...) are populated automatically. Any modification you make will be overridden. These columns cannot be renamed.</source>
-      <translation>Автостолбцы: (Индекс, Количество, Имя...) заполняются автоматически. Любые внесённые вами изменения будут отменены. Эти столбцы нельзя переименовать.</translation>
+      <translation>Автостолбцы: (Индекс, Количество, Название...) заполняются автоматически. Любые внесённые вами изменения будут перезаписаны. Эти столбцы нельзя переименовать.</translation>
     </message>
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="108"/>
@@ -354,7 +354,7 @@
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="167"/>
       <source>Do not Link</source>
-      <translation>Не создавать Ссылки</translation>
+      <translation>Не создавать ссылку</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="495"/>
@@ -364,7 +364,7 @@
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="548"/>
       <source>In capital are variables that you need to replace with actual values. 'initialValue' is dynamically replaced by the current angle or distance. More details about each example in its tooltip.</source>
-      <translation>Заглавными выделены переменные, которые необходимо заменить фактическими значениями. 'initialValue' динамически заменяется текущим углом или расстоянием. Подробнее о каждом примере в подсказке.</translation>
+      <translation>Заглавными выделены переменные, которые необходимо заменить фактическими значениями. 'Начальное значение' динамически заменяется текущим углом или расстоянием. Подробнее о каждом примере в подсказке.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="551"/>
@@ -384,29 +384,29 @@
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="559"/>
       <source> - Exponential: C*exp(time/TIMEC)</source>
-      <translation> - Экспоненциальный: C*exp(время/TIMEC)</translation>
+      <translation> - Экспоненциальная: C*exp(time/TIMEC)</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="565"/>
       <source> - Smooth Step: L1 + (L2 - L1)*((1/2) + (1/pi)*arctan(SLOPE*(time - T0)))</source>
-      <translation> - Плавный шаг: L1 + (L2 - L1)*(1/2) + (1/pi)*arctan(УКЛОН*(время - T0)))</translation>
+      <translation> - Сглаженная ступень: L1 + (L2 - L1)*((1/2) + (1/pi)*arctan(SLOPE*(time - T0)))</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="572"/>
       <source> - Smooth Square Impulse: (H/pi)*(arctan(SLOPE*(time - T1)) - arctan(SLOPE*(time - T2)))</source>
-      <translation> - Плавный квадратичный импульс: (H/pi)*(arctan(УКЛОН*(время - T1)) - arctan(УКЛОН*(время - T2)))</translation>
+      <translation> - Сглаженный прямоугольный импульс: (H/pi)*(arctan(SLOPE*(time - T1)) - arctan(SLOPE*(time - T2)))</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="579"/>
       <source> - Smooth Ramp Top Impulse: ((1/pi)*(arctan(1000*(time - T1)) - arctan(1000*(time - T2))))*(((H2 - H1)/(T2 - T1))*(time - T1) + H1)</source>
-      <translation> Импульс с плавной верхней площадкой: ((1/pi)*(arctan(1000*(время - T1)) - arctan(1000*(время - T2))))*(((H2 - H1)/(T2 - T1))*(время - T1) + H1)</translation>
+      <translation> - Сглаженный импульс с наклонной вершиной: ((1/pi)*(arctan(1000*(time - T1)) - arctan(1000*(time - T2))))*(((H2 - H1)/(T2 - T1))*(time - T1) + H1)</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="589"/>
       <source>C is a constant offset.
 VEL is a velocity or slope or gradient of the straight line.</source>
-      <translation>C - постоянное смещение.
-VEL - скорость или уклон или градиент прямой линии.</translation>
+      <translation>C — постоянное смещение.
+VEL — скорость или угловой коэффициент прямой.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="597"/>
@@ -414,8 +414,8 @@ VEL - скорость или уклон или градиент прямой л
 VEL is the velocity or slope or gradient of the straight line.
 ACC is the acceleration or coefficient of the second order. The function is a parabola.</source>
       <translation>C — постоянное смещение.
-VEL — скорость или наклон или градиент прямой линии.
-ACC — ускорение или коэффициент второго порядка. Функция — парабола.</translation>
+VEL — скорость или угловой коэффициент прямой.
+ACC — ускорение или коэффициент при члене второго порядка. График функции — парабола.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="606"/>
@@ -432,17 +432,17 @@ PHASE — фаза синусоиды.</translation>
       <location filename="../../../CommandCreateSimulation.py" line="613"/>
       <source>C is a constant.
 TIMEC is the time constant of the exponential function.</source>
-      <translation>C — константа.
-TIMEC — константа времени экспоненциальной функции.</translation>
+      <translation>C — постоянная.
+TIMEC — постоянная времени экспоненциальной функции.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="621"/>
       <source>L1 is step level before time = T0.
 L2 is step level after time = T0.
 SLOPE defines the steepness of the transition between L1 and L2 about time = T0. Higher values gives sharper cornered steps. SLOPE = 1000 or greater are suitable.</source>
-      <translation>L1 — уровень ступени до времени = T0.
-L2 — уровень ступени после времени = T0.
-УКЛОН (SLOPE) определяет крутизну перехода между L1 и L2 около времени = T0. Более высокие значения дают более острые угловые ступени. Подходит УКЛОН = 1000 или больше.</translation>
+      <translation>L1 — уровень ступени до time = T0.
+L2 — уровень ступени после time = T0.
+SLOPE определяет крутизну перехода между L1 и L2 в окрестности time = T0. Чем больше значение, тем резче переход. Подходят значения SLOPE = 1000 и выше.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="630"/>
@@ -453,7 +453,7 @@ SLOPE defines the steepness of the transition between 0 and H about time = T1 an
       <translation>H — высота импульса.
 T1 — начало импульса.
 T2 — конец импульса.
-УКЛОН (SLOPE) определяет крутизну перехода между 0 и H относительно времени = T1 и T2. Более высокие значения дают более острые угловые импульсы. Подходит УКЛОН = 1000 или больше.</translation>
+SLOPE определяет крутизну перехода между 0 и H в окрестности time = T1 и T2. Чем больше значение, тем резче фронты импульса. Подходят значения SLOPE = 1000 и выше.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="641"/>
@@ -463,12 +463,12 @@ T2 is the end of the impulse.
 H1 is the height at T1 at the beginning of the ramp.
 H2 is the height at T2 at the end of the ramp.
 SLOPE defines the steepness of the transition between 0 and H1 and H2 to 0 about time = T1 and T2 respectively. Higher values gives sharper cornered impulses. SLOPE = 1000 or greater are suitable.</source>
-      <translation>Это похоже на квадратный импульс, но сверху есть наклонная площадка. Это хорошо для построения плавной фрагментно-линейной функции путём добавления ряда таких элементов.
+      <translation>Импульс аналогичен прямоугольному, но имеет наклонную вершину. Суммированием таких импульсов удобно строить сглаженную кусочно-линейную функцию.
 T1 — начало импульса.
 T2 — конец импульса.
-H1 — высота в точке T1 в начале ската.
-H2 — высота в точке T2 в конце ската.
-УКЛОН (SLOPE) определяет крутизну перехода между 0 и H1 и H2 к 0 примерно за время = T1 и T2 соответственно. Более высокие значения дают более острые угловые импульсы. Подходит УКЛОН = 1000 или больше.</translation>
+H1 — высота в момент T1, в начале наклонного участка.
+H2 — высота в момент T2, в конце наклонного участка.
+SLOPE определяет крутизну переходов от 0 к H1 и от H2 к 0 в окрестности time = T1 и T2 соответственно. Чем больше значение, тем резче фронты импульса. Подходят значения SLOPE = 1000 и выше.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="679"/>
@@ -480,6 +480,11 @@ H2 — высота в точке T2 в конце ската.
       <location filename="../../../CommandCreateSimulation.py" line="694"/>
       <source>Hide help</source>
       <translation>Скрыть справку</translation>
+    </message>
+    <message>
+      <location filename="../../../CommandCreateSimulation.py" line="936"/>
+      <source>Frame {0}</source>
+      <translation type="unfinished">Frame {0}</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1045"/>
@@ -499,7 +504,7 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1093"/>
       <source>Pillow (PIL) is not installed. It is required for video export.</source>
-      <translation>Pillow (PIL) не установлен. Требуется для экспорта видео.</translation>
+      <translation>Pillow (PIL) не установлен. Эта библиотека требуется для экспорта видео.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1100"/>
@@ -514,7 +519,7 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1128"/>
       <source>Assembling animation…</source>
-      <translation>Анимация сборки…</translation>
+      <translation>Формирование анимации…</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1150"/>
@@ -524,7 +529,7 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1186"/>
       <source>PyAv is not installed. It is required for video export.</source>
-      <translation>PyAv не установлен. Требуется для экспорта видео.</translation>
+      <translation>Библиотека PyAV не установлена. Она необходима для экспорта видео.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="1205"/>
@@ -584,12 +589,12 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateView.py" line="990"/>
       <source>Angle of this exploded-view move</source>
-      <translation>Угол этого перемещения во взрыв-сцене</translation>
+      <translation>Угол этого перемещения в разнесённом виде</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="1000"/>
       <source>Distance of this exploded-view move</source>
-      <translation>Расстояние этого перемещения во взрыв-сцене</translation>
+      <translation>Расстояние этого перемещения в разнесённом виде</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="1040"/>
@@ -606,40 +611,41 @@ H2 — высота в точке T2 в конце ската.
     </message>
     <message>
       <location filename="../../../JointObject.py" line="370"/>
+      <location filename="../../../JointObject.py" line="518"/>
       <source>The first reference of the joint</source>
-      <translation>Первая ссылка соединения</translation>
+      <translation>Первый опорный элемент соединения</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="218"/>
       <source>This is the local coordinate system within Reference1's object that will be used for the joint</source>
-      <translation>Это локальная система координат внутри объекта Reference1 (Источник1), которая будет использоваться для создания соединения</translation>
+      <translation>Локальная система координат объекта, указанного в Reference1, используемая для соединения</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="230"/>
       <source>This prevents Placement1 from recomputing, enabling custom positioning of the placement</source>
-      <translation>Это предотвращает пересчёт Placement1 (Размещение1), позволяя настроить индивидуальное расположение размещения</translation>
+      <translation>Запрещает пересчёт Placement1, позволяя задать размещение вручную</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="242"/>
-      <location filename="../../../JointObject.py" line="563"/>
+      <location filename="../../../JointObject.py" line="569"/>
       <source>This is the attachment offset of the first connector of the joint</source>
-      <translation>Это смещение присоединения (attachment) первого коннектора соединения</translation>
+      <translation>Смещение привязки первой системы координат соединения</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="258"/>
       <source>This is the local coordinate system within Reference2's object that will be used for the joint</source>
-      <translation>Это локальная система координат внутри объекта Reference2 (Источник2), которая будет использоваться для создания соединения</translation>
+      <translation>Локальная система координат объекта, указанного в Reference2, используемая для соединения</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="270"/>
       <source>This prevents Placement2 from recomputing, enabling custom positioning of the placement</source>
-      <translation>Это предотвращает пересчёт Placement2 (Размещение2), позволяя настроить индивидуальное расположение размещения</translation>
+      <translation>Запрещает пересчёт Placement2, позволяя задать размещение вручную</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="282"/>
-      <location filename="../../../JointObject.py" line="574"/>
+      <location filename="../../../JointObject.py" line="580"/>
       <source>This is the attachment offset of the second connector of the joint</source>
-      <translation>Это смещение присоединения (attachment) второго коннектора соединения</translation>
+      <translation>Смещение привязки второй системы координат соединения</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="304"/>
@@ -664,17 +670,17 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../JointObject.py" line="391"/>
       <source>This is the angle of the joint. It is used only by the Angle joint.</source>
-      <translation>Это угол сопряжения. Используется только в угловом сопряжении.</translation>
+      <translation>Угол соединения. Используется только в угловом соединении.</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="427"/>
       <source>This is the minimum limit for the length between both coordinate systems (along their z-axis)</source>
-      <translation>Это минимальный предел длины между обеими системами координат (вдоль их осей z)</translation>
+      <translation>Минимальное допустимое расстояние между двумя системами координат вдоль их осей Z</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="439"/>
       <source>This is the maximum limit for the length between both coordinate systems (along their z-axis)</source>
-      <translation>Это максимальный предел длины между обеими системами координат (вдоль их осей z)</translation>
+      <translation>Максимальное допустимое расстояние между двумя системами координат вдоль их осей Z</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="451"/>
@@ -687,9 +693,15 @@ H2 — высота в точке T2 в конце ската.
       <translation>Это максимальный допустимый угол между двумя системами координат (между их осями x)</translation>
     </message>
     <message>
+      <location filename="../../../JointObject.py" line="1301"/>
+      <source>List of references to compnents to group together</source>
+      <translation>Список ссылок на компоненты для группировки</translation>
+    </message>
+    <message>
       <location filename="../../../JointObject.py" line="379"/>
+      <location filename="../../../JointObject.py" line="522"/>
       <source>The second reference of the joint</source>
-      <translation>Второй источник соединения</translation>
+      <translation>Второй опорный элемент соединения</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="482"/>
@@ -704,25 +716,15 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../JointObject.py" line="403"/>
       <source>This is the distance of the joint. It is used only by the Distance joint and Rack and Pinion (pitch radius), Screw and Gears and Belt (radius1)</source>
-      <translation>Это расстояние в сопряжении. Оно используется только в сопряжениях "Дистанционное", "Реечное" (радиус шага), "Резьбовое", "Шестерёнчатое" и "Ремённое/Цепное" (radius1 - радиус1)</translation>
+      <translation>Расстояние соединения. Используется только в соединениях с заданным расстоянием, зубчато-реечном (делительный радиус), винтовом, зубчатом и ремённом (radius1).</translation>
     </message>
     <message>
       <location filename="../../../JointObject.py" line="415"/>
       <source>This is the second distance of the joint. It is used only by the gear joint to store the second radius.</source>
-      <translation>Это второе расстояние в сопряжении. Оно используется только в "Шестерёнчатом" сопряжении для хранения радиуса второго колеса.</translation>
+      <translation>Второе расстояние соединения. Используется только в зубчатом соединении для хранения второго радиуса.</translation>
     </message>
     <message>
-      <location filename="../../../JointObject.py" line="516"/>
-      <source>The {order} reference of the joint</source>
-      <translation>Ссылка {order} на сопряжение</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1295"/>
-      <source>List of references to compnents to group together</source>
-      <translation>Список ссылок на компоненты для группировки</translation>
-    </message>
-    <message>
-      <location filename="../../../JointObject.py" line="1454"/>
+      <location filename="../../../JointObject.py" line="1460"/>
       <source>The object to ground</source>
       <translation>Объект для фиксации</translation>
     </message>
@@ -735,7 +737,7 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateView.py" line="541"/>
       <source>This is the movement of the move. The end placement is the result of the start placement * this placement.</source>
-      <translation>Это ход инструмента "Переместить". Конечное расположение является результатом начального размещения * данного размещения.</translation>
+      <translation>Преобразование данного перемещения. Конечное размещение равно произведению начального размещения на данное размещение.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateView.py" line="550"/>
@@ -755,17 +757,17 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="140"/>
       <source>Simulation time step for output.</source>
-      <translation>Шаг времени симуляции для вывода.</translation>
+      <translation>Шаг времени вывода результатов моделирования.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="152"/>
       <source>Integration global error tolerance.</source>
-      <translation>Глобальная точность погрешности интеграции.</translation>
+      <translation>Допуск глобальной погрешности интегрирования.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="164"/>
       <source>Frames Per Second.</source>
-      <translation>Кадров в секунду.</translation>
+      <translation>Число кадров в секунду.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="216"/>
@@ -775,12 +777,12 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="316"/>
       <source>The joint that is moved by the motion</source>
-      <translation>Сопряжение, которое перемещается при движении</translation>
+      <translation>Соединение, для которого задан закон движения</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="328"/>
       <source>This is the formula of the motion. For example '1.0*time'.</source>
-      <translation>Это формула движения. Например '1,0 * время'.</translation>
+      <translation>Формула закона движения. Например, '1.0*time'.</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="337"/>
@@ -946,7 +948,7 @@ H2 — высота в точке T2 в конце ската.
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="55"/>
       <source>Shows only parts in the list</source>
-      <translation>Показать только детали из списка</translation>
+      <translation>Показывает в списке только детали</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="58"/>
@@ -960,16 +962,16 @@ Rigid means that the added sub-assembly will be considered as a solid unit withi
 Flexible means that the added sub-assembly will allow movement of its individual components' joints within the parent assembly.
 You can change this behavior at any time by either right-clicking the sub-assembly on the document tree and toggling the
 'Turn rigid'/'Turn flexible' command there, or by editing its Rigid property in the property editor.</source>
-      <translation>Устанавливает, будут ли вставленные подсборки жёсткими или подвижными.
-Жёсткие подсборки будут рассматриваться как единое целое внутри родительской сборки.
-Подвижные подсборки позволяют отдельным компонентам двигаться внутри родительской сборки.
-Вы можете изменить это поведение в любое время, щёлкнув правой кнопкой мыши по подсборке в дереве проекта и выбрав команду
-'Сделать жёсткой (Turn rigid)'/'Сделать подвижной (Turn flexible)' или отредактировав её свойство Жёсткость (Rigid) в редакторе свойств.</translation>
+      <translation>Определяет, будут ли вставляемые сборочные узлы жёсткими или подвижными.
+Жёсткий сборочный узел рассматривается в родительской сборке как единое целое.
+В подвижном сборочном узле допускается движение отдельных компонентов в соответствии с их соединениями.
+Этот режим можно изменить в любой момент: щёлкните правой кнопкой мыши по сборочному узлу в дереве проекта и выберите команду
+«Сделать жёстким» / «Сделать подвижным» либо измените свойство Rigid в редакторе свойств.</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyInsertLink.ui" line="81"/>
       <source>Rigid sub-assemblies</source>
-      <translation>Жёсткие подсборки</translation>
+      <translation>Жёсткие сборочные узлы</translation>
     </message>
   </context>
   <context>
@@ -988,8 +990,8 @@ You can change this behavior at any time by either right-clicking the sub-assemb
       <location filename="../preferences/Assembly.ui" line="39"/>
       <source>Log the dragging steps of the solver. Useful to report a bug.
 The files are named "runPreDrag.asmt" and "dragging.log" and are located in the default directory of std::ofstream (on Windows it's the desktop)</source>
-      <translation>Записывать шаги решателя при перетаскивании. Полезно для регистрации сообщений об ошибках.
-Файлы имеют имена "runPreDrag.asmt" и "dragging.log" и находятся в стандартном каталоге std::ofstream (в Windows это рабочий стол)</translation>
+      <translation>Записывать в журнал шаги решателя при перетаскивании. Полезно при составлении отчёта об ошибке.
+Файлы называются "runPreDrag.asmt" и "dragging.log" и находятся в каталоге по умолчанию для std::ofstream (в Windows — на рабочем столе)</translation>
     </message>
     <message>
       <location filename="../preferences/Assembly.ui" line="59"/>
@@ -1009,7 +1011,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../preferences/Assembly.ui" line="43"/>
       <source>Log dragging steps</source>
-      <translation>Запись шагов перетаскивания в журнал</translation>
+      <translation>Записывать шаги перетаскивания</translation>
     </message>
   </context>
   <context>
@@ -1042,7 +1044,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../ViewProviderAssembly.cpp" line="1918"/>
       <source>Malformed joints:</source>
-      <translation>Неверные сопряжения:</translation>
+      <translation>Некорректно заданные соединения:</translation>
     </message>
     <message>
       <location filename="../../ViewProviderAssembly.cpp" line="1883"/>
@@ -1063,10 +1065,10 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
       <location filename="../../ViewProviderAssembly.cpp" line="1952"/>
       <source>%n Degrees of Freedom</source>
       <translation>
-        <numerusform>%n Степень свободы</numerusform>
-        <numerusform>%n Степени свободы</numerusform>
-        <numerusform>%n Степеней свободы</numerusform>
-        <numerusform>%n Степеней свободы</numerusform>
+        <numerusform>%n степень свободы</numerusform>
+        <numerusform>%n степени свободы</numerusform>
+        <numerusform>%n степеней свободы</numerusform>
+        <numerusform>%n степени свободы</numerusform>
       </translation>
     </message>
     <message>
@@ -1080,12 +1082,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="317"/>
       <source>Screw Joint</source>
-      <translation>Резьбовое/Шнековое сопряжение</translation>
+      <translation>Винтовое соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="323"/>
       <source>&lt;p&gt;Creates a screw joint that links a part with a slider joint to a part with a revolute joint&lt;/p&gt;&lt;p&gt;Select the same coordinate systems as the revolute and slider joints. The pitch radius defines the movement ratio between the rotating screw and the sliding part.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Создает винтовое соединение, которое соединяет деталь со скользящим соединением с деталью с поворотным соедиением&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотных и скользящих соединений. Радиус шага определяет соотношение движения между вращающимся винтом и скользящей деталью.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Создаёт винтовое соединение, связывающее деталь с поступательным соединением и деталь с поворотным соединением&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотного и поступательного соединений. Делительный радиус определяет соотношение между вращением винта и поступательным перемещением детали.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1093,12 +1095,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="390"/>
       <source>Gears/Belt Joint</source>
-      <translation>Шестерни/Ремни/Цепи</translation>
+      <translation>Зубчатое/ремённое соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="395"/>
       <source>&lt;p&gt;Creates a gears or belt joint that links 2 rotating gears together&lt;/p&gt;&lt;p&gt;Select the same coordinate systems as the revolute joints.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Создает шестерёнчатое или ремённое сопряжение, которое соединяет две вращающиеся шестерни между собой&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для шарнирных сопряжений.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Создаёт зубчатое или ремённое соединение, связывающее два вращающихся зубчатых колеса&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотных соединений.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1121,7 +1123,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateView.ui" line="42"/>
       <source>Align Dragger</source>
-      <translation>Выравнивание Разнесения</translation>
+      <translation>Выровнять манипулятор</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateView.ui" line="49"/>
@@ -1131,12 +1133,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateView.ui" line="56"/>
       <source>Explode Radially</source>
-      <translation>Разнести Радиально</translation>
+      <translation>Разнести радиально</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="23"/>
       <source>Sub-assemblies children</source>
-      <translation>Подсистемы детей</translation>
+      <translation>Состав сборочных узлов</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="42"/>
@@ -1151,17 +1153,17 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="20"/>
       <source>Includes children of sub-assemblies in the bill of materials</source>
-      <translation>Включает дочерние элементы подсборок в спецификацию</translation>
+      <translation>Включает дочерние элементы сборочных узлов в спецификацию</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="39"/>
       <source>Include child parts in the bill of materials</source>
-      <translation>Включает дочерние части деталей в спецификацию</translation>
+      <translation>Включает дочерние элементы деталей в спецификацию</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="58"/>
       <source>Adds only part containers and sub-assemblies to the bill of materials. Solids (e.g. bodies, fasteners, primitives) are excluded.</source>
-      <translation>Добавляет в спецификацию только детали контейнеры и сборочные узлы. Твёрдые тела (например, тела, крепёжные детали, примитивы) исключаются.</translation>
+      <translation>Добавляет в спецификацию только контейнеры Part и сборочные узлы. Твёрдые тела (например, Body, крепёж и примитивы) исключаются.</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateBom.ui" line="61"/>
@@ -1232,12 +1234,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="54"/>
       <source>New Part</source>
-      <translation>Новая Деталь</translation>
+      <translation>Новая деталь</translation>
     </message>
     <message>
       <location filename="../../../CommandInsertNewPart.py" line="59"/>
       <source>Insert a new part into the active assembly. The new part's origin can be positioned in the assembly.</source>
-      <translation>Вставить новую деталь в активную сборку. Начало координат новой детали можно определить в сборке.</translation>
+      <translation>Вставляет новую деталь в активную сборку. Положение начала координат новой детали в сборке можно задать.</translation>
     </message>
   </context>
   <context>
@@ -1250,7 +1252,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="50"/>
       <source>Add a prescribed motion</source>
-      <translation>Добавить предписанное движение</translation>
+      <translation>Добавить заданный закон движения</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="70"/>
@@ -1265,7 +1267,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="89"/>
       <source>Simulation Settings</source>
-      <translation>Настройки Симулятора</translation>
+      <translation>Параметры моделирования</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="95"/>
@@ -1298,7 +1300,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="132"/>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="139"/>
       <source>Time step</source>
-      <translation>Период</translation>
+      <translation>Шаг по времени</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="149"/>
@@ -1314,7 +1316,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="197"/>
       <source>Animation Player</source>
-      <translation>Проигрыватель Анимации</translation>
+      <translation>Проигрыватель анимации</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="236"/>
@@ -1349,7 +1351,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="310"/>
       <source>Play backward</source>
-      <translation>Воспроизвести назад</translation>
+      <translation>Воспроизвести в обратном направлении</translation>
     </message>
     <message>
       <location filename="../panels/TaskAssemblyCreateSimulation.ui" line="348"/>
@@ -1372,7 +1374,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateAssembly.py" line="49"/>
       <source>New Assembly</source>
-      <translation>Новая Сборка</translation>
+      <translation>Новая сборка</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateAssembly.py" line="54"/>
@@ -1404,12 +1406,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="76"/>
       <source>Fixed Joint</source>
-      <translation>Фиксированное сопряжение</translation>
+      <translation>Неподвижное соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="82"/>
       <source>&lt;p&gt;1 - If an assembly is active : Creates a joint statically locking two parts together, preventing any movement or rotation&lt;/p&gt;&lt;p&gt;2 - If a part is active: Positions sub-parts by matching selected coordinate systems. The second part selected will move.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;1 - Если активна сборка: Создаёт соединение, постоянно фиксирующее две детали вместе, предотвращающее любое движение или вращение.&lt;/p&gt;&lt;p&gt;2 - Если активна деталь: Располагает подузлы, сопоставляя выбранные системы координат. Вторая выбранная деталь будет перемещена.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;1 — Если активна сборка: создаёт неподвижное соединение двух деталей, исключающее их взаимное перемещение и вращение&lt;/p&gt;&lt;p&gt;2 — Если активна деталь: размещает дочерние детали, совмещая выбранные системы координат. Перемещается вторая выбранная деталь.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1417,12 +1419,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="103"/>
       <source>Revolute Joint</source>
-      <translation>Поворотное сопряжение</translation>
+      <translation>Поворотное соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="108"/>
       <source>Creates a revolute joint allowing rotation around a single axis between selected parts</source>
-      <translation>Создаёт поворотное сопряжение, допускающее только вращение вокруг одной оси между выбранными деталями</translation>
+      <translation>Создаёт поворотное соединение, допускающее взаимное вращение выбранных деталей вокруг одной оси</translation>
     </message>
   </context>
   <context>
@@ -1430,12 +1432,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="126"/>
       <source>Cylindrical Joint</source>
-      <translation>Цилиндрическое сопряжение</translation>
+      <translation>Цилиндрическое соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="131"/>
       <source>Creates a cylindrical joint that allows rotation around and translation along a single axis between assembled parts</source>
-      <translation>Создаёт цилиндрическое сопряжение, которое допускает вращение вокруг одной оси и перемещение вдоль этой оси между соединёнными деталями</translation>
+      <translation>Создаёт цилиндрическое соединение, допускающее взаимное вращение деталей вокруг одной оси и перемещение вдоль неё</translation>
     </message>
   </context>
   <context>
@@ -1443,12 +1445,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="149"/>
       <source>Slider Joint</source>
-      <translation>Скользящее сопряжение</translation>
+      <translation>Поступательное соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="154"/>
       <source>Creates a slider joint that allows linear movement along a single axis, but restricts rotation between selected parts</source>
-      <translation>Создаёт скользящее сопряжение, которое допускает линейное перемещение вдоль одной оси, но ограничивает взаимное вращение выбранных деталей</translation>
+      <translation>Создаёт поступательное соединение, допускающее линейное перемещение вдоль одной оси и ограничивающее взаимное вращение выбранных деталей</translation>
     </message>
   </context>
   <context>
@@ -1456,12 +1458,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="172"/>
       <source>Ball Joint</source>
-      <translation>Шаровое сопряжение</translation>
+      <translation>Шаровое соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="177"/>
       <source>Creates a ball joint that connects parts at a point, allowing unrestricted movement as long as the connection points remain in contact</source>
-      <translation>Создаёт шаровое сопряжение, которое соединяет детали в одной точке, допуская неограниченное взаимное движение, пока точки соединения остаются в контакте</translation>
+      <translation>Создаёт шаровое соединение деталей в одной точке, допускающее свободное взаимное движение при сохранении совпадения точек соединения</translation>
     </message>
   </context>
   <context>
@@ -1469,12 +1471,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="195"/>
       <source>Distance Joint</source>
-      <translation>Дистанционное сопряжение</translation>
+      <translation>Соединение с заданным расстоянием</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="202"/>
       <source>&lt;p&gt;Creates a distance joint that fixes the distance between the selected objects&lt;/p&gt;&lt;p&gt;Creates one of several different joints based on the selection. For example, a distance of 0 between a plane and a cylinder creates a tangent joint. A distance of 0 between planes will make them co-planar.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Создаёт сопряжение на расстоянии, которое фиксирует расстояние между выбранными объектами.&lt;/p&gt;&lt;p&gt;Создаёт одно из нескольких различных сопряжений в зависимости от выбора. Например, расстояние 0 между плоскостью и цилиндром создаст сопряжение по касательной. Расстояние 0 между плоскостями сделает их копланарными.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Создаёт соединение, фиксирующее расстояние между выбранными объектами&lt;/p&gt;&lt;p&gt;В зависимости от выделения создаётся один из нескольких видов соединений. Например, нулевое расстояние между плоскостью и цилиндром задаёт касание, а нулевое расстояние между плоскостями обеспечивает их компланарность.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1482,12 +1484,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="220"/>
       <source>Parallel Joint</source>
-      <translation>Параллельное сопряжение</translation>
+      <translation>Параллельное соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="225"/>
       <source>Creates a parallel joint that makes the Z-axis of the selected coordinate systems parallel</source>
-      <translation>Создаёт параллельное сопряжение, которое делает оси Z выбранных систем координат параллельными</translation>
+      <translation>Создаёт соединение, обеспечивающее параллельность осей Z выбранных систем координат</translation>
     </message>
   </context>
   <context>
@@ -1495,12 +1497,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="245"/>
       <source>Perpendicular Joint</source>
-      <translation>Перпендикулярное сопряжение</translation>
+      <translation>Перпендикулярное соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="250"/>
       <source>Creates a perpendicular joint that makes the Z-axis of the selected coordinate systems perpendicular</source>
-      <translation>Создаёт перпендикулярное сопряжение, которое делает оси Z выбранных систем координат взаимно перпендикулярными</translation>
+      <translation>Создаёт соединение, обеспечивающее перпендикулярность осей Z выбранных систем координат</translation>
     </message>
   </context>
   <context>
@@ -1508,12 +1510,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="268"/>
       <source>Angle Joint</source>
-      <translation>Угловое сопряжение</translation>
+      <translation>Угловое соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="273"/>
       <source>Creates an angle joint that fixes the angle between the Z-axis of the selected coordinate systems</source>
-      <translation>Создаёт сопряжение под углом, которое фиксирует угол между осями Z выбранных систем координат</translation>
+      <translation>Создаёт соединение, фиксирующее угол между осями Z выбранных систем координат</translation>
     </message>
   </context>
   <context>
@@ -1521,12 +1523,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="293"/>
       <source>Rack and Pinion Joint</source>
-      <translation>Реечное сопряжение</translation>
+      <translation>Зубчато-реечное соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="299"/>
       <source>&lt;p&gt;Creates a rack and pinion joint that links a part with a slider joint to a part with a revolute joint&lt;/p&gt;&lt;p&gt;Select the same coordinate systems as the revolute and slider joints. The pitch radius defines the movement ratio between the rack and the pinion.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Создаёт реечное соединение, которое соединяет деталь со скользящим сопряжением с деталью с поворотным соединением.&lt;/p&gt;&lt;p&gt; Выберите те же системы координат, что и для поворотного и скользящего соединений. Радиус шага определяет соотношение движения между рейкой и шестернёй.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Создаёт зубчато-реечное соединение, связывающее деталь с поступательным соединением и деталь с поворотным соединением&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотного и поступательного соединений. Делительный радиус определяет соотношение между перемещением рейки и вращением зубчатого колеса.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1534,12 +1536,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="341"/>
       <source>Gears Joint</source>
-      <translation>Шестерёнчатое сопряжение</translation>
+      <translation>Зубчатое соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="347"/>
       <source>&lt;p&gt;Creates a gears joint that links 2 rotating gears together. They will have inverse rotation direction.&lt;/p&gt;&lt;p&gt;Select the same coordinate systems as the revolute joints.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Создаёт шестерёнчатое сопряжение, которое связывает две вращающиеся шестерни/ролика. Они будут иметь взаимно обратное направление вращения.&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотных сопряжений.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Создаёт зубчатое соединение двух вращающихся зубчатых колёс с противоположными направлениями вращения.&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотных соединений.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1547,12 +1549,12 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="365"/>
       <source>Belt Joint</source>
-      <translation>Ремённое/Цепное сопряжение</translation>
+      <translation>Ремённое соединение</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="371"/>
       <source>&lt;p&gt;Creates a belt joint that links 2 rotating objects together. They will have the same rotation direction.&lt;/p&gt;&lt;p&gt;Select the same coordinate systems as the revolute joints.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Создает ремённое/цепное сопряжение, которое связывает два вращающихся объекта. Они будут иметь одно и то же направление вращения.&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотных сопряжений.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Создаёт ремённое соединение двух вращающихся объектов с одинаковым направлением вращения.&lt;/p&gt;&lt;p&gt;Выберите те же системы координат, что и для поворотных соединений.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1578,7 +1580,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateSimulation.py" line="77"/>
       <source>Creates a new simulation of the current assembly</source>
-      <translation>Создаёт новую симуляцию текущей сборки</translation>
+      <translation>Создаёт новое моделирование движения текущей сборки</translation>
     </message>
   </context>
   <context>
@@ -1591,7 +1593,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandCreateView.py" line="59"/>
       <source>Creates an exploded view of the current assembly</source>
-      <translation>Создаёт разнесённый (разборную схему) вид текущей сборки</translation>
+      <translation>Создаёт разнесённый вид текущей сборки</translation>
     </message>
   </context>
   <context>
@@ -1609,7 +1611,7 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
     <message>
       <location filename="../../../CommandInsertLink.py" line="613"/>
       <source>Fully load document</source>
-      <translation>Полностью загруженный документ</translation>
+      <translation>Загрузить документ полностью</translation>
     </message>
   </context>
   <context>
@@ -1634,9 +1636,9 @@ The files are named "runPreDrag.asmt" and "dragging.log" and are located in the 
       <source>The assembly has unconstrained components giving rise to those Degrees Of Freedom.
 Selects these unconstrained components.
 Note: Currently this selects only unconnected parts, not constrained parts that still have free DoF.</source>
-      <translation>В сборке имеются недостаточно ограниченные компоненты, что и обуславливает наличие этих степеней свободы.
-Выбирает такие компоненты, не имеющие ограничений.
-Примечание: В настоящее время выбираются только не связанные (независимые) детали, а не детали, имеющие ограничения, но при этом сохраняющие не ограниченные степени свободы.</translation>
+      <translation>В сборке имеются компоненты, ограничения которых не устраняют указанные степени свободы.
+Выделяет компоненты, не имеющие ограничений.
+Примечание: в текущей версии выделяются только детали без соединений, а не детали с соединениями, у которых сохраняются степени свободы.</translation>
     </message>
     <message>
       <location filename="../../TaskAssemblyMessages.cpp" line="70"/>
@@ -1649,17 +1651,17 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../../CommandCreateJoint.py" line="413"/>
       <source>Select at least 2 components to create a rigid group</source>
-      <translation>Выберите как минимум 2 компонента для создания жесткой группы</translation>
+      <translation>Выберите не менее 2 компонентов для создания жёсткой группы</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="536"/>
       <source>Create Rigid Group</source>
-      <translation>Создать жесткую группу</translation>
+      <translation>Создать жёсткую группу</translation>
     </message>
     <message>
       <location filename="../../../CommandCreateJoint.py" line="542"/>
       <source>&lt;p&gt;Create a rigid group.&lt;/p&gt;&lt;p&gt;Creates a rigid group that permanently locks the selected components together.&lt;/p&gt;</source>
-      <translation>&lt;p&gt;Создать жесткую группу.&lt;/p&gt;&lt;p&gt;Создает жесткую группу, которая постоянно блокирует выбранные компоненты вместе.&lt;/p&gt;</translation>
+      <translation>&lt;p&gt;Создаёт жёсткую группу.&lt;/p&gt;&lt;p&gt;В жёсткой группе выбранные компоненты неподвижно закреплены относительно друг друга.&lt;/p&gt;</translation>
     </message>
   </context>
   <context>
@@ -1703,7 +1705,7 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../Commands.cpp" line="103"/>
       <source>Selects the linked assembly and switches to its original document</source>
-      <translation>Позволяет выбрать связанную сборку и перейти к документу, в котором она находится</translation>
+      <translation>Выделяет связанную сборку и переключается на её исходный документ</translation>
     </message>
   </context>
   <context>
@@ -1775,7 +1777,7 @@ Note: Currently this selects only unconnected parts, not constrained parts that 
     <message>
       <location filename="../../Commands.cpp" line="269"/>
       <source>Selects unconstrained components in the active assembly</source>
-      <translation>Выбирает неограниченные компоненты в активной сборке</translation>
+      <translation>Выделяет компоненты активной сборки, не имеющие ограничений</translation>
     </message>
   </context>
   <context>

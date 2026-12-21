@@ -227,7 +227,7 @@
     <message>
       <location filename="../../Command.cpp" line="248"/>
       <source>Simulate Trajectory</source>
-      <translation>Запустить траекторию</translation>
+      <translation>Моделировать движение по траектории</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="249"/>
@@ -263,12 +263,12 @@
     <message>
       <location filename="../../CommandTrajectory.cpp" line="446"/>
       <source>Dress-Up Trajectory</source>
-      <translation>Модификация траектории</translation>
+      <translation>Модификатор траектории</translation>
     </message>
     <message>
       <location filename="../../CommandTrajectory.cpp" line="447"/>
       <source>Creates a dress-up object that overrides aspects of a trajectory</source>
-      <translation>Создаёт модифицирующий объект, который переопределяет аспекты траектории</translation>
+      <translation>Создаёт объект-модификатор, переопределяющий параметры траектории</translation>
     </message>
   </context>
   <context>
@@ -293,6 +293,8 @@
     <name>QObject</name>
     <message>
       <location filename="../../CommandInsertRobot.cpp" line="70"/>
+      <location filename="../../CommandExport.cpp" line="64"/>
+      <location filename="../../CommandExport.cpp" line="147"/>
       <location filename="../../Command.cpp" line="105"/>
       <location filename="../../Command.cpp" line="168"/>
       <location filename="../../Command.cpp" line="272"/>
@@ -300,30 +302,28 @@
       <location filename="../../CommandTrajectory.cpp" line="181"/>
       <location filename="../../CommandTrajectory.cpp" line="202"/>
       <location filename="../../CommandTrajectory.cpp" line="489"/>
-      <location filename="../../CommandExport.cpp" line="64"/>
-      <location filename="../../CommandExport.cpp" line="147"/>
       <source>Wrong selection</source>
       <translation>Некорректный выбор</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="55"/>
       <source>Select VRML file for Robot</source>
-      <translation>Выберите VRML файл для робота </translation>
+      <translation>Выберите файл VRML для робота</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="57"/>
       <source>VRML Files (*.wrl *.vrml)</source>
-      <translation>Файлы VRML (*.wrl*.vrml) </translation>
+      <translation>Файлы VRML (*.wrl *.vrml)</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="69"/>
       <source>Select Kinematic CSV file for Robot</source>
-      <translation>Выберите файл Kinematic CSV для робота </translation>
+      <translation>Выберите CSV-файл кинематических параметров робота</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="71"/>
       <source>CSV Files (*.csv)</source>
-      <translation>CSV файлы (*.csv)</translation>
+      <translation>Файлы CSV (*.csv)</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="106"/>
@@ -336,10 +336,10 @@
       <translation>Выберите одного робота</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="273"/>
-      <location filename="../../CommandTrajectory.cpp" line="111"/>
       <location filename="../../CommandExport.cpp" line="65"/>
       <location filename="../../CommandExport.cpp" line="148"/>
+      <location filename="../../Command.cpp" line="273"/>
+      <location filename="../../CommandTrajectory.cpp" line="111"/>
       <source>Select one Robot and one Trajectory object.</source>
       <translation>Выберите одного робота и одну траекторию движения.</translation>
     </message>
@@ -510,7 +510,7 @@
     <message>
       <location filename="../../TaskEdge2TracParameter.ui" line="72"/>
       <source>Sizing Value</source>
-      <translation>Калибровка значений</translation>
+      <translation>Максимальное отклонение</translation>
     </message>
     <message>
       <location filename="../../TaskEdge2TracParameter.ui" line="103"/>

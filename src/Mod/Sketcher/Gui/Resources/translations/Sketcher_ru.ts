@@ -159,17 +159,17 @@
   <context>
     <name>CmdSketcherMapSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="652"/>
+      <location filename="../../Command.cpp" line="685"/>
       <source>Attach Sketch</source>
       <translation>Прикрепить эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="653"/>
+      <location filename="../../Command.cpp" line="686"/>
       <source>Attaches a sketch to the selected geometry element</source>
       <translation>Прикрепляет эскиз к выбранному элементу геометрии</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="744"/>
+      <location filename="../../Command.cpp" line="777"/>
       <source>Some of the selected objects depend on the sketch to be mapped. Circular dependencies are not allowed.</source>
       <translation>Некоторые из выбранных объектов зависят от эскиза, который будет прсоединён. Циклические зависимости не допускаются.</translation>
     </message>
@@ -177,59 +177,63 @@
   <context>
     <name>CmdSketcherMergeSketches</name>
     <message>
-      <location filename="../../Command.cpp" line="1161"/>
+      <location filename="../../Command.cpp" line="1194"/>
       <source>Skipping external geometry #%1
 </source>
-      <translation>Пропуск внешней геометрии #%1</translation>
+      <translation>Пропуск внешней геометрии #%1
+</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1204"/>
+      <location filename="../../Command.cpp" line="1237"/>
       <source>External geometry '%1' is out of scope:
 </source>
-      <translation>Внешняя геометрия '%1' вне допустимого диапазона:</translation>
+      <translation>Внешняя геометрия '%1' находится вне области допустимых ссылок:
+</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1255"/>
+      <location filename="../../Command.cpp" line="1288"/>
       <source>Merge Sketches</source>
       <translation>Объединить эскизы</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1256"/>
+      <location filename="../../Command.cpp" line="1289"/>
       <source>Creates a new sketch by merging at least 2 selected sketches</source>
       <translation>Создаёт новый эскиз путем объединения как минимум двух выбранных эскизов</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1271"/>
+      <location filename="../../Command.cpp" line="1304"/>
       <source>Wrong selection</source>
       <translation>Некорректный выбор</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1272"/>
+      <location filename="../../Command.cpp" line="1305"/>
       <source>Select at least 2 sketches</source>
       <translation>Выберите как минимум два эскиза</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1361"/>
+      <location filename="../../Command.cpp" line="1394"/>
       <source>Copied %1 of %2 constraints from '%3'. Some were skipped.
 </source>
-      <translation>Скопировано %1 из %2 ограничений из '%3'. Некоторые были пропущены.</translation>
+      <translation>Скопировано %1 из %2 ограничений из '%3'. Некоторые ограничения пропущены.
+</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1377"/>
+      <location filename="../../Command.cpp" line="1410"/>
       <source>Skipping constraint #%1 of '%2': references unmerged geometry.
 </source>
-      <translation>Пропуск ограничения #%1 из '%2': ссылается на необъединенную геометрию.</translation>
+      <translation>Пропуск ограничения #%1 из '%2': ссылка на геометрию, не включённую в объединение.
+</translation>
     </message>
   </context>
   <context>
     <name>CmdSketcherMirrorSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="948"/>
+      <location filename="../../Command.cpp" line="981"/>
       <source>Mirror Sketch</source>
       <translation>Отразить эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="949"/>
+      <location filename="../../Command.cpp" line="982"/>
       <source>Creates a new mirrored sketch for each selected sketch
 by using the X or Y axes, or the origin point,
 as mirroring reference</source>
@@ -238,12 +242,12 @@ as mirroring reference</source>
 в качестве опорной точки для зеркального отражения</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="966"/>
+      <location filename="../../Command.cpp" line="999"/>
       <source>Wrong selection</source>
       <translation>Некорректное выделение</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="967"/>
+      <location filename="../../Command.cpp" line="1000"/>
       <source>Select at least 1 sketch</source>
       <translation>Выберите как минимум один эскиз</translation>
     </message>
@@ -290,23 +294,24 @@ as mirroring reference</source>
   <context>
     <name>CmdSketcherValidateSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="908"/>
+      <location filename="../../Command.cpp" line="941"/>
       <source>Validate Sketch</source>
       <translation>Проверить эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="909"/>
+      <location filename="../../Command.cpp" line="942"/>
       <source>Validates a sketch by checking for missing coincidences,
 invalid constraints, and degenerate geometry</source>
-      <translation>Проверяет эскиз на пропуск совпадений, неверных фиксаций и невозможной геометрии</translation>
+      <translation>Проверяет эскиз на отсутствующие ограничения совпадения,
+недопустимые ограничения и вырожденную геометрию</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="925"/>
+      <location filename="../../Command.cpp" line="958"/>
       <source>Wrong selection</source>
       <translation>Некорректное выделение</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="926"/>
+      <location filename="../../Command.cpp" line="959"/>
       <source>Select only 1 sketch.</source>
       <translation>Выберите только один эскиз.</translation>
     </message>
@@ -576,7 +581,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7684"/>
       <source>Swap coincident+tangency with ptp tangency</source>
-      <translation>Заменить концентричность+касательная на касательную точка к точке</translation>
+      <translation>Заменить совпадение и касание на касание в общей точке</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7788"/>
@@ -639,7 +644,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7707"/>
       <source>Swap point on object and tangency with point to curve tangency</source>
-      <translation>Заменить ограничение точка на объекте и касание на касание точкой кривой</translation>
+      <translation>Заменить ограничения «Точка на объекте» и касательности на касание точки с кривой</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9651"/>
@@ -665,40 +670,40 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10757"/>
       <source>Toggle constraint to driving/reference</source>
-      <translation>Переключить фиксации между основными/вспомогательными</translation>
+      <translation>Переключить ограничения между управляющими и справочными</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="248"/>
+      <location filename="../../Command.cpp" line="281"/>
       <source>Create a new sketch on a face</source>
       <translation>Создать новый эскиз на грани</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="290"/>
+      <location filename="../../Command.cpp" line="323"/>
       <source>Create a new sketch</source>
       <translation>Создать новый эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="625"/>
+      <location filename="../../Command.cpp" line="658"/>
       <source>Reorient sketch</source>
       <translation>Переориентировать эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="834"/>
+      <location filename="../../Command.cpp" line="867"/>
       <source>Attach sketch</source>
       <translation>Прикрепить эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="843"/>
+      <location filename="../../Command.cpp" line="876"/>
       <source>Detach sketch</source>
       <translation>Открепить эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="982"/>
+      <location filename="../../Command.cpp" line="1015"/>
       <source>Create a mirrored sketch for each selected sketch</source>
       <translation>Создать зеркальный эскиз для каждого выбранного эскиза</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1281"/>
+      <location filename="../../Command.cpp" line="1314"/>
       <source>Merge sketches</source>
       <translation>Объединить эскизы</translation>
     </message>
@@ -710,7 +715,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../DrawSketchHandlerRectangle.h" line="514"/>
       <source>Add sketch box</source>
-      <translation>Добавить эскиз прямоугольника</translation>
+      <translation>Добавить прямоугольник в эскиз</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerArc.h" line="281"/>
@@ -764,8 +769,8 @@ invalid constraints, and degenerate geometry</source>
       <translation>Разделить ребро</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="2049"/>
       <location filename="../../DrawSketchHandlerExternal.h" line="181"/>
+      <location filename="../../CommandConstraints.cpp" line="2049"/>
       <source>Add external geometry</source>
       <translation>Добавить внешнюю геометрию</translation>
     </message>
@@ -935,12 +940,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../DrawSketchHandlerTranslate.h" line="127"/>
       <source>Translate geometries</source>
-      <translation>Преобразование геометрии</translation>
+      <translation>Параллельный перенос геометрии</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerSymmetry.h" line="137"/>
       <source>Symmetry geometries</source>
-      <translation>Геометрия симметрии</translation>
+      <translation>Симметричное отражение геометрии</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerLineSet.h" line="467"/>
@@ -964,8 +969,8 @@ invalid constraints, and degenerate geometry</source>
       <translation>Переключить вспомогательную геометрию</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandler.cpp" line="1613"/>
       <location filename="../../DrawSketchDefaultHandler.h" line="717"/>
+      <location filename="../../DrawSketchHandler.cpp" line="1613"/>
       <source>Add Auto-Constraints</source>
       <translation>Добавить автоматические ограничения</translation>
     </message>
@@ -974,12 +979,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../DrawSketchHandlerBSpline.h" line="633"/>
       <location filename="../../DrawSketchHandlerBSpline.h" line="780"/>
       <source>Add Sketch B-Spline</source>
-      <translation>Добавить эскиз B-сплайна</translation>
-    </message>
-    <message>
-      <location filename="../../EditTextDialog.cpp" line="115"/>
-      <source>Modify sketch text constraint</source>
-      <translation>Изменить ограничение текста эскиза</translation>
+      <translation>Добавить B-сплайн в эскиз</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerArcOfParabola.h" line="170"/>
@@ -989,7 +989,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../DrawSketchHandlerText.h" line="131"/>
       <source>Add sketch Text</source>
-      <translation>Добавить текст эскиза</translation>
+      <translation>Добавить текст в эскиз</translation>
+    </message>
+    <message>
+      <location filename="../../EditTextDialog.cpp" line="115"/>
+      <source>Modify sketch text constraint</source>
+      <translation>Изменить ограничение текста эскиза</translation>
     </message>
   </context>
   <context>
@@ -1146,7 +1151,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../Command.cpp" line="138"/>
       <source>Selected shapes are of wrong form (e.g., a curved edge where a straight one is needed)</source>
-      <translation>Выбранные фигуры имеют неверную формы (например, изогнутое ребро там, где требуется прямое)</translation>
+      <translation>Выбранные фигуры имеют неподходящую форму (например, криволинейное ребро вместо прямого)</translation>
     </message>
     <message>
       <location filename="../../Command.cpp" line="178"/>
@@ -1170,20 +1175,16 @@ invalid constraints, and degenerate geometry</source>
     </message>
     <message>
       <location filename="../../Command.cpp" line="205"/>
-      <location filename="../../Command.cpp" line="773"/>
+      <location filename="../../Command.cpp" line="806"/>
       <source>Do not attach</source>
       <translation>Не прикреплять</translation>
     </message>
     <message>
-      <location filename="../../CommandSketcherBSpline.cpp" line="169"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="271"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="356"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="450"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="518"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="607"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="661"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="1050"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="1171"/>
+      <location filename="../../CommandAlterGeometry.cpp" line="231"/>
+      <location filename="../../CommandAlterGeometry.cpp" line="242"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="116"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="127"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="157"/>
       <location filename="../../CommandConstraints.cpp" line="480"/>
       <location filename="../../CommandConstraints.cpp" line="487"/>
       <location filename="../../CommandConstraints.cpp" line="3648"/>
@@ -1287,9 +1288,15 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="10751"/>
       <location filename="../../CommandConstraints.cpp" line="10826"/>
       <location filename="../../CommandConstraints.cpp" line="10838"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="116"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="127"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="157"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="169"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="271"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="356"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="450"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="518"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="607"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="661"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="1050"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="1171"/>
       <location filename="../../CommandSketcherTools.cpp" line="468"/>
       <location filename="../../CommandSketcherTools.cpp" line="1118"/>
       <location filename="../../CommandSketcherTools.cpp" line="1447"/>
@@ -1302,8 +1309,6 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandSketcherTools.cpp" line="2345"/>
       <location filename="../../CommandSketcherTools.cpp" line="2392"/>
       <location filename="../../CommandSketcherTools.cpp" line="2457"/>
-      <location filename="../../CommandAlterGeometry.cpp" line="231"/>
-      <location filename="../../CommandAlterGeometry.cpp" line="242"/>
       <source>Wrong selection</source>
       <translation>Неправильный выбор</translation>
     </message>
@@ -1316,7 +1321,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="111"/>
       <source>Not allowed to edit the datum because the sketch contains conflicting constraints</source>
-      <translation>Не разрешается редактировать опорный элемент, поскольку эскиз содержит противоречивые ограничения</translation>
+      <translation>Нельзя изменить значение размерного ограничения, поскольку эскиз содержит противоречивые ограничения</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="110"/>
@@ -1404,12 +1409,44 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="8134"/>
       <source>Only tangent-via-point is supported with a B-spline.</source>
-      <translation>Для B-сплайна касательная поддерживается только через точку.</translation>
+      <translation>Для B-сплайна поддерживается только ограничение касательности в точке.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="8629"/>
       <source>Select either only one or more B-spline poles or only one or more arcs or circles from the sketch, but not mixed.</source>
       <translation>Выберите либо только один или несколько полюсов B-сплайна, либо только одну или несколько дуг или окружностей из эскиза, но не то и другое одновременно.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="9784"/>
+      <location filename="../../CommandConstraints.cpp" line="9864"/>
+      <location filename="../../CommandConstraints.cpp" line="9935"/>
+      <location filename="../../CommandConstraints.cpp" line="10044"/>
+      <source>Select two points and a symmetry line, two points and a symmetry point, an element and a symmetry line or an element and a symmetry point from the sketch.</source>
+      <translation>Выберите две точки и линию симметрии, две точки и точку симметрии, элемент и линию симметрии или элемент и точку симметрии из эскиза.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="9817"/>
+      <location filename="../../CommandConstraints.cpp" line="9981"/>
+      <location filename="../../CommandConstraints.cpp" line="10116"/>
+      <source>Cannot add a symmetry constraint because the first selected element has no endpoints. Select a line or an open curve instead.</source>
+      <translation>Не удается добавить ограничение симметрии, так как первый выбранный элемент не имеет конечных точек. Вместо этого выберите линию или открытую кривую.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="9828"/>
+      <location filename="../../CommandConstraints.cpp" line="10126"/>
+      <source>Cannot add a symmetry constraint because the second selected element is not a line. Select a line or an axis instead.</source>
+      <translation>Не удается добавить ограничение симметрии, так как второй выбранный элемент не является линией. Вместо этого выберите линию или ось.</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="9841"/>
+      <location filename="../../CommandConstraints.cpp" line="9966"/>
+      <source>Cannot add a symmetry constraint between an element and its end points!</source>
+      <translation>Не удается добавить ограничение симметрии между элементом и его конечными точками!</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="10106"/>
+      <source>Cannot add a symmetry constraint between an element and itself.</source>
+      <translation>Не удается добавить ограничение симметрии между элементом и самим собой.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10181"/>
@@ -1423,16 +1460,16 @@ invalid constraints, and degenerate geometry</source>
       <translation>Количество выбранных объектов не 3</translation>
     </message>
     <message>
+      <location filename="../../CommandConstraints.cpp" line="1080"/>
       <location filename="../../CommandSketcherBSpline.cpp" line="650"/>
       <location filename="../../CommandSketcherBSpline.cpp" line="1212"/>
-      <location filename="../../CommandConstraints.cpp" line="1080"/>
       <source>Error</source>
       <translation>Ошибка</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5152"/>
       <source>Endpoint to endpoint tangency was applied instead.</source>
-      <translation>Вместо этого была применена касательная от конечной точки до конечной точки.</translation>
+      <translation>Вместо этого применено ограничение касательности в общей конечной точке.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5303"/>
@@ -1495,7 +1532,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5192"/>
       <source>Select either several points, or several conics for concentricity.</source>
-      <translation>Выберите либо несколько точек, либо несколько окружностей для концентричности.</translation>
+      <translation>Выберите несколько точек либо несколько конических сечений для задания концентричности.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5195"/>
@@ -1505,7 +1542,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5198"/>
       <source>Select either one point and several curves or one curve and several points for pointOnObject, or several points for coincidence, or several conics for concentricity.</source>
-      <translation>Выберите либо одну точку и несколько кривых, либо одну кривую и несколько точек для принадлежности точки, либо несколько точек для совпадения, либо несколько окружностей для концентричности.</translation>
+      <translation>Для ограничения принадлежности точки объекту выберите одну точку и несколько кривых или одну кривую и несколько точек; для совпадения — несколько точек; для концентричности — несколько конических сечений.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5461"/>
@@ -1579,19 +1616,19 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7695"/>
       <source>Endpoint to endpoint tangency was applied. The coincident constraint was deleted.</source>
-      <translation>Была применена касательная от конечной точки до конечной точки. Ограничение совпадения было удалено.</translation>
+      <translation>Применено ограничение касательности в общей конечной точке. Ограничение совпадения удалено.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7723"/>
       <source>Endpoint to edge tangency was applied. The point on object constraint was deleted.</source>
-      <translation>Была применена касательная от конечной точки к ребру. Ограничение точки на объекте было удалено.</translation>
+      <translation>Применено ограничение касательности конечной точки с ребром. Ограничение принадлежности точки объекту удалено.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7882"/>
       <location filename="../../CommandConstraints.cpp" line="7917"/>
       <location filename="../../CommandConstraints.cpp" line="8382"/>
       <source>Cannot add a tangency constraint at an unconnected point!</source>
-      <translation>Невозможно добавить ограничение касательной через несвязанную точку!</translation>
+      <translation>Невозможно задать касательность в точке, не принадлежащей обеим кривым!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="7873"/>
@@ -1602,7 +1639,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="536"/>
       <source>One or two point-on-object constraints were deleted, since the latest constraint being applied internally applies point-on-object as well.</source>
-      <translation>Одно или два ограничения точки на объекте были удалены, поскольку последнее внутреннее ограничение также относится к точке на объекте.</translation>
+      <translation>Удалено одно или два ограничения принадлежности точки объекту, поскольку добавляемое ограничение уже включает их.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="1057"/>
@@ -1617,34 +1654,34 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="1131"/>
       <source>Only the sketch and its support are allowed to be selected</source>
-      <translation>Разрешается выбрать только эскиз и его опорную поверхность</translation>
+      <translation>Можно выбрать только эскиз и его опорный элемент</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="1142"/>
       <source>Only the sketch and its support may be selected</source>
-      <translation>Можно выбрать только эскиз и его опорную поверхность</translation>
+      <translation>Можно выбрать только эскиз и его опорный элемент</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="1154"/>
       <source>Only the sketch and its support  may be selected</source>
-      <translation>Можно выбрать только эскиз и его опорную поверхность</translation>
+      <translation>Можно выбрать только эскиз и его опорный элемент</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4184"/>
       <location filename="../../CommandConstraints.cpp" line="4898"/>
       <location filename="../../CommandConstraints.cpp" line="4950"/>
       <source>The selected edge already has a block constraint!</source>
-      <translation>Выбранное ребро уже заблокировано от изменений!</translation>
+      <translation>На выбранное ребро уже наложено ограничение блокировки!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4211"/>
       <source>Select geometry from a single sketch.</source>
-      <translation type="unfinished">Select geometry from a single sketch.</translation>
+      <translation>Выберите геометрию одного эскиза.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4268"/>
       <source>The selected items cannot be constrained horizontally or vertically!</source>
-      <translation>Выбранные элементы не могут быть ограничены горизонтально или вертикально!</translation>
+      <translation>Для выбранных элементов невозможно задать ограничения горизонтальности или вертикальности!</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="4869"/>
@@ -1662,42 +1699,42 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../CommandConstraints.cpp" line="5593"/>
       <location filename="../../CommandConstraints.cpp" line="5600"/>
       <source>Coincident constraint not added</source>
-      <translation type="unfinished">Coincident constraint not added</translation>
+      <translation>Ограничение совпадения не добавлено</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5572"/>
       <source>The selected points are already coincident.</source>
-      <translation type="unfinished">The selected points are already coincident.</translation>
+      <translation>Выбранные точки уже совпадают.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5578"/>
       <source>Cannot add a coincident constraint because it would collapse geometry to zero length.</source>
-      <translation type="unfinished">Cannot add a coincident constraint because it would collapse geometry to zero length.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку длина геометрического элемента станет равной нулю.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5594"/>
       <source>Cannot add the coincident constraint because it would conflict with existing constraints.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because it would conflict with existing constraints.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку оно противоречит существующим ограничениям.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5601"/>
       <source>Cannot add the coincident constraint because it would over-constrain the sketch.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because it would over-constrain the sketch.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку оно переопределит эскиз.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5608"/>
       <source>Cannot add the coincident constraint because the sketch has malformed constraints.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because the sketch has malformed constraints.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку эскиз содержит некорректно заданные ограничения.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5615"/>
       <source>Cannot add the coincident constraint because the solver failed to converge.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because the solver failed to converge.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку решатель не достиг сходимости.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="5622"/>
       <source>Cannot add the coincident constraint because the sketch contains constraints that refer to invalid geometry.</source>
-      <translation type="unfinished">Cannot add the coincident constraint because the sketch contains constraints that refer to invalid geometry.</translation>
+      <translation>Невозможно добавить ограничение совпадения, поскольку эскиз содержит ограничения, ссылающиеся на недопустимую геометрию.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="6947"/>
@@ -1751,7 +1788,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9569"/>
       <source>Select two or more compatible edges.</source>
-      <translation>Выберите два или более совмещаемых ребра.</translation>
+      <translation>Выберите два или более совместимых ребра.</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="9576"/>
@@ -1784,38 +1821,6 @@ invalid constraints, and degenerate geometry</source>
       <translation>Невозможно добавить ограничение симметрии между линией и её конечными точками!</translation>
     </message>
     <message>
-      <location filename="../../CommandConstraints.cpp" line="9784"/>
-      <location filename="../../CommandConstraints.cpp" line="9864"/>
-      <location filename="../../CommandConstraints.cpp" line="9935"/>
-      <location filename="../../CommandConstraints.cpp" line="10044"/>
-      <source>Select two points and a symmetry line, two points and a symmetry point, an element and a symmetry line or an element and a symmetry point from the sketch.</source>
-      <translation>Выберите две точки и линию симметрии, две точки и точку симметрии, элемент и линию симметрии или элемент и точку симметрии из эскиза.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="9817"/>
-      <location filename="../../CommandConstraints.cpp" line="9981"/>
-      <location filename="../../CommandConstraints.cpp" line="10116"/>
-      <source>Cannot add a symmetry constraint because the first selected element has no endpoints. Select a line or an open curve instead.</source>
-      <translation>Не удается добавить ограничение симметрии, так как первый выбранный элемент не имеет конечных точек. Вместо этого выберите линию или открытую кривую.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="9828"/>
-      <location filename="../../CommandConstraints.cpp" line="10126"/>
-      <source>Cannot add a symmetry constraint because the second selected element is not a line. Select a line or an axis instead.</source>
-      <translation>Не удается добавить ограничение симметрии, так как второй выбранный элемент не является линией. Вместо этого выберите линию или ось.</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="9841"/>
-      <location filename="../../CommandConstraints.cpp" line="9966"/>
-      <source>Cannot add a symmetry constraint between an element and its end points!</source>
-      <translation>Не удается добавить ограничение симметрии между элементом и его конечными точками!</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="10106"/>
-      <source>Cannot add a symmetry constraint between an element and itself.</source>
-      <translation>Не удается добавить ограничение симметрии между элементом и самим собой.</translation>
-    </message>
-    <message>
       <location filename="../../CommandConstraints.cpp" line="10190"/>
       <location filename="../../CommandConstraints.cpp" line="10380"/>
       <source>Selected objects are not just geometry from one sketch.</source>
@@ -1842,14 +1847,14 @@ invalid constraints, and degenerate geometry</source>
       <translation>Выберите одно размерное ограничение на эскизе.</translation>
     </message>
     <message>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="117"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="128"/>
+      <location filename="../../CommandSketcherVirtualSpace.cpp" line="158"/>
       <location filename="../../CommandConstraints.cpp" line="10704"/>
       <location filename="../../CommandConstraints.cpp" line="10716"/>
       <location filename="../../CommandConstraints.cpp" line="10752"/>
       <location filename="../../CommandConstraints.cpp" line="10827"/>
       <location filename="../../CommandConstraints.cpp" line="10839"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="117"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="128"/>
-      <location filename="../../CommandSketcherVirtualSpace.cpp" line="158"/>
       <source>Select constraints from the sketch.</source>
       <translation>Выделить ограничения в эскизе.</translation>
     </message>
@@ -1886,13 +1891,13 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="170"/>
       <source>None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</source>
-      <translation type="unfinished">None of the selected elements can be converted. Select edges that are neither B-splines nor internal geometry.</translation>
+      <translation>Ни один из выбранных элементов не может быть преобразован. Выберите рёбра, не являющиеся B-сплайнами или внутренней геометрией.</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="451"/>
       <location filename="../../CommandSketcherBSpline.cpp" line="608"/>
       <source>The selection comprises more than one item. Select just one knot.</source>
-      <translation>Выбор содержит нескольких элементов. Пожалуйста, выберите только один узел.</translation>
+      <translation>Выбрано несколько элементов. Выберите только один узел.</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherBSpline.cpp" line="1030"/>
@@ -2020,7 +2025,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../DrawSketchHandlerText.h" line="726"/>
       <source>%1 switch mode</source>
-      <translation>Режим переключения %1</translation>
+      <translation>%1 сменить режим</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerText.h" line="736"/>
@@ -2127,7 +2132,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="122"/>
       <source>Tangent</source>
-      <translation>Касательно/Коллинеарно</translation>
+      <translation>Касательность</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="123"/>
@@ -2162,7 +2167,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="129"/>
       <source>Datums</source>
-      <translation>С величиной</translation>
+      <translation>Размерные</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="130"/>
@@ -2187,7 +2192,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="134"/>
       <source>Weight</source>
-      <translation>Значение</translation>
+      <translation>Вес</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.h" line="135"/>
@@ -2235,7 +2240,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="666"/>
       <source>Toggle Driving/Reference</source>
-      <translation>Переключить основные/справочные</translation>
+      <translation>Переключить управляющие/справочные ограничения</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="670"/>
@@ -2260,12 +2265,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="693"/>
       <source>Center Sketch</source>
-      <translation>По центру эскиза</translation>
+      <translation>Центрировать вид по эскизу</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="704"/>
       <source>Swap Constraint Names</source>
-      <translation>Поменять названия ограничений</translation>
+      <translation>Поменять имена ограничений местами</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="686"/>
@@ -2330,12 +2335,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="163"/>
       <source>DistanceX</source>
-      <translation>ДистанцияX</translation>
+      <translation>Расстояние по X</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="166"/>
       <source>DistanceY</source>
-      <translation>DistanceY</translation>
+      <translation>Расстояние по Y</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherConstraints.cpp" line="169"/>
@@ -2453,7 +2458,7 @@ invalid constraints, and degenerate geometry</source>
       <location filename="../../EditDatumDialog.cpp" line="169"/>
       <source>Refractive Index Ratio</source>
       <comment>Constraint_SnellsLaw</comment>
-      <translation>Коэффициент преломления</translation>
+      <translation>Отношение показателей преломления</translation>
     </message>
     <message>
       <location filename="../../EditDatumDialog.cpp" line="177"/>
@@ -2590,7 +2595,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="82"/>
       <source>Equal Constraint</source>
-      <translation>Эквивалентно</translation>
+      <translation>Равенство</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="68"/>
@@ -2615,12 +2620,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="92"/>
       <source>Horizontal Dimension</source>
-      <translation>Размер горизонтальный</translation>
+      <translation>Горизонтальный размер</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="94"/>
       <source>Vertical Dimension</source>
-      <translation>Размер вертикальный</translation>
+      <translation>Вертикальный размер</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="98"/>
@@ -2655,7 +2660,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="106"/>
       <source>Toggle Construction Geometry</source>
-      <translation>Переключить ограничительную геометрию</translation>
+      <translation>Переключить вспомогательную геометрию</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherElements.cpp" line="108"/>
@@ -2736,12 +2741,12 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../InsertDatum.ui" line="23"/>
       <source>Insert Datum</source>
-      <translation>Введите величину</translation>
+      <translation>Ввести значение размера</translation>
     </message>
     <message>
       <location filename="../../InsertDatum.ui" line="31"/>
       <source>Datum</source>
-      <translation>Величина</translation>
+      <translation>Значение размера</translation>
     </message>
     <message>
       <location filename="../../InsertDatum.ui" line="48"/>
@@ -2766,7 +2771,7 @@ invalid constraints, and degenerate geometry</source>
     <message>
       <location filename="../../InsertDatum.ui" line="94"/>
       <source>Reference (or constraint) dimension</source>
-      <translation>Справочный (или задающий) размер</translation>
+      <translation>Справочный (или управляющий) размер</translation>
     </message>
     <message>
       <location filename="../../InsertDatum.ui" line="97"/>
@@ -2910,7 +2915,7 @@ in the copies, so that a change in the original element is reflected on copies</
     <message>
       <location filename="../../SketcherRegularPolygonDialog.ui" line="17"/>
       <source>Create Regular Polygon</source>
-      <translation>Многоугольник</translation>
+      <translation>Создать правильный многоугольник</translation>
     </message>
     <message>
       <location filename="../../SketcherRegularPolygonDialog.ui" line="25"/>
@@ -2920,7 +2925,7 @@ in the copies, so that a change in the original element is reflected on copies</
     <message>
       <location filename="../../SketcherRegularPolygonDialog.ui" line="32"/>
       <source>Number of columns of the linear array</source>
-      <translation>Количество столбцов линейного массива</translation>
+      <translation>Количество столбцов прямоугольного массива</translation>
     </message>
   </context>
   <context>
@@ -2944,7 +2949,7 @@ in the copies, so that a change in the original element is reflected on copies</
     <message>
       <location filename="../../SketcherSettings.ui" line="45"/>
       <source>Dragging Performance</source>
-      <translation>Характеристики перетаскивания</translation>
+      <translation>Производительность при перетаскивании</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="51"/>
@@ -2986,12 +2991,12 @@ Requires to re-enter edit mode to take effect.</source>
     <message>
       <location filename="../../SketcherSettings.ui" line="164"/>
       <source>Unifies the coincident and point-on-object constraints in a single tool</source>
-      <translation>Объединяет ограничения точка совпадает и точка на объекте в одном инструменте</translation>
+      <translation>Объединяет ограничения совпадения и принадлежности точки объекту в одном инструменте</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="167"/>
       <source>Unify coincident and point-on-object constraints</source>
-      <translation>Объединить ограничения точка совпадает и точка на объекте</translation>
+      <translation>Объединить ограничения совпадения и принадлежности точки объекту</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="183"/>
@@ -3056,10 +3061,11 @@ Requires to re-enter edit mode to take effect.</source>
 'Never': Automatic scaling upon first dimension is never performed.
 'When no scale feature is visible': Automatic scaling upon first dimension is only performed if there are no visible objects in the 3D view.
 </source>
-      <translation>Выберите режим автоматического масштабирования геометрии при первом размере:
-'Всегда': автоматическое масштабирование при первом размере выполняется всегда.
-'Никогда': автоматическое масштабирование при первом размере никогда не выполняется.
-'Когда нет видимых объектов с масштабом': автоматическое масштабирование при первом размере выполняется только в том случае, если в 3D-виде нет видимых объектов.</translation>
+      <translation>Выберите режим автоматического масштабирования геометрии при задании первого размера:
+«Всегда»: масштабирование при задании первого размера выполняется всегда.
+«Никогда»: масштабирование при задании первого размера не выполняется.
+«Когда нет видимых объектов с масштабом»: масштабирование при задании первого размера выполняется только при отсутствии видимых объектов в 3D-виде.
+</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="349"/>
@@ -3067,10 +3073,10 @@ Requires to re-enter edit mode to take effect.</source>
 'Disabled': On-View-Parameters are completely disabled.
 'Dimensional only': Only dimensional On-View-Parameters are visible. They are the most useful. For example, the radius of a circle.
 'All': Both dimensional and positional On-View-Parameters. Positionals are the (x,y) position of the cursor. For example for the center of a circle.</source>
-      <translation>Выберите режим видимости для параметров на виде:
-'Отключено': параметры на виде полностью отключены.
-'Только размерные': видны только размерные параметры на виде. Они наиболее полезны. Например, радиус окружности.
-'Все': видны как размерные, так и позиционные параметры на виде. Позиционные параметры - это положение курсора (x, y). Например, для центра окружности.</translation>
+      <translation>Выберите режим отображения параметров на экране:
+«Отключено»: параметры на экране не отображаются.
+«Только размеры»: отображаются только размерные параметры, например радиус окружности.
+«Все»: отображаются размерные параметры и координаты положения (x,y) курсора, например для центра окружности.</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="336"/>
@@ -3080,7 +3086,7 @@ Requires to re-enter edit mode to take effect.</source>
     <message>
       <location filename="../../SketcherSettings.ui" line="342"/>
       <source>On-view-parameters (OVP)</source>
-      <translation>Параметры вводимые На-Экране (ПНаЭ)</translation>
+      <translation>Параметры на экране (OVP)</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.ui" line="145"/>
@@ -3116,10 +3122,10 @@ This setting is only for the toolbar. Whichever you choose, all tools are always
 'Auto': The tool will apply radius to arcs and diameter to circles.
 'Diameter': The tool will apply diameter to both arcs and circles.
 'Radius': The tool will apply radius to both arcs and circles.</source>
-      <translation>При использовании инструмента «Размер» вы можете выбрать, как обрабатывать круги и дуги:
-«Авто»: инструмент применит радиус к дугам и диаметр к кругам.
-«Диаметр»: инструмент применяет диаметр как к дугам, так и к окружностям.
-«Радиус»: инструмент применит радиус как к дугам, так и к окружностям.</translation>
+      <translation>При использовании инструмента «Размер» можно выбрать способ задания размеров окружностей и дуг:
+«Авто»: радиус для дуг и диаметр для окружностей.
+«Диаметр»: диаметр для дуг и окружностей.
+«Радиус»: радиус для дуг и окружностей.</translation>
     </message>
     <message>
       <location filename="../../SketcherSettings.cpp" line="226"/>
@@ -3245,7 +3251,7 @@ Supports all unit systems except 'US customary' and 'Building US/Euro'.</source>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="183"/>
       <source>Pixel size used to render constraint symbols</source>
-      <translation>Размеры в пикселях, используемые для отображения символов ограничений</translation>
+      <translation>Размер символов ограничений в пикселях</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="224"/>
@@ -3255,7 +3261,7 @@ Supports all unit systems except 'US customary' and 'Building US/Euro'.</source>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="341"/>
       <source>The number of polygons used for geometry approximation</source>
-      <translation>Количество полигонов, используемых для аппроксимации геометрии</translation>
+      <translation>Количество многоугольников, используемых для аппроксимации геометрии</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="472"/>
@@ -3342,7 +3348,7 @@ the characters listed here will be drawn using a substitute font.</source>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="453"/>
       <source>Cursor coordinates will use the system decimals setting instead of the short form</source>
-      <translation>Координаты курсора будут использовать системные настройки десятичных дробей вместо краткой формы</translation>
+      <translation>Координаты курсора будут отображаться с системным числом знаков после запятой вместо сокращённого формата</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="511"/>
@@ -3357,7 +3363,7 @@ the characters listed here will be drawn using a substitute font.</source>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="560"/>
       <source>Visibility Automation</source>
-      <translation>Оптимизация видимости</translation>
+      <translation>Автоматическое управление видимостью</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="566"/>
@@ -3399,7 +3405,7 @@ Works only when "Restore camera position after editing" is enabled.</source>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="706"/>
       <source>Applies current visibility automation settings to all sketches in the open documents</source>
-      <translation>Применяет текущие параметры оптимизации видимости для всех эскизов в открытых документах</translation>
+      <translation>Применяет текущие настройки автоматического управления видимостью ко всем эскизам в открытых документах</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsDisplay.ui" line="709"/>
@@ -3538,7 +3544,7 @@ Defaults to: %N = %V
       <location filename="../../TaskSketcherValidation.cpp" line="318"/>
       <location filename="../../TaskSketcherValidation.cpp" line="336"/>
       <source>Reversed external geometry</source>
-      <translation>Вывернутая внешняя геометрия</translation>
+      <translation>Внешняя геометрия с обратной ориентацией</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.cpp" line="290"/>
@@ -3558,14 +3564,14 @@ Click "Swap endpoints in constraints" button to reassign endpoints. Do this only
       <source>%1 reversed external geometry arcs were found. Their endpoints are encircled in the 3D view.
 
 However, no constraints linking to the endpoints were found.</source>
-      <translation>Обнаружено: %1 дуг с вывернутой внешней геометрией. Их конечные точки обведены в 3D-виде.
+      <translation>Обнаружены дуги внешней геометрии с обратной ориентацией: %1. Их конечные точки обведены в 3D-виде.
 
-Однако никаких ограничений, связывающих конечные точки, обнаружено не было.</translation>
+Однако ограничений, ссылающихся на конечные точки, не найдено.</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.cpp" line="319"/>
       <source>No reversed external geometry arcs were found.</source>
-      <translation>Вывернутых дуг внешней геометрии обнаружено не было.</translation>
+      <translation>Дуги внешней геометрии с обратной ориентацией не обнаружены.</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.cpp" line="399"/>
@@ -3580,7 +3586,7 @@ However, no constraints linking to the endpoints were found.</source>
     <message>
       <location filename="../../TaskSketcherValidation.cpp" line="337"/>
       <source>%1 changes were made to constraints linking to endpoints of reversed arcs.</source>
-      <translation>Было сделано %1 изменений в ограничениях, ссылающихся на конечные точки вывернутых дуг.</translation>
+      <translation>Внесено изменений в ограничения, ссылающиеся на конечные точки развёрнутых дуг: %1.</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.cpp" line="358"/>
@@ -3853,7 +3859,7 @@ However, no constraints linking to the endpoints were found.</source>
     <message>
       <location filename="../../TaskSketcherMessages.cpp" line="70"/>
       <source>The sketch has unconstrained elements giving rise to those Degrees Of Freedom. Selects these unconstrained elements.</source>
-      <translation>Эскиз содержит несвязанные элементы, которые порождают эти степени свободы. Выбирает эти несвязанные элементы.</translation>
+      <translation>В эскизе есть элементы с оставшимися степенями свободы. Выбирает эти недостаточно ограниченные элементы.</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherMessages.cpp" line="74"/>
@@ -3891,12 +3897,12 @@ However, no constraints linking to the endpoints were found.</source>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="20"/>
       <source>Open and Non-Manifold Vertices</source>
-      <translation>Открытые и неразветвлённые вершины</translation>
+      <translation>Вершины незамкнутых контуров и вершины разветвлений</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="38"/>
       <source>Highlights open and non-manifold vertices that could lead to errors if the sketch is used to generate solids. This is purely based on the topological shape of the sketch and not on its geometry/constraint set.</source>
-      <translation>Выделяет открытые и немногообразные вершины, которые могут привести к ошибкам при использовании эскиза для генерации твердых тел. Это основано исключительно на топологической форме эскиза, а не на его геометрии/наборе ограничений.</translation>
+      <translation>Выделяет вершины незамкнутых контуров и вершины разветвлений, которые могут вызвать ошибки при построении твёрдых тел по эскизу. Проверка основана только на топологии эскиза, а не на его геометрии или наборе ограничений.</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="41"/>
@@ -3973,7 +3979,7 @@ This is done by analyzing the sketch geometries and constraints.</source>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="176"/>
       <source>Reversed External Geometry</source>
-      <translation>Вывернутая внешняя геометрия</translation>
+      <translation>Внешняя геометрия с обратной ориентацией</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="195"/>
@@ -3983,7 +3989,7 @@ This is done by analyzing the sketch geometries and constraints.</source>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="205"/>
       <source>Constraint Orientation Locking</source>
-      <translation>Ограничение фиксации ориентации</translation>
+      <translation>Фиксация ориентации ограничений</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="114"/>
@@ -4013,17 +4019,17 @@ This is done by analyzing the sketch geometries and constraints.</source>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="182"/>
       <source>Finds reversed external geometries</source>
-      <translation>Ищет вывернутую внешнюю геометрию</translation>
+      <translation>Ищет внешнюю геометрию с обратной ориентацией</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="192"/>
       <source>Fixes found reversed external geometries by swapping their endpoints</source>
-      <translation>Исправляет найденную вывернутую внешнюю геометрию путём перестановки её конечных точек</translation>
+      <translation>Исправляет обнаруженную внешнюю геометрию с обратной ориентацией, меняя местами её конечные точки</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="211"/>
       <source>Enables/updates constraint orientation locking</source>
-      <translation>Включает/обновляет ограничение фиксации ориентации</translation>
+      <translation>Включает или обновляет фиксацию ориентации ограничений</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="214"/>
@@ -4033,7 +4039,7 @@ This is done by analyzing the sketch geometries and constraints.</source>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="221"/>
       <source>Disables constraint orientation locking</source>
-      <translation>Отключить ограничение фиксации ориентации</translation>
+      <translation>Отключает фиксацию ориентации ограничений</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherValidation.ui" line="224"/>
@@ -4141,7 +4147,7 @@ This is done by analyzing the sketch geometries and constraints.</source>
     <message>
       <location filename="../../ViewProviderSketch.cpp" line="4515"/>
       <source>Solver failed to converge</source>
-      <translation>Решатель не смог свести решение</translation>
+      <translation>Решатель не достиг сходимости</translation>
     </message>
     <message>
       <location filename="../../ViewProviderSketch.cpp" line="4521"/>
@@ -4166,7 +4172,7 @@ This is done by analyzing the sketch geometries and constraints.</source>
     <message>
       <location filename="../../ViewProviderSketch.cpp" line="5048"/>
       <source>Missing external geometry</source>
-      <translation type="unfinished">Missing external geometry</translation>
+      <translation>Отсутствует внешняя геометрия</translation>
     </message>
   </context>
   <context>
@@ -4248,74 +4254,74 @@ This is done by analyzing the sketch geometries and constraints.</source>
   <context>
     <name>Sketcher_MapSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="698"/>
+      <location filename="../../Command.cpp" line="731"/>
       <source>No sketch found</source>
       <translation>Эскиз не найден</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="700"/>
+      <location filename="../../Command.cpp" line="733"/>
       <source>Cannot attach sketch to itself!</source>
       <translation>Невозможно прикрепить эскиз к самому себе!</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="701"/>
+      <location filename="../../Command.cpp" line="734"/>
       <source>The document does not contain a sketch</source>
       <translation>Документ не содержит эскиза</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="717"/>
+      <location filename="../../Command.cpp" line="750"/>
       <source>Select Sketch</source>
       <translation>Выберите эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="719"/>
+      <location filename="../../Command.cpp" line="752"/>
       <source>Select a sketch (some sketches not shown to prevent a circular dependency)</source>
       <translation>Выберите эскиз (некоторые эскизы не показаны, чтобы избежать циклической зависимости)</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="721"/>
+      <location filename="../../Command.cpp" line="754"/>
       <source>Select a sketch from the list</source>
       <translation>Выберите эскиз из списка</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="786"/>
+      <location filename="../../Command.cpp" line="819"/>
       <source> (incompatible with selection)</source>
       <translation> (несовместимо с выбором)</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="787"/>
+      <location filename="../../Command.cpp" line="820"/>
       <source> (current)</source>
       <translation> (текущий)</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="795"/>
+      <location filename="../../Command.cpp" line="828"/>
       <source> (suggested)</source>
       <translation> (предложенный)</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="802"/>
+      <location filename="../../Command.cpp" line="835"/>
       <source>Sketch Attachment</source>
       <translation>Присоединение эскиза</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="804"/>
+      <location filename="../../Command.cpp" line="837"/>
       <source>Current attachment mode is incompatible with the new selection.
 Select the method to attach this sketch to selected objects.</source>
       <translation>Текущий режим присоединения несовместим с новым выбором.
 Выберите метод присоединения этого эскиза к выбранным объектам.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="808"/>
+      <location filename="../../Command.cpp" line="841"/>
       <source>Select the method to attach this sketch to selected objects.</source>
       <translation>Выберите способ присоединения эскиза к выбранному объекту.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="854"/>
+      <location filename="../../Command.cpp" line="887"/>
       <source>Map sketch</source>
       <translation>Присоединить эскиза</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="855"/>
+      <location filename="../../Command.cpp" line="888"/>
       <source>Can't map a sketch to support:
 %1</source>
       <translation>Невозможно присоединить эскиз к опорной поверхности: %1</translation>
@@ -4346,12 +4352,12 @@ Select the method to attach this sketch to selected objects.</source>
   <context>
     <name>Sketcher_ReorientSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="530"/>
+      <location filename="../../Command.cpp" line="563"/>
       <source>Sketch Has Support</source>
       <translation>Эскиз имеет опорную грань</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="531"/>
+      <location filename="../../Command.cpp" line="564"/>
       <source>Sketch with a support face cannot be reoriented.
 Detach it from the support?</source>
       <translation>Эскиз с опорной гранью не может быть переориентирован. Отсоединить его от опорной грани?</translation>
@@ -4444,13 +4450,14 @@ to determine whether a solution converges or not</source>
       <source>Solver used for solving the geometry.
 LevenbergMarquardt and DogLeg are trust region optimization algorithms.
 BFGS solver uses the Broyden–Fletcher–Goldfarb–Shanno algorithm.</source>
-      <translation>Решатель, используемый для решения геометрии. 
-Левенберг-Марквардт и DogLeg — алгоритмы оптимизации доверительной области. Решатель BFGS использует алгоритм Бройдена-Флетчера-Голдфарба-Шанно.</translation>
+      <translation>Решатель, используемый для определения геометрии эскиза.
+Методы Левенберга — Марквардта и DogLeg относятся к методам оптимизации с доверительной областью.
+Решатель BFGS использует алгоритм Бройдена — Флетчера — Гольдфарба — Шанно.</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="72"/>
       <source>DogLeg Gauss step</source>
-      <translation>DogLeg шаг Гаусса</translation>
+      <translation>Шаг Гаусса в DogLeg</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="117"/>
@@ -4470,34 +4477,34 @@ BFGS solver uses the Broyden–Fletcher–Goldfarb–Shanno algorithm.</source>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="166"/>
       <source>Scales the maximum iteration count based on the number of parameters</source>
-      <translation>Масштабирует максимальное количество итераций, исходя из нескольких параметров</translation>
+      <translation>Масштабирует максимальное число итераций в зависимости от количества параметров</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="192"/>
       <source>Convergence</source>
-      <translation>Конвергенция</translation>
+      <translation>Сходимость</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="298"/>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="317"/>
       <source>Automatically select the QR algorithm based on number of dofs</source>
-      <translation>Автоматический выбор алгоритма для QR-кода в зависимости от количества степеней свободы.</translation>
+      <translation>Автоматически выбирает алгоритм QR-разложения по числу степеней свободы</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="301"/>
       <source>Automatic QR algorithm</source>
-      <translation>Автоматический алгоритм QR-кодирования </translation>
+      <translation>Автоматический выбор алгоритма QR-разложения</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="340"/>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="350"/>
       <source>Maximum number of parameters before switching to sparse QR algorithm</source>
-      <translation>Максимальное количество параметров перед переключением на алгоритм QR </translation>
+      <translation>Максимальное число параметров до переключения на разреженное QR-разложение</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="343"/>
       <source>Auto QR threshold</source>
-      <translation>Порог автоматического алгоритма QR-кодирования </translation>
+      <translation>Порог автоматического выбора QR-разложения</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="382"/>
@@ -4546,7 +4553,7 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</sour
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="454"/>
       <source>Redundant solver</source>
-      <translation>Решатель избыточности</translation>
+      <translation>Решатель для поиска избыточных ограничений</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="496"/>
@@ -4556,12 +4563,12 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</sour
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="499"/>
       <source>Maximum redundant solver iterations</source>
-      <translation>Максимальное число итераций решателя избыточности</translation>
+      <translation>Максимальное число итераций при поиске избыточных ограничений</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="532"/>
       <source>Multiplies the maximum iterations value for the redundant algorithm by the sketch size</source>
-      <translation>Умножает максимальное значение итераций для алгоритма избыточности на множитель размера эскиза</translation>
+      <translation>Умножает максимальное число итераций алгоритма поиска избыточных ограничений на размер эскиза</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="535"/>
@@ -4586,7 +4593,7 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</sour
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="506"/>
       <source>Same as 'Maximum iterations', but for redundant solving</source>
-      <translation>То же, что и "Максимальное количество итераций", но для решения избыточнсти</translation>
+      <translation>То же, что и «Максимум итераций», но для поиска избыточных ограничений</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="542"/>
@@ -4621,7 +4628,7 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</sour
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="680"/>
       <source>Verbosity of console output</source>
-      <translation>Развернутость вывода в консоли</translation>
+      <translation>Подробность вывода в консоль</translation>
     </message>
     <message>
       <location filename="../../TaskSketcherSolverAdvanced.ui" line="693"/>
@@ -4662,7 +4669,7 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</sour
     <message>
       <location filename="../../Workbench.cpp" line="37"/>
       <source>P&amp;rofiles</source>
-      <translation>Профили</translation>
+      <translation>&amp;Профили</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="38"/>
@@ -4692,12 +4699,12 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</sour
     <message>
       <location filename="../../Workbench.cpp" line="44"/>
       <source>Sketcher Helpers</source>
-      <translation>Вспомогательные задачи эскиза</translation>
+      <translation>Вспомогательные инструменты эскиза</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="45"/>
       <source>B-Spline Tools</source>
-      <translation>Инструменты В-сплайна</translation>
+      <translation>Инструменты B-сплайнов</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="46"/>
@@ -4750,7 +4757,7 @@ Eigen Sparse QR algorithm is optimized for sparse matrices; usually faster</sour
       <location filename="../../SketcherSettingsGrid.ui" line="210"/>
       <location filename="../../SketcherSettingsGrid.ui" line="354"/>
       <source>Line pattern</source>
-      <translation>Шаблон линии</translation>
+      <translation>Тип линии</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="20"/>
@@ -4809,7 +4816,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="220"/>
       <source>Line pattern used for grid lines</source>
-      <translation>Шаблон линии, используемый для линий сетки</translation>
+      <translation>Тип линий сетки</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="236"/>
@@ -4820,12 +4827,12 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="246"/>
       <source>Minor grid line width in pixels</source>
-      <translation type="unfinished">Minor grid line width in pixels</translation>
+      <translation>Толщина вспомогательных линий сетки в пикселях</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="384"/>
       <source>Major grid line width in pixels</source>
-      <translation type="unfinished">Major grid line width in pixels</translation>
+      <translation>Толщина основных линий сетки в пикселях</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="271"/>
@@ -4841,7 +4848,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="322"/>
       <source>Major grid line interval</source>
-      <translation>Интервал основной сетки</translation>
+      <translation>Интервал основных линий сетки</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="332"/>
@@ -4851,7 +4858,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../SketcherSettingsGrid.ui" line="364"/>
       <source>Line pattern used for grid division</source>
-      <translation>Шаблон линии для деления сетки</translation>
+      <translation>Тип линий деления сетки</translation>
     </message>
   </context>
   <context>
@@ -4870,49 +4877,49 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
       <location filename="../../../App/SketchObject.cpp" line="1116"/>
       <location filename="../../../App/SketchObject.cpp" line="1160"/>
       <source>Unmanaged change of Constraint Property results in invalid constraint indices</source>
-      <translation>Неуправляемое изменение Свойства Ограничения приводит к недействительным индексам ограничения</translation>
+      <translation>Неконтролируемое изменение свойства ограничений приводит к недопустимым индексам ограничений</translation>
     </message>
     <message>
       <location filename="../../../App/SketchObject.cpp" line="1672"/>
       <source>Parabolas were migrated. Migrated files won't open in previous versions of FreeCAD!!
 </source>
-      <translation>Параболы были перенесены. Перемещённые файлы не будут открываться в предыдущих версиях FreeCAD!!
+      <translation>Параболы преобразованы в новый формат. Преобразованные файлы не откроются в предыдущих версиях FreeCAD!!
 </translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerArcOfEllipse.h" line="226"/>
-      <location filename="../../DrawSketchHandlerExtend.h" line="341"/>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="390"/>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="685"/>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="762"/>
-      <location filename="../../DrawSketchHandlerArcSlot.h" line="212"/>
-      <location filename="../../DrawSketchHandlerEllipse.h" line="229"/>
-      <location filename="../../DrawSketchHandlerSplitting.h" line="170"/>
-      <location filename="../../CommandConstraints.cpp" line="2059"/>
-      <location filename="../../CommandConstraints.cpp" line="2066"/>
-      <location filename="../../CommandConstraints.cpp" line="3989"/>
-      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="185"/>
-      <location filename="../../DrawSketchHandlerSlot.h" line="186"/>
-      <location filename="../../DrawSketchHandlerScale.h" line="151"/>
-      <location filename="../../DrawSketchHandlerCarbonCopy.h" line="225"/>
-      <location filename="../../DrawSketchHandlerTranslate.h" line="154"/>
+      <location filename="../../DrawSketchHandlerCircle.h" line="220"/>
       <location filename="../../DrawSketchHandlerLineSet.h" line="482"/>
       <location filename="../../DrawSketchHandlerLineSet.h" line="514"/>
       <location filename="../../DrawSketchHandlerLineSet.h" line="1412"/>
+      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="185"/>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="390"/>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="685"/>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="762"/>
+      <location filename="../../DrawSketchHandlerScale.h" line="151"/>
+      <location filename="../../DrawSketchHandlerRotate.h" line="237"/>
+      <location filename="../../DrawSketchHandlerCarbonCopy.h" line="225"/>
+      <location filename="../../DrawSketchHandlerExternal.h" line="209"/>
+      <location filename="../../DrawSketchHandlerTrimming.h" line="214"/>
+      <location filename="../../DrawSketchHandlerExtend.h" line="341"/>
+      <location filename="../../CommandConstraints.cpp" line="2059"/>
+      <location filename="../../CommandConstraints.cpp" line="2066"/>
+      <location filename="../../CommandConstraints.cpp" line="3989"/>
+      <location filename="../../DrawSketchHandlerPoint.h" line="109"/>
+      <location filename="../../DrawSketchHandlerSplitting.h" line="170"/>
       <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="225"/>
+      <location filename="../../DrawSketchHandlerSymmetry.h" line="154"/>
       <location filename="../../CommandSketcherTools.cpp" line="1396"/>
       <location filename="../../CommandSketcherTools.cpp" line="1977"/>
       <location filename="../../CommandSketcherTools.cpp" line="2414"/>
-      <location filename="../../DrawSketchHandlerCircle.h" line="220"/>
-      <location filename="../../DrawSketchHandlerSymmetry.h" line="154"/>
-      <location filename="../../DrawSketchHandlerPolygon.h" line="132"/>
-      <location filename="../../DrawSketchHandlerRotate.h" line="237"/>
-      <location filename="../../DrawSketchHandlerRectangle.h" line="523"/>
-      <location filename="../../DrawSketchHandlerExternal.h" line="209"/>
-      <location filename="../../DrawSketchHandlerTrimming.h" line="214"/>
       <location filename="../../DrawSketchHandlerText.h" line="182"/>
-      <location filename="../../DrawSketchHandlerPoint.h" line="109"/>
       <location filename="../../DrawSketchHandlerLine.h" line="144"/>
+      <location filename="../../DrawSketchHandlerEllipse.h" line="229"/>
+      <location filename="../../DrawSketchHandlerRectangle.h" line="523"/>
+      <location filename="../../DrawSketchHandlerPolygon.h" line="132"/>
+      <location filename="../../DrawSketchHandlerArcOfEllipse.h" line="226"/>
+      <location filename="../../DrawSketchHandlerTranslate.h" line="154"/>
+      <location filename="../../DrawSketchHandlerSlot.h" line="186"/>
+      <location filename="../../DrawSketchHandlerArcSlot.h" line="212"/>
       <source>Error</source>
       <translation>Ошибка</translation>
     </message>
@@ -4945,18 +4952,18 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../../App/SketchObjectPyImp.cpp" line="423"/>
       <source>The constraint has invalid index information and is malformed.</source>
-      <translation>Ограничение имеет неверную индексную информацию и является неправильным.</translation>
+      <translation>Ограничение содержит недопустимые индексы и задано некорректно.</translation>
     </message>
     <message>
-      <location filename="../../CommandSketcherBSpline.cpp" line="546"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="689"/>
-      <location filename="../../CommandSketcherBSpline.cpp" line="937"/>
       <location filename="../../CommandConstraints.cpp" line="748"/>
       <location filename="../../CommandConstraints.cpp" line="825"/>
       <location filename="../../CommandConstraints.cpp" line="917"/>
       <location filename="../../CommandConstraints.cpp" line="1001"/>
       <location filename="../../CommandConstraints.cpp" line="7293"/>
       <location filename="../../CommandConstraints.cpp" line="7488"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="546"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="689"/>
+      <location filename="../../CommandSketcherBSpline.cpp" line="937"/>
       <location filename="../../CommandSketcherTools.cpp" line="1182"/>
       <source>Invalid Constraint</source>
       <translation>Недопустимое ограничение</translation>
@@ -4982,8 +4989,8 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
       <translation>Ошибка создания B-сплайна</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="686"/>
       <location filename="../../DrawSketchHandlerLineSet.h" line="1413"/>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="686"/>
       <source>Error deleting last pole/knot</source>
       <translation>Ошибка при удалении последнего полюса/узла</translation>
     </message>
@@ -5008,10 +5015,10 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
       <translation>Не удалось продлить ребро</translation>
     </message>
     <message>
+      <location filename="../../DrawSketchHandlerExternal.h" line="210"/>
       <location filename="../../CommandConstraints.cpp" line="2060"/>
       <location filename="../../CommandConstraints.cpp" line="2067"/>
       <location filename="../../CommandConstraints.cpp" line="3990"/>
-      <location filename="../../DrawSketchHandlerExternal.h" line="210"/>
       <source>Failed to add external geometry</source>
       <translation>Не удалось добавить внешнюю геометрию</translation>
     </message>
@@ -5027,21 +5034,21 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
       <translation>Не удалось добавить линию</translation>
     </message>
     <message>
-      <location filename="../../DrawSketchHandlerArc.h" line="295"/>
-      <location filename="../../DrawSketchHandlerArcOfEllipse.h" line="233"/>
-      <location filename="../../DrawSketchHandlerArcSlot.h" line="219"/>
-      <location filename="../../DrawSketchHandlerEllipse.h" line="236"/>
-      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="192"/>
-      <location filename="../../DrawSketchHandlerSlot.h" line="193"/>
-      <location filename="../../DrawSketchHandlerScale.h" line="160"/>
-      <location filename="../../DrawSketchHandlerTranslate.h" line="161"/>
-      <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="232"/>
       <location filename="../../DrawSketchHandlerCircle.h" line="227"/>
-      <location filename="../../DrawSketchHandlerSymmetry.h" line="161"/>
-      <location filename="../../DrawSketchHandlerPolygon.h" line="139"/>
+      <location filename="../../DrawSketchHandlerArcOfParabola.h" line="192"/>
+      <location filename="../../DrawSketchHandlerScale.h" line="160"/>
       <location filename="../../DrawSketchHandlerRotate.h" line="244"/>
-      <location filename="../../DrawSketchHandlerRectangle.h" line="530"/>
+      <location filename="../../DrawSketchHandlerArc.h" line="295"/>
+      <location filename="../../DrawSketchHandlerArcOfHyperbola.h" line="232"/>
+      <location filename="../../DrawSketchHandlerSymmetry.h" line="161"/>
       <location filename="../../DrawSketchHandlerLine.h" line="151"/>
+      <location filename="../../DrawSketchHandlerEllipse.h" line="236"/>
+      <location filename="../../DrawSketchHandlerRectangle.h" line="530"/>
+      <location filename="../../DrawSketchHandlerPolygon.h" line="139"/>
+      <location filename="../../DrawSketchHandlerArcOfEllipse.h" line="233"/>
+      <location filename="../../DrawSketchHandlerTranslate.h" line="161"/>
+      <location filename="../../DrawSketchHandlerSlot.h" line="193"/>
+      <location filename="../../DrawSketchHandlerArcSlot.h" line="219"/>
       <source>Tool execution aborted</source>
       <translation>Применение инструмента прервано</translation>
     </message>
@@ -5090,7 +5097,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../DrawSketchHandler.cpp" line="1542"/>
       <source>Autoconstraints cause redundancy. Removing them</source>
-      <translation>Автоограничения приводят к избыточности. Удалите их</translation>
+      <translation>Автоматические ограничения приводят к избыточности. Выполняется их удаление</translation>
     </message>
     <message>
       <location filename="../../DrawSketchDefaultHandler.h" line="761"/>
@@ -5188,7 +5195,7 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../CommandConstraints.cpp" line="4077"/>
       <source>Constrains contextually based on the selection. The type can be changed with the M key.</source>
-      <translation>Ограничения контекстно основываются на выделении. Тип можно изменить с помощью кнопки M.</translation>
+      <translation>Задаёт ограничение в зависимости от выбранной геометрии. Тип ограничения можно изменить клавишей M.</translation>
     </message>
   </context>
   <context>
@@ -5225,12 +5232,12 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="94"/>
       <source>Line edit 1</source>
-      <translation>Редактирование линии 1</translation>
+      <translation>Поле ввода 1</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="108"/>
       <source>Line edit 2</source>
-      <translation>Редактирование линии 2</translation>
+      <translation>Поле ввода 2</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="122"/>
@@ -5285,42 +5292,42 @@ The grid spacing changes if it becomes smaller than the specified pixel size.</s
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="333"/>
       <source>Checkbox 1 toolTip</source>
-      <translation>Чекбокс 1 подсказка</translation>
+      <translation>Подсказка к флажку 1</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="336"/>
       <source>Checkbox 1</source>
-      <translation>Чекбокс 1</translation>
+      <translation>Флажок 1</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="355"/>
       <source>Checkbox 2 toolTip</source>
-      <translation>Чекбокс 2 подсказка</translation>
+      <translation>Подсказка к флажку 2</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="358"/>
       <source>Checkbox 2</source>
-      <translation>Чекбокс 2</translation>
+      <translation>Флажок 2</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="377"/>
       <source>Checkbox 3 toolTip</source>
-      <translation>Чекбокс 3 подсказка</translation>
+      <translation>Подсказка к флажку 3</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="380"/>
       <source>Checkbox 3</source>
-      <translation>Чекбокс 3</translation>
+      <translation>Флажок 3</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="399"/>
       <source>Checkbox 4 toolTip</source>
-      <translation>Чекбокс 4 подсказка</translation>
+      <translation>Подсказка к флажку 4</translation>
     </message>
     <message>
       <location filename="../../SketcherToolDefaultWidget.ui" line="402"/>
       <source>Checkbox 4</source>
-      <translation>Чекбокс 4</translation>
+      <translation>Флажок 4</translation>
     </message>
   </context>
   <context>
@@ -5357,7 +5364,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../DrawSketchHandlerOffset.h" line="1210"/>
       <source>Adds a distance constraint with additional construction geometries that allows the distance to modify the entire offset geometry</source>
-      <translation>Добавляет ограничение расстояния с дополнительной вспомогательной геометрией, которое позволяет расстоянию изменять всю геометрию смещения</translation>
+      <translation>Добавляет ограничение расстояния и вспомогательную геометрию, позволяющие изменять весь эквидистантный контур одним размером</translation>
     </message>
   </context>
   <context>
@@ -5472,22 +5479,22 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="211"/>
       <source>Color of fully constrained normal geometry in edit mode</source>
-      <translation>Цвет полностью ограниченной нормальной геометрии в режиме редактирования</translation>
+      <translation>Цвет полностью ограниченной основной геометрии в режиме редактирования</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="237"/>
       <source>Color of normal geometry in edit mode</source>
-      <translation>Цвет нормальной геометрии в режиме редактирования</translation>
+      <translation>Цвет основной геометрии в режиме редактирования</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="257"/>
       <source>Line pattern of normal edges</source>
-      <translation>Шаблон линии нормальных рёбер</translation>
+      <translation>Тип линий основных рёбер</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="267"/>
       <source>Width of normal edges</source>
-      <translation>Ширина нормальных рёбер</translation>
+      <translation>Толщина линий основных рёбер</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="308"/>
@@ -5497,12 +5504,12 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="354"/>
       <source>Line pattern of construction edges</source>
-      <translation>Шаблон линии вспомогательных рёбер</translation>
+      <translation>Тип линий вспомогательных рёбер</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="364"/>
       <source>Width of construction edges</source>
-      <translation>Ширина вспомогательных рёбер</translation>
+      <translation>Толщина линий вспомогательных рёбер</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="392"/>
@@ -5522,12 +5529,12 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="451"/>
       <source>Line pattern of internal aligned edges</source>
-      <translation>Шаблон линии рёбер внутреннего выравнивания</translation>
+      <translation>Тип линий рёбер внутреннего выравнивания</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="461"/>
       <source>Width of internal aligned edges</source>
-      <translation>Ширина линии рёбер внутреннего выравнивания</translation>
+      <translation>Толщина линий рёбер внутреннего выравнивания</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="489"/>
@@ -5542,7 +5549,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="522"/>
       <source>Line pattern of external construction edges</source>
-      <translation>Шаблон линии внешних вспомогательных рёбер</translation>
+      <translation>Тип линий внешних вспомогательных рёбер</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="532"/>
@@ -5562,12 +5569,12 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="593"/>
       <source>Line pattern of external defining edges</source>
-      <translation>Шаблон линии рёбер внешней основной геометрии</translation>
+      <translation>Тип линий рёбер внешней основной геометрии</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="603"/>
       <source>Width of external defining edges</source>
-      <translation>Ширина рёбер внешней основной геометрии</translation>
+      <translation>Толщина линий рёбер внешней основной геометрии</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="637"/>
@@ -5592,7 +5599,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="716"/>
       <source>Color of arc and line helpers and also bspline polygon, comb...</source>
-      <translation>Цвет вспомогательных элементов дуг и линий, а также полигона B-сплайна, гребенки...</translation>
+      <translation>Цвет вспомогательных элементов дуг и отрезков, управляющей ломаной B-сплайна, эпюры кривизны и других элементов</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="736"/>
@@ -5602,7 +5609,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="746"/>
       <source>Width of information edges</source>
-      <translation>Ширина информационных ребер</translation>
+      <translation>Толщина линий информационных рёбер</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="774"/>
@@ -5617,22 +5624,22 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="810"/>
       <source>Sketcher axes</source>
-      <translation>Оси Sketcher</translation>
+      <translation>Оси эскиза</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="817"/>
       <source>Line pattern of sketcher axes</source>
-      <translation>Тип линий осей Sketcher</translation>
+      <translation>Тип линий осей эскиза</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="827"/>
       <source>Width of the sketcher axes</source>
-      <translation>Ширина осей Sketcher</translation>
+      <translation>Толщина линий осей эскиза</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="855"/>
       <source>Constraint Colors</source>
-      <translation>Цвета ограничения</translation>
+      <translation>Цвета ограничений</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="882"/>
@@ -5647,7 +5654,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="942"/>
       <source>Color of dimensional driving constraints in edit mode</source>
-      <translation>Цвет основных размерных ограничений в режиме редактирования</translation>
+      <translation>Цвет управляющих размерных ограничений в режиме редактирования</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="962"/>
@@ -5657,12 +5664,12 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="972"/>
       <source>Width of dimensional constraints in edit mode</source>
-      <translation>Ширина размерных ограничений в режиме редактирования</translation>
+      <translation>Толщина линий размерных ограничений в режиме редактирования</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="1033"/>
       <source>Reference constraints</source>
-      <translation>Вспомогательные ограничения</translation>
+      <translation>Справочные ограничения</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="1087"/>
@@ -5733,17 +5740,17 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="1006"/>
       <source>Constraint symbols</source>
-      <translation>Символы ограничения</translation>
+      <translation>Символы ограничений</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="1013"/>
       <source>Color of driving constraints in edit mode</source>
-      <translation>Цвет основных ограничений в режиме редактирования</translation>
+      <translation>Цвет управляющих ограничений в режиме редактирования</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="1040"/>
       <source>Color of reference constraints in edit mode</source>
-      <translation>Цвет вспомогательных ограничений в режиме редактирования</translation>
+      <translation>Цвет справочных ограничений в режиме редактирования</translation>
     </message>
     <message>
       <location filename="../../SketcherSettingsAppearance.ui" line="1060"/>
@@ -5883,7 +5890,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="951"/>
       <source>Periodic (F)</source>
-      <translation>Периодическая (F)</translation>
+      <translation>Периодический (F)</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="955"/>
@@ -5914,7 +5921,7 @@ Instead equal constraints are applied between the original objects and their cop
     <message>
       <location filename="../../DrawSketchHandlerTranslate.h" line="607"/>
       <source>Apply equal constraints</source>
-      <translation>Применить ограничения равности</translation>
+      <translation>Применить ограничения равенства</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerTranslate.h" line="611"/>
@@ -5939,12 +5946,12 @@ Instead equal constraints are applied between the original objects and their cop
   <context>
     <name>CmdSketcherEditSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="339"/>
+      <location filename="../../Command.cpp" line="372"/>
       <source>Edit Sketch</source>
       <translation>Редактировать эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="340"/>
+      <location filename="../../Command.cpp" line="373"/>
       <source>Opens the selected sketch for editing</source>
       <translation>Открывает выбранный эскиз для редактирования</translation>
     </message>
@@ -5952,12 +5959,12 @@ Instead equal constraints are applied between the original objects and their cop
   <context>
     <name>CmdSketcherLeaveSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="370"/>
+      <location filename="../../Command.cpp" line="403"/>
       <source>Leave Sketch</source>
       <translation>Закрыть редактор эскиза</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="371"/>
+      <location filename="../../Command.cpp" line="404"/>
       <source>Finishes editing the active sketch. Press Escape to exit.</source>
       <translation>Завершает редактирование активного эскиза. Нажмите Escape для выхода.</translation>
     </message>
@@ -5965,12 +5972,12 @@ Instead equal constraints are applied between the original objects and their cop
   <context>
     <name>CmdSketcherStopOperation</name>
     <message>
-      <location filename="../../Command.cpp" line="478"/>
+      <location filename="../../Command.cpp" line="511"/>
       <source>Stop Operation</source>
       <translation>Остановить операцию</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="479"/>
+      <location filename="../../Command.cpp" line="512"/>
       <source>Stops the active operation while in edit mode</source>
       <translation>Останавливает активную операцию в режиме редактирования</translation>
     </message>
@@ -5978,26 +5985,27 @@ Instead equal constraints are applied between the original objects and their cop
   <context>
     <name>CmdSketcherReorientSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="514"/>
+      <location filename="../../Command.cpp" line="547"/>
       <source>Reorient Sketch</source>
       <translation>Переориентировать эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="515"/>
+      <location filename="../../Command.cpp" line="548"/>
       <source>Places the selected sketch on one of the global coordinate planes.
 This will clear the AttachmentSupport property.</source>
-      <translation>Размещает выбранный эскиз на одной из глобальных координатных плоскостей. Это приведёт к очистке свойства ПоддержкаПрикрепления (AttachmentSupport).</translation>
+      <translation>Размещает выбранный эскиз на одной из глобальных координатных плоскостей.
+При этом значение свойства AttachmentSupport будет сброшено.</translation>
     </message>
   </context>
   <context>
     <name>CmdSketcherViewSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="876"/>
+      <location filename="../../Command.cpp" line="909"/>
       <source>Align View to Sketch</source>
       <translation>Выровнять вид по эскизу</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="877"/>
+      <location filename="../../Command.cpp" line="910"/>
       <source>Aligns the camera orientation perpendicular to the active sketch plane</source>
       <translation>Выравнивает ориентацию камеры перпендикулярно активной плоскости эскиза</translation>
     </message>
@@ -6005,12 +6013,12 @@ This will clear the AttachmentSupport property.</source>
   <context>
     <name>CmdSketcherViewSection</name>
     <message>
-      <location filename="../../Command.cpp" line="1422"/>
+      <location filename="../../Command.cpp" line="1455"/>
       <source>Toggle Section View</source>
       <translation>Переключить просмотр сечения</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1423"/>
+      <location filename="../../Command.cpp" line="1456"/>
       <source>Toggles between section view and full view</source>
       <translation>Переключает вид между видом сечения и полным видом</translation>
     </message>
@@ -6018,57 +6026,57 @@ This will clear the AttachmentSupport property.</source>
   <context>
     <name>SketcherGui::GridSpaceAction</name>
     <message>
-      <location filename="../../Command.cpp" line="1500"/>
+      <location filename="../../Command.cpp" line="1537"/>
       <source>Display grid</source>
       <translation>Показать сетку</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1501"/>
+      <location filename="../../Command.cpp" line="1539"/>
       <source>Toggles the visibility of the grid in the active sketch</source>
       <translation>Переключает видимость сетки в активном эскизе</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1504"/>
+      <location filename="../../Command.cpp" line="1542"/>
       <source>Grid auto-spacing</source>
       <translation>Автоматический шаг сетки</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1505"/>
+      <location filename="../../Command.cpp" line="1544"/>
       <source>Automatically adjusts the grid spacing based on the zoom level</source>
       <translation>Автоматически корректирует интервал сетки в зависимости от уровня масштаба</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1508"/>
+      <location filename="../../Command.cpp" line="1547"/>
       <source>Spacing</source>
       <translation>Интервал</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1509"/>
+      <location filename="../../Command.cpp" line="1548"/>
       <source>Distance between two subsequent grid lines</source>
       <translation>Расстояние между двумя соседними линиями сетки</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1511"/>
+      <location filename="../../Command.cpp" line="1550"/>
       <source>Snap to grid</source>
       <translation>Привязать к сетке</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1513"/>
+      <location filename="../../Command.cpp" line="1552"/>
       <source>New points will snap to the nearest grid line.
-Points must be set closer than a fifth of the grid spacing to a grid line to snap.</source>
-      <translation>Новые точки будут привязаны к ближайшей линии сетки.
-Чтобы точки привязались, они должны быть установлены ближе, чем на одну пятую расстояния между линиями сетки.</translation>
+Points must be set closer than a fifth of the grid spacing to snap.</source>
+      <translation type="unfinished">New points will snap to the nearest grid line.
+Points must be set closer than a fifth of the grid spacing to snap.</translation>
     </message>
   </context>
   <context>
     <name>CmdSketcherGrid</name>
     <message>
-      <location filename="../../Command.cpp" line="1638"/>
+      <location filename="../../Command.cpp" line="1664"/>
       <source>Toggle Grid</source>
       <translation>Переключить сетку</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1640"/>
+      <location filename="../../Command.cpp" line="1666"/>
       <source>Toggles the grid display in the active sketch</source>
       <translation>Переключает отображение сетки в активном эскизе</translation>
     </message>
@@ -6076,22 +6084,22 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
   <context>
     <name>SketcherGui::SnapSpaceAction</name>
     <message>
-      <location filename="../../Command.cpp" line="1745"/>
+      <location filename="../../Command.cpp" line="1794"/>
       <source>Snap to objects</source>
       <translation>Привязка к объектам</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1746"/>
+      <location filename="../../Command.cpp" line="1796"/>
       <source>New points will snap to the currently preselected object. It will also snap to the middle of lines and arcs.</source>
-      <translation>Новые точки будут привязываться к текущему выбранному объекту. Они также будут привязываться к середине линий и дуг.</translation>
+      <translation>Привязывает новые точки к объекту предварительного выбора, а также к серединам отрезков и дуг.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1750"/>
+      <location filename="../../Command.cpp" line="1800"/>
       <source>Snap angle</source>
       <translation>Угол привязки</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1752"/>
+      <location filename="../../Command.cpp" line="1802"/>
       <source>Angular step for tools that use 'Snap at angle'. Hold Ctrl to enable 'Snap at angle'. The angle starts from the positive X axis of the sketch.</source>
       <translation>Угловой шаг для инструментов, использующих функцию "Угловая привязка". Удерживайте клавишу Ctrl, чтобы включить функцию "Угловая привязка". Угол отсчитывается от положительной оси X эскиза.</translation>
     </message>
@@ -6099,12 +6107,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
   <context>
     <name>CmdSketcherSnap</name>
     <message>
-      <location filename="../../Command.cpp" line="1838"/>
+      <location filename="../../Command.cpp" line="1876"/>
       <source>Toggle Snap</source>
       <translation>Переключить привязку</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1840"/>
+      <location filename="../../Command.cpp" line="1878"/>
       <source>Toggles snapping</source>
       <translation>Включает/выключает режим привязки</translation>
     </message>
@@ -6112,27 +6120,27 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
   <context>
     <name>SketcherGui::RenderingOrderAction</name>
     <message>
-      <location filename="../../Command.cpp" line="1947"/>
+      <location filename="../../Command.cpp" line="1995"/>
       <source>Normal geometry</source>
       <translation>Основная геометрия</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1949"/>
+      <location filename="../../Command.cpp" line="1997"/>
       <source>Construction geometry</source>
       <translation>Вспомогательная геометрия</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1951"/>
+      <location filename="../../Command.cpp" line="1999"/>
       <source>External geometry</source>
       <translation>Внешняя геометрия</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1954"/>
+      <location filename="../../Command.cpp" line="2001"/>
       <source>Unknown geometry</source>
       <translation>Неизвестная геометрия</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1995"/>
+      <location filename="../../Command.cpp" line="2034"/>
       <source>Rendering order</source>
       <translation>Порядок отрисовки</translation>
     </message>
@@ -6140,14 +6148,14 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
   <context>
     <name>CmdRenderingOrder</name>
     <message>
-      <location filename="../../Command.cpp" line="2080"/>
+      <location filename="../../Command.cpp" line="2108"/>
       <source>Rendering Order</source>
       <translation>Порядок отрисовки</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2081"/>
+      <location filename="../../Command.cpp" line="2109"/>
       <source>Reorders items in the rendering order</source>
-      <translation>Упорядочивает элементы в последовательности рендеринга</translation>
+      <translation>Изменяет порядок отрисовки элементов</translation>
     </message>
   </context>
   <context>
@@ -6160,7 +6168,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandAlterGeometry.cpp" line="104"/>
       <source>Toggles between defining geometry and construction geometry modes</source>
-      <translation>Переключение между режимами основной и вспомогательной геометрией</translation>
+      <translation>Переключает режимы основной и вспомогательной геометрии</translation>
     </message>
   </context>
   <context>
@@ -6199,7 +6207,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="4448"/>
       <source>Constrains the selected elements either horizontally or vertically, based on their closest alignment</source>
-      <translation>Ограничивает выбранные элементы по горизонтали или вертикали в зависимости от их ближайшего выравнивания</translation>
+      <translation>Задаёт горизонтальность или вертикальность выбранных элементов в зависимости от того, к какому направлению они ближе</translation>
     </message>
   </context>
   <context>
@@ -6264,7 +6272,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5058"/>
       <source>Constrains the selected elements to be coincident</source>
-      <translation>Ограничивает выбранные элементы как совпадающие</translation>
+      <translation>Задаёт совпадение выбранных элементов</translation>
     </message>
   </context>
   <context>
@@ -6277,7 +6285,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5827"/>
       <source>Constrains the selected elements to be coincident</source>
-      <translation>Ограничивает выбранные элементы как совпадающие</translation>
+      <translation>Задаёт совпадение выбранных элементов</translation>
     </message>
   </context>
   <context>
@@ -6290,7 +6298,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5877"/>
       <source>Constrains the selected point onto the selected object</source>
-      <translation>Ограничивает выбранную точку как лежащую на выбранном объекте</translation>
+      <translation>Задаёт принадлежность выбранной точки выбранному объекту</translation>
     </message>
   </context>
   <context>
@@ -6303,7 +6311,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="5929"/>
       <source>Constrains the vertical distance between two points, or from a point to the origin if one is selected</source>
-      <translation>Ограничивает расстояние между двумя точками или от точки до начала координат, если таковая выбрана</translation>
+      <translation>Задаёт вертикальное расстояние между двумя точками или от точки до начала координат, если выбрана одна точка</translation>
     </message>
   </context>
   <context>
@@ -6368,7 +6376,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="7639"/>
       <source>Constrains the selected elements to be tangent or collinear</source>
-      <translation>Ограничивает выбранные элементы касательно или коллинеарно (на общей прямой) друг другу</translation>
+      <translation>Задаёт касательность или коллинеарность выбранных элементов</translation>
     </message>
   </context>
   <context>
@@ -6381,7 +6389,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="8818"/>
       <source>Constrains the radius of the selected circle or arc</source>
-      <translation>Ограничивает радиус выделенного круга или дуги</translation>
+      <translation>Задаёт радиус выбранной окружности или дуги</translation>
     </message>
   </context>
   <context>
@@ -6394,7 +6402,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="8869"/>
       <source>Constrains the diameter of the selected circle or arc</source>
-      <translation>Ограничивает диаметр выделенного круга или дуги</translation>
+      <translation>Задаёт диаметр выбранной окружности или дуги</translation>
     </message>
   </context>
   <context>
@@ -6407,7 +6415,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="8920"/>
       <source>Constrains the radius of the selected arc or the diameter of the selected circle</source>
-      <translation>Ограничивает радиус выделенной дуги или диаметр выделенного круга</translation>
+      <translation>Задаёт радиус выбранной дуги или диаметр выбранной окружности</translation>
     </message>
   </context>
   <context>
@@ -6433,7 +6441,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="9522"/>
       <source>Constrains the selected edges or circles to be equal</source>
-      <translation>Ограничивает выбранные рёбра/линии или окружности, как равными друг другу</translation>
+      <translation>Задаёт равенство выбранных рёбер или окружностей</translation>
     </message>
   </context>
   <context>
@@ -6446,7 +6454,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="9747"/>
       <source>Constrains the selected elements to be symmetric</source>
-      <translation>Ограничивает выбранные элементы как симметричными</translation>
+      <translation>Задаёт симметрию выбранных элементов</translation>
     </message>
   </context>
   <context>
@@ -6472,7 +6480,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="10593"/>
       <source>Edits the value of a dimensional constraint</source>
-      <translation>Изменяет значение размерных ограничений</translation>
+      <translation>Изменяет значение размерного ограничения</translation>
     </message>
   </context>
   <context>
@@ -6480,12 +6488,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandConstraints.cpp" line="10646"/>
       <source>Toggle Driving/Reference Constraints</source>
-      <translation>Переключить ограничения в основные/вспомогательные</translation>
+      <translation>Переключить управляющие/справочные ограничения</translation>
     </message>
     <message>
       <location filename="../../CommandConstraints.cpp" line="10647"/>
       <source>Toggles between driving and reference mode of the selected constraints and commands</source>
-      <translation>Переключает выбранные ограничения и команды между основным/вспомогательным режимами</translation>
+      <translation>Переключает режим выбранных ограничений и команд между управляющим и справочным</translation>
     </message>
   </context>
   <context>
@@ -6576,7 +6584,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="362"/>
       <source>Creates an arc defined by a center point and an end point</source>
-      <translation>Создаёт дугу, задаваемую из центральной точкой и конечными точками</translation>
+      <translation>Создаёт дугу по центральной и конечной точкам</translation>
     </message>
   </context>
   <context>
@@ -6641,7 +6649,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="523"/>
       <source>Creates a conic</source>
-      <translation>Создаёт коническую фигуру</translation>
+      <translation>Создаёт коническое сечение</translation>
     </message>
   </context>
   <context>
@@ -6649,7 +6657,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="589"/>
       <source>Circle From Center</source>
-      <translation>Круг из центра</translation>
+      <translation>Окружность по центру</translation>
     </message>
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="590"/>
@@ -6662,7 +6670,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="620"/>
       <source>Circle From 3 Points</source>
-      <translation>Круг по 3 точкам</translation>
+      <translation>Окружность по 3 точкам</translation>
     </message>
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="621"/>
@@ -6680,7 +6688,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="661"/>
       <source>Creates an ellipse from a center and rim point</source>
-      <translation>Создаёт эллипс из центра и точки на ребре</translation>
+      <translation>Создаёт эллипс по центру и точке на контуре</translation>
     </message>
   </context>
   <context>
@@ -6758,7 +6766,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="906"/>
       <source>Creates a regular polygon from a center and corner point</source>
-      <translation>Создаёт правильный многоугольник по центру и одному углу</translation>
+      <translation>Создаёт правильный многоугольник по центру и вершине</translation>
     </message>
   </context>
   <context>
@@ -6901,7 +6909,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1322"/>
       <source>Creates a B-spline curve defined by control points</source>
-      <translation>Создаёт кривую B-сплайна, определяемую контрольными точками</translation>
+      <translation>Создаёт B-сплайн по управляющим точкам</translation>
     </message>
   </context>
   <context>
@@ -6914,7 +6922,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1432"/>
       <source>Creates a B-spline curve defined by control points</source>
-      <translation>Создаёт кривую B-сплайна, определяемую контрольными точками</translation>
+      <translation>Создаёт B-сплайн по управляющим точкам</translation>
     </message>
   </context>
   <context>
@@ -6922,12 +6930,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1471"/>
       <source>Periodic B-Spline</source>
-      <translation>Замкнутый В-сплайн</translation>
+      <translation>Периодический B-сплайн</translation>
     </message>
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1472"/>
       <source>Creates a periodic B-spline curve defined by control points</source>
-      <translation>Создаёт замкнутый B-сплайн по контрольным точкам</translation>
+      <translation>Создаёт периодический B-сплайн по управляющим точкам</translation>
     </message>
   </context>
   <context>
@@ -6940,7 +6948,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1511"/>
       <source>Creates a B-spline from knots, i.e. from interpolation</source>
-      <translation>Создаёт B-сплайн по узлам, то есть по результатам интерполяции</translation>
+      <translation>Создаёт B-сплайн интерполяцией по узлам</translation>
     </message>
   </context>
   <context>
@@ -6948,12 +6956,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1547"/>
       <source>Periodic B-Spline From Knots</source>
-      <translation>Замкнутый B-сплайн по узлам</translation>
+      <translation>Периодический B-сплайн по узлам</translation>
     </message>
     <message>
       <location filename="../../CommandCreateGeo.cpp" line="1548"/>
       <source>Creates a periodic B-spline defined by knots using interpolation</source>
-      <translation>Создаёт замкнутый B-сплайн, по узлам и с помощью интерполяции</translation>
+      <translation>Создаёт периодический B-сплайн интерполяцией по узлам</translation>
     </message>
   </context>
   <context>
@@ -7143,12 +7151,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="96"/>
       <source>Toggle B-Spline Control Polygon</source>
-      <translation>Полигон управления B-сплайном</translation>
+      <translation>Управляющая ломаная B-сплайна</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="97"/>
       <source>Toggles the visibility of the control polygons for all B-splines</source>
-      <translation>Переключает видимость полигона управления для всех B-сплайнов</translation>
+      <translation>Переключает видимость управляющих ломаных всех B-сплайнов</translation>
     </message>
   </context>
   <context>
@@ -7182,12 +7190,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="183"/>
       <source>Toggle B-Spline Control Point Weight</source>
-      <translation>Вес контрольной точки B-сплайна</translation>
+      <translation>Вес управляющей точки B-сплайна</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="184"/>
       <source>Toggles the visibility of control point weights for all B-splines</source>
-      <translation>Переключает отображение весовых коэффициентов контрольных точек для всех B-сплайнов</translation>
+      <translation>Переключает отображение весов управляющих точек всех B-сплайнов</translation>
     </message>
   </context>
   <context>
@@ -7195,7 +7203,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="212"/>
       <source>Toggle B-Spline Information Layer</source>
-      <translation>Переключить информационный слой B- сплайна</translation>
+      <translation>Переключить информационный слой B-сплайнов</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="213"/>
@@ -7270,7 +7278,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
       <location filename="../../CommandSketcherOverlay.cpp" line="375"/>
       <location filename="../../CommandSketcherOverlay.cpp" line="381"/>
       <source>Toggles the visibility of the control point weight for all B-splines</source>
-      <translation>Переключает видимость весовых коэффициентов контрольных точек для всех B-сплайнов</translation>
+      <translation>Переключает видимость весов управляющих точек всех B-сплайнов</translation>
     </message>
   </context>
   <context>
@@ -7278,12 +7286,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="404"/>
       <source>Toggle Circular Helper for Arcs</source>
-      <translation>Переключить круговой помощник для дуг</translation>
+      <translation>Переключить вспомогательные окружности дуг</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherOverlay.cpp" line="405"/>
       <source>Toggles the visibility of the circular helpers for all arcs</source>
-      <translation>Переключает видимость подсказывающих кругов для всех дуг</translation>
+      <translation>Переключает видимость вспомогательных окружностей всех дуг</translation>
     </message>
   </context>
   <context>
@@ -7408,7 +7416,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="765"/>
       <source>Select Partially Redundant Constraints</source>
-      <translation>Выбрать частичные избыточные ограничения</translation>
+      <translation>Выбрать частично избыточные ограничения</translation>
     </message>
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="766"/>
@@ -7452,7 +7460,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../CommandSketcherTools.cpp" line="1006"/>
       <source>Selects geometrical elements where the solver still detects unconstrained degrees of freedom</source>
-      <translation>Выбирает геометрические элементы, где решатель всё ещё обнаруживает неограниченные степени свободы</translation>
+      <translation>Выбирает геометрические элементы, для которых решатель обнаруживает оставшиеся степени свободы</translation>
     </message>
   </context>
   <context>
@@ -7577,7 +7585,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerArc.h" line="97"/>
       <source>%1 switch mode</source>
-      <translation>Режим переключения %1</translation>
+      <translation>%1 сменить режим</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerArc.h" line="106"/>
@@ -7689,7 +7697,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerArcSlot.h" line="101"/>
       <source>%1 switch mode</source>
-      <translation>Режим переключения %1</translation>
+      <translation>%1 сменить режим</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerArcSlot.h" line="108"/>
@@ -7704,7 +7712,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerArcSlot.h" line="120"/>
       <source>%1 pick slot angle</source>
-      <translation>%1 укажите угол наклона паза</translation>
+      <translation>%1 укажите угол дуги паза</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerArcSlot.h" line="126"/>
@@ -7727,7 +7735,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="429"/>
       <source>%1 switch to control points</source>
-      <translation>%1 переключить на контрольные точки</translation>
+      <translation>%1 переключить на управляющие точки</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="433"/>
@@ -7742,7 +7750,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="443"/>
       <source>%1 pick first control point</source>
-      <translation>%1 укажите первую контрольную точку</translation>
+      <translation>%1 укажите первую управляющую точку</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="451"/>
@@ -7764,7 +7772,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="432"/>
       <source>%1 toggle periodic</source>
-      <translation>%1 переключить на замкнутый</translation>
+      <translation>%1 переключить периодичность</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="521"/>
@@ -7777,7 +7785,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerCircle.h" line="87"/>
       <source>%1 switch mode</source>
-      <translation>Режим переключения %1</translation>
+      <translation>%1 сменить режим</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerCircle.h" line="96"/>
@@ -7807,7 +7815,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerCircle.h" line="326"/>
       <source>Circle Parameters</source>
-      <translation>Параметры круга</translation>
+      <translation>Параметры окружности</translation>
     </message>
   </context>
   <context>
@@ -7815,7 +7823,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerEllipse.h" line="93"/>
       <source>%1 switch mode</source>
-      <translation>Режим переключения %1</translation>
+      <translation>%1 сменить режим</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerEllipse.h" line="102"/>
@@ -7825,7 +7833,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerEllipse.h" line="108"/>
       <source>%1 pick axis endpoint</source>
-      <translation>%1 укажите осевую конечную точку</translation>
+      <translation>%1 укажите конечную точку оси</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerEllipse.h" line="114"/>
@@ -7897,7 +7905,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerFillet.h" line="434"/>
       <source>%1 switch mode</source>
-      <translation>Режим переключения %1</translation>
+      <translation>%1 сменить режим</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerFillet.h" line="436"/>
@@ -7925,12 +7933,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerLine.h" line="226"/>
       <source>Line Parameters</source>
-      <translation>Параметры линии</translation>
+      <translation>Параметры отрезка</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerLine.h" line="293"/>
       <source>%1 switch mode</source>
-      <translation>Режим переключения %1</translation>
+      <translation>%1 сменить режим</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerLine.h" line="302"/>
@@ -8003,7 +8011,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerPolygon.h" line="289"/>
       <source>%1 pick polygon center</source>
-      <translation>%1 укажите центр полигона</translation>
+      <translation>%1 укажите центр многоугольника</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerPolygon.h" line="290"/>
@@ -8014,12 +8022,12 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerPolygon.h" line="295"/>
       <source>%1 pick rotation and size</source>
-      <translation>%1 укажите разворот и размер</translation>
+      <translation>%1 укажите угол поворота и размер</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerPolygon.h" line="296"/>
       <source>%1 confirm</source>
-      <translation>%1 подтверждение</translation>
+      <translation>%1 подтвердить</translation>
     </message>
   </context>
   <context>
@@ -8213,13 +8221,13 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
       <location filename="../../DrawSketchHandlerTranslate.h" line="532"/>
       <source>%1 set translation vector</source>
       <comment>Sketcher Translate: hint</comment>
-      <translation>%1 задайте вектор трансформации</translation>
+      <translation>%1 задайте вектор переноса</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerTranslate.h" line="539"/>
       <source>%1 set second translation vector</source>
       <comment>Sketcher Translate: hint</comment>
-      <translation>%1 задайте второй вектор трансформации</translation>
+      <translation>%1 задайте второй вектор переноса</translation>
     </message>
   </context>
   <context>
@@ -8254,7 +8262,7 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="944"/>
       <source>From control points</source>
-      <translation>Из контрольных точек</translation>
+      <translation>По управляющим точкам</translation>
     </message>
     <message>
       <location filename="../../DrawSketchHandlerBSpline.h" line="945"/>
@@ -8309,215 +8317,6 @@ Points must be set closer than a fifth of the grid spacing to a grid line to sna
       <location filename="../../EditTextDialog.ui" line="51"/>
       <source>Width</source>
       <translation>Ширина</translation>
-    </message>
-  </context>
-  <context>
-    <name>SketcherGui::EditTextDialog</name>
-    <message>
-      <location filename="../../EditTextDialog.cpp" line="73"/>
-      <source>Font not found</source>
-      <translation>Шрифт не найден</translation>
-    </message>
-    <message>
-      <location filename="../../EditTextDialog.cpp" line="74"/>
-      <source>The original font '%1' is not found on your system. A default font has been selected.</source>
-      <translation>Исходный шрифт '%1' не найден в вашей системе. Выбран шрифт по умолчанию.</translation>
-    </message>
-  </context>
-  <context>
-    <name>ToolWidgetManager_p4</name>
-    <message>
-      <location filename="../../DrawSketchHandlerBSpline.h" line="994"/>
-      <source>Degree</source>
-      <translation>Градусы</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerPolygon.h" line="342"/>
-      <source>Sides</source>
-      <translation>Стороны</translation>
-    </message>
-  </context>
-  <context>
-    <name>SketcherGui::DrawSketchHandlerDimension</name>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2664"/>
-      <location filename="../../CommandConstraints.cpp" line="2669"/>
-      <location filename="../../CommandConstraints.cpp" line="2675"/>
-      <location filename="../../CommandConstraints.cpp" line="2690"/>
-      <location filename="../../CommandConstraints.cpp" line="2713"/>
-      <location filename="../../CommandConstraints.cpp" line="2732"/>
-      <source>%1 switch to distance</source>
-      <translation>%1 переключить на расстояние</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2665"/>
-      <source>%1 switch to lock</source>
-      <translation>%1 переключить на блокировку</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2670"/>
-      <location filename="../../CommandConstraints.cpp" line="2680"/>
-      <location filename="../../CommandConstraints.cpp" line="2697"/>
-      <location filename="../../CommandConstraints.cpp" line="2813"/>
-      <source>%1 switch to horizontal</source>
-      <translation>%1 переключить на горизонталь</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2671"/>
-      <location filename="../../CommandConstraints.cpp" line="2681"/>
-      <location filename="../../CommandConstraints.cpp" line="2698"/>
-      <location filename="../../CommandConstraints.cpp" line="2814"/>
-      <source>%1 switch to vertical</source>
-      <translation>%1 переключить на вертикаль</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2676"/>
-      <location filename="../../CommandConstraints.cpp" line="2682"/>
-      <location filename="../../CommandConstraints.cpp" line="2689"/>
-      <source>%1 switch to symmetry</source>
-      <translation>%1 переключить на симметрию</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2696"/>
-      <source>%1 switch to length</source>
-      <translation>%1 переключить на длину</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2699"/>
-      <source>%1 switch to block</source>
-      <translation>%1 переключить на блок</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2704"/>
-      <source>%1 switch to equal length</source>
-      <translation>%1 переключить на равенство длин</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2715"/>
-      <location filename="../../CommandConstraints.cpp" line="2749"/>
-      <source>%1 switch to equal radius</source>
-      <translation>%1 переключить на равенство радиусов</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2735"/>
-      <source>%1 switch to angle</source>
-      <translation>%1 переключить на угол</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2752"/>
-      <source>%1 switch to concentric distance</source>
-      <translation>%1 переключить на концентрическое расстояние</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2764"/>
-      <location filename="../../CommandConstraints.cpp" line="2774"/>
-      <source>%1 switch to arc angle</source>
-      <translation>%1 переключить на угол дуги</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2765"/>
-      <location filename="../../CommandConstraints.cpp" line="2775"/>
-      <source>%1 switch to arc length</source>
-      <translation>%1 переключить на длину дуги</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2792"/>
-      <source>%1 switch to weight</source>
-      <translation>%1 переключить на вес</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2805"/>
-      <source>%1 switch to radius</source>
-      <translation>%1 переключить на радиус</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="2808"/>
-      <source>%1 switch to diameter</source>
-      <translation>%1 переключить на диаметр</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdSketcherConstrainGroup</name>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="10355"/>
-      <source>Group Constraint</source>
-      <translation>Групповое ограничение</translation>
-    </message>
-    <message>
-      <location filename="../../CommandConstraints.cpp" line="10356"/>
-      <source>Constrains the selected geometries together as a single entity.The position and size of the grouped geometries can be defined by constraining the construction line that is generated.Constraints applied to grouped edges are ignored as long as the Group constraint is here.</source>
-      <translation>Ограничивает выбранную геометрию вместе как единое целое. Положение и размер сгруппированной геометрии можно определить, ограничивая создаваемую вспомогательную линию. Ограничения, применяемые к сгруппированным ребрам, игнорируются, пока присутствует групповое ограничение.</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdSketcherCreatePolylineLegacy</name>
-    <message>
-      <location filename="../../CommandCreateGeo.cpp" line="227"/>
-      <source>Polyline</source>
-      <translation>Полилиния</translation>
-    </message>
-    <message>
-      <location filename="../../CommandCreateGeo.cpp" line="228"/>
-      <source>Creates a continuous polyline. Press the 'M' key to switch segment modes</source>
-      <translation>Создаёт непрерывную полилинию. Нажмите кнопку "M", чтобы переключиться между режимами построения сегментов</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdSketcherCreateText</name>
-    <message>
-      <location filename="../../CommandCreateGeo.cpp" line="1393"/>
-      <source>Text</source>
-      <translation>Текст</translation>
-    </message>
-    <message>
-      <location filename="../../CommandCreateGeo.cpp" line="1394"/>
-      <source>Creates text geometries controlled by a Text constraint.
-To Edit: Double-click the Text constraint to change the text content and font.
-To Position/Size: Apply constraints to the group's construction line.
-Note: While the Text constraint is active, any constraints applied directly to the text geometries will be ignored.
-</source>
-      <translation>Создает геометрию текста, управляемую ограничением Text.
-Для редактирования: дважды щелкните ограничение Text, чтобы изменить содержимое и шрифт текста.
-Для позиционирования/размера: примените ограничения к вспомогательной линии группы.
-Примечание: пока активно ограничение Text, любые ограничения, применяемые непосредственно к геометрии текста, будут игнорироваться.</translation>
-    </message>
-  </context>
-  <context>
-    <name>Gui</name>
-    <message>
-      <location filename="../../DrawSketchHandlerCarbonCopy.h" line="284"/>
-      <source>%1 pick sketch to copy</source>
-      <comment>Sketcher CarbonCopy: hint</comment>
-      <translation>%1 укажите копируемый эскиз</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskSketcherTool_c2_translate</name>
-    <message>
-      <location filename="../../DrawSketchHandlerTranslate.h" line="621"/>
-      <source>Symmetric</source>
-      <translation>Симметрично</translation>
-    </message>
-    <message>
-      <location filename="../../DrawSketchHandlerTranslate.h" line="625"/>
-      <source>Distribute the elements symmetrically around the original position.</source>
-      <translation>Распределить элементы симметрично относительно исходного положения.</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskSketcherTool_p3_translate</name>
-    <message>
-      <location filename="../../DrawSketchHandlerTranslate.h" line="654"/>
-      <source>Elements</source>
-      <translation>Элементы</translation>
-    </message>
-  </context>
-  <context>
-    <name>TaskSketcherTool_p5_translate</name>
-    <message>
-      <location filename="../../DrawSketchHandlerTranslate.h" line="658"/>
-      <source>Rows</source>
-      <translation>Строки</translation>
     </message>
   </context>
   <context>
@@ -8585,29 +8384,16 @@ Note: While the Text constraint is active, any constraints applied directly to t
     </message>
   </context>
   <context>
-    <name>CmdSketcherCancelSketch</name>
+    <name>ToolWidgetManager_p4</name>
     <message>
-      <location filename="../../Command.cpp" line="410"/>
-      <source>Cancel Editing</source>
-      <translation>Отменить редактирование</translation>
+      <location filename="../../DrawSketchHandlerBSpline.h" line="994"/>
+      <source>Degree</source>
+      <translation>Градусы</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="411"/>
-      <source>Leaves 'edit' mode and reverts any changes</source>
-      <translation>Выходит из режима 'редактирования' и отменяет все изменения</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdSketcherLeaveGroup</name>
-    <message>
-      <location filename="../../Command.cpp" line="455"/>
-      <source>Leave</source>
-      <translation>Выйти</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="456"/>
-      <source>Leaves the sketch editing mode</source>
-      <translation>Выходит из режима редактирования эскиза</translation>
+      <location filename="../../DrawSketchHandlerPolygon.h" line="342"/>
+      <source>Sides</source>
+      <translation>Стороны</translation>
     </message>
   </context>
   <context>
@@ -8632,6 +8418,15 @@ Note: While the Text constraint is active, any constraints applied directly to t
     </message>
   </context>
   <context>
+    <name>Gui</name>
+    <message>
+      <location filename="../../DrawSketchHandlerCarbonCopy.h" line="284"/>
+      <source>%1 pick sketch to copy</source>
+      <comment>Sketcher CarbonCopy: hint</comment>
+      <translation>%1 укажите копируемый эскиз</translation>
+    </message>
+  </context>
+  <context>
     <name>TaskSketcherTool_c1_trimming</name>
     <message>
       <location filename="../../DrawSketchHandlerTrimming.h" line="282"/>
@@ -8642,6 +8437,118 @@ Note: While the Text constraint is active, any constraints applied directly to t
       <location filename="../../DrawSketchHandlerTrimming.h" line="286"/>
       <source>Include axes as trim boundaries</source>
       <translation>Использовать оси в качестве границ обрезки</translation>
+    </message>
+  </context>
+  <context>
+    <name>SketcherGui::DrawSketchHandlerDimension</name>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2664"/>
+      <location filename="../../CommandConstraints.cpp" line="2669"/>
+      <location filename="../../CommandConstraints.cpp" line="2675"/>
+      <location filename="../../CommandConstraints.cpp" line="2690"/>
+      <location filename="../../CommandConstraints.cpp" line="2713"/>
+      <location filename="../../CommandConstraints.cpp" line="2732"/>
+      <source>%1 switch to distance</source>
+      <translation>%1 переключить на расстояние</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2665"/>
+      <source>%1 switch to lock</source>
+      <translation>%1 переключить на блокировку</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2670"/>
+      <location filename="../../CommandConstraints.cpp" line="2680"/>
+      <location filename="../../CommandConstraints.cpp" line="2697"/>
+      <location filename="../../CommandConstraints.cpp" line="2813"/>
+      <source>%1 switch to horizontal</source>
+      <translation>%1 переключить на горизонталь</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2671"/>
+      <location filename="../../CommandConstraints.cpp" line="2681"/>
+      <location filename="../../CommandConstraints.cpp" line="2698"/>
+      <location filename="../../CommandConstraints.cpp" line="2814"/>
+      <source>%1 switch to vertical</source>
+      <translation>%1 переключить на вертикаль</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2676"/>
+      <location filename="../../CommandConstraints.cpp" line="2682"/>
+      <location filename="../../CommandConstraints.cpp" line="2689"/>
+      <source>%1 switch to symmetry</source>
+      <translation>%1 переключить на симметрию</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2696"/>
+      <source>%1 switch to length</source>
+      <translation>%1 переключить на длину</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2699"/>
+      <source>%1 switch to block</source>
+      <translation>%1 переключить на блокировку геометрии</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2704"/>
+      <source>%1 switch to equal length</source>
+      <translation>%1 переключить на равенство длин</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2715"/>
+      <location filename="../../CommandConstraints.cpp" line="2749"/>
+      <source>%1 switch to equal radius</source>
+      <translation>%1 переключить на равенство радиусов</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2735"/>
+      <source>%1 switch to angle</source>
+      <translation>%1 переключить на угол</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2752"/>
+      <source>%1 switch to concentric distance</source>
+      <translation>%1 переключить на концентрическое расстояние</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2764"/>
+      <location filename="../../CommandConstraints.cpp" line="2774"/>
+      <source>%1 switch to arc angle</source>
+      <translation>%1 переключить на угол дуги</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2765"/>
+      <location filename="../../CommandConstraints.cpp" line="2775"/>
+      <source>%1 switch to arc length</source>
+      <translation>%1 переключить на длину дуги</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2792"/>
+      <source>%1 switch to weight</source>
+      <translation>%1 переключить на вес</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2805"/>
+      <source>%1 switch to radius</source>
+      <translation>%1 переключить на радиус</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="2808"/>
+      <source>%1 switch to diameter</source>
+      <translation>%1 переключить на диаметр</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdSketcherConstrainGroup</name>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="10355"/>
+      <source>Group Constraint</source>
+      <translation>Групповое ограничение</translation>
+    </message>
+    <message>
+      <location filename="../../CommandConstraints.cpp" line="10356"/>
+      <source>Constrains the selected geometries together as a single entity.The position and size of the grouped geometries can be defined by constraining the construction line that is generated.Constraints applied to grouped edges are ignored as long as the Group constraint is here.</source>
+      <translation>Объединяет выбранную геометрию в единый элемент. Положение и размер группы задаются ограничениями создаваемой вспомогательной линии. Ограничения сгруппированных рёбер игнорируются, пока действует групповое ограничение.</translation>
     </message>
   </context>
   <context>
@@ -8668,6 +8575,108 @@ Note: While the Text constraint is active, any constraints applied directly to t
       <location filename="../../DrawSketchHandlerText.h" line="375"/>
       <source>Font</source>
       <translation>Шрифт</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskSketcherTool_c2_translate</name>
+    <message>
+      <location filename="../../DrawSketchHandlerTranslate.h" line="621"/>
+      <source>Symmetric</source>
+      <translation>Симметрично</translation>
+    </message>
+    <message>
+      <location filename="../../DrawSketchHandlerTranslate.h" line="625"/>
+      <source>Distribute the elements symmetrically around the original position.</source>
+      <translation>Распределить элементы симметрично относительно исходного положения.</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskSketcherTool_p3_translate</name>
+    <message>
+      <location filename="../../DrawSketchHandlerTranslate.h" line="654"/>
+      <source>Elements</source>
+      <translation>Элементы</translation>
+    </message>
+  </context>
+  <context>
+    <name>TaskSketcherTool_p5_translate</name>
+    <message>
+      <location filename="../../DrawSketchHandlerTranslate.h" line="658"/>
+      <source>Rows</source>
+      <translation>Строки</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdSketcherCreatePolylineLegacy</name>
+    <message>
+      <location filename="../../CommandCreateGeo.cpp" line="227"/>
+      <source>Polyline</source>
+      <translation>Полилиния</translation>
+    </message>
+    <message>
+      <location filename="../../CommandCreateGeo.cpp" line="228"/>
+      <source>Creates a continuous polyline. Press the 'M' key to switch segment modes</source>
+      <translation>Создаёт непрерывную полилинию. Нажмите кнопку "M", чтобы переключиться между режимами построения сегментов</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdSketcherCreateText</name>
+    <message>
+      <location filename="../../CommandCreateGeo.cpp" line="1393"/>
+      <source>Text</source>
+      <translation>Текст</translation>
+    </message>
+    <message>
+      <location filename="../../CommandCreateGeo.cpp" line="1394"/>
+      <source>Creates text geometries controlled by a Text constraint.
+To Edit: Double-click the Text constraint to change the text content and font.
+To Position/Size: Apply constraints to the group's construction line.
+Note: While the Text constraint is active, any constraints applied directly to the text geometries will be ignored.
+</source>
+      <translation>Создаёт геометрию текста, управляемую ограничением Text.
+Редактирование: дважды щёлкните по ограничению Text, чтобы изменить содержимое и шрифт текста.
+Положение и размер: задайте ограничения для вспомогательной линии группы.
+Примечание: пока ограничение Text активно, ограничения, заданные непосредственно для геометрии текста, игнорируются.
+</translation>
+    </message>
+  </context>
+  <context>
+    <name>SketcherGui::EditTextDialog</name>
+    <message>
+      <location filename="../../EditTextDialog.cpp" line="73"/>
+      <source>Font not found</source>
+      <translation>Шрифт не найден</translation>
+    </message>
+    <message>
+      <location filename="../../EditTextDialog.cpp" line="74"/>
+      <source>The original font '%1' is not found on your system. A default font has been selected.</source>
+      <translation>Исходный шрифт '%1' не найден в вашей системе. Выбран шрифт по умолчанию.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdSketcherCancelSketch</name>
+    <message>
+      <location filename="../../Command.cpp" line="443"/>
+      <source>Cancel Editing</source>
+      <translation>Отменить редактирование</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="444"/>
+      <source>Leaves 'edit' mode and reverts any changes</source>
+      <translation>Выходит из режима 'редактирования' и отменяет все изменения</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdSketcherLeaveGroup</name>
+    <message>
+      <location filename="../../Command.cpp" line="488"/>
+      <source>Leave</source>
+      <translation>Выйти</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="489"/>
+      <source>Leaves the sketch editing mode</source>
+      <translation>Выходит из режима редактирования эскиза</translation>
     </message>
   </context>
 </TS>

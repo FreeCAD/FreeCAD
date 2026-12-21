@@ -88,12 +88,12 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../../InvoluteGearFeature.py" line="108"/>
       <source>Number of gear teeth</source>
-      <translation>Число зубов передачи</translation>
+      <translation>Число зубьев зубчатого колеса</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.py" line="120"/>
       <source>Pressure angle of gear teeth</source>
-      <translation>Угол давления зубьев передачи</translation>
+      <translation>Угол зацепления</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.py" line="114"/>
@@ -128,41 +128,41 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../../InvoluteGearFeature.py" line="173"/>
       <source>The distance by which the reference profile is shifted outwards, normalized by the module.</source>
-      <translation>Расстояние, на которое эталонный профиль сдвинут наружу, нормализуется модулем.</translation>
+      <translation>Расстояние, на которое исходный профиль смещён наружу, нормированное по модулю.</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignAdditiveHelix</name>
     <message>
-      <location filename="../../Command.cpp" line="1715"/>
+      <location filename="../../Command.cpp" line="1725"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1716"/>
+      <location filename="../../Command.cpp" line="1726"/>
       <source>Additive Helix</source>
       <translation>Выдавить спираль</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1717"/>
+      <location filename="../../Command.cpp" line="1727"/>
       <source>Sweeps the selected sketch or profile along a helix and adds it to the body</source>
-      <translation>Перемещает выбранный эскиз или профиль по винтовой линии и добавляет его к телу</translation>
+      <translation>Протягивает выбранный эскиз или профиль вдоль винтовой линии и добавляет результат к телу</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignAdditiveLoft</name>
     <message>
-      <location filename="../../Command.cpp" line="1617"/>
+      <location filename="../../Command.cpp" line="1627"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1618"/>
+      <location filename="../../Command.cpp" line="1628"/>
       <source>Additive Loft</source>
       <translation>Выдавить по сечениям</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1619"/>
+      <location filename="../../Command.cpp" line="1629"/>
       <source>Lofts the selected sketch or profile through one or more sections and adds it to the body</source>
       <translation>Перемещает выбранный эскиз или профиль через одно или несколько сечений и добавляет получившийся трёхмерный объект к телу</translation>
     </message>
@@ -170,17 +170,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignAdditivePipe</name>
     <message>
-      <location filename="../../Command.cpp" line="1517"/>
+      <location filename="../../Command.cpp" line="1527"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1518"/>
+      <location filename="../../Command.cpp" line="1528"/>
       <source>Additive Pipe</source>
       <translation>Выдавить по траектории</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1519"/>
+      <location filename="../../Command.cpp" line="1529"/>
       <source>Sweeps the selected sketch or profile along a path and adds it to the body</source>
       <translation>Перемещает выбранный эскиз или профиль вдоль траектории и добавляет получившийся трёхмерный объект к телу</translation>
     </message>
@@ -188,17 +188,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignBody</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="109"/>
+      <location filename="../../CommandBody.cpp" line="110"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="110"/>
+      <location filename="../../CommandBody.cpp" line="111"/>
       <source>New Body</source>
       <translation>Новое тело</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="111"/>
+      <location filename="../../CommandBody.cpp" line="112"/>
       <source>Creates a new body and activates it</source>
       <translation>Создаёт новое тело и делает его активным</translation>
     </message>
@@ -206,35 +206,35 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignBoolean</name>
     <message>
-      <location filename="../../Command.cpp" line="2872"/>
+      <location filename="../../Command.cpp" line="2882"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2873"/>
+      <location filename="../../Command.cpp" line="2883"/>
       <source>Boolean Operation</source>
       <translation>Булева операция</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2874"/>
+      <location filename="../../Command.cpp" line="2884"/>
       <source>Applies boolean operations with the selected objects and the active body</source>
-      <translation>Применяет логические (булевы) операции с выбранными объектами и активным телом</translation>
+      <translation>Выполняет булевы операции над выбранными объектами и активным телом</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignCS</name>
     <message>
-      <location filename="../../Command.cpp" line="306"/>
+      <location filename="../../Command.cpp" line="307"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="307"/>
+      <location filename="../../Command.cpp" line="308"/>
       <source>Local Coordinate System</source>
       <translation>Локальная система координат </translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="308"/>
+      <location filename="../../Command.cpp" line="309"/>
       <source>Creates a new local coordinate system</source>
       <translation>Создаёт новую локальную систему координат</translation>
     </message>
@@ -242,17 +242,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignChamfer</name>
     <message>
-      <location filename="../../Command.cpp" line="2043"/>
+      <location filename="../../Command.cpp" line="2053"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2044"/>
+      <location filename="../../Command.cpp" line="2054"/>
       <source>Chamfer</source>
       <translation>Фаска</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2045"/>
+      <location filename="../../Command.cpp" line="2055"/>
       <source>Applies a chamfer to the selected edges or faces</source>
       <translation>Формирует фаски на выбранных рёбрах или гранях</translation>
     </message>
@@ -260,17 +260,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignClone</name>
     <message>
-      <location filename="../../Command.cpp" line="522"/>
+      <location filename="../../Command.cpp" line="523"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="523"/>
+      <location filename="../../Command.cpp" line="524"/>
       <source>Clone</source>
       <translation>Клонировать</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="524"/>
+      <location filename="../../Command.cpp" line="525"/>
       <source>Copies a solid object parametrically as the base feature of a new body</source>
       <translation>Параметрически копирует твёрдотельный объект в качестве базового элемента нового тела</translation>
     </message>
@@ -278,17 +278,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignDraft</name>
     <message>
-      <location filename="../../Command.cpp" line="2160"/>
+      <location filename="../../Command.cpp" line="2170"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2161"/>
+      <location filename="../../Command.cpp" line="2171"/>
       <source>Draft</source>
       <translation>Уклон</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2162"/>
+      <location filename="../../Command.cpp" line="2172"/>
       <source>Applies a draft to the selected faces</source>
       <translation>Создаёт уклон на выбранных гранях</translation>
     </message>
@@ -296,17 +296,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignDuplicateSelection</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="756"/>
+      <location filename="../../CommandBody.cpp" line="768"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="757"/>
+      <location filename="../../CommandBody.cpp" line="769"/>
       <source>Duplicate &amp;Object</source>
-      <translation>Дублировать объект</translation>
+      <translation>Дублировать &amp;объект</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="758"/>
+      <location filename="../../CommandBody.cpp" line="770"/>
       <source>Duplicates the selected object and adds it to the active body</source>
       <translation>Дублирует выбранный объект и добавляет его в активное тело</translation>
     </message>
@@ -314,17 +314,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignFillet</name>
     <message>
-      <location filename="../../Command.cpp" line="2015"/>
+      <location filename="../../Command.cpp" line="2025"/>
       <source>PartDesign</source>
       <translation>Деталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2016"/>
+      <location filename="../../Command.cpp" line="2026"/>
       <source>Fillet</source>
       <translation>Скругление</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2017"/>
+      <location filename="../../Command.cpp" line="2027"/>
       <source>Applies a fillet to the selected edges or faces</source>
       <translation>Скругляет выбранные рёбра или грани</translation>
     </message>
@@ -332,17 +332,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignGroove</name>
     <message>
-      <location filename="../../Command.cpp" line="1447"/>
+      <location filename="../../Command.cpp" line="1457"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1448"/>
+      <location filename="../../Command.cpp" line="1458"/>
       <source>Groove</source>
       <translation>Проточка</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1449"/>
+      <location filename="../../Command.cpp" line="1459"/>
       <source>Revolves the sketch or profile around a line or axis and removes it from the body</source>
       <translation>Поворачивает эскиз или профиль вокруг линии или оси и вырезает результат из тела</translation>
     </message>
@@ -350,17 +350,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignHole</name>
     <message>
-      <location filename="../../Command.cpp" line="1340"/>
+      <location filename="../../Command.cpp" line="1350"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1341"/>
+      <location filename="../../Command.cpp" line="1351"/>
       <source>Hole</source>
       <translation>Отверстие</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1343"/>
+      <location filename="../../Command.cpp" line="1353"/>
       <source>Creates holes in the active body at the center points of circles or arcs of the selected sketch or profile</source>
       <translation>Создаёт отверстия в активном теле в центральных точках окружностей или дуг выбранного эскиза или профиля</translation>
     </message>
@@ -368,17 +368,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignLine</name>
     <message>
-      <location filename="../../Command.cpp" line="246"/>
+      <location filename="../../Command.cpp" line="247"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="247"/>
+      <location filename="../../Command.cpp" line="248"/>
       <source>Datum Line</source>
       <translation>Опорная линия</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="248"/>
+      <location filename="../../Command.cpp" line="249"/>
       <source>Creates a new datum line</source>
       <translation>Создаёт новую опорную линию</translation>
     </message>
@@ -386,35 +386,35 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignLinearPattern</name>
     <message>
-      <location filename="../../Command.cpp" line="2415"/>
+      <location filename="../../Command.cpp" line="2425"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2416"/>
+      <location filename="../../Command.cpp" line="2426"/>
       <source>Linear Pattern</source>
-      <translation>Линейный шаблон</translation>
+      <translation>Линейный массив</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2417"/>
+      <location filename="../../Command.cpp" line="2427"/>
       <source>Duplicates the selected features or the active body in a linear pattern</source>
-      <translation>Дублирует выбранные объекты или активное тело по линейному шаблону</translation>
+      <translation>Создаёт линейный массив выбранных операций или активного тела</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignMigrate</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="391"/>
+      <location filename="../../CommandBody.cpp" line="403"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="392"/>
+      <location filename="../../CommandBody.cpp" line="404"/>
       <source>Migrate</source>
       <translation>Миграция</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="393"/>
+      <location filename="../../CommandBody.cpp" line="405"/>
       <source>Migrates the document to the modern Part Design workflow</source>
       <translation>Переносит документ в современный рабочий процесс Проектирования Детали</translation>
     </message>
@@ -422,35 +422,35 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignMirrored</name>
     <message>
-      <location filename="../../Command.cpp" line="2358"/>
+      <location filename="../../Command.cpp" line="2368"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2359"/>
+      <location filename="../../Command.cpp" line="2369"/>
       <source>Mirror</source>
       <translation>Отразить</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2360"/>
+      <location filename="../../Command.cpp" line="2370"/>
       <source>Mirrors the selected features or active body</source>
-      <translation>Отражает зеркально выбранные операции с телом или само активное тело</translation>
+      <translation>Зеркально отражает выбранные элементы или активное тело</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignMoveFeature</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="824"/>
+      <location filename="../../CommandBody.cpp" line="836"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="825"/>
+      <location filename="../../CommandBody.cpp" line="837"/>
       <source>Move Object To…</source>
       <translation>Переместить объект в…</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="826"/>
+      <location filename="../../CommandBody.cpp" line="838"/>
       <source>Moves the selected object to another body</source>
       <translation>Перемещает выделенный объект в другое тело</translation>
     </message>
@@ -458,17 +458,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignMoveFeatureInTree</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="1021"/>
+      <location filename="../../CommandBody.cpp" line="1033"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1022"/>
+      <location filename="../../CommandBody.cpp" line="1034"/>
       <source>Move Feature After…</source>
       <translation>Переместить операцию после…</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1023"/>
+      <location filename="../../CommandBody.cpp" line="1035"/>
       <source>Moves the selected feature after another feature in the same body</source>
       <translation>Перемещает выбранную операцию после другой операцию в том же теле</translation>
     </message>
@@ -476,17 +476,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignMoveTip</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="657"/>
+      <location filename="../../CommandBody.cpp" line="669"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="658"/>
+      <location filename="../../CommandBody.cpp" line="670"/>
       <source>Set Tip</source>
       <translation>Установить точку завершения расчёта тела</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="659"/>
+      <location filename="../../CommandBody.cpp" line="671"/>
       <source>Moves the tip of the body to the selected feature</source>
       <translation>Перемещает точку завершения расчёта тела на выбранную операцию</translation>
     </message>
@@ -494,35 +494,35 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignMultiTransform</name>
     <message>
-      <location filename="../../Command.cpp" line="2741"/>
+      <location filename="../../Command.cpp" line="2751"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2742"/>
+      <location filename="../../Command.cpp" line="2752"/>
       <source>Multi-Transform</source>
       <translation>Множественное преобразование</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2743"/>
+      <location filename="../../Command.cpp" line="2753"/>
       <source>Applies multiple transformations to the selected features or active body</source>
-      <translation>Одновременно применяет несколько преобразований к выбранным операциям с телом или самим активным телом</translation>
+      <translation>Применяет несколько преобразований к выбранным операциям или активному телу</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignNewSketch</name>
     <message>
-      <location filename="../../Command.cpp" line="612"/>
+      <location filename="../../Command.cpp" line="613"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="613"/>
+      <location filename="../../Command.cpp" line="614"/>
       <source>New Sketch</source>
       <translation>Создать эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="614"/>
+      <location filename="../../Command.cpp" line="615"/>
       <source>Creates a new sketch</source>
       <translation>Создаёт новый эскиз</translation>
     </message>
@@ -530,17 +530,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignPad</name>
     <message>
-      <location filename="../../Command.cpp" line="1282"/>
+      <location filename="../../Command.cpp" line="1292"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1283"/>
+      <location filename="../../Command.cpp" line="1293"/>
       <source>Pad</source>
       <translation>Выдавливание</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1284"/>
+      <location filename="../../Command.cpp" line="1294"/>
       <source>Extrudes the selected sketch or profile and adds it to the body</source>
       <translation>Выдавливает выбранный эскиз или профиль и добавляет результат к телу</translation>
     </message>
@@ -548,17 +548,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignPlane</name>
     <message>
-      <location filename="../../Command.cpp" line="216"/>
+      <location filename="../../Command.cpp" line="217"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="217"/>
+      <location filename="../../Command.cpp" line="218"/>
       <source>Datum Plane</source>
       <translation>Опорная плоскость</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="218"/>
+      <location filename="../../Command.cpp" line="219"/>
       <source>Creates a new datum plane</source>
       <translation>Создаёт новую опорную плоскость</translation>
     </message>
@@ -566,17 +566,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignPocket</name>
     <message>
-      <location filename="../../Command.cpp" line="1311"/>
+      <location filename="../../Command.cpp" line="1321"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1312"/>
+      <location filename="../../Command.cpp" line="1322"/>
       <source>Pocket</source>
       <translation>Вырезание</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1313"/>
+      <location filename="../../Command.cpp" line="1323"/>
       <source>Extrudes the selected sketch or profile and removes it from the body</source>
       <translation>Выдавливает выбранный эскиз или профиль и вырезает результат из тела</translation>
     </message>
@@ -584,17 +584,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignPoint</name>
     <message>
-      <location filename="../../Command.cpp" line="276"/>
+      <location filename="../../Command.cpp" line="277"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="277"/>
+      <location filename="../../Command.cpp" line="278"/>
       <source>Datum Point</source>
       <translation>Опорная точка</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="278"/>
+      <location filename="../../Command.cpp" line="279"/>
       <source>Creates a new datum point</source>
       <translation>Создаёт новую опорную точку</translation>
     </message>
@@ -602,35 +602,35 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignPolarPattern</name>
     <message>
-      <location filename="../../Command.cpp" line="2636"/>
+      <location filename="../../Command.cpp" line="2646"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2637"/>
+      <location filename="../../Command.cpp" line="2647"/>
       <source>Polar Pattern</source>
-      <translation>Круговой шаблон</translation>
+      <translation>Круговой массив</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2638"/>
+      <location filename="../../Command.cpp" line="2648"/>
       <source>Duplicates the selected features or the active body in a circular pattern</source>
-      <translation>Дублирует выбранные объекты или активное тело по круговому шаблону</translation>
+      <translation>Создаёт круговой массив выбранных операций или активного тела</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignRevolution</name>
     <message>
-      <location filename="../../Command.cpp" line="1385"/>
+      <location filename="../../Command.cpp" line="1395"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1386"/>
+      <location filename="../../Command.cpp" line="1396"/>
       <source>Revolve</source>
       <translation>Вращение</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1387"/>
+      <location filename="../../Command.cpp" line="1397"/>
       <source>Revolves the selected sketch or profile around a line or axis and adds it to the body</source>
       <translation>Проворачивает выбранный эскиз или профиль вокруг линии или оси и добавляет результат к телу</translation>
     </message>
@@ -638,17 +638,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignScaled</name>
     <message>
-      <location filename="../../Command.cpp" line="2698"/>
+      <location filename="../../Command.cpp" line="2708"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2699"/>
+      <location filename="../../Command.cpp" line="2709"/>
       <source>Scale</source>
       <translation>Масштабировать</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2700"/>
+      <location filename="../../Command.cpp" line="2710"/>
       <source>Scales the selected features or the active body</source>
       <translation>Масштабирует выбранные операции с телом или само активное тело</translation>
     </message>
@@ -656,17 +656,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignShapeBinder</name>
     <message>
-      <location filename="../../Command.cpp" line="340"/>
+      <location filename="../../Command.cpp" line="341"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="341"/>
+      <location filename="../../Command.cpp" line="342"/>
       <source>Shape Binder</source>
       <translation>Связующая форма</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="342"/>
+      <location filename="../../Command.cpp" line="343"/>
       <source>Creates a new shape binder</source>
       <translation>Создаёт новую связующую форму</translation>
     </message>
@@ -674,17 +674,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignSubShapeBinder</name>
     <message>
-      <location filename="../../Command.cpp" line="410"/>
+      <location filename="../../Command.cpp" line="411"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="411"/>
+      <location filename="../../Command.cpp" line="412"/>
       <source>Sub-Shape Binder</source>
       <translation>Подобъектная связующая форма</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="412"/>
+      <location filename="../../Command.cpp" line="413"/>
       <source>Creates a reference to geometry from one or more objects, allowing it to be used inside or outside a body. It tracks relative placements, supports multiple geometry types (solids, faces, edges, vertices), and can work with objects in the same or external documents.</source>
       <translation>Создаёт геометрически привязанную форму к одному или нескольким объектам, позволяя использовать эту форму внутри или вне тела. Отслеживает относительное расположение, поддерживает несколько типов геометрии (тела, грани, рёбра, вершины) и может работать с объектами в том же или внешних документах.</translation>
     </message>
@@ -692,35 +692,35 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignSubtractiveHelix</name>
     <message>
-      <location filename="../../Command.cpp" line="1799"/>
+      <location filename="../../Command.cpp" line="1809"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1800"/>
+      <location filename="../../Command.cpp" line="1810"/>
       <source>Subtractive Helix</source>
       <translation>Вырезать спираль</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1801"/>
+      <location filename="../../Command.cpp" line="1811"/>
       <source>Sweeps the selected sketch or profile along a helix and removes it from the body</source>
-      <translation>Перемещает выбранный эскиз или профиль по спирали и вырезает результат из тела</translation>
+      <translation>Протягивает выбранный эскиз или профиль вдоль винтовой линии и вычитает результат из тела</translation>
     </message>
   </context>
   <context>
     <name>CmdPartDesignSubtractiveLoft</name>
     <message>
-      <location filename="../../Command.cpp" line="1667"/>
+      <location filename="../../Command.cpp" line="1677"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1668"/>
+      <location filename="../../Command.cpp" line="1678"/>
       <source>Subtractive Loft</source>
       <translation>Вырезать по сечениям</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1670"/>
+      <location filename="../../Command.cpp" line="1680"/>
       <source>Lofts the selected sketch or profile through one or more sections and removes it from the body</source>
       <translation>Перемещает выбранный эскиз или профиль через одно или несколько сечений и удаляет получившийся трёхмерный объект из тела</translation>
     </message>
@@ -728,17 +728,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignSubtractivePipe</name>
     <message>
-      <location filename="../../Command.cpp" line="1567"/>
+      <location filename="../../Command.cpp" line="1577"/>
       <source>PartDesign</source>
       <translation>Проектирование детали</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1568"/>
+      <location filename="../../Command.cpp" line="1578"/>
       <source>Subtractive Pipe</source>
       <translation>Вырезать по траектории</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1569"/>
+      <location filename="../../Command.cpp" line="1579"/>
       <source>Sweeps the selected sketch or profile along a path and removes it from the body</source>
       <translation>Перемещает выбранный эскиз или профиль вдоль траектории и вырезает получившийся трёхмерный объект из тела</translation>
     </message>
@@ -746,17 +746,17 @@ so that self intersection is avoided.</source>
   <context>
     <name>CmdPartDesignThickness</name>
     <message>
-      <location filename="../../Command.cpp" line="2230"/>
+      <location filename="../../Command.cpp" line="2240"/>
       <source>PartDesign</source>
       <translation>ПроектнаяДеталь</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2231"/>
+      <location filename="../../Command.cpp" line="2241"/>
       <source>Thickness</source>
       <translation>Оболочка</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2232"/>
+      <location filename="../../Command.cpp" line="2242"/>
       <source>Applies thickness and removes the selected faces</source>
       <translation>Придаёт толщину стенкам и удаляет выбранные грани</translation>
     </message>
@@ -771,52 +771,52 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="77"/>
       <source>Additive Primitive</source>
-      <translation>Аддитивный Примитив</translation>
+      <translation>Добавляемый примитив</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="78"/>
       <source>Creates an additive primitive</source>
-      <translation>Создать аддитивный примитив</translation>
+      <translation>Создаёт добавляемый примитив</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="215"/>
       <source>Additive Box</source>
-      <translation>Выдавить Блок</translation>
+      <translation>Добавить параллелепипед</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="224"/>
       <source>Additive Cylinder</source>
-      <translation>Выдавить Цилиндр</translation>
+      <translation>Добавить цилиндр</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="233"/>
       <source>Additive Sphere</source>
-      <translation>Выдавить Сферу</translation>
+      <translation>Добавить сферу</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="242"/>
       <source>Additive Cone</source>
-      <translation>Выдавить Конус</translation>
+      <translation>Добавить конус</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="248"/>
       <source>Additive Ellipsoid</source>
-      <translation>Выдавить Эллипсоид</translation>
+      <translation>Добавить эллипсоид</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="254"/>
       <source>Additive Torus</source>
-      <translation>Выдавить Тор</translation>
+      <translation>Добавить тор</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="260"/>
       <source>Additive Prism</source>
-      <translation>Выдавить Призму</translation>
+      <translation>Добавить призму</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="266"/>
       <source>Additive Wedge</source>
-      <translation>Выдавить Клин</translation>
+      <translation>Добавить клин</translation>
     </message>
   </context>
   <context>
@@ -829,83 +829,83 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="285"/>
       <source>Subtractive Primitive</source>
-      <translation>Субтрактивный Примитив</translation>
+      <translation>Вычитаемый примитив</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="286"/>
       <source>Creates a subtractive primitive</source>
-      <translation>Создать субтрактивный примитив</translation>
+      <translation>Создаёт вычитаемый примитив</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="400"/>
       <source>Subtractive Box</source>
-      <translation>Вырезать Блок</translation>
+      <translation>Вырезать параллелепипед</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="409"/>
       <source>Subtractive Cylinder</source>
-      <translation>Вырезать Цилиндр</translation>
+      <translation>Вырезать цилиндр</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="418"/>
       <source>Subtractive Sphere</source>
-      <translation>Вырезать Сферу</translation>
+      <translation>Вырезать сферу</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="427"/>
       <source>Subtractive Cone</source>
-      <translation>Вырезать Конус</translation>
+      <translation>Вырезать конус</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="433"/>
       <source>Subtractive Ellipsoid</source>
-      <translation>Вырезать Эллипсоид</translation>
+      <translation>Вырезать эллипсоид</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="439"/>
       <source>Subtractive Torus</source>
-      <translation>Вырезать Тор</translation>
+      <translation>Вырезать тор</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="445"/>
       <source>Subtractive Prism</source>
-      <translation>Вырезать Призму</translation>
+      <translation>Вырезать призму</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="451"/>
       <source>Subtractive Wedge</source>
-      <translation>Вырезать Клин</translation>
+      <translation>Вырезать клин</translation>
     </message>
   </context>
   <context>
     <name>Command</name>
     <message>
-      <location filename="../../Command.cpp" line="362"/>
+      <location filename="../../Command.cpp" line="363"/>
       <source>Edit Shape Binder</source>
       <translation>Редактировать связующую форму</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="373"/>
+      <location filename="../../Command.cpp" line="374"/>
       <source>Create Shape Binder</source>
       <translation>Создать связующую форму</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="472"/>
+      <location filename="../../Command.cpp" line="473"/>
       <source>Create Sub-Shape Binder</source>
-      <translation>Создать под-объектную связующую форму</translation>
+      <translation>Создать подобъектную связующую форму</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="542"/>
+      <location filename="../../Command.cpp" line="543"/>
       <source>Create Clone</source>
       <translation>Клонировать</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1166"/>
+      <location filename="../../Command.cpp" line="1176"/>
       <source>Make Copy</source>
       <translation>Сделать копию</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2796"/>
+      <location filename="../../Command.cpp" line="2806"/>
       <source>Convert to Multi-Transform feature</source>
       <translation>Преобразовать в элемент множественного преобразования</translation>
     </message>
@@ -926,38 +926,38 @@ so that self intersection is avoided.</source>
       <translation>Создать эскиз</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2893"/>
+      <location filename="../../Command.cpp" line="2903"/>
       <source>Create Boolean</source>
       <translation>Булева операция</translation>
     </message>
     <message>
+      <location filename="../../CommandBody.cpp" line="226"/>
       <location filename="../../DlgActiveBody.cpp" line="102"/>
-      <location filename="../../CommandBody.cpp" line="225"/>
       <source>Add a Body</source>
       <translation>Добавить тело</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="528"/>
+      <location filename="../../CommandBody.cpp" line="540"/>
       <source>Migrate legacy Part Design features to bodies</source>
       <translation>Перенести устаревшие элементы Проектной Детали в тела</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="770"/>
+      <location filename="../../CommandBody.cpp" line="782"/>
       <source>Duplicate a Part Design object</source>
       <translation>Дублировать объект ПроектнойДетали</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1115"/>
+      <location filename="../../CommandBody.cpp" line="1127"/>
       <source>Move a feature inside body</source>
       <translation>Переместить операцию внутрь тела</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="724"/>
+      <location filename="../../CommandBody.cpp" line="736"/>
       <source>Move tip to selected feature</source>
       <translation>Переместить точку окончания расчёта тела к выбранной операции</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="929"/>
+      <location filename="../../CommandBody.cpp" line="941"/>
       <source>Move an object</source>
       <translation>Переместить объект</translation>
     </message>
@@ -979,17 +979,17 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="438"/>
       <source>Circular Pattern</source>
-      <translation>Радиальный паттерн</translation>
+      <translation>Круговой массив</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="477"/>
       <source>Path Pattern</source>
-      <translation type="unfinished">Path Pattern</translation>
+      <translation>Паттерн вдоль траектории</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="501"/>
       <source>Point Pattern</source>
-      <translation type="unfinished">Point Pattern</translation>
+      <translation>Паттерн по точкам</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="523"/>
@@ -1032,7 +1032,7 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../Workbench.cpp" line="61"/>
       <source>Start Part</source>
-      <translation type="unfinished">Start Part</translation>
+      <translation>Начать деталь</translation>
     </message>
   </context>
   <context>
@@ -1040,7 +1040,7 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="14"/>
       <source>Involute Parameter</source>
-      <translation>Параметры эвольвенты</translation>
+      <translation>Параметры эвольвентного зацепления</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="20"/>
@@ -1055,7 +1055,7 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="84"/>
       <source>Pressure angle</source>
-      <translation>Угол давления</translation>
+      <translation>Угол зацепления</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="125"/>
@@ -1077,27 +1077,27 @@ so that self intersection is avoided.</source>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="152"/>
       <source>External gear</source>
-      <translation>Внешнее зацепление</translation>
+      <translation>Колесо с внешними зубьями</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="179"/>
       <source>Addendum coefficient</source>
-      <translation>Коэффициент Аддендум (головки зуба)</translation>
+      <translation>Коэффициент высоты головки зуба</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="199"/>
       <source>Dedendum coefficient</source>
-      <translation>Коэффициент Дедендум (ножки зуба)</translation>
+      <translation>Коэффициент высоты ножки зуба</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="219"/>
       <source>Root fillet coefficient</source>
-      <translation>Коэффициент корневого скругления</translation>
+      <translation>Коэффициент радиуса галтели у ножки зуба</translation>
     </message>
     <message>
       <location filename="../../../InvoluteGearFeature.ui" line="239"/>
       <source>Profile shift coefficient</source>
-      <translation>Коэффициент сдвига профиля</translation>
+      <translation>Коэффициент смещения исходного контура</translation>
     </message>
   </context>
   <context>
@@ -1263,7 +1263,7 @@ If zero, it is equal to Radius2</source>
       <location filename="../../TaskPrimitiveParameters.ui" line="1234"/>
       <location filename="../../TaskPrimitiveParameters.ui" line="2313"/>
       <source>Circumradius</source>
-      <translation>Описанный радиус</translation>
+      <translation>Радиус описанной окружности</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.ui" line="1353"/>
@@ -1473,12 +1473,12 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="100"/>
       <source>Subtractive Box Parameters</source>
-      <translation>Параметры вычитаемого куба</translation>
+      <translation>Параметры вычитаемого параллелепипеда</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="101"/>
       <source>Additive Box Parameters</source>
-      <translation>Параметры добавляемого куба</translation>
+      <translation>Параметры добавляемого параллелепипеда</translation>
     </message>
     <message>
       <location filename="../../TaskPrimitiveParameters.cpp" line="103"/>
@@ -1763,12 +1763,12 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskDressUpParameters.cpp" line="609"/>
       <source>Add All Edges</source>
-      <translation>Применить для всех рёбер</translation>
+      <translation>Добавить все рёбра</translation>
     </message>
     <message>
       <location filename="../../TaskDressUpParameters.cpp" line="615"/>
       <source>Adds all edges to the list box (only when in add selection mode)</source>
-      <translation>Добавляет все рёбра в список (только в режиме добавления выделения)</translation>
+      <translation>Добавляет все рёбра в список (только в режиме добавления к выбору)</translation>
     </message>
     <message>
       <location filename="../../TaskDressUpParameters.cpp" line="624"/>
@@ -1819,12 +1819,12 @@ If zero, it is equal to Radius2</source>
       <location filename="../../TaskExtrudeParameters.cpp" line="226"/>
       <location filename="../../TaskExtrudeParameters.cpp" line="1180"/>
       <source>No start reference selected</source>
-      <translation>Не выбрана начальная ссылка</translation>
+      <translation>Не выбран начальный опорный элемент</translation>
     </message>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="69"/>
       <source>Offset from the profile or selected start reference</source>
-      <translation>Смещение от профиля или выбранной начальной ссылки</translation>
+      <translation>Смещение от профиля или выбранного начального опорного элемента</translation>
     </message>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="773"/>
@@ -1834,7 +1834,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="776"/>
       <source>Face normal</source>
-      <translation>Нормально грани</translation>
+      <translation>Вдоль нормали к грани</translation>
     </message>
     <message>
       <location filename="../../TaskExtrudeParameters.cpp" line="784"/>
@@ -2103,12 +2103,12 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskHelixParameters.ui" line="179"/>
       <source>Turns</source>
-      <translation>Витков</translation>
+      <translation>Число витков</translation>
     </message>
     <message>
       <location filename="../../TaskHelixParameters.ui" line="203"/>
       <source>Cone angle</source>
-      <translation>Угол конусности</translation>
+      <translation>Угол конуса</translation>
     </message>
     <message>
       <location filename="../../TaskHelixParameters.ui" line="233"/>
@@ -2206,57 +2206,57 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="76"/>
       <source>ISO metric regular</source>
-      <translation>Метрическая стандартная ISO</translation>
+      <translation>Метрическая резьба ISO с крупным шагом</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="77"/>
       <source>ISO metric fine</source>
-      <translation>Метрическая прецизионная ISO</translation>
+      <translation>Метрическая резьба ISO с мелким шагом</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="78"/>
       <source>UTS coarse</source>
-      <translation>UTS грубая</translation>
+      <translation>Резьба UTS с крупным шагом (UNC)</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="79"/>
       <source>UTS fine</source>
-      <translation>UTS точная</translation>
+      <translation>Резьба UTS с мелким шагом (UNF)</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="80"/>
       <source>UTS extra fine</source>
-      <translation>UTS прецизионная</translation>
+      <translation>Резьба UTS с особо мелким шагом (UNEF)</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="81"/>
       <source>ANSI pipes</source>
-      <translation>ANSI трубная</translation>
+      <translation>Трубная резьба ANSI</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="82"/>
       <source>ISO/BSP pipes</source>
-      <translation>ISO/BSP трубная</translation>
+      <translation>Трубная резьба ISO/BSP</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="83"/>
       <source>BSW whitworth</source>
-      <translation>BSW Уитворта</translation>
+      <translation>Резьба Уитворта BSW</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="84"/>
       <source>BSF whitworth fine</source>
-      <translation>BSF Уитворта с мелким шагом</translation>
+      <translation>Резьба Уитворта BSF с мелким шагом</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="85"/>
       <source>ISO tyre valves</source>
-      <translation>ISO шинные клапаны</translation>
+      <translation>Резьба шинных вентилей ISO</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="203"/>
       <source>Offset from the profile or selected start reference</source>
-      <translation>Смещение от профиля или выбранной начальной ссылки</translation>
+      <translation>Смещение от профиля или выбранного начального опорного элемента</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="711"/>
@@ -2277,49 +2277,49 @@ If zero, it is equal to Radius2</source>
       <location filename="../../TaskHoleParameters.cpp" line="718"/>
       <location filename="../../TaskHoleParameters.cpp" line="1139"/>
       <source>No start reference selected</source>
-      <translation>Не выбрана начальная ссылка</translation>
+      <translation>Не выбран начальный опорный элемент</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="781"/>
       <source>Medium</source>
       <comment>Distance between thread crest and hole wall, use ISO-273 nomenclature or equivalent if possible</comment>
-      <translation>Среднее</translation>
+      <translation>Средний зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="785"/>
       <source>Fine</source>
       <comment>Distance between thread crest and hole wall, use ISO-273 nomenclature or equivalent if possible</comment>
-      <translation>Точно</translation>
+      <translation>Малый зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="789"/>
       <source>Coarse</source>
       <comment>Distance between thread crest and hole wall, use ISO-273 nomenclature or equivalent if possible</comment>
-      <translation>Грубо</translation>
+      <translation>Большой зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="795"/>
       <source>Normal</source>
       <comment>Distance between thread crest and hole wall, use ASME B18.2.8 nomenclature or equivalent if possible</comment>
-      <translation>Нормальное</translation>
+      <translation>Нормальный зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="799"/>
       <source>Close</source>
       <comment>Distance between thread crest and hole wall, use ASME B18.2.8 nomenclature or equivalent if possible</comment>
-      <translation>Закрыть</translation>
+      <translation>Малый зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="803"/>
       <source>Loose</source>
       <comment>Distance between thread crest and hole wall, use ASME B18.2.8 nomenclature or equivalent if possible</comment>
-      <translation>Свободный</translation>
+      <translation>Большой зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="807"/>
       <source>Normal</source>
       <comment>Distance between thread crest and hole wall</comment>
-      <translation>Основная</translation>
+      <translation>Нормальный зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.cpp" line="808"/>
@@ -2331,7 +2331,7 @@ If zero, it is equal to Radius2</source>
       <location filename="../../TaskHoleParameters.cpp" line="809"/>
       <source>Wide</source>
       <comment>Distance between thread crest and hole wall</comment>
-      <translation>Свободный/широкий</translation>
+      <translation>Большой зазор</translation>
     </message>
   </context>
   <context>
@@ -2455,17 +2455,17 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="96"/>
       <source>Add Circular Pattern</source>
-      <translation type="unfinished">Add Circular Pattern</translation>
+      <translation>Добавить радиальный паттерн</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="104"/>
       <source>Add Path Pattern</source>
-      <translation type="unfinished">Add Path Pattern</translation>
+      <translation>Добавить паттерн вдоль траектории</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="112"/>
       <source>Add Point Pattern</source>
-      <translation type="unfinished">Add Point Pattern</translation>
+      <translation>Добавить паттерн по точкам</translation>
     </message>
     <message>
       <location filename="../../TaskMultiTransformParameters.cpp" line="120"/>
@@ -2503,12 +2503,12 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskPadParameters.cpp" line="42"/>
       <source>Offset the pad from the face at which the pad will end on side 1</source>
-      <translation>Отступ выдавливания от поверхности, на которой оно заканчивается в направлении 1</translation>
+      <translation>Смещение выдавливания относительно конечной грани со стороны 1</translation>
     </message>
     <message>
       <location filename="../../TaskPadParameters.cpp" line="43"/>
       <source>Offset the pad from the face at which the pad will end on side 2</source>
-      <translation>Отступ выдавливания от поверхности, на которой оно заканчивается в направлении 2</translation>
+      <translation>Смещение выдавливания относительно конечной грани со стороны 2</translation>
     </message>
     <message>
       <location filename="../../TaskPadParameters.cpp" line="44"/>
@@ -2538,7 +2538,7 @@ If zero, it is equal to Radius2</source>
     <message>
       <location filename="../../TaskPadParameters.cpp" line="77"/>
       <source>Up to shape</source>
-      <translation>Поднять до формы</translation>
+      <translation>До фигуры</translation>
     </message>
   </context>
   <context>
@@ -2664,7 +2664,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="587"/>
       <source>Reversed</source>
-      <translation>Реверсивный</translation>
+      <translation>Обратное направление</translation>
     </message>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="616"/>
@@ -2721,7 +2721,7 @@ measured along the specified direction</source>
       <location filename="../../TaskPadPocketParameters.ui" line="203"/>
       <location filename="../../TaskPadPocketParameters.ui" line="432"/>
       <source>Taper angle</source>
-      <translation>Угол конусности</translation>
+      <translation>Угол уклона</translation>
     </message>
     <message>
       <location filename="../../TaskPadPocketParameters.ui" line="256"/>
@@ -3002,12 +3002,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPocketParameters.cpp" line="43"/>
       <source>Offset from the selected face at which the pocket will end on side 1</source>
-      <translation>Отступ выдавливания от поверхности, на которой оно заканчивается в направлении 1</translation>
+      <translation>Смещение от выбранной конечной грани вырезания со стороны 1</translation>
     </message>
     <message>
       <location filename="../../TaskPocketParameters.cpp" line="46"/>
       <source>Offset from the selected face at which the pocket will end on side 2</source>
-      <translation>Отступ выдавливания от поверхности, на которой оно заканчивается в направлении 2</translation>
+      <translation>Смещение от выбранной конечной грани вырезания со стороны 2</translation>
     </message>
     <message>
       <location filename="../../TaskPocketParameters.cpp" line="48"/>
@@ -3032,12 +3032,12 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskPocketParameters.cpp" line="80"/>
       <source>Up to face</source>
-      <translation>Вырезать до грани</translation>
+      <translation>До грани</translation>
     </message>
     <message>
       <location filename="../../TaskPocketParameters.cpp" line="81"/>
       <source>Up to shape</source>
-      <translation>Вырезать до формы</translation>
+      <translation>До фигуры</translation>
     </message>
   </context>
   <context>
@@ -3133,17 +3133,17 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="374"/>
       <source>Projects the selected axis onto the profile plane if the profile is planar. When unchecked, uses the axis in its original position and direction.</source>
-      <translation type="unfinished">Projects the selected axis onto the profile plane if the profile is planar. When unchecked, uses the axis in its original position and direction.</translation>
+      <translation>Проецирует выбранную ось на плоскость профиля, если профиль плоский. Если флажок снят, используются исходное положение и направление оси.</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="377"/>
       <source>Project selected axis to profile plane</source>
-      <translation type="unfinished">Project selected axis to profile plane</translation>
+      <translation>Проецировать выбранную ось на плоскость профиля</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="384"/>
       <source>Reversed</source>
-      <translation>Реверсивный</translation>
+      <translation>Обратное направление</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.ui" line="393"/>
@@ -3199,7 +3199,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="147"/>
       <source>Angular offset from the profile or selected start reference</source>
-      <translation>Угловое смещение от профиля или выбранной стартовой опоры</translation>
+      <translation>Угловое смещение от профиля или выбранного начального опорного элемента</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="260"/>
@@ -3219,7 +3219,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="266"/>
       <source>Up to face</source>
-      <translation>Поднять до грани</translation>
+      <translation>До грани</translation>
     </message>
     <message>
       <location filename="../../TaskRevolutionParameters.cpp" line="273"/>
@@ -3291,7 +3291,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskShapeBinder.cpp" line="61"/>
       <source>Shape Binder Parameters</source>
-      <translation>Параметры Связующей формы</translation>
+      <translation>Параметры связующей формы</translation>
     </message>
     <message>
       <location filename="../../TaskShapeBinder.cpp" line="139"/>
@@ -3376,7 +3376,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskThicknessParameters.cpp" line="216"/>
       <source>Recto verso applies the thickness equally to both sides</source>
-      <translation>При использовании метода Прямо-Наоборот толщина равномерно распределяется по обеим сторонам</translation>
+      <translation>В режиме «Две стороны» толщина равномерно распределяется по обеим сторонам</translation>
     </message>
     <message>
       <location filename="../../TaskThicknessParameters.cpp" line="219"/>
@@ -3387,7 +3387,7 @@ measured along the specified direction</source>
       <location filename="../../TaskThicknessParameters.cpp" line="293"/>
       <source>Empty thickness created!
 </source>
-      <translation>Создана пустая толщина!
+      <translation>Создана пустая оболочка!
 </translation>
     </message>
   </context>
@@ -3401,7 +3401,7 @@ measured along the specified direction</source>
     <message>
       <location filename="../../TaskTransformedParameters.cpp" line="445"/>
       <source>Normal sketch axis</source>
-      <translation>Ось Нормали Эскиза</translation>
+      <translation>Ось нормали эскиза</translation>
     </message>
     <message>
       <location filename="../../TaskTransformedParameters.cpp" line="439"/>
@@ -3412,7 +3412,7 @@ measured along the specified direction</source>
       <location filename="../../TaskTransformedParameters.cpp" line="423"/>
       <location filename="../../TaskTransformedParameters.cpp" line="509"/>
       <source>No reference</source>
-      <translation type="unfinished">No reference</translation>
+      <translation>Нет ссылки</translation>
     </message>
     <message>
       <location filename="../../TaskTransformedParameters.cpp" line="433"/>
@@ -3490,12 +3490,12 @@ measured along the specified direction</source>
   <context>
     <name>PartDesign_MoveFeature</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="911"/>
+      <location filename="../../CommandBody.cpp" line="923"/>
       <source>Select Body</source>
       <translation>Выбрать тело</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="912"/>
+      <location filename="../../CommandBody.cpp" line="924"/>
       <source>Select a body from the list</source>
       <translation>Выберите тело из списка</translation>
     </message>
@@ -3503,27 +3503,27 @@ measured along the specified direction</source>
   <context>
     <name>PartDesign_MoveFeatureInTree</name>
     <message>
-      <location filename="../../CommandBody.cpp" line="1100"/>
+      <location filename="../../CommandBody.cpp" line="1112"/>
       <source>Move Feature After…</source>
       <translation>Переместить операцию после…</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1101"/>
+      <location filename="../../CommandBody.cpp" line="1113"/>
       <source>Select a feature from the list</source>
       <translation>Выбрать операцию из списка</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1188"/>
+      <location filename="../../CommandBody.cpp" line="1200"/>
       <source>Move Tip</source>
       <translation>Переместить точку завершения расчётов</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1194"/>
+      <location filename="../../CommandBody.cpp" line="1206"/>
       <source>Set tip to last feature?</source>
       <translation>Установить точку завершения расчётов к последней операции?</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1189"/>
+      <location filename="../../CommandBody.cpp" line="1201"/>
       <source>The moved feature appears after the currently set tip.</source>
       <translation>Перемещённая операция окажется после текущей точки завершения расчётов.</translation>
     </message>
@@ -3531,14 +3531,14 @@ measured along the specified direction</source>
   <context>
     <name>QObject</name>
     <message>
-      <location filename="../../Command.cpp" line="174"/>
+      <location filename="../../Command.cpp" line="175"/>
       <source>There are no attachment modes that fit selected objects. Select something else.</source>
       <translation>Нет режимов присоединения, которые соответствуют выбранным объектам. Выберите что-нибудь другое.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="187"/>
-      <location filename="../../Command.cpp" line="195"/>
-      <location filename="../../Command.cpp" line="202"/>
+      <location filename="../../Command.cpp" line="188"/>
+      <location filename="../../Command.cpp" line="196"/>
+      <location filename="../../Command.cpp" line="203"/>
       <source>Error</source>
       <translation>Ошибка</translation>
     </message>
@@ -3583,310 +3583,310 @@ measured along the specified direction</source>
       <translation>В документе нет подходящих плоскостей</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
       <location filename="../../SketchWorkflow.cpp" line="778"/>
-      <location filename="../../ViewProvider.cpp" line="164"/>
-      <location filename="../../Command.cpp" line="1194"/>
       <location filename="../../ViewProviderDatum.cpp" line="259"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="98"/>
+      <location filename="../../ViewProvider.cpp" line="170"/>
+      <location filename="../../Command.cpp" line="1204"/>
       <source>A dialog is already open in the task panel</source>
       <translation>Диалог уже открыт в панели задач</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1048"/>
+      <location filename="../../Command.cpp" line="1049"/>
       <source>Cannot use this command as there is no solid to subtract from.</source>
       <translation>Невозможно применить данную команду, в связи с отсутствием твердого для вычитания формы.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1051"/>
+      <location filename="../../Command.cpp" line="1052"/>
       <source>Ensure that the body contains a feature before attempting a subtractive command.</source>
       <translation>Убедитесь в том что тело содержит хоть какую-нибудь форму, перед попыткой применения субтрактивной команды.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1075"/>
+      <location filename="../../Command.cpp" line="1076"/>
       <source>Cannot use selected object. Selected object must belong to the active body</source>
       <translation>Невозможно использовать выбранный объект. Выбранный объект должен принадлежать активному телу</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="188"/>
+      <location filename="../../Command.cpp" line="189"/>
       <source>There is no active body. Please activate a body before inserting a datum entity.</source>
-      <translation>Нет активного тела. Пожалуйста, активируйте тело перед вставкой вспомогательного объекта.</translation>
+      <translation>Нет активного тела. Активируйте тело перед созданием опорного элемента.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="173"/>
+      <location filename="../../Command.cpp" line="174"/>
       <source>Invalid Selection</source>
       <translation>Неверный выбор</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="500"/>
+      <location filename="../../Command.cpp" line="501"/>
       <source>Sub-shape binder</source>
       <translation>Подобъектная связующая форма</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1107"/>
+      <location filename="../../Command.cpp" line="1108"/>
       <source>No sketch to work on</source>
       <translation>Не найден эскиз для работы с ним</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1108"/>
+      <location filename="../../Command.cpp" line="1109"/>
       <source>No sketch is available in the document</source>
       <translation>В документе отсутствуют эскизы для применения данного действия</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2085"/>
-      <location filename="../../Command.cpp" line="2113"/>
+      <location filename="../../Command.cpp" line="2095"/>
+      <location filename="../../Command.cpp" line="2123"/>
       <source>Wrong Selection</source>
       <translation>Неправильный выбор</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2086"/>
+      <location filename="../../Command.cpp" line="2096"/>
       <source>Select faces from a single body</source>
       <translation>Выберите грани только одного тела</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2093"/>
+      <location filename="../../Command.cpp" line="2103"/>
       <source>Selection Outside Active Body</source>
       <translation>Выбор вне активного тела</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2094"/>
+      <location filename="../../Command.cpp" line="2104"/>
       <source>Select faces from the active body</source>
       <translation>Выберите грани активного тела</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2102"/>
+      <location filename="../../Command.cpp" line="2112"/>
       <source>Wrong Object Type</source>
       <translation>Неверный тип объекта</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2103"/>
-      <location filename="../../Command.cpp" line="2114"/>
+      <location filename="../../Command.cpp" line="2113"/>
+      <location filename="../../Command.cpp" line="2124"/>
       <source>Defeaturing works only on faces</source>
       <translation>Удаление элемента работает только с гранями</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2336"/>
+      <location filename="../../Command.cpp" line="2346"/>
       <source>Select only one feature in an active body.</source>
-      <translation>Выберите только одну функцию в активном теле.</translation>
+      <translation>Выберите только одну операцию в активном теле.</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
       <location filename="../../SketchWorkflow.cpp" line="779"/>
-      <location filename="../../ViewProvider.cpp" line="165"/>
-      <location filename="../../Command.cpp" line="1195"/>
       <location filename="../../ViewProviderDatum.cpp" line="260"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="99"/>
+      <location filename="../../ViewProvider.cpp" line="171"/>
+      <location filename="../../Command.cpp" line="1205"/>
       <source>Close this dialog?</source>
       <translation>Закрыть диалоговое окно?</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1876"/>
-      <location filename="../../Command.cpp" line="1911"/>
+      <location filename="../../Command.cpp" line="1886"/>
+      <location filename="../../Command.cpp" line="1921"/>
       <source>Wrong selection</source>
       <translation>Неправильный выбор</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1877"/>
+      <location filename="../../Command.cpp" line="1887"/>
       <source>Select an edge, face, or body from a single body.</source>
-      <translation>Выберите ребро, грань или тело от одного тела.</translation>
+      <translation>Выберите ребро, грань или тело; все выбранные элементы должны принадлежать одному телу.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1884"/>
-      <location filename="../../Command.cpp" line="2335"/>
+      <location filename="../../Command.cpp" line="1894"/>
+      <location filename="../../Command.cpp" line="2345"/>
       <source>Selection is not in the active body</source>
       <translation>Выделение не находится в активном теле</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1912"/>
+      <location filename="../../Command.cpp" line="1922"/>
       <source>Shape of the selected part is empty</source>
       <translation>Форма выбранной детали пуста</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1885"/>
+      <location filename="../../Command.cpp" line="1895"/>
       <source>Select an edge, face, or body from an active body.</source>
-      <translation>Выберите ребро, грань или тело от активного тела.</translation>
+      <translation>Выберите ребро, грань или тело, принадлежащие активному телу.</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1078"/>
+      <location filename="../../Command.cpp" line="1079"/>
       <source>Consider using a shape binder or a base feature to reference external geometry in a body</source>
       <translation>Рассмотрите возможность использования связующей формы или базовой операции для привязки внешней геометрии в теле</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1898"/>
+      <location filename="../../Command.cpp" line="1908"/>
       <source>Wrong object type</source>
       <translation>Неверный тип объекта</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="1899"/>
+      <location filename="../../Command.cpp" line="1909"/>
       <source>%1 works only on parts.</source>
       <translation>%1 работает только с деталями.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="90"/>
+      <location filename="../../CommandBody.cpp" line="91"/>
       <source>Part creation failed</source>
       <translation>Ошибка создания детали</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="91"/>
+      <location filename="../../CommandBody.cpp" line="92"/>
       <source>Failed to create a part object.</source>
       <translation>Не удалось создать объект Деталь.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="139"/>
-      <location filename="../../CommandBody.cpp" line="147"/>
-      <location filename="../../CommandBody.cpp" line="166"/>
-      <location filename="../../CommandBody.cpp" line="218"/>
+      <location filename="../../CommandBody.cpp" line="140"/>
+      <location filename="../../CommandBody.cpp" line="148"/>
+      <location filename="../../CommandBody.cpp" line="167"/>
+      <location filename="../../CommandBody.cpp" line="219"/>
       <source>Bad base feature</source>
       <translation>Неверная базовая операция</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="140"/>
+      <location filename="../../CommandBody.cpp" line="141"/>
       <source>A body cannot be based on a Part Design feature.</source>
       <translation>Тело не может основываться на операции/функции Проектной Детали.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="148"/>
+      <location filename="../../CommandBody.cpp" line="149"/>
       <source>%1 already belongs to a body and cannot be used as a base feature for another body.</source>
       <translation>%1 уже принадлежит одному телу и не может использоваться в качестве базового элемента для другого тела.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="185"/>
+      <location filename="../../CommandBody.cpp" line="186"/>
       <source>The selected shape consists of multiple solids.
 This may lead to unexpected results.</source>
       <translation>Выбранная фигура состоит из нескольких твердых тел.
 Это может привести к неожиданным результатам.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="191"/>
+      <location filename="../../CommandBody.cpp" line="192"/>
       <source>The selected shape consists of multiple shells.
 This may lead to unexpected results.</source>
       <translation>Выбранная фигура состоит из нескольких оболочек.
 Это может привести к неожиданным результатам.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="197"/>
+      <location filename="../../CommandBody.cpp" line="198"/>
       <source>The selected shape consists of only a shell.
 This may lead to unexpected results.</source>
       <translation>Выбранная фигура состоит только из оболочки.
 Это может привести к неожиданным результатам.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="203"/>
+      <location filename="../../CommandBody.cpp" line="204"/>
       <source>The selected shape consists of multiple solids or shells.
 This may lead to unexpected results.</source>
       <translation>Выбранная форма состоит из нескольких твердых тел или оболочек.
 Это может привести к неожиданным результатам.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="210"/>
+      <location filename="../../CommandBody.cpp" line="211"/>
       <source>Base feature</source>
       <translation>Базовый элемент</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="219"/>
+      <location filename="../../CommandBody.cpp" line="220"/>
       <source>Body may be based on no more than one feature.</source>
       <translation>Тело может быть основано не более, чем на одном элементе.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="234"/>
+      <location filename="../../CommandBody.cpp" line="235"/>
       <source>Body</source>
       <translation>Тело</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="427"/>
+      <location filename="../../CommandBody.cpp" line="439"/>
       <source>Nothing to migrate</source>
       <translation>Ничего нет для миграции</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="616"/>
+      <location filename="../../CommandBody.cpp" line="628"/>
       <source>Edit '%1' and redefine it to use a Base or Datum plane as the sketch plane.</source>
-      <translation>Отредактируйте '%1' и переопределите его, чтобы использовать базовую плоскость или плоскость данных в качестве плоскости эскиза.</translation>
+      <translation>Отредактируйте '%1' и переопределите плоскость эскиза, выбрав базовую или опорную плоскость.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="691"/>
+      <location filename="../../CommandBody.cpp" line="703"/>
       <source>Select exactly one Part Design feature or a body.</source>
-      <translation>Выберите строго одну операцию/функцию Проектной Детали или тело.</translation>
+      <translation>Выберите ровно одну операцию верстака Part Design или тело.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="699"/>
+      <location filename="../../CommandBody.cpp" line="711"/>
       <source>Could not determine a body for the selected feature '%s'.</source>
-      <translation>Не удалось определить тело для выбранной операции/функции "%s".</translation>
+      <translation>Не удалось определить тело для выбранной операции '%s'.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="880"/>
+      <location filename="../../CommandBody.cpp" line="892"/>
       <source>Only features of a single source body can be moved</source>
       <translation>Можно перемещать элементы только одного исходного тела</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="615"/>
+      <location filename="../../CommandBody.cpp" line="627"/>
       <source>Sketch plane cannot be migrated</source>
       <translation>Плоскость эскиза не может быть перенесена</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="167"/>
+      <location filename="../../CommandBody.cpp" line="168"/>
       <source>Base feature (%1) has an empty shape.</source>
-      <translation>Базовая функция (%1) имеет пустую фигуру.</translation>
+      <translation>Базовая операция (%1) имеет пустую форму.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="428"/>
+      <location filename="../../CommandBody.cpp" line="440"/>
       <source>No Part Design features without body found Nothing to migrate.</source>
       <translation>Нет элементов Проектной Детали без тела. Для переноса ничего нет.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="690"/>
-      <location filename="../../CommandBody.cpp" line="698"/>
-      <location filename="../../CommandBody.cpp" line="712"/>
-      <location filename="../../CommandBody.cpp" line="1066"/>
-      <location filename="../../CommandBody.cpp" line="1076"/>
+      <location filename="../../CommandBody.cpp" line="702"/>
+      <location filename="../../CommandBody.cpp" line="710"/>
+      <location filename="../../CommandBody.cpp" line="724"/>
+      <location filename="../../CommandBody.cpp" line="1078"/>
+      <location filename="../../CommandBody.cpp" line="1088"/>
       <source>Selection error</source>
       <translation>Ошибка выбора</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="713"/>
+      <location filename="../../CommandBody.cpp" line="725"/>
       <source>Only a solid feature can be the tip of a body.</source>
       <translation>Только операция/функция с твёрдым телом может быть точкой окончания расчётов тела.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="849"/>
-      <location filename="../../CommandBody.cpp" line="879"/>
-      <location filename="../../CommandBody.cpp" line="897"/>
+      <location filename="../../CommandBody.cpp" line="861"/>
+      <location filename="../../CommandBody.cpp" line="891"/>
+      <location filename="../../CommandBody.cpp" line="909"/>
       <source>Features cannot be moved</source>
       <translation>Элементы не могут быть перемещены</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="850"/>
+      <location filename="../../CommandBody.cpp" line="862"/>
       <source>Some of the selected features have dependencies in the source body</source>
       <translation>Некоторые из выбранных элементов имеют зависимости в исходном теле</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="898"/>
+      <location filename="../../CommandBody.cpp" line="910"/>
       <source>There are no other bodies to move to</source>
-      <translation>Нет других тел для перемещения к</translation>
+      <translation>Нет других тел, в которые можно переместить элементы</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1067"/>
+      <location filename="../../CommandBody.cpp" line="1079"/>
       <source>Impossible to move the base feature of a body.</source>
       <translation>Невозможно переместить базовые элементы тела.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1077"/>
+      <location filename="../../CommandBody.cpp" line="1089"/>
       <source>Select one or more features from the same body.</source>
       <translation>Выберите один или несколько элементов одного тела.</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1092"/>
+      <location filename="../../CommandBody.cpp" line="1104"/>
       <source>Beginning of the body</source>
       <translation>Начало тела</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1173"/>
+      <location filename="../../CommandBody.cpp" line="1185"/>
       <source>Dependency violation</source>
       <translation>Нарушение зависимостей</translation>
     </message>
     <message>
-      <location filename="../../CommandBody.cpp" line="1174"/>
+      <location filename="../../CommandBody.cpp" line="1186"/>
       <source>Early feature must not depend on later feature.
 
 </source>
-      <translation>Более ранние операции/функции не должны зависеть от более поздних.
+      <translation>Более ранняя операция не должна зависеть от более поздней.
 
 </translation>
     </message>
@@ -3901,14 +3901,14 @@ This may lead to unexpected results.</source>
       <translation>Невозможно создать субтрактивный элемент без базового элемента</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="519"/>
       <location filename="../../TaskRevolutionParameters.cpp" line="299"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="519"/>
       <source>Vertical sketch axis</source>
       <translation>Вертикальная ось эскиза</translation>
     </message>
     <message>
-      <location filename="../../TaskTransformedParameters.cpp" line="525"/>
       <location filename="../../TaskRevolutionParameters.cpp" line="300"/>
+      <location filename="../../TaskTransformedParameters.cpp" line="525"/>
       <source>Horizontal sketch axis</source>
       <translation>Горизонтальная ось эскиза</translation>
     </message>
@@ -3949,7 +3949,7 @@ For legacy documents with Part Design objects lacking a body, use the migrate fu
     <message>
       <location filename="../../Utils.cpp" line="267"/>
       <source>In order to use this feature it needs to belong to a body object in the document.</source>
-      <translation>Для использования этой операции/функции, она должна применяться к объекту Тело в документе.</translation>
+      <translation>Чтобы использовать эту операцию, она должна принадлежать объекту «Тело» в документе.</translation>
     </message>
     <message>
       <location filename="../../Utils.cpp" line="313"/>
@@ -3959,11 +3959,11 @@ For legacy documents with Part Design objects lacking a body, use the migrate fu
     <message>
       <location filename="../../Utils.cpp" line="314"/>
       <source>In order to use this feature it needs to belong to a part object in the document.</source>
-      <translation>Для использования этой операции/функции, она должна применяться к объекту Деталь в документе.</translation>
+      <translation>Чтобы использовать эту операцию, она должна принадлежать объекту «Деталь» в документе.</translation>
     </message>
     <message>
-      <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
       <location filename="../../ViewProviderDressUp.cpp" line="71"/>
+      <location filename="../../ViewProviderShapeBinder.cpp" line="228"/>
       <location filename="../../ViewProvider.cpp" line="121"/>
       <location filename="../../ViewProviderTransformed.cpp" line="68"/>
       <source>Edit %1</source>
@@ -4011,7 +4011,8 @@ For legacy documents with Part Design objects lacking a body, use the migrate fu
       <location filename="../../ViewProviderDressUp.cpp" line="101"/>
       <source>%1 misses a base feature.
 This feature is broken and cannot be edited.</source>
-      <translation>%1 не имеет базовый элемент. Этот элемент нарушен и не может быть изменён.</translation>
+      <translation>У %1 отсутствует базовая операция.
+Эта операция повреждена и не может быть отредактирована.</translation>
     </message>
     <message>
       <location filename="../../ViewProviderShapeBinder.cpp" line="223"/>
@@ -4026,7 +4027,7 @@ This feature is broken and cannot be edited.</source>
     <message>
       <location filename="../../ViewProviderShapeBinder.cpp" line="354"/>
       <source>Select Bound Object</source>
-      <translation>Выбрать граничащий объект</translation>
+      <translation>Выбрать связанный объект</translation>
     </message>
     <message>
       <location filename="../../WorkflowManager.cpp" line="156"/>
@@ -4100,7 +4101,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../ViewProviderLinearPattern.cpp" line="40"/>
       <source>Edit Linear Pattern</source>
-      <translation>Редактировать линейный шаблон</translation>
+      <translation>Редактировать линейный массив</translation>
     </message>
     <message>
       <location filename="../../ViewProviderLoft.cpp" line="71"/>
@@ -4110,7 +4111,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../ViewProviderMirrored.cpp" line="40"/>
       <source>Edit Mirror</source>
-      <translation>Редактировать зеркальное преобразование</translation>
+      <translation>Редактировать отражение</translation>
     </message>
     <message>
       <location filename="../../ViewProviderMultiTransform.cpp" line="49"/>
@@ -4135,7 +4136,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../ViewProviderPolarPattern.cpp" line="40"/>
       <source>Edit Polar Pattern</source>
-      <translation>Редактировать круговой шаблон</translation>
+      <translation>Редактировать круговой массив</translation>
     </message>
     <message>
       <location filename="../../ViewProviderPrimitive.cpp" line="52"/>
@@ -4155,7 +4156,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../ViewProviderThickness.cpp" line="42"/>
       <source>Edit Thickness</source>
-      <translation>Редактировать придать толщину</translation>
+      <translation>Редактировать оболочку</translation>
     </message>
     <message>
       <location filename="../../ViewProviderDefeaturing.cpp" line="39"/>
@@ -4168,7 +4169,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../../SprocketFeature.ui" line="14"/>
       <source>Sprocket Parameters</source>
-      <translation>Параметры цепного колеса</translation>
+      <translation>Параметры звёздочки</translation>
     </message>
     <message>
       <location filename="../../../SprocketFeature.ui" line="26"/>
@@ -4178,7 +4179,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../../SprocketFeature.ui" line="52"/>
       <source>Sprocket reference</source>
-      <translation>Стандарт цепного колеса</translation>
+      <translation>Стандарт звёздочки</translation>
     </message>
     <message>
       <location filename="../../../SprocketFeature.ui" line="66"/>
@@ -4348,7 +4349,7 @@ Although you will be able to migrate any moment later with 'Part Design -&gt; Mi
     <message>
       <location filename="../../../SprocketFeature.ui" line="238"/>
       <source>0 in</source>
-      <translation>0 в</translation>
+      <translation>0 дюймов</translation>
     </message>
   </context>
   <context>
@@ -4363,12 +4364,12 @@ Note that the calculation can take some time</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1114"/>
       <source>Thread Depth</source>
-      <translation>Глубина резьбы </translation>
+      <translation>Глубина резьбы</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1167"/>
       <source>Customize thread clearance</source>
-      <translation>Настройка межвиткового зазора</translation>
+      <translation>Настроить зазор резьбы</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="794"/>
@@ -4383,7 +4384,7 @@ Note that the calculation can take some time</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="248"/>
       <source>Depth type</source>
-      <translation>Тип углубления</translation>
+      <translation>Тип глубины</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="340"/>
@@ -4413,7 +4414,7 @@ Note that the calculation can take some time</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1173"/>
       <source>Custom Clearance</source>
-      <translation>Пользовательское отклонение</translation>
+      <translation>Пользовательский зазор</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="1186"/>
@@ -4516,12 +4517,12 @@ Only available for holes without thread</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="60"/>
       <source>Circles and arcs</source>
-      <translation>Круги и дуги</translation>
+      <translation>Окружности и дуги</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="65"/>
       <source>Points, circles and arcs</source>
-      <translation>Точки, круги и дуги</translation>
+      <translation>Точки, окружности и дуги</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="70"/>
@@ -4574,13 +4575,13 @@ Only available for holes without thread</source>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="292"/>
       <source>Custom head values</source>
-      <translation>Пользовательские значения головки</translation>
+      <translation>Пользовательские размеры гнезда под головку</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="462"/>
       <source>Drill angle</source>
       <extracomment>Translate it as short as possible</extracomment>
-      <translation>Угол сверла</translation>
+      <translation>Угол при вершине сверла</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="498"/>
@@ -4652,8 +4653,8 @@ Only available for holes without thread</source>
       <location filename="../../TaskHoleParameters.ui" line="401"/>
       <source>For countersinks this is the depth of
 the screw's top below the surface</source>
-      <translation>Для зенкеров это глубина
-верхняя часть винта ниже поверхности</translation>
+      <translation>Для зенковки это глубина расположения
+верхней поверхности головки винта относительно поверхности детали</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="557"/>
@@ -4679,9 +4680,9 @@ account for the depth of blind holes</source>
 under 90: smaller hole radius at the bottom
 over 90: larger hole radius at the bottom</source>
       <translation>Угол уклона отверстия
-90 градусов: прямое отверстие
-меньше 90: отверстие сужается к основанию
-больше 90: отверстия расширяется к основанию</translation>
+90 градусов: цилиндрическое отверстие
+менее 90: отверстие сужается ко дну
+более 90: отверстие расширяется ко дну</translation>
     </message>
     <message>
       <location filename="../../TaskHoleParameters.ui" line="702"/>
@@ -4717,17 +4718,17 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../Workbench.cpp" line="47"/>
       <source>Additive Features</source>
-      <translation>Аддитивные операции</translation>
+      <translation>Операции добавления материала</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="48"/>
       <source>Subtractive Features</source>
-      <translation>Субтрактивные операции</translation>
+      <translation>Операции удаления материала</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="49"/>
       <source>Dress-Up Features</source>
-      <translation>Функции отделки</translation>
+      <translation>Операции обработки формы</translation>
     </message>
     <message>
       <location filename="../../Workbench.cpp" line="50"/>
@@ -4920,12 +4921,12 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../../App/Body.cpp" line="426"/>
       <source>Linked object is not a PartDesign feature</source>
-      <translation>Связанный объект не является операцией/функцией Проектной Детали</translation>
+      <translation>Связанный объект не является операцией Part Design</translation>
     </message>
     <message>
       <location filename="../../../App/Body.cpp" line="435"/>
       <source>Tip shape is empty</source>
-      <translation>Точка окончания расчётов - Форма пуста</translation>
+      <translation>Форма завершающей операции пуста</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureBase.cpp" line="80"/>
@@ -4941,7 +4942,7 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../../App/FeatureBoolean.cpp" line="220"/>
       <source>Cannot do boolean cut without BaseFeature</source>
-      <translation>Невозможно выполнить булево обрезать без BaseFeature</translation>
+      <translation>Невозможно выполнить булево вычитание без BaseFeature</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureBoolean.cpp" line="242"/>
@@ -4951,26 +4952,26 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../../App/FeatureBoolean.cpp" line="259"/>
       <source>Cannot do boolean operation with invalid base shape</source>
-      <translation>Невозможно выполнить логическую операцию с недопустимой базовой формой</translation>
+      <translation>Невозможно выполнить булеву операцию с недопустимой базовой формой</translation>
     </message>
     <message>
+      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
+      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
+      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
       <location filename="../../../App/FeaturePipe.cpp" line="529"/>
       <location filename="../../../App/FeaturePipe.cpp" line="554"/>
       <location filename="../../../App/FeaturePipe.cpp" line="572"/>
       <location filename="../../../App/FeatureHole.cpp" line="2142"/>
-      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="836"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="852"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="865"/>
-      <location filename="../../../App/FeatureBoolean.cpp" line="314"/>
+      <location filename="../../../App/FeatureFillet.cpp" line="142"/>
+      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
+      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
       <location filename="../../../App/FeatureHelix.cpp" line="419"/>
       <location filename="../../../App/FeatureHelix.cpp" line="435"/>
       <location filename="../../../App/FeatureHelix.cpp" line="453"/>
-      <location filename="../../../App/FeatureRevolved.cpp" line="535"/>
-      <location filename="../../../App/FeatureDraft.cpp" line="335"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="387"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="422"/>
-      <location filename="../../../App/FeatureChamfer.cpp" line="196"/>
       <source>Result has multiple solids: enable 'Allow Compound' in the active body.</source>
       <translation>Результат содержит несколько твёрдых тел: включите параметр "Разрешить составные объекты" в активном теле.</translation>
     </message>
@@ -5002,14 +5003,14 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../../App/FeatureExtrude.cpp" line="794"/>
       <source>Resulting fused extrusion is null.</source>
-      <translation>Результат операции выдавливания равен нулю (null).</translation>
+      <translation>Форма, полученная объединением результатов выдавливания, пуста.</translation>
     </message>
     <message>
+      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <location filename="../../../App/FeaturePipe.cpp" line="564"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
       <location filename="../../../App/FeatureExtrude.cpp" line="827"/>
       <location filename="../../../App/FeatureHelix.cpp" line="445"/>
-      <location filename="../../../App/FeaturePrimitive.cpp" line="132"/>
-      <location filename="../../../App/FeatureLoft.cpp" line="415"/>
       <source>Resulting shape is not a solid</source>
       <translation>Полученная фигура не является твердотельной</translation>
     </message>
@@ -5022,7 +5023,7 @@ over 90: larger hole radius at the bottom</source>
       <location filename="../../../App/FeatureFillet.cpp" line="122"/>
       <location filename="../../../App/FeatureDraft.cpp" line="330"/>
       <source>Resulting shape is null</source>
-      <translation>Результирующая форма нулевая (null)</translation>
+      <translation>Результирующая форма пуста</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureChamfer.cpp" line="144"/>
@@ -5047,7 +5048,7 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../../App/FeatureChamfer.cpp" line="320"/>
       <source>Angle must be greater than 0 and less than 180</source>
-      <translation>Угол должен быть больше 0.0 и меньше 180</translation>
+      <translation>Угол должен быть больше 0 и меньше 180</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureFillet.cpp" line="97"/>
@@ -5111,12 +5112,12 @@ over 90: larger hole radius at the bottom</source>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="849"/>
       <source>Cannot project the axis because the profile is not planar</source>
-      <translation type="unfinished">Cannot project the axis because the profile is not planar</translation>
+      <translation>Невозможно спроецировать ось, поскольку профиль не является плоским</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="860"/>
       <source>Cannot project an axis perpendicular to the profile plane</source>
-      <translation type="unfinished">Cannot project an axis perpendicular to the profile plane</translation>
+      <translation>Невозможно спроецировать ось, перпендикулярную плоскости профиля</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="208"/>
@@ -5146,12 +5147,12 @@ Intersecting sketch entities in a sketch are not allowed.</source>
       <location filename="../../../App/FeatureHelix.cpp" line="269"/>
       <location filename="../../../App/FeatureHelix.cpp" line="278"/>
       <source>Error: turns too small!</source>
-      <translation>Ошибка: число оборотов мало!</translation>
+      <translation>Ошибка: число витков слишком мало!</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureHelix.cpp" line="284"/>
       <source>Error: either height or growth must not be zero!</source>
-      <translation>Ошибка: ни высота, ни нарастание не должны быть равны нулю!</translation>
+      <translation>Ошибка: хотя бы один из параметров — высота или радиальное приращение — должен быть ненулевым!</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureHelix.cpp" line="302"/>
@@ -5196,7 +5197,7 @@ Intersecting sketch entities in a sketch are not allowed.</source>
     <message>
       <location filename="../../../App/FeatureHole.cpp" line="1849"/>
       <source>Hole error: Unsupported length specification</source>
-      <translation>Ошибка отверстия: неподдерживаемая длина</translation>
+      <translation>Ошибка отверстия: неподдерживаемый способ задания длины</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureHole.cpp" line="1855"/>
@@ -5231,7 +5232,7 @@ Intersecting sketch entities in a sketch are not allowed.</source>
     <message>
       <location filename="../../../App/FeatureHole.cpp" line="1983"/>
       <source>Hole error: Invalid drill point angle</source>
-      <translation>Ошибка при создании отверстия: Недопустимый угол сверла</translation>
+      <translation>Ошибка при создании отверстия: недопустимый угол при вершине сверла</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureHole.cpp" line="2000"/>
@@ -5257,12 +5258,12 @@ Intersecting sketch entities in a sketch are not allowed.</source>
       <location filename="../../../App/FeatureHole.cpp" line="2114"/>
       <location filename="../../../App/FeatureHole.cpp" line="2122"/>
       <source>Boolean operation failed on profile Edge</source>
-      <translation>Булева операция не удалась на профиле Ребра</translation>
+      <translation>Не удалось выполнить булеву операцию на ребре профиля</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureHole.cpp" line="2129"/>
       <source>Boolean operation produced non-solid on profile Edge</source>
-      <translation>Булева операция привела к появлению нетвёрдотельных элементов на профиле Ребра</translation>
+      <translation>Булева операция на ребре профиля дала нетвердотельный результат</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureBoolean.cpp" line="306"/>
@@ -5307,8 +5308,8 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed for m
       <translation>Операция по сечениям: Не удалось создать грань из эскиза</translation>
     </message>
     <message>
-      <location filename="../../../App/FeaturePipe.cpp" line="492"/>
       <location filename="../../../App/FeatureLoft.cpp" line="357"/>
+      <location filename="../../../App/FeaturePipe.cpp" line="492"/>
       <source>Loft: Failed to create shell</source>
       <translation>Операция по сечениям: Не удалось создать оболочку</translation>
     </message>
@@ -5410,25 +5411,25 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <translation>Невозможно вычесть примитив без базового элемента</translation>
     </message>
     <message>
-      <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
       <location filename="../../../App/FeatureLoft.cpp" line="408"/>
+      <location filename="../../../App/FeaturePrimitive.cpp" line="124"/>
       <source>Failed to perform boolean operation</source>
       <translation>Не удалось выполнить логическую операцию</translation>
     </message>
     <message>
       <location filename="../../../App/FeaturePrimitive.cpp" line="208"/>
       <source>Length of box too small</source>
-      <translation>Длина блока слишком мала</translation>
+      <translation>Длина параллелепипеда слишком мала</translation>
     </message>
     <message>
       <location filename="../../../App/FeaturePrimitive.cpp" line="213"/>
       <source>Width of box too small</source>
-      <translation>Ширина блока слишком мала</translation>
+      <translation>Ширина параллелепипеда слишком мала</translation>
     </message>
     <message>
       <location filename="../../../App/FeaturePrimitive.cpp" line="218"/>
       <source>Height of box too small</source>
-      <translation>Высота блока слишком мала</translation>
+      <translation>Высота параллелепипеда слишком мала</translation>
     </message>
     <message>
       <location filename="../../../App/FeaturePrimitive.cpp" line="266"/>
@@ -5517,12 +5518,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <location filename="../../../App/FeatureRevolved.cpp" line="246"/>
       <location filename="../../../App/FeatureRevolved.cpp" line="261"/>
       <source>Angle of revolution too large</source>
-      <translation>Слишком большой угол проворота</translation>
+      <translation>Угол вращения слишком велик</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="254"/>
       <source>Angle of revolution too small</source>
-      <translation>Угол проворота слишком мал</translation>
+      <translation>Угол вращения слишком мал</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureRevolved.cpp" line="292"/>
@@ -5542,17 +5543,17 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../../App/FeatureTransformed.cpp" line="120"/>
       <source>No features selected to be mirrored.</source>
-      <translation>Не выбраны функции для зеркального отражения.</translation>
+      <translation>Не выбраны элементы для зеркального отражения.</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureTransformed.cpp" line="127"/>
       <source>No features selected to be patterned.</source>
-      <translation>Не выбраны функции для создания массива.</translation>
+      <translation>Не выбраны операции для создания массива.</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureTransformed.cpp" line="130"/>
       <source>No features selected to be transformed.</source>
-      <translation>Не выбраны функции для преобразования.</translation>
+      <translation>Не выбраны операции для преобразования.</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureTransformed.cpp" line="447"/>
@@ -5560,14 +5561,14 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <translation>Невозможно преобразовать недопустимую опорную форму</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureTransformed.cpp" line="561"/>
+      <location filename="../../../App/FeatureTransformed.cpp" line="562"/>
       <source>Shape of additive/subtractive feature is empty</source>
-      <translation>Форма аддитивного/субтрактивного преобразования пустая</translation>
+      <translation>Форма операции добавления или вычитания материала пуста</translation>
     </message>
     <message>
-      <location filename="../../../App/FeatureTransformed.cpp" line="552"/>
+      <location filename="../../../App/FeatureTransformed.cpp" line="553"/>
       <source>Only additive and subtractive features can be transformed</source>
-      <translation>Только аддитивные и субтрактивные операции/функции могут быть преобразованы</translation>
+      <translation>Преобразовывать можно только операции добавления и вычитания материала</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureThickness.cpp" line="181"/>
@@ -5577,12 +5578,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../../App/FeatureDefeaturing.cpp" line="75"/>
       <source>Defeaturing failed: result is null</source>
-      <translation>Удаление элемента не удалось: результат является нулевым</translation>
+      <translation>Не удалось удалить элементы: результирующая форма пуста</translation>
     </message>
     <message>
       <location filename="../../../App/FeatureDefeaturing.cpp" line="84"/>
       <source>Defeaturing did not produce a single solid</source>
-      <translation>В результате удаления не получилось ни одного твёрдого тела</translation>
+      <translation>После удаления элементов не получено единое твёрдое тело</translation>
     </message>
   </context>
   <context>
@@ -5608,7 +5609,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../../SprocketFeature.py" line="69"/>
       <source>Creates or edits the sprocket definition.</source>
-      <translation>Создаёт или редактирует параметры цепного колеса.</translation>
+      <translation>Создаёт или редактирует параметры звёздочки.</translation>
     </message>
   </context>
   <context>
@@ -5658,12 +5659,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
   <context>
     <name>CmdPartDesignCompDatums</name>
     <message>
-      <location filename="../../Command.cpp" line="2940"/>
+      <location filename="../../Command.cpp" line="2950"/>
       <source>Create Datum</source>
       <translation>Создать опорный элемент</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2941"/>
+      <location filename="../../Command.cpp" line="2951"/>
       <source>Creates a datum object or local coordinate system</source>
       <translation>Создаёт опорный элемент или локальную систему координат</translation>
     </message>
@@ -5671,12 +5672,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
   <context>
     <name>CmdPartDesignCompSketches</name>
     <message>
-      <location filename="../../Command.cpp" line="2975"/>
+      <location filename="../../Command.cpp" line="2985"/>
       <source>Create Datum</source>
       <translation>Создать опорный элемент</translation>
     </message>
     <message>
-      <location filename="../../Command.cpp" line="2976"/>
+      <location filename="../../Command.cpp" line="2986"/>
       <source>Creates a datum object or local coordinate system</source>
       <translation>Создаёт опорный элемент или локальную систему координат</translation>
     </message>
@@ -5686,42 +5687,42 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../CommandPrimitive.cpp" line="217"/>
       <source>Creates an additive box by its width, height, and length</source>
-      <translation>Создаёт аддитивный блок по его ширине, высоте и длине</translation>
+      <translation>Создаёт добавляемый параллелепипед по ширине, высоте и длине</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="226"/>
       <source>Creates an additive cylinder by its radius, height, and angle</source>
-      <translation>Создаёт аддитивный цилиндр по его радиусу, высоте и углу раскрытия</translation>
+      <translation>Создаёт добавляемый цилиндр по радиусу, высоте и углу</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="235"/>
       <source>Creates an additive sphere by its radius and various angles</source>
-      <translation>Создаёт аддитивную сферу по её радиусу и различным углам</translation>
+      <translation>Создаёт добавляемую сферу по радиусу и углам</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="244"/>
       <source>Creates an additive cone</source>
-      <translation>Создаёт аддитивный конус</translation>
+      <translation>Создаёт добавляемый конус</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="250"/>
       <source>Creates an additive ellipsoid</source>
-      <translation>Создаёт аддитивный эллипсоид</translation>
+      <translation>Создаёт добавляемый эллипсоид</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="256"/>
       <source>Creates an additive torus</source>
-      <translation>Создаёт аддитивный тор</translation>
+      <translation>Создаёт добавляемый тор</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="262"/>
       <source>Creates an additive prism</source>
-      <translation>Создаёт аддитивную призму</translation>
+      <translation>Создаёт добавляемую призму</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="268"/>
       <source>Creates an additive wedge</source>
-      <translation>Создаёт аддитивный клин</translation>
+      <translation>Создаёт добавляемый клин</translation>
     </message>
   </context>
   <context>
@@ -5729,42 +5730,42 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../CommandPrimitive.cpp" line="402"/>
       <source>Creates a subtractive box by its width, height and length</source>
-      <translation>Создаёт субтрактивный блок по его ширине, высоте и длине</translation>
+      <translation>Создаёт вычитаемый параллелепипед по ширине, высоте и длине</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="411"/>
       <source>Creates a subtractive cylinder by its radius, height and angle</source>
-      <translation>Создаёт субтрактивный цилиндр по его радиусу, высоте и углу раскрытия</translation>
+      <translation>Создаёт вычитаемый цилиндр по радиусу, высоте и углу</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="420"/>
       <source>Creates a subtractive sphere by its radius and various angles</source>
-      <translation>Создаёт субтрактивную сферу по её радиусу и различным углам</translation>
+      <translation>Создаёт вычитаемую сферу по радиусу и углам</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="429"/>
       <source>Creates a subtractive cone</source>
-      <translation>Создаёт субтрактивный конус</translation>
+      <translation>Создаёт вычитаемый конус</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="435"/>
       <source>Creates a subtractive ellipsoid</source>
-      <translation>Создаёт субтрактивный эллипсоид</translation>
+      <translation>Создаёт вычитаемый эллипсоид</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="441"/>
       <source>Creates a subtractive torus</source>
-      <translation>Создаёт субтрактивный тор</translation>
+      <translation>Создаёт вычитаемый тор</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="447"/>
       <source>Creates a subtractive prism</source>
-      <translation>Создаёт субтрактивную призму</translation>
+      <translation>Создаёт вычитаемую призму</translation>
     </message>
     <message>
       <location filename="../../CommandPrimitive.cpp" line="453"/>
       <source>Creates a subtractive wedge</source>
-      <translation>Создаёт субтрактивный клин</translation>
+      <translation>Создаёт вычитаемый клин</translation>
     </message>
   </context>
   <context>
@@ -5796,7 +5797,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../TaskTransformedMessages.cpp" line="39"/>
       <source>Transformed Feature Messages</source>
-      <translation>Сообщения Функций преобразования</translation>
+      <translation>Сообщения операций преобразования</translation>
     </message>
   </context>
   <context>
@@ -5859,7 +5860,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderLinearPattern.h" line="41"/>
       <source>Linear Pattern Parameters</source>
-      <translation>Параметры линейного шаблона</translation>
+      <translation>Параметры линейного массива</translation>
     </message>
   </context>
   <context>
@@ -5883,7 +5884,7 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderPolarPattern.h" line="41"/>
       <source>Polar Pattern Parameters</source>
-      <translation>Параметры кругового шаблона</translation>
+      <translation>Параметры кругового массива</translation>
     </message>
   </context>
   <context>
@@ -5899,38 +5900,38 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderThickness.h" line="44"/>
       <source>Thickness Parameters</source>
-      <translation>Параметры придания толщины</translation>
+      <translation>Параметры оболочки</translation>
     </message>
   </context>
   <context>
     <name>PartDesignGui::TaskPatternParameters</name>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="474"/>
+      <location filename="../../TaskPatternParameters.cpp" line="475"/>
       <source>Select a sketch or shape containing the pattern points</source>
-      <translation type="unfinished">Select a sketch or shape containing the pattern points</translation>
+      <translation>Выберите эскиз или форму, содержащую точки паттерна</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="480"/>
+      <location filename="../../TaskPatternParameters.cpp" line="481"/>
       <source>Select a sketch, Sub-Shape Binder, or path edge</source>
-      <translation type="unfinished">Select a sketch, Sub-Shape Binder, or path edge</translation>
+      <translation>Выберите эскиз, связующую форму (Sub-Shape Binder) или ребро траектории</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="489"/>
+      <location filename="../../TaskPatternParameters.cpp" line="490"/>
       <source>Select a direction reference (edge, face, datum line)</source>
       <translation>Выберите ориентир для направления (ребро, грань, опорная линия)</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="553"/>
+      <location filename="../../TaskPatternParameters.cpp" line="554"/>
       <source>Invalid selection. Select a sketch or shape containing points.</source>
-      <translation type="unfinished">Invalid selection. Select a sketch or shape containing points.</translation>
+      <translation>Недопустимый выбор. Выберите эскиз или форму, содержащую точки.</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="556"/>
+      <location filename="../../TaskPatternParameters.cpp" line="557"/>
       <source>Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</source>
-      <translation type="unfinished">Invalid selection. Select a sketch, Sub-Shape Binder, or path edge.</translation>
+      <translation>Недопустимый выбор. Выберите эскиз, связующую форму (Sub-Shape Binder) или ребро траектории.</translation>
     </message>
     <message>
-      <location filename="../../TaskPatternParameters.cpp" line="558"/>
+      <location filename="../../TaskPatternParameters.cpp" line="559"/>
       <source>Invalid selection. Select an edge, planar face, or datum line.</source>
       <translation>Неверный выбор. Выберите ребро, плоскую грань или опорную линию.</translation>
     </message>
@@ -5963,134 +5964,12 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
     <message>
       <location filename="../../ViewProviderCircularPattern.h" line="18"/>
       <source>Circular Pattern Parameters</source>
-      <translation type="unfinished">Circular Pattern Parameters</translation>
+      <translation>Параметры радиального паттерна</translation>
     </message>
     <message>
       <location filename="../../ViewProviderCircularPattern.cpp" line="11"/>
       <source>Edit Circular Pattern</source>
-      <translation type="unfinished">Edit Circular Pattern</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderDefeaturing</name>
-    <message>
-      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
-      <source>Defeaturing Parameters</source>
-      <translation>Параметры Удаления элемента</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderPathPattern</name>
-    <message>
-      <location filename="../../ViewProviderPathPattern.h" line="18"/>
-      <source>Path Pattern Parameters</source>
-      <translation type="unfinished">Path Pattern Parameters</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
-      <source>Edit Path Pattern</source>
-      <translation type="unfinished">Edit Path Pattern</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignDefeaturing</name>
-    <message>
-      <location filename="../../Command.cpp" line="2132"/>
-      <source>PartDesign</source>
-      <translation>ПроектнаяДеталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2133"/>
-      <source>Defeaturing</source>
-      <translation>Удаление элемента</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2134"/>
-      <source>Removes selected faces from a solid</source>
-      <translation>Удаляет выбранные грани из тела</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignCircularPattern</name>
-    <message>
-      <location filename="../../Command.cpp" line="2489"/>
-      <source>PartDesign</source>
-      <translation>ПроектнаяДеталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2490"/>
-      <source>Circular Pattern</source>
-      <translation>Радиальный паттерн</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2491"/>
-      <source>Duplicates the selected features or the active body in concentric circular patterns</source>
-      <translation type="unfinished">Duplicates the selected features or the active body in concentric circular patterns</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignPathPattern</name>
-    <message>
-      <location filename="../../Command.cpp" line="2556"/>
-      <source>PartDesign</source>
-      <translation>ПроектнаяДеталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2557"/>
-      <source>Path Pattern</source>
-      <translation type="unfinished">Path Pattern</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2558"/>
-      <source>Duplicates the selected features or the active body along a path</source>
-      <translation type="unfinished">Duplicates the selected features or the active body along a path</translation>
-    </message>
-  </context>
-  <context>
-    <name>CmdPartDesignPointPattern</name>
-    <message>
-      <location filename="../../Command.cpp" line="2596"/>
-      <source>PartDesign</source>
-      <translation>ПроектнаяДеталь</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2597"/>
-      <source>Point Pattern</source>
-      <translation type="unfinished">Point Pattern</translation>
-    </message>
-    <message>
-      <location filename="../../Command.cpp" line="2598"/>
-      <source>Duplicates the selected features or the active body at points from a shape</source>
-      <translation type="unfinished">Duplicates the selected features or the active body at points from a shape</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::ViewProviderPointPattern</name>
-    <message>
-      <location filename="../../ViewProviderPointPattern.h" line="18"/>
-      <source>Point Pattern Parameters</source>
-      <translation type="unfinished">Point Pattern Parameters</translation>
-    </message>
-    <message>
-      <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
-      <source>Edit Point Pattern</source>
-      <translation type="unfinished">Edit Point Pattern</translation>
-    </message>
-  </context>
-  <context>
-    <name>BooleanToolSelection</name>
-    <message>
-      <location filename="../../TaskBooleanParameters.cpp" line="83"/>
-      <source>The result Body cannot be used as a Boolean tool.</source>
-      <translation>Получаемое тело не может быть инструментом Булевой операции.</translation>
-    </message>
-  </context>
-  <context>
-    <name>PartDesignGui::TaskDlgShapeBinder</name>
-    <message>
-      <location filename="../../TaskShapeBinder.cpp" line="443"/>
-      <source>Input Error</source>
-      <translation>Ошибка ввода</translation>
+      <translation>Редактировать радиальный паттерн</translation>
     </message>
   </context>
   <context>
@@ -6113,9 +5992,131 @@ Intersecting sketch entities or multiple faces in a sketch are not allowed.</sou
       <source>The feature could not be created with the given parameters.
 The geometry may be invalid or the parameters may be incompatible.
 Adjust the parameters and try again.</source>
-      <translation>Не удалось создать функцию с заданными параметрами.
+      <translation>Не удалось создать операцию с заданными параметрами.
 Геометрия может быть недопустимой или параметры могут быть несовместимы.
 Измените параметры и попробуйте снова.</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderPathPattern</name>
+    <message>
+      <location filename="../../ViewProviderPathPattern.cpp" line="11"/>
+      <source>Edit Path Pattern</source>
+      <translation>Редактировать паттерн вдоль траектории</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPathPattern.h" line="18"/>
+      <source>Path Pattern Parameters</source>
+      <translation>Параметры паттерна вдоль траектории</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderPointPattern</name>
+    <message>
+      <location filename="../../ViewProviderPointPattern.cpp" line="11"/>
+      <source>Edit Point Pattern</source>
+      <translation>Редактировать паттерн по точкам</translation>
+    </message>
+    <message>
+      <location filename="../../ViewProviderPointPattern.h" line="18"/>
+      <source>Point Pattern Parameters</source>
+      <translation>Параметры паттерна по точкам</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::TaskDlgShapeBinder</name>
+    <message>
+      <location filename="../../TaskShapeBinder.cpp" line="443"/>
+      <source>Input Error</source>
+      <translation>Ошибка ввода</translation>
+    </message>
+  </context>
+  <context>
+    <name>PartDesignGui::ViewProviderDefeaturing</name>
+    <message>
+      <location filename="../../ViewProviderDefeaturing.h" line="40"/>
+      <source>Defeaturing Parameters</source>
+      <translation>Параметры Удаления элемента</translation>
+    </message>
+  </context>
+  <context>
+    <name>BooleanToolSelection</name>
+    <message>
+      <location filename="../../TaskBooleanParameters.cpp" line="83"/>
+      <source>The result Body cannot be used as a Boolean tool.</source>
+      <translation>Получаемое тело не может быть инструментом Булевой операции.</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignDefeaturing</name>
+    <message>
+      <location filename="../../Command.cpp" line="2142"/>
+      <source>PartDesign</source>
+      <translation>ПроектнаяДеталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2143"/>
+      <source>Defeaturing</source>
+      <translation>Удаление элемента</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2144"/>
+      <source>Removes selected faces from a solid</source>
+      <translation>Удаляет выбранные грани из тела</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignCircularPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2499"/>
+      <source>PartDesign</source>
+      <translation>ПроектнаяДеталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2500"/>
+      <source>Circular Pattern</source>
+      <translation>Круговой массив</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2501"/>
+      <source>Duplicates the selected features or the active body in concentric circular patterns</source>
+      <translation>Дублирует выбранные элементы или активное тело в виде концентрических круговых паттернов</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignPathPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2566"/>
+      <source>PartDesign</source>
+      <translation>ПроектнаяДеталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2567"/>
+      <source>Path Pattern</source>
+      <translation>Паттерн вдоль траектории</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2568"/>
+      <source>Duplicates the selected features or the active body along a path</source>
+      <translation>Дублирует выбранные элементы или активное тело вдоль траектории</translation>
+    </message>
+  </context>
+  <context>
+    <name>CmdPartDesignPointPattern</name>
+    <message>
+      <location filename="../../Command.cpp" line="2606"/>
+      <source>PartDesign</source>
+      <translation>ПроектнаяДеталь</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2607"/>
+      <source>Point Pattern</source>
+      <translation>Паттерн по точкам</translation>
+    </message>
+    <message>
+      <location filename="../../Command.cpp" line="2608"/>
+      <source>Duplicates the selected features or the active body at points from a shape</source>
+      <translation>Дублирует выбранные элементы или активное тело по точкам формы</translation>
     </message>
   </context>
 </TS>

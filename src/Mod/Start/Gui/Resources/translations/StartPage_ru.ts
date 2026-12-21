@@ -100,7 +100,7 @@
     <message>
       <location filename="../../StartView.cpp" line="520"/>
       <source>Opens an existing CAD file or 3D model</source>
-      <translation>Открыть существующий CAD файл или 3D модель</translation>
+      <translation>Открывает существующий файл САПР или 3D-модель</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="521"/>
@@ -110,7 +110,7 @@
     <message>
       <location filename="../../StartView.cpp" line="522"/>
       <source>Creates a body with the Part Design workbench</source>
-      <translation>Создать деталь в верстаке Проектирование детали</translation>
+      <translation>Создаёт тело в верстаке Part Design</translation>
     </message>
     <message>
       <location filename="../../StartView.cpp" line="524"/>
