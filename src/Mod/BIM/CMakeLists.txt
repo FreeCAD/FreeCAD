@@ -261,6 +261,7 @@ SET(bimtests_SRCS
     bimtests/TestArchFence.py
     bimtests/TestArchEquipment.py
     bimtests/TestArchFrame.py
+    bimtests/TestArchIfc.py
     bimtests/TestArchReference.py
     bimtests/TestArchSchedule.py
     bimtests/TestArchSiteGui.py
